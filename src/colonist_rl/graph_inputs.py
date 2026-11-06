@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import time
+from collections import OrderedDict
 from contextvars import ContextVar
 from functools import lru_cache
 
@@ -14,6 +15,10 @@ from .contracts import RESOURCES, Observation
 NODE_DIM = 40
 # Fit-local inclusive encoding timings; no retained observations or trainable values.
 encoding_seconds = ContextVar("supervised_encoding_seconds", default=None)
+# Fit-scoped raw observations only. Learned node tensors and recurrent memories
+# cannot enter this cache; keeping a view reference also guards reused object IDs.
+fit_graph_input_cache = ContextVar("fit_graph_input_cache", default=None)
+_FIT_GRAPH_CACHE_LIMIT = 256
 
 
 @lru_cache(maxsize=32)
@@ -58,7 +63,24 @@ def graph_features(view: Observation, device, *, dtype=None):
     started = time.perf_counter() if timing is not None else None
     try:
         with record_function("supervised_fit.encoding"):
-            return _graph_features(view, torch.device(device), dtype or torch.get_default_dtype())
+            device = torch.device(device)
+            dtype = dtype or torch.get_default_dtype()
+            cache: OrderedDict | None = fit_graph_input_cache.get()
+            if cache is None:
+                return _graph_features(view, device, dtype)
+            key = (id(view), device, dtype)
+            entry = cache.get(key)
+            if entry is None or entry[0] is not view:
+                entry = (view, _graph_features(view, device, dtype))
+                cache[key] = entry
+                if len(cache) > _FIT_GRAPH_CACHE_LIMIT:
+                    cache.popitem(last=False)
+            else:
+                cache.move_to_end(key)
+            features, links, (vertex_offset, edge_offset, player_nodes) = entry[1]
+            return features.clone(), links.clone(), (
+                vertex_offset, edge_offset, player_nodes.copy()
+            )
     finally:
         if timing is not None:
             timing["encoding"] += time.perf_counter() - started

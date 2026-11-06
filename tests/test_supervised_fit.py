@@ -103,6 +103,66 @@ def test_batch_one_matches_legacy_serial_updates_and_next_prefix_uses_new_weight
     assert any(not grad and weight != 0.1 for _, weight, grad in policy.calls)
 
 
+def test_fit_local_graph_input_cache_preserves_exact_anchor_updates(monkeypatch):
+    from test_policy import view as policy_view
+
+    from colonist_rl import graph_inputs
+    from colonist_rl.supervised_fit import ApprovedTarget
+
+    torch.set_num_threads(1)
+    base = policy_view()
+    episode = tuple(
+        (replace(base, context=replace(base.context, version=i), hand=(i % 4, 0, 0, 0, 0)), 0)
+        for i in range(20)
+    )
+    targets = (tuple(
+        ApprovedTarget((0,), role="TRAIN", train_approved=True) if i in (18, 19) else None
+        for i in range(len(episode))
+    ),)
+    schedule = ((0, 18), (0, 19), (0, 18))
+    torch.manual_seed(42)
+    ordinary = GraphPolicy(8)
+    cached = deepcopy(ordinary)
+    ordinary_optimizer = torch.optim.Adam(ordinary.parameters(), lr=3e-4)
+    cached_optimizer = torch.optim.Adam(cached.parameters(), lr=3e-4)
+
+    original_encode = graph_inputs._graph_features
+    calls = {"ordinary": 0, "cached": 0}
+    active = "ordinary"
+
+    def counted_encode(*args, **kwargs):
+        calls[active] += 1
+        return original_encode(*args, **kwargs)
+
+    monkeypatch.setattr(graph_inputs, "_graph_features", counted_encode)
+    common = {
+        "episodes": (episode,), "epochs": 1, "sequence_length": 16, "batch_size": 1,
+        "approved_targets": targets, "anchor_schedule": schedule,
+    }
+    baseline = shared().fit_sequences(
+        ordinary, optimizer=ordinary_optimizer, cache_graph_inputs=False, **common
+    )
+    active = "cached"
+    fitted = shared().fit_sequences(
+        cached, optimizer=cached_optimizer, cache_graph_inputs=True, **common
+    )
+    assert calls == {"ordinary": 58, "cached": 20}
+    assert fitted == baseline
+    for name, parameter in ordinary.named_parameters():
+        other = dict(cached.named_parameters())[name]
+        assert torch.equal(parameter, other), name
+        assert (parameter.grad is None) == (other.grad is None), name
+        if parameter.grad is not None:
+            assert torch.equal(parameter.grad, other.grad), name
+    left, right = ordinary_optimizer.state_dict(), cached_optimizer.state_dict()
+    assert left["param_groups"] == right["param_groups"]
+    for index, state in left["state"].items():
+        assert set(state) == set(right["state"][index])
+        for name, value in state.items():
+            other = right["state"][index][name]
+            assert torch.equal(value, other) if isinstance(value, torch.Tensor) else value == other
+
+
 def test_minibatch_custom_policy_fallback_matches_serial_frozen_weight_sum(episodes):
     fitter = shared()
     policy, expected = SensitivePolicy(), SensitivePolicy()
