@@ -67,7 +67,18 @@ def test_train_collector_persists_public_views_and_source_hash_without_screen(
     assert summary["mechanical"]["capture_count"] == 1
     assert set(summary["artifact_sha256"]) == {
         "probe-manifest.json", "raw-before.jsonl", "games.jsonl",
-        "decision-audit.jsonl", "blind-first12.json",
+        "decision-audit.jsonl", "selection-first12-root-only.json",
     }
+    manifest = json.loads((output / "probe-manifest.json").read_text())
+    assert manifest["role"] == "train_probe_v2"
+    assert manifest["calculation"] == "batched_exact_ordered_11pow4_v2"
+    assert manifest["numpy_version"]
     saved = json.loads((output / "raw-before.jsonl").read_text())
     assert view_from_dict(saved["before"]) == before
+
+
+def test_v2_probe_seeds_are_frozen_and_disjoint_from_v1():
+    from colonist_rl.public_round_probe import TRAIN_SEEDS
+
+    assert TRAIN_SEEDS == tuple(range(138360000, 138360008))
+    assert set(TRAIN_SEEDS).isdisjoint(range(138340000, 138340008))

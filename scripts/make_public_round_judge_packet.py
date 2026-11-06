@@ -92,9 +92,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     probe_dir = args.probe_dir.expanduser().resolve(strict=True)
     summary = json.loads((probe_dir / "probe-summary.json").read_text())
-    selected_path = probe_dir / "blind-first12.json"
+    selected_path = probe_dir / "selection-first12-root-only.json"
     selection_sha = _sha(selected_path)
-    if selection_sha != summary["artifact_sha256"]["blind-first12.json"]:
+    if selection_sha != summary["artifact_sha256"]["selection-first12-root-only.json"]:
         raise ValueError("TRAIN selection artifact hash changed")
     if _sha(probe_dir / "raw-before.jsonl") != summary["artifact_sha256"]["raw-before.jsonl"]:
         raise ValueError("full public before artifact hash changed")

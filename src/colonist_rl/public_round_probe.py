@@ -5,10 +5,13 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import platform
 import time
 from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
+
+import numpy as np
 
 from .adapters.observation_io import observation_to_dict, view_from_dict
 from .evaluation import CandidatePublicStep, evaluate_blocks
@@ -17,7 +20,7 @@ from .paired_gameplay import _PlannedPolicyAdapter
 from .public_round_forecast import PublicRoundOptionPolicy
 from .public_turn_planner import PublicTurnPlannerPolicy
 
-TRAIN_SEEDS = tuple(range(138340000, 138340008))
+TRAIN_SEEDS = tuple(range(138360000, 138360008))
 _MAX_GAME_STEPS = 20_000
 _WALL_SECONDS = 1_800
 
@@ -72,7 +75,7 @@ def analyze_capture_records(records: list[dict]) -> tuple[list[dict], list[dict]
     """Replay frozen wrappers on public raw END views, without game outcomes."""
     policies: dict[tuple[int, int], tuple[PublicRoundOptionPolicy, PublicRoundOptionPolicy]] = {}
     audit = []
-    blind = []
+    selection = []
     timing = []
     changes = []
     replay_mismatches = 0
@@ -138,8 +141,8 @@ def analyze_capture_records(records: list[dict]) -> tuple[list[dict], list[dict]
             "changed": changed,
         }
         audit.append(detail)
-        if changed and len(blind) < 12:
-            blind.append({
+        if changed and len(selection) < 12:
+            selection.append({
                 **detail,
                 "before": record["before"],
             })
@@ -165,7 +168,7 @@ def analyze_capture_records(records: list[dict]) -> tuple[list[dict], list[dict]
             and _p95(timing) <= 25
         ),
     }
-    return audit, blind, mechanical
+    return audit, selection, mechanical
 
 
 def collect_train_probe(output_dir: Path) -> dict:
@@ -174,10 +177,11 @@ def collect_train_probe(output_dir: Path) -> dict:
     root.mkdir(parents=True, exist_ok=False)
     source_before = _source_tree_sha256()
     protocol_path = Path(__file__).resolve().parents[2] / "docs" / (
-        "public-one-round-production-protocol-2026-11-06.md"
+        "public-one-round-throughput-v2-protocol-2026-11-06.md"
     )
     manifest = {
-        "role": "train_probe",
+        "role": "train_probe_v2",
+        "calculation": "batched_exact_ordered_11pow4_v2",
         "board_seeds": list(TRAIN_SEEDS),
         "focal_seats": [0, 1, 2, 3],
         "focal_policy": "raw_public_planner",
@@ -187,6 +191,8 @@ def collect_train_probe(output_dir: Path) -> dict:
         "wall_seconds": _WALL_SECONDS,
         "source_sha256": source_before,
         "protocol_sha256": _digest(protocol_path),
+        "python_version": platform.python_version(),
+        "numpy_version": np.__version__,
     }
     _write_json(root / "probe-manifest.json", manifest)
     captures = []
@@ -233,10 +239,10 @@ def collect_train_probe(output_dir: Path) -> dict:
             })
             if result["status"] != "complete":
                 break
-    audit, blind, mechanical = analyze_capture_records(captures)
+    audit, selection, mechanical = analyze_capture_records(captures)
     with (root / "decision-audit.jsonl").open("w") as target:
         target.writelines(_line(row) for row in audit)
-    _write_json(root / "blind-first12.json", blind)
+    _write_json(root / "selection-first12-root-only.json", selection)
     source_after = _source_tree_sha256()
     all_resolved = (
         len(board_reports) == len(TRAIN_SEEDS)
@@ -248,7 +254,7 @@ def collect_train_probe(output_dir: Path) -> dict:
         and len(game_rows) == 4 * len(TRAIN_SEEDS)
     )
     summary = {
-        "role": "train_probe",
+        "role": "train_probe_v2",
         "board_reports": board_reports,
         "all_games_resolved": all_resolved,
         "source_before_sha256": source_before,
@@ -260,13 +266,13 @@ def collect_train_probe(output_dir: Path) -> dict:
             and mechanical["yield_gate_pass"]
             and mechanical["identity_loop_latency_gate_pass"]
         ),
-        "blind_review_gate_pending": True,
+        "choice_blind_review_gate_pending": True,
     }
     summary["artifact_sha256"] = {
         name: _digest(root / name)
         for name in (
             "probe-manifest.json", "raw-before.jsonl", "games.jsonl",
-            "decision-audit.jsonl", "blind-first12.json",
+            "decision-audit.jsonl", "selection-first12-root-only.json",
         )
     }
     _write_json(root / "probe-summary.json", summary)
