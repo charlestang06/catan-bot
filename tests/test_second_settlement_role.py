@@ -137,6 +137,58 @@ def test_failed_outcome_keeps_prior_journals(tmp_path, monkeypatch):
     assert not (output / "RESULT.json").exists()
 
 
+def test_label_validation_run_binds_choices_before_any_outcome(tmp_path, monkeypatch):
+    import json
+
+    import pytest
+
+    from tools import second_settlement_role as role
+    from tools.second_settlement_counterfactual import (
+        OpeningOutcome,
+        capture_second_root,
+        freeze_case_receipt,
+    )
+
+    root = capture_second_root(7, 3)
+    receipt = freeze_case_receipt(root, role="LABEL_VALIDATION", world_count=8)
+    calls = []
+    monkeypatch.setattr(role, "sample_root_world", lambda *_a, **kw: kw["slot"])
+
+    def game(_root, slot, index, *, deadline):
+        calls.append((slot, index))
+        return OpeningOutcome(slot, index, True, 10, 8, 3, 123, True)
+
+    monkeypatch.setattr(role, "run_candidate_world", game)
+    kwargs = {
+        "cases": [(root, receipt)],
+        "role": "LABEL_VALIDATION",
+        "manifest_sha256": "d" * 64,
+        "deadline_seconds": 3600,
+    }
+    with pytest.raises(ValueError, match="choices"):
+        role.run_verified_cases(tmp_path / "missing", **kwargs)
+    with pytest.raises(ValueError, match="choices"):
+        role.run_verified_cases(tmp_path / "invalid", choices_sha256="invalid", **kwargs)
+    assert calls == []
+    assert not (tmp_path / "missing").exists()
+    assert not (tmp_path / "invalid").exists()
+    result = role.run_verified_cases(tmp_path / "valid", choices_sha256="e" * 64, **kwargs)
+    assert result["completed_games"] == 40
+    assert (
+        json.loads((tmp_path / "valid" / "RUN-INTENT.json").read_text())["choices_sha256"]
+        == "e" * 64
+    )
+    with pytest.raises(ValueError, match="choices"):
+        role.run_verified_cases(
+            tmp_path / "wrong-role",
+            cases=[(root, receipt)],
+            role="TRAIN_FIT",
+            manifest_sha256="d" * 64,
+            deadline_seconds=3600,
+            choices_sha256="e" * 64,
+        )
+
+
 def test_feasibility_launcher_rejects_dirty_or_changed_source(tmp_path, monkeypatch):
     import subprocess
 
