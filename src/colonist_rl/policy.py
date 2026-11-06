@@ -15,6 +15,7 @@ from torch.distributions import Categorical
 from .consequences import CONSEQUENCE_DIM, CONSEQUENCE_SCHEMA, consequence_features
 from .contracts import RESOURCES, Observation
 from .graph_inputs import NODE_DIM, graph_features
+from .point_affordance import POINT_AFFORDANCE_SCHEMA, point_affordance_features
 from .trading_context import (
     TRADING_CONTEXT_DIM,
     TRADING_CONTEXT_SCHEMA,
@@ -302,6 +303,47 @@ class ConsequenceGraphPolicy(GraphPolicy):
         return PolicyOutput(logits, base.value, base.memory)
 
 
+class PointAffordanceConsequencePolicy(ConsequenceGraphPolicy):
+    """Opt-in one-scalar public bank-trade progress over an exact 34D parent."""
+
+    architecture_kind = "graph_consequence_point_affordance_v1"
+
+    def __init__(self, hidden_size=64):
+        super().__init__(hidden_size, feature_set="hand_recipe")
+        self.point_affordance = nn.Linear(1, 1, bias=False)
+        nn.init.zeros_(self.point_affordance.weight)
+
+    def _output(self, view, nodes, offsets, hidden):
+        base = super()._output(view, nodes, offsets, hidden)
+        if not view.legal_actions:
+            return base
+        features = point_affordance_features(view, device=self.device).to(
+            dtype=self.point_affordance.weight.dtype
+        )
+        logits = base.logits + self.point_affordance(features).squeeze(1)
+        return PolicyOutput(logits, base.value, base.memory)
+
+
+def point_affordance_from_consequence(
+    policy: ConsequenceGraphPolicy,
+) -> PointAffordanceConsequencePolicy:
+    """Independently copy one exact hand-recipe parent without advancing Torch RNG."""
+    if type(policy) is not ConsequenceGraphPolicy or policy.feature_set != "hand_recipe":
+        raise ValueError("point-affordance upgrade requires an exact hand_recipe parent")
+    with torch.random.fork_rng(devices=[]):
+        variant = PointAffordanceConsequencePolicy(policy.hidden_size)
+    parameter = next(policy.parameters())
+    variant.to(device=parameter.device, dtype=parameter.dtype)
+    variant.load_state_dict({**variant.state_dict(), **policy.state_dict()}, strict=True)
+    parameters = dict(variant.named_parameters())
+    for name, old in policy.named_parameters():
+        parameters[name].requires_grad_(old.requires_grad)
+    old_modules = dict(policy.named_modules())
+    for name, module in variant.named_modules():
+        module.training = old_modules[name].training if name in old_modules else policy.training
+    return variant
+
+
 class _TradingResidualConsequencePolicy(ConsequenceGraphPolicy):
     """Preserve the trained 34D reduction before adding a supported-only branch."""
 
@@ -416,6 +458,14 @@ def policy_architecture(policy: GraphPolicy) -> dict:
     """Explicit checkpoint identities; legacy metadata stays unchanged."""
     if type(policy) is GraphPolicy:
         return {"hidden_size": policy.hidden_size}
+    if type(policy) is PointAffordanceConsequencePolicy:
+        return {
+            "kind": policy.architecture_kind,
+            "hidden_size": policy.hidden_size,
+            "feature_schema": CONSEQUENCE_SCHEMA,
+            "feature_set": policy.feature_set,
+            "point_affordance_schema": POINT_AFFORDANCE_SCHEMA,
+        }
     if type(policy) in (ContextLinearConsequencePolicy, NonlinearConsequencePolicy):
         architecture = {
             "kind": policy.architecture_kind,
@@ -447,6 +497,22 @@ def policy_from_architecture(architecture: dict) -> GraphPolicy:
         raise ValueError("invalid policy architecture")
     if set(architecture) == {"hidden_size"}:
         return GraphPolicy(architecture["hidden_size"])
+    if architecture.get("kind") == PointAffordanceConsequencePolicy.architecture_kind:
+        if (
+            set(architecture)
+            != {
+                "kind",
+                "hidden_size",
+                "feature_schema",
+                "feature_set",
+                "point_affordance_schema",
+            }
+            or architecture["feature_schema"] != CONSEQUENCE_SCHEMA
+            or architecture["feature_set"] != "hand_recipe"
+            or architecture["point_affordance_schema"] != POINT_AFFORDANCE_SCHEMA
+        ):
+            raise ValueError("unsupported point-affordance architecture or feature schema")
+        return PointAffordanceConsequencePolicy(architecture["hidden_size"])
     if architecture.get("kind") in (
         ContextLinearConsequencePolicy.architecture_kind,
         NonlinearConsequencePolicy.architecture_kind,
