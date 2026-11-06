@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 import random
 import time
-from collections import Counter, deque
+from collections import Counter, OrderedDict, deque
 from collections.abc import Mapping
 from contextlib import contextmanager
 from dataclasses import KW_ONLY, dataclass
@@ -20,7 +20,7 @@ import torch.nn.functional as F
 from torch.profiler import record_function
 
 from .contracts import Observation
-from .graph_inputs import encoding_seconds
+from .graph_inputs import encoding_seconds, fit_graph_input_cache
 from .policy import KINDS
 
 SupervisedSample = tuple[Observation, int]
@@ -303,6 +303,7 @@ def fit_sequences(
     batch_size=1,
     optimizer=None,
     profile=False,
+    cache_graph_inputs=False,
     approved_targets=None,
     anchor_schedule=None,
 ) -> dict:
@@ -331,6 +332,8 @@ def fit_sequences(
         raise ValueError("deadline must be a finite absolute monotonic time")
     if type(profile) is not bool:
         raise ValueError("profile must be a boolean")
+    if type(cache_graph_inputs) is not bool:
+        raise ValueError("cache_graph_inputs must be a boolean")
     if phase_weights is not None:
         required = {v.context.kind for e in episodes for v, _ in e if len(v.legal_actions) > 1}
         if (
@@ -368,6 +371,7 @@ def fit_sequences(
         dict.fromkeys(("encoding", "prefix", "chunk", "backward", "step"), 0.0) if profile else None
     )
     token = encoding_seconds.set(timing)
+    cache_token = fit_graph_input_cache.set(OrderedDict()) if cache_graph_inputs else None
     started = time.perf_counter()
     updates = presentations = completed_epochs = 0
     total = 0.0
@@ -455,6 +459,8 @@ def fit_sequences(
             completed_epochs += 1
     finally:
         encoding_seconds.reset(token)
+        if cache_token is not None:
+            fit_graph_input_cache.reset(cache_token)
         for module, training in modes:
             module.training = training
     result = {

@@ -1,6 +1,7 @@
 """Cached immutable inputs must never leak dynamic state between observations."""
 
 import importlib
+from collections import OrderedDict
 from dataclasses import replace
 
 import torch
@@ -86,3 +87,23 @@ def test_cache_can_be_built_during_inference_then_used_for_training():
     output = policy(view())
     output.value.backward()
     assert torch.isfinite(policy.node_in.weight.grad).all()
+
+
+def test_fit_local_dynamic_cache_returns_independent_mutable_buffers():
+    module = inputs()
+    observation = view()
+    expected_features, expected_links, (_, _, expected_players) = graph_features(
+        observation, "cpu"
+    )
+    token = module.fit_graph_input_cache.set(OrderedDict())
+    try:
+        first_features, first_links, (_, _, first_players) = graph_features(observation, "cpu")
+        first_features.fill_(-1)
+        first_links.fill_(-1)
+        first_players[0] = -1
+        again_features, again_links, (_, _, again_players) = graph_features(observation, "cpu")
+    finally:
+        module.fit_graph_input_cache.reset(token)
+    assert torch.equal(again_features, expected_features)
+    assert torch.equal(again_links, expected_links)
+    assert again_players == expected_players
