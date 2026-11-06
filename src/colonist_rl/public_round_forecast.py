@@ -271,6 +271,8 @@ class PublicRoundOptionPolicy:
             index for index, action in roots if action.kind == "END_TURN"
         ):
             return abstain("parent_end_mismatch")
+        if 2 * len(roots) > _MAX_STANDARD_ENDPOINT_SCENARIOS:
+            return abstain("too_many_public_roots")
         diagnostics["candidate_root_indices"] = [index for index, _ in roots]
         start = perf_counter_ns()
         work = _Work(self.parent.config)
@@ -308,7 +310,7 @@ class PublicRoundOptionPolicy:
                     "static_score_micro": static_score,
                 })
             masses = (
-                batch_point_affordability_masses(view, scenarios)
+                resourcewise_point_affordability_masses(view, scenarios)
                 if self.mode == "forecast"
                 else (0,) * (2 * len(rows))
             )

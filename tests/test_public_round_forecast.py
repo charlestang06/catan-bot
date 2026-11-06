@@ -375,19 +375,19 @@ def test_static_and_forecast_share_roots_but_forecast_selects_original_trade():
     assert forecast.last_diagnostics["status"] == "public_round_forecast_trade"
 
 
-def test_forecast_batches_all_endpoint_masses_once_with_scalar_exact_diagnostics(monkeypatch):
+def test_forecast_reuses_resourcewise_endpoint_masses_once_with_scalar_exact_diagnostics(monkeypatch):
     from colonist_rl import public_round_forecast as module
     from colonist_rl.public_turn_planner import _root_transition
 
     view = _bank_trade_view()
     calls = []
-    original = module.batch_point_affordability_masses
+    original = module.resourcewise_point_affordability_masses
 
     def counted(observation, scenarios):
         calls.append(scenarios)
         return original(observation, scenarios)
 
-    monkeypatch.setattr(module, "batch_point_affordability_masses", counted)
+    monkeypatch.setattr(module, "resourcewise_point_affordability_masses", counted)
     parent = _EndParent()
     policy = module.PublicRoundOptionPolicy(parent, mode="forecast")
     plan = policy.plan(view)
@@ -413,6 +413,62 @@ def test_forecast_batches_all_endpoint_masses_once_with_scalar_exact_diagnostics
                 50_000_000 * mass // module.TOTAL_ROLL_WEIGHT
             )
     assert plan.first_action is view.legal_actions[plan.root_index]
+
+
+def test_forecast_wrapper_matches_v2_batch_reference_and_keeps_original_roots(monkeypatch):
+    from colonist_rl import public_round_forecast as module
+
+    view = _bank_trade_view()
+    v2_parent = _EndParent()
+    v3_parent = _EndParent()
+    with monkeypatch.context() as patch:
+        patch.setattr(
+            module,
+            "resourcewise_point_affordability_masses",
+            module.batch_point_affordability_masses,
+        )
+        v2_policy = module.PublicRoundOptionPolicy(v2_parent, mode="forecast")
+        v2_plans = (v2_policy.plan(view), v2_policy.plan(view))
+        v2_diagnostics = [
+            {key: value for key, value in v2_policy.last_diagnostics.items() if key != "wrapper_time_ns"}
+        ]
+        next_turn = replace(view, context=replace(view.context, turn_number=6, version=9))
+        v2_plans += (v2_policy.plan(next_turn),)
+        v2_diagnostics.append({
+            key: value for key, value in v2_policy.last_diagnostics.items()
+            if key != "wrapper_time_ns"
+        })
+
+    v3_policy = module.PublicRoundOptionPolicy(v3_parent, mode="forecast")
+    v3_plans = (v3_policy.plan(view), v3_policy.plan(view))
+    assert v3_policy.last_diagnostics["status"] == "turn_guard"
+    v3_diagnostics = [
+        {key: value for key, value in v3_policy.last_diagnostics.items() if key != "wrapper_time_ns"}
+    ]
+    v3_plans += (v3_policy.plan(next_turn),)
+    v3_diagnostics.append({
+        key: value for key, value in v3_policy.last_diagnostics.items()
+        if key != "wrapper_time_ns"
+    })
+    assert v2_parent.calls == v3_parent.calls == 3
+    assert v3_plans == v2_plans
+    assert v3_diagnostics == v2_diagnostics
+    for plan, observation in zip(v3_plans, (view, view, next_turn)):
+        assert plan.first_action is observation.legal_actions[plan.root_index]
+        assert (plan.nodes, plan.geometry_visits) == (74, 191)
+
+
+def test_forecast_abstains_to_raw_end_for_nonstandard_root_menu():
+    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+
+    view = _bank_trade_view()
+    oversized = replace(view, legal_actions=(view.legal_actions[0],) + (view.legal_actions[1],) * 21)
+    parent = _EndParent()
+    policy = PublicRoundOptionPolicy(parent, mode="forecast")
+    plan = policy.plan(oversized)
+    assert plan is parent.last_plan
+    assert plan.first_action is oversized.legal_actions[0]
+    assert policy.last_diagnostics["status"] == "too_many_public_roots"
 
 
 def test_forecast_abstains_when_public_bank_endpoints_disagree():
