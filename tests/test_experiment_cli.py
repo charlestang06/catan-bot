@@ -122,6 +122,31 @@ def test_public_option_arm_validates_and_factory_wraps_fresh_raw_parent(tmp_path
     assert type(factories["raw"]()) is PublicTurnPlannerPolicy
 
 
+def test_public_round_arms_validate_and_wrap_fresh_raw_parent(tmp_path):
+    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+    from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
+
+    manifest = _manifest()
+    manifest["arms"]["round_static"] = {
+        "kind": "public_round_static", "config": {"max_nodes": 2048},
+        "gain_margin_micro": 250000,
+    }
+    manifest["arms"]["round_forecast"] = {
+        "kind": "public_round_forecast", "config": {"max_nodes": 2048},
+        "gain_margin_micro": 250000,
+    }
+    validated, _ = cli._validate_manifest(manifest, base=tmp_path)
+    factories = cli._factories(validated)
+    static = factories["round_static"]()
+    forecast = factories["round_forecast"]()
+    assert isinstance(static, PublicRoundOptionPolicy)
+    assert isinstance(forecast, PublicRoundOptionPolicy)
+    assert static.mode == "static" and forecast.mode == "forecast"
+    assert static.enabled and forecast.enabled
+    assert isinstance(static.parent, PublicTurnPlannerPolicy)
+    assert static.parent is not forecast.parent
+
+
 def test_one_board_two_arm_smoke_writes_fresh_validated_artifacts(tmp_path, monkeypatch, capsys):
     _patch_runtime(monkeypatch)
     manifest_path = tmp_path / "smoke.json"

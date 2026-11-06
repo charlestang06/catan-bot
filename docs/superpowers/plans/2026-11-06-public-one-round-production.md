@@ -42,7 +42,7 @@
 
 ### Task 3: Experiment arm and TRAIN capture
 
-**Files:** Modify src/colonist_rl/experiment_cli.py and src/colonist_rl/paired_gameplay.py; create scripts/public_round_train_probe.py; extend tests/test_experiment_cli.py and create tests/test_public_round_probe.py.
+**Files:** Modify src/colonist_rl/experiment_cli.py and src/colonist_rl/paired_gameplay.py; create src/colonist_rl/public_round_probe.py and scripts/public_round_train_probe.py; extend tests/test_experiment_cli.py and tests/test_paired_gameplay.py; create tests/test_public_round_probe.py.
 
 **Interfaces:** arm kinds public_round_static and public_round_forecast; collector writes complete observation_to_dict public before views and manifest/source hashes. The existing _PlannedPolicyAdapter records wrapper diagnostics and candidate step after views.
 

@@ -119,7 +119,8 @@ class _PlannedPolicyAdapter:
             previous["next_selected_action"] = _action_record(action)
             self._awaiting_next_step[view.player_id] = previous
         if changed and diagnostics["status"] in (
-            "city_before_purchase", "public_option_trade_build", "public_option_pass"
+            "city_before_purchase", "public_option_trade_build", "public_option_pass",
+            "public_round_static_trade", "public_round_forecast_trade",
         ):
             if len(self.changed_details) < _CHANGED_DETAIL_LIMIT:
                 detail = {
