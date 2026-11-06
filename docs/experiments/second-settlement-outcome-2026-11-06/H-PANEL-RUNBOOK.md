@@ -15,7 +15,7 @@ All arms reset the same board seed and use persistent `HeuristicPolicy(board_see
 
 ## Blind pilot review
 
-After all 192 pilot games resolve, run `python -m tools.score_second_settlement_h_panel blind-packet` with the exact pilot packet/manifest SHA. This command reads only `run/public-roots/*.json` and writes `H-PILOT-BLIND.json`. It does not open `run/games`, `run/RESULT.json`, or terminal outcomes. Every changed learned second root appears once as an anonymized public board with options `A` and `B` in deterministic shuffled order. The packet omits board seed, arm identity and game outcome from each review case.
+After all 192 pilot games resolve, run `python -m tools.score_second_settlement_h_panel blind-packet` with the exact pilot packet/manifest SHA. This command reads only `run/public-roots/*.json` and writes `H-PILOT-BLIND.json`. It does not open `run/games`, `run/RESULT.json`, or terminal outcomes. Every changed learned second root appears once as an anonymized public board with options `A` and `B` in deterministic shuffled order. The packet omits board seed, arm identity, game outcome, raw index, and the candidate list whose first entry would reveal the raw arm. Each option refers to a legal action in the included public observation.
 
 Review every case using only that packet or a renderer consuming that packet. Write `H-PILOT-AUDIT.json` with the exact packet SHA and one review per case token:
 
