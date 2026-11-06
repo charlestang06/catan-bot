@@ -129,3 +129,112 @@ def test_public_beliefs_tighten_bank_endpoints_without_hidden_hands():
     state, _ = _project(view)
     lower, upper = public_bank_bounds(view, state)
     assert lower == upper == (10, 19, 19, 18, 17)
+
+
+def _bank_trade_view(*, opponent_count=0, points=1):
+    trade = Action(
+        "MARITIME_TRADE",
+        give=(4, 0, 0, 0, 0),
+        receive=(0, 0, 0, 0, 1),
+    )
+    return _view(
+        hand=(4, 0, 0, 1, 2),
+        opponent_count=opponent_count,
+        legal_actions=(Action("END_TURN"), trade),
+        points=points,
+    )
+
+
+class _EndParent:
+    def __init__(self):
+        from colonist_rl.public_turn_planner import TurnPlannerConfig
+
+        self.config = TurnPlannerConfig()
+        self.evaluator = None
+        self.gain_margin_micro = 250_000
+        self.calls = 0
+        self.last_plan = None
+
+    def plan(self, view):
+        from colonist_rl.public_turn_planner import SearchDiagnostics, TurnPlan
+
+        self.calls += 1
+        index = next(i for i, action in enumerate(view.legal_actions) if action.kind == "END_TURN")
+        self.last_plan = TurnPlan(
+            view.legal_actions[index],
+            index,
+            (),
+            17,
+            17,
+            74,
+            191,
+            "insufficient_gain",
+            "empty_beam",
+            search_diagnostics=SearchDiagnostics(root_attempts=2, future_attempts=72),
+        )
+        return self.last_plan
+
+    def propose(self, view):
+        return None
+
+
+def test_static_and_forecast_share_roots_but_forecast_selects_original_trade():
+    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+
+    view = _bank_trade_view()
+    static_parent, forecast_parent = _EndParent(), _EndParent()
+    static = PublicRoundOptionPolicy(static_parent, mode="static")
+    forecast = PublicRoundOptionPolicy(forecast_parent, mode="forecast")
+    static_plan, forecast_plan = static.plan(view), forecast.plan(view)
+    assert static_parent.calls == forecast_parent.calls == 1
+    assert static_plan.first_action is view.legal_actions[0]
+    assert forecast_plan.first_action is view.legal_actions[1]
+    assert forecast_plan.root_index == 1
+    assert forecast_plan.search_diagnostics is forecast_parent.last_plan.search_diagnostics
+    assert (forecast_plan.nodes, forecast_plan.geometry_visits) == (74, 191)
+    assert static.last_diagnostics["candidate_root_indices"] == [0, 1]
+    assert forecast.last_diagnostics["candidate_root_indices"] == [0, 1]
+    assert forecast.last_diagnostics["status"] == "public_round_forecast_trade"
+
+
+def test_forecast_abstains_when_public_bank_endpoints_disagree():
+    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+
+    view = _bank_trade_view(opponent_count=18)
+    parent = _EndParent()
+    policy = PublicRoundOptionPolicy(parent, mode="forecast")
+    plan = policy.plan(view)
+    assert plan is parent.last_plan
+    assert plan.first_action is view.legal_actions[0]
+    assert policy.last_diagnostics["status"] == "ambiguous_bank"
+
+
+def test_one_anticipatory_trade_per_turn_then_reset_next_turn():
+    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+
+    view = _bank_trade_view()
+    parent = _EndParent()
+    policy = PublicRoundOptionPolicy(parent, mode="forecast")
+    assert policy.plan(view).first_action is view.legal_actions[1]
+    assert policy.plan(view).first_action is view.legal_actions[0]
+    assert policy.last_diagnostics["status"] == "turn_guard"
+    next_turn = replace(view, context=replace(view.context, turn_number=6, version=9))
+    assert policy.plan(next_turn).first_action is next_turn.legal_actions[1]
+    assert parent.calls == 3
+
+
+def test_raw_planned_action_never_enters_bank_comparison():
+    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+
+    view = _bank_trade_view()
+    parent = _EndParent()
+    original = parent.plan
+
+    def planned(observation):
+        return replace(original(observation), reason="planned")
+
+    parent.plan = planned
+    policy = PublicRoundOptionPolicy(parent, mode="forecast")
+    plan = policy.plan(view)
+    assert plan is parent.last_plan or plan.reason == "planned"
+    assert policy.last_diagnostics["status"] == "ineligible_parent"

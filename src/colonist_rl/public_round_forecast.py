@@ -7,15 +7,34 @@ projected actions as certified future menus.
 from __future__ import annotations
 
 from collections import defaultdict
+from dataclasses import replace
 from functools import lru_cache
+from time import perf_counter_ns
 
+from .board import RulesConfig
 from .consequences import PUBLIC_BUILD_COSTS
-from .contracts import RESOURCES, Observation, ResourceVector
-from .public_turn_planner import ProjectedTurn, _PublicContract, _Shape
+from .contracts import RESOURCES, Action, Observation, ResourceVector, TradeOffer
+from .public_turn_planner import (
+    PlannedStep,
+    ProjectedTurn,
+    PublicTurnPlannerPolicy,
+    TurnPlan,
+    _context_supported,
+    _Geometry,
+    _GeometryCap,
+    _initial_projection,
+    _PublicContract,
+    _root_transition,
+    _score,
+    _Shape,
+    _Work,
+)
 
 DICE_WEIGHTS = (1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1)
 TOTAL_ROLL_WEIGHT = 36**4
 _POINT_KINDS = ("BUILD_CITY", "BUILD_SETTLEMENT")
+_OPTION_CREDIT_MICRO = 50_000_000
+_TRADE_MARGIN_MICRO = 10_000_000
 
 
 @lru_cache(maxsize=1024)
@@ -156,3 +175,200 @@ def public_bank_bounds(
         tuple(pair[0] for pair in bounds),
         tuple(pair[1] for pair in bounds),
     )
+
+
+class PublicRoundOptionPolicy:
+    """Opt-in original-root bank versus END comparison after raw END fallback."""
+
+    def __init__(
+        self,
+        parent: PublicTurnPlannerPolicy,
+        *,
+        mode: str,
+        enabled: bool = True,
+    ):
+        if mode not in ("static", "forecast"):
+            raise ValueError("mode must be static or forecast")
+        if type(enabled) is not bool:
+            raise ValueError("enabled must be a bool")
+        self.parent = parent
+        self.mode = mode
+        self.enabled = enabled
+        self._last_turn_key: tuple[int, int] | None = None
+        self._intervened_this_turn = False
+        self.last_diagnostics: dict = {}
+
+    def plan(self, view: Observation) -> TurnPlan:
+        parent_plan = self.parent.plan(view)
+        diagnostics = {
+            "enabled": self.enabled,
+            "mode": self.mode,
+            "status": "ineligible_parent",
+            "parent_reason": parent_plan.reason,
+            "parent_root_index": parent_plan.root_index,
+            "parent_kind": parent_plan.first_action.kind,
+            "candidate_root_indices": [],
+            "candidate_roots": [],
+            "selected_root_index": parent_plan.root_index,
+            "wrapper_geometry_visits": 0,
+            "wrapper_time_ns": 0,
+            "margin_micro": _TRADE_MARGIN_MICRO,
+            "option_credit_micro": _OPTION_CREDIT_MICRO,
+        }
+        self.last_diagnostics = diagnostics
+        turn_key = (view.player_id, view.context.turn_number)
+        if turn_key != self._last_turn_key:
+            self._last_turn_key = turn_key
+            self._intervened_this_turn = False
+
+        def abstain(status: str) -> TurnPlan:
+            diagnostics["status"] = status
+            return parent_plan
+
+        if not self.enabled:
+            return abstain("disabled")
+        if self.parent.evaluator is not None:
+            return abstain("evaluator_configured")
+        if (
+            parent_plan.reason != "insufficient_gain"
+            or parent_plan.first_action.kind != "END_TURN"
+            or parent_plan.search_stop not in ("empty_beam", "depth_limit")
+        ):
+            return abstain("ineligible_parent")
+        if (
+            type(parent_plan.root_index) is not int
+            or not 0 <= parent_plan.root_index < len(view.legal_actions)
+            or view.legal_actions[parent_plan.root_index] is not parent_plan.first_action
+        ):
+            return abstain("parent_root_mismatch")
+        if self._intervened_this_turn:
+            return abstain("turn_guard")
+        if not _context_supported(view):
+            return abstain("unsupported_context")
+        if view.rules != RulesConfig.standard():
+            return abstain("unsupported_rules")
+        if any(
+            port.ratio not in (2, 3, 4)
+            or port.resource not in (None, *RESOURCES)
+            for port in view.board.ports
+        ):
+            return abstain("public_contract_mismatch")
+        roots = [
+            (index, action)
+            for index, action in enumerate(view.legal_actions)
+            if action.kind in ("END_TURN", "MARITIME_TRADE")
+        ]
+        if sum(action.kind == "END_TURN" for _, action in roots) != 1:
+            return abstain("ambiguous_end")
+        if not any(action.kind == "MARITIME_TRADE" for _, action in roots):
+            return abstain("no_bank_trade")
+        if parent_plan.root_index != next(
+            index for index, action in roots if action.kind == "END_TURN"
+        ):
+            return abstain("parent_end_mismatch")
+        diagnostics["candidate_root_indices"] = [index for index, _ in roots]
+        start = perf_counter_ns()
+        work = _Work(self.parent.config)
+        try:
+            initial = _initial_projection(view)
+            base_lower, base_upper = public_bank_bounds(view, initial)
+            geometry = _Geometry(view, work)
+            initial_shape = geometry.describe(initial)
+            rows = []
+            for index, action in roots:
+                projected = _root_transition(view, initial, action, initial_shape)
+                if projected is None:
+                    return abstain("root_projection_mismatch")
+                shape = geometry.describe(projected)
+                static_score = _score(view, projected, shape)
+                delta = tuple(
+                    give - receive
+                    for give, receive in zip(action.give, action.receive)
+                )
+                lower = tuple(base_lower[i] + delta[i] for i in range(5))
+                upper = tuple(base_upper[i] + delta[i] for i in range(5))
+                if any(
+                    not 0 <= lower[i] <= upper[i] <= view.rules.bank_resources[i]
+                    or lower[i] < projected.bank_lower[i]
+                    or upper[i] > projected.bank_upper[i]
+                    for i in range(5)
+                ):
+                    return abstain("bank_projection_mismatch")
+                if self.mode == "forecast":
+                    low_mass = point_affordability_mass(view, projected, shape, lower)
+                    high_mass = point_affordability_mass(view, projected, shape, upper)
+                else:
+                    low_mass = high_mass = 0
+                rows.append({
+                    "index": index,
+                    "kind": action.kind,
+                    "static_score_micro": static_score,
+                    "low_mass": low_mass,
+                    "high_mass": high_mass,
+                    "low_score_micro": (
+                        static_score
+                        + _OPTION_CREDIT_MICRO * low_mass // TOTAL_ROLL_WEIGHT
+                    ),
+                    "high_score_micro": (
+                        static_score
+                        + _OPTION_CREDIT_MICRO * high_mass // TOTAL_ROLL_WEIGHT
+                    ),
+                })
+        except (_GeometryCap, _PublicContract, StopIteration):
+            return abstain("public_projection_error")
+        finally:
+            diagnostics["wrapper_geometry_visits"] = work.geometry_visits
+            diagnostics["wrapper_time_ns"] = perf_counter_ns() - start
+        diagnostics["candidate_roots"] = rows
+        end = next(row for row in rows if row["kind"] == "END_TURN")
+        trades = [row for row in rows if row["kind"] == "MARITIME_TRADE"]
+
+        def best(score_key: str) -> dict:
+            return max(trades, key=lambda row: (row[score_key], -row["index"]))
+
+        if self.mode == "static":
+            selected = best("static_score_micro")
+            if (
+                selected["static_score_micro"] - end["static_score_micro"]
+                < _TRADE_MARGIN_MICRO
+            ):
+                return abstain("insufficient_gain")
+            selected_score = selected["static_score_micro"]
+            before_score = end["static_score_micro"]
+        else:
+            low = best("low_score_micro")
+            high = best("high_score_micro")
+            if low["index"] != high["index"]:
+                return abstain("ambiguous_bank")
+            low_gain = low["low_score_micro"] - end["low_score_micro"]
+            high_gain = high["high_score_micro"] - end["high_score_micro"]
+            if (low_gain >= _TRADE_MARGIN_MICRO) != (
+                high_gain >= _TRADE_MARGIN_MICRO
+            ):
+                return abstain("ambiguous_bank")
+            if low_gain < _TRADE_MARGIN_MICRO:
+                return abstain("insufficient_gain")
+            selected = low
+            selected_score = low["low_score_micro"]
+            before_score = end["low_score_micro"]
+        action: Action = view.legal_actions[selected["index"]]
+        if action.kind != "MARITIME_TRADE":
+            return abstain("selected_kind_mismatch")
+        self._intervened_this_turn = True
+        status = f"public_round_{self.mode}_trade"
+        diagnostics.update(status=status, selected_root_index=selected["index"])
+        return replace(
+            parent_plan,
+            first_action=action,
+            root_index=selected["index"],
+            steps=(PlannedStep(action.kind, action.target, action.give, action.receive),),
+            score_before_micro=before_score,
+            score_after_micro=selected_score,
+            reason=status,
+        )
+
+    def act(self, view: Observation) -> Action:
+        return self.plan(view).first_action
+
+    def propose(self, view: Observation) -> TradeOffer | None:
+        return self.parent.propose(view)
