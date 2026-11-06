@@ -166,7 +166,12 @@ def _validate_manifest(raw, *, base):
             _keys(spec, ("kind",), label=f"arm {name}")
             arms[name] = {"kind": kind}
         elif kind in ("public_planner", "city_before_purchase", "public_option_purchase"):
-            _keys(spec, ("kind",), ("config", "gain_margin_micro"), label=f"arm {name}")
+            optional = ("config", "gain_margin_micro")
+            if kind == "public_option_purchase":
+                optional += ("preserve_buy_build",)
+            _keys(spec, ("kind",), optional, label=f"arm {name}")
+            if "preserve_buy_build" in spec and type(spec["preserve_buy_build"]) is not bool:
+                raise ValueError(f"arm {name} preserve_buy_build must be a boolean")
             config_input = spec.get("config", {})
             if type(config_input) is not dict:
                 raise ValueError(f"arm {name} config must be an object")
@@ -182,6 +187,8 @@ def _validate_manifest(raw, *, base):
                 "config": asdict(config),
                 "gain_margin_micro": planner.gain_margin_micro,
             }
+            if "preserve_buy_build" in spec:
+                arms[name]["preserve_buy_build"] = spec["preserve_buy_build"]
         else:
             _keys(spec, ("kind", "checkpoint", "checkpoint_sha256"), label=f"arm {name}")
             if type(spec["checkpoint"]) is not str or not spec["checkpoint"]:
@@ -260,13 +267,17 @@ def _factories(validated):
         else:
             config = TurnPlannerConfig(**spec["config"])
             gain = spec["gain_margin_micro"]
+            preserve_buy_build = spec.get("preserve_buy_build", False)
 
-            def make(kind=kind, config=config, gain=gain):
+            def make(kind=kind, config=config, gain=gain,
+                     preserve_buy_build=preserve_buy_build):
                 parent = PublicTurnPlannerPolicy(config, gain_margin_micro=gain)
                 if kind == "city_before_purchase":
                     return CityBeforePurchasePolicy(parent, enabled=True)
                 if kind == "public_option_purchase":
-                    return PublicOptionPurchasePolicy(parent, enabled=True)
+                    return PublicOptionPurchasePolicy(
+                        parent, enabled=True, preserve_buy_build=preserve_buy_build
+                    )
                 return parent
 
             result[name] = make

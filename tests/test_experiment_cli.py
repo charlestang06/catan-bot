@@ -171,6 +171,42 @@ def test_full_candidate_observation_is_public_and_only_on_selected_arm():
     assert normalized_action in full["before_observation"]["observation"]["legal_actions"]
 
 
+def test_public_option_guard_flag_is_pinned_and_constructed_only_for_option(tmp_path):
+    manifest = _manifest()
+    manifest["arms"]["option"] = {
+        "kind": "public_option_purchase", "preserve_buy_build": True,
+    }
+    validated, checkpoints = cli._validate_manifest(manifest, base=tmp_path)
+    assert checkpoints == {}
+    assert validated["arms"]["option"]["preserve_buy_build"] is True
+    policy = cli._factories(validated)["option"]()
+    assert policy.enabled is True and policy.preserve_buy_build is True
+
+    manifest["arms"]["option"]["preserve_buy_build"] = False
+    validated, _ = cli._validate_manifest(manifest, base=tmp_path)
+    assert validated["arms"]["option"]["preserve_buy_build"] is False
+    assert cli._factories(validated)["option"]().preserve_buy_build is False
+
+
+@pytest.mark.parametrize("kind", ("public_planner", "city_before_purchase"))
+def test_buy_guard_flag_is_rejected_for_non_option_arms(tmp_path, kind):
+    manifest = _manifest()
+    manifest["arms"]["raw"]["kind"] = kind
+    manifest["arms"]["raw"]["preserve_buy_build"] = True
+    with pytest.raises(ValueError, match="unknown"):
+        cli._validate_manifest(manifest, base=tmp_path)
+
+
+@pytest.mark.parametrize("bad", (0, 1, None, "true", [], {}))
+def test_buy_guard_flag_requires_a_boolean_before_play(tmp_path, bad):
+    manifest = _manifest()
+    manifest["arms"]["option"] = {
+        "kind": "public_option_purchase", "preserve_buy_build": bad,
+    }
+    with pytest.raises(ValueError, match="preserve_buy_build must be a boolean"):
+        cli._validate_manifest(manifest, base=tmp_path)
+
+
 def test_one_board_two_arm_smoke_writes_fresh_validated_artifacts(tmp_path, monkeypatch, capsys):
     _patch_runtime(monkeypatch)
     manifest_path = tmp_path / "smoke.json"
