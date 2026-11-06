@@ -414,6 +414,8 @@ def freeze(output: Path, clearance_dir: Path, feasibility_readout: Path) -> str:
 
 def run(output: Path, clearance_dir: Path, feasibility_readout: Path, manifest_sha256: str) -> dict:
     """Launch exactly two board-partitioned workers and seal one complete role."""
+    started = time.monotonic()
+    deadline = started + DEADLINE_SECONDS
     _check_clearance(clearance_dir)
     _check_feasibility_gate(feasibility_readout)
     commit, tree, files = checkout_identity()
@@ -432,12 +434,12 @@ def run(output: Path, clearance_dir: Path, feasibility_readout: Path, manifest_s
         raise ValueError("TRAIN_FIT role omitted or duplicated a scheduled root")
     if checkout_identity() != (commit, tree, files):
         raise ValueError("TRAIN_FIT source changed before first continuation")
+    if time.monotonic() >= deadline:
+        raise TimeoutError("TRAIN_FIT global deadline expired during packet verification")
     run_dir = output / "run"
     run_dir.mkdir(parents=True, exist_ok=False)
     (run_dir / "games").mkdir()
     (run_dir / "workers").mkdir()
-    started = time.monotonic()
-    deadline = started + DEADLINE_SECONDS
     intent_sha = write_exclusive_json(
         run_dir / "RUN-INTENT.json",
         {
