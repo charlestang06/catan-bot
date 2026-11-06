@@ -20,7 +20,7 @@ from .paired_gameplay import _PlannedPolicyAdapter
 from .public_round_forecast import PublicRoundOptionPolicy
 from .public_turn_planner import PublicTurnPlannerPolicy
 
-TRAIN_SEEDS = tuple(range(138360000, 138360008))
+TRAIN_SEEDS = tuple(range(138380000, 138380008))
 _MAX_GAME_STEPS = 20_000
 _WALL_SECONDS = 1_800
 
@@ -177,11 +177,11 @@ def collect_train_probe(output_dir: Path) -> dict:
     root.mkdir(parents=True, exist_ok=False)
     source_before = _source_tree_sha256()
     protocol_path = Path(__file__).resolve().parents[2] / "docs" / (
-        "public-one-round-throughput-v2-protocol-2026-11-06.md"
+        "public-one-round-resourcewise-v3-protocol-2026-11-06.md"
     )
     manifest = {
-        "role": "train_probe_v2",
-        "calculation": "batched_exact_ordered_11pow4_v2",
+        "role": "train_probe_v3",
+        "calculation": "resourcewise_exact_ordered_11pow4_v3",
         "board_seeds": list(TRAIN_SEEDS),
         "focal_seats": [0, 1, 2, 3],
         "focal_policy": "raw_public_planner",
@@ -254,7 +254,7 @@ def collect_train_probe(output_dir: Path) -> dict:
         and len(game_rows) == 4 * len(TRAIN_SEEDS)
     )
     summary = {
-        "role": "train_probe_v2",
+        "role": "train_probe_v3",
         "board_reports": board_reports,
         "all_games_resolved": all_resolved,
         "source_before_sha256": source_before,
