@@ -200,6 +200,7 @@ def run_verified_cases(
     role: str,
     manifest_sha256: str,
     deadline_seconds: float,
+    choices_sha256: str | None = None,
 ) -> dict:
     """Write each complete game exactly once, or preserve a partial failure."""
     if (
@@ -210,6 +211,11 @@ def run_verified_cases(
         or deadline_seconds <= 0
     ):
         raise ValueError("invalid frozen role run identity or deadline")
+    if role == "LABEL_VALIDATION":
+        if choices_sha256 is None or _DIGEST.fullmatch(choices_sha256) is None:
+            raise ValueError("LABEL_VALIDATION requires sealed public choices SHA-256")
+    elif choices_sha256 is not None:
+        raise ValueError("sealed public choices apply only to LABEL_VALIDATION")
     if len({(root.board_seed, root.focal_seat) for root, _ in cases}) != len(cases):
         raise ValueError("duplicate opening case in verified role")
     for root, receipt in cases:
@@ -225,18 +231,18 @@ def run_verified_cases(
     started = time.monotonic()
     deadline = started + deadline_seconds
     planned = sum(len(root.candidate_indices) * _ROLE_WORLDS[role] for root, _ in cases)
-    write_exclusive_json(
-        output / "RUN-INTENT.json",
-        {
-            "format": "second-settlement-run-intent/1",
-            "role": role,
-            "manifest_sha256": manifest_sha256,
-            "deadline_seconds": deadline_seconds,
-            "planned_games": planned,
-            "case_count": len(cases),
-            "worker_count": 1,
-        },
-    )
+    intent = {
+        "format": "second-settlement-run-intent/1",
+        "role": role,
+        "manifest_sha256": manifest_sha256,
+        "deadline_seconds": deadline_seconds,
+        "planned_games": planned,
+        "case_count": len(cases),
+        "worker_count": 1,
+    }
+    if choices_sha256 is not None:
+        intent["choices_sha256"] = choices_sha256
+    write_exclusive_json(output / "RUN-INTENT.json", intent)
     refs: list[dict] = []
     current = None
     try:
