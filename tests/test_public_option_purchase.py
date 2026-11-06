@@ -1,11 +1,15 @@
 """Public option comparator contracts; pure fixtures only, never game outcomes."""
 
 import importlib.util
+import json
 from copy import deepcopy
 from dataclasses import replace
+from hashlib import sha256
+from pathlib import Path
 
 import pytest
 
+from colonist_rl.adapters.observation_io import view_from_dict
 from colonist_rl.board import BoardSpec, RulesConfig
 from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
 from colonist_rl.public_turn_planner import PlannedStep, TurnPlan, TurnPlannerConfig
@@ -46,6 +50,15 @@ def view(*, vp=4, hand=(4, 0, 1, 2, 2), actions=None, settlements_left=0,
     )
 
 
+def archived_two_trade_city_before():
+    path = Path(__file__).parent / "fixtures/public_buy_two_trade_city_before.json"
+    payload = path.read_bytes()
+    assert sha256(payload).hexdigest() == (
+        "53c72cd843d537765158de26ba7f567a7a5b1e8b0bc05f54d92b6eda0cbbd125"
+    )
+    return view_from_dict(json.loads(payload))
+
+
 class Parent:
     def __init__(self, observation, *, config=None, **changes):
         self.config = config or TurnPlannerConfig()
@@ -83,6 +96,74 @@ def test_enabled_requires_a_real_boolean(value):
     observation = view()
     with pytest.raises(ValueError, match="bool"):
         implementation()(Parent(observation), enabled=value)
+
+
+@pytest.mark.parametrize("value", (0, 1, None, "yes", [], object()))
+def test_buy_continuation_flag_requires_a_real_boolean(value):
+    observation = view()
+    with pytest.raises(ValueError, match="bool"):
+        implementation()(Parent(observation), enabled=True, preserve_buy_build=value)
+
+
+def test_archived_buy_two_trades_city_route_preserves_original_buy():
+    observation = archived_two_trade_city_before()
+    original = deepcopy(observation)
+    assert observation.hand == (4, 0, 5, 1, 5)
+    parent = Parent(observation)
+    old = implementation()(parent, enabled=True).plan(observation)
+    assert old.reason == "public_option_trade_build"
+    assert old.steps[-1] == PlannedStep("BUILD_CITY", 15)
+    guarded = implementation()(parent, enabled=True, preserve_buy_build=True)
+    plan = guarded.plan(observation)
+    assert plan is parent.result
+    assert plan.first_action is observation.legal_actions[0]
+    assert guarded.last_diagnostics["status"] == "buy_continuation_same_build"
+    assert guarded.last_diagnostics["buy_continuation_trade_count"] == 2
+    assert guarded.last_diagnostics["selected_build_kind"] == "BUILD_CITY"
+    assert guarded.last_diagnostics["selected_build_target"] == 15
+    assert observation == original
+
+
+def test_explicitly_disabled_guard_keeps_old_trade_decision():
+    observation = archived_two_trade_city_before()
+    parent = Parent(observation)
+    old = implementation()(parent, enabled=True).plan(observation)
+    disabled = implementation()(parent, enabled=True, preserve_buy_build=False).plan(observation)
+    assert disabled.first_action is old.first_action
+    assert disabled.steps == old.steps
+    assert disabled.reason == old.reason
+
+
+def test_guard_still_trades_when_buy_cannot_fund_the_proposed_city():
+    observation = view(vp=8)
+    parent = Parent(observation)
+    policy = implementation()(parent, enabled=True, preserve_buy_build=True)
+    plan = policy.plan(observation)
+    assert plan.first_action is observation.legal_actions[1]
+    assert plan.reason == "public_option_trade_build"
+    assert policy.last_diagnostics["buy_continuation_trade_count"] is None
+
+
+def test_guard_still_passes_when_buy_leaves_no_point_route():
+    actions = (Action("BUY_DEVELOPMENT_CARD"), Action("END_TURN"))
+    observation = view(vp=8, hand=(0, 0, 1, 1, 3), actions=actions)
+    parent = Parent(observation)
+    policy = implementation()(parent, enabled=True, preserve_buy_build=True)
+    plan = policy.plan(observation)
+    assert plan.first_action is actions[1]
+    assert plan.reason == "public_option_pass"
+    assert policy.last_diagnostics["buy_continuation_trade_count"] is None
+
+
+def test_incomplete_guard_scan_preserves_buy_instead_of_publishing_negative():
+    observation = archived_two_trade_city_before()
+    parent = Parent(observation, config=TurnPlannerConfig(max_nodes=19))
+    old = implementation()(parent, enabled=True).plan(observation)
+    assert old.reason == "public_option_trade_build"
+    guarded = implementation()(parent, enabled=True, preserve_buy_build=True)
+    plan = guarded.plan(observation)
+    assert plan is parent.result
+    assert guarded.last_diagnostics["status"] == "buy_continuation_incomplete"
 
 
 def test_early_buy_preserved_in_a_city_funding_menu_by_card_option_credit():

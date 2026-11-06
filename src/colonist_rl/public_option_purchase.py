@@ -17,7 +17,9 @@ from .public_turn_planner import (
     PublicTurnPlannerPolicy,
     TurnPlan,
     TurnPlannerConfig,
+    _candidates,
     _context_supported,
+    _future_certainly_invalid,
     _Geometry,
     _GeometryCap,
     _initial_projection,
@@ -36,6 +38,63 @@ _CARD_OPTION_MICRO = dict(zip(
 ))
 _PRESERVED_RESOURCE_MICRO = 35_000_000
 _POINT_BUILDS = ("BUILD_CITY", "BUILD_SETTLEMENT")
+
+
+class _BuyRouteIncomplete(Exception):
+    """A capped search cannot establish that BUY lacks a point-build route."""
+
+
+def _buy_point_route(view, after_buy, shape, work, desired=None):
+    """Return a validated point build after at most two public bank trades."""
+    if desired is None:
+        builds = tuple(
+            PlannedStep(kind, target)
+            for kind, targets, pieces in (
+                ("BUILD_CITY", shape.cities, after_buy.cities_left),
+                ("BUILD_SETTLEMENT", shape.sites, after_buy.settlements_left),
+            )
+            if pieces > 0
+            for target in sorted(targets)
+        )
+    else:
+        builds = (desired,)
+    trades = tuple(
+        step for step in _candidates(view, after_buy, shape)
+        if step.kind == "MARITIME_TRADE"
+    )
+    frontier = (after_buy,)
+    seen = {(after_buy.hand, after_buy.bank_lower, after_buy.bank_upper)}
+    for depth in range(3):
+        for state in frontier:
+            for build in builds:
+                if _future_certainly_invalid(state, build):
+                    continue
+                if work.nodes >= work.config.max_nodes:
+                    raise _BuyRouteIncomplete
+                work.nodes += 1
+                if _transition(view, state, build, shape) is not None:
+                    return depth, build
+        if depth == 2:
+            break
+        next_frontier = []
+        for state in frontier:
+            for trade in trades:
+                if _future_certainly_invalid(state, trade):
+                    continue
+                if work.nodes >= work.config.max_nodes:
+                    raise _BuyRouteIncomplete
+                work.nodes += 1
+                successor = _transition(view, state, trade, shape)
+                if successor is None:
+                    continue
+                key = (successor.hand, successor.bank_lower, successor.bank_upper)
+                if key not in seen:
+                    seen.add(key)
+                    next_frontier.append(successor)
+        frontier = tuple(next_frontier)
+        if not frontier:
+            break
+    return None
 
 
 def _card_option_credit(view: Observation) -> int:
@@ -121,9 +180,10 @@ def _current_winning_root_valid(view: Observation, action: Action) -> bool:
 class PublicOptionPurchasePolicy:
     """Retain the raw parent except at its ordinary BUY fallback."""
 
-    def __init__(self, parent: PublicTurnPlannerPolicy, *, enabled: bool = False):
-        if type(enabled) is not bool:
-            raise ValueError("enabled must be a bool")
+    def __init__(self, parent: PublicTurnPlannerPolicy, *, enabled: bool = False,
+                 preserve_buy_build: bool = False):
+        if type(enabled) is not bool or type(preserve_buy_build) is not bool:
+            raise ValueError("enabled and preserve_buy_build must be bool")
         TurnPlannerConfig(
             max_depth=parent.config.max_depth,
             max_nodes=parent.config.max_nodes,
@@ -134,11 +194,13 @@ class PublicOptionPurchasePolicy:
         _validate_gain_margin(parent.gain_margin_micro)
         self.parent = parent
         self.enabled = enabled
+        self.preserve_buy_build = preserve_buy_build
         self.last_diagnostics: dict = self._diagnostics()
 
     def _diagnostics(self) -> dict:
         return {
             "enabled": self.enabled,
+            "preserve_buy_build": self.preserve_buy_build,
             "status": "not_called",
             "parent_reason": None,
             "parent_root_index": None,
@@ -159,6 +221,9 @@ class PublicOptionPurchasePolicy:
             "selected_build_kind": None,
             "selected_build_target": None,
             "residual_hand": None,
+            "buy_continuation_trade_count": None,
+            "buy_continuation_build_kind": None,
+            "buy_continuation_build_target": None,
         }
 
     def plan(self, view: Observation) -> TurnPlan:
@@ -326,6 +391,21 @@ class PublicOptionPurchasePolicy:
                 _, root_index, action, trade_step, build_step, score, completed, winning = best
                 diagnostics["score_trade_build_micro"] = score
                 if winning or score > max(buy_score, pass_score) + self.parent.gain_margin_micro:
+                    if self.preserve_buy_build:
+                        route = _buy_point_route(
+                            view, after_buy, buy_shape, work, desired=build_step
+                        )
+                        if route is not None:
+                            count, reached = route
+                            diagnostics.update(
+                                selected_root_index=buy_index,
+                                selected_build_kind=build_step.kind,
+                                selected_build_target=build_step.target,
+                                buy_continuation_trade_count=count,
+                                buy_continuation_build_kind=reached.kind,
+                                buy_continuation_build_target=reached.target,
+                            )
+                            return reject("buy_continuation_same_build")
                     diagnostics.update(
                         status="public_option_trade_build", selected_root_index=root_index,
                         selected_build_kind=build_step.kind,
@@ -338,6 +418,17 @@ class PublicOptionPurchasePolicy:
                         "public_option_trade_build", "one_trade_build_complete",
                     )
             if pass_score > buy_score + self.parent.gain_margin_micro:
+                if self.preserve_buy_build:
+                    route = _buy_point_route(view, after_buy, buy_shape, work)
+                    if route is not None:
+                        count, reached = route
+                        diagnostics.update(
+                            selected_root_index=buy_index,
+                            buy_continuation_trade_count=count,
+                            buy_continuation_build_kind=reached.kind,
+                            buy_continuation_build_target=reached.target,
+                        )
+                        return reject("buy_continuation_point_before_pass")
                 diagnostics.update(status="public_option_pass", selected_root_index=pass_index)
                 return TurnPlan(
                     pass_action, pass_index, (PlannedStep("END_TURN"),), before,
@@ -345,6 +436,8 @@ class PublicOptionPurchasePolicy:
                     "public_option_pass", "pass_complete",
                 )
             return reject("buy_preferred")
+        except _BuyRouteIncomplete:
+            return reject("buy_continuation_incomplete")
         except _GeometryCap:
             return reject("geometry_limit")
         except _PublicContract:
