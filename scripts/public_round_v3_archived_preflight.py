@@ -145,7 +145,9 @@ def _replay(
         if not check:
             continue
         problems = []
-        if raw is None or asdict(raw.first_action) != record["selected_action"]:
+        if raw is None or json.dumps(asdict(raw.first_action), sort_keys=True) != json.dumps(
+            record["selected_action"], sort_keys=True
+        ):
             problems.append("raw_replay")
         if asdict(old) != asdict(new):
             problems.append("plan")
