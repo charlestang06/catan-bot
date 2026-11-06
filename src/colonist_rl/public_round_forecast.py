@@ -7,9 +7,12 @@ projected actions as certified future menus.
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Sequence
 from dataclasses import replace
 from functools import lru_cache
 from time import perf_counter_ns
+
+import numpy as np
 
 from .board import RulesConfig
 from .consequences import PUBLIC_BUILD_COSTS
@@ -35,6 +38,7 @@ TOTAL_ROLL_WEIGHT = 36**4
 _POINT_KINDS = ("BUILD_CITY", "BUILD_SETTLEMENT")
 _OPTION_CREDIT_MICRO = 50_000_000
 _TRADE_MARGIN_MICRO = 10_000_000
+_SCENARIO_BATCH_SIZE = 16
 
 
 @lru_cache(maxsize=1024)
@@ -275,6 +279,7 @@ class PublicRoundOptionPolicy:
             geometry = _Geometry(view, work)
             initial_shape = geometry.describe(initial)
             rows = []
+            scenarios = []
             for index, action in roots:
                 projected = _root_transition(view, initial, action, initial_shape)
                 if projected is None:
@@ -295,14 +300,21 @@ class PublicRoundOptionPolicy:
                 ):
                     return abstain("bank_projection_mismatch")
                 if self.mode == "forecast":
-                    low_mass = point_affordability_mass(view, projected, shape, lower)
-                    high_mass = point_affordability_mass(view, projected, shape, upper)
-                else:
-                    low_mass = high_mass = 0
+                    scenarios.extend(((projected, shape, lower), (projected, shape, upper)))
                 rows.append({
                     "index": index,
                     "kind": action.kind,
                     "static_score_micro": static_score,
+                })
+            masses = (
+                batch_point_affordability_masses(view, scenarios)
+                if self.mode == "forecast"
+                else (0,) * (2 * len(rows))
+            )
+            for position, row in enumerate(rows):
+                low_mass, high_mass = masses[2 * position : 2 * position + 2]
+                static_score = row["static_score_micro"]
+                row.update({
                     "low_mass": low_mass,
                     "high_mass": high_mass,
                     "low_score_micro": (
@@ -372,3 +384,109 @@ class PublicRoundOptionPolicy:
 
     def propose(self, view: Observation) -> TradeOffer | None:
         return self.parent.propose(view)
+
+
+@lru_cache(maxsize=1)
+def _ordered_roll_sequences() -> tuple[np.ndarray, np.ndarray]:
+    """All 11^4 ordered dice totals and exact independent 2d6 weight products."""
+    sequences = np.indices((11, 11, 11, 11), dtype=np.int8).reshape(4, -1)
+    weights = np.prod(
+        np.asarray(DICE_WEIGHTS, dtype=np.int64)[sequences],
+        axis=0,
+        dtype=np.int64,
+    )
+    sequences.flags.writeable = False
+    weights.flags.writeable = False
+    return sequences, weights
+
+
+def batch_point_affordability_masses(
+    view: Observation,
+    scenarios: Sequence[tuple[ProjectedTurn, _Shape, ResourceVector]],
+) -> tuple[int, ...]:
+    """Exact scalar-equivalent masses for public fixed-board endpoint scenarios.
+
+    Root states may have different hands/bank endpoints and point-piece stock;
+    their fixed public buildings must agree. At most 16 scenarios are held in
+    each vectorized temporary array.
+    """
+    if not scenarios:
+        return ()
+    buildings = scenarios[0][0].buildings
+    if any(state.buildings != buildings for state, _, _ in scenarios):
+        raise ValueError("batch scenarios must share fixed public buildings")
+    if any(
+        len(bank) != 5 or any(type(count) is not int or count < 0 for count in bank)
+        for _, _, bank in scenarios
+    ):
+        raise ValueError("bank endpoints must be five nonnegative counts")
+    if any(
+        any(count > 32_767 for count in (*state.hand, *bank))
+        for state, _, bank in scenarios
+    ):
+        raise ValueError("scenario counts exceed integer batch range")
+
+    rolls, weights = _ordered_roll_sequences()
+    roll_count = len(weights)
+    demands = np.asarray(
+        _public_roll_demands(view.board, buildings, view.robber_tile, view.player_id),
+        dtype=np.int16,
+    )
+    total_by_roll = tuple(demands[rolls[t], 0, :] for t in range(4))
+    own_by_roll = tuple(demands[rolls[t], 1, :] for t in range(4))
+    city_cost = np.asarray(PUBLIC_BUILD_COSTS["BUILD_CITY"], dtype=np.int16)
+    settlement_cost = np.asarray(PUBLIC_BUILD_COSTS["BUILD_SETTLEMENT"], dtype=np.int16)
+    result: list[int] = []
+
+    for start in range(0, len(scenarios), _SCENARIO_BATCH_SIZE):
+        chunk = scenarios[start : start + _SCENARIO_BATCH_SIZE]
+        city_enabled = np.asarray(
+            [
+                state.cities_left > 0 and bool(shape.cities)
+                for state, shape, _ in chunk
+            ],
+            dtype=np.bool_,
+        )
+        settlement_enabled = np.asarray(
+            [
+                state.settlements_left > 0 and bool(shape.sites)
+                for state, shape, _ in chunk
+            ],
+            dtype=np.bool_,
+        )
+        caps = np.asarray(
+            [
+                tuple(
+                    max(
+                        city_cost[i] if city_enabled[j] else 0,
+                        settlement_cost[i] if settlement_enabled[j] else 0,
+                    )
+                    for i in range(5)
+                )
+                for j in range(len(chunk))
+            ],
+            dtype=np.int16,
+        )
+        initial_hand = np.asarray([state.hand for state, _, _ in chunk], dtype=np.int16)
+        initial_bank = np.asarray([bank for _, _, bank in chunk], dtype=np.int16)
+        held = np.broadcast_to(
+            np.minimum(initial_hand, caps)[:, None, :],
+            (len(chunk), roll_count, 5),
+        ).copy()
+        stock = np.broadcast_to(
+            initial_bank[:, None, :], (len(chunk), roll_count, 5)
+        ).copy()
+        for t in range(4):
+            demand = total_by_roll[t][None, :, :]
+            own = own_by_roll[t][None, :, :]
+            paid = stock >= demand
+            stock -= np.where(paid, demand, 0)
+            held += np.where(paid, own, 0)
+            np.minimum(held, caps[:, None, :], out=held)
+        affordable = (
+            np.all(held >= city_cost, axis=2) & city_enabled[:, None]
+        ) | (
+            np.all(held >= settlement_cost, axis=2) & settlement_enabled[:, None]
+        )
+        result.extend(int(value) for value in affordable.astype(np.int64) @ weights)
+    return tuple(result)

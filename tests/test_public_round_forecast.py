@@ -10,6 +10,7 @@ from colonist_rl.contracts import (
     Observation,
     PublicPlayer,
     ResourceBelief,
+    Road,
 )
 from colonist_rl.public_turn_planner import (
     TurnPlannerConfig,
@@ -31,6 +32,7 @@ def _view(
     beliefs=(),
     legal_actions=None,
     points=1,
+    roads=(),
 ):
     if board is None:
         board = BoardSpec.from_hexes(((0, 0),), ("WHEAT",), (6,))
@@ -51,7 +53,7 @@ def _view(
         hand,
         (0, 0, 0, 0, 0),
         (Building(own_vertex, 0), *extra_buildings),
-        (),
+        roads,
         robber_tile,
         legal_actions,
         beliefs=beliefs,
@@ -131,6 +133,89 @@ def test_public_beliefs_tighten_bank_endpoints_without_hidden_hands():
     assert lower == upper == (10, 19, 19, 18, 17)
 
 
+def test_batched_mass_matches_scalar_across_correlated_production_and_bank_shortage():
+    from colonist_rl.public_round_forecast import (
+        batch_point_affordability_masses,
+        point_affordability_mass,
+    )
+
+    board = BoardSpec.from_hexes(
+        ((0, 0), (1, 0), (0, 1)),
+        ("WHEAT", "ORE", "SHEEP"),
+        (6, 6, 8),
+    )
+    shared = min(set(board.tile_vertices[0]) & set(board.tile_vertices[1]))
+    view = _view(
+        board=board,
+        own_vertex=shared,
+        hand=(0, 0, 0, 1, 2),
+        extra_buildings=(Building(2, 1),),
+    )
+    state, shape = _project(view)
+    banks = (
+        (19, 19, 19, 0, 0),
+        (19, 19, 19, 1, 1),
+        (19, 19, 19, 2, 2),
+        (19, 19, 19, 19, 19),
+    )
+    scenarios = tuple((state, shape, bank) for bank in banks)
+    assert batch_point_affordability_masses(view, scenarios) == tuple(
+        point_affordability_mass(view, state, shape, bank) for bank in banks
+    )
+
+
+def test_batched_mass_matches_scalar_for_city_settlement_robber_and_no_goal():
+    from colonist_rl.public_round_forecast import (
+        batch_point_affordability_masses,
+        point_affordability_mass,
+    )
+
+    board = BoardSpec.from_hexes(
+        ((0, 0), (1, 0)), ("WHEAT", "DESERT"), (6, 0)
+    )
+    city = _view(board=board, robber_tile=1, hand=(0, 0, 0, 1, 3))
+    settlement = _view(
+        board=board,
+        robber_tile=1,
+        hand=(1, 1, 1, 0, 0),
+        roads=(Road(0, 0), Road(1, 0)),
+    )
+    no_goal = replace(
+        city,
+        players=(replace(city.players[0], cities_left=0, settlements_left=0), *city.players[1:]),
+    )
+    ready = replace(city, hand=(0, 0, 0, 2, 3),
+                    players=(replace(city.players[0], resource_count=5), *city.players[1:]))
+    views = (city, settlement, no_goal, ready, replace(city, robber_tile=0))
+    for observation in views:
+        state, shape = _project(observation)
+        scenarios = (
+            (state, shape, (19, 19, 19, 0, 0)),
+            (state, shape, (19, 19, 19, 19, 19)),
+        )
+        assert batch_point_affordability_masses(observation, scenarios) == tuple(
+            point_affordability_mass(observation, projected, projected_shape, bank)
+            for projected, projected_shape, bank in scenarios
+        )
+
+
+def test_batched_mass_chunks_more_than_sixteen_endpoint_scenarios():
+    from colonist_rl.public_round_forecast import (
+        batch_point_affordability_masses,
+        point_affordability_mass,
+    )
+
+    view = _view(hand=(0, 0, 0, 1, 3))
+    state, shape = _project(view)
+    scenarios = tuple(
+        (state, shape, (19, 19, 19, wheat, 19)) for wheat in range(20)
+    )
+    assert batch_point_affordability_masses(view, scenarios) == tuple(
+        point_affordability_mass(view, projected, projected_shape, bank)
+        for projected, projected_shape, bank in scenarios
+    )
+
+
 def _bank_trade_view(*, opponent_count=0, points=1):
     trade = Action(
         "MARITIME_TRADE",
@@ -195,6 +280,46 @@ def test_static_and_forecast_share_roots_but_forecast_selects_original_trade():
     assert static.last_diagnostics["candidate_root_indices"] == [0, 1]
     assert forecast.last_diagnostics["candidate_root_indices"] == [0, 1]
     assert forecast.last_diagnostics["status"] == "public_round_forecast_trade"
+
+
+def test_forecast_batches_all_endpoint_masses_once_with_scalar_exact_diagnostics(monkeypatch):
+    from colonist_rl import public_round_forecast as module
+    from colonist_rl.public_turn_planner import _root_transition
+
+    view = _bank_trade_view()
+    calls = []
+    original = module.batch_point_affordability_masses
+
+    def counted(observation, scenarios):
+        calls.append(scenarios)
+        return original(observation, scenarios)
+
+    monkeypatch.setattr(module, "batch_point_affordability_masses", counted)
+    parent = _EndParent()
+    policy = module.PublicRoundOptionPolicy(parent, mode="forecast")
+    plan = policy.plan(view)
+    assert parent.calls == 1
+    assert len(calls) == 1
+    assert len(calls[0]) == 2 * len(policy.last_diagnostics["candidate_roots"])
+    initial, shape = _project(view)
+    work = _Work(TurnPlannerConfig())
+    geometry = _Geometry(view, work)
+    for row in policy.last_diagnostics["candidate_roots"]:
+        action = view.legal_actions[row["index"]]
+        projected = _root_transition(view, initial, action, shape)
+        projected_shape = geometry.describe(projected)
+        bank_delta = tuple(give - receive for give, receive in zip(action.give, action.receive))
+        for endpoint, mass_key, score_key in (
+            (initial.bank_lower, "low_mass", "low_score_micro"),
+            (initial.bank_upper, "high_mass", "high_score_micro"),
+        ):
+            bank = tuple(endpoint[i] + bank_delta[i] for i in range(5))
+            mass = module.point_affordability_mass(view, projected, projected_shape, bank)
+            assert row[mass_key] == mass
+            assert row[score_key] == row["static_score_micro"] + (
+                50_000_000 * mass // module.TOTAL_ROLL_WEIGHT
+            )
+    assert plan.first_action is view.legal_actions[plan.root_index]
 
 
 def test_forecast_abstains_when_public_bank_endpoints_disagree():
