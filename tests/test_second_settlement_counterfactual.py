@@ -52,6 +52,34 @@ def test_paired_candidate_order_cannot_change_complete_game_outcomes():
     assert all(outcome.root_index in root.candidate_indices for outcome in ordered.values())
 
 
+def test_continuation_reuses_step_observation_without_a_third_public_rebuild(monkeypatch):
+    from colonist_rl.simulator import FourPlayerGame
+    from tools.second_settlement_counterfactual import (
+        capture_second_root,
+        run_candidate_world,
+        sample_root_world,
+        seed_pair,
+    )
+
+    root = capture_second_root(board_seed=7, focal_seat=3)
+    world_seed, chance_seed = seed_pair("TRAIN_FEASIBILITY", 7, 3, 0)
+    world = sample_root_world(root, slot=0, world_seed=world_seed, chance_seed=chance_seed)
+    original_observe = FourPlayerGame.observe
+    observations = 0
+
+    def count_real_observation(self, player_id=None):
+        nonlocal observations
+        observations += 1
+        return original_observe(self, player_id)
+
+    monkeypatch.setattr(FourPlayerGame, "observe", count_real_observation)
+    outcome = run_candidate_world(root, world, root.candidate_indices[0])
+    assert outcome.resolved and (outcome.winner, outcome.steps) == (1, 268)
+    # Each step already makes an internal legality observation and returns the
+    # next one. A third read repeats expensive public belief reconciliation.
+    assert observations <= 2 * outcome.steps + 1
+
+
 def test_world_and_chance_seeds_are_domain_separated_and_frozen():
     from tools.second_settlement_counterfactual import seed_pair
 

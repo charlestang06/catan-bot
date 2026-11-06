@@ -157,7 +157,7 @@ def run_candidate_world(
     while not (result.terminated or result.truncated):
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("opening continuation deadline expired")
-        view = game.observe()
+        view = result.observation
         selected = (
             raw.act(view)
             if view.player_id == root.focal_seat
