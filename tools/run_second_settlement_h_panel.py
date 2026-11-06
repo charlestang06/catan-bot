@@ -29,6 +29,8 @@ def checkout_identity() -> tuple[str, str, dict[str, str]]:
     for relative in (
         "tools/second_settlement_h_panel.py",
         "tools/run_second_settlement_h_panel.py",
+        "tools/second_settlement_h_readout.py",
+        "tools/score_second_settlement_h_panel.py",
         "tools/second_settlement_validation.py",
     ):
         files[relative] = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
@@ -45,7 +47,15 @@ def checkout_identity() -> tuple[str, str, dict[str, str]]:
     return commit, tree, files
 
 
-def check_prior_gate(role: str, path: Path, *, expected_sha256: str, model_sha256: str) -> dict:
+def check_prior_gate(
+    role: str,
+    path: Path,
+    *,
+    expected_sha256: str,
+    model_sha256: str,
+    fit_sha256: str,
+    label_sha256: str | None = None,
+) -> dict:
     """Refuse a panel whose exact prerequisite has not passed."""
     report = read_verified_json(path, expected_sha256)
     if role == "H_PILOT":
@@ -53,6 +63,7 @@ def check_prior_gate(role: str, path: Path, *, expected_sha256: str, model_sha25
             report.get("format") == "second-settlement-label-validation/1"
             and report.get("gate") == "OPEN_H_PILOT"
             and report.get("model_sha256") == model_sha256
+            and report.get("fit_readout_sha256") == fit_sha256
             and report.get("board_count") == 16
             and report.get("case_count") == 64
             and report.get("matched_games") == 2560
@@ -65,6 +76,9 @@ def check_prior_gate(role: str, path: Path, *, expected_sha256: str, model_sha25
             report.get("format") == "second-settlement-h-pilot/1"
             and report.get("gate") == "OPEN_H_CONFIRMATION"
             and report.get("model_sha256") == model_sha256
+            and report.get("fit_readout_sha256") == fit_sha256
+            and label_sha256 is not None
+            and report.get("prior_gate_sha256") == label_sha256
             and report.get("planned_games") == 192
             and report.get("completed_games") == 192
             and report.get("blind_audit_passed") is True
@@ -98,6 +112,7 @@ def _manifest(
     model_sha: str,
     fit_sha: str,
     prior_sha: str,
+    label_sha: str,
 ) -> dict:
     return {
         "format": "second-settlement-h-panel/1",
@@ -110,6 +125,7 @@ def _manifest(
         "model_sha256": model_sha,
         "fit_readout_sha256": fit_sha,
         "prior_gate_sha256": prior_sha,
+        "label_validation_readout_sha256": label_sha,
         "clearance_sha256": _CLEARANCE_SHA,
         "archive_manifest_sha256": _ARCHIVE_SHA,
         "schedule": [list(item) for item in panel_schedule(role)],
@@ -136,19 +152,36 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--fit-readout-sha256", required=True)
     parser.add_argument("--prior-readout", type=Path, required=True)
     parser.add_argument("--prior-sha256", required=True)
+    parser.add_argument("--label-readout", type=Path)
+    parser.add_argument("--label-sha256")
     parser.add_argument("--manifest-sha256", help="required for run mode")
     args = parser.parse_args(argv)
     output = _ignored_output(args.output)
     if args.mode == "run" and args.manifest_sha256 is None:
         parser.error("run requires the exact frozen manifest SHA-256")
+    if args.role == "H_CONFIRMATION" and (args.label_readout is None or args.label_sha256 is None):
+        parser.error("H confirmation requires the exact positive label-validation receipt")
+    if args.role == "H_PILOT" and (args.label_readout is not None or args.label_sha256 is not None):
+        parser.error("H pilot uses --prior-readout as its label-validation receipt")
     started = time.monotonic()
     _check_clearance(args.clearance_dir)
     model = _model_and_fit(args.model, args.model_sha256, args.fit_readout, args.fit_readout_sha256)
+    label_sha = args.prior_sha256 if args.role == "H_PILOT" else args.label_sha256
+    if args.role == "H_CONFIRMATION":
+        check_prior_gate(
+            "H_PILOT",
+            args.label_readout,
+            expected_sha256=label_sha,
+            model_sha256=args.model_sha256,
+            fit_sha256=args.fit_readout_sha256,
+        )
     check_prior_gate(
         args.role,
         args.prior_readout,
         expected_sha256=args.prior_sha256,
         model_sha256=args.model_sha256,
+        fit_sha256=args.fit_readout_sha256,
+        label_sha256=label_sha if args.role == "H_CONFIRMATION" else None,
     )
     commit, tree, files = checkout_identity()
     expected = _manifest(
@@ -159,6 +192,7 @@ def main(argv: list[str] | None = None) -> int:
         model_sha=args.model_sha256,
         fit_sha=args.fit_readout_sha256,
         prior_sha=args.prior_sha256,
+        label_sha=label_sha,
     )
     if args.mode == "freeze":
         if args.manifest_sha256 is not None:
