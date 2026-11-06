@@ -397,8 +397,6 @@ def _build_blind_packet(packet: Path, manifest_sha256: str) -> tuple[dict, dict[
                 "public_observation": raw["public_observation"],
                 "public_observation_sha256": raw["public_observation_sha256"],
                 "ordered_menu_sha256": raw["ordered_menu_sha256"],
-                "candidate_indices": raw["candidate_indices"],
-                "candidate_features": raw["candidate_features"],
                 "options": options,
             }
         )

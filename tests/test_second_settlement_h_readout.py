@@ -176,6 +176,13 @@ def test_blind_packet_uses_only_public_roots_and_review_catches_learned_error(
     assert len(blind["cases"]) == 1
     case = blind["cases"][0]
     assert not {"arm", "board_seed", "winner", "outcome"} & set(case)
+    assert set(case) == {
+        "case_token",
+        "public_observation",
+        "public_observation_sha256",
+        "ordered_menu_sha256",
+        "options",
+    }
     assert set(case["options"].values()) == {root.raw_index, alternative}
     learned_option = next(key for key, index in case["options"].items() if index == alternative)
     review_sha = write_exclusive_json(
