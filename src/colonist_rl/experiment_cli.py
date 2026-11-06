@@ -176,8 +176,8 @@ def _validate_manifest(raw, *, base):
                 "config": asdict(config),
                 "gain_margin_micro": planner.gain_margin_micro,
             }
-            if "preserve_buy_build" in spec:
-                arms[name]["preserve_buy_build"] = spec["preserve_buy_build"]
+            if kind == "public_option_purchase":
+                arms[name]["preserve_buy_build"] = spec.get("preserve_buy_build", False)
         else:
             _keys(spec, ("kind", "checkpoint", "checkpoint_sha256"), label=f"arm {name}")
             if type(spec["checkpoint"]) is not str or not spec["checkpoint"]:

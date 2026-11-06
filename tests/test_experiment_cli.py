@@ -111,10 +111,12 @@ def test_public_option_arm_validates_and_factory_wraps_fresh_raw_parent(tmp_path
         "kind": "public_option_purchase",
         "config": {**validated["arms"]["raw"]["config"], "max_nodes": 111},
         "gain_margin_micro": 375000,
+        "preserve_buy_build": False,
     }
     factories = cli._factories(validated)
     first, second = factories["option"](), factories["option"]()
     assert isinstance(first, PublicOptionPurchasePolicy) and first.enabled is True
+    assert first.preserve_buy_build is False
     assert isinstance(first.parent, PublicTurnPlannerPolicy)
     assert first.parent is not second.parent and first is not second
     assert first.parent.gain_margin_micro == 375000
