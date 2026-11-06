@@ -39,6 +39,7 @@ _POINT_KINDS = ("BUILD_CITY", "BUILD_SETTLEMENT")
 _OPTION_CREDIT_MICRO = 50_000_000
 _TRADE_MARGIN_MICRO = 10_000_000
 _SCENARIO_BATCH_SIZE = 16
+_MAX_STANDARD_ENDPOINT_SCENARIOS = 42
 
 
 @lru_cache(maxsize=1024)
@@ -490,3 +491,95 @@ def batch_point_affordability_masses(
         )
         result.extend(int(value) for value in affordable.astype(np.int64) @ weights)
     return tuple(result)
+
+
+def resourcewise_point_affordability_masses(
+    view: Observation,
+    scenarios: Sequence[tuple[ProjectedTurn, _Shape, ResourceVector]],
+) -> tuple[int, ...]:
+    """Exact four-roll masses, reusing each resource's public bank trajectory.
+
+    All resources see the same ordered dice sequence index. Their bank payout
+    histories can still be computed separately because shortage for a resource
+    depends only on its own stock and all-player demand for that resource.
+    """
+    if not scenarios:
+        return ()
+    if len(scenarios) > _MAX_STANDARD_ENDPOINT_SCENARIOS:
+        raise ValueError("more than 42 endpoint scenarios")
+    buildings = scenarios[0][0].buildings
+    if any(state.buildings != buildings for state, _, _ in scenarios):
+        raise ValueError("batch scenarios must share fixed public buildings")
+    if any(
+        len(bank) != 5 or any(type(count) is not int or count < 0 for count in bank)
+        for _, _, bank in scenarios
+    ):
+        raise ValueError("bank endpoints must be five nonnegative counts")
+    if any(
+        any(count > 32_767 for count in (*state.hand, *bank))
+        for state, _, bank in scenarios
+    ):
+        raise ValueError("scenario counts exceed integer batch range")
+
+    city_enabled = np.asarray(
+        [state.cities_left > 0 and bool(shape.cities) for state, shape, _ in scenarios],
+        dtype=np.bool_,
+    )
+    settlement_enabled = np.asarray(
+        [
+            state.settlements_left > 0 and bool(shape.sites)
+            for state, shape, _ in scenarios
+        ],
+        dtype=np.bool_,
+    )
+    if not (np.any(city_enabled) or np.any(settlement_enabled)):
+        return (0,) * len(scenarios)
+
+    rolls, weights = _ordered_roll_sequences()
+    roll_count = len(weights)
+    demands = np.asarray(
+        _public_roll_demands(view.board, buildings, view.robber_tile, view.player_id),
+        dtype=np.int16,
+    )
+    # The seventh total has zero public demand, so it changes neither stock
+    # nor hand. This is identical to the scalar model's explicit seven branch.
+    ordered_demands = demands[rolls]
+    initial_hand = np.asarray([state.hand for state, _, _ in scenarios], dtype=np.int16)
+    initial_bank = np.asarray([bank for _, _, bank in scenarios], dtype=np.int16)
+    city_cost = np.asarray(PUBLIC_BUILD_COSTS["BUILD_CITY"], dtype=np.int16)
+    settlement_cost = np.asarray(PUBLIC_BUILD_COSTS["BUILD_SETTLEMENT"], dtype=np.int16)
+    city_possible = np.broadcast_to(
+        city_enabled[:, None], (len(scenarios), roll_count)
+    ).copy()
+    settlement_possible = np.broadcast_to(
+        settlement_enabled[:, None], (len(scenarios), roll_count)
+    ).copy()
+
+    for resource in range(5):
+        unique_stock, scenario_stock_index = np.unique(
+            initial_bank[:, resource], return_inverse=True
+        )
+        stock = np.broadcast_to(
+            unique_stock[:, None], (len(unique_stock), roll_count)
+        ).copy()
+        own_production = np.zeros_like(stock)
+        for turn in range(4):
+            total_demand = ordered_demands[turn, :, 0, resource][None, :]
+            own_demand = ordered_demands[turn, :, 1, resource][None, :]
+            paid = stock >= total_demand
+            stock -= np.where(paid, total_demand, 0)
+            own_production += np.where(paid, own_demand, 0)
+
+        # Compare each scenario's required new production with the trajectory
+        # for its public initial stock. This avoids allocating a full stock
+        # trajectory for every endpoint while retaining aligned dice indices.
+        production = own_production[scenario_stock_index]
+        city_missing = np.maximum(city_cost[resource] - initial_hand[:, resource], 0)
+        settlement_missing = np.maximum(
+            settlement_cost[resource] - initial_hand[:, resource], 0
+        )
+        city_possible &= production >= city_missing[:, None]
+        settlement_possible &= production >= settlement_missing[:, None]
+
+    affordable = city_possible | settlement_possible
+    return tuple(int(value) for value in affordable.astype(np.int64) @ weights)

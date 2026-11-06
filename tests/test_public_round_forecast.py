@@ -216,6 +216,99 @@ def test_batched_mass_chunks_more_than_sixteen_endpoint_scenarios():
     )
 
 
+def test_resourcewise_mass_matches_both_exact_references_across_bank_and_hand_scenarios():
+    from colonist_rl.public_round_forecast import (
+        batch_point_affordability_masses,
+        point_affordability_mass,
+        resourcewise_point_affordability_masses,
+    )
+
+    board = BoardSpec.from_hexes(
+        ((0, 0), (1, 0), (0, 1)),
+        ("WHEAT", "ORE", "SHEEP"),
+        (6, 6, 8),
+    )
+    shared = min(set(board.tile_vertices[0]) & set(board.tile_vertices[1]))
+    view = _view(
+        board=board,
+        own_vertex=shared,
+        hand=(0, 0, 0, 1, 2),
+        extra_buildings=(Building(2, 1),),
+    )
+    state, shape = _project(view)
+    # Twenty endpoint scenarios cross the old 16-scenario chunk boundary. Vary
+    # public bank stock and candidate hand while keeping the public board fixed.
+    scenarios = tuple(
+        (
+            replace(state, hand=(0, 0, 0, 1 + i % 2, 2 + i % 2)),
+            shape,
+            (19, 19, 19, i, (3 * i) % 20),
+        )
+        for i in range(20)
+    )
+    scalar = tuple(
+        point_affordability_mass(view, projected, projected_shape, bank)
+        for projected, projected_shape, bank in scenarios
+    )
+    assert resourcewise_point_affordability_masses(view, scenarios) == scalar
+    assert batch_point_affordability_masses(view, scenarios) == scalar
+
+
+def test_resourcewise_mass_matches_scalar_for_robber_seven_ready_and_recipe_modes():
+    from colonist_rl.public_round_forecast import (
+        TOTAL_ROLL_WEIGHT,
+        batch_point_affordability_masses,
+        point_affordability_mass,
+        resourcewise_point_affordability_masses,
+    )
+
+    base = _view()
+    settlement = _view(
+        hand=(1, 1, 1, 0, 0),
+        roads=(Road(0, 0), Road(1, 0)),
+    )
+    no_goal = replace(
+        base,
+        players=(
+            replace(base.players[0], cities_left=0, settlements_left=0),
+            *base.players[1:],
+        ),
+    )
+    ready = replace(
+        base,
+        hand=(0, 0, 0, 2, 3),
+        players=(replace(base.players[0], resource_count=5), *base.players[1:]),
+    )
+    for view in (base, settlement, no_goal, ready, replace(base, robber_tile=0)):
+        state, shape = _project(view)
+        scenarios = tuple(
+            (state, shape, (19, 19, 19, wheat, ore))
+            for wheat, ore in ((0, 0), (1, 1), (2, 2), (19, 19))
+        )
+        scalar = tuple(
+            point_affordability_mass(view, projected, projected_shape, bank)
+            for projected, projected_shape, bank in scenarios
+        )
+        assert resourcewise_point_affordability_masses(view, scenarios) == scalar
+        assert batch_point_affordability_masses(view, scenarios) == scalar
+        if view is ready:
+            assert scalar == (TOTAL_ROLL_WEIGHT,) * len(scenarios)
+        if view is no_goal or view.robber_tile == 0:
+            assert scalar == (0,) * len(scenarios)
+
+
+def test_resourcewise_mass_rejects_unbounded_scenarios():
+    import pytest
+
+    from colonist_rl.public_round_forecast import resourcewise_point_affordability_masses
+
+    view = _view()
+    state, shape = _project(view)
+    scenarios = ((state, shape, (19, 19, 19, 19, 19)),) * 43
+    with pytest.raises(ValueError, match="42"):
+        resourcewise_point_affordability_masses(view, scenarios)
+
+
 def _bank_trade_view(*, opponent_count=0, points=1):
     trade = Action(
         "MARITIME_TRADE",
