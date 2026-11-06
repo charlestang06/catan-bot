@@ -206,10 +206,12 @@ def test_h_panel_launcher_requires_exact_positive_prior_gate(tmp_path):
     from tools.second_settlement_counterfactual import write_exclusive_json
 
     model_sha = "a" * 64
+    fit_sha = "c" * 64
     report = {
         "format": "second-settlement-label-validation/1",
         "gate": "OPEN_H_PILOT",
         "model_sha256": model_sha,
+        "fit_readout_sha256": fit_sha,
         "board_count": 16,
         "case_count": 64,
         "matched_games": 2560,
@@ -219,12 +221,161 @@ def test_h_panel_launcher_requires_exact_positive_prior_gate(tmp_path):
     }
     path = tmp_path / "LABEL-VALIDATION-READOUT.json"
     sha = write_exclusive_json(path, report)
-    check_prior_gate("H_PILOT", path, expected_sha256=sha, model_sha256=model_sha)
+    check_prior_gate(
+        "H_PILOT",
+        path,
+        expected_sha256=sha,
+        model_sha256=model_sha,
+        fit_sha256=fit_sha,
+    )
     with pytest.raises(ValueError, match="prior|gate|model"):
-        check_prior_gate("H_PILOT", path, expected_sha256=sha, model_sha256="b" * 64)
+        check_prior_gate(
+            "H_PILOT",
+            path,
+            expected_sha256=sha,
+            model_sha256="b" * 64,
+            fit_sha256=fit_sha,
+        )
+    with pytest.raises(ValueError, match="prior|gate|model|fit"):
+        check_prior_gate(
+            "H_PILOT",
+            path,
+            expected_sha256=sha,
+            model_sha256=model_sha,
+            fit_sha256="d" * 64,
+        )
     path.write_text(json.dumps(dict(report, gate="STOP_LABEL_VALIDATION")))
     with pytest.raises(ValueError, match="SHA-256"):
-        check_prior_gate("H_PILOT", path, expected_sha256=sha, model_sha256=model_sha)
+        check_prior_gate(
+            "H_PILOT",
+            path,
+            expected_sha256=sha,
+            model_sha256=model_sha,
+            fit_sha256=fit_sha,
+        )
+
+
+def test_h_confirmation_requires_same_fit_and_label_receipt_as_pilot(tmp_path):
+    import pytest
+
+    from tools.run_second_settlement_h_panel import check_prior_gate
+    from tools.second_settlement_counterfactual import write_exclusive_json
+
+    model_sha, fit_sha, label_sha = "a" * 64, "b" * 64, "c" * 64
+    report = {
+        "format": "second-settlement-h-pilot/1",
+        "gate": "OPEN_H_CONFIRMATION",
+        "model_sha256": model_sha,
+        "fit_readout_sha256": fit_sha,
+        "prior_gate_sha256": label_sha,
+        "planned_games": 192,
+        "completed_games": 192,
+        "blind_audit_passed": True,
+    }
+    path = tmp_path / "H-PILOT-READOUT.json"
+    sha = write_exclusive_json(path, report)
+    check_prior_gate(
+        "H_CONFIRMATION",
+        path,
+        expected_sha256=sha,
+        model_sha256=model_sha,
+        fit_sha256=fit_sha,
+        label_sha256=label_sha,
+    )
+    with pytest.raises(ValueError, match="prior|gate|label"):
+        check_prior_gate(
+            "H_CONFIRMATION",
+            path,
+            expected_sha256=sha,
+            model_sha256=model_sha,
+            fit_sha256=fit_sha,
+            label_sha256="d" * 64,
+        )
+    with pytest.raises(ValueError, match="prior|gate|fit"):
+        check_prior_gate(
+            "H_CONFIRMATION",
+            path,
+            expected_sha256=sha,
+            model_sha256=model_sha,
+            fit_sha256="e" * 64,
+            label_sha256=label_sha,
+        )
+
+
+def test_h_confirmation_freeze_binds_explicit_positive_label_receipt(tmp_path, monkeypatch):
+    import json
+
+    import pytest
+
+    from tools import run_second_settlement_h_panel as launcher
+    from tools.second_settlement_counterfactual import write_exclusive_json
+
+    model_sha, fit_sha = "a" * 64, "b" * 64
+    label = tmp_path / "LABEL-VALIDATION-READOUT.json"
+    label_sha = write_exclusive_json(
+        label,
+        {
+            "format": "second-settlement-label-validation/1",
+            "gate": "OPEN_H_PILOT",
+            "model_sha256": model_sha,
+            "fit_readout_sha256": fit_sha,
+            "board_count": 16,
+            "case_count": 64,
+            "matched_games": 2560,
+            "changed_roots": 8,
+            "changed_boards": 4,
+            "learned_minus_raw_net_wins": 8,
+        },
+    )
+    pilot = tmp_path / "H-PILOT-READOUT.json"
+    pilot_sha = write_exclusive_json(
+        pilot,
+        {
+            "format": "second-settlement-h-pilot/1",
+            "gate": "OPEN_H_CONFIRMATION",
+            "model_sha256": model_sha,
+            "fit_readout_sha256": fit_sha,
+            "prior_gate_sha256": label_sha,
+            "planned_games": 192,
+            "completed_games": 192,
+            "blind_audit_passed": True,
+        },
+    )
+    monkeypatch.setattr(launcher, "_ignored_output", lambda path: path)
+    monkeypatch.setattr(launcher, "_check_clearance", lambda path: None)
+    monkeypatch.setattr(launcher, "_model_and_fit", lambda *args: object())
+    monkeypatch.setattr(launcher, "checkout_identity", lambda: ("c" * 40, "d" * 40, {}))
+    output = tmp_path / "confirmation"
+    args = [
+        "freeze",
+        "--role",
+        "H_CONFIRMATION",
+        "--output",
+        str(output),
+        "--clearance-dir",
+        str(tmp_path),
+        "--model",
+        str(tmp_path / "model.json"),
+        "--model-sha256",
+        model_sha,
+        "--fit-readout",
+        str(tmp_path / "FIT-READOUT.json"),
+        "--fit-readout-sha256",
+        fit_sha,
+        "--prior-readout",
+        str(pilot),
+        "--prior-sha256",
+        pilot_sha,
+        "--label-readout",
+        str(label),
+        "--label-sha256",
+        label_sha,
+    ]
+    assert launcher.main(args) == 0
+    manifest = json.loads((output / "MANIFEST.json").read_text())
+    assert manifest["label_validation_readout_sha256"] == label_sha
+    with pytest.raises((SystemExit, ValueError)):
+        launcher.main([arg for arg in args if arg not in ("--label-sha256", label_sha)])
 
 
 def test_raw_second_settlement_latency_includes_raw_planning(monkeypatch):
@@ -277,3 +428,63 @@ def test_raw_second_settlement_latency_includes_raw_planning(monkeypatch):
         on_public_root=lambda packet: "a" * 64,
     )
     assert outcome.selection_seconds == 0.25
+
+
+def test_h_game_uses_step_result_public_observation_for_next_player(monkeypatch):
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from tools import second_settlement_h_panel as panel
+    from tools.second_settlement_counterfactual import capture_second_root
+
+    first = capture_second_root(7, 3).view
+    second = replace(first, player_id=0)
+
+    class TwoStepGame:
+        def __init__(self, *, max_steps):
+            assert max_steps == 20_000
+            self.steps = 0
+            self.observe_calls = 0
+
+        def reset(self, seed):
+            assert seed == 7
+            return first
+
+        def observe(self):
+            self.observe_calls += 1
+            if self.observe_calls > 1:
+                raise AssertionError("the step result already carried the next public view")
+            return first
+
+        def step(self, action):
+            current = first if self.steps == 0 else second
+            assert any(action is legal for legal in current.legal_actions)
+            self.steps += 1
+            return SimpleNamespace(
+                observation=second,
+                terminated=self.steps == 2,
+                truncated=False,
+                winner=3 if self.steps == 2 else None,
+            )
+
+        def _actual_vp(self):
+            return (8, 8, 8, 10)
+
+    monkeypatch.setattr(panel, "FourPlayerGame", TwoStepGame)
+    outcome = panel.run_h_game(
+        7,
+        3,
+        "raw",
+        model=None,
+        deadline=None,
+        on_public_root=lambda packet: "a" * 64,
+    )
+    assert outcome.steps == 2 and outcome.resolved
+
+
+def test_simulator_step_result_matches_immediate_current_public_observation():
+    from tools.second_settlement_counterfactual import capture_second_root
+
+    root = capture_second_root(7, 3)
+    result = root.game.step(root.raw_action)
+    assert result.observation == root.game.observe()

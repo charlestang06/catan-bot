@@ -76,7 +76,7 @@ def run_h_game(
     ):
         raise ValueError("invalid second-settlement H game identity or policy")
     game = FourPlayerGame(max_steps=20_000)
-    game.reset(seed=board_seed)
+    view = game.reset(seed=board_seed)
     policies = {seat: HeuristicPolicy(board_seed + seat) for seat in range(4) if seat != focal_seat}
     focal = (
         HeuristicPolicy(board_seed + focal_seat)
@@ -91,7 +91,6 @@ def run_h_game(
     while True:
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("H panel deadline expired before policy selection")
-        view = game.observe()
         own_second = (
             view.player_id == focal_seat
             and view.context.kind == "BUILD_INITIAL_SETTLEMENT"
@@ -154,6 +153,7 @@ def run_h_game(
         steps += 1
         if result.terminated or result.truncated:
             break
+        view = result.observation
     if result.truncated or not result.terminated or result.winner is None or root_info is None:
         raise ValueError("H panel game did not resolve after its focal second settlement")
     points = game._actual_vp()
