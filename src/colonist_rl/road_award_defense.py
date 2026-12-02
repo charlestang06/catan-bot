@@ -28,7 +28,11 @@ from .public_turn_planner import (
     _Work,
 )
 from .race_ssl import _dice_distribution, _per_roll
-from .settlement_sites import connectable_road_edges, connected_settlement_sites
+from .settlement_sites import (
+    connectable_road_edges,
+    connected_settlement_sites,
+    settlement_exclusion,
+)
 
 DEFENSE_MODES = ("ordinary", "fixed", "minimum")
 THREAT_MINIMUM = 0.35
@@ -89,17 +93,35 @@ def _hand_bounds(view: Observation, rival: PublicPlayer):
 
 
 def _affords(hand, cost, ratios, trade_supply) -> bool:
-    missing = [i for i, n in enumerate(hand) for _ in range(max(0, cost[i] - n))]
-    if not missing:
-        return True
-    return (
-        len(missing) == 1
-        and trade_supply[missing[0]]
+    short = None
+    for i, (held, need) in enumerate(zip(hand, cost, strict=True)):
+        if held >= need:
+            continue
+        if need - held != 1 or short is not None:
+            return False
+        short = i
+    return short is None or (
+        trade_supply[short]
         and any(held >= need + ratio for held, need, ratio in zip(hand, cost, ratios, strict=True))
     )
 
 
-def _funding(view, rival, production, bank_floor):
+@lru_cache(maxsize=4096)
+def _credibility(outcomes, rolls, lower, center, ratios, supplied, recipe):
+    floor = typical = 0
+    for gain, frequency in outcomes:
+        floor_hand = tuple(a + b for a, b in zip(lower, gain, strict=True))
+        if _affords(floor_hand, recipe, ratios, supplied):
+            floor += frequency
+            typical += frequency
+        elif lower != center:
+            center_hand = tuple(a + b for a, b in zip(center, gain, strict=True))
+            if _affords(center_hand, recipe, ratios, supplied):
+                typical += frequency
+    return (0.4 * floor + 0.6 * typical) / 36**rolls
+
+
+def _funding(view, rival, production, bank_floor, min_road_only, can_cut):
     actor = rival.player_id
     rolls = (actor - view.player_id) % len(view.players)
     outcomes = _dice_distribution(production[actor], rolls)
@@ -112,21 +134,13 @@ def _funding(view, rival, production, bank_floor):
     )
     result = {}
     for roads in range(1 + min(MAX_RIVAL_ROADS, rival.roads_left)):
-        for settlement in range(1 + int(rival.settlements_left > 0)):
-            if not (roads or settlement):
+        for settlement in range(1 + int(can_cut)):
+            if not settlement and roads < min_road_only:
                 continue
             recipe = tuple(
                 roads * r + settlement * s for r, s in zip(_ROAD, _SETTLEMENT, strict=True)
             )
-            weighted = 0.0
-            for gain, frequency in outcomes:
-                floor = tuple(a + b for a, b in zip(lower, gain, strict=True))
-                typical = tuple(a + b for a, b in zip(center, gain, strict=True))
-                weighted += frequency * (
-                    0.4 * _affords(floor, recipe, ratios, supplied)
-                    + 0.6 * _affords(typical, recipe, ratios, supplied)
-                )
-            credibility = weighted / 36**rolls
+            credibility = _credibility(outcomes, rolls, lower, center, ratios, supplied, recipe)
             if credibility >= THREAT_MINIMUM:
                 result[roads, bool(settlement)] = credibility
     return result
@@ -173,13 +187,35 @@ def _outcome(view, buildings, roads, rival, path, cut, credibility):
     holder = _holder(lengths, view.player_id)
     if holder == view.player_id:
         return None
+    seats = len(view.players)
+    attack_order = (rival - view.player_id) % seats
     winning = any(
         p.player_id == holder
+        and (p.player_id - view.player_id) % seats >= attack_order
         and p.victory_points + 2 + int(cut is not None and holder == rival)
         >= view.rules.victory_points
         for p in view.players
     )
     return RoadThreat(rival, path, cut, credibility, holder, lengths[rival], winning)
+
+
+def _reachable_cuts(view, rival, cut_targets):
+    if not cut_targets or not rival.settlements_left:
+        return set()
+    owner = rival.player_id
+    blocked = {b.vertex for b in view.buildings if b.owner != owner}
+    network = {b.vertex for b in view.buildings if b.owner == owner}
+    network.update(v for r in view.roads if r.owner == owner for v in view.board.edges[r.edge])
+    occupied = {r.edge for r in view.roads}
+    for _ in range(min(MAX_RIVAL_ROADS, rival.roads_left)):
+        open_vertices = network - blocked
+        network.update(
+            v
+            for edge, (a, b) in enumerate(view.board.edges)
+            if edge not in occupied and (a in open_vertices or b in open_vertices)
+            for v in (a, b)
+        )
+    return cut_targets.intersection(network)
 
 
 def _rival_routes(view, rival, funded, cut_targets):
@@ -266,17 +302,23 @@ def assess_defense(view: Observation) -> RoadDefense | None:
     incident = Counter(
         v for r in view.roads if r.owner == view.player_id for v in view.board.edges[r.edge]
     )
-    cut_targets = {v for v, degree in incident.items() if degree >= 2}
-    production = tuple(_per_roll(view, seat) for seat in range(len(view.players)))
-    threats = tuple(
-        threat
-        for enemy in view.players
-        if enemy.player_id != view.player_id
-        for threat in _rival_routes(
-            view, enemy, _funding(view, enemy, production, initial.bank_lower), cut_targets
-        )
+    cut_targets = {v for v, degree in incident.items() if degree >= 2} - settlement_exclusion(
+        view.board, view.buildings
     )
-    return RoadDefense(view, threats)
+    own = next(p for p in view.players if p.player_id == view.player_id)
+    road_counts = Counter(r.owner for r in view.roads)
+    production = tuple(_per_roll(view, seat) for seat in range(len(view.players)))
+    threats = []
+    for enemy in view.players:
+        if enemy.player_id == view.player_id:
+            continue
+        min_roads = max(1, own.longest_road + 1 - road_counts[enemy.player_id])
+        cuts = _reachable_cuts(view, enemy, cut_targets)
+        if not cuts and min_roads > min(MAX_RIVAL_ROADS, enemy.roads_left):
+            continue
+        funded = _funding(view, enemy, production, initial.bank_lower, min_roads, bool(cuts))
+        threats.extend(_rival_routes(view, enemy, funded, cuts))
+    return RoadDefense(view, tuple(threats))
 
 
 def defense_evaluator(view: Observation) -> PositionEvaluator | None:
