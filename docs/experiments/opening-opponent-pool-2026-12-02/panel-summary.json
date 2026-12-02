@@ -1,0 +1,209 @@
+{
+  "backend": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00+edge-components-v1",
+  "fingerprint": "5e5f3156e4c49db66f447b0c14c9567214679279cdffd5dcc908b4984cebad06",
+  "native": {
+    "unavailable": "native source identity mismatch: players/value.py"
+  },
+  "phase": "panel",
+  "source_head": "643c42c99ee2bc2885aa296d0c74854dfbee14af",
+  "summary": {
+    "hybrid/raw": {
+      "board_deltas": [
+        0,
+        -2,
+        -3,
+        0,
+        0,
+        -1,
+        0,
+        0
+      ],
+      "focal_win_interval": [
+        0.125,
+        0.375
+      ],
+      "focal_wins": 8,
+      "games": 32,
+      "opponent_games": {
+        "heuristic": 32,
+        "ore_wheat_sheep": 32,
+        "port": 32
+      },
+      "opponent_wins": {
+        "heuristic": 10,
+        "ore_wheat_sheep": 9,
+        "port": 5
+      },
+      "paired_interval": [
+        -0.40625,
+        -0.03125
+      ],
+      "paired_net_wins": -6
+    },
+    "mixed/ore_wheat_sheep": {
+      "board_deltas": [
+        0,
+        -1,
+        -1,
+        0,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      "focal_win_interval": [
+        0.21875,
+        0.46875
+      ],
+      "focal_wins": 11,
+      "games": 32,
+      "opponent_games": {
+        "expansion": 32,
+        "finish": 32,
+        "heuristic": 32
+      },
+      "opponent_wins": {
+        "expansion": 7,
+        "finish": 7,
+        "heuristic": 7
+      },
+      "paired_interval": [
+        -0.21875,
+        0.03125
+      ],
+      "paired_net_wins": -3
+    },
+    "mixed/port": {
+      "board_deltas": [
+        -1,
+        -3,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "focal_win_interval": [
+        0.0625,
+        0.375
+      ],
+      "focal_wins": 7,
+      "games": 32,
+      "opponent_games": {
+        "expansion": 32,
+        "finish": 32,
+        "heuristic": 32
+      },
+      "opponent_wins": {
+        "expansion": 10,
+        "finish": 10,
+        "heuristic": 5
+      },
+      "paired_interval": [
+        -0.40625,
+        -0.09375
+      ],
+      "paired_net_wins": -7
+    },
+    "mixed/raw": {
+      "board_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "focal_win_interval": [
+        0.3125,
+        0.59375
+      ],
+      "focal_wins": 14,
+      "games": 32,
+      "opponent_games": {
+        "expansion": 32,
+        "finish": 32,
+        "heuristic": 32
+      },
+      "opponent_wins": {
+        "expansion": 8,
+        "finish": 4,
+        "heuristic": 6
+      },
+      "paired_interval": [
+        0.0,
+        0.0
+      ],
+      "paired_net_wins": 0
+    },
+    "mixed/wood_brick": {
+      "board_deltas": [
+        0,
+        -3,
+        -3,
+        -1,
+        -2,
+        -1,
+        -2,
+        -1
+      ],
+      "focal_win_interval": [
+        0.0,
+        0.09375
+      ],
+      "focal_wins": 1,
+      "games": 32,
+      "opponent_games": {
+        "expansion": 32,
+        "finish": 32,
+        "heuristic": 32
+      },
+      "opponent_wins": {
+        "expansion": 18,
+        "finish": 6,
+        "heuristic": 7
+      },
+      "paired_interval": [
+        -0.5625,
+        -0.25
+      ],
+      "paired_net_wins": -13
+    },
+    "specialists/raw": {
+      "board_deltas": [
+        0,
+        -1,
+        -1,
+        1,
+        -2,
+        -1,
+        0,
+        -1
+      ],
+      "focal_win_interval": [
+        0.125,
+        0.4375
+      ],
+      "focal_wins": 9,
+      "games": 32,
+      "opponent_games": {
+        "ore_wheat_sheep": 32,
+        "port": 32,
+        "wood_brick": 32
+      },
+      "opponent_wins": {
+        "ore_wheat_sheep": 9,
+        "port": 6,
+        "wood_brick": 8
+      },
+      "paired_interval": [
+        -0.3125,
+        0.0
+      ],
+      "paired_net_wins": -5
+    }
+  }
+}
