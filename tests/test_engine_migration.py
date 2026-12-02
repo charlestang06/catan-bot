@@ -71,7 +71,7 @@ def test_roll_reads_action_record_result(monkeypatch):
     env = FourPlayerGame()
     view = play_to_main(env)
     env.step(Action("END_TURN"))
-    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda: (2, 3))
+    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda _rng: (2, 3))
     view = env.step(Action("ROLL")).observation
     assert view.context.has_rolled
     assert any(event.kind == "DICE_ROLL" and event.count == 5 for event in view.events)

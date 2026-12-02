@@ -446,7 +446,7 @@ def engine_main_fixture(monkeypatch, hand=(8, 4, 3, 6, 6), port_ratio=None):
     from colonist_rl.opponents import HeuristicPolicy
     from colonist_rl.simulator import FourPlayerGame
 
-    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda: (2, 3))
+    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda _rng: (2, 3))
     env = FourPlayerGame()
     observation = env.reset(seed=17)
     setup = HeuristicPolicy(17)

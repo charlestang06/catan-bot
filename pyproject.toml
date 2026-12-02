@@ -9,7 +9,7 @@ description = "Player-visible Catan reinforcement learning with extensible trade
 readme = "README.md"
 license = "GPL-3.0-only"
 requires-python = ">=3.11"
-dependencies = ["catanatron @ git+https://github.com/bcollazo/catanatron.git@82aae93ab1f7c267218be0566df573ce477ec3d8", "numpy>=2.0,<3", "torch>=2.5,<3", "gymnasium>=1.0,<2", "pillow>=10,<14"]
+dependencies = ["catanatron @ git+https://github.com/bcollazo/catanatron.git@ecf931181b9a65bb4116a2153fb78c16f1438e00", "numpy>=2.0,<3", "torch>=2.5,<3", "gymnasium>=1.0,<2", "pillow>=10,<14"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.9"]

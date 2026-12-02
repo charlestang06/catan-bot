@@ -11,7 +11,7 @@ from types import SimpleNamespace
 
 import pytest
 
-SHA = "82aae93ab1f7c267218be0566df573ce477ec3d8"
+SHA = "ecf931181b9a65bb4116a2153fb78c16f1438e00"
 TOKEN = f"3.3.0+git.{SHA}"
 
 

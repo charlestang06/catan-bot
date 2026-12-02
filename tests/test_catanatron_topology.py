@@ -43,7 +43,7 @@ def test_enemy_settlement_blocks_road_expansion_from_cached_endpoint():
     assert board.is_enemy_node(2, Color.RED)
     assert (1, 2) not in board.buildable_edges(Color.RED)
 
-    # The original pinned backend offers this through-opponent extension.
+    # The upgraded upstream board also blocks this extension.
     old = Board()
     for kind, color, target, initial in (
         ("settlement", Color.RED, 10, True),
@@ -55,7 +55,7 @@ def test_enemy_settlement_blocks_road_expansion_from_cached_endpoint():
         ("settlement", Color.ORANGE, 2, False),
     ):
         _place(old, kind, color, target, initial)
-    assert (1, 2) in old.buildable_edges(Color.RED)
+    assert (1, 2) not in old.buildable_edges(Color.RED)
 
 
 def test_roads_arriving_at_both_sides_of_enemy_settlement_remain_separate():
@@ -80,8 +80,8 @@ def test_roads_arriving_at_both_sides_of_enemy_settlement_remain_separate():
 
 
 def test_conversion_repairs_stale_component_before_a_second_enemy_cut():
-    # This is the excluded 19-action backend failure, stopped before the
-    # second cut. The repaired board must preserve the remote road segment.
+    # Recreate the historical stale cache explicitly after a legal first cut.
+    # Conversion must preserve the remote road segment through a second cut.
     source = Board()
     for kind, color, target, initial in (
         ("settlement", Color.RED, 10, True),
@@ -92,7 +92,6 @@ def test_conversion_repairs_stale_component_before_a_second_enemy_cut():
         ("road", Color.BLUE, (22, 23), False),
         ("road", Color.RED, (2, 9), False),
         ("road", Color.ORANGE, (2, 3), False),
-        ("settlement", Color.ORANGE, 2, False),
         ("road", Color.RED, (1, 2), False),
         ("road", Color.RED, (1, 6), False),
         ("road", Color.RED, (6, 7), False),
@@ -102,6 +101,9 @@ def test_conversion_repairs_stale_component_before_a_second_enemy_cut():
         ("road", Color.BLUE, (6, 23), False),
     ):
         _place(source, kind, color, target, initial)
+    stale = [set(nodes) for nodes in source.connected_components[Color.RED]]
+    _place(source, "settlement", Color.ORANGE, 2)
+    source.connected_components[Color.RED] = stale
     assert source._get_connected_component_index(
         12, Color.RED
     ) == source._get_connected_component_index(6, Color.RED)

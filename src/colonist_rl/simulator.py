@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import random
 import threading
-from contextlib import contextmanager
 from dataclasses import dataclass, replace
 
 from catanatron.game import Game
@@ -87,38 +86,26 @@ class FourPlayerGame:
         self._used_offer_ids: set[str] = set()
         self._terminated = self._truncated = False
 
-    @contextmanager
-    def _randomness(self):
-        with _RNG_LOCK:
-            external = random.getstate()
-            random.setstate(self._rng_state)
-            try:
-                yield
-            finally:
-                self._rng_state = random.getstate()
-                random.setstate(external)
-
     def reset(self, seed: int = 0) -> Observation:
         self._observations.clear()
-        self._rng_state = random.Random(seed).getstate()
-        with self._randomness():
-            # Backend treats zero as absent; shift all seeds consistently.
-            self.game = Game(
-                [Player(c) for c in Color],
-                seed=seed + SEED_OFFSET,
-                number_placement=NUMBER_PLACEMENT,
-                discard_limit=self.rules.robber_discard_threshold,
-                vps_to_win=self.rules.victory_points,
-            )
-            self.game.state.resource_freqdeck = list(self.rules.bank_resources)
-            self.game.state.development_listdeck = [
-                card
-                for card, count in zip(DEVELOPMENT_CARDS, self.rules.development_cards)
-                for _ in range(count)
-            ]
-            random.shuffle(self.game.state.development_listdeck)
-            if self.corrected_topology:
-                self.game.state.board = CorrectedBoard.from_board(self.game.state.board)
+        # Backend treats zero as absent; shift all seeds consistently.
+        self.game = Game(
+            [Player(c) for c in Color],
+            seed=seed + SEED_OFFSET,
+            number_placement=NUMBER_PLACEMENT,
+            discard_limit=self.rules.robber_discard_threshold,
+            vps_to_win=self.rules.victory_points,
+        )
+        self.game.state.resource_freqdeck = list(self.rules.bank_resources)
+        self.game.state.development_listdeck = [
+            card
+            for card, count in zip(DEVELOPMENT_CARDS, self.rules.development_cards)
+            for _ in range(count)
+        ]
+        self.game.random.shuffle(self.game.state.development_listdeck)
+        if self.corrected_topology:
+            self.game.state.board = CorrectedBoard.from_board(self.game.state.board)
+        self._rng_state = self.game.random.getstate()
         self.version = 0
         self._pending = None
         self._used_offer_ids = set()
@@ -390,8 +377,12 @@ class FourPlayerGame:
             engine_action = next(
                 a for a in self.game.playable_actions if self._convert(a) == action
             )
-            with self._randomness():
+            # Experiment chance tapes still provide the wrapper's next RNG state.
+            self.game.random.setstate(self._rng_state)
+            try:
                 executed = self.game.execute(engine_action)
+            finally:
+                self._rng_state = self.game.random.getstate()
             if self.corrected_topology and action.kind in ("BUILD_ROAD", "BUILD_SETTLEMENT"):
                 reconcile_road_award(self.game.state)
             if action.kind == "ROLL":

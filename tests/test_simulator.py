@@ -202,7 +202,7 @@ def test_forced_discard_is_player_chosen_and_private_to_discarder(monkeypatch):
     q = (view.player_id + 1) % 4
     grant(env, q, (8, 0, 0, 0, 0))
     env.step(Action("END_TURN"))
-    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda: (3, 4))
+    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda _rng: (3, 4))
     view = env.step(Action("ROLL")).observation
     assert view.context.kind == "DISCARD"
     discarder = view.player_id
@@ -321,7 +321,7 @@ def test_old_development_card_resolves_before_roll_without_advancing_turn(card, 
     assert Action("ROLL") in view.legal_actions
     assert not any(a.kind.startswith("PLAY_") for a in view.legal_actions)
     env.assert_resource_conservation()
-    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda: (2, 3))
+    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda _rng: (2, 3))
     view = env.step(Action("ROLL")).observation
     assert view.context.has_rolled
     assert view.context.turn_owner == actor
@@ -362,3 +362,27 @@ def test_observation_cache_tracks_seat_step_and_reset():
             assert cached.observe(seat) == reference.observe(seat)
     assert cached.reset(414) == reference.reset(414)
     assert cached.observe().board != view.board
+
+
+def test_injected_dice_stream_is_local_to_each_copy():
+    from copy import deepcopy
+
+    from colonist_rl.contracts import Action
+
+    env = simulator()()
+    play_to_preroll(env)
+    fork = deepcopy(env)
+    global_rng = random.getstate()
+    fork_rng = fork.game.random.getstate()
+
+    scripted = random.Random(199)
+    env._rng_state = scripted.getstate()
+    expected = sum(scripted.randint(1, 6) for _ in range(2))
+    result = env.step(Action("ROLL"))
+    assert any(
+        event.kind == "DICE_ROLL" and event.count == expected
+        for event in result.observation.events
+    )
+    assert env._rng_state == scripted.getstate()
+    assert fork.game.random.getstate() == fork_rng
+    assert random.getstate() == global_rng
