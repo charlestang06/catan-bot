@@ -17,7 +17,7 @@ from .contracts import Action, Observation
 from .greedy_no_trade import GreedyNoTrade
 from .native_opponents import NATIVE_IDS, NativeOpponentRunner
 from .opponents import HeuristicPolicy, RandomPolicy
-from .simulator import FourPlayerGame
+from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
 
 
@@ -61,6 +61,7 @@ def evaluate_blocks(
     opponent_lineup=None,
     historical_policies=(),
     no_offers=False,
+    corrected_topology=False,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -79,6 +80,7 @@ def evaluate_blocks(
     extra observations are taken. Game diagnostics remain in ``on_game_end``.
     ``no_offers=True`` explicitly suppresses all domestic proposals, including
     lineups without native opponents; the default preserves existing routing.
+    ``corrected_topology=True`` selects the opt-in road topology repair.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -96,6 +98,7 @@ def evaluate_blocks(
         opponent_lineup=opponent_lineup,
         historical_policies=historical_policies,
         no_offers=no_offers,
+        corrected_topology=corrected_topology,
     )
 
 
@@ -158,6 +161,7 @@ def _evaluate_matches(
     opponent_lineup=None,
     historical_policies=(),
     no_offers=False,
+    corrected_topology=False,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -165,6 +169,8 @@ def _evaluate_matches(
         raise TypeError("native opponent runner cannot be a candidate policy")
     if type(no_offers) is not bool:
         raise ValueError("no_offers must be a boolean")
+    if type(corrected_topology) is not bool:
+        raise ValueError("corrected_topology must be a boolean")
     if _native_focal_identity is not None and (
         _native_focal_identity not in NATIVE_IDS
         or policy is not None
@@ -246,8 +252,11 @@ def _evaluate_matches(
             torch.manual_seed(action_seed)
             random.seed(action_seed)
             np.random.seed(action_seed % (2**32))
-            env = FourPlayerGame(max_steps=max_game_steps)
+            game_factory = corrected_game if corrected_topology else FourPlayerGame
+            env = game_factory(max_steps=max_game_steps)
             env.reset(seed=board_seed)
+            if corrected_topology:
+                require_corrected_game(env)
             driver = _MatchDriver(
                 env,
                 seat,
