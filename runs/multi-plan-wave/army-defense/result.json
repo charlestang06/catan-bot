@@ -1,0 +1,373 @@
+{
+  "groups": {
+    "all": {
+      "arms": {
+        "defense": {
+          "action_counts": {
+            "BUILD_CITY": 77,
+            "BUILD_ROAD": 192,
+            "BUILD_SETTLEMENT": 61,
+            "BUY_DEVELOPMENT_CARD": 272,
+            "DISCARD_RESOURCE": 473,
+            "END_TURN": 1146,
+            "MARITIME_TRADE": 419,
+            "MOVE_ROBBER": 345,
+            "PLAY_KNIGHT_CARD": 133,
+            "PLAY_MONOPOLY": 23,
+            "PLAY_ROAD_BUILDING": 29,
+            "PLAY_YEAR_OF_PLENTY": 24,
+            "ROLL": 1157
+          },
+          "final_army": 13,
+          "mean_final_vp": 6.854166666666667,
+          "policy_counts": {
+            "army_decisions": 507,
+            "possible_overtake": 112,
+            "possible_winning_overtake": 7,
+            "save_safe_knight": 5
+          },
+          "wins": 11
+        },
+        "ordinary": {
+          "action_counts": {
+            "BUILD_CITY": 78,
+            "BUILD_ROAD": 190,
+            "BUILD_SETTLEMENT": 61,
+            "BUY_DEVELOPMENT_CARD": 273,
+            "DISCARD_RESOURCE": 461,
+            "END_TURN": 1141,
+            "MARITIME_TRADE": 416,
+            "MOVE_ROBBER": 346,
+            "PLAY_KNIGHT_CARD": 134,
+            "PLAY_MONOPOLY": 23,
+            "PLAY_ROAD_BUILDING": 29,
+            "PLAY_YEAR_OF_PLENTY": 24,
+            "ROLL": 1152
+          },
+          "final_army": 13,
+          "mean_final_vp": 6.875,
+          "policy_counts": {
+            "army_decisions": 495,
+            "possible_overtake": 112,
+            "possible_winning_overtake": 7,
+            "save_safe_knight": 2
+          },
+          "wins": 11
+        }
+      },
+      "changes": 5,
+      "contrast": {
+        "focal_vp": {
+          "board_bootstrap_95": [
+            -0.0625,
+            0.0
+          ],
+          "difference": -0.020833333333333332
+        },
+        "won": {
+          "board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        }
+      },
+      "flips": {
+        "gain": [],
+        "loss": []
+      },
+      "games_per_arm": 48,
+      "games_with_changes": 2,
+      "mechanism": {
+        "knights_at_next_horizon": {
+          "paired_count_sum": {
+            "defense": 4,
+            "ordinary": 2
+          },
+          "paired_observed": 2
+        },
+        "metrics": {
+          "held_to_next_turn_or_terminal": {
+            "defense": 4,
+            "ordinary": 4
+          },
+          "own_point_by_next_turn_end": {
+            "defense": 0,
+            "ordinary": 0
+          },
+          "own_vp_delta": {
+            "defense": 0,
+            "ordinary": 0
+          },
+          "rival_won_by_army_before_next": {
+            "defense": 0,
+            "ordinary": 0
+          }
+        },
+        "paired_futures": 4,
+        "roots": 2,
+        "spend": {
+          "defense": {
+            "build_cards_spent": 4,
+            "knights_played": 2,
+            "trade_cards_spent": 12
+          },
+          "ordinary": {
+            "build_cards_spent": 4,
+            "knights_played": 5,
+            "trade_cards_spent": 15
+          }
+        }
+      }
+    },
+    "heuristics": {
+      "arms": {
+        "defense": {
+          "action_counts": {
+            "BUILD_CITY": 33,
+            "BUILD_ROAD": 93,
+            "BUILD_SETTLEMENT": 31,
+            "BUY_DEVELOPMENT_CARD": 131,
+            "DISCARD_RESOURCE": 191,
+            "END_TURN": 547,
+            "MARITIME_TRADE": 193,
+            "MOVE_ROBBER": 179,
+            "PLAY_KNIGHT_CARD": 64,
+            "PLAY_MONOPOLY": 9,
+            "PLAY_ROAD_BUILDING": 13,
+            "PLAY_YEAR_OF_PLENTY": 15,
+            "ROLL": 552
+          },
+          "final_army": 6,
+          "mean_final_vp": 6.583333333333333,
+          "policy_counts": {
+            "army_decisions": 257,
+            "possible_overtake": 53,
+            "possible_winning_overtake": 1,
+            "save_safe_knight": 4
+          },
+          "wins": 5
+        },
+        "ordinary": {
+          "action_counts": {
+            "BUILD_CITY": 34,
+            "BUILD_ROAD": 91,
+            "BUILD_SETTLEMENT": 31,
+            "BUY_DEVELOPMENT_CARD": 131,
+            "DISCARD_RESOURCE": 191,
+            "END_TURN": 547,
+            "MARITIME_TRADE": 193,
+            "MOVE_ROBBER": 179,
+            "PLAY_KNIGHT_CARD": 64,
+            "PLAY_MONOPOLY": 9,
+            "PLAY_ROAD_BUILDING": 13,
+            "PLAY_YEAR_OF_PLENTY": 15,
+            "ROLL": 552
+          },
+          "final_army": 6,
+          "mean_final_vp": 6.625,
+          "policy_counts": {
+            "army_decisions": 256,
+            "possible_overtake": 53,
+            "possible_winning_overtake": 1,
+            "save_safe_knight": 1
+          },
+          "wins": 5
+        }
+      },
+      "changes": 4,
+      "contrast": {
+        "focal_vp": {
+          "board_bootstrap_95": [
+            -0.125,
+            0.0
+          ],
+          "difference": -0.041666666666666664
+        },
+        "won": {
+          "board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        }
+      },
+      "flips": {
+        "gain": [],
+        "loss": []
+      },
+      "games_per_arm": 24,
+      "games_with_changes": 1,
+      "mechanism": {
+        "knights_at_next_horizon": {
+          "paired_count_sum": {
+            "defense": 0,
+            "ordinary": 0
+          },
+          "paired_observed": 0
+        },
+        "metrics": {
+          "held_to_next_turn_or_terminal": {
+            "defense": 2,
+            "ordinary": 2
+          },
+          "own_point_by_next_turn_end": {
+            "defense": 0,
+            "ordinary": 0
+          },
+          "own_vp_delta": {
+            "defense": 0,
+            "ordinary": 0
+          },
+          "rival_won_by_army_before_next": {
+            "defense": 0,
+            "ordinary": 0
+          }
+        },
+        "paired_futures": 2,
+        "roots": 1,
+        "spend": {
+          "defense": {
+            "build_cards_spent": 4,
+            "trade_cards_spent": 12
+          },
+          "ordinary": {
+            "build_cards_spent": 4,
+            "knights_played": 2,
+            "trade_cards_spent": 15
+          }
+        }
+      }
+    },
+    "mixed": {
+      "arms": {
+        "defense": {
+          "action_counts": {
+            "BUILD_CITY": 44,
+            "BUILD_ROAD": 99,
+            "BUILD_SETTLEMENT": 30,
+            "BUY_DEVELOPMENT_CARD": 141,
+            "DISCARD_RESOURCE": 282,
+            "END_TURN": 599,
+            "MARITIME_TRADE": 226,
+            "MOVE_ROBBER": 166,
+            "PLAY_KNIGHT_CARD": 69,
+            "PLAY_MONOPOLY": 14,
+            "PLAY_ROAD_BUILDING": 16,
+            "PLAY_YEAR_OF_PLENTY": 9,
+            "ROLL": 605
+          },
+          "final_army": 7,
+          "mean_final_vp": 7.125,
+          "policy_counts": {
+            "army_decisions": 250,
+            "possible_overtake": 59,
+            "possible_winning_overtake": 6,
+            "save_safe_knight": 1
+          },
+          "wins": 6
+        },
+        "ordinary": {
+          "action_counts": {
+            "BUILD_CITY": 44,
+            "BUILD_ROAD": 99,
+            "BUILD_SETTLEMENT": 30,
+            "BUY_DEVELOPMENT_CARD": 142,
+            "DISCARD_RESOURCE": 270,
+            "END_TURN": 594,
+            "MARITIME_TRADE": 223,
+            "MOVE_ROBBER": 167,
+            "PLAY_KNIGHT_CARD": 70,
+            "PLAY_MONOPOLY": 14,
+            "PLAY_ROAD_BUILDING": 16,
+            "PLAY_YEAR_OF_PLENTY": 9,
+            "ROLL": 600
+          },
+          "final_army": 7,
+          "mean_final_vp": 7.125,
+          "policy_counts": {
+            "army_decisions": 239,
+            "possible_overtake": 59,
+            "possible_winning_overtake": 6,
+            "save_safe_knight": 1
+          },
+          "wins": 6
+        }
+      },
+      "changes": 1,
+      "contrast": {
+        "focal_vp": {
+          "board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        },
+        "won": {
+          "board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "difference": 0.0
+        }
+      },
+      "flips": {
+        "gain": [],
+        "loss": []
+      },
+      "games_per_arm": 24,
+      "games_with_changes": 1,
+      "mechanism": {
+        "knights_at_next_horizon": {
+          "paired_count_sum": {
+            "defense": 4,
+            "ordinary": 2
+          },
+          "paired_observed": 2
+        },
+        "metrics": {
+          "held_to_next_turn_or_terminal": {
+            "defense": 2,
+            "ordinary": 2
+          },
+          "own_point_by_next_turn_end": {
+            "defense": 0,
+            "ordinary": 0
+          },
+          "own_vp_delta": {
+            "defense": 0,
+            "ordinary": 0
+          },
+          "rival_won_by_army_before_next": {
+            "defense": 0,
+            "ordinary": 0
+          }
+        },
+        "paired_futures": 2,
+        "roots": 1,
+        "spend": {
+          "defense": {
+            "knights_played": 2
+          },
+          "ordinary": {
+            "knights_played": 3
+          }
+        }
+      }
+    }
+  },
+  "packet_sha256": {
+    "169201000.json": "30e941f9cc518871eb44cf1813c558cdda9a177862c54a781f19fa9379dfb0d5",
+    "169201001.json": "3c2f475d4472e2c9c1e7703f4812361111680c5bec2d9a66232c4dd7053c1ee7",
+    "169201002.json": "40e15c543d4360cedc8c929538432826a42ce538b6c842d46f730fadc988f192",
+    "169201003.json": "79803cc3b63230241ef6710da649e1b56ac532c9810a4aae04175a08d7265aee",
+    "169201004.json": "6b90592a9b2040604ff5a1344d0dc163beabc7f1374a4cc525cfde291fcc3762",
+    "169201005.json": "ec6db075404c96168e30edf5f7575c48f154c31a717f03ad992fbb0ad15b5561",
+    "169201006.json": "c8c6097eaa6bc5f0badd57aaedc9e93c1b017d08c02ca83286689aa54b78d5be",
+    "169201007.json": "d7f7b509c5193ace871e60591ca3ebb8c6e2a8f90035bc485f7a050cb45eb783",
+    "169201008.json": "3ac2bac91dd4cab2cab0186b9fb10678851ec8342ef9951149090f9b8c7a9aa9",
+    "169201009.json": "37af448e9d37115ba3e015e540f2af87e4e862af05397cef138cba60c043ac4e",
+    "169201010.json": "1a7c46881aaa9d383aafa09bca16d69fdfd39ff38a32a320baa9b64c7347b544",
+    "169201011.json": "188e6fa925e0f1300c218c82acbad0c44679b208a939ffa600ba861cbd315ab5"
+  }
+}

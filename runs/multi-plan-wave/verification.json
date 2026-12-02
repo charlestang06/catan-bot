@@ -1,0 +1,1640 @@
+{
+  "stack_games": 768,
+  "shared_planner_labels": 576,
+  "shared_planner_simulations": 576,
+  "opening_replay_count": 2,
+  "exact_victim_replay_count": 2,
+  "exact_shared_planner_replays": [
+    {
+      "board": 169202002,
+      "seat": 3,
+      "delta": 1,
+      "first_change": [
+        {
+          "version": 247,
+          "turn": 69,
+          "hand": [
+            3,
+            0,
+            2,
+            4,
+            0
+          ],
+          "known_vp": 5,
+          "action": {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        },
+        {
+          "version": 247,
+          "turn": 69,
+          "hand": [
+            3,
+            0,
+            2,
+            4,
+            0
+          ],
+          "known_vp": 5,
+          "action": {
+            "kind": "END_TURN",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        }
+      ],
+      "exact_menu": [
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "best_root_destination": {
+        "vertex": 33,
+        "route": [
+          43
+        ],
+        "remaining_edges": [
+          43
+        ],
+        "remaining_cost": [
+          2,
+          2,
+          1,
+          1,
+          0
+        ],
+        "funding_rolls": 4.8,
+        "value": 6.664779706918939,
+        "completed": false
+      },
+      "through_next_own_turn": [
+        [
+          {
+            "version": 248,
+            "turn": 69,
+            "hand": [
+              3,
+              1,
+              2,
+              0,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "BUILD_ROAD",
+              "target": 43,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 249,
+            "turn": 69,
+            "hand": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ],
+            "known_vp": 7,
+            "action": {
+              "kind": "END_TURN",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 265,
+            "turn": 73,
+            "hand": [
+              2,
+              0,
+              4,
+              0,
+              0
+            ],
+            "known_vp": 7,
+            "action": {
+              "kind": "ROLL",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 266,
+            "turn": 73,
+            "hand": [
+              2,
+              0,
+              6,
+              0,
+              0
+            ],
+            "known_vp": 7,
+            "action": {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 267,
+            "turn": 73,
+            "hand": [
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            "known_vp": 7,
+            "action": {
+              "kind": "END_TURN",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          }
+        ],
+        [
+          {
+            "version": 253,
+            "turn": 70,
+            "hand": [
+              3,
+              0,
+              2,
+              4,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "DISCARD_RESOURCE",
+              "target": null,
+              "resource": "WHEAT",
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 254,
+            "turn": 70,
+            "hand": [
+              3,
+              0,
+              2,
+              3,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "DISCARD_RESOURCE",
+              "target": null,
+              "resource": "WHEAT",
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 255,
+            "turn": 70,
+            "hand": [
+              3,
+              0,
+              2,
+              2,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "DISCARD_RESOURCE",
+              "target": null,
+              "resource": "WOOD",
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 256,
+            "turn": 70,
+            "hand": [
+              2,
+              0,
+              2,
+              2,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "DISCARD_RESOURCE",
+              "target": null,
+              "resource": "SHEEP",
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 267,
+            "turn": 73,
+            "hand": [
+              2,
+              0,
+              3,
+              2,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "ROLL",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 268,
+            "turn": 73,
+            "hand": [
+              2,
+              0,
+              5,
+              2,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 269,
+            "turn": 73,
+            "hand": [
+              2,
+              1,
+              1,
+              2,
+              0
+            ],
+            "known_vp": 5,
+            "action": {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 34,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 270,
+            "turn": 73,
+            "hand": [
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            "known_vp": 6,
+            "action": {
+              "kind": "END_TURN",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          }
+        ]
+      ],
+      "both_end": 10,
+      "base_end": 9
+    },
+    {
+      "board": 169202001,
+      "seat": 3,
+      "delta": -1,
+      "first_change": [
+        {
+          "version": 121,
+          "turn": 37,
+          "hand": [
+            2,
+            1,
+            0,
+            7,
+            0
+          ],
+          "known_vp": 2,
+          "action": {
+            "kind": "BUILD_ROAD",
+            "target": 7,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        },
+        {
+          "version": 121,
+          "turn": 37,
+          "hand": [
+            2,
+            1,
+            0,
+            7,
+            0
+          ],
+          "known_vp": 2,
+          "action": {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        }
+      ],
+      "exact_menu": [
+        {
+          "kind": "BUILD_ROAD",
+          "target": 0,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 1,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 11,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 14,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 18,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 19,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 24,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 33,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 4,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 7,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "best_root_destination": {
+        "vertex": 8,
+        "route": [],
+        "remaining_edges": [],
+        "remaining_cost": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "funding_rolls": 0.0,
+        "value": 11.1251672,
+        "completed": false
+      },
+      "through_next_own_turn": [
+        [
+          {
+            "version": 122,
+            "turn": 37,
+            "hand": [
+              1,
+              0,
+              0,
+              7,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                4,
+                0
+              ],
+              "receive": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 123,
+            "turn": 37,
+            "hand": [
+              1,
+              1,
+              0,
+              3,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "BUILD_ROAD",
+              "target": 33,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 124,
+            "turn": 37,
+            "hand": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "END_TURN",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 135,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              0,
+              4,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "ROLL",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 136,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              1,
+              4,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "PLAY_ROAD_BUILDING",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 137,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              1,
+              4,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "BUILD_ROAD",
+              "target": 35,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 138,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              1,
+              4,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "BUILD_ROAD",
+              "target": 32,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 139,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              1,
+              4,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "END_TURN",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          }
+        ],
+        [
+          {
+            "version": 122,
+            "turn": 37,
+            "hand": [
+              2,
+              1,
+              1,
+              3,
+              0
+            ],
+            "known_vp": 2,
+            "action": {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 8,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 123,
+            "turn": 37,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              0
+            ],
+            "known_vp": 3,
+            "action": {
+              "kind": "END_TURN",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 134,
+            "turn": 41,
+            "hand": [
+              2,
+              0,
+              0,
+              3,
+              0
+            ],
+            "known_vp": 3,
+            "action": {
+              "kind": "ROLL",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 135,
+            "turn": 41,
+            "hand": [
+              2,
+              1,
+              1,
+              3,
+              0
+            ],
+            "known_vp": 3,
+            "action": {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 2,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 136,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "PLAY_ROAD_BUILDING",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 137,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              0
+            ],
+            "known_vp": 4,
+            "action": {
+              "kind": "BUILD_ROAD",
+              "target": 18,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 138,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              0
+            ],
+            "known_vp": 6,
+            "action": {
+              "kind": "BUILD_ROAD",
+              "target": 0,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          },
+          {
+            "version": 139,
+            "turn": 41,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              0
+            ],
+            "known_vp": 6,
+            "action": {
+              "kind": "END_TURN",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          }
+        ]
+      ],
+      "both_end": 6,
+      "base_end": 10
+    }
+  ],
+  "both_summaries_and_source_bindings_verified": true
+}

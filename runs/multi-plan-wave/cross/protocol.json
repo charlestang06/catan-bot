@@ -1,0 +1,58 @@
+{
+  "base_options_recipe_victim": [
+    true,
+    true
+  ],
+  "boards": [
+    169202000,
+    169202001,
+    169202002,
+    169202003,
+    169202004,
+    169202005,
+    169202006,
+    169202007,
+    169202008,
+    169202009,
+    169202010,
+    169202011
+  ],
+  "no_offers": true,
+  "primary": "victory rate on mixed opponents, both vs base and single-score arms",
+  "selected_base": "stack",
+  "share_identical_post_setup_action_prefixes": true,
+  "share_raw_control_if_same_recipe_victim_and_goal": true,
+  "source": {
+    "src/colonist_rl/destination_roads.py": "561d7a50ca2dc5a33e598ca54e480cf2ecc775767052db36c7a3eaa8489c8830",
+    "src/colonist_rl/immediate_turn_win.py": "6784079ea67c59796fa9773079da67be2920b96885ad5287fbf6a34087fe9a86",
+    "src/colonist_rl/joint_strategy.py": "abe23a0f51142fa26a5cfbb3525ba795d2f805c4562ee7b767ec0f4e404de291",
+    "src/colonist_rl/multi_plan_policy.py": "96d0dcf80e375666e837e4b69ca4b2d6623ddd7f832a601d72401ab39f984226",
+    "src/colonist_rl/opening_portfolios.py": "7de10d4ccb4a0a0d34ffb49ec9ca9bf5bbd39858bde5392a3fc4274c97ffeddb",
+    "src/colonist_rl/opening_position_value.py": "d383b1172a2b7b6b6284c91c4bd720a0a0518f05fe212ede480e358a8b91b6e9",
+    "src/colonist_rl/opponents.py": "6985a6dfef3535fd81b725aa500018ae625fa7a9bdb006345993bf6ff574a71f",
+    "src/colonist_rl/public_turn_planner.py": "70bb8ff3f32c669bddea39fca08c80b951d01514f14255dc85e35a8937cdf55a",
+    "src/colonist_rl/race_action_effects.py": "4ecb9a213f0e1c133a208ea0ad4e4f7b6eba0d835c0de92616fbd2482ee1ffa0",
+    "src/colonist_rl/road_award_defense.py": "818abfa0a1e347f5eb1affce55f302b9c308dad34f2863dae8ddc9410c6366fb",
+    "src/colonist_rl/road_continuation.py": "2f86eea7c790ed2ec9f73446bf0d8968f95587fcf6cf754d14af713bdc30c367",
+    "src/colonist_rl/robber_victim.py": "1b6d155bd437c6b738455434c37fb98d902aee5d65b7a1ff1d4af0281710a214",
+    "src/colonist_rl/simulator.py": "9014796f6ef64f5b39b134f0872e30fff33bc0798ef58ac3a18df670f8bb8def",
+    "src/colonist_rl/training.py": "55c8af57229a678572107682dd6957032e4b907d570d1586043e6fbb5a75f008",
+    "tools/joint_strategy_match.py": "e9ed2ec7568eb524f65022913b87905e72bacae39d05ab638bc3a3299e553912",
+    "tools/joint_strategy_study.py": "c94c641aad9b903bea30eea892964d2c96a7f85dadea31952174d8670f1c5ec3",
+    "tools/multi_plan_cross_study.py": "9ad34a8867d9bfdb970dac966dae68df8cab498024091e4399032ab02b90ced4",
+    "tools/opening_robber_stack_study.py": "6d076a040b6d14f493362133da16faf62492846a1fa89512b53e04a7aff3f8b0",
+    "tools/race_teacher_study.py": "5018a1219e911eca52d4d71a7407fcfa9b67b585d5d69cf7cc62f0873264f805",
+    "tools/shared_prefix_match.py": "e81df892834734312e2ad7ac5681f8d2ad978605cece09b55f9ee2ec3e778a3f",
+    "tools/short_pivot_factorial.py": "f66907ea9c3dcae8d1d9b60235e5e3e01c6f1f2be7a8a57ddb1ece82dbb14863",
+    "uv.lock": "4552ab724bfcef337f2be522124164073f67739597f1173af7367e1213abd307"
+  },
+  "stack_file_hashes": {
+    "protocol.json": "ad14939e0841cb6003bfe26878d7f1232965d8c287544863bd8df60180253558",
+    "summary.json": "4658105b0d63ecf0c17c51f92bd717014d0c739754fd35f02b0a0ff2a2db0045"
+  },
+  "tables": [
+    "heuristics",
+    "mixed"
+  ],
+  "workers": 4
+}

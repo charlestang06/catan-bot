@@ -1,0 +1,753 @@
+{
+  "heuristics": {
+    "arms": {
+      "raw": {
+        "changed_first": 0,
+        "changed_second": 0,
+        "changed_victims": 0,
+        "games": 96,
+        "games_with_changed_victim": 0,
+        "mean_vp": 6.802083333333333,
+        "wins": 27
+      },
+      "recipe": {
+        "changed_first": 53,
+        "changed_second": 76,
+        "changed_victims": 0,
+        "games": 96,
+        "games_with_changed_victim": 0,
+        "mean_vp": 7.770833333333333,
+        "wins": 37
+      },
+      "stack": {
+        "changed_first": 53,
+        "changed_second": 76,
+        "changed_victims": 103,
+        "games": 96,
+        "games_with_changed_victim": 55,
+        "mean_vp": 7.708333333333333,
+        "wins": 37
+      },
+      "victim": {
+        "changed_first": 0,
+        "changed_second": 0,
+        "changed_victims": 103,
+        "games": 96,
+        "games_with_changed_victim": 61,
+        "mean_vp": 6.989583333333333,
+        "wins": 30
+      }
+    },
+    "effects": {
+      "recipe_minus_raw": {
+        "board_bootstrap_95": [
+          -0.020833333333333332,
+          0.22916666666666666
+        ],
+        "board_pair_sums": [
+          -1,
+          1,
+          -1,
+          -2,
+          1,
+          -1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          1,
+          0,
+          1,
+          2,
+          1,
+          -1,
+          1,
+          2,
+          2,
+          -1,
+          0,
+          -1,
+          -1
+        ],
+        "win_rate_difference": 0.10416666666666667,
+        "wins_gained": 22,
+        "wins_lost": 12
+      },
+      "stack_minus_raw": {
+        "board_bootstrap_95": [
+          -0.020833333333333332,
+          0.21875
+        ],
+        "board_pair_sums": [
+          1,
+          1,
+          0,
+          -2,
+          1,
+          -1,
+          2,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          -1,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          -1,
+          -1,
+          0,
+          -1
+        ],
+        "win_rate_difference": 0.10416666666666667,
+        "wins_gained": 23,
+        "wins_lost": 13
+      },
+      "stack_minus_recipe": {
+        "board_bootstrap_95": [
+          -0.09375,
+          0.09375
+        ],
+        "board_pair_sums": [
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          -2,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -2,
+          0,
+          1,
+          1,
+          -1,
+          0,
+          0,
+          0,
+          -1,
+          1,
+          0
+        ],
+        "win_rate_difference": 0.0,
+        "wins_gained": 7,
+        "wins_lost": 7
+      },
+      "stack_minus_victim": {
+        "board_bootstrap_95": [
+          -0.041666666666666664,
+          0.17708333333333334
+        ],
+        "board_pair_sums": [
+          1,
+          1,
+          0,
+          -2,
+          1,
+          -1,
+          2,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          -1,
+          1,
+          1,
+          0,
+          0,
+          2,
+          1,
+          -2,
+          0,
+          0,
+          -1
+        ],
+        "win_rate_difference": 0.07291666666666667,
+        "wins_gained": 20,
+        "wins_lost": 13
+      },
+      "victim_minus_raw": {
+        "board_bootstrap_95": [
+          -0.020833333333333332,
+          0.08333333333333333
+        ],
+        "board_pair_sums": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          -1,
+          0,
+          0
+        ],
+        "win_rate_difference": 0.03125,
+        "wins_gained": 6,
+        "wins_lost": 3
+      }
+    },
+    "interaction": {
+      "board_bootstrap_95": [
+        -0.125,
+        0.0625
+      ],
+      "board_pair_sums": [
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        -2,
+        -1,
+        -1,
+        0,
+        0,
+        1,
+        -2,
+        -1,
+        0,
+        1,
+        -1,
+        0,
+        -1,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "win_rate_difference": -0.03125
+    }
+  },
+  "mixed": {
+    "arms": {
+      "raw": {
+        "changed_first": 0,
+        "changed_second": 0,
+        "changed_victims": 0,
+        "games": 96,
+        "games_with_changed_victim": 0,
+        "mean_vp": 7.09375,
+        "wins": 29
+      },
+      "recipe": {
+        "changed_first": 53,
+        "changed_second": 77,
+        "changed_victims": 0,
+        "games": 96,
+        "games_with_changed_victim": 0,
+        "mean_vp": 7.614583333333333,
+        "wins": 36
+      },
+      "stack": {
+        "changed_first": 53,
+        "changed_second": 77,
+        "changed_victims": 102,
+        "games": 96,
+        "games_with_changed_victim": 58,
+        "mean_vp": 7.59375,
+        "wins": 38
+      },
+      "victim": {
+        "changed_first": 0,
+        "changed_second": 0,
+        "changed_victims": 100,
+        "games": 96,
+        "games_with_changed_victim": 60,
+        "mean_vp": 6.958333333333333,
+        "wins": 27
+      }
+    },
+    "effects": {
+      "recipe_minus_raw": {
+        "board_bootstrap_95": [
+          -0.052083333333333336,
+          0.20833333333333334
+        ],
+        "board_pair_sums": [
+          -1,
+          0,
+          -1,
+          0,
+          1,
+          -2,
+          3,
+          0,
+          1,
+          2,
+          0,
+          2,
+          1,
+          -1,
+          0,
+          1,
+          -2,
+          1,
+          2,
+          1,
+          -1,
+          0,
+          1,
+          -1
+        ],
+        "win_rate_difference": 0.07291666666666667,
+        "wins_gained": 18,
+        "wins_lost": 11
+      },
+      "stack_minus_raw": {
+        "board_bootstrap_95": [
+          -0.052083333333333336,
+          0.2604166666666667
+        ],
+        "board_pair_sums": [
+          -1,
+          -1,
+          -1,
+          0,
+          0,
+          -2,
+          4,
+          0,
+          1,
+          2,
+          1,
+          2,
+          2,
+          -1,
+          0,
+          2,
+          -2,
+          3,
+          1,
+          1,
+          -2,
+          0,
+          0,
+          0
+        ],
+        "win_rate_difference": 0.09375,
+        "wins_gained": 22,
+        "wins_lost": 13
+      },
+      "stack_minus_recipe": {
+        "board_bootstrap_95": [
+          -0.052083333333333336,
+          0.09375
+        ],
+        "board_pair_sums": [
+          0,
+          -1,
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          2,
+          -1,
+          0,
+          -1,
+          0,
+          -1,
+          1
+        ],
+        "win_rate_difference": 0.020833333333333332,
+        "wins_gained": 8,
+        "wins_lost": 6
+      },
+      "stack_minus_victim": {
+        "board_bootstrap_95": [
+          -0.03125,
+          0.2708333333333333
+        ],
+        "board_pair_sums": [
+          -1,
+          -1,
+          0,
+          0,
+          0,
+          -2,
+          4,
+          1,
+          1,
+          2,
+          1,
+          1,
+          2,
+          -1,
+          1,
+          2,
+          -2,
+          3,
+          1,
+          1,
+          -2,
+          0,
+          0,
+          0
+        ],
+        "win_rate_difference": 0.11458333333333333,
+        "wins_gained": 22,
+        "wins_lost": 11
+      },
+      "victim_minus_raw": {
+        "board_bootstrap_95": [
+          -0.0625,
+          0.020833333333333332
+        ],
+        "board_pair_sums": [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "win_rate_difference": -0.020833333333333332,
+        "wins_gained": 2,
+        "wins_lost": 4
+      }
+    },
+    "interaction": {
+      "board_bootstrap_95": [
+        -0.041666666666666664,
+        0.125
+      ],
+      "board_pair_sums": [
+        0,
+        -1,
+        1,
+        0,
+        -1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        -1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        -1,
+        0,
+        -1,
+        0,
+        -1,
+        1
+      ],
+      "win_rate_difference": 0.041666666666666664
+    }
+  },
+  "pooled": {
+    "arms": {
+      "raw": {
+        "changed_first": 0,
+        "changed_second": 0,
+        "changed_victims": 0,
+        "games": 192,
+        "games_with_changed_victim": 0,
+        "mean_vp": 6.947916666666667,
+        "wins": 56
+      },
+      "recipe": {
+        "changed_first": 106,
+        "changed_second": 153,
+        "changed_victims": 0,
+        "games": 192,
+        "games_with_changed_victim": 0,
+        "mean_vp": 7.692708333333333,
+        "wins": 73
+      },
+      "stack": {
+        "changed_first": 106,
+        "changed_second": 153,
+        "changed_victims": 205,
+        "games": 192,
+        "games_with_changed_victim": 113,
+        "mean_vp": 7.651041666666667,
+        "wins": 75
+      },
+      "victim": {
+        "changed_first": 0,
+        "changed_second": 0,
+        "changed_victims": 203,
+        "games": 192,
+        "games_with_changed_victim": 121,
+        "mean_vp": 6.973958333333333,
+        "wins": 57
+      }
+    },
+    "effects": {
+      "recipe_minus_raw": {
+        "board_bootstrap_95": [
+          -0.020833333333333332,
+          0.19791666666666666
+        ],
+        "board_pair_sums": [
+          -2,
+          1,
+          -2,
+          -2,
+          2,
+          -3,
+          4,
+          2,
+          2,
+          3,
+          2,
+          3,
+          1,
+          0,
+          2,
+          2,
+          -3,
+          2,
+          4,
+          3,
+          -2,
+          0,
+          0,
+          -2
+        ],
+        "win_rate_difference": 0.08854166666666667,
+        "wins_gained": 40,
+        "wins_lost": 23
+      },
+      "stack_minus_raw": {
+        "board_bootstrap_95": [
+          -0.015625,
+          0.21875
+        ],
+        "board_pair_sums": [
+          0,
+          0,
+          -1,
+          -2,
+          1,
+          -3,
+          6,
+          0,
+          1,
+          3,
+          3,
+          3,
+          2,
+          -2,
+          2,
+          4,
+          -2,
+          3,
+          3,
+          3,
+          -3,
+          -1,
+          0,
+          -1
+        ],
+        "win_rate_difference": 0.09895833333333333,
+        "wins_gained": 45,
+        "wins_lost": 26
+      },
+      "stack_minus_recipe": {
+        "board_bootstrap_95": [
+          -0.046875,
+          0.06770833333333333
+        ],
+        "board_pair_sums": [
+          2,
+          -1,
+          1,
+          0,
+          -1,
+          0,
+          2,
+          -2,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          -2,
+          0,
+          2,
+          1,
+          1,
+          -1,
+          0,
+          -1,
+          -1,
+          0,
+          1
+        ],
+        "win_rate_difference": 0.010416666666666666,
+        "wins_gained": 15,
+        "wins_lost": 13
+      },
+      "stack_minus_victim": {
+        "board_bootstrap_95": [
+          -0.020833333333333332,
+          0.20833333333333334
+        ],
+        "board_pair_sums": [
+          0,
+          0,
+          0,
+          -2,
+          1,
+          -3,
+          6,
+          1,
+          1,
+          2,
+          3,
+          2,
+          3,
+          -2,
+          2,
+          3,
+          -2,
+          3,
+          3,
+          2,
+          -4,
+          0,
+          0,
+          -1
+        ],
+        "win_rate_difference": 0.09375,
+        "wins_gained": 42,
+        "wins_lost": 24
+      },
+      "victim_minus_raw": {
+        "board_bootstrap_95": [
+          -0.026041666666666668,
+          0.036458333333333336
+        ],
+        "board_pair_sums": [
+          0,
+          0,
+          -1,
+          0,
+          0,
+          0,
+          0,
+          -1,
+          0,
+          1,
+          0,
+          1,
+          -1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          -1,
+          0,
+          0
+        ],
+        "win_rate_difference": 0.005208333333333333,
+        "wins_gained": 8,
+        "wins_lost": 7
+      }
+    },
+    "interaction": {
+      "board_bootstrap_95": [
+        -0.057291666666666664,
+        0.06770833333333333
+      ],
+      "board_pair_sums": [
+        2,
+        -1,
+        2,
+        0,
+        -1,
+        0,
+        2,
+        -1,
+        -1,
+        -1,
+        1,
+        -1,
+        2,
+        -2,
+        0,
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        -2,
+        0,
+        0,
+        1
+      ],
+      "win_rate_difference": 0.005208333333333333
+    }
+  },
+  "selected_base": "stack"
+}
