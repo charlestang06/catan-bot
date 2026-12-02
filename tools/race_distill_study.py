@@ -82,9 +82,8 @@ def run(confirmation: Path, forecast: Path, parent_path: Path, out: Path) -> dic
     from colonist_rl.race_ssl_capture import read_episode
     from colonist_rl.race_ssl_model import load_pretrained_backbone
     from colonist_rl.race_to_ten import RaceToTenPolicy
-    from tools.race_teacher_study import SEEDS, _source
-
     from colonist_rl.training import load_checkpoint
+    from tools.race_teacher_study import SEEDS, _source
 
     confirm_bytes = confirmation.read_bytes()
     require_confirmation(

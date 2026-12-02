@@ -239,6 +239,21 @@ progress. Use terminal winning initially in new studies. Test any reward shaping
 separately against the unchanged objective, checking loops and actual wins.
 Resource scarcity is contextual information to test, not a universal reward table.
 
+## December 2 race-to-ten and self-supervised study
+
+The [race-to-ten pilot](experiments/race-to-ten-ssl-2026-12-02/RESULT.md)
+resolved 144 corrected-engine games. The teacher won 15/48 against 12/48
+for each control. The three-win gain fell one short of the predeclared
+gate, so confirmation and matched distillation stayed closed. Blind review
+favored several first actions on scoring routes. Corrected-engine replay
+then found one missed multi-action win and one winning route that the
+teacher found and abandoned during replanning.
+
+On a separate 32-TRAIN and eight-DEV board split, the self-supervised
+forecaster beat the analytic control on three targets. Its scores were
+close to fixed training frequencies, and its forecasts barely moved when
+the paired replay replaced a bank trade with passing.
+
 ## Make experiments faster and more useful
 
 The loop is: diagnosed weakness → one mechanism → inspect changed decisions and
