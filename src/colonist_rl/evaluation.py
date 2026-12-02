@@ -329,10 +329,10 @@ def _evaluate_matches(
                 if deadline is not None and time.monotonic() >= deadline:
                     expired = True
                     break
-                if not no_offers:
-                    driver.maybe_offer(
-                        deadline=deadline, focal_policy=actor if planner_trades else None
-                    )
+                if planner_trades:
+                    driver.maybe_offer(deadline=deadline, focal_policy=actor)
+                elif not no_offers:
+                    driver.maybe_offer(deadline=deadline)
                 if deadline is not None and time.monotonic() >= deadline:
                     expired = True
                     break
