@@ -114,11 +114,11 @@ even when the replacement offer reuses its ID. This rejects late responses.
 
 ## Goal-directed planner offers
 
-Use the named simulator planner with `--planner-trades` to enable experimental
-player-to-player offers.
+The named simulator planner makes goal-directed player-to-player offers by
+default in games with public opponents and offers enabled.
 
 ```sh
-uv run colonist-rl simulate --candidate planner --planner-trades --games 4 --seed 189201001
+uv run colonist-rl simulate --candidate planner --games 4 --seed 189201001
 ```
 
 The planner considers one-for-one trades that open an immediate city or
@@ -134,5 +134,5 @@ pieces.
 
 The sample shares are heuristic estimates of affordability and incentives.
 The simulator gives the planner one proposal opportunity per turn and reports
-`focal_offers` and `focal_offers_accepted`. Omit the flag to compare with focal
-offers disabled. The heuristic opponents can propose trades in both runs.
+`focal_offers` and `focal_offers_accepted`. Use `--no-planner-trades` to disable
+focal offers. The heuristic opponents can propose trades in both runs.

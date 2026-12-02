@@ -1231,7 +1231,7 @@ def evaluate(
     deadline=None,
     on_game_end=None,
     opponent_lineup=None,
-    planner_trades=False,
+    planner_trades=None,
 ):
     """Legacy game-count evaluation; explicit board seeds select complete blocks.
 

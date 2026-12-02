@@ -69,7 +69,7 @@ class PlannerPolicy:
         robber_victim: bool = False,
         destination_roads: bool = False,
         road_defense: bool = False,
-        goal_trades: bool = False,
+        goal_trades: bool = True,
     ):
         self.goal_trades = goal_trades
         factories = tuple(

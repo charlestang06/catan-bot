@@ -47,7 +47,7 @@ def _view():
 
 def test_proposer_asks_for_third_ore_without_feeding_the_leaders_settlement():
     view = _view()
-    offer = PlannerPolicy(goal_trades=True).propose(view)
+    offer = PlannerPolicy().propose(view)
 
     assert offer is not None
     assert (offer.recipient, offer.give, offer.receive) == (1, WOOD, ORE)
@@ -112,7 +112,6 @@ def test_simulate_routes_planner_offers_and_acceptances(capsys):
             "simulate",
             "--candidate",
             "planner",
-            "--planner-trades",
             "--games",
             "1",
             "--seed",
@@ -147,3 +146,25 @@ def test_proposer_declines_when_the_trade_funds_a_winning_city_and_settlement():
     )
 
     assert PlannerPolicy(goal_trades=True).propose(view) is None
+
+
+def test_simulate_can_disable_focal_planner_offers(capsys):
+    status = main(
+        [
+            "simulate",
+            "--candidate",
+            "planner",
+            "--no-planner-trades",
+            "--games",
+            "1",
+            "--seed",
+            "189201001",
+            "--max-game-steps",
+            "160",
+        ]
+    )
+
+    assert status == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["candidate_identity"] == "public-planner-v2"
+    assert "focal_offers" not in result
