@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ..contracts import Action, Observation, TradeOffer
 from .destination_roads import destination_evaluator
+from .goal_trade import propose_goal_trade
 from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly
 from .multi_plan_policy import EvaluatorFactory, compose_scores, recipe_placement
@@ -68,7 +69,9 @@ class PlannerPolicy:
         robber_victim: bool = False,
         destination_roads: bool = False,
         road_defense: bool = False,
+        goal_trades: bool = False,
     ):
+        self.goal_trades = goal_trades
         factories = tuple(
             factory
             for enabled, factory in (
@@ -90,4 +93,6 @@ class PlannerPolicy:
         return winner if winner is not None else self._finisher.act(view)
 
     def propose(self, view: Observation) -> TradeOffer | None:
+        if self.goal_trades:
+            return None if immediate_win_action(view) is not None else propose_goal_trade(view)
         return self._economy.raw.propose(view)

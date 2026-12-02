@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from functools import cache
 
 from .consequences import PUBLIC_BUILD_COSTS
-from .contracts import Action, Observation, ResourceVector
+from .contracts import ZERO, Action, Observation, ResourceVector
 from .public_turn_planner import PublicTurnPlannerPolicy
 from .race_to_ten import _trail_length
 from .settlement_sites import connectable_road_edges, connected_settlement_sites
@@ -59,23 +59,24 @@ def _bounded_hands(lower, upper, count):
     return tuple(result)
 
 
-def _proposer_hands(view, offer):
+def possible_trade_hands(view: Observation, seat: int, required: ResourceVector = ZERO):
+    """Sample public-compatible hands, optionally conditioning on disclosed cards."""
     players = {player.player_id: player for player in view.players}
     beliefs = {belief.player_id: belief for belief in view.beliefs}
-    belief = beliefs.get(offer.proposer)
+    belief = beliefs.get(seat)
     other_floor = tuple(
-        sum(b.lower[i] for p, b in beliefs.items() if p != offer.proposer and p != view.player_id)
+        sum(b.lower[i] for p, b in beliefs.items() if p != seat and p != view.player_id)
         for i in range(5)
     )
-    lower = tuple(max(belief.lower[i] if belief else 0, g) for i, g in enumerate(offer.give))
+    lower = tuple(max(belief.lower[i] if belief else 0, g) for i, g in enumerate(required))
     upper = tuple(
         min(supply - view.hand[i] - other_floor[i], belief.upper[i] if belief else supply)
         for i, supply in enumerate(view.rules.bank_resources)
     )
-    return _bounded_hands(lower, upper, players[offer.proposer].resource_count)
+    return _bounded_hands(lower, upper, players[seat].resource_count)
 
 
-def _build_options(view: Observation, seat: int):
+def point_build_options(view: Observation, seat: int):
     """A bounded set of vacant and connected one-build point opportunities."""
     player = next(p for p in view.players if p.player_id == seat)
     incumbents = [p.player_id for p in view.players if p.has_longest_road]
@@ -127,14 +128,16 @@ def _build_options(view: Observation, seat: int):
     return tuple(result)
 
 
-def _points(hand, options):
+def affordable_build_points(hand, options):
     return max(
         (gain for cost, gain in options if all(n >= k for n, k in zip(hand, cost, strict=True))),
         default=0,
     )
 
 
-def _trade(hand: ResourceVector, give: ResourceVector, receive: ResourceVector) -> ResourceVector:
+def hand_after_trade(
+    hand: ResourceVector, give: ResourceVector, receive: ResourceVector
+) -> ResourceVector:
     return tuple(h - g + r for h, g, r in zip(hand, give, receive, strict=True))
 
 
@@ -147,17 +150,19 @@ def assess_incoming(view: Observation) -> IncomingRisk:
         or not validate_trade_offer(offer, view, view.context)
     ):
         return IncomingRisk(0, 0, 0, 0)
-    own_options = _build_options(view, view.player_id)
-    own_after = _trade(view.hand, offer.receive, offer.give)
-    own_gain = _points(own_after, own_options) - _points(view.hand, own_options)
+    own_options = point_build_options(view, view.player_id)
+    own_after = hand_after_trade(view.hand, offer.receive, offer.give)
+    own_gain = affordable_build_points(own_after, own_options) - affordable_build_points(
+        view.hand, own_options
+    )
     proposer = next(p for p in view.players if p.player_id == offer.proposer)
-    possibilities = _proposer_hands(view, offer)
-    options = _build_options(view, offer.proposer)
+    possibilities = possible_trade_hands(view, offer.proposer, offer.give)
+    options = point_build_options(view, offer.proposer)
     new_points = new_wins = 0
     points_to_win = view.rules.victory_points - proposer.victory_points
     for hand in possibilities:
-        before = _points(hand, options)
-        after = _points(_trade(hand, offer.give, offer.receive), options)
+        before = affordable_build_points(hand, options)
+        after = affordable_build_points(hand_after_trade(hand, offer.give, offer.receive), options)
         new_points += after > before
         new_wins += before < points_to_win <= after
     size = len(possibilities)

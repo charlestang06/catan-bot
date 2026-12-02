@@ -62,6 +62,7 @@ def evaluate_blocks(
     historical_policies=(),
     no_offers=False,
     corrected_topology=False,
+    planner_trades=False,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -81,7 +82,9 @@ def evaluate_blocks(
     ``no_offers=True`` explicitly suppresses all domestic proposals, including
     lineups without native opponents; the default preserves existing routing.
     ``corrected_topology=True`` selects the opt-in road topology repair.
-    The named ``candidate="planner"`` uses corrected topology.
+    The named ``candidate="planner"`` uses corrected topology. Set
+    ``planner_trades=True`` to let it initiate goal-directed domestic offers
+    in games with public opponents and offers enabled.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -100,6 +103,7 @@ def evaluate_blocks(
         historical_policies=historical_policies,
         no_offers=no_offers,
         corrected_topology=corrected_topology,
+        planner_trades=planner_trades,
     )
 
 
@@ -163,6 +167,7 @@ def _evaluate_matches(
     historical_policies=(),
     no_offers=False,
     corrected_topology=False,
+    planner_trades=False,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -217,6 +222,12 @@ def _evaluate_matches(
     has_native = _native_focal_identity is not None or any(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
+    if type(planner_trades) is not bool:
+        raise ValueError("planner_trades must be a boolean")
+    if planner_trades and (not planner_candidate or no_offers or has_native):
+        raise ValueError(
+            "planner_trades requires the planner, public opponents, and enabled offers"
+        )
     if has_native and deadline is None:
         raise ValueError("native evaluation requires an explicit whole-run deadline")
     historical = tuple(deepcopy(p).eval().requires_grad_(False) for p in historical_policies)
@@ -292,7 +303,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = PlannerPolicy()
+                actor = PlannerPolicy(goal_trades=planner_trades)
             else:
                 actor = (
                     (
@@ -315,7 +326,9 @@ def _evaluate_matches(
                     expired = True
                     break
                 if not no_offers:
-                    driver.maybe_offer(deadline=deadline)
+                    driver.maybe_offer(
+                        deadline=deadline, focal_policy=actor if planner_trades else None
+                    )
                 if deadline is not None and time.monotonic() >= deadline:
                     expired = True
                     break
@@ -408,6 +421,14 @@ def _evaluate_matches(
                 "steps": env.version,
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
+                **(
+                    {
+                        "focal_offers": driver.focal_offers,
+                        "focal_offers_accepted": driver.focal_offers_accepted,
+                    }
+                    if planner_trades
+                    else {}
+                ),
                 "learner_decisions": decisions,
                 "non_forced_decisions": non_forced,
                 "phase_counts": dict(phases),
@@ -496,7 +517,22 @@ def _evaluate_matches(
             else {}
         ),
         **({"candidate_identity": GreedyNoTrade().identity} if greedy_candidate else {}),
-        **({"candidate_identity": PlannerPolicy.identity} if planner_candidate else {}),
+        **(
+            {
+                "candidate_identity": PlannerPolicy.identity
+                + ("+goal-trades-v1" if planner_trades else "")
+            }
+            if planner_candidate
+            else {}
+        ),
+        **(
+            {
+                "focal_offers": sum(row["focal_offers"] for row in selected),
+                "focal_offers_accepted": sum(row["focal_offers_accepted"] for row in selected),
+            }
+            if planner_trades
+            else {}
+        ),
         **(
             {"baseline_identity": GreedyNoTrade().identity}
             if baseline == "greedy_no_trade" and opponent_lineup is None
