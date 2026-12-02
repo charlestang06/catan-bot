@@ -8,6 +8,7 @@ from dataclasses import asdict
 from .contracts import Action, Observation
 from .immediate_turn_win import immediate_win_action
 from .joint_strategy import GuardedStrategy
+from .monopoly_policy import choose_monopoly
 from .opening_position_value import opening_slate, setup_stage
 from .public_turn_planner import PositionEvaluator, _context_supported, plan_turn
 from .robber_victim import select_victim
@@ -42,11 +43,12 @@ class MultiPlanPolicy:
         *,
         goal: str = "raw",
         victim: bool = False,
+        monopoly: bool = True,
         factories: tuple[EvaluatorFactory, ...] = (),
     ):
         if factories and goal != "raw":
             raise ValueError("projected scoring is defined for the raw turn planner")
-        self.parent = GuardedStrategy(goal)
+        self.parent = GuardedStrategy(goal, monopoly=monopoly)
         self.factories = factories
         self.victim = victim
         self.victim_changes: list[dict] = []
@@ -62,7 +64,15 @@ class MultiPlanPolicy:
             )
             if evaluators:
                 self.evaluator_activations += 1
-                return plan_turn(view, evaluator=compose_scores(evaluators)).first_action
+                evaluate = compose_scores(evaluators)
+
+                def ordinary(position: Observation) -> Action:
+                    return plan_turn(position, evaluator=evaluate).first_action
+
+                incumbent = ordinary(view)
+                if self.parent.monopoly:
+                    return choose_monopoly(view, incumbent, ordinary)
+                return incumbent
         incumbent = self.parent.act(view)
         if not self.victim or incumbent.kind != "MOVE_ROBBER":
             return incumbent

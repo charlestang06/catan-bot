@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from .contracts import Action, Observation
 from .immediate_turn_win import immediate_win_action
+from .monopoly_policy import choose_monopoly
 from .opening_portfolios import OpeningPortfolio
 from .opening_position_value import opening_slate, setup_stage
 
@@ -11,16 +12,23 @@ STRATEGIES = ("raw", "knight_city")
 
 
 class GuardedStrategy:
-    """Use one identical immediate-win guard for both economic strategies."""
+    """Share immediate-win and Monopoly decisions across economic strategies."""
 
-    def __init__(self, goal: str):
+    def __init__(self, goal: str, *, monopoly: bool = True):
         if goal not in STRATEGIES:
             raise ValueError(f"unknown joint strategy {goal}")
         self.goal = goal
+        self.monopoly = monopoly
         self.portfolio = OpeningPortfolio(goal, win_guard=False)
 
     def act(self, view: Observation) -> Action:
-        return immediate_win_action(view) or self.portfolio.act(view)
+        winner = immediate_win_action(view)
+        if winner is not None:
+            return winner
+        incumbent = self.portfolio.act(view)
+        if self.monopoly:
+            return choose_monopoly(view, incumbent, self.portfolio.act)
+        return incumbent
 
 
 def first_placement(view: Observation, incumbent: Action, mode: str) -> Action:
