@@ -14,6 +14,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from colonist_rl.adapters.observation_io import observation_to_dict
+from colonist_rl.catanatron_topology import TOPOLOGY_SHIM_ID
 from colonist_rl.engine_identity import BACKEND_VERSION
 from colonist_rl.evaluation import evaluate_blocks
 from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
@@ -50,7 +51,7 @@ def _source():
         "commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=_ROOT, text=True
         ).strip(),
-        "backend": f"{BACKEND_VERSION}+edge-components-v1",
+        "backend": f"{BACKEND_VERSION}+{TOPOLOGY_SHIM_ID}",
         "files": {
             name: hashlib.sha256((source / name).read_bytes()).hexdigest()
             for name in (
@@ -159,9 +160,10 @@ class _PublicActor:
         before = step.before
         seat, turn = before.player_id, before.context.turn_number
         if seat in self.pending:
-            pending_turn, trace = self.pending[seat]
+            pending_turn, traces = self.pending[seat]
             if pending_turn == turn:
-                trace["executed_turn"].append(asdict(step.action))
+                for trace in traces:
+                    trace["executed_turn"].append(asdict(step.action))
             else:
                 self.pending.pop(seat)
         if before.own_victory_points + 3 >= before.rules.victory_points:
@@ -195,9 +197,7 @@ class _PublicActor:
             "executed_turn": [asdict(step.action)],
         }
         self.changed.append(trace)
-        # The first divergence in the turn retains the complete continuation.
-        if seat not in self.pending:
-            self.pending[seat] = turn, trace
+        self.pending.setdefault(seat, (turn, []))[1].append(trace)
 
 
 def _play_board(job):
@@ -236,22 +236,27 @@ def _play_board(job):
 
 
 def _blind_sample(traces):
+    def public_key(trace):
+        return [trace["before"], sorted((_sha(trace["teacher"]), _sha(trace["raw"])))]
+
     # Equal allocation across teacher action families when supplied by the run.
     grouped = {}
     for trace in traces:
         grouped.setdefault(trace["teacher"]["kind"], []).append(trace)
     for group in grouped.values():
-        group.sort(key=_sha)
+        group.sort(key=lambda trace: _sha(public_key(trace)))
     selected = []
     while len(selected) < 32 and any(grouped.values()):
         for group in grouped.values():
             if group and len(selected) < 32:
                 selected.append(group.pop(0))
-    selected.sort(key=_sha)
+    selected.sort(key=lambda trace: _sha(public_key(trace)))
     packet, key = [], {}
     for i, trace in enumerate(selected):
         identifier = f"race-{i + 1:02}"
-        order = ("teacher", "raw") if int(_sha(trace), 16) % 2 else ("raw", "teacher")
+        digest = _sha(["order", public_key(trace), i])
+        ordered = sorted(("teacher", "raw"), key=lambda name: _sha(trace[name]))
+        order = ordered if int(digest, 16) % 2 else ordered[::-1]
         packet.append(
             {
                 "case": identifier,
