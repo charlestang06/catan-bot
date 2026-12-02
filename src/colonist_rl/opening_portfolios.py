@@ -256,7 +256,7 @@ def _army_target(rivals) -> int:
     return max(3, 1 + next((p.played_knights for p in rivals if p.has_largest_army), 2))
 
 
-def _economy(view: Observation, arm: str, own, rivals) -> Action:
+def _economy(view: Observation, arm: str, own, rivals, *, held_road_buffer=True) -> Action:
     pips = _vertex_pips(view, suppress_robber=True)
     production = _owned_pips(view, pips, view.player_id)
     weights = _WEIGHTS[arm]
@@ -275,7 +275,9 @@ def _economy(view: Observation, arm: str, own, rivals) -> Action:
     settlements = (
         {v: settlement_priority + 0.25 * quality[v] for v in sites} if own.settlements_left else {}
     )
-    roads = _award_roads(view, own, rivals) if arm == "road" and own.roads_left else {}
+    roads = {}
+    if arm == "road" and own.roads_left and (held_road_buffer or not own.has_longest_road):
+        roads = _award_roads(view, own, rivals)
     access_before = max((quality[v] for v in sites), default=0.0)
     if own.roads_left and own.settlements_left:
         for edge, (direct, following) in frontier.items():
@@ -332,11 +334,12 @@ def _economy(view: Observation, arm: str, own, rivals) -> Action:
 class OpeningPortfolio:
     """A fixed continuation that delegates common setup and unsupported prompts to raw."""
 
-    def __init__(self, arm: str, *, win_guard: bool = True):
+    def __init__(self, arm: str, *, win_guard: bool = True, held_road_buffer: bool = True):
         if arm not in ARMS:
             raise ValueError("unknown opening portfolio")
         self.arm = arm
         self.win_guard = win_guard
+        self.held_road_buffer = held_road_buffer
         self.raw = PublicTurnPlannerPolicy()
 
     def act(self, view: Observation) -> Action:
@@ -397,4 +400,4 @@ class OpeningPortfolio:
             action = self.raw.act(view)
             if action.kind.startswith("PLAY_"):
                 return action
-        return _economy(view, self.arm, own, rivals)
+        return _economy(view, self.arm, own, rivals, held_road_buffer=self.held_road_buffer)
