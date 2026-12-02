@@ -4,10 +4,9 @@ Synthetic Observation records only: no collector, board generation, engine, mode
 checkpoint or teacher. This file is authored but must be run only by Root.
 """
 
-from copy import deepcopy
-from dataclasses import replace
 import math
 import random
+from copy import deepcopy
 
 import numpy as np
 import pytest

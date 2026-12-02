@@ -1,9 +1,6 @@
-"""Opt-in BUY fallback regression tests; public projections only, never engine replay.
+"""Public-projection regression tests for the opt-in winning BUY fallback."""
 
-This external tests-first file is intended for Root to copy beside fixtures/ and run.
-No closed known-win fixture, probe, outcome, model, simulator, or old test is imported.
-"""
-
+import hashlib
 import inspect
 import json
 import unittest
@@ -11,7 +8,6 @@ from copy import deepcopy
 from dataclasses import asdict, replace
 from pathlib import Path
 from unittest.mock import patch
-
 
 FIXTURE = Path(__file__).with_name("fixtures") / "train018-seat0-own95-before.json"
 FLAG = "search_build_win_before_buy"
@@ -64,6 +60,15 @@ class BuyWinningPrefixTests(unittest.TestCase):
         self.assertGreaterEqual(
             observation.own_victory_points + state.building_point_gain,
             observation.rules.victory_points,
+        )
+
+    def test_original_canonical_observation_hash_is_preserved(self):
+        canonical = json.dumps(
+            json.loads(FIXTURE.read_bytes()), sort_keys=True, separators=(",", ":"), allow_nan=False
+        ).encode()
+        self.assertEqual(
+            hashlib.sha256(canonical).hexdigest(),
+            "b00b0d20011804dc68e1a927a08320f55e5b61b936d0ce28cd4a53da22766ea2",
         )
 
     def test_01_opt_in_keyword_exists_and_defaults_to_false(self):
@@ -125,7 +130,13 @@ class BuyWinningPrefixTests(unittest.TestCase):
         # Manufactured one-hex public view, following basic-test construction only.
         # BUY is fixed as H fallback to isolate the branch; all search remains real.
         from colonist_rl.board import BoardSpec, RulesConfig
-        from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer
+        from colonist_rl.contracts import (
+            Action,
+            Building,
+            DecisionContext,
+            Observation,
+            PublicPlayer,
+        )
 
         hand = (2, 2, 1, 1, 1)
         ordinary = Observation(

@@ -6,10 +6,10 @@ import unittest
 from dataclasses import replace
 
 import torch
+from test_road_continuation import view
 from torch import nn
 
 from colonist_rl.contracts import Action
-from test_road_continuation import view
 
 
 class CountingParent(nn.Module):
