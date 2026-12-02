@@ -106,7 +106,19 @@ def test_evaluation_rejects_goal_trades_when_all_offers_are_disabled():
         evaluate_blocks(board_seeds=[413], candidate="planner", no_offers=True, planner_trades=True)
 
 
-def test_simulate_routes_planner_offers_and_acceptances(capsys):
+def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypatch):
+    from colonist_rl.simulator import FourPlayerGame
+
+    offers = []
+    submit = FourPlayerGame.offer_trade
+
+    def record_offer(game, offer):
+        result = submit(game, offer)
+        if offer.proposer == 0:
+            offers.append(offer)
+        return result
+
+    monkeypatch.setattr(FourPlayerGame, "offer_trade", record_offer)
     status = main(
         [
             "simulate",
@@ -117,14 +129,14 @@ def test_simulate_routes_planner_offers_and_acceptances(capsys):
             "1",
             "--seed",
             "189201001",
-            "--max-game-steps",
-            "160",
         ]
     )
 
     assert status == 0
     result = json.loads(capsys.readouterr().out)
     assert 0 < result["focal_offers_accepted"] <= result["focal_offers"]
+    assert any(sum(offer.give) == 2 and sum(offer.receive) == 1 for offer in offers)
+    assert result["candidate_identity"] == "public-planner-v3+protected-pricing-v1"
 
 
 def test_proposer_declines_when_the_trade_funds_a_winning_city_and_settlement():

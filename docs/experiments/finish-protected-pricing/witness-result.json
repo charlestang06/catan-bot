@@ -1,0 +1,255 @@
+{
+  "source_commit": "de45b376",
+  "source_journal": "docs/experiments/trade-price-hard/games.jsonl.gz",
+  "source_journal_sha256": "0e41bf5e74bea3c76940a1c87f2a64e9fe1851f6d60d07195998855588a4bbca",
+  "source_witness": "docs/experiments/trade-price-promotion/certain-win-counterexample.json",
+  "board": 198724100,
+  "seat": 2,
+  "version": 263,
+  "construction": "Archived board and action prefix with four controlled hands and reconciled bank and beliefs.",
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "branches": {
+    "skip": {
+      "proposed": {
+        "offer_id": "priced-2-263",
+        "proposer": 2,
+        "recipient": 1,
+        "give": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "submitted": false,
+      "response": null,
+      "recipient_incentive": null,
+      "proof_after_response": [
+        {
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23
+        }
+      ],
+      "executed": [
+        {
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23
+        }
+      ],
+      "points_at_turn_end": 10,
+      "winner_at_turn_end": 2
+    },
+    "guarded": {
+      "proposed": {
+        "offer_id": "priced-2-263",
+        "proposer": 2,
+        "recipient": 1,
+        "give": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "submitted": true,
+      "response": "REJECT_TRADE",
+      "recipient_incentive": 0.08,
+      "proof_after_response": [
+        {
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23
+        }
+      ],
+      "executed": [
+        {
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23
+        }
+      ],
+      "points_at_turn_end": 10,
+      "winner_at_turn_end": 2
+    },
+    "incentive": {
+      "proposed": {
+        "offer_id": "priced-2-263",
+        "proposer": 2,
+        "recipient": 1,
+        "give": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "submitted": true,
+      "response": "ACCEPT_TRADE",
+      "recipient_incentive": 0.08,
+      "proof_after_response": null,
+      "executed": [
+        {
+          "kind": "BUILD_CITY",
+          "target": 52
+        },
+        {
+          "kind": "END_TURN"
+        }
+      ],
+      "points_at_turn_end": 9,
+      "winner_at_turn_end": null
+    },
+    "protected": {
+      "proposed": null,
+      "submitted": false,
+      "response": null,
+      "recipient_incentive": null,
+      "proof_after_response": [
+        {
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23
+        }
+      ],
+      "executed": [
+        {
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23
+        }
+      ],
+      "points_at_turn_end": 10,
+      "winner_at_turn_end": 2
+    }
+  }
+}

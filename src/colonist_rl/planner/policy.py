@@ -31,6 +31,7 @@ class PlannerPolicy:
     """
 
     identity = "public-planner-v3"
+    trade_identity = "protected-pricing-v1"
 
     def __init__(
         self, config: TurnPlannerConfig | None = None, *, unblock_before_roll: bool = True
@@ -56,4 +57,7 @@ class PlannerPolicy:
         return action
 
     def propose(self, view: Observation) -> TradeOffer | None:
-        return self._economy.raw.propose(view)
+        """Price a domestic offer while preserving a certified same-turn win."""
+        from .priced_trade import protected_priced_trade_decision
+
+        return protected_priced_trade_decision(view, finisher=self._finisher).offer

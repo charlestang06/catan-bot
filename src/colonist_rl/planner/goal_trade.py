@@ -91,10 +91,9 @@ def _partner_rank(view: Observation, partner: PublicPlayer, candidates):
                 yield rank, offer
 
 
-def propose_goal_trade(view: Observation) -> TradeOffer | None:
-    """Ask for a card that enables a city or connected settlement this turn."""
+def can_propose_goal_trade(view: Observation) -> bool:
     context = view.context
-    if (
+    return not (
         view.rules != _STANDARD
         or view.board.version != "hex-v1"
         or view.schema_version != 1
@@ -108,8 +107,14 @@ def propose_goal_trade(view: Observation) -> TradeOffer | None:
         or not context.eligible_partners
         or not any(action.kind == "END_TURN" for action in view.legal_actions)
         or any(action.kind in ("BUILD_CITY", "BUILD_SETTLEMENT") for action in view.legal_actions)
-    ):
+    )
+
+
+def propose_goal_trade(view: Observation) -> TradeOffer | None:
+    """Ask for a card that enables a city or connected settlement this turn."""
+    if not can_propose_goal_trade(view):
         return None
+    context = view.context
     options = tuple(
         (cost, gain)
         for cost, gain in point_build_options(view, view.player_id)

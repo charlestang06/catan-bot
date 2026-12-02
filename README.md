@@ -18,10 +18,15 @@ Requires Python 3.11+; development was verified with Python 3.13 on macOS.
 uv sync --extra dev
 uv run colonist-rl board --players 6
 uv run colonist-rl simulate --games 4
+uv run colonist-rl simulate --candidate planner --planner-trades --games 4
 uv run colonist-rl train --updates 10 --rollout 64 --warmstart-decisions 256
 uv run colonist-rl evaluate --checkpoint checkpoints/latest.pt --games 16 --compare-rejection
 uv run pytest -q
 ```
+
+The planner can offer one or two cards for a resource that funds a city or
+settlement. It withholds the offer when it can already win that turn.
+[Planner trading and matched results](docs/trades.md#priced-planner-offers)
 
 The `train` CLI is available experimental PPO infrastructure; sustained PPO is
 deferred in the research roadmap. It uses a small graph encoder and GRU with

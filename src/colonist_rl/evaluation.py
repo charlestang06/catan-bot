@@ -83,7 +83,7 @@ def evaluate_blocks(
     lineups without native opponents; the default preserves existing routing.
     ``corrected_topology=True`` selects the opt-in road topology repair.
     The named ``candidate="planner"`` uses corrected topology. Pass
-    ``planner_trades=True`` to enable its goal-directed domestic offers in
+    ``planner_trades=True`` to enable its finish-protected priced offers in
     games with public opponents and offers enabled.
     """
     seeds = _seed_list(board_seeds)
@@ -239,9 +239,7 @@ def _evaluate_matches(
         )
     if planner_candidate:
         from .planner import PlannerPolicy
-        from .planner.goal_trade import GoalTradePlannerPolicy
 
-        planner_class = GoalTradePlannerPolicy if planner_trades else PlannerPolicy
         corrected_topology = True
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
     identity = (
@@ -306,7 +304,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = planner_class()
+                actor = PlannerPolicy()
             else:
                 actor = (
                     (
@@ -523,7 +521,7 @@ def _evaluate_matches(
         **(
             {
                 "candidate_identity": PlannerPolicy.identity
-                + ("+goal-trades-v1" if planner_trades else "")
+                + (f"+{PlannerPolicy.trade_identity}" if planner_trades else "")
             }
             if planner_candidate
             else {}

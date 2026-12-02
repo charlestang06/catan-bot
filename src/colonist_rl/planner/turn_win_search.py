@@ -336,6 +336,13 @@ class TurnWinPolicy:
         self.follow_through = follow_through
         self._pending = None
 
+    def pending_proof(self, view: Observation) -> TurnWinProof | None:
+        """Revalidate a carried public route without advancing the action policy."""
+        if self._pending is None:
+            return None
+        turn = _public_turn(view)
+        return self._pending.revalidate(turn) if turn is not None else None
+
     def decide(self, view: Observation) -> TurnWinDecision:
         pending, self._pending = self._pending, None
         turn = _public_turn(view) if self.search or self.follow_through else None

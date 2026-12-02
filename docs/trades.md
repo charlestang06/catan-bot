@@ -112,36 +112,47 @@ the latest observation and happen at the engine's atomic commit boundary.
 A changed version or a changed incoming offer invalidates the old decision,
 even when the replacement offer reuses its ID. This rejects late responses.
 
-## Goal-directed planner offers
+<a id="goal-directed-planner-offers"></a>
 
-Use `--planner-trades` to enable goal-directed player-to-player offers for
-the named simulator planner in games with public opponents.
+## Priced planner offers
+
+Use `--planner-trades` to let the planner propose domestic trades to public
+opponents. Python callers use `PlannerPolicy.propose(view)` on the same
+instance that chooses their ordinary moves.
 
 ```sh
 uv run colonist-rl simulate --candidate planner --planner-trades --games 4 --seed 189201001
 ```
 
-The planner considers one-for-one trades that open an immediate city or
-connected settlement. It checks the hand after the exchange, so the offered
-card cannot itself be required for that build. It skips the proposal when a
-city or settlement is already available or one legal bank trade can fund one.
+The planner asks for one resource and can offer one or two cards for it. The
+exchange must fund an immediate city or connected settlement and score higher
+than keeping the hand or taking the best legal bank trade. The planner uses
+public information to estimate which partner can pay, whether the offer helps
+that partner build, and whether the next roll could let the partner score.
 
-The planner ranks partners by the share of sampled public hands that can pay
-and move closer to a build. It penalizes offers that help a rival fund a point
-build. It vetoes a trade that would let a sampled hand reach the public point
-target with one build or a city and a connected settlement using available
-pieces.
+Before sending an offer, the planner checks for a proven win this turn,
+including any winning route it has already started. In one replay it held one
+brick, three wheat and two ore at eight points. Trading three wheat at its 3:1
+port supplied the wood to build a road, take Longest Road and reach ten.
+Offering brick and wheat for ore instead funded a city upgrade but left it
+at nine. The planner withholds the player offer when it can certify the win.
+[Replayed position](experiments/finish-protected-pricing/README.md)
 
-The sample shares are heuristic estimates of affordability and incentives.
 The simulator gives the planner one proposal opportunity per turn and reports
-`focal_offers` and `focal_offers_accepted`. Use `--no-planner-trades` to disable
+`focal_offers` and `focal_offers_accepted`. Runs with pricing carry the
+`+protected-pricing-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
 focal offers. The heuristic opponents can propose trades in both runs.
 
-A 16-board paired simulator screen at source revision `55ce2271` used
+With pre-roll Knights enabled, protected pricing won 123/384 matched games
+against 105/384 for the earlier one-for-one proposer, a gain of 4.69 percentage
+points (95% whole-board interval +1.30 to +8.33). On eight independent boards
+the result was 41/128 versus 40/128. Both comparisons enabled domestic offers
+for both policies. [24-board comparison](experiments/protected-price-confirmation/knight-crossed/RESULT.md) · [Eight-board check](experiments/protected-price-confirmation/knight-default/RESULT.md)
+
+An earlier 16-board screen of the one-for-one proposer at revision `55ce2271` used
 boards 189203001–189203016 and rotated the planner through all four seats.
 Against three heuristic opponents, the planner won 20/64 games with the
 option and 17/64 with focal proposals disabled. The difference was +4.69
 percentage points with a 95% whole-board bootstrap interval of −6.25 to
 +14.06 points. Of 105 offers, 74 were accepted and 73 immediately led to
-a city or settlement. The option is supported for simulator play. The
-win-rate effect remains uncertain.
+a city or settlement.
