@@ -1,0 +1,141 @@
+"""Mechanics that must be certified before overriding the race teacher."""
+
+from dataclasses import replace
+
+from colonist_rl.board import BoardSpec, Port, RulesConfig
+from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from colonist_rl.race_to_ten import RaceDecision, RaceRoot
+from colonist_rl.turn_win_search import TurnWinPolicy, prove_turn_route, search_turn_win
+
+
+def _view(*, bank=None, points=9):
+    board = replace(BoardSpec.from_hexes(((0, 0),)), ports=(Port((0, 1), "SHEEP", 2),))
+    hand = (0, 0, 4, 0, 3)
+    trade = Action("MARITIME_TRADE", give=(0, 0, 2, 0, 0), receive=(0, 0, 0, 1, 0))
+    return Observation(
+        0,
+        board,
+        RulesConfig.standard(),
+        DecisionContext("PLAY_TURN", 0, 0, 1, turn_number=4, has_rolled=True),
+        (PublicPlayer(0, points, sum(hand), 0),)
+        + tuple(PublicPlayer(i, 7, 19, 0) for i in (1, 2, 3)),
+        hand,
+        (0, 0, 0, 0, 0),
+        (Building(0, 0),),
+        (),
+        0,
+        (trade, Action("END_TURN")),
+        bank=bank,
+    )
+
+
+def _route(view):
+    return (
+        view.legal_actions[0],
+        replace(view.legal_actions[0]),
+        Action("BUILD_CITY", target=0),
+    )
+
+
+def test_repeated_maritime_receipt_requires_two_cards_of_bank_evidence():
+    hidden = _view()
+    visible = _view(bank=(6, 6, 6, 6, 7))
+
+    assert prove_turn_route(hidden, _route(hidden)) is None
+    assert search_turn_win(hidden).proof is None
+
+    proof = search_turn_win(visible).proof
+    assert proof is not None
+    assert proof.route[0] is visible.legal_actions[0]
+    assert proof.route == _route(visible)
+
+
+def test_tied_longest_road_preserves_rival_incumbent():
+    view = _view(points=8)
+    road = Action("BUILD_ROAD", target=4)
+    hand = (1, 1, 0, 0, 0)
+    own = replace(view.players[0], resource_count=2, longest_road=4)
+    rival = replace(view.players[1], longest_road=5, has_longest_road=True)
+    base = replace(
+        view,
+        hand=hand,
+        roads=tuple(Road(i, 0) for i in range(4)),
+        players=(own, rival, *view.players[2:]),
+        legal_actions=(road, view.legal_actions[-1]),
+    )
+
+    assert search_turn_win(base).proof is None
+
+    no_incumbent = replace(
+        base,
+        players=(own, replace(rival, longest_road=0, has_longest_road=False), *base.players[2:]),
+    )
+    proof = search_turn_win(no_incumbent).proof
+    assert proof is not None
+    assert proof.route == (road,)
+    assert proof.route[0] is road
+
+
+class _Teacher:
+    def rank(self, view):
+        action = view.legal_actions[0] if view.context.version == 1 else view.legal_actions[-1]
+        roots = (RaceRoot(action, 48, 48, _route(view)),) if view.context.version == 1 else ()
+        return RaceDecision(action, view.legal_actions[-1], roots, "race")
+
+    def act(self, view):
+        return self.rank(view).action
+
+
+def test_follow_through_requires_consecutive_turn_and_returns_fresh_original():
+    view = _view(bank=(6, 6, 6, 6, 7))
+    next_trade = replace(view.legal_actions[0])
+    after = replace(
+        view,
+        context=replace(view.context, version=2),
+        players=(replace(view.players[0], resource_count=6), *view.players[1:]),
+        hand=(0, 0, 2, 1, 3),
+        legal_actions=(next_trade, view.legal_actions[-1]),
+        bank=None,
+    )
+    policy = TurnWinPolicy(_Teacher(), search=False, follow_through=True)
+
+    assert policy.decide(view).reason == "parent_proof"
+    choice = policy.decide(after)
+    assert choice.action is next_trade
+    assert choice.reason == "carried_proof"
+
+    policy.act(view)
+    later = replace(after, context=replace(after.context, turn_number=8))
+    assert policy.act(later) is after.legal_actions[-1]
+
+
+def test_available_immediate_city_win_preempts_carried_trade():
+    view = _view(bank=(6, 6, 6, 6, 7))
+    policy = TurnWinPolicy(_Teacher(), search=False, follow_through=True)
+    policy.act(view)
+
+    city = Action("BUILD_CITY", target=0)
+    immediate = replace(
+        view,
+        context=replace(view.context, version=2),
+        players=(replace(view.players[0], resource_count=9), *view.players[1:]),
+        hand=(0, 0, 4, 2, 3),
+        legal_actions=(view.legal_actions[0], city, view.legal_actions[-1]),
+        bank=(6, 5, 6, 5, 7),
+    )
+
+    choice = policy.decide(immediate)
+    assert choice.action is city
+    assert choice.reason == "immediate_win"
+
+
+def test_unsupported_phase_leaves_parent_action_in_control():
+    view = _view(bank=(6, 6, 6, 6, 7))
+    after = replace(
+        view,
+        context=replace(view.context, kind="TRADE_RESPONSE", has_rolled=False, version=2),
+    )
+    policy = TurnWinPolicy(_Teacher())
+    assert search_turn_win(after).proof is None
+    assert prove_turn_route(after, _route(after)) is None
+    assert policy.act(after) is view.legal_actions[-1]
