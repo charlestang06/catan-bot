@@ -9,6 +9,8 @@ import random
 import time
 from pathlib import Path
 
+from .native_opponents import NATIVE_IDS
+
 
 def _positive(value):
     result = int(value)
@@ -18,8 +20,6 @@ def _positive(value):
 
 
 def parser():
-    from .native_opponents import NATIVE_IDS
-
     root = argparse.ArgumentParser(description="Local Catan simulation and recurrent PPO")
     commands = root.add_subparsers(dest="command", required=True)
     board = commands.add_parser("board", help="inspect variable board specifications")
@@ -74,6 +74,12 @@ def parser():
             type=float,
             help="whole-run budget; native opponents require this and an external worker hard cap",
         )
+        command.add_argument(
+            "--planner-trades",
+            action=argparse.BooleanOptionalAction,
+            default=False,
+            help="enable goal-directed player trades for the planner with public opponents",
+        )
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)
         if name == "evaluate":
@@ -93,6 +99,11 @@ def main(argv=None):
     args = command_parser.parse_args(argv)
     if args.command == "evaluate" and args.candidate == "planner" and args.checkpoint:
         command_parser.error("--candidate planner cannot be combined with --checkpoint")
+    if getattr(args, "planner_trades", False) and (
+        args.candidate != "planner"
+        or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
+    ):
+        command_parser.error("--planner-trades requires --candidate planner and public opponents")
     if args.command == "experiment":
         from .experiments import run_experiment
 
@@ -240,6 +251,7 @@ def main(argv=None):
         "baseline": args.baseline,
         "max_game_steps": args.max_game_steps,
         "candidate": args.candidate,
+        "planner_trades": args.planner_trades,
         "opponent_lineup": args.opponent_lineup,
         "deadline": time.monotonic() + args.wall_seconds if args.wall_seconds is not None else None,
     }

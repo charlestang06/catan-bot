@@ -36,8 +36,9 @@ action = planner.act(observation)
 uv run colonist-rl simulate --candidate planner --games 4
 ```
 
-The simulator uses corrected road topology for this candidate. When driving
-the simulator from Python, use `colonist_rl.simulator.corrected_game()`. To
+The simulator uses corrected road topology for this candidate. Use
+`--planner-trades` to enable [goal-directed player trades](trades.md#goal-directed-planner-offers)
+in games with public opponents. When driving the simulator from Python, use `colonist_rl.simulator.corrected_game()`. To
 try the other study strategies, enable `robber_victim`,
 `destination_roads`, or `road_defense` when constructing the policy. The two
 road scores share one projected turn search. `turn_proof=False` disables

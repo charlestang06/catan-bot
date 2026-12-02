@@ -424,6 +424,9 @@ class _MatchDriver:
         self.memories = {}
         self.attempted_turns = set()
         self.offers = 0
+        self.focal_offers = 0
+        self.focal_offers_accepted = 0
+        self._focal_offer_id = None
         self.trade_responses = 0
         self.policies = {}
         lineup = _lineup(opponent_lineup, allow_native=allow_native)
@@ -473,7 +476,7 @@ class _MatchDriver:
     def view(self):
         return self.env.observe()
 
-    def maybe_offer(self, *, deadline=None):
+    def maybe_offer(self, *, deadline=None, focal_policy=None):
         """Optionally stop between proposal selection and its engine mutation."""
         if self.native_opponents:
             return  # declared no-domestic-trades protocol for every opponent
@@ -484,7 +487,7 @@ class _MatchDriver:
             return
         actor = view.context.actor
         if (
-            actor == self.learner
+            (actor == self.learner and focal_policy is None)
             or view.context.kind != "PLAY_TURN"
             or not view.context.has_rolled
             or view.context.free_roads
@@ -494,12 +497,15 @@ class _MatchDriver:
         if key in self.attempted_turns:
             return
         self.attempted_turns.add(key)
-        policy = self.policies[actor]
+        policy = focal_policy if actor == self.learner else self.policies[actor]
         if hasattr(policy, "propose") and not _expired(deadline):
             offer = policy.propose(view)
             if offer is not None and (deadline is None or time.monotonic() < deadline):
                 self.env.offer_trade(offer)
                 self.offers += 1
+                if actor == self.learner:
+                    self.focal_offers += 1
+                    self._focal_offer_id = offer.offer_id
 
     def opponent_action(self, *, deadline=None):
         if _expired(deadline):
@@ -534,7 +540,11 @@ class _MatchDriver:
             "REJECT_TRADE",
         ):
             self.trade_responses += 1
-        return self.env.step(action)
+        result = self.env.step(action)
+        if self._focal_offer_id is not None and action.offer_id == self._focal_offer_id:
+            self.focal_offers_accepted += action.kind == "ACCEPT_TRADE"
+            self._focal_offer_id = None
+        return result
 
 
 class RolloutCollector:
@@ -1221,6 +1231,7 @@ def evaluate(
     deadline=None,
     on_game_end=None,
     opponent_lineup=None,
+    planner_trades=False,
 ):
     """Legacy game-count evaluation; explicit board seeds select complete blocks.
 
@@ -1252,4 +1263,5 @@ def evaluate(
         reject_trades=reject_trades,
         on_game_end=on_game_end,
         opponent_lineup=opponent_lineup,
+        planner_trades=planner_trades,
     )
