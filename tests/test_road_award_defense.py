@@ -2,7 +2,7 @@
 
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, RulesConfig
+from colonist_rl.board import BoardSpec, Port, RulesConfig
 from colonist_rl.contracts import (
     Action,
     Building,
@@ -111,3 +111,41 @@ def test_only_an_existing_holder_can_use_defense():
         view, players=(replace(view.players[0], has_longest_road=False), *view.players[1:])
     )
     assert assess_defense(no_award) is None
+
+
+def test_funded_existing_port_exchange_contributes_one_missing_road_card():
+    view = observation(rival_cards=(3, 0, 0, 0, 0))
+    assert not assess_defense(view).threats
+    port = Port((10, 11), "WOOD", 2)
+    with_port = replace(view, board=replace(view.board, ports=(port,)))
+    assert any(t.game_winning for t in assess_defense(with_port).threats)
+
+
+def test_cut_award_to_third_player_respects_their_next_playing_turn():
+    view = observation(own=6, rival=2, rival_cards=(1, 1, 1, 1, 0), cut=True)
+    extra = tuple((i, i + 1) for i in range(20, 25))
+    board = replace(
+        view.board,
+        vertices=tuple((i, 0) for i in range(26)),
+        edges=view.board.edges + extra,
+    )
+    third = replace(view.players[2], longest_road=5, victory_points=8)
+    roads = view.roads + tuple(Road(i, 2) for i in range(len(view.board.edges), len(board.edges)))
+    before = replace(
+        view, board=board, roads=roads, players=(*view.players[:2], third, view.players[3])
+    )
+    assert any(
+        t.cut == 2 and t.holder_after == 2 and t.game_winning
+        for t in assess_defense(before).threats
+    )
+
+    own, assailant, _, spare = before.players
+    after = replace(
+        before,
+        roads=tuple(replace(r, owner=3) if r.owner == 1 else r for r in before.roads),
+        players=(own, replace(spare, player_id=1), third, replace(assailant, player_id=3)),
+        buildings=tuple(replace(b, owner=3) if b.owner == 1 else b for b in before.buildings),
+        beliefs=(replace(before.beliefs[0], player_id=3),),
+    )
+    cut = next(t for t in assess_defense(after).threats if t.cut == 2 and t.holder_after == 2)
+    assert not cut.game_winning
