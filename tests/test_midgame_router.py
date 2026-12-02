@@ -147,3 +147,44 @@ def test_proved_trade_and_city_route_keeps_current_strategy(monkeypatch):
     router = MidgameRouter("raw", model())
     assert router.act(root) is trade
     assert router.audit()["checks"][0]["reason"] == "winning_route"
+
+
+def test_cross_fit_excludes_both_profiles_of_the_held_out_board():
+    from tools.midgame_pivot_study import CHANCE_STREAMS, cross_fit
+
+    rows = []
+    for board in range(4):
+        for profile in ("raw", "knight_city"):
+            outcomes = {"raw": {"won": True}, "knight_city": {"won": False}}
+            rows.append(
+                {
+                    "board": board,
+                    "profile": profile,
+                    "features": (board / 4,) * len(FEATURE_NAMES),
+                    "seat": board,
+                    "turn": 16,
+                    "table": "heuristics",
+                    "placement": "raw",
+                    "checkpoint": 16,
+                    "first_actions": {"raw": 0, "knight_city": 1},
+                    "pairs": [{"outcomes": outcomes}] * CHANCE_STREAMS,
+                }
+            )
+    changed = [
+        row
+        | {
+            "pairs": [{"outcomes": {"raw": {"won": False}, "knight_city": {"won": True}}}]
+            * CHANCE_STREAMS
+        }
+        if row["board"] == 0
+        else row
+        for row in rows
+    ]
+    before = cross_fit(rows)["predictions"]
+    after = cross_fit(changed)["predictions"]
+    for original, updated in zip(before, after, strict=True):
+        if original["board"] == 0:
+            keys = ("mean", "stderr", "target", "reason")
+            assert {k: original[k] for k in keys} == {k: updated[k] for k in keys}
+        else:
+            assert original["mean"] != updated["mean"]
