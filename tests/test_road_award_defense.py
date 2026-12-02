@@ -149,3 +149,58 @@ def test_cut_award_to_third_player_respects_their_next_playing_turn():
     )
     cut = next(t for t in assess_defense(after).threats if t.cut == 2 and t.holder_after == 2)
     assert not cut.game_winning
+
+
+def test_corrected_live_cut_can_remove_award_or_preserve_it_after_one_road():
+    from catanatron.models.enums import ActionPrompt
+    from catanatron.models.player import Color
+    from catanatron.state_functions import build_road as record_road
+    from catanatron.state_functions import build_settlement as record_settlement
+
+    from colonist_rl.catanatron_topology import reconcile_road_award
+    from colonist_rl.contracts import RESOURCES
+    from colonist_rl.simulator import corrected_game
+    from colonist_rl.training import _MatchDriver
+    from tools.joint_strategy_match import ChanceTape
+    from tools.road_defense_study import _live_witness
+
+    env = corrected_game()
+    env.reset(seed=7)
+    state = env.game.state
+    for color, building, edges in (
+        (Color.RED, 10, ((9, 10), (2, 9), (1, 2), (1, 6), (6, 7))),
+        (Color.BLUE, 22, ((22, 23), (6, 23))),
+    ):
+        state.board.build_settlement(color, building, initial_build_phase=True)
+        record_settlement(state, color, building, True)
+        for edge in edges:
+            state.board.build_road(color, edge)
+            record_road(state, color, edge, True)
+    reconcile_road_award(state)
+    red, blue = (state.color_to_index[color] for color in (Color.RED, Color.BLUE))
+    state.is_initial_build_phase = False
+    state.current_prompt = ActionPrompt.PLAY_TURN
+    state.current_player_index = state.current_turn_index = red
+    state.player_state[f"P{red}_HAS_ROLLED"] = True
+    for seat, resources in ((red, RESOURCES[:2]), (blue, RESOURCES[:4])):
+        before = [env._hand(p) for p in range(4)]
+        for resource in resources:
+            state.player_state[f"P{seat}_{resource}_IN_HAND"] += 1
+            state.resource_freqdeck[RESOURCES.index(resource)] -= 1
+        env._record_known_changes(before, "TEST_PUBLIC_GRANT", seat)
+    env._refresh_actions()
+
+    driver = _MatchDriver(env, red, 7, opponent_lineup=("heuristic",) * 3)
+    root = driver.view
+    assessment = assess_defense(root)
+    cut = next(t for t in assessment.threats if t.rival == blue and t.cut == env._node_to_vertex[6])
+    undefended = _live_witness(driver, cut, 6401)
+    assert undefended["status"] == "played"
+    assert undefended["holder"] is None
+
+    plan = minimum_defense(root, assessment)
+    assert plan is not None and plan.net_cards == 2 and len(plan.steps) == 1
+    ChanceTape(6401, driver).step(driver, root, plan.action)
+    defended = _live_witness(driver, replace(cut, holder_after=red), 6401)
+    assert defended["status"] == "played"
+    assert defended["holder"] == red
