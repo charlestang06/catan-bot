@@ -43,3 +43,12 @@ Treat wins as primary and final VP and observed strategy changes as
 diagnostics. The opening and midgame pilots use fixed candidate
 continuations for their regression targets. Only the fresh games
 measure repeated switching as an integrated policy.
+
+## Fixed Knight/city start sensitivity
+
+The pivot calibration proposed switches only from Knight/city to raw.
+Before routed outcomes, schedule one more arm on the same 64 board-seat
+assignments. Start it in Knight/city on raw placement and compare it with
+the existing fixed Knight/city control. Keep the same pivot model and
+chance stream. This isolates the calibrated direction even when the
+opening router starts mostly raw.
