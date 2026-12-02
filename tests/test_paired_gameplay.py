@@ -518,6 +518,39 @@ def test_public_option_changed_details_confirm_trade_build_and_pass_from_public_
     json.dumps(adapter.changed_details, allow_nan=False)
 
 
+def test_public_round_override_records_trade_and_next_actual_action():
+    class RoundPlanner:
+        def plan(self, view):
+            index = 1 if view.context.version == 10 else 0
+            self.last_diagnostics = {
+                "status": "public_round_forecast_trade" if index else "turn_guard",
+                "parent_root_index": 0,
+                "parent_kind": "END_TURN",
+                "candidate_root_indices": [0, 1],
+            }
+            return NS(
+                first_action=view.legal_actions[index], root_index=index,
+                reason=self.last_diagnostics["status"], search_stop="empty_beam",
+                nodes=2, geometry_visits=7, score_before_micro=100,
+                score_after_micro=200,
+            )
+
+    adapter = paired._PlannedPolicyAdapter(RoundPlanner(), board_seed=37)
+    before = _view(0, 10, (Action("END_TURN"), Action("MARITIME_TRADE")))
+    selected, _ = adapter.act(before)
+    after = _view(0, 11, (Action("END_TURN"),), hand=(0, 0, 0, 1, 3))
+    adapter.record_candidate_step(NS(before=before, action=selected, after=after))
+    next_selected, _ = adapter.act(after)
+    final = _view(0, 12, (Action("END_TURN"),))
+    adapter.record_candidate_step(NS(before=after, action=next_selected, after=final))
+    assert len(adapter.changed_details) == 1
+    detail = adapter.changed_details[0]
+    assert detail["status"] == "public_round_forecast_trade"
+    assert detail["selected_action_executed"] is True
+    assert detail["selected_after"]["version"] == 11
+    assert detail["next_actual_action"]["kind"] == "END_TURN"
+
+
 def test_wrapper_projection_work_is_counted_when_fallback_returns_parent_plan(monkeypatch):
     class FallbackPlanner:
         def plan(self, view):

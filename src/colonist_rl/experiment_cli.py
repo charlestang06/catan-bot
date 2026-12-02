@@ -158,6 +158,7 @@ def _validate_manifest(raw, *, base):
             raise ValueError("arm names must be nonempty printable labels up to 64 chars")
         if type(spec) is not dict or spec.get("kind") not in (
             "public_planner", "city_before_purchase", "public_option_purchase",
+            "public_round_static", "public_round_forecast",
             "graph_checkpoint", "heuristic", "greedy_no_trade"
         ):
             raise ValueError(f"unsupported arm kind: {name}")
@@ -165,7 +166,10 @@ def _validate_manifest(raw, *, base):
         if kind in ("heuristic", "greedy_no_trade"):
             _keys(spec, ("kind",), label=f"arm {name}")
             arms[name] = {"kind": kind}
-        elif kind in ("public_planner", "city_before_purchase", "public_option_purchase"):
+        elif kind in (
+            "public_planner", "city_before_purchase", "public_option_purchase",
+            "public_round_static", "public_round_forecast",
+        ):
             optional = ("config", "gain_margin_micro")
             if kind == "public_option_purchase":
                 optional += ("preserve_buy_build",)
@@ -251,6 +255,7 @@ def _factories(validated):
     from .city_before_purchase import CityBeforePurchasePolicy
     from .paired_gameplay import BaselineFocalSpec
     from .public_option_purchase import PublicOptionPurchasePolicy
+    from .public_round_forecast import PublicRoundOptionPolicy
     from .public_turn_planner import PublicTurnPlannerPolicy, TurnPlannerConfig
 
     result = {}
@@ -278,6 +283,10 @@ def _factories(validated):
                     return PublicOptionPurchasePolicy(
                         parent, enabled=True, preserve_buy_build=preserve_buy_build
                     )
+                if kind == "public_round_static":
+                    return PublicRoundOptionPolicy(parent, mode="static", enabled=True)
+                if kind == "public_round_forecast":
+                    return PublicRoundOptionPolicy(parent, mode="forecast", enabled=True)
                 return parent
 
             result[name] = make
