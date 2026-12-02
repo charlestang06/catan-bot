@@ -43,3 +43,12 @@ common recipe-first and guarded-raw reference.
   trajectories ended.
 - [ ] Archive exact games, samples, models, and reports. Run focused
   tests and the final suite at a fixed commit.
+
+## Temporary pivot from fixed Knight/city starts
+
+Calibration proposed switches solely from Knight/city to raw. Before
+examining the standalone outcomes, extend the pivot lane on its
+predeclared 12-board holdout. Compare fixed Knight/city with the
+same frozen two-turn policy initialized to Knight/city. Keep its raw
+setup and matched chance schedule. The combined factorial continues
+to test pivots from guarded raw with recipe-first setup.
