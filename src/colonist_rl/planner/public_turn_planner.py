@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from collections import deque
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import dataclass, field, fields, replace
 from hashlib import sha256
 from time import perf_counter_ns
 
@@ -145,9 +145,17 @@ class TurnPlan:
     search_diagnostics: SearchDiagnostics | None = field(default=None, compare=False)
 
 
+def _json_fields(record):
+    return {f.name: getattr(record, f.name) for f in fields(record)}
+
+
 def _seed(view: Observation, seed: int, domain: str) -> int:
     canonical = json.dumps(
-        [seed, domain, asdict(view)], sort_keys=True, separators=(",", ":"), allow_nan=False
+        [seed, domain, view],
+        default=_json_fields,
+        sort_keys=True,
+        separators=(",", ":"),
+        allow_nan=False,
     )
     return int.from_bytes(sha256(canonical.encode("utf-8")).digest(), "big")
 

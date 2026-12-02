@@ -102,11 +102,12 @@ def grant(env, player, vector):
     env._refresh_actions()
 
 
-def test_trade_rejection_is_identity_and_acceptance_is_atomic_once():
+@pytest.mark.parametrize("cache_observations", (False, True))
+def test_trade_rejection_is_identity_and_acceptance_is_atomic_once(cache_observations):
     cls = simulator()
     from colonist_rl.contracts import Action, TradeOffer
 
-    env = cls()
+    env = cls(cache_observations=cache_observations)
     view = play_to_main(env)
     p, q = view.player_id, (view.player_id + 1) % 4
     grant(env, p, (2, 0, 0, 0, 0))
@@ -340,3 +341,24 @@ def test_new_development_cards_stay_unplayable_before_rolling():
         assert not env.game.state.player_state[f"P{actor}_{card}_OWNED_AT_START"]
     env._refresh_actions()
     assert env.observe().legal_actions == (Action("ROLL"),)
+
+
+def test_observation_cache_tracks_seat_step_and_reset():
+    cached = simulator()(cache_observations=True)
+    reference = simulator()()
+    view = cached.reset(413)
+    assert view == reference.reset(413)
+    assert cached.observe() is view
+    other = (view.player_id + 1) % 4
+    assert cached.observe(other) == reference.observe(other)
+    assert cached.observe(other) is cached.observe(other)
+    assert not cached.observe(other).legal_actions
+    for _ in range(24):
+        action = cached.observe().legal_actions[0]
+        result = cached.step(action)
+        assert result == reference.step(action)
+        assert cached.observe() is result.observation
+        for seat in range(4):
+            assert cached.observe(seat) == reference.observe(seat)
+    assert cached.reset(414) == reference.reset(414)
+    assert cached.observe().board != view.board

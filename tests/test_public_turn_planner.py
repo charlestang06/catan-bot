@@ -854,3 +854,26 @@ def test_small_node_cap_scores_canonical_maritime_prefix_instead_of_resource_ord
         p.PlannedStep("MARITIME_TRADE", give=(0, 0, 0, 0, 4), receive=(1, 0, 0, 0, 0)),
     )
     assert plan.score_after_micro > plan.score_before_micro + 250_000
+
+
+def test_heuristic_seed_retains_original_canonical_encoding():
+    import json
+    from dataclasses import asdict
+    from hashlib import sha256
+
+    from colonist_rl.simulator import corrected_game
+
+    env = corrected_game()
+    env.reset(413)
+    for _ in range(24):
+        observation = env.observe()
+        canonical = json.dumps(
+            [11, "act", asdict(observation)],
+            sort_keys=True,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
+        assert planner()._seed(observation, 11, "act") == int.from_bytes(
+            sha256(canonical.encode("utf-8")).digest(), "big"
+        )
+        env.step(observation.legal_actions[0])
