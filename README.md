@@ -45,8 +45,21 @@ including the exact trade and build sequence. The replay walks each legal
 menu and checks card conservation after every action.
 [Scenario provenance](docs/experiments/catan-follow-up-wave-2026-12-02/RESULT.md#decisions-worth-replaying)
 
-Use [fresh paired panels](docs/experiment-quickstart.md) to measure playing
-strength across boards and opponents.
+### Experiment workflow for planner changes
+
+Every change to the planner or its decision-making needs an experiment
+before it becomes the default. Follow the
+[experiment quickstart](docs/experiment-quickstart.md).
+
+1. State what should improve and freeze the baseline, evaluation boards,
+   and success criteria before examining results.
+2. Run a smoke test, then compare the change with the current planner on
+   fresh paired games. Match boards, seats, opponents, and chance streams.
+3. Report paired wins, uncertainty, decision latency, and a few exact
+   changed decisions. For a speed-only change, verify action and trace
+   parity and measure wall time on the same workload.
+4. Save the configuration and results. Keep the current default when the
+   evidence is inconclusive or the change misses its success criteria.
 
 ## Learning guidance
 
