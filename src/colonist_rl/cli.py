@@ -60,7 +60,9 @@ def parser():
             default="heuristic",
         )
         command.add_argument(
-            "--candidate", choices=("heuristic", "random", "greedy_no_trade"), default="heuristic"
+            "--candidate",
+            choices=("heuristic", "random", "greedy_no_trade", "planner"),
+            default="heuristic",
         )
         command.add_argument(
             "--opponent-lineup",
@@ -87,7 +89,10 @@ def parser():
 
 
 def main(argv=None):
-    args = parser().parse_args(argv)
+    command_parser = parser()
+    args = command_parser.parse_args(argv)
+    if args.command == "evaluate" and args.candidate == "planner" and args.checkpoint:
+        command_parser.error("--candidate planner cannot be combined with --checkpoint")
     if args.command == "experiment":
         from .experiments import run_experiment
 

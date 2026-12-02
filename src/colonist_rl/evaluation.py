@@ -81,6 +81,7 @@ def evaluate_blocks(
     ``no_offers=True`` explicitly suppresses all domestic proposals, including
     lineups without native opponents; the default preserves existing routing.
     ``corrected_topology=True`` selects the opt-in road topology repair.
+    The named ``candidate="planner"`` uses corrected topology.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -180,12 +181,16 @@ def _evaluate_matches(
         or on_candidate_step is not None
     ):
         raise ValueError("native focal selection is evaluation-only without a policy/step callback")
-    if candidate not in ("heuristic", "random", "graph", "greedy_no_trade") or (
+    if candidate not in ("heuristic", "random", "graph", "greedy_no_trade", "planner") or (
         candidate == "graph" and policy is None
     ):
         raise ValueError(
-            "candidate must be heuristic, random, greedy_no_trade, or a supplied graph policy"
+            "candidate must be heuristic, random, greedy_no_trade, planner, "
+            "or a supplied graph policy"
         )
+    planner_candidate = candidate == "planner"
+    if planner_candidate and policy is not None:
+        raise ValueError("planner candidate cannot be combined with a policy")
     if (
         candidate == "greedy_no_trade"
         and policy is not None
@@ -221,17 +226,27 @@ def _evaluate_matches(
         raise ValueError(
             "greedy_no_trade with historical policies requires an explicit opponent_lineup"
         )
+    if planner_candidate:
+        from .planner import PlannerPolicy
+
+        corrected_topology = True
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
     identity = (
         "native_reference"
         if _native_focal_identity is not None
-        else "greedy_no_trade" if greedy_candidate else "graph" if policy is not None else candidate
+        else "greedy_no_trade"
+        if greedy_candidate
+        else "graph"
+        if policy is not None
+        else candidate
     )
     action_mode = (
         "native_original_root_order"
         if _native_focal_identity is not None
         else "deterministic_greedy_no_trade"
         if greedy_candidate
+        else "deterministic_planner"
+        if planner_candidate
         else ("deterministic" if deterministic else "stochastic")
         if policy is not None
         else ("seeded_" + candidate)
@@ -276,6 +291,8 @@ def _evaluate_matches(
             )
             if native_focal is not None:
                 actor = None
+            elif planner_candidate:
+                actor = PlannerPolicy()
             else:
                 actor = (
                     (
@@ -479,6 +496,7 @@ def _evaluate_matches(
             else {}
         ),
         **({"candidate_identity": GreedyNoTrade().identity} if greedy_candidate else {}),
+        **({"candidate_identity": PlannerPolicy.identity} if planner_candidate else {}),
         **(
             {"baseline_identity": GreedyNoTrade().identity}
             if baseline == "greedy_no_trade" and opponent_lineup is None

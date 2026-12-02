@@ -1,10 +1,40 @@
-# Conservative public current-turn planner
+# Public Catan planner
+
+## Full-game policy
+
+Use one `PlannerPolicy` per player per game. It consumes a public observation
+and returns an original action from the current legal menu. Recipe scoring
+chooses both initial settlements. Ordinary road placement, port-aware trade
+and build search, and public development-card and trade-response choices use
+the existing policy. The planner checks for an immediate win first, then
+searches for a provable winning sequence near ten points. It revalidates the
+remaining sequence after every action.
+
+```python
+from colonist_rl.planner import PlannerPolicy
+
+planner = PlannerPolicy()
+action = planner.act(observation)
+```
+
+```sh
+uv run colonist-rl simulate --candidate planner --games 4
+```
+
+The simulator uses corrected road topology for this candidate. When driving
+the simulator from Python, use `colonist_rl.simulator.corrected_game()`. To
+try the other study strategies, enable `robber_victim`,
+`destination_roads`, or `road_defense` when constructing the policy. The two
+road scores share one projected turn search. `turn_proof=False` disables
+winning-sequence search while retaining the immediate-win check.
+[Matched strategy experiments](experiments/catan-multi-plan-wave-2026-12-02/RESULT.md)
+
+## Conservative current-turn search
 
 `colonist_rl.public_turn_planner` provides `TurnPlannerConfig`, `ProjectedTurn`,
 `PlannedStep`, `TurnPlan`, pure `plan_turn(view, config)`, `HeuristicViewPolicy`
-(**H_view**), and `PublicTurnPlannerPolicy` (**H_view+planner**). There is no
-standard evaluator/CLI registration. This is an unvalidated planning hypothesis;
-manufactured tests and transition replays do not establish stronger play.
+(**H_view**), and `PublicTurnPlannerPolicy` (**H_view+planner**). This raw
+policy remains the published experiment control.
 
 ```python
 from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy, plan_turn
