@@ -162,7 +162,7 @@ def _point_ready(hand, recipes, ratios, bank=None) -> bool:
     return False
 
 
-def _public_probe(view, indices):
+def _public_probe(view, indices, *, centered=True):
     """Eight shared public production futures with a bounded point-build search."""
     recipes = _geometry_recipes(view, view.player_id)
     ratios = _ratios(view)
@@ -190,7 +190,7 @@ def _public_probe(view, indices):
                 chance += prior * (1 - chance)
         scores.append((chance, 0.0, 0.0, 0.0))
     estimates = np.asarray(scores)
-    return estimates - estimates[:1]
+    return estimates - estimates[:1] if centered else estimates
 
 
 def _evaluate_case(case: Case, models: dict[str, Ridge]):
