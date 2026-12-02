@@ -4,7 +4,14 @@ from dataclasses import replace
 
 from colonist_rl import short_pivot
 from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer
+from colonist_rl.contracts import (
+    Action,
+    Building,
+    DecisionContext,
+    Observation,
+    PublicPlayer,
+    VisibleEvent,
+)
 from colonist_rl.short_pivot import (
     FEATURE_NAMES,
     Opportunity,
@@ -95,3 +102,27 @@ def test_immediate_win_preempts_active_alternative():
     policy._enter(root, chance, 0.5, 0.0)
     at_nine = replace(root, players=(replace(root.players[0], victory_points=9), *root.players[1:]))
     assert policy.act(at_nine) is CITY
+
+
+def test_detects_a_point_build_funded_by_the_current_public_roll():
+    root = position()
+    events = (
+        VisibleEvent(40, "DICE_ROLL", actor=0, count=6),
+        VisibleEvent(40, "ROLL", actor=0, recipient=0, receive=(0, 0, 0, 0, 1)),
+    )
+    funded = find_opportunity(replace(root, events=events), "raw", END, CITY)
+    assert funded is not None and "newly_affordable" in funded.tags
+    rival_gain = (events[0], replace(events[1], recipient=1))
+    unrelated = find_opportunity(replace(root, events=rival_gain), "raw", END, CITY)
+    assert unrelated is not None and "newly_affordable" not in unrelated.tags
+
+
+def test_uncertainty_withholds_an_otherwise_large_predicted_advantage(monkeypatch):
+    monkeypatch.setattr(short_pivot, "GuardedStrategy", StubStrategy)
+    weights = certain_switch().coefficients
+    size = len(weights)
+    covariance = ((0.36,) + (0.0,) * (size - 1),) + ((0.0,) * size,) * (size - 1)
+    policy = ShortPivotPolicy("raw", ShortPivotModel(weights, covariance))
+    assert policy.act(position()) is END
+    assert policy.audit()["scored"] == 1
+    assert policy.audit()["trigger_count"] == 0
