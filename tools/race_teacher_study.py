@@ -47,21 +47,16 @@ def _sha(value):
 
 def _source():
     source = _ROOT / "src" / "colonist_rl"
+    paths = sorted(
+        path
+        for path in source.rglob("*.py")
+        if not path.name.startswith(("race_ssl", "race_distill"))
+    )
     return {
-        "commit": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=_ROOT, text=True
-        ).strip(),
         "backend": f"{BACKEND_VERSION}+{TOPOLOGY_SHIM_ID}",
         "files": {
-            name: hashlib.sha256((source / name).read_bytes()).hexdigest()
-            for name in (
-                "race_to_ten.py",
-                "public_turn_planner.py",
-                "catanatron_topology.py",
-                "evaluation.py",
-                "simulator.py",
-                "successor_features.py",
-            )
+            str(path.relative_to(_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in (*paths, _ROOT / "uv.lock")
         },
         "runner": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     }
@@ -271,6 +266,7 @@ def _blind_sample(traces):
 
 def run(role, out, workers, pilot):
     source = _source()
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=_ROOT, text=True).strip()
     if role == "confirmation":
         if pilot is None:
             raise ValueError("confirmation requires the accepted pilot result")
@@ -293,6 +289,7 @@ def run(role, out, workers, pilot):
             "schema": SCHEMA,
             "role": role,
             "source": source,
+            "commit": commit,
             "boards": list(seeds),
             "workers": workers,
         },
@@ -314,6 +311,7 @@ def run(role, out, workers, pilot):
     _write(out / "review-key.json", key)
     summary.update(
         source=source,
+        commit=commit,
         changed_roots=len(changed),
         changed_kinds=dict(
             Counter(f"{row['raw']['kind']} -> {row['teacher']['kind']}" for row in changed)
