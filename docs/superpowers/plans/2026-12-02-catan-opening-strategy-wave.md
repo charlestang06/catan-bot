@@ -34,3 +34,17 @@ before a 16-board, all-four-seat test of the planner, the fixed recipe
 rule, and the estimator. All later play and setup roads use the current
 planner. Report wins, starting features, candidate choices, and latency
 with whole-board paired estimates.
+
+## Sensitivity checks
+
+Replay the fresh portfolio board-seat schedule with the raw planner
+and the exact same immediate-win guard the specialists use. Freeze
+the control before seeing the portfolio holdout. Use it to check how
+much of a specialist comparison could come from tactical finishing.
+
+The placement training menus favored the fixed recipe score for the
+first settlement and favored the planner for the second. On new boards
+169180200–169180211, compare the planner, recipe score on the first
+settlement only, and recipe score on both. Freeze using only that
+training signal. Use all four focal seats and the same policies for
+setup roads and later decisions.
