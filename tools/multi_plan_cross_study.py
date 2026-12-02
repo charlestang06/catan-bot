@@ -68,10 +68,23 @@ class _AtView:
         return self(view)
 
 
-def _group(board, seat, table, recipe, roster):
+def _group(
+    board,
+    seat,
+    table,
+    recipe,
+    roster,
+    *,
+    chance_domain=202,
+    reuse_observations=False,
+    on_split=None,
+    on_setup_focal=None,
+):
     driver = new_match(board, seat, table)
-    _, setup = play_setup(driver, recipe_placement if recipe else "raw")
-    tape = ChanceTape(_key(board, 202, seat), driver)
+    _, setup = play_setup(driver, recipe_placement if recipe else "raw", on_focal=on_setup_focal)
+    tape = ChanceTape(
+        _key(board, chance_domain, seat), driver, reuse_observations=reuse_observations
+    )
     parents = {goal: _AtView(GuardedStrategy(goal).act) for goal in ("raw", "knight_city")}
     cached = {}
     actors = {}
@@ -84,7 +97,7 @@ def _group(board, seat, table, recipe, roster):
         )
         policy.parent = parents[goal]
         actors[name] = policy
-    matches, steps = finish_matched(driver, tape, actors)
+    matches, steps = finish_matched(driver, tape, actors, on_split=on_split)
     focal = [row for row in setup if row["actor"] == seat]
     rows = [
         {

@@ -49,6 +49,7 @@ class MultiPlanPolicy:
         if factories and goal != "raw":
             raise ValueError("projected scoring is defined for the raw turn planner")
         self.parent = GuardedStrategy(goal, monopoly=monopoly)
+        self.monopoly = monopoly
         self.factories = factories
         self.victim = victim
         self.victim_changes: list[dict] = []
@@ -70,7 +71,7 @@ class MultiPlanPolicy:
                     return plan_turn(position, evaluator=evaluate).first_action
 
                 incumbent = ordinary(view)
-                if self.parent.monopoly:
+                if self.monopoly:
                     return choose_monopoly(view, incumbent, ordinary)
                 return incumbent
         incumbent = self.parent.act(view)
