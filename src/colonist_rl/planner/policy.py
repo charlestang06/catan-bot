@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..contracts import Action, Observation, TradeOffer
+from .building_ceiling import BuildingPointCeiling, building_point_ceiling
 from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly
 from .multi_plan_policy import recipe_placement
@@ -39,6 +40,10 @@ class PlannerPolicy:
     def act(self, view: Observation) -> Action:
         winner = immediate_win_action(view)
         return winner if winner is not None else self._finisher.act(view)
+
+    def building_point_ceiling(self, view: Observation) -> BuildingPointCeiling | None:
+        """Report the public building-point bound for this decision."""
+        return building_point_ceiling(view)
 
     def propose(self, view: Observation) -> TradeOffer | None:
         return self._economy.raw.propose(view)

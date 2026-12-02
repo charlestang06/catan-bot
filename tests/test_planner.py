@@ -88,3 +88,30 @@ def test_planner_holds_an_early_low_value_monopoly_and_chooses_a_legal_road():
     road = Action("BUILD_ROAD", target=0)
     view = replace(view, legal_actions=(road, *view.legal_actions))
     assert PlannerPolicy().act(view) is road
+
+
+def test_planner_building_ceiling_accounts_for_known_vp_and_setup():
+    from colonist_rl.contracts import DEVELOPMENT_CARDS
+    from colonist_rl.planner import PlannerPolicy
+    from test_public_turn_planner_diagnostics import _view
+
+    end = Action("END_TURN")
+    view = _view(ZERO, (end,))
+    # A path leaves seven candidate vertices beyond the starting settlement
+    # and its neighbor, of which at most four can host additional buildings.
+    board = BoardSpec((), tuple((i, 0) for i in range(9)),
+                      tuple((i, i + 1) for i in range(8)), (), ())
+    view = replace(view, board=board)
+    planner = PlannerPolicy()
+    proof = planner.building_point_ceiling(view)
+    assert proof is not None
+    assert (proof.buildings, proof.with_known, proof.needs_another_source) == (9, 9, True)
+
+    development = tuple(int(kind == "VICTORY_POINT") for kind in DEVELOPMENT_CARDS)
+    proof = planner.building_point_ceiling(replace(view, development=development))
+    assert proof is not None
+    assert (proof.buildings, proof.with_known, proof.needs_another_source) == (9, 10, False)
+
+    setup = replace(view, context=replace(view.context, kind="BUILD_INITIAL_ROAD"))
+    assert planner.building_point_ceiling(setup) is None
+    assert planner.act(view) is end
