@@ -254,6 +254,12 @@ forecaster beat the analytic control on three targets. Its scores were
 close to fixed training frequencies, and its forecasts barely moved when
 the paired replay replaced a bank trade with passing.
 
+The [first experiment wave](experiments/catan-experiment-wave-2026-12-02/RESULT.md)
+repaired both same-turn win failures. On a fresh combined panel, the solver
+converted two fixed-finish losses into wins. Finish plus proof won 15/48
+against raw's 16/48. The opening strategy selector and paired action model
+missed their gates, and the incoming trade veto tied both controls.
+
 ## Make experiments faster and more useful
 
 The loop is: diagnosed weakness → one mechanism → inspect changed decisions and
