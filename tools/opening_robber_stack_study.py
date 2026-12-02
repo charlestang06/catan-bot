@@ -31,13 +31,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def bind_source():
     files = (
-        "src/colonist_rl/multi_plan_policy.py",
-        "src/colonist_rl/robber_victim.py",
-        "src/colonist_rl/opening_position_value.py",
-        "src/colonist_rl/opening_portfolios.py",
-        "src/colonist_rl/joint_strategy.py",
-        "src/colonist_rl/public_turn_planner.py",
-        "src/colonist_rl/immediate_turn_win.py",
+        "src/colonist_rl/planner/multi_plan_policy.py",
+        "src/colonist_rl/planner/robber_victim.py",
+        "src/colonist_rl/planner/opening_position_value.py",
+        "src/colonist_rl/planner/opening_portfolios.py",
+        "src/colonist_rl/planner/joint_strategy.py",
+        "src/colonist_rl/planner/public_turn_planner.py",
+        "src/colonist_rl/planner/immediate_turn_win.py",
         "src/colonist_rl/opponents.py",
         "src/colonist_rl/simulator.py",
         "src/colonist_rl/training.py",

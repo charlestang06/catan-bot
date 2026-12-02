@@ -368,7 +368,7 @@ def _latency(values):
 
 def _run_holdout(out, workers):
     start = perf_counter()
-    source = Path(__file__).resolve().parents[1] / "src/colonist_rl/turn_win_search.py"
+    source = Path(__file__).resolve().parents[1] / "src/colonist_rl/planner/turn_win_search.py"
     proof_source_sha256 = hashlib.sha256(source.read_bytes()).hexdigest()
     boards = []
     with ProcessPoolExecutor(max_workers=workers) as pool:

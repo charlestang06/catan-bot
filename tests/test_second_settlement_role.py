@@ -203,7 +203,11 @@ def test_feasibility_launcher_rejects_dirty_or_changed_source(tmp_path, monkeypa
     for relative in copied:
         destination = tmp_path / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_bytes((launcher.ROOT / relative).read_bytes())
+        destination.write_bytes(
+            subprocess.check_output(
+                ("git", "show", f"9ea4d3b2:{relative}"), cwd=launcher.ROOT
+            )
+        )
     for args in (
         ("init", "-q"),
         ("config", "user.name", "Synthetic Test"),

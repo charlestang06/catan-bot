@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .contracts import Action, Observation, TradeOffer
+from ..contracts import Action, Observation, TradeOffer
 from .destination_roads import destination_evaluator
 from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly

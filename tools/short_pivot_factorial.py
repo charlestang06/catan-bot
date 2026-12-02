@@ -52,11 +52,11 @@ def _hash(path):
 
 def _source():
     paths = (
-        "src/colonist_rl/joint_strategy.py",
-        "src/colonist_rl/immediate_turn_win.py",
-        "src/colonist_rl/opening_portfolios.py",
-        "src/colonist_rl/opening_position_value.py",
-        "src/colonist_rl/public_turn_planner.py",
+        "src/colonist_rl/planner/joint_strategy.py",
+        "src/colonist_rl/planner/immediate_turn_win.py",
+        "src/colonist_rl/planner/opening_portfolios.py",
+        "src/colonist_rl/planner/opening_position_value.py",
+        "src/colonist_rl/planner/public_turn_planner.py",
         "src/colonist_rl/opponents.py",
         "src/colonist_rl/race_action_effects.py",
         "src/colonist_rl/simulator.py",

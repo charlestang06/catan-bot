@@ -42,9 +42,9 @@ def _hash(path):
 
 def _sources():
     names = (
-        "src/colonist_rl/destination_roads.py",
-        "src/colonist_rl/road_award_defense.py",
-        "src/colonist_rl/road_continuation.py",
+        "src/colonist_rl/planner/destination_roads.py",
+        "src/colonist_rl/planner/road_award_defense.py",
+        "src/colonist_rl/planner/road_continuation.py",
         "tools/multi_plan_cross_study.py",
         "tools/shared_prefix_match.py",
     )

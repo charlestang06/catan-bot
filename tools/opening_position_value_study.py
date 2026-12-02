@@ -229,9 +229,9 @@ def summarize(rows):
 def _source_binding():
     root = Path(__file__).resolve().parents[1]
     paths = (
-        "src/colonist_rl/opening_position_value.py",
+        "src/colonist_rl/planner/opening_position_value.py",
         "src/colonist_rl/successor_features.py",
-        "src/colonist_rl/public_turn_planner.py",
+        "src/colonist_rl/planner/public_turn_planner.py",
         "src/colonist_rl/simulator.py",
         "src/colonist_rl/training.py",
         "src/colonist_rl/opponents.py",

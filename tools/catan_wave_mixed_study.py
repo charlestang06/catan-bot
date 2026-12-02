@@ -203,9 +203,9 @@ def main():
     root = file.parents[1]
     files = (
         file,
-        root / "src/colonist_rl/public_turn_planner.py",
+        root / "src/colonist_rl/planner/public_turn_planner.py",
         root / "src/colonist_rl/strategy_controller.py",
-        root / "src/colonist_rl/turn_win_search.py",
+        root / "src/colonist_rl/planner/turn_win_search.py",
         root / "src/colonist_rl/simulator.py",
         root / "src/colonist_rl/training.py",
         root / "tools/race_teacher_study.py",

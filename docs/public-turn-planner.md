@@ -1,5 +1,17 @@
 # Public Catan planner
 
+## Package layout
+
+The planner implementation lives in `src/colonist_rl/planner/`.
+`policy.py` assembles the full-game policy, `public_turn_planner.py`
+handles the bounded trade and build search, and `immediate_turn_win.py`
+and `turn_win_search.py` handle verified finishes. Opening, road, robber,
+and Monopoly decisions have their own modules alongside the search.
+New code can import these modules through `colonist_rl.planner`.
+Existing flat module imports still resolve to the same implementations.
+For studies that require an exact source hash, run from the recorded Git
+revision.
+
 ## Full-game policy
 
 Use one `PlannerPolicy` per player per game. It consumes a public observation

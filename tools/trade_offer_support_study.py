@@ -371,7 +371,7 @@ def run(out, workers):
             for name in (
                 "incoming_trade_risk.py",
                 "opponents.py",
-                "public_turn_planner.py",
+                "planner/public_turn_planner.py",
                 "simulator.py",
                 "training.py",
             )
