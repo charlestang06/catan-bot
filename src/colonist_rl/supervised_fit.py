@@ -72,7 +72,9 @@ def _validate_approved_targets(episodes, targets, role):
             if target is None:
                 continue
             if not isinstance(target, ApprovedTarget):
-                raise ValueError("approved targets must be ApprovedTarget records or None")
+                raise ValueError(  # noqa: TRY004
+                    "approved targets must be ApprovedTarget records or None"
+                )
             _validate_accepted_indices(target.accepted_indices, len(view.legal_actions))
             if (
                 type(target.role) is not str

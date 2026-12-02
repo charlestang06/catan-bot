@@ -2,70 +2,13 @@
 
 A public-information Catan player for simulator and Colonist adapters.
 
-Build one usable player with coherent economic and tactical decisions, then
-establish reproducible superiority to authentic VF and AB and faithful complete
-live-game execution. The [canonical roadmap](docs/agent-research-roadmap.md)
-separates these claims and defines the next work.
+The project evaluates economic and tactical planning against reproducible
+simulator opponents. The adapter work verifies how to observe and execute
+those same decisions in Colonist.
 
-The main track improves the public planner's trading, building, buying and passing.
-A bounded parallel learning track tests relevant student-state supervision and
-outcome estimates. Rules, search and learned components can cooperate; extensive
-PPO follows a demonstrated strategic need rather than a fixed algorithm schedule.
-Both tracks should share evaluation facilities and reach fresh gameplay quickly.
-
-The [working-player card](docs/working-player-card.md) retains H as provisional
-control and raw as the leading unpromoted challenger. The direct
-[native comparison](docs/native-reference-results-2026-11-06.md) completed 384 games:
-raw 32/128, VF 19/128, AB 26/128; its superiority gate failed. The
-[city-funding screen](docs/city-before-purchase-results-2026-11-06.md) built all
-12 intended cities but won 11/48 games versus raw's 13/48, so the wrapper stays
-optional. The [paired runner](src/colonist_rl/paired_gameplay.py) and
-[capability audit](docs/capability-audit-2026-11-06.md) shorten the next loop.
-The [future-pruning screen](docs/public-future-pruning-results-2026-11-06.md)
-kept all 32 paired actions unchanged and improved searched-decision time in
-both arm orders; pruning is now the planner default. The
-[purchase-option screen](docs/public-option-purchase-results-2026-11-06.md)
-won 16/48 against raw's 13/48 but exposed adverse same-turn BUY continuations,
-so that score stays optional. The
-[trainable public-history critic](docs/shadow-critic-results-2026-11-06.md)
-failed its development nomination gate, so no learned score was inserted into
-the player. The [paired experiment commands](docs/experiment-quickstart.md)
-and [search-budget result](docs/search-budget-results-2026-11-06.md) support
-the fast feedback loop. No superiority or model promotion is claimed.
-
-The [current results](docs/training-status-2026-11-05.md) show no established VF/AB
-superiority. The 384-game feature comparison passed integrity review but failed its
-primary advancement rule: every candidate won 2/16 against trading H. The stable
-sparse-target fitter passed 43 focused and 11 legacy checks plus independent source review. The complete-history
-cache repair passed engineering review on four saved
-games/361 inputs. The original value attempt stopped after 208 TRAIN games;
-a separate successor completed the missing 112. Component and mixed-index audits
-passed for all 320 inputs (256 TRAIN, 64 validation). The one-pass cache now
-contains all 27,706 own inputs and passed saved-record audit. Four fixed value
-heads completed, but neither the recurrent-representation nor either data-benefit
-gate passed. [Value results](docs/fixed-value-head-results-2026-11-06.md).
-The student collector recorded all 48 planned games and 4,729 own inputs, but its
-Root controller failed during final output accounting. Independent audit found
-the histories intact; a separate zero-query recovery and independent metadata
-audit now pass for all 48 episodes / 9,458 strict envelope pairs. Fixed sampling
-selected 88 cases and retained eight empty slots. All 176 first passes and 49
-adjudications are frozen. The informative TRAIN upper bound is six candidates
-across four strata, below the fixed 32/six gate, so no fit ran.
-This does not show BC failed. Public fact checks identify two expansion-blocked
-road choices; a flagged trade remains uncertain because it has an alternative
-city-funding route. An opt-in road correction completed 114 games of a frozen
-128-game study. Against H it won 2/32 versus the parent's 3/32; both GNT arms
-stopped at the fixed own-input cap. It did not advance. See the
-[road experiment](docs/road-continuation-experiment-2026-11-06.md).
-An opt-in winning-prefix search passed nine targeted and 43 affected pure checks.
-An exact TRAIN replay confirmed a trade/build win. Its fresh 64-game comparison
-finished 5/32 wins in each arm, so it did not advance; defaults remain unchanged.
-[Winning-prefix experiment](docs/winning-prefix-experiment-2026-11-06.md).
-The closed bounded value study asked whether outcome estimates could support
-projected planning leaves; its failed gates authorize no deployment. No new imitation targets
-are approved for training.
-Earlier residual and placement studies found no reliable gain;
-the latest native focal pilot scored raw/VF/AB2 3/0/4 per 16.
+- [Research roadmap](docs/agent-research-roadmap.md) and [working player](docs/working-player-card.md)
+- [Experiment quickstart](docs/experiment-quickstart.md) and [planner experiment results](docs/experiments/catan-follow-up-wave-2026-12-02/RESULT.md)
+- [Adapter boundaries](docs/adapters.md) and [Colonist controls](docs/colonist-controls.md)
 
 ## Run
 

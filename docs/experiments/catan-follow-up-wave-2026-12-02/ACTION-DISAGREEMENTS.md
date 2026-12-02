@@ -114,5 +114,6 @@ byte-for-byte. The saved public views reproduced every selected exact
 root, and the paired dice matched through the common branch prefix.
 
 ```sh
-PYTHONPATH=src /private/tmp/ctn-race-ssl/.venv/bin/python -m tools.race_action_disagreement_probe --workers 2 --out NEW_DIR
+PYTHONPATH=src uv run --locked python -m tools.race_action_disagreement_probe \
+  --workers 2 --out NEW_DIR
 ```

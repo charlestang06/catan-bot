@@ -9,9 +9,16 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, TradeOffer
 from colonist_rl import public_turn_planner as p
+from colonist_rl.board import BoardSpec, Port, RulesConfig
+from colonist_rl.contracts import (
+    Action,
+    Building,
+    DecisionContext,
+    Observation,
+    PublicPlayer,
+    TradeOffer,
+)
 
 
 def implementation():

@@ -19,7 +19,6 @@ from colonist_rl import simulator as simulator_module
 from colonist_rl.contracts import Action
 from colonist_rl.native_opponents import NATIVE_IDS
 
-
 BACKGROUND = ("greedy_no_trade",) * 3
 SECRET = "PRIVATE_NATIVE_SENTINEL_MUST_NOT_ESCAPE"
 

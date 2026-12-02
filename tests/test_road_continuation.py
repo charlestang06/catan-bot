@@ -7,7 +7,15 @@ from copy import deepcopy
 from dataclasses import FrozenInstanceError, replace
 
 from colonist_rl.board import BoardSpec, RulesConfig, Tile
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road, TradeOffer
+from colonist_rl.contracts import (
+    Action,
+    Building,
+    DecisionContext,
+    Observation,
+    PublicPlayer,
+    Road,
+    TradeOffer,
+)
 
 
 def graph(edges, production=()):
