@@ -10,10 +10,15 @@ from itertools import combinations
 from pathlib import Path
 from statistics import mean
 
+from colonist_rl.joint_strategy import GuardedStrategy
+from colonist_rl.multi_plan_policy import MultiPlanPolicy, recipe_placement
+from colonist_rl.race_action_effects import _key
+from tools.joint_strategy_match import ChanceTape, new_match, play_setup
 from tools.joint_strategy_study import validate_pair
 from tools.opening_robber_stack_study import ARMS as STACK_ARMS
-from tools.opening_robber_stack_study import ROOT, TABLES, bind_source, play
+from tools.opening_robber_stack_study import ROOT, TABLES, bind_source
 from tools.race_teacher_study import _interval
+from tools.shared_prefix_match import finish_matched
 from tools.short_pivot_factorial import contrast
 from tools.turn_win_study import _write
 
@@ -41,54 +46,99 @@ def _sources():
         "src/colonist_rl/road_award_defense.py",
         "src/colonist_rl/road_continuation.py",
         "tools/multi_plan_cross_study.py",
+        "tools/shared_prefix_match.py",
     )
     return {**bind_source(), **{name: _hash(ROOT / name) for name in names}}
 
 
+class _AtView:
+    """Reuse a pure decision or root-bound evaluator on one immutable view."""
+
+    def __init__(self, fn):
+        self.fn = fn
+        self.view = self.result = None
+
+    def __call__(self, view):
+        if view is not self.view:
+            self.view = view
+            self.result = self.fn(view)
+        return self.result
+
+    def act(self, view):
+        return self(view)
+
+
+def _group(board, seat, table, recipe, roster):
+    driver = new_match(board, seat, table)
+    _, setup = play_setup(driver, recipe_placement if recipe else "raw")
+    tape = ChanceTape(_key(board, 202, seat), driver)
+    parents = {goal: _AtView(GuardedStrategy(goal).act) for goal in ("raw", "knight_city")}
+    cached = {}
+    actors = {}
+    for name, (goal, victim, factories) in roster.items():
+        for factory in factories:
+            if factory not in cached:
+                cached[factory] = _AtView(factory)
+        policy = MultiPlanPolicy(
+            goal=goal, victim=victim, factories=tuple(cached[f] for f in factories)
+        )
+        policy.parent = parents[goal]
+        actors[name] = policy
+    matches, steps = finish_matched(driver, tape, actors)
+    focal = [row for row in setup if row["actor"] == seat]
+    rows = [
+        {
+            "board": board,
+            "seat": seat,
+            "table": table,
+            "arm": name,
+            "setup": setup,
+            "chance_seed": tape.seed,
+            "changed_settlements": tuple(
+                row["action"] != row["incumbent"]
+                for row in focal
+                if row["prompt"] == "BUILD_INITIAL_SETTLEMENT"
+            ),
+            "victim_changes": actors[name].victim_changes,
+            "evaluator_activations": actors[name].evaluator_activations,
+            "base_goal": roster[name][0],
+            **matches[name],
+        }
+        for name in roster
+    ]
+    rows[0]["shared_engine_steps"] = steps
+    return rows
+
+
 def _play_assignment(job):
-    from colonist_rl.destination_roads import destination_evaluator
-    from colonist_rl.road_award_defense import defense_evaluator
+    from colonist_rl import destination_roads, road_award_defense
 
     board, seat, selected = job
     recipe, victim = STACK_ARMS[selected]
     hooks = {
         "base": (),
-        "roads": (destination_evaluator,),
-        "defense": (defense_evaluator,),
-        "both": (destination_evaluator, defense_evaluator),
+        "roads": (destination_roads.destination_evaluator,),
+        "defense": (road_award_defense.defense_evaluator,),
+        "both": (destination_roads.destination_evaluator, road_award_defense.defense_evaluator),
     }
     rows = []
     for table in TABLES:
-        fixed = play(board, seat, table, "raw", recipe=False, victim=False, chance_domain=202)
-        rows.append(fixed)
-        rows.append(
-            play(
-                board,
-                seat,
-                table,
-                "knight_city",
-                recipe=False,
-                victim=False,
-                goal="knight_city",
-                chance_domain=202,
-            )
-        )
-        for arm, factories in hooks.items():
-            if arm == "base" and selected == "raw":
-                rows.append({**fixed, "arm": arm, "shared_raw_control": True})
-            else:
-                rows.append(
-                    play(
-                        board,
-                        seat,
-                        table,
-                        arm,
-                        recipe=recipe,
-                        victim=victim,
-                        factories=factories,
-                        chance_domain=202,
-                    )
-                )
+        controls = {"raw": ("raw", False, ()), "knight_city": ("knight_city", False, ())}
+        planners = {
+            arm: ("raw", victim, factories)
+            for arm, factories in hooks.items()
+            if arm != "base" or selected != "raw"
+        }
+        if recipe:
+            games = _group(board, seat, table, False, controls)
+            games.extend(_group(board, seat, table, True, planners))
+        else:
+            games = _group(board, seat, table, False, controls | planners)
+        if selected == "raw":
+            raw = next(g for g in games if g["arm"] == "raw")
+            duplicate = {k: v for k, v in raw.items() if k != "shared_engine_steps"}
+            games.append({**duplicate, "arm": "base", "shared_raw_control": True})
+        rows.extend(games)
     _verify(rows)
     return rows
 
@@ -153,6 +203,10 @@ def summarize(rows):
                 "board_bootstrap_95": _interval([d / len(tables) for d in deltas]),
             },
         }
+    report["simulation"] = {
+        "post_setup_engine_steps": sum(r.get("shared_engine_steps", 0) for r in rows),
+        "post_setup_steps_if_run_separately": sum(r["steps"] - 16 for r in rows),
+    }
     return report
 
 
@@ -177,6 +231,7 @@ def run(out, stack, workers):
             "no_offers": True,
             "primary": "victory rate on mixed opponents, both vs base and single-score arms",
             "share_raw_control_if_same_recipe_victim_and_goal": True,
+            "share_identical_post_setup_action_prefixes": True,
         },
     )
     rows = []
