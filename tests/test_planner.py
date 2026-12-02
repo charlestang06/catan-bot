@@ -6,6 +6,7 @@ from test_monopoly_policy import _mono, _position
 from test_turn_win_search import _view as finish_view
 
 from colonist_rl.contracts import ZERO, Action, Road
+from colonist_rl.planner.public_turn_planner import PublicTurnPlannerPolicy
 from tools.joint_strategy_match import new_match, play_setup
 
 
@@ -55,7 +56,7 @@ def test_planner_takes_the_trade_that_certifies_a_road_win(has_monopoly):
         legal_actions=(trade, buy, *development_actions, end),
     )
     planner = PlannerPolicy()
-    assert PlannerPolicy(turn_proof=False, monopoly=False).act(view) is (
+    assert PublicTurnPlannerPolicy().act(view) is (
         monopoly if has_monopoly else buy
     )
     assert planner.act(view) is trade
@@ -77,7 +78,7 @@ def test_planner_monopoly_picks_the_build_resource_over_the_largest_haul():
 
     view = _position((0, 1, 0, 4, 0), ((0, 0, 0, 7, 4), ZERO, ZERO))
     assert PlannerPolicy().act(view) is _mono(view, "ORE")
-    assert PlannerPolicy(monopoly=False).act(view) is _mono(view, "WHEAT")
+    assert PublicTurnPlannerPolicy().act(view) is _mono(view, "WHEAT")
 
 
 def test_planner_holds_an_early_low_value_monopoly_and_chooses_a_legal_road():

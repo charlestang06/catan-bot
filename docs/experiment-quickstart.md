@@ -107,11 +107,11 @@ and give the new study **new, disjoint board seeds**. Set `role` to `smoke`,
 other archives for reused seeds. Require at least two arms and name the control
 with `reference_arm`. A public planner arm records every `TurnPlannerConfig`
 field and `gain_margin_micro`. The `city_before_purchase` and
-`public_option_purchase` arms are opt-in. A new public planner defaults to
-`prune_invalid_future: true`; set it explicitly to `false` to reproduce the
-older charged-invalid search. A
-`graph_checkpoint` arm requires an exact checkpoint SHA-256. The same evaluator
-supports three named random, heuristic, greedy-no-trade, or pinned native
+`public_option_purchase` arms are opt-in. The public planner prunes impossible future
+actions. To benchmark the older search that charged invalid candidates against
+the search budget, set `config.prune_invalid_future` to `false` in the study
+manifest. A `graph_checkpoint` arm requires an exact checkpoint SHA-256. The
+same evaluator supports three named random, heuristic, greedy-no-trade, or pinned native
 opponents in the lineup. This CLI currently requires `no_offers: true` and has
 no historical-policy pool.
 

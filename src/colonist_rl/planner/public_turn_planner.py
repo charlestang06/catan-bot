@@ -53,7 +53,6 @@ class TurnPlannerConfig:
     beam_width: int = 24
     max_geometry_visits: int = 100_000
     seed: int = 11
-    prune_invalid_future: bool = True
 
     def __post_init__(self):
         for name in ("max_depth", "max_nodes", "max_geometry_visits"):
@@ -63,8 +62,6 @@ class TurnPlannerConfig:
             raise ValueError("beam_width must be a positive integer")
         if type(self.seed) is not int:
             raise ValueError("seed must be an integer")
-        if type(self.prune_invalid_future) is not bool:
-            raise ValueError("prune_invalid_future must be a bool")
 
 
 _DEFAULT_CONFIG = TurnPlannerConfig()
@@ -174,6 +171,8 @@ class HeuristicViewPolicy:
 
 
 class PublicTurnPlannerPolicy:
+    _prune_invalid_future = True
+
     def __init__(
         self,
         config: TurnPlannerConfig = _DEFAULT_CONFIG,
@@ -197,6 +196,7 @@ class PublicTurnPlannerPolicy:
             evaluator=self.evaluator,
             gain_margin_micro=self.gain_margin_micro,
             search_build_win_before_buy=self.search_build_win_before_buy,
+            _prune_invalid_future=self._prune_invalid_future,
         )
 
     def act(self, view: Observation) -> Action:
@@ -611,6 +611,7 @@ def plan_turn(
     evaluator: PositionEvaluator | None = None,
     gain_margin_micro: int = _GAIN_MICRO,
     search_build_win_before_buy: bool = False,
+    _prune_invalid_future: bool = True,
 ) -> TurnPlan:
     """Pure bounded search; actual execution must reobserve after the first action.
 
@@ -793,7 +794,7 @@ def plan_turn(
                     if work.nodes >= config.max_nodes:
                         stopped, exhausted = "node_limit", True
                         break
-                    if config.prune_invalid_future and _future_certainly_invalid(
+                    if _prune_invalid_future and _future_certainly_invalid(
                         parent.state, step
                     ):
                         pruned_invalid_candidates += 1

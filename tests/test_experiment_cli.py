@@ -320,6 +320,21 @@ def test_two_raw_planner_budgets_remain_explicit_and_independent(tmp_path, monke
     assert saved["validated_manifest"]["arms"]["nodes8192"]["config"]["max_nodes"] == 8192
 
 
+def test_manifest_keeps_unpruned_baseline_available(tmp_path):
+    manifest = _manifest()
+    manifest["arms"] = {
+        "raw": {"kind": "public_planner"},
+        "baseline": {"kind": "public_planner", "config": {"prune_invalid_future": False}},
+    }
+    validated, _ = cli._validate_manifest(manifest, base=tmp_path)
+    arms = validated["arms"]
+    assert "prune_invalid_future" not in arms["raw"]["config"]
+    assert arms["baseline"]["config"]["prune_invalid_future"] is False
+    factories = cli._factories(validated)
+    assert factories["raw"]()._prune_invalid_future is True
+    assert factories["baseline"]()._prune_invalid_future is False
+
+
 def test_optional_trace_defaults_off_and_supported_lineup_is_preserved(tmp_path, monkeypatch):
     _patch_runtime(monkeypatch)
     manifest = _manifest()

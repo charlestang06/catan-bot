@@ -180,7 +180,11 @@ def _validate_manifest(raw, *, base):
             if type(config_input) is not dict:
                 raise ValueError(f"arm {name} config must be an object")
             try:
-                config = TurnPlannerConfig(**config_input)
+                planner_settings = dict(config_input)
+                prune = planner_settings.pop("prune_invalid_future", True)
+                if type(prune) is not bool:
+                    raise ValueError("prune_invalid_future must be a bool")
+                config = TurnPlannerConfig(**planner_settings)
                 options = ({"gain_margin_micro": spec["gain_margin_micro"]}
                            if "gain_margin_micro" in spec else {})
                 planner = PublicTurnPlannerPolicy(config, **options)
@@ -191,6 +195,8 @@ def _validate_manifest(raw, *, base):
                 "config": asdict(config),
                 "gain_margin_micro": planner.gain_margin_micro,
             }
+            if "prune_invalid_future" in config_input:
+                arms[name]["config"]["prune_invalid_future"] = prune
             if "preserve_buy_build" in spec:
                 arms[name]["preserve_buy_build"] = spec["preserve_buy_build"]
         else:
@@ -258,6 +264,9 @@ def _factories(validated):
     from .public_round_forecast import PublicRoundOptionPolicy
     from .public_turn_planner import PublicTurnPlannerPolicy, TurnPlannerConfig
 
+    class UnprunedPublicTurnPlannerPolicy(PublicTurnPlannerPolicy):
+        _prune_invalid_future = False
+
     result = {}
     for name, spec in validated["arms"].items():
         kind = spec["kind"]
@@ -270,13 +279,16 @@ def _factories(validated):
                 raise ValueError(f"arm {name} checkpoint changed while loading")
             result[name] = lambda template=template: deepcopy(template)
         else:
-            config = TurnPlannerConfig(**spec["config"])
+            planner_settings = dict(spec["config"])
+            prune = planner_settings.pop("prune_invalid_future", True)
+            config = TurnPlannerConfig(**planner_settings)
+            policy = PublicTurnPlannerPolicy if prune else UnprunedPublicTurnPlannerPolicy
             gain = spec["gain_margin_micro"]
             preserve_buy_build = spec.get("preserve_buy_build", False)
 
             def make(kind=kind, config=config, gain=gain,
-                     preserve_buy_build=preserve_buy_build):
-                parent = PublicTurnPlannerPolicy(config, gain_margin_micro=gain)
+                     preserve_buy_build=preserve_buy_build, policy=policy):
+                parent = policy(config, gain_margin_micro=gain)
                 if kind == "city_before_purchase":
                     return CityBeforePurchasePolicy(parent, enabled=True)
                 if kind == "public_option_purchase":

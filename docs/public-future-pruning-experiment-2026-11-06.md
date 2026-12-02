@@ -1,7 +1,7 @@
 # Public future pruning: frozen mechanism and screen
 
-`TurnPlannerConfig(prune_invalid_future=True)` enables this experiment. The
-default remains `False`. For generated **future** build and maritime intentions,
+Future pruning is standard planner behavior following the [paired screens](public-future-pruning-results-2026-11-06.md). Study manifests can set
+`config.prune_invalid_future` to `false` for the original baseline. For generated **future** build and maritime intentions,
 the planner skips a candidate only when the projected hand lacks a known build
 cost or trade give, or conservative `bank_lower` lacks the trade receive. The
 candidate stream and its order stay unchanged. Root menu validation and the
