@@ -332,10 +332,11 @@ def _economy(view: Observation, arm: str, own, rivals) -> Action:
 class OpeningPortfolio:
     """A fixed continuation that delegates common setup and unsupported prompts to raw."""
 
-    def __init__(self, arm: str):
+    def __init__(self, arm: str, *, win_guard: bool = True):
         if arm not in ARMS:
             raise ValueError("unknown opening portfolio")
         self.arm = arm
+        self.win_guard = win_guard
         self.raw = PublicTurnPlannerPolicy()
 
     def act(self, view: Observation) -> Action:
@@ -348,7 +349,7 @@ class OpeningPortfolio:
             or view.context.actor != view.context.turn_owner
         ):
             return self.raw.act(view)
-        if (winning := _immediate_win(view)) is not None:
+        if self.win_guard and (winning := _immediate_win(view)) is not None:
             return winning
         if self.arm == "expansion":
             if (
