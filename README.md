@@ -31,6 +31,23 @@ so the network also accepts six-player/30-tile representation fixtures. The
 simulator currently rejects six-player games explicitly; larger-board rules
 and full six-player training are a subsequent milestone.
 
+## Gameplay validation
+
+```sh
+uv run --locked --extra dev pytest -q -m gameplay
+```
+
+This suite runs the experiment CLI with its default simulator on one fixed
+board across all four seats for the public planner and a heuristic control.
+A capped run checks how unresolved games are reported. Two corrected-engine
+replays check that the solver turns recorded losses into same-turn wins,
+including the exact trade and build sequence. The replay walks each legal
+menu and checks card conservation after every action.
+[Scenario provenance](docs/experiments/catan-follow-up-wave-2026-12-02/RESULT.md#decisions-worth-replaying)
+
+Use [fresh paired panels](docs/experiment-quickstart.md) to measure playing
+strength across boards and opponents.
+
 ## Learning guidance
 
 The examples below describe available experimental PPO infrastructure, not the
