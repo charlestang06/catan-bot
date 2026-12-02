@@ -8,7 +8,10 @@ chooses both initial settlements. Ordinary road placement, port-aware trade
 and build search, and public development-card and trade-response choices use
 the existing policy. The planner checks for an immediate win first, then
 searches for a provable winning sequence near ten points. It revalidates the
-remaining sequence after every action.
+remaining sequence after every action. When the ordinary planner would play
+Monopoly, the policy compares build access and rival win threats across
+resources. It can save an early card with little payoff. Set `monopoly=False`
+to use the original card choice.
 
 ```python
 from colonist_rl.planner import PlannerPolicy

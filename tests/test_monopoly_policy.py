@@ -6,6 +6,7 @@ from colonist_rl.board import Port
 from colonist_rl.contracts import RESOURCES, ZERO, Action, Building, ResourceBelief
 from colonist_rl.joint_strategy import GuardedStrategy
 from colonist_rl.multi_plan_policy import MultiPlanPolicy
+from colonist_rl.planner import PlannerPolicy
 from colonist_rl.simulator import corrected_game
 
 
@@ -109,3 +110,4 @@ def test_existing_immediate_win_takes_priority_over_monopoly():
     win = Action("BUILD_CITY", target=view.buildings[0].vertex)
     view = replace(view, legal_actions=(win, *view.legal_actions))
     assert GuardedStrategy("raw").act(view) is win
+    assert PlannerPolicy().act(view) is win

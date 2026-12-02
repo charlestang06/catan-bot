@@ -1,9 +1,11 @@
 from dataclasses import replace
 
+import pytest
 from test_immediate_turn_win import _view as knight_view
+from test_monopoly_policy import _mono, _position
 from test_turn_win_search import _view as finish_view
 
-from colonist_rl.contracts import Action, Road
+from colonist_rl.contracts import ZERO, Action, Road
 from tools.joint_strategy_match import new_match, play_setup
 
 
@@ -31,25 +33,31 @@ def test_planner_claims_winning_largest_army_before_rolling():
     assert PlannerPolicy().act(view) is view.legal_actions[1]
 
 
-def test_planner_takes_the_trade_that_certifies_a_road_win_before_a_card_purchase():
+@pytest.mark.parametrize("has_monopoly", (False, True))
+def test_planner_takes_the_trade_that_certifies_a_road_win(has_monopoly):
     from colonist_rl.planner import PlannerPolicy
 
     view = finish_view(points=8, bank=(8, 8, 8, 8, 8))
     trade = Action("MARITIME_TRADE", give=(0, 0, 0, 4, 0), receive=(0, 1, 0, 0, 0))
     buy = Action("BUY_DEVELOPMENT_CARD")
+    monopoly = Action("PLAY_MONOPOLY", resource="WHEAT")
+    development_actions = (monopoly,) if has_monopoly else ()
     end = Action("END_TURN")
     view = replace(
         view,
         hand=(1, 0, 1, 4, 1),
+        development=(0, 0, int(has_monopoly), 0, 0),
         players=(
             replace(view.players[0], resource_count=7, longest_road=4, roads_left=11),
             *(replace(player, resource_count=16) for player in view.players[1:]),
         ),
         roads=tuple(Road(edge, 0) for edge in range(4)),
-        legal_actions=(trade, buy, end),
+        legal_actions=(trade, buy, *development_actions, end),
     )
     planner = PlannerPolicy()
-    assert PlannerPolicy(turn_proof=False).act(view) is buy
+    assert PlannerPolicy(turn_proof=False, monopoly=False).act(view) is (
+        monopoly if has_monopoly else buy
+    )
     assert planner.act(view) is trade
 
     road = Action("BUILD_ROAD", target=4)
@@ -59,6 +67,23 @@ def test_planner_takes_the_trade_that_certifies_a_road_win_before_a_card_purchas
         hand=(1, 1, 1, 0, 1),
         bank=(8, 7, 8, 12, 8),
         players=(replace(view.players[0], resource_count=4), *view.players[1:]),
-        legal_actions=(road, end),
+        legal_actions=(road, *development_actions, end),
     )
     assert planner.act(after) is road
+
+
+def test_planner_monopoly_picks_the_build_resource_over_the_largest_haul():
+    from colonist_rl.planner import PlannerPolicy
+
+    view = _position((0, 1, 0, 4, 0), ((0, 0, 0, 7, 4), ZERO, ZERO))
+    assert PlannerPolicy().act(view) is _mono(view, "ORE")
+    assert PlannerPolicy(monopoly=False).act(view) is _mono(view, "WHEAT")
+
+
+def test_planner_holds_an_early_low_value_monopoly_and_chooses_a_legal_road():
+    from colonist_rl.planner import PlannerPolicy
+
+    view = _position((1, 1, 0, 0, 0), ((1, 0, 0, 0, 0), ZERO, ZERO))
+    road = Action("BUILD_ROAD", target=0)
+    view = replace(view, legal_actions=(road, *view.legal_actions))
+    assert PlannerPolicy().act(view) is road

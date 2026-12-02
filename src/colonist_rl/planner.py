@@ -5,6 +5,7 @@ from __future__ import annotations
 from .contracts import Action, Observation, TradeOffer
 from .destination_roads import destination_evaluator
 from .immediate_turn_win import immediate_win_action
+from .monopoly_policy import choose_monopoly
 from .multi_plan_policy import EvaluatorFactory, compose_scores, recipe_placement
 from .public_turn_planner import PublicTurnPlannerPolicy, TurnPlannerConfig, plan_turn
 from .road_award_defense import defense_evaluator
@@ -18,12 +19,14 @@ class _PlannerEconomy:
         config: TurnPlannerConfig,
         factories: tuple[EvaluatorFactory, ...],
         robber_victim: bool,
+        monopoly: bool,
     ):
         self.raw = PublicTurnPlannerPolicy(config)
         self.factories = factories
         self.robber_victim = robber_victim
+        self.monopoly = monopoly
 
-    def act(self, view: Observation) -> Action:
+    def _ordinary(self, view: Observation) -> Action:
         if len(view.legal_actions) == 1:
             return view.legal_actions[0]
         evaluators = tuple(
@@ -34,7 +37,12 @@ class _PlannerEconomy:
                 view, self.raw.config, evaluator=compose_scores(evaluators)
             ).first_action
 
-        action = recipe_placement(view, self.raw.act(view))
+        return recipe_placement(view, self.raw.act(view))
+
+    def act(self, view: Observation) -> Action:
+        action = self._ordinary(view)
+        if self.monopoly:
+            action = choose_monopoly(view, action, self._ordinary)
         if self.robber_victim and action.kind == "MOVE_ROBBER":
             decision = select_victim(view, action)
             if decision is not None:
@@ -49,13 +57,14 @@ class PlannerPolicy:
     a plan between decisions, and each step is checked against the fresh menu.
     """
 
-    identity = "public-planner-v1"
+    identity = "public-planner-v2"
 
     def __init__(
         self,
         config: TurnPlannerConfig | None = None,
         *,
         turn_proof: bool = True,
+        monopoly: bool = True,
         robber_victim: bool = False,
         destination_roads: bool = False,
         road_defense: bool = False,
@@ -69,7 +78,10 @@ class PlannerPolicy:
             if enabled
         )
         self._economy = _PlannerEconomy(
-            config if config is not None else TurnPlannerConfig(), factories, robber_victim
+            config if config is not None else TurnPlannerConfig(),
+            factories,
+            robber_victim,
+            monopoly,
         )
         self._finisher = TurnWinPolicy(self._economy, search=turn_proof, follow_through=turn_proof)
 
