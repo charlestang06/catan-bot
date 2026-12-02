@@ -66,7 +66,7 @@ def _reach(driver, incumbent, tape, checkpoint):
 
 
 def _board(job):
-    index, board, out = job
+    index, board, out, *recovery = job
     seat = index % 4
     table = ("heuristics", "mixed")[(index // 4) % 2]
     placement = ("raw", "recipe")[(index // 8) % 2]
@@ -83,6 +83,15 @@ def _board(job):
         "setup": journal,
         "roots": [],
     }
+    prior_packet = (
+        json.loads((recovery[0] / f"board-{board}.json").read_bytes()) if recovery else None
+    )
+    if prior_packet and any(
+        _bytes(prior_packet[k]) != _bytes(v) for k, v in payload.items() if k != "roots"
+    ):
+        raise ValueError("archived setup did not match the exact prefix replay")
+    prior_roots = {r["incumbent"]: r for r in prior_packet["roots"]} if prior_packet else {}
+
     for incumbent in STRATEGIES:
         driver = deepcopy(setup_driver)
         seed = _key(board, 195, 0)
@@ -95,14 +104,16 @@ def _board(job):
             "prefix_rolls": tape.rolls,
         }
         payload["roots"].append(row)
+        prior = prior_roots.get(incumbent)
         if view is None:
             row["missing"] = "game_ended_before_eligible_root"
+            if prior is not None and _bytes(row) != _bytes(prior):
+                raise ValueError("archived missing root did not match the exact prefix replay")
             continue
-        public = public_forecast_view(view)
         row.update(
             turn=view.context.turn_number,
             version=view.context.version,
-            observation=observation_to_dict(public),
+            observation=observation_to_dict(view),
             features=chance.features,
             tags=chance.tags,
             actions=[
@@ -111,6 +122,13 @@ def _board(job):
             pairs=[],
         )
         row["root_sha256"] = _sha(row["observation"])
+        if prior is not None:
+            redacted = observation_to_dict(public_forecast_view(view))
+            previous = row | {"observation": redacted, "root_sha256": _sha(redacted)}
+            if any(_bytes(prior.get(k)) != _bytes(v) for k, v in previous.items() if k != "pairs"):
+                raise ValueError("archived features or action indices did not match prefix replay")
+            row["pairs"] = prior["pairs"]
+            continue
         for stream in range(CHANCE_STREAMS):
             seed = _key(board, 195, 1 + stream)
             outcomes = {}
@@ -118,7 +136,7 @@ def _board(job):
                 branch = deepcopy(driver)
                 branch_tape = ChanceTape(seed, branch)
                 exact = branch.view
-                if public_forecast_view(exact) != public:
+                if exact != view:
                     raise ValueError("branch changed public root")
                 policy = ShortPivotPolicy(incumbent, None)
                 if arm == "short":
@@ -282,13 +300,20 @@ def cross_fit(rows):
     }
 
 
-def run(out, workers, boards=CALIBRATION_BOARDS):
+def run(out, workers, boards=CALIBRATION_BOARDS, recovery=None):
     out.mkdir(parents=True, exist_ok=False)
     source = _source()
     source["runner"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     source["common_runner"] = hashlib.sha256(
         Path(__file__).with_name("joint_strategy_match.py").read_bytes()
     ).hexdigest()
+    archive = None
+    if recovery is not None:
+        archive = {
+            name: hashlib.sha256((recovery / name).read_bytes()).hexdigest()
+            for name in ("intent.json", *(f"board-{board}.json" for board in boards))
+        }
+        _write(out / "collection-intent.json", json.loads((recovery / "intent.json").read_bytes()))
     _write(
         out / "intent.json",
         {
@@ -298,13 +323,18 @@ def run(out, workers, boards=CALIBRATION_BOARDS):
             "ridge_penalty": RIDGE_PENALTY,
             "chance_streams": CHANCE_STREAMS,
             "checkpoint_turns": CHECKPOINT_TURNS,
+            "recovered_archive_sha256": archive,
             "source": source,
         },
     )
     start = time.monotonic()
     with ProcessPoolExecutor(max_workers=workers) as pool:
         packets = []
-        for packet in pool.map(_board, [(i, b, out) for i, b in enumerate(boards)]):
+        jobs = [
+            (i, b, out, recovery) if recovery is not None else (i, b, out)
+            for i, b in enumerate(boards)
+        ]
+        for packet in pool.map(_board, jobs):
             packets.append(packet)
             print(f"calibration board {packet['board']} complete", flush=True)
     rows = samples_from(packets)
@@ -327,8 +357,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--workers", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--recover-public-roots", type=Path)
     args = parser.parse_args()
-    run(args.out, args.workers)
+    run(args.out, args.workers, recovery=args.recover_public_roots)
 
 
 if __name__ == "__main__":
