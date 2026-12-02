@@ -69,3 +69,15 @@ the sealed cases. `source.json` records the hashed inputs.
 be read with `gzip -dc`. The audit stores menu targets and policy choices.
 Full-game cases store setup traces, winners, chance seeds, roll tapes and
 post-setup action trace hashes.
+
+## Run a new paired opening experiment
+
+The resumable runner defaults to the hybrid lineup. Pass `--table mixed`
+for the original reference or `--table specialists` for more draft variety.
+Use a fresh output directory when changing tables.
+
+```sh
+PYTHONPATH=src python -m tools.fast_paired_study \
+  --role smoke --board-start 198745999 --arms raw recipe \
+  --out runs/opening-opponent-pool/hybrid-pair-smoke
+```

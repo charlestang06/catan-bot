@@ -12,18 +12,33 @@ from colonist_rl.joint_strategy import first_placement
 from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
 from colonist_rl.race_action_effects import _key
 from tools.catan_wave_mixed_study import MIXED_ORDERS, PortfolioOpponent
+from tools.opening_opponent_pool import DraftOpponent
 from tools.turn_win_study import _action, _driver, _step
 
 SETUP_PROMPTS = frozenset(("BUILD_INITIAL_SETTLEMENT", "BUILD_INITIAL_ROAD"))
 
 
-def new_match(board, seat, table="heuristics"):
+DEFAULT_TABLE = "hybrid"
+DRAFT_LINEUPS = {
+    "hybrid": ("heuristic", "ore_wheat_sheep", "port"),
+    "specialists": ("ore_wheat_sheep", "wood_brick", "port"),
+}
+OPPONENT_TABLES = (DEFAULT_TABLE, "mixed", "heuristics", "specialists")
+
+
+def new_match(board, seat, table=DEFAULT_TABLE):
     driver = _driver(board, seat)
     if table == "mixed":
         order = MIXED_ORDERS[(4 * board + seat) % len(MIXED_ORDERS)]
         for offset, role in enumerate(order, start=1):
             if role != "heuristic":
                 driver.policies[(seat + offset) % 4] = PortfolioOpponent(role)
+    elif table in DRAFT_LINEUPS:
+        roles = DRAFT_LINEUPS[table]
+        shift = (board + seat) % len(roles)
+        for offset, role in enumerate(roles[shift:] + roles[:shift], start=1):
+            if role != "heuristic":
+                driver.policies[(seat + offset) % 4] = DraftOpponent(role)
     elif table != "heuristics":
         raise ValueError(f"unknown table {table}")
     return driver

@@ -23,6 +23,7 @@ from colonist_rl.destination_roads import destination_evaluator
 from colonist_rl.engine_identity import verify_engine_installation
 from colonist_rl.race_action_effects import _key
 from colonist_rl.road_award_defense import defense_evaluator
+from tools.joint_strategy_match import DEFAULT_TABLE, OPPONENT_TABLES
 from tools.joint_strategy_study import validate_pair
 from tools.multi_plan_cross_study import _group
 from tools.opening_robber_stack_study import play
@@ -71,7 +72,7 @@ def _source_digest():
     return digest.hexdigest()
 
 
-def panel_protocol(*, boards, seats=(0, 1, 2, 3), table, arms, domain, role, independent=False):
+def panel_protocol(*, boards, seats=(0, 1, 2, 3), table=DEFAULT_TABLE, arms, domain, role, independent=False):
     """Bind experiment identity separately from the number or location of workers."""
     boards, seats, arms = list(boards), list(seats), list(arms)
     if (
@@ -84,7 +85,7 @@ def panel_protocol(*, boards, seats=(0, 1, 2, 3), table, arms, domain, role, ind
         raise ValueError("need unique seats from 0 through 3")
     if len(arms) < 2 or len(set(arms)) != len(arms) or not set(arms) <= POLICIES.keys():
         raise ValueError("need at least two distinct supported arms")
-    if table not in {"heuristics", "mixed"} or role not in ROLES or type(domain) is not int:
+    if table not in OPPONENT_TABLES or role not in ROLES or type(domain) is not int:
         raise ValueError("invalid opponent table, role or chance domain")
     return {
         "format": "colonist-rl.fast-paired-study-v1",
@@ -440,7 +441,7 @@ def main():
     parser.add_argument("--board-start", type=int, required=True)
     parser.add_argument("--boards", type=int)
     parser.add_argument("--role", choices=ROLES, default="screen")
-    parser.add_argument("--table", choices=("mixed", "heuristics"), default="mixed")
+    parser.add_argument("--table", choices=OPPONENT_TABLES, default=DEFAULT_TABLE)
     parser.add_argument("--arms", nargs="+", choices=POLICIES, default=("raw", "victim"))
     parser.add_argument("--domain", type=int, default=208)
     parser.add_argument("--workers", type=int, default=4)
