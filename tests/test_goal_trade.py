@@ -167,5 +167,5 @@ def test_simulate_can_disable_focal_planner_offers(capsys):
 
     assert status == 0
     result = json.loads(capsys.readouterr().out)
-    assert result["candidate_identity"] == "public-planner-v2"
+    assert result["candidate_identity"] == "public-planner-v3"
     assert "focal_offers" not in result

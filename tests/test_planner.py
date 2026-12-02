@@ -5,7 +5,8 @@ from test_immediate_turn_win import _view as knight_view
 from test_monopoly_policy import _mono, _position
 from test_turn_win_search import _view as finish_view
 
-from colonist_rl.contracts import ZERO, Action, Road
+from colonist_rl.board import BoardSpec
+from colonist_rl.contracts import ZERO, Action, Building, Road
 from colonist_rl.planner.public_turn_planner import PublicTurnPlannerPolicy
 from tools.joint_strategy_match import new_match, play_setup
 
@@ -32,6 +33,35 @@ def test_planner_claims_winning_largest_army_before_rolling():
 
     view = knight_view()
     assert PlannerPolicy().act(view) is view.legal_actions[1]
+    assert PlannerPolicy(unblock_before_roll=False).act(view) is view.legal_actions[1]
+
+
+@pytest.mark.parametrize(
+    ("owner", "robber_tile", "has_legal_knight", "play_knight"),
+    (
+        (0, 0, True, True),
+        (1, 0, True, False),
+        (0, 1, True, False),
+        (0, 0, False, False),
+    ),
+)
+def test_planner_unblocks_own_production_before_rolling(
+    owner, robber_tile, has_legal_knight, play_knight
+):
+    from colonist_rl.planner import PlannerPolicy
+
+    board = BoardSpec.from_hexes(((0, 0), (2, 0)), ("ORE", "DESERT"), (6, 0))
+    roll, knight = Action("ROLL"), Action("PLAY_KNIGHT_CARD")
+    view = replace(
+        knight_view(points=7),
+        board=board,
+        buildings=(Building(board.tile_vertices[robber_tile][0], owner),),
+        robber_tile=robber_tile,
+        legal_actions=(roll, knight) if has_legal_knight else (roll,),
+    )
+
+    assert PlannerPolicy().act(view) is (knight if play_knight else roll)
+    assert PlannerPolicy(unblock_before_roll=False).act(view) is roll
 
 
 @pytest.mark.parametrize("has_monopoly", (False, True))

@@ -30,15 +30,30 @@ class PlannerPolicy:
     a plan between decisions, and each step is checked against the fresh menu.
     """
 
-    identity = "public-planner-v2"
+    identity = "public-planner-v3"
 
-    def __init__(self, config: TurnPlannerConfig | None = None):
+    def __init__(
+        self, config: TurnPlannerConfig | None = None, *, unblock_before_roll: bool = True
+    ):
+        self._unblock_before_roll = unblock_before_roll
         self._economy = _PlannerEconomy(config)
         self._finisher = TurnWinPolicy(self._economy)
 
     def act(self, view: Observation) -> Action:
         winner = immediate_win_action(view)
-        return winner if winner is not None else self._finisher.act(view)
+        if winner is not None:
+            return winner
+
+        action = self._finisher.act(view)
+        if not self._unblock_before_roll or view.context.has_rolled or action.kind != "ROLL":
+            return action
+
+        knight = next((a for a in view.legal_actions if a.kind == "PLAY_KNIGHT_CARD"), None)
+        if knight is not None and view.board.tiles[view.robber_tile].number:
+            vertices = view.board.tile_vertices[view.robber_tile]
+            if any(b.owner == view.player_id and b.vertex in vertices for b in view.buildings):
+                return knight
+        return action
 
     def propose(self, view: Observation) -> TradeOffer | None:
         return self._economy.raw.propose(view)
