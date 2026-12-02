@@ -1,0 +1,14 @@
+{
+  "baseline": "4a066a391add721d5e6c87cb024b479a20c50d5f",
+  "engine": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+  "smoke": [198722999],
+  "development": [198723000, 198723023],
+  "pilot": [198723100, 198723107],
+  "seats": [0, 1, 2, 3],
+  "table": "mixed",
+  "chance_domain": 198723,
+  "arms": ["recipe", "forecast"],
+  "calibration": "Per-seat least Brier error over convex mixtures of quality-weighted and uniform legal snake rollouts, using all recipe-slate forced first picks on development boards. Compare held-out Brier, mean forecast and observed rate, and reliability bins, on the same legal sites. Recipe baseline treats eligible sites as available, including its optimistic top three.",
+  "decision": "Keep the recipe slate and non-complement terms. Replace the optimistic complement with expected best surviving pair quality plus an eight-roll affordability bonus, using the same mixture over full survival masks. Keep second placement, roads and guarded continuation fixed.",
+  "stop": "Complete one excluded full-game smoke and one eight-board exploratory pilot with every focal seat and both arms. No enlargement based on results."
+}
