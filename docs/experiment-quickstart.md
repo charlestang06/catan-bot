@@ -55,6 +55,20 @@ Combine the sealed case files under one matching run directory and rerun
 with the default shard to aggregate. Partial shards report completed
 assignments without a win comparison.
 
+### Observation reuse
+
+Public simulator evaluation and the matched study driver reuse immutable
+observations for each viewing seat until the next action, offer, or reset.
+Keep the cache disabled when directly editing the underlying engine state.
+A local 12-game comparison on boards 413–415 took 30.90 seconds without
+reuse and 18.85 seconds with reuse. All recorded focal public transitions,
+game resolutions, and win totals matched. This timing is from one run.
+
+On 115 saved post-roll menus from board 413, the faster deterministic
+seed encoder gave identical turn plans. In one alternating-order replay,
+median planning latency went from 5.69 to 5.12 ms and p95 went from 28.58
+to 28.09 ms. These timings exclude observation capture.
+
 ### Local worker sweep
 
 The December 2 benchmark timed four policies on the same four boards,

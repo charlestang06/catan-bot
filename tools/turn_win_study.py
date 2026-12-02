@@ -46,7 +46,7 @@ def _driver(seed, seat):
     random.seed(action_seed)
     np.random.seed(action_seed % (2**32))
     torch.manual_seed(action_seed)
-    env = corrected_game()
+    env = corrected_game(cache_observations=True)
     env.reset(seed=seed)
     require_corrected_game(env)
     return _MatchDriver(env, seat, seed, (), opponent_lineup=("heuristic",) * 3)

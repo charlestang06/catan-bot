@@ -63,6 +63,7 @@ class FourPlayerGame:
         *,
         max_steps: int = 20000,
         corrected_topology: bool = False,
+        cache_observations: bool = False,
     ):
         self.rules = rules or RulesConfig.standard()
         if self.rules.player_count != 4 or self.rules.special_build:
@@ -76,6 +77,9 @@ class FourPlayerGame:
         self.backend_version = (
             f"{BACKEND_VERSION}+{TOPOLOGY_SHIM_ID}" if corrected_topology else BACKEND_VERSION
         )
+        # Enable only when all state changes go through the wrapper.
+        self.cache_observations = cache_observations
+        self._observations: dict[int, Observation] = {}
         self.max_steps = max_steps
         self.version = 0
         self._rng_state = random.Random(0).getstate()
@@ -95,6 +99,7 @@ class FourPlayerGame:
                 random.setstate(external)
 
     def reset(self, seed: int = 0) -> Observation:
+        self._observations.clear()
         self._rng_state = random.Random(seed).getstate()
         with self._randomness():
             # Backend treats zero as absent; shift all seeds consistently.
@@ -223,6 +228,8 @@ class FourPlayerGame:
         p = self.current_player if player_id is None else player_id
         if p not in range(4):
             raise ValueError("invalid player id")
+        if self.cache_observations and p in self._observations:
+            return self._observations[p]
         state = self.game.state
         actor, turn = self.current_player, state.current_turn_index
         own = self._hand(p)
@@ -312,7 +319,10 @@ class FourPlayerGame:
         }
         if "bank" in Observation.__dataclass_fields__:
             kwargs["bank"] = None
-        return Observation(**kwargs)
+        observation = Observation(**kwargs)
+        if self.cache_observations:
+            self._observations[p] = observation
+        return observation
 
     def offer_trade(self, offer: TradeOffer) -> Observation:
         if self._terminated or self._truncated or self._pending:
@@ -341,6 +351,7 @@ class FourPlayerGame:
             raise ValueError("proposer cannot afford offer")
         self._pending = offer
         self._used_offer_ids.add(offer.offer_id)
+        self._observations.clear()
         self.version += 1
         return self.observe()
 
@@ -353,6 +364,7 @@ class FourPlayerGame:
         before = [self._hand(p) for p in range(4)]
         previous_vp = self._actual_vp()
         actor = self.current_player
+        self._observations.clear()
         self.version += 1
         if self._pending:
             offer = self._pending
@@ -489,9 +501,16 @@ class FourPlayerGame:
 CatanSimulator = FourPlayerGame
 
 
-def corrected_game(rules: RulesConfig | None = None, *, max_steps: int = 20000) -> FourPlayerGame:
+def corrected_game(
+    rules: RulesConfig | None = None,
+    *,
+    max_steps: int = 20000,
+    cache_observations: bool = False,
+) -> FourPlayerGame:
     """Create an explicitly opt-in game for a corrected-engine study role."""
-    return FourPlayerGame(rules, max_steps=max_steps, corrected_topology=True)
+    return FourPlayerGame(
+        rules, max_steps=max_steps, corrected_topology=True, cache_observations=cache_observations
+    )
 
 
 def require_corrected_game(game: FourPlayerGame) -> FourPlayerGame:

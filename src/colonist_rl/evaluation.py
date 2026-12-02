@@ -280,6 +280,7 @@ def _evaluate_matches(
             np.random.seed(action_seed % (2**32))
             game_factory = corrected_game if corrected_topology else FourPlayerGame
             env = game_factory(max_steps=max_game_steps)
+            env.cache_observations = not has_native
             env.reset(seed=board_seed)
             if corrected_topology:
                 require_corrected_game(env)
