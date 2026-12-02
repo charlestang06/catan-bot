@@ -56,8 +56,8 @@ class _Trace:
         }
 
 
-def finish_matched(driver, tape, actors):
-    """Return every policy outcome and the number of actual engine steps executed."""
+def finish_matched(driver, tape, actors, *, on_split=None):
+    """Return matched outcomes and work, optionally journaling exact public splits."""
     if not actors:
         raise ValueError("need at least one focal policy")
     pending = [(driver, tape, tuple(actors), _Trace(), None)]
@@ -66,7 +66,11 @@ def finish_matched(driver, tape, actors):
     while pending:
         current, stream, names, trace, result = pending.pop()
         while result is None or not (result.terminated or result.truncated):
-            view = current.view
+            view = (
+                result.observation
+                if result is not None and stream.reuse_observations
+                else current.view
+            )
             choices = {}
             if view.player_id == current.learner:
                 for name in names:
@@ -74,6 +78,8 @@ def finish_matched(driver, tape, actors):
                     choices.setdefault(action, []).append(name)
             else:
                 choices[_opponent(current, view)] = names
+            if len(choices) > 1 and on_split is not None:
+                on_split(view, choices)
             for action, subset in tuple(choices.items())[:-1]:
                 fork, branch_stream, branch_trace = (
                     deepcopy(current),

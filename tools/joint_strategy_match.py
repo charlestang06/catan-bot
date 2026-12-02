@@ -33,7 +33,7 @@ def _opponent(driver, view):
     return _action(view, driver.policies[view.player_id].act(view))
 
 
-def play_setup(driver, placement="raw"):
+def play_setup(driver, placement="raw", *, on_focal=None):
     """Complete snake setup, then return the focal player's public view and exact log."""
     raw = PublicTurnPlannerPolicy()
     journal = []
@@ -47,6 +47,8 @@ def play_setup(driver, placement="raw"):
                 else placement(view, incumbent)
             )
             _action(view, action)
+            if on_focal is not None:
+                on_focal(view, incumbent, action)
         else:
             action = _opponent(driver, view)
         journal.append(
@@ -70,8 +72,9 @@ def play_setup(driver, placement="raw"):
 class ChanceTape:
     """Isolate simulation randomness by public turn, independent of action counts."""
 
-    def __init__(self, seed, driver):
+    def __init__(self, seed, driver, *, reuse_observations=False):
         self.seed = seed
+        self.reuse_observations = reuse_observations
         self.rolls = []
         self.steals = Counter()
         # The engine uses the end of this deck for the next draw. Only the study
@@ -88,7 +91,13 @@ class ChanceTape:
             index = self.steals[turn]
             self.steals[turn] += 1
             driver.env._rng_state = random.Random(_key(self.seed, 1, turn, index)).getstate()
-        result = _step(driver, action)
+        if self.reuse_observations:
+            result = driver.step(action)
+            # Keep the focal ledger reconciled at every version.
+            if result.observation.player_id != driver.learner:
+                driver.env.observe(driver.learner)
+        else:
+            result = _step(driver, action)
         if action.kind == "ROLL":
             total = next(
                 event.count

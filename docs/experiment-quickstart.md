@@ -15,6 +15,75 @@ before running this paired game panel. It verifies that the exact current root
 and named immediate continuations are feasible under a public-consistent
 engine witness; strategic ranking still needs separate evidence.
 
+## Quick screen for guarded planner variants
+
+Use the [resumable matched runner](../tools/fast_paired_study.py) for the
+guarded raw, Knight/city, recipe, victim, destination-road, and road-defense
+policies. It keeps the four seats and a common chance stream. When arms
+have the same opening rule, it runs one simulator until their exact legal
+moves differ. Then it copies the simulator and opponent state for each
+continuation. Each resolved board/seat is written immediately. The first
+arm is the reference.
+
+Run a small smoke and review the changed public roots before opening the
+eight-board mixed-opponent screen. The seeds below reproduce the throughput
+study. Use fresh, disjoint seeds for a new hypothesis and reserve fresh
+boards for confirmation.
+
+```sh
+PYTHONPATH=src python -m tools.fast_paired_study \
+  --role smoke --board-start 169208099 --out runs/fast-experiments/smoke \
+  --workers 2 --arms raw both
+
+PYTHONPATH=src python -m tools.fast_paired_study \
+  --role screen --board-start 169208000 --out runs/fast-experiments/screen \
+  --workers 6 --arms raw both --control-cache runs/fast-experiments/controls
+```
+
+Rerun the same command to resume. Worker count can change between attempts.
+Each `cases/<board>-<seat>.json` contains the exact public observation and
+legal choices at the saved action splits in `payload.first_splits`.
+`summary.json` reports changed traces, paired wins, whole-board intervals
+on complete panels of eight or more boards, and actual post-setup engine
+work. The optional control cache reuses terminal results only when the
+source, engine, policy, board, seat, opponent table and chance domain
+match. Omit it when you need exact candidate-vs-control action splits.
+
+For independent machines with compatible runtimes, start the same panel
+in a separate directory on each with `--shard 0/2` and `--shard 1/2`.
+Combine the sealed case files under one matching run directory and rerun
+with the default shard to aggregate. Partial shards report completed
+assignments without a win comparison.
+
+### Local worker sweep
+
+The December 2 benchmark timed four policies on the same four boards,
+using every focal seat and the mixed opponent table. Every arm outcome,
+action trace, roll sequence, and intervention log matched the independent runs.
+
+| Execution | Workers | Wall seconds | Post-setup engine steps |
+| --- | ---: | ---: | ---: |
+| Independent | 4 | 39.59 | 18,846 |
+| Shared | 3 | 24.65 | 7,979 |
+| Shared | 4 | 24.33 | 7,979 |
+| Shared | 6 | 16.72 | 7,979 |
+| Shared | 8 | 26.89 | 7,979 |
+
+Six workers led this single sweep on the eight-core Mac. Start with four
+when other experiments share the machine. To repeat the comparison, use
+`--role benchmark --board-start 169209100 --arms raw victim roads both`
+with a separate output directory for each worker count. Use `--independent`
+for a reference run at four workers. Wall time includes worker startup,
+simulation, and publication of case files. The one-board smoke completed
+in 7.75 seconds. The fresh 64-game screen completed in 29.37 seconds and
+saved 22 exact public disagreements for review.
+
+For learned scorers that share the same root menu, collect a common set
+of [matched action effects](../tools/race_action_effects_study.py) once
+and use the same archived labels for each scorer. A planner-vs-planner
+win includes downstream differences between their policies. An action
+label requires a matched continuation after the forced root.
+
 ## 1. Freeze one question
 
 Start from the archived [budget manifest](../runs/swarm-2026-11-04/agent-research/search-budget-001/screen-manifest.json)
