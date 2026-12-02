@@ -16,7 +16,7 @@ def test_cli_runs_named_planner_candidate(command, capsys):
     assert status == 0
     result = json.loads(capsys.readouterr().out)
     assert result["candidate"] == "planner"
-    assert result["candidate_identity"] == "public-planner-v2+goal-trades-v1"
+    assert result["candidate_identity"] == "public-planner-v2"
     assert result["action_mode"] == "deterministic_planner"
     assert result["baseline"] == "heuristic"
     assert result["no_offers"] is False

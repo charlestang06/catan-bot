@@ -62,7 +62,7 @@ def evaluate_blocks(
     historical_policies=(),
     no_offers=False,
     corrected_topology=False,
-    planner_trades=None,
+    planner_trades=False,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -82,9 +82,9 @@ def evaluate_blocks(
     ``no_offers=True`` explicitly suppresses all domestic proposals, including
     lineups without native opponents; the default preserves existing routing.
     ``corrected_topology=True`` selects the opt-in road topology repair.
-    The named ``candidate="planner"`` uses corrected topology and initiates
-    goal-directed domestic offers in games with public opponents and offers
-    enabled. Pass ``planner_trades=False`` to disable focal offers.
+    The named ``candidate="planner"`` uses corrected topology. Pass
+    ``planner_trades=True`` to enable its goal-directed domestic offers in
+    games with public opponents and offers enabled.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -167,7 +167,7 @@ def _evaluate_matches(
     historical_policies=(),
     no_offers=False,
     corrected_topology=False,
-    planner_trades=None,
+    planner_trades=False,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -222,12 +222,9 @@ def _evaluate_matches(
     has_native = _native_focal_identity is not None or any(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
-    if planner_trades is not None and type(planner_trades) is not bool:
-        raise ValueError("planner_trades must be a boolean or None")
-    planner_trades_supported = planner_candidate and not no_offers and not has_native
-    if planner_trades is None:
-        planner_trades = planner_trades_supported
-    elif planner_trades and not planner_trades_supported:
+    if type(planner_trades) is not bool:
+        raise ValueError("planner_trades must be a boolean")
+    if planner_trades and (not planner_candidate or no_offers or has_native):
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
@@ -242,7 +239,9 @@ def _evaluate_matches(
         )
     if planner_candidate:
         from .planner import PlannerPolicy
+        from .planner.goal_trade import GoalTradePlannerPolicy
 
+        planner_class = GoalTradePlannerPolicy if planner_trades else PlannerPolicy
         corrected_topology = True
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
     identity = (
@@ -307,7 +306,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = PlannerPolicy(goal_trades=planner_trades)
+                actor = planner_class()
             else:
                 actor = (
                     (

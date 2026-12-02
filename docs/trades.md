@@ -114,11 +114,11 @@ even when the replacement offer reuses its ID. This rejects late responses.
 
 ## Goal-directed planner offers
 
-The named simulator planner makes goal-directed player-to-player offers by
-default in games with public opponents and offers enabled.
+Use `--planner-trades` to enable goal-directed player-to-player offers for
+the named simulator planner in games with public opponents.
 
 ```sh
-uv run colonist-rl simulate --candidate planner --games 4 --seed 189201001
+uv run colonist-rl simulate --candidate planner --planner-trades --games 4 --seed 189201001
 ```
 
 The planner considers one-for-one trades that open an immediate city or
@@ -136,3 +136,12 @@ The sample shares are heuristic estimates of affordability and incentives.
 The simulator gives the planner one proposal opportunity per turn and reports
 `focal_offers` and `focal_offers_accepted`. Use `--no-planner-trades` to disable
 focal offers. The heuristic opponents can propose trades in both runs.
+
+A 16-board paired simulator screen at source revision `55ce2271` used
+boards 189203001–189203016 and rotated the planner through all four seats.
+Against three heuristic opponents, the planner won 20/64 games with the
+option and 17/64 with focal proposals disabled. The difference was +4.69
+percentage points with a 95% whole-board bootstrap interval of −6.25 to
++14.06 points. Of 105 offers, 74 were accepted and 73 immediately led to
+a city or settlement. The option is supported for simulator play. The
+win-rate effect remains uncertain.

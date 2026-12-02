@@ -13,6 +13,8 @@ from ..incoming_trade_risk import (
 )
 from ..settlement_sites import connectable_road_edges
 from ..trades import validate_trade_offer
+from .immediate_turn_win import immediate_win_action
+from .policy import PlannerPolicy
 
 _STANDARD = RulesConfig.standard()
 _CITY = PUBLIC_BUILD_COSTS["BUILD_CITY"]
@@ -148,3 +150,12 @@ def propose_goal_trade(view: Observation) -> TradeOffer | None:
         default=None,
     )
     return best[1] if best is not None else None
+
+
+class GoalTradePlannerPolicy(PlannerPolicy):
+    """Full-game planner with goal-directed player-to-player proposals."""
+
+    def propose(self, view: Observation) -> TradeOffer | None:
+        if immediate_win_action(view) is not None:
+            return None
+        return propose_goal_trade(view)

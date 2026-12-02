@@ -77,8 +77,8 @@ def parser():
         command.add_argument(
             "--planner-trades",
             action=argparse.BooleanOptionalAction,
-            default=None,
-            help="toggle goal-directed player trades, enabled for the planner with public opponents",
+            default=False,
+            help="enable goal-directed player trades for the planner with public opponents",
         )
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)

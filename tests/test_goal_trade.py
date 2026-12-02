@@ -15,7 +15,7 @@ from colonist_rl.contracts import (
     Road,
 )
 from colonist_rl.evaluation import evaluate_blocks
-from colonist_rl.planner import PlannerPolicy
+from colonist_rl.planner.goal_trade import GoalTradePlannerPolicy
 from colonist_rl.trades import validate_trade_offer
 
 WOOD = (1, 0, 0, 0, 0)
@@ -47,7 +47,7 @@ def _view():
 
 def test_proposer_asks_for_third_ore_without_feeding_the_leaders_settlement():
     view = _view()
-    offer = PlannerPolicy().propose(view)
+    offer = GoalTradePlannerPolicy().propose(view)
 
     assert offer is not None
     assert (offer.recipient, offer.give, offer.receive) == (1, WOOD, ORE)
@@ -57,34 +57,34 @@ def test_proposer_asks_for_third_ore_without_feeding_the_leaders_settlement():
 def test_proposer_declines_when_the_only_partner_would_gain_a_winning_settlement():
     view = _view()
     view = replace(view, context=replace(view.context, eligible_partners=(2,)))
-    assert PlannerPolicy(goal_trades=True).propose(view) is None
+    assert GoalTradePlannerPolicy().propose(view) is None
 
 
 def test_proposer_prefers_the_partner_who_can_make_use_of_the_offer():
     view = _view()
     # Both can pay ore. Player 2 can now finish a settlement without winning.
     players = tuple(replace(p, victory_points=2) for p in view.players)
-    offer = PlannerPolicy(goal_trades=True).propose(replace(view, players=players))
+    offer = GoalTradePlannerPolicy().propose(replace(view, players=players))
     assert offer is not None
     # Even here the bot prefers the mutually useful deal that grants fewer points.
     assert offer.recipient == 1
     # Take player 1's settlement route away: only player 2 stands to benefit.
     view = replace(view, players=players, roads=(view.roads[1],))
-    offer = PlannerPolicy(goal_trades=True).propose(view)
+    offer = GoalTradePlannerPolicy().propose(view)
     assert offer is not None
     assert offer.recipient == 2
 
 
 def test_proposer_keeps_both_wheat_needed_for_the_city():
     view = replace(_view(), hand=(0, 0, 0, 2, 2))
-    assert PlannerPolicy(goal_trades=True).propose(view) is None
+    assert GoalTradePlannerPolicy().propose(view) is None
 
 
 def test_proposer_abstains_when_a_legal_bank_trade_already_unlocks_the_city():
     trade = Action("MARITIME_TRADE", give=(2, 0, 0, 0, 0), receive=ORE)
     view = replace(_view(), hand=(2, 0, 0, 2, 2), legal_actions=(Action("END_TURN"), trade))
 
-    assert PlannerPolicy(goal_trades=True).propose(view) is None
+    assert GoalTradePlannerPolicy().propose(view) is None
 
 
 @pytest.mark.parametrize(
@@ -98,7 +98,7 @@ def test_proposer_abstains_when_a_legal_bank_trade_already_unlocks_the_city():
 def test_proposer_only_uses_a_normal_rolled_own_turn(field, value):
     view = _view()
     view = replace(view, context=replace(view.context, **{field: value}))
-    assert PlannerPolicy(goal_trades=True).propose(view) is None
+    assert GoalTradePlannerPolicy().propose(view) is None
 
 
 def test_evaluation_rejects_goal_trades_when_all_offers_are_disabled():
@@ -112,6 +112,7 @@ def test_simulate_routes_planner_offers_and_acceptances(capsys):
             "simulate",
             "--candidate",
             "planner",
+            "--planner-trades",
             "--games",
             "1",
             "--seed",
@@ -145,7 +146,7 @@ def test_proposer_declines_when_the_trade_funds_a_winning_city_and_settlement():
         beliefs=(ResourceBelief(1, partner, partner, partner, (0,) * 5, True),),
     )
 
-    assert PlannerPolicy(goal_trades=True).propose(view) is None
+    assert GoalTradePlannerPolicy().propose(view) is None
 
 
 def test_simulate_can_disable_focal_planner_offers(capsys):
