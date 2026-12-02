@@ -1,0 +1,65 @@
+{
+  "arms": [
+    "recipe",
+    "forecast"
+  ],
+  "baseline": "4a066a391add721d5e6c87cb024b479a20c50d5f",
+  "calibration": "Per-seat least Brier error over convex mixtures of quality-weighted and uniform legal snake rollouts, using all recipe-slate forced first picks on development boards. Compare held-out Brier, mean forecast and observed rate, and reliability bins, on the same legal sites. Recipe baseline treats eligible sites as available, including its optimistic top three.",
+  "chance_domain": 198723,
+  "decision": "Keep the recipe slate and non-complement terms. Replace the optimistic complement with expected best surviving pair quality plus an eight-roll affordability bonus, using the same mixture over full survival masks. Keep second placement, roads and guarded continuation fixed.",
+  "development": [
+    198723000,
+    198723023
+  ],
+  "engine": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+  "evaluated_boards": [
+    198723100,
+    198723101,
+    198723102,
+    198723103,
+    198723104,
+    198723105,
+    198723106,
+    198723107
+  ],
+  "pilot": [
+    198723100,
+    198723107
+  ],
+  "role": "pilot",
+  "runtime": {
+    "engine": {
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "distribution": "catanatron",
+      "number_placement": "official_spiral",
+      "seed_offset": 1,
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "version": "3.3.0"
+    },
+    "packages": {
+      "gymnasium": "1.4.0",
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "platform": [
+      "Darwin",
+      "arm64"
+    ],
+    "python": "3.13.2",
+    "worker_threads": 1
+  },
+  "seats": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "smoke": [
+    198722999
+  ],
+  "source_sha256": "a082b8fb503e941d179b14bbcb6c9629dc2de88e19e1afd2ee46d741e3740a95",
+  "stop": "Complete one excluded full-game smoke and one eight-board exploratory pilot with every focal seat and both arms. No enlargement based on results.",
+  "table": "mixed",
+  "workers": 4
+}
