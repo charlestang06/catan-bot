@@ -1,0 +1,3059 @@
+{
+  "boards": 16,
+  "observations": 274,
+  "repetitions": 3,
+  "locks": {
+    "default": "81e63baf670d6fe5b4ab58ab5bea79309158650666f228bed4cdea016c213833",
+    "learned": "81e63baf670d6fe5b4ab58ab5bea79309158650666f228bed4cdea016c213833",
+    "candidate": "5713fd4dd8b0250365b3c2cdb1eb3896217d2b617ac3fa0a1c4728a7f6656044"
+  },
+  "input_policy": "candidate",
+  "stats": {
+    "all": {
+      "default": {
+        "p50_ms": 0.170896,
+        "p95_ms": 3.8433122999999934
+      },
+      "learned": {
+        "p50_ms": 0.44666649999999997,
+        "p95_ms": 4.0068977999999955
+      },
+      "candidate": {
+        "p50_ms": 0.584125,
+        "p95_ms": 4.863906249999963
+      },
+      "windows": 274
+    },
+    "guarded_learned_offer": {
+      "default": {
+        "p50_ms": 0.156417,
+        "p95_ms": 0.46570900000000004
+      },
+      "learned": {
+        "p50_ms": 0.549,
+        "p95_ms": 2.128458
+      },
+      "candidate": {
+        "p50_ms": 0.867041,
+        "p95_ms": 2.536875
+      },
+      "windows": 91
+    }
+  },
+  "per_window": [
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 6,
+      "fallback": true,
+      "ms": {
+        "default": 0.11075,
+        "learned": 0.378041,
+        "candidate": 1.134459
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 10,
+      "fallback": false,
+      "ms": {
+        "default": 0.126583,
+        "learned": 0.350042,
+        "candidate": 0.346542
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 14,
+      "fallback": false,
+      "ms": {
+        "default": 0.157458,
+        "learned": 0.205833,
+        "candidate": 0.328208
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 18,
+      "fallback": false,
+      "ms": {
+        "default": 0.747792,
+        "learned": 0.815084,
+        "candidate": 1.121042
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 22,
+      "fallback": false,
+      "ms": {
+        "default": 0.002875,
+        "learned": 0.004292,
+        "candidate": 0.004834
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 26,
+      "fallback": false,
+      "ms": {
+        "default": 4.140542,
+        "learned": 3.227542,
+        "candidate": 5.907875
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 30,
+      "fallback": true,
+      "ms": {
+        "default": 0.115125,
+        "learned": 0.330625,
+        "candidate": 0.296
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 34,
+      "fallback": false,
+      "ms": {
+        "default": 0.1715,
+        "learned": 0.380917,
+        "candidate": 0.519834
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 38,
+      "fallback": false,
+      "ms": {
+        "default": 0.195584,
+        "learned": 0.258083,
+        "candidate": 0.259459
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 42,
+      "fallback": true,
+      "ms": {
+        "default": 0.093583,
+        "learned": 0.4695,
+        "candidate": 0.984208
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 46,
+      "fallback": true,
+      "ms": {
+        "default": 0.1795,
+        "learned": 1.14275,
+        "candidate": 2.488167
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 50,
+      "fallback": false,
+      "ms": {
+        "default": 4.135333,
+        "learned": 4.931625,
+        "candidate": 15.054833
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 54,
+      "fallback": true,
+      "ms": {
+        "default": 0.194375,
+        "learned": 0.671542,
+        "candidate": 2.395416
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 58,
+      "fallback": false,
+      "ms": {
+        "default": 0.172,
+        "learned": 0.208417,
+        "candidate": 0.265375
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 62,
+      "fallback": false,
+      "ms": {
+        "default": 0.451542,
+        "learned": 0.773875,
+        "candidate": 0.660916
+      }
+    },
+    {
+      "board": 199201000,
+      "seat": 0,
+      "turn": 66,
+      "fallback": false,
+      "ms": {
+        "default": 0.005125,
+        "learned": 0.007792,
+        "candidate": 0.007958
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 6,
+      "fallback": true,
+      "ms": {
+        "default": 0.143167,
+        "learned": 0.45225,
+        "candidate": 1.082417
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 10,
+      "fallback": false,
+      "ms": {
+        "default": 5.199083,
+        "learned": 0.410292,
+        "candidate": 0.473458
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 14,
+      "fallback": true,
+      "ms": {
+        "default": 0.182833,
+        "learned": 0.486208,
+        "candidate": 1.539
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 18,
+      "fallback": false,
+      "ms": {
+        "default": 0.067208,
+        "learned": 0.066542,
+        "candidate": 0.066833
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 22,
+      "fallback": true,
+      "ms": {
+        "default": 0.170291,
+        "learned": 0.459833,
+        "candidate": 1.184167
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 26,
+      "fallback": true,
+      "ms": {
+        "default": 0.205834,
+        "learned": 0.688292,
+        "candidate": 2.585583
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 30,
+      "fallback": false,
+      "ms": {
+        "default": 0.7525,
+        "learned": 0.737625,
+        "candidate": 0.736625
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 34,
+      "fallback": true,
+      "ms": {
+        "default": 0.154292,
+        "learned": 0.44,
+        "candidate": 0.437834
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 38,
+      "fallback": true,
+      "ms": {
+        "default": 0.104666,
+        "learned": 0.303541,
+        "candidate": 0.312375
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 42,
+      "fallback": false,
+      "ms": {
+        "default": 0.128375,
+        "learned": 0.303125,
+        "candidate": 0.282666
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 46,
+      "fallback": true,
+      "ms": {
+        "default": 0.16075,
+        "learned": 0.455125,
+        "candidate": 1.176709
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 50,
+      "fallback": false,
+      "ms": {
+        "default": 0.087625,
+        "learned": 0.1985,
+        "candidate": 0.200208
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 54,
+      "fallback": false,
+      "ms": {
+        "default": 1.477291,
+        "learned": 1.020625,
+        "candidate": 1.024292
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 58,
+      "fallback": false,
+      "ms": {
+        "default": 2.44775,
+        "learned": 2.484209,
+        "candidate": 1.98225
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 62,
+      "fallback": true,
+      "ms": {
+        "default": 0.243958,
+        "learned": 1.175375,
+        "candidate": 1.066959
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 66,
+      "fallback": true,
+      "ms": {
+        "default": 0.1235,
+        "learned": 0.587333,
+        "candidate": 0.583167
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 70,
+      "fallback": true,
+      "ms": {
+        "default": 0.087917,
+        "learned": 1.403459,
+        "candidate": 0.433584
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 74,
+      "fallback": false,
+      "ms": {
+        "default": 0.120625,
+        "learned": 0.365125,
+        "candidate": 0.439083
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 78,
+      "fallback": false,
+      "ms": {
+        "default": 0.18475,
+        "learned": 0.414458,
+        "candidate": 0.265625
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 82,
+      "fallback": true,
+      "ms": {
+        "default": 0.078375,
+        "learned": 0.251166,
+        "candidate": 0.248166
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 86,
+      "fallback": true,
+      "ms": {
+        "default": 0.199916,
+        "learned": 3.950083,
+        "candidate": 1.721166
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 90,
+      "fallback": true,
+      "ms": {
+        "default": 0.103792,
+        "learned": 0.649042,
+        "candidate": 0.651208
+      }
+    },
+    {
+      "board": 199201001,
+      "seat": 0,
+      "turn": 94,
+      "fallback": false,
+      "ms": {
+        "default": 3.267792,
+        "learned": 3.266458,
+        "candidate": 3.860333
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 7,
+      "fallback": false,
+      "ms": {
+        "default": 0.127,
+        "learned": 0.353084,
+        "candidate": 0.355
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 11,
+      "fallback": true,
+      "ms": {
+        "default": 0.12625,
+        "learned": 0.330833,
+        "candidate": 0.763041
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 15,
+      "fallback": false,
+      "ms": {
+        "default": 0.891792,
+        "learned": 1.4675,
+        "candidate": 1.268333
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 19,
+      "fallback": true,
+      "ms": {
+        "default": 0.136666,
+        "learned": 0.266459,
+        "candidate": 0.456417
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 23,
+      "fallback": false,
+      "ms": {
+        "default": 2.393125,
+        "learned": 4.196375,
+        "candidate": 2.273209
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 27,
+      "fallback": true,
+      "ms": {
+        "default": 0.5005,
+        "learned": 1.198958,
+        "candidate": 0.626458
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 31,
+      "fallback": false,
+      "ms": {
+        "default": 0.304459,
+        "learned": 0.3515,
+        "candidate": 0.3615
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 35,
+      "fallback": false,
+      "ms": {
+        "default": 0.003333,
+        "learned": 0.005125,
+        "candidate": 0.005167
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 39,
+      "fallback": true,
+      "ms": {
+        "default": 0.421166,
+        "learned": 0.717208,
+        "candidate": 0.760208
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 43,
+      "fallback": false,
+      "ms": {
+        "default": 0.506042,
+        "learned": 0.544917,
+        "candidate": 0.553084
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 47,
+      "fallback": true,
+      "ms": {
+        "default": 0.188791,
+        "learned": 1.38325,
+        "candidate": 3.112792
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 51,
+      "fallback": false,
+      "ms": {
+        "default": 3.753458,
+        "learned": 2.590167,
+        "candidate": 1.0675
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 55,
+      "fallback": false,
+      "ms": {
+        "default": 4.136334,
+        "learned": 1.671667,
+        "candidate": 4.487875
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 59,
+      "fallback": false,
+      "ms": {
+        "default": 0.004875,
+        "learned": 0.007208,
+        "candidate": 0.007416
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 63,
+      "fallback": false,
+      "ms": {
+        "default": 0.003625,
+        "learned": 0.00575,
+        "candidate": 0.005916
+      }
+    },
+    {
+      "board": 199201002,
+      "seat": 1,
+      "turn": 67,
+      "fallback": false,
+      "ms": {
+        "default": 28.814166,
+        "learned": 21.931875,
+        "candidate": 35.798958
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 7,
+      "fallback": true,
+      "ms": {
+        "default": 0.124375,
+        "learned": 0.418166,
+        "candidate": 1.36175
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 11,
+      "fallback": true,
+      "ms": {
+        "default": 0.170292,
+        "learned": 0.482917,
+        "candidate": 1.107291
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 15,
+      "fallback": false,
+      "ms": {
+        "default": 0.517417,
+        "learned": 0.503917,
+        "candidate": 0.511166
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 19,
+      "fallback": false,
+      "ms": {
+        "default": 0.084417,
+        "learned": 0.287,
+        "candidate": 0.287416
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 23,
+      "fallback": false,
+      "ms": {
+        "default": 0.10275,
+        "learned": 0.252875,
+        "candidate": 0.247458
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 27,
+      "fallback": false,
+      "ms": {
+        "default": 12.76625,
+        "learned": 9.167,
+        "candidate": 2.722584
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 31,
+      "fallback": true,
+      "ms": {
+        "default": 0.307625,
+        "learned": 0.627084,
+        "candidate": 1.03125
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 35,
+      "fallback": false,
+      "ms": {
+        "default": 1.557917,
+        "learned": 1.025083,
+        "candidate": 1.558084
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 39,
+      "fallback": true,
+      "ms": {
+        "default": 0.355125,
+        "learned": 0.549,
+        "candidate": 1.4595
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 43,
+      "fallback": true,
+      "ms": {
+        "default": 0.330208,
+        "learned": 0.595208,
+        "candidate": 0.601666
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 47,
+      "fallback": false,
+      "ms": {
+        "default": 0.502291,
+        "learned": 9.675708,
+        "candidate": 0.972417
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 51,
+      "fallback": false,
+      "ms": {
+        "default": 0.239959,
+        "learned": 0.680917,
+        "candidate": 0.680666
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 55,
+      "fallback": true,
+      "ms": {
+        "default": 0.372916,
+        "learned": 1.01175,
+        "candidate": 0.867291
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 59,
+      "fallback": false,
+      "ms": {
+        "default": 0.228916,
+        "learned": 0.267334,
+        "candidate": 0.264125
+      }
+    },
+    {
+      "board": 199201003,
+      "seat": 1,
+      "turn": 63,
+      "fallback": false,
+      "ms": {
+        "default": 0.146125,
+        "learned": 0.168458,
+        "candidate": 0.387041
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 8,
+      "fallback": false,
+      "ms": {
+        "default": 0.093042,
+        "learned": 0.278416,
+        "candidate": 0.281833
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 12,
+      "fallback": false,
+      "ms": {
+        "default": 0.107583,
+        "learned": 0.237584,
+        "candidate": 0.23425
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 16,
+      "fallback": true,
+      "ms": {
+        "default": 0.140792,
+        "learned": 0.716125,
+        "candidate": 1.930958
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 20,
+      "fallback": true,
+      "ms": {
+        "default": 0.117125,
+        "learned": 0.482667,
+        "candidate": 1.7065
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 24,
+      "fallback": false,
+      "ms": {
+        "default": 0.00275,
+        "learned": 0.003833,
+        "candidate": 0.003792
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 28,
+      "fallback": false,
+      "ms": {
+        "default": 0.14675,
+        "learned": 0.188208,
+        "candidate": 0.190375
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 32,
+      "fallback": true,
+      "ms": {
+        "default": 0.097583,
+        "learned": 0.287458,
+        "candidate": 0.693875
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 36,
+      "fallback": false,
+      "ms": {
+        "default": 2.64675,
+        "learned": 1.971584,
+        "candidate": 1.974666
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 40,
+      "fallback": false,
+      "ms": {
+        "default": 0.119709,
+        "learned": 0.2675,
+        "candidate": 0.268666
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 44,
+      "fallback": true,
+      "ms": {
+        "default": 0.134708,
+        "learned": 0.414666,
+        "candidate": 0.391916
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 48,
+      "fallback": true,
+      "ms": {
+        "default": 0.151791,
+        "learned": 0.951583,
+        "candidate": 0.546625
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 52,
+      "fallback": true,
+      "ms": {
+        "default": 0.161917,
+        "learned": 0.520959,
+        "candidate": 0.526
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 56,
+      "fallback": true,
+      "ms": {
+        "default": 0.318417,
+        "learned": 0.73225,
+        "candidate": 1.998875
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 60,
+      "fallback": false,
+      "ms": {
+        "default": 1.866375,
+        "learned": 2.514584,
+        "candidate": 1.847041
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 64,
+      "fallback": false,
+      "ms": {
+        "default": 0.003541,
+        "learned": 0.005333,
+        "candidate": 0.005334
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 68,
+      "fallback": true,
+      "ms": {
+        "default": 0.094667,
+        "learned": 0.621417,
+        "candidate": 0.6065
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 72,
+      "fallback": true,
+      "ms": {
+        "default": 0.196416,
+        "learned": 2.364584,
+        "candidate": 1.97575
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 76,
+      "fallback": true,
+      "ms": {
+        "default": 0.13275,
+        "learned": 0.52725,
+        "candidate": 0.555375
+      }
+    },
+    {
+      "board": 199201004,
+      "seat": 2,
+      "turn": 80,
+      "fallback": false,
+      "ms": {
+        "default": 0.165167,
+        "learned": 0.208208,
+        "candidate": 0.207417
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 8,
+      "fallback": true,
+      "ms": {
+        "default": 0.226958,
+        "learned": 0.654625,
+        "candidate": 2.810791
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 12,
+      "fallback": false,
+      "ms": {
+        "default": 0.107916,
+        "learned": 0.251541,
+        "candidate": 0.249625
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 16,
+      "fallback": false,
+      "ms": {
+        "default": 0.002542,
+        "learned": 0.003416,
+        "candidate": 0.003542
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 20,
+      "fallback": false,
+      "ms": {
+        "default": 1.522125,
+        "learned": 2.6645,
+        "candidate": 1.591375
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 24,
+      "fallback": true,
+      "ms": {
+        "default": 0.160625,
+        "learned": 0.449291,
+        "candidate": 0.432625
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 28,
+      "fallback": true,
+      "ms": {
+        "default": 0.284583,
+        "learned": 0.522584,
+        "candidate": 1.034417
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 32,
+      "fallback": true,
+      "ms": {
+        "default": 0.282083,
+        "learned": 0.508334,
+        "candidate": 0.973459
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 36,
+      "fallback": true,
+      "ms": {
+        "default": 0.463334,
+        "learned": 1.70425,
+        "candidate": 1.091291
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 40,
+      "fallback": false,
+      "ms": {
+        "default": 0.0025,
+        "learned": 0.003458,
+        "candidate": 0.0035
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 44,
+      "fallback": false,
+      "ms": {
+        "default": 0.657625,
+        "learned": 1.108541,
+        "candidate": 0.9215
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 48,
+      "fallback": false,
+      "ms": {
+        "default": 6.039125,
+        "learned": 12.758791,
+        "candidate": 18.724291
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 52,
+      "fallback": true,
+      "ms": {
+        "default": 0.121625,
+        "learned": 0.436667,
+        "candidate": 0.441208
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 56,
+      "fallback": false,
+      "ms": {
+        "default": 0.123417,
+        "learned": 0.281042,
+        "candidate": 0.276709
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 60,
+      "fallback": false,
+      "ms": {
+        "default": 0.069542,
+        "learned": 0.069291,
+        "candidate": 0.069208
+      }
+    },
+    {
+      "board": 199201005,
+      "seat": 2,
+      "turn": 64,
+      "fallback": false,
+      "ms": {
+        "default": 2.014875,
+        "learned": 2.683917,
+        "candidate": 1.537958
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 9,
+      "fallback": false,
+      "ms": {
+        "default": 0.106125,
+        "learned": 0.261875,
+        "candidate": 0.256417
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 13,
+      "fallback": false,
+      "ms": {
+        "default": 1.15625,
+        "learned": 1.148042,
+        "candidate": 1.157667
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 17,
+      "fallback": false,
+      "ms": {
+        "default": 2.345791,
+        "learned": 2.248167,
+        "candidate": 12.724791
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 21,
+      "fallback": true,
+      "ms": {
+        "default": 0.253166,
+        "learned": 0.416041,
+        "candidate": 0.867041
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 25,
+      "fallback": false,
+      "ms": {
+        "default": 0.192667,
+        "learned": 0.194125,
+        "candidate": 0.200834
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 29,
+      "fallback": true,
+      "ms": {
+        "default": 0.232375,
+        "learned": 0.424125,
+        "candidate": 0.766084
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 33,
+      "fallback": false,
+      "ms": {
+        "default": 0.226584,
+        "learned": 0.533875,
+        "candidate": 0.329584
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 37,
+      "fallback": false,
+      "ms": {
+        "default": 0.247333,
+        "learned": 0.437667,
+        "candidate": 1.153667
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 41,
+      "fallback": false,
+      "ms": {
+        "default": 0.003166,
+        "learned": 0.004667,
+        "candidate": 0.004917
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 45,
+      "fallback": false,
+      "ms": {
+        "default": 0.077417,
+        "learned": 0.177209,
+        "candidate": 0.176709
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 49,
+      "fallback": false,
+      "ms": {
+        "default": 0.146833,
+        "learned": 0.189375,
+        "candidate": 0.188334
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 53,
+      "fallback": false,
+      "ms": {
+        "default": 0.373833,
+        "learned": 0.521292,
+        "candidate": 0.523916
+      }
+    },
+    {
+      "board": 199201006,
+      "seat": 3,
+      "turn": 57,
+      "fallback": false,
+      "ms": {
+        "default": 2.323625,
+        "learned": 1.866958,
+        "candidate": 1.872542
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 9,
+      "fallback": true,
+      "ms": {
+        "default": 0.13575,
+        "learned": 0.371583,
+        "candidate": 0.750125
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 13,
+      "fallback": false,
+      "ms": {
+        "default": 0.063625,
+        "learned": 0.134625,
+        "candidate": 0.110292
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 17,
+      "fallback": true,
+      "ms": {
+        "default": 0.172042,
+        "learned": 0.624833,
+        "candidate": 1.466791
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 21,
+      "fallback": false,
+      "ms": {
+        "default": 0.003125,
+        "learned": 0.004833,
+        "candidate": 0.004833
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 25,
+      "fallback": false,
+      "ms": {
+        "default": 0.1435,
+        "learned": 0.174958,
+        "candidate": 0.175625
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 29,
+      "fallback": false,
+      "ms": {
+        "default": 1.573583,
+        "learned": 0.643792,
+        "candidate": 0.861375
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 33,
+      "fallback": true,
+      "ms": {
+        "default": 0.338167,
+        "learned": 0.779583,
+        "candidate": 1.203166
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 37,
+      "fallback": false,
+      "ms": {
+        "default": 0.003166,
+        "learned": 0.004708,
+        "candidate": 0.004792
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 41,
+      "fallback": false,
+      "ms": {
+        "default": 3.581333,
+        "learned": 15.80025,
+        "candidate": 5.56225
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 45,
+      "fallback": true,
+      "ms": {
+        "default": 2.489334,
+        "learned": 1.990375,
+        "candidate": 0.915708
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 49,
+      "fallback": false,
+      "ms": {
+        "default": 0.00425,
+        "learned": 0.006,
+        "candidate": 0.006166
+      }
+    },
+    {
+      "board": 199201007,
+      "seat": 3,
+      "turn": 53,
+      "fallback": true,
+      "ms": {
+        "default": 2.59325,
+        "learned": 12.022208,
+        "candidate": 2.071083
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 6,
+      "fallback": true,
+      "ms": {
+        "default": 0.129375,
+        "learned": 0.363166,
+        "candidate": 0.80575
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 10,
+      "fallback": false,
+      "ms": {
+        "default": 0.058166,
+        "learned": 0.057541,
+        "candidate": 0.05725
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 14,
+      "fallback": false,
+      "ms": {
+        "default": 0.106584,
+        "learned": 0.07625,
+        "candidate": 0.100791
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 18,
+      "fallback": true,
+      "ms": {
+        "default": 0.163708,
+        "learned": 0.304125,
+        "candidate": 1.20875
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 22,
+      "fallback": false,
+      "ms": {
+        "default": 0.120833,
+        "learned": 0.257,
+        "candidate": 0.260459
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 26,
+      "fallback": false,
+      "ms": {
+        "default": 0.119917,
+        "learned": 0.258375,
+        "candidate": 0.258042
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 30,
+      "fallback": false,
+      "ms": {
+        "default": 0.127584,
+        "learned": 0.27575,
+        "candidate": 0.279458
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 34,
+      "fallback": false,
+      "ms": {
+        "default": 0.131792,
+        "learned": 0.284292,
+        "candidate": 0.288541
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 38,
+      "fallback": false,
+      "ms": {
+        "default": 1.408416,
+        "learned": 1.550625,
+        "candidate": 1.747208
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 42,
+      "fallback": false,
+      "ms": {
+        "default": 0.064542,
+        "learned": 0.065041,
+        "candidate": 0.064666
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 46,
+      "fallback": true,
+      "ms": {
+        "default": 0.293583,
+        "learned": 1.081542,
+        "candidate": 7.837416
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 50,
+      "fallback": false,
+      "ms": {
+        "default": 0.003,
+        "learned": 0.004334,
+        "candidate": 0.0045
+      }
+    },
+    {
+      "board": 199201008,
+      "seat": 0,
+      "turn": 54,
+      "fallback": false,
+      "ms": {
+        "default": 0.218,
+        "learned": 0.759875,
+        "candidate": 0.42575
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 6,
+      "fallback": false,
+      "ms": {
+        "default": 0.105417,
+        "learned": 0.252417,
+        "candidate": 0.251459
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 10,
+      "fallback": false,
+      "ms": {
+        "default": 0.063084,
+        "learned": 0.063292,
+        "candidate": 0.062958
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 14,
+      "fallback": false,
+      "ms": {
+        "default": 0.880042,
+        "learned": 0.237708,
+        "candidate": 0.232959
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 18,
+      "fallback": true,
+      "ms": {
+        "default": 0.43975,
+        "learned": 0.818416,
+        "candidate": 1.420708
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 22,
+      "fallback": false,
+      "ms": {
+        "default": 0.305917,
+        "learned": 1.034625,
+        "candidate": 0.478583
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 26,
+      "fallback": false,
+      "ms": {
+        "default": 0.253083,
+        "learned": 0.250958,
+        "candidate": 0.252833
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 30,
+      "fallback": false,
+      "ms": {
+        "default": 0.270166,
+        "learned": 0.250333,
+        "candidate": 0.238125
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 34,
+      "fallback": false,
+      "ms": {
+        "default": 0.26325,
+        "learned": 0.415875,
+        "candidate": 6.386042
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 38,
+      "fallback": true,
+      "ms": {
+        "default": 0.446375,
+        "learned": 0.8575,
+        "candidate": 0.771166
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 42,
+      "fallback": false,
+      "ms": {
+        "default": 2.414541,
+        "learned": 3.836458,
+        "candidate": 2.564625
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 46,
+      "fallback": false,
+      "ms": {
+        "default": 0.779208,
+        "learned": 0.366792,
+        "candidate": 0.353
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 50,
+      "fallback": false,
+      "ms": {
+        "default": 0.233875,
+        "learned": 0.2305,
+        "candidate": 0.231292
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 54,
+      "fallback": true,
+      "ms": {
+        "default": 0.259917,
+        "learned": 0.439125,
+        "candidate": 0.445208
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 58,
+      "fallback": false,
+      "ms": {
+        "default": 3.574459,
+        "learned": 1.448125,
+        "candidate": 2.002583
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 62,
+      "fallback": true,
+      "ms": {
+        "default": 0.468084,
+        "learned": 2.266541,
+        "candidate": 1.009583
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 66,
+      "fallback": false,
+      "ms": {
+        "default": 0.479666,
+        "learned": 0.582167,
+        "candidate": 0.579
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 70,
+      "fallback": false,
+      "ms": {
+        "default": 0.278042,
+        "learned": 0.417125,
+        "candidate": 0.413792
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 74,
+      "fallback": true,
+      "ms": {
+        "default": 0.308292,
+        "learned": 0.635125,
+        "candidate": 0.618625
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 78,
+      "fallback": false,
+      "ms": {
+        "default": 0.224167,
+        "learned": 0.299792,
+        "candidate": 0.301083
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 82,
+      "fallback": false,
+      "ms": {
+        "default": 0.003959,
+        "learned": 0.005791,
+        "candidate": 0.006042
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 86,
+      "fallback": false,
+      "ms": {
+        "default": 0.004125,
+        "learned": 0.005792,
+        "candidate": 0.005917
+      }
+    },
+    {
+      "board": 199201009,
+      "seat": 0,
+      "turn": 90,
+      "fallback": false,
+      "ms": {
+        "default": 0.018667,
+        "learned": 0.064125,
+        "candidate": 0.0645
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 7,
+      "fallback": false,
+      "ms": {
+        "default": 0.103916,
+        "learned": 0.251917,
+        "candidate": 0.2525
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 11,
+      "fallback": true,
+      "ms": {
+        "default": 0.37725,
+        "learned": 0.695,
+        "candidate": 1.665625
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 15,
+      "fallback": false,
+      "ms": {
+        "default": 0.307708,
+        "learned": 0.3515,
+        "candidate": 0.303916
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 19,
+      "fallback": false,
+      "ms": {
+        "default": 0.155167,
+        "learned": 0.188417,
+        "candidate": 0.187791
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 23,
+      "fallback": false,
+      "ms": {
+        "default": 0.405834,
+        "learned": 0.887416,
+        "candidate": 0.882959
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 27,
+      "fallback": false,
+      "ms": {
+        "default": 0.461917,
+        "learned": 1.259708,
+        "candidate": 1.225792
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 31,
+      "fallback": false,
+      "ms": {
+        "default": 3.605125,
+        "learned": 3.325125,
+        "candidate": 2.609208
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 35,
+      "fallback": false,
+      "ms": {
+        "default": 0.207584,
+        "learned": 0.316416,
+        "candidate": 0.318958
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 39,
+      "fallback": false,
+      "ms": {
+        "default": 0.403666,
+        "learned": 0.578041,
+        "candidate": 0.647083
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 43,
+      "fallback": false,
+      "ms": {
+        "default": 0.219458,
+        "learned": 0.352875,
+        "candidate": 0.328334
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 47,
+      "fallback": false,
+      "ms": {
+        "default": 3.998208,
+        "learned": 3.965,
+        "candidate": 4.052834
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 51,
+      "fallback": false,
+      "ms": {
+        "default": 0.252042,
+        "learned": 0.293375,
+        "candidate": 0.28575
+      }
+    },
+    {
+      "board": 199201010,
+      "seat": 1,
+      "turn": 55,
+      "fallback": false,
+      "ms": {
+        "default": 0.113791,
+        "learned": 0.255583,
+        "candidate": 0.254583
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 7,
+      "fallback": true,
+      "ms": {
+        "default": 0.150542,
+        "learned": 0.369833,
+        "candidate": 1.287667
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 11,
+      "fallback": false,
+      "ms": {
+        "default": 0.09375,
+        "learned": 0.250542,
+        "candidate": 0.25275
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 15,
+      "fallback": false,
+      "ms": {
+        "default": 0.108416,
+        "learned": 0.254375,
+        "candidate": 2.930209
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 19,
+      "fallback": false,
+      "ms": {
+        "default": 0.087875,
+        "learned": 0.205291,
+        "candidate": 0.201292
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 23,
+      "fallback": false,
+      "ms": {
+        "default": 0.066583,
+        "learned": 0.065458,
+        "candidate": 0.066584
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 27,
+      "fallback": false,
+      "ms": {
+        "default": 0.107333,
+        "learned": 0.374458,
+        "candidate": 0.371542
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 31,
+      "fallback": false,
+      "ms": {
+        "default": 6.455459,
+        "learned": 7.112541,
+        "candidate": 11.650375
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 35,
+      "fallback": true,
+      "ms": {
+        "default": 0.151833,
+        "learned": 3.52925,
+        "candidate": 3.825917
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 39,
+      "fallback": false,
+      "ms": {
+        "default": 0.845041,
+        "learned": 0.869,
+        "candidate": 1.40475
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 43,
+      "fallback": false,
+      "ms": {
+        "default": 2.630875,
+        "learned": 5.698583,
+        "candidate": 3.032708
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 47,
+      "fallback": false,
+      "ms": {
+        "default": 0.180834,
+        "learned": 0.36725,
+        "candidate": 0.373583
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 51,
+      "fallback": false,
+      "ms": {
+        "default": 28.92375,
+        "learned": 2.416,
+        "candidate": 2.832125
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 55,
+      "fallback": false,
+      "ms": {
+        "default": 0.00475,
+        "learned": 0.007208,
+        "candidate": 0.007375
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 59,
+      "fallback": false,
+      "ms": {
+        "default": 0.474458,
+        "learned": 0.755667,
+        "candidate": 0.718417
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 63,
+      "fallback": false,
+      "ms": {
+        "default": 0.166208,
+        "learned": 0.2195,
+        "candidate": 0.219625
+      }
+    },
+    {
+      "board": 199201011,
+      "seat": 1,
+      "turn": 67,
+      "fallback": false,
+      "ms": {
+        "default": 5.707792,
+        "learned": 4.890333,
+        "candidate": 7.304208
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 8,
+      "fallback": false,
+      "ms": {
+        "default": 0.096042,
+        "learned": 0.231042,
+        "candidate": 0.233292
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 12,
+      "fallback": true,
+      "ms": {
+        "default": 0.101167,
+        "learned": 0.28975,
+        "candidate": 0.656833
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 16,
+      "fallback": true,
+      "ms": {
+        "default": 0.11275,
+        "learned": 0.346208,
+        "candidate": 1.006292
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 20,
+      "fallback": true,
+      "ms": {
+        "default": 0.169334,
+        "learned": 0.712875,
+        "candidate": 2.209084
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 24,
+      "fallback": false,
+      "ms": {
+        "default": 1.789542,
+        "learned": 1.763958,
+        "candidate": 1.741125
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 28,
+      "fallback": true,
+      "ms": {
+        "default": 0.140459,
+        "learned": 0.626083,
+        "candidate": 2.2165
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 32,
+      "fallback": true,
+      "ms": {
+        "default": 0.164125,
+        "learned": 0.497041,
+        "candidate": 1.460333
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 36,
+      "fallback": true,
+      "ms": {
+        "default": 0.166459,
+        "learned": 0.56375,
+        "candidate": 1.904709
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 40,
+      "fallback": false,
+      "ms": {
+        "default": 20.347666,
+        "learned": 7.125083,
+        "candidate": 16.240875
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 44,
+      "fallback": true,
+      "ms": {
+        "default": 0.155375,
+        "learned": 0.521792,
+        "candidate": 1.56475
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 48,
+      "fallback": false,
+      "ms": {
+        "default": 1.698084,
+        "learned": 1.752042,
+        "candidate": 2.236291
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 52,
+      "fallback": false,
+      "ms": {
+        "default": 0.004042,
+        "learned": 0.005792,
+        "candidate": 0.005917
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 56,
+      "fallback": false,
+      "ms": {
+        "default": 0.07625,
+        "learned": 0.172916,
+        "candidate": 0.174333
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 60,
+      "fallback": true,
+      "ms": {
+        "default": 0.119708,
+        "learned": 0.503792,
+        "candidate": 0.500084
+      }
+    },
+    {
+      "board": 199201012,
+      "seat": 2,
+      "turn": 64,
+      "fallback": false,
+      "ms": {
+        "default": 1.579167,
+        "learned": 2.047875,
+        "candidate": 1.993625
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 8,
+      "fallback": false,
+      "ms": {
+        "default": 0.156083,
+        "learned": 0.400333,
+        "candidate": 0.370583
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 12,
+      "fallback": false,
+      "ms": {
+        "default": 0.067375,
+        "learned": 0.06825,
+        "candidate": 0.067792
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 16,
+      "fallback": false,
+      "ms": {
+        "default": 1.778209,
+        "learned": 3.097042,
+        "candidate": 1.741542
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 20,
+      "fallback": true,
+      "ms": {
+        "default": 0.094875,
+        "learned": 0.270417,
+        "candidate": 0.594625
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 24,
+      "fallback": true,
+      "ms": {
+        "default": 0.094958,
+        "learned": 0.299042,
+        "candidate": 0.30075
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 28,
+      "fallback": false,
+      "ms": {
+        "default": 0.153166,
+        "learned": 0.564625,
+        "candidate": 0.661959
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 32,
+      "fallback": true,
+      "ms": {
+        "default": 0.156417,
+        "learned": 0.800375,
+        "candidate": 0.861083
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 36,
+      "fallback": false,
+      "ms": {
+        "default": 0.326708,
+        "learned": 3.318958,
+        "candidate": 3.173208
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 40,
+      "fallback": false,
+      "ms": {
+        "default": 1.278917,
+        "learned": 0.63575,
+        "candidate": 9.983917
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 44,
+      "fallback": false,
+      "ms": {
+        "default": 0.696833,
+        "learned": 0.959208,
+        "candidate": 0.579875
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 48,
+      "fallback": false,
+      "ms": {
+        "default": 4.517167,
+        "learned": 0.444042,
+        "candidate": 0.476542
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 52,
+      "fallback": false,
+      "ms": {
+        "default": 0.36675,
+        "learned": 1.035208,
+        "candidate": 6.008792
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 56,
+      "fallback": false,
+      "ms": {
+        "default": 3.968709,
+        "learned": 4.494209,
+        "candidate": 2.369833
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 60,
+      "fallback": false,
+      "ms": {
+        "default": 0.1765,
+        "learned": 0.174208,
+        "candidate": 0.174083
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 64,
+      "fallback": false,
+      "ms": {
+        "default": 0.167584,
+        "learned": 0.1715,
+        "candidate": 0.169875
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 68,
+      "fallback": false,
+      "ms": {
+        "default": 0.33675,
+        "learned": 0.5715,
+        "candidate": 0.932125
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 72,
+      "fallback": true,
+      "ms": {
+        "default": 0.231084,
+        "learned": 0.429708,
+        "candidate": 0.427792
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 76,
+      "fallback": true,
+      "ms": {
+        "default": 0.587167,
+        "learned": 1.959709,
+        "candidate": 1.077292
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 80,
+      "fallback": false,
+      "ms": {
+        "default": 0.316916,
+        "learned": 0.355958,
+        "candidate": 0.360709
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 84,
+      "fallback": true,
+      "ms": {
+        "default": 0.09125,
+        "learned": 1.074208,
+        "candidate": 0.6185
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 88,
+      "fallback": false,
+      "ms": {
+        "default": 1.804291,
+        "learned": 2.694708,
+        "candidate": 1.420084
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 92,
+      "fallback": false,
+      "ms": {
+        "default": 0.123875,
+        "learned": 0.164875,
+        "candidate": 0.165709
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 96,
+      "fallback": false,
+      "ms": {
+        "default": 3.775791,
+        "learned": 4.084708,
+        "candidate": 35.61025
+      }
+    },
+    {
+      "board": 199201013,
+      "seat": 2,
+      "turn": 100,
+      "fallback": false,
+      "ms": {
+        "default": 0.002459,
+        "learned": 0.0035,
+        "candidate": 0.0035
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 9,
+      "fallback": false,
+      "ms": {
+        "default": 0.198666,
+        "learned": 3.097916,
+        "candidate": 0.821625
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 13,
+      "fallback": false,
+      "ms": {
+        "default": 0.172958,
+        "learned": 0.587542,
+        "candidate": 0.658334
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 17,
+      "fallback": false,
+      "ms": {
+        "default": 0.220166,
+        "learned": 0.492625,
+        "candidate": 0.471042
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 21,
+      "fallback": false,
+      "ms": {
+        "default": 0.216792,
+        "learned": 0.672875,
+        "candidate": 0.63475
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 25,
+      "fallback": false,
+      "ms": {
+        "default": 0.221208,
+        "learned": 1.698541,
+        "candidate": 4.308958
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 29,
+      "fallback": false,
+      "ms": {
+        "default": 0.005125,
+        "learned": 0.007833,
+        "candidate": 0.008083
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 33,
+      "fallback": true,
+      "ms": {
+        "default": 0.118458,
+        "learned": 0.96525,
+        "candidate": 0.585083
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 37,
+      "fallback": false,
+      "ms": {
+        "default": 0.168209,
+        "learned": 0.368792,
+        "candidate": 0.414167
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 41,
+      "fallback": true,
+      "ms": {
+        "default": 0.201625,
+        "learned": 0.774417,
+        "candidate": 0.619375
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 45,
+      "fallback": false,
+      "ms": {
+        "default": 0.121292,
+        "learned": 0.262458,
+        "candidate": 0.268125
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 49,
+      "fallback": false,
+      "ms": {
+        "default": 1.038209,
+        "learned": 0.585167,
+        "candidate": 0.783333
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 53,
+      "fallback": false,
+      "ms": {
+        "default": 0.064167,
+        "learned": 0.059791,
+        "candidate": 0.079291
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 57,
+      "fallback": false,
+      "ms": {
+        "default": 0.15925,
+        "learned": 0.393625,
+        "candidate": 0.23325
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 61,
+      "fallback": false,
+      "ms": {
+        "default": 0.096917,
+        "learned": 0.207875,
+        "candidate": 0.203667
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 65,
+      "fallback": false,
+      "ms": {
+        "default": 0.111958,
+        "learned": 0.155292,
+        "candidate": 0.153375
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 69,
+      "fallback": false,
+      "ms": {
+        "default": 0.191042,
+        "learned": 0.254542,
+        "candidate": 0.25425
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 73,
+      "fallback": true,
+      "ms": {
+        "default": 0.131417,
+        "learned": 0.360792,
+        "candidate": 0.81
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 77,
+      "fallback": true,
+      "ms": {
+        "default": 0.10825,
+        "learned": 0.30475,
+        "candidate": 0.755959
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 81,
+      "fallback": false,
+      "ms": {
+        "default": 0.003584,
+        "learned": 0.005459,
+        "candidate": 0.005417
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 85,
+      "fallback": true,
+      "ms": {
+        "default": 0.104042,
+        "learned": 0.735375,
+        "candidate": 0.721875
+      }
+    },
+    {
+      "board": 199201014,
+      "seat": 3,
+      "turn": 89,
+      "fallback": false,
+      "ms": {
+        "default": 1.394708,
+        "learned": 1.01575,
+        "candidate": 1.03225
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 9,
+      "fallback": true,
+      "ms": {
+        "default": 0.204291,
+        "learned": 0.551875,
+        "candidate": 1.159917
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 13,
+      "fallback": true,
+      "ms": {
+        "default": 0.114458,
+        "learned": 0.358667,
+        "candidate": 0.986625
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 17,
+      "fallback": false,
+      "ms": {
+        "default": 0.803583,
+        "learned": 0.806625,
+        "candidate": 0.809375
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 21,
+      "fallback": false,
+      "ms": {
+        "default": 0.32625,
+        "learned": 0.471375,
+        "candidate": 0.481708
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 25,
+      "fallback": false,
+      "ms": {
+        "default": 0.199875,
+        "learned": 0.329375,
+        "candidate": 0.315667
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 29,
+      "fallback": false,
+      "ms": {
+        "default": 0.068208,
+        "learned": 0.068125,
+        "candidate": 0.06725
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 33,
+      "fallback": true,
+      "ms": {
+        "default": 0.092458,
+        "learned": 0.293,
+        "candidate": 0.763458
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 37,
+      "fallback": false,
+      "ms": {
+        "default": 0.115166,
+        "learned": 0.384792,
+        "candidate": 0.379834
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 41,
+      "fallback": false,
+      "ms": {
+        "default": 0.102208,
+        "learned": 0.237792,
+        "candidate": 0.2325
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 45,
+      "fallback": false,
+      "ms": {
+        "default": 0.089167,
+        "learned": 0.206291,
+        "candidate": 0.20825
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 49,
+      "fallback": false,
+      "ms": {
+        "default": 1.778583,
+        "learned": 1.529542,
+        "candidate": 1.701125
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 53,
+      "fallback": false,
+      "ms": {
+        "default": 0.211458,
+        "learned": 0.721917,
+        "candidate": 0.533792
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 57,
+      "fallback": false,
+      "ms": {
+        "default": 1.436208,
+        "learned": 0.981792,
+        "candidate": 1.90375
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 61,
+      "fallback": true,
+      "ms": {
+        "default": 0.079625,
+        "learned": 0.272708,
+        "candidate": 0.275666
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 65,
+      "fallback": true,
+      "ms": {
+        "default": 0.092959,
+        "learned": 0.332917,
+        "candidate": 0.331125
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 69,
+      "fallback": false,
+      "ms": {
+        "default": 0.102625,
+        "learned": 0.227208,
+        "candidate": 0.224458
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 73,
+      "fallback": false,
+      "ms": {
+        "default": 0.08975,
+        "learned": 0.191708,
+        "candidate": 0.190666
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 77,
+      "fallback": true,
+      "ms": {
+        "default": 0.130708,
+        "learned": 0.59375,
+        "candidate": 0.601542
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 81,
+      "fallback": true,
+      "ms": {
+        "default": 0.12175,
+        "learned": 0.539542,
+        "candidate": 0.537375
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 85,
+      "fallback": true,
+      "ms": {
+        "default": 0.113083,
+        "learned": 0.550292,
+        "candidate": 0.5445
+      }
+    },
+    {
+      "board": 199201015,
+      "seat": 3,
+      "turn": 89,
+      "fallback": true,
+      "ms": {
+        "default": 0.113959,
+        "learned": 0.820458,
+        "candidate": 0.834292
+      }
+    }
+  ]
+}

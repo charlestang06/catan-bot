@@ -1,0 +1,25 @@
+{
+  "status": "Descriptive independent replication, outside the registered recipient decision family",
+  "contrast": "learned_minus_default",
+  "input": "cases.jsonl.gz",
+  "input_sha256": "31107e84f40c1b6b9837099440ca2822b5c414fc64c197feaa43f86250a0c2a6",
+  "analysis_sha256": "81d73d4aa9c2f49392116f75472c81388c7d851c169d93a242de4bc50f37ffe6",
+  "bootstrap_seed": 199207979,
+  "bootstrap_draws": 20000,
+  "interval": "two-sided 95% percentile, resampling physical boards with all four paired seats",
+  "boards": 256,
+  "games_per_arm": 1024,
+  "wins": [
+    373,
+    309
+  ],
+  "left_only": 163,
+  "right_only": 99,
+  "both": 210,
+  "neither": 552,
+  "delta": 0.0625,
+  "ci95": [
+    0.0322265625,
+    0.0927734375
+  ]
+}

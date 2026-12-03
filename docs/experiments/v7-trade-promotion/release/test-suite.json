@@ -1,0 +1,45 @@
+{
+  "baseline": "a691c401256c738205284ade398be7f0abc2c775",
+  "tested_source_commit": "440f715ff51b6afd23c427adead533faa76fb615",
+  "engine_revision": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+  "baseline_suite": {
+    "failed": 6,
+    "passed": 2209,
+    "skipped": 4,
+    "subtests_passed": 48,
+    "failures": [
+      "tests/test_native_opponents.py::test_metadata_verification_checks_installed_audited_hashes",
+      "tests/test_public_fact_replay.py::test_structured_trade_trade_settlement_route_replays_from_own_menus",
+      "tests/test_public_fact_replay.py::test_identity_command_emits_runtime_binding_without_an_input_packet",
+      "tests/test_public_fact_replay.py::test_cli_write_is_idempotent_and_never_replaces_a_changed_report",
+      "tests/test_public_fact_replay.py::test_cli_rejects_byte_changed_report_even_when_json_is_equal",
+      "tests/test_public_fact_replay.py::test_cli_rejects_symlinked_report_output"
+    ]
+  },
+  "released_suite": {
+    "failed": 6,
+    "passed": 2209,
+    "skipped": 4,
+    "subtests_passed": 48,
+    "failures": [
+      "tests/test_native_opponents.py::test_metadata_verification_checks_installed_audited_hashes",
+      "tests/test_public_fact_replay.py::test_structured_trade_trade_settlement_route_replays_from_own_menus",
+      "tests/test_public_fact_replay.py::test_identity_command_emits_runtime_binding_without_an_input_packet",
+      "tests/test_public_fact_replay.py::test_cli_write_is_idempotent_and_never_replaces_a_changed_report",
+      "tests/test_public_fact_replay.py::test_cli_rejects_byte_changed_report_even_when_json_is_equal",
+      "tests/test_public_fact_replay.py::test_cli_rejects_symlinked_report_output"
+    ]
+  },
+  "focused_tests_passed": 45,
+  "focused_test_files": [
+    "test_incoming_trade_risk.py",
+    "test_finish_protected_priced_trade.py",
+    "test_road_opening_plan.py",
+    "test_bank_settlement.py",
+    "test_learned_trade_planner.py",
+    "test_planner_candidate.py",
+    "test_goal_trade.py"
+  ],
+  "additional_failures": [],
+  "notes": "The native-player verifier pins a different upstream file digest. Five public fact replay tests require an older engine revision. The same six tests fail on the published baseline."
+}

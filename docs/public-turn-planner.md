@@ -45,7 +45,8 @@ uv run colonist-rl simulate --candidate planner --games 4
 ```
 
 The simulator uses corrected road topology for this candidate and enables
-finish-protected priced offers by default in public games that allow trading.
+guarded learned trade pricing in public games that allow trading.
+Use `PlannerPolicy(learned_trades=False)` to replay v7 with its original protected prices.
 Use `--no-planner-trades` to suppress the planner's outgoing offers. [Planner trading](trades.md#priced-planner-offers)
 
 When driving the simulator from Python, use `colonist_rl.simulator.corrected_game()`. To

@@ -154,7 +154,12 @@ def play(key, arm):
         driver.policies = {p: PlannerPolicy(funding=False) for p in driver.policies}
         if {p.identity for p in driver.policies.values()} != {"public-planner-v5"}:
             raise ValueError("Peer lineup identity changed")
-    actor = PlannerPolicy(destination_planning=False) if arm == "v6" else PlannerPolicy()
+    # This historical destination study used the protected trade price in both arms.
+    actor = (
+        PlannerPolicy(destination_planning=False)
+        if arm == "v6"
+        else PlannerPolicy(learned_trades=False)
+    )
     expected = "public-planner-v7" if arm == "v7" else "public-planner-v6"
     if actor.identity != expected or actor.trade_identity != "protected-pricing-v1":
         raise ValueError(f"Wrong actor in {arm}: {actor.identity}")

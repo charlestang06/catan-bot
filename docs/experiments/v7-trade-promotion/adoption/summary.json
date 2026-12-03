@@ -1,0 +1,30 @@
+{
+  "adopted_policy": "learned",
+  "boards": 96,
+  "games_per_arm": 384,
+  "wins": {
+    "default": 85,
+    "learned": 92
+  },
+  "paired": {
+    "winner_only": 47,
+    "default_only": 40,
+    "both": 45,
+    "neither": 252,
+    "changed": 378
+  },
+  "delta": 0.018229166666666668,
+  "ci95": [
+    -0.028645833333333332,
+    0.06510416666666667
+  ],
+  "deployment_criterion_met": true,
+  "cases_sha256": "e435d69831b2939d10e915429dbbb29674f60dafa06d08b731f51f80ef99a77b",
+  "identity": {
+    "policy": "learned",
+    "policy_lock": "81e63baf670d6fe5b4ab58ab5bea79309158650666f228bed4cdea016c213833",
+    "default_lock": "81e63baf670d6fe5b4ab58ab5bea79309158650666f228bed4cdea016c213833",
+    "board_book": "61cb0bb1a4583570355b672bafff82e02384bb391f70df760b867abc76cb119e",
+    "source": "f8f55f76963ce2f99317f3ce86fb396084f7ca9f7ad5b598a2b0ff7ac2ac9900"
+  }
+}
