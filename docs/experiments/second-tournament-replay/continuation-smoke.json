@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "policy_engine": {
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "policy_manifest_sha256": "d30695e0de17f428541d4b92aae829b4125f6081bad46bd6464654d90e22735e",
+    "continuation_protocol_sha256": "0f01ce900a44d3e50f4bc2253d742d954e7a9b45909f45135fb009dbd63dad48"
+  },
+  "checks": {
+    "first_domestic_trade": {
+      "terminal": true,
+      "deterministic_repeats": 2,
+      "common_roll_turns": 109,
+      "identical_root": false,
+      "human_root_response": "ACCEPT_TRADE",
+      "planner_root_response": null,
+      "decision_ms": 35.77170800417662
+    },
+    "first_paid_build": {
+      "terminal": true,
+      "deterministic_repeats": 2,
+      "common_roll_turns": 82,
+      "identical_root": false,
+      "human_root_response": null,
+      "planner_root_response": null,
+      "decision_ms": 3.887249971739948
+    }
+  }
+}

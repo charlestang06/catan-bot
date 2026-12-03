@@ -1,0 +1,780 @@
+{
+  "games": [
+    {
+      "id": "s2-league5-game1",
+      "total_source_actions": 213,
+      "source_rolls": 56,
+      "source_completed_two_party_transfers": 5,
+      "native_planner_scored": 187,
+      "captures": 200,
+      "trade_rows": 108,
+      "matches_human_completed_domestic": 5,
+      "cutoff": 212,
+      "reason": "terminal",
+      "strict_public_stop": [
+        27,
+        "theft with several possible cards"
+      ],
+      "validated_sql_state": 212,
+      "normalized": {
+        "unordered_discard_groups": 5,
+        "atomic_compound_bank_exchanges": 3
+      }
+    },
+    {
+      "id": "s2-league5-game2",
+      "total_source_actions": 279,
+      "source_rolls": 67,
+      "source_completed_two_party_transfers": 10,
+      "native_planner_scored": 244,
+      "captures": 259,
+      "trade_rows": 153,
+      "matches_human_completed_domestic": 10,
+      "cutoff": 278,
+      "reason": "terminal",
+      "strict_public_stop": [
+        42,
+        "theft with several possible cards"
+      ],
+      "validated_sql_state": 278,
+      "normalized": {
+        "unordered_discard_groups": 4,
+        "atomic_compound_bank_exchanges": 1
+      }
+    },
+    {
+      "id": "s2-league5-game3",
+      "total_source_actions": 317,
+      "source_rolls": 80,
+      "source_completed_two_party_transfers": 11,
+      "native_planner_scored": 196,
+      "captures": 207,
+      "trade_rows": 116,
+      "matches_human_completed_domestic": 10,
+      "cutoff": 222,
+      "reason": "source/native resource hand mismatch",
+      "strict_public_stop": [
+        25,
+        "theft with several possible cards"
+      ],
+      "validated_sql_state": 221,
+      "normalized": {
+        "unordered_discard_groups": 1
+      }
+    },
+    {
+      "id": "s2-league5-game4",
+      "total_source_actions": 325,
+      "source_rolls": 80,
+      "source_completed_two_party_transfers": 14,
+      "native_planner_scored": 283,
+      "captures": 305,
+      "trade_rows": 176,
+      "matches_human_completed_domestic": 14,
+      "cutoff": 324,
+      "reason": "terminal",
+      "strict_public_stop": [
+        25,
+        "theft with several possible cards"
+      ],
+      "validated_sql_state": 324,
+      "normalized": {
+        "unordered_discard_groups": 6,
+        "atomic_compound_bank_exchanges": 2,
+        "wire_recovered_victimless_robber_before_end": 1
+      }
+    },
+    {
+      "id": "s2-league5-game5",
+      "total_source_actions": 312,
+      "source_rolls": 74,
+      "source_completed_two_party_transfers": 7,
+      "native_planner_scored": 250,
+      "captures": 261,
+      "trade_rows": 144,
+      "matches_human_completed_domestic": 7,
+      "cutoff": 281,
+      "reason": "source/native resource hand mismatch",
+      "strict_public_stop": [
+        27,
+        "development draw"
+      ],
+      "validated_sql_state": 280,
+      "normalized": {
+        "unordered_discard_groups": 4
+      }
+    }
+  ],
+  "validated_pre_action_captures": 1232,
+  "planner": {
+    "all_choice": {
+      "n": 684,
+      "games": 5,
+      "exact": 316,
+      "kind_only_or_exact": 499,
+      "uniform_expected_exact": 134.87680318253186,
+      "latency_median_ms": 0.681,
+      "latency_p95_ms": 12.943812400000022
+    },
+    "all_forced": {
+      "n": 476,
+      "games": 5,
+      "exact": 476,
+      "kind_only_or_exact": 476,
+      "uniform_expected_exact": 476.0,
+      "latency_median_ms": 0.0081455,
+      "latency_p95_ms": 0.012291
+    },
+    "before_roll_PLAY_KNIGHT_CARD_choice": {
+      "n": 11,
+      "games": 5,
+      "exact": 11,
+      "kind_only_or_exact": 11,
+      "uniform_expected_exact": 5.5,
+      "latency_median_ms": 0.290875,
+      "latency_p95_ms": 0.311229
+    },
+    "before_roll_PLAY_MONOPOLY_choice": {
+      "n": 1,
+      "games": 1,
+      "exact": 0,
+      "kind_only_or_exact": 0,
+      "uniform_expected_exact": 0.16666666666666666,
+      "latency_median_ms": 0.287166,
+      "latency_p95_ms": 0.287166
+    },
+    "before_roll_PLAY_ROAD_BUILDING_choice": {
+      "n": 2,
+      "games": 2,
+      "exact": 0,
+      "kind_only_or_exact": 0,
+      "uniform_expected_exact": 1.0,
+      "latency_median_ms": 0.279854,
+      "latency_p95_ms": 0.2821598
+    },
+    "chance_ROLL_choice": {
+      "n": 60,
+      "games": 5,
+      "exact": 45,
+      "kind_only_or_exact": 45,
+      "uniform_expected_exact": 25.288101604278076,
+      "latency_median_ms": 0.2876665,
+      "latency_p95_ms": 0.38209164999999995
+    },
+    "chance_ROLL_forced": {
+      "n": 271,
+      "games": 5,
+      "exact": 271,
+      "kind_only_or_exact": 271,
+      "uniform_expected_exact": 271.0,
+      "latency_median_ms": 0.006959,
+      "latency_p95_ms": 0.0091665
+    },
+    "free_road_BUILD_ROAD_choice": {
+      "n": 6,
+      "games": 3,
+      "exact": 0,
+      "kind_only_or_exact": 6,
+      "uniform_expected_exact": 0.6631313131313131,
+      "latency_median_ms": 0.4619375,
+      "latency_p95_ms": 0.48770875
+    },
+    "normal_BUILD_CITY_choice": {
+      "n": 36,
+      "games": 5,
+      "exact": 31,
+      "kind_only_or_exact": 36,
+      "uniform_expected_exact": 4.924426581330606,
+      "latency_median_ms": 3.455021,
+      "latency_p95_ms": 21.58632275
+    },
+    "normal_BUILD_ROAD_choice": {
+      "n": 89,
+      "games": 5,
+      "exact": 24,
+      "kind_only_or_exact": 66,
+      "uniform_expected_exact": 7.849341767212611,
+      "latency_median_ms": 2.063541,
+      "latency_p95_ms": 13.15449139999999
+    },
+    "normal_BUILD_SETTLEMENT_choice": {
+      "n": 46,
+      "games": 5,
+      "exact": 39,
+      "kind_only_or_exact": 43,
+      "uniform_expected_exact": 3.56178892486942,
+      "latency_median_ms": 2.255354,
+      "latency_p95_ms": 10.94609425
+    },
+    "normal_BUY_DEVELOPMENT_CARD_choice": {
+      "n": 47,
+      "games": 5,
+      "exact": 38,
+      "kind_only_or_exact": 38,
+      "uniform_expected_exact": 17.314285714285713,
+      "latency_median_ms": 0.299833,
+      "latency_p95_ms": 0.6658917999999998
+    },
+    "normal_END_TURN_choice": {
+      "n": 121,
+      "games": 5,
+      "exact": 27,
+      "kind_only_or_exact": 27,
+      "uniform_expected_exact": 33.750804750804754,
+      "latency_median_ms": 0.850209,
+      "latency_p95_ms": 4.476083
+    },
+    "normal_END_TURN_forced": {
+      "n": 205,
+      "games": 5,
+      "exact": 205,
+      "kind_only_or_exact": 205,
+      "uniform_expected_exact": 205.0,
+      "latency_median_ms": 0.009916,
+      "latency_p95_ms": 0.013341599999999997
+    },
+    "normal_MARITIME_TRADE_choice": {
+      "n": 81,
+      "games": 5,
+      "exact": 22,
+      "kind_only_or_exact": 45,
+      "uniform_expected_exact": 12.410264632168657,
+      "latency_median_ms": 3.732167,
+      "latency_p95_ms": 14.984208
+    },
+    "normal_PLAY_KNIGHT_CARD_choice": {
+      "n": 12,
+      "games": 4,
+      "exact": 11,
+      "kind_only_or_exact": 11,
+      "uniform_expected_exact": 3.6645021645021645,
+      "latency_median_ms": 0.3148125,
+      "latency_p95_ms": 0.7968081499999995
+    },
+    "normal_PLAY_MONOPOLY_choice": {
+      "n": 5,
+      "games": 5,
+      "exact": 4,
+      "kind_only_or_exact": 4,
+      "uniform_expected_exact": 0.47878787878787876,
+      "latency_median_ms": 3.666042,
+      "latency_p95_ms": 9.584708599999999
+    },
+    "normal_PLAY_ROAD_BUILDING_choice": {
+      "n": 1,
+      "games": 1,
+      "exact": 1,
+      "kind_only_or_exact": 1,
+      "uniform_expected_exact": 0.09090909090909091,
+      "latency_median_ms": 0.460667,
+      "latency_p95_ms": 0.460667
+    },
+    "normal_PLAY_YEAR_OF_PLENTY_choice": {
+      "n": 2,
+      "games": 2,
+      "exact": 1,
+      "kind_only_or_exact": 2,
+      "uniform_expected_exact": 0.08761904761904762,
+      "latency_median_ms": 3.1299585000000003,
+      "latency_p95_ms": 5.57582145
+    },
+    "normal_paid_build_choice": {
+      "n": 218,
+      "games": 5,
+      "exact": 132,
+      "kind_only_or_exact": 183,
+      "uniform_expected_exact": 33.64984298769835,
+      "latency_median_ms": 1.9893125,
+      "latency_p95_ms": 11.298887599999986
+    },
+    "robber_MOVE_ROBBER_choice": {
+      "n": 84,
+      "games": 5,
+      "exact": 30,
+      "kind_only_or_exact": 84,
+      "uniform_expected_exact": 3.7858401328309794,
+      "latency_median_ms": 0.6099795,
+      "latency_p95_ms": 0.7099124
+    },
+    "setup_BUILD_ROAD_choice": {
+      "n": 40,
+      "games": 5,
+      "exact": 17,
+      "kind_only_or_exact": 40,
+      "uniform_expected_exact": 13.333333333333332,
+      "latency_median_ms": 0.26356199999999996,
+      "latency_p95_ms": 0.2854955
+    },
+    "setup_BUILD_SETTLEMENT_choice": {
+      "n": 40,
+      "games": 5,
+      "exact": 15,
+      "kind_only_or_exact": 40,
+      "uniform_expected_exact": 1.0069995798015512,
+      "latency_median_ms": 8.7794375,
+      "latency_p95_ms": 19.950741349999998
+    },
+    "strategic_choice": {
+      "n": 624,
+      "games": 5,
+      "exact": 271,
+      "kind_only_or_exact": 454,
+      "uniform_expected_exact": 109.58870157825379,
+      "latency_median_ms": 0.863729,
+      "latency_p95_ms": 13.187773150000002
+    },
+    "strict_public_choice": {
+      "n": 89,
+      "games": 5,
+      "exact": 36,
+      "kind_only_or_exact": 88,
+      "uniform_expected_exact": 15.838609153802429,
+      "latency_median_ms": 0.543292,
+      "latency_p95_ms": 19.074632999999988
+    },
+    "strict_public_forced": {
+      "n": 21,
+      "games": 5,
+      "exact": 21,
+      "kind_only_or_exact": 21,
+      "uniform_expected_exact": 21.0,
+      "latency_median_ms": 0.009541,
+      "latency_p95_ms": 0.012125
+    }
+  },
+  "proposal_all_eligible_states": {
+    "frozen_policy": "public-planner-v5+protected-pricing-v1",
+    "seed": 198724921,
+    "bootstrap_replicates": 2000,
+    "input_rows": 697,
+    "input_games": 5,
+    "eligible_rows": 697,
+    "eligible_games": 5,
+    "excluded_reasons": {},
+    "positive_deals": 46,
+    "positive_games": 5,
+    "ordinary_next_actions": 651,
+    "positive_deals_in_uniform_domain": 43,
+    "priced_generator_gate_rows": 608,
+    "priced_generator_gate_positive_deals": 46,
+    "policies": {
+      "public-planner-v5+protected-pricing-v1": {
+        "issued_or_expected_offers": 95.0,
+        "dispatch_rate": 0.13629842180774748,
+        "dispatch_when_next_is_deal": 0.391304347826087,
+        "abstain_when_next_is_ordinary": 0.8817204301075269,
+        "next_is_deal_among_dispatched": 0.18947368421052632,
+        "next_event_binary_agreement": 0.8493543758967002,
+        "executed_deal_match_count_or_expectation": 2.0,
+        "executed_deal_match": 0.043478260869565216,
+        "executed_terms_match": 0.08695652173913043,
+        "executed_partner_match": 0.15217391304347827,
+        "executed_deal_match_in_uniform_domain": 0.046511627906976744,
+        "latency_ms": {
+          "n": 697,
+          "median": 0.089167,
+          "p95": 0.8956089999999994
+        }
+      },
+      "one-card-goal-trade": {
+        "issued_or_expected_offers": 37.0,
+        "dispatch_rate": 0.05308464849354376,
+        "dispatch_when_next_is_deal": 0.17391304347826086,
+        "abstain_when_next_is_ordinary": 0.9554531490015361,
+        "next_is_deal_among_dispatched": 0.21621621621621623,
+        "next_event_binary_agreement": 0.9038737446197992,
+        "executed_deal_match_count_or_expectation": 1.0,
+        "executed_deal_match": 0.021739130434782608,
+        "executed_terms_match": 0.043478260869565216,
+        "executed_partner_match": 0.06521739130434782,
+        "executed_deal_match_in_uniform_domain": 0.023255813953488372,
+        "latency_ms": {
+          "n": 697,
+          "median": 0.027292,
+          "p95": 0.4369671999999998
+        }
+      },
+      "uniform-affordable-1-or-2-for-1": {
+        "issued_or_expected_offers": 677.0,
+        "dispatch_rate": 0.9713055954088953,
+        "dispatch_when_next_is_deal": 1.0,
+        "abstain_when_next_is_ordinary": 0.030721966205837174,
+        "next_is_deal_among_dispatched": 0.06794682422451995,
+        "next_event_binary_agreement": 0.09469153515064563,
+        "executed_deal_match_count_or_expectation": 0.5327287214149895,
+        "executed_deal_match": 0.011581059161195425,
+        "executed_terms_match": 0.03474317748358627,
+        "executed_partner_match": 0.3333333333333333,
+        "executed_deal_match_in_uniform_domain": 0.012389040032906733
+      },
+      "no-offer": {
+        "issued_or_expected_offers": 0.0,
+        "dispatch_rate": 0.0,
+        "dispatch_when_next_is_deal": 0.0,
+        "abstain_when_next_is_ordinary": 1.0,
+        "next_is_deal_among_dispatched": null,
+        "next_event_binary_agreement": 0.9340028694404591,
+        "executed_deal_match_count_or_expectation": 0.0,
+        "executed_deal_match": 0.0,
+        "executed_terms_match": 0.0,
+        "executed_partner_match": 0.0,
+        "executed_deal_match_in_uniform_domain": 0.0
+      }
+    },
+    "whole_game_paired_differences": {
+      "executed_deal_match": {
+        "one-card-goal-trade": {
+          "eligible_rows": 46,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 43,
+            "primary_higher": 2,
+            "primary_lower": 1
+          },
+          "difference": 0.021739130434782608,
+          "bootstrap_ci95": [
+            -0.04878048780487805,
+            0.10256410256410256
+          ],
+          "bootstrap_lower_one_sided95": -0.0425531914893617,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "uniform-affordable-1-or-2-for-1": {
+          "eligible_rows": 46,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 3,
+            "primary_lower": 41,
+            "primary_higher": 2
+          },
+          "difference": 0.03189720170836979,
+          "bootstrap_ci95": [
+            -0.01327309424980878,
+            0.09299635007922348
+          ],
+          "bootstrap_lower_one_sided95": -0.01219996985680015,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "no-offer": {
+          "eligible_rows": 46,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 44,
+            "primary_higher": 2
+          },
+          "difference": 0.043478260869565216,
+          "bootstrap_ci95": [
+            0.0,
+            0.10344827586206896
+          ],
+          "bootstrap_lower_one_sided95": 0.0,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        }
+      },
+      "next_event_agreement": {
+        "one-card-goal-trade": {
+          "eligible_rows": 697,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 639,
+            "primary_lower": 48,
+            "primary_higher": 10
+          },
+          "difference": -0.054519368723098996,
+          "bootstrap_ci95": [
+            -0.06666666666666667,
+            -0.040372670807453416
+          ],
+          "bootstrap_lower_one_sided95": -0.06403940886699508,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "uniform-affordable-1-or-2-for-1": {
+          "eligible_rows": 697,
+          "eligible_games": 5,
+          "row_comparison": {
+            "primary_higher": 554,
+            "primary_lower": 28,
+            "same": 115
+          },
+          "difference": 0.7546628407460545,
+          "bootstrap_ci95": [
+            0.7050898203592815,
+            0.8082691730826914
+          ],
+          "bootstrap_lower_one_sided95": 0.7116279069767442,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "no-offer": {
+          "eligible_rows": 697,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 602,
+            "primary_lower": 77,
+            "primary_higher": 18
+          },
+          "difference": -0.08464849354375897,
+          "bootstrap_ci95": [
+            -0.11477987421383648,
+            -0.05473372781065089
+          ],
+          "bootstrap_lower_one_sided95": -0.10759493670886076,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        }
+      }
+    }
+  },
+  "proposal_first_window": {
+    "frozen_policy": "public-planner-v5+protected-pricing-v1",
+    "seed": 198724921,
+    "bootstrap_replicates": 2000,
+    "input_rows": 329,
+    "input_games": 5,
+    "eligible_rows": 329,
+    "eligible_games": 5,
+    "excluded_reasons": {},
+    "positive_deals": 37,
+    "positive_games": 5,
+    "ordinary_next_actions": 292,
+    "positive_deals_in_uniform_domain": 35,
+    "priced_generator_gate_rows": 292,
+    "priced_generator_gate_positive_deals": 37,
+    "policies": {
+      "public-planner-v5+protected-pricing-v1": {
+        "issued_or_expected_offers": 54.0,
+        "dispatch_rate": 0.1641337386018237,
+        "dispatch_when_next_is_deal": 0.40540540540540543,
+        "abstain_when_next_is_ordinary": 0.8664383561643836,
+        "next_is_deal_among_dispatched": 0.2777777777777778,
+        "next_event_binary_agreement": 0.8145896656534954,
+        "executed_deal_match_count_or_expectation": 1.0,
+        "executed_deal_match": 0.02702702702702703,
+        "executed_terms_match": 0.08108108108108109,
+        "executed_partner_match": 0.16216216216216217,
+        "executed_deal_match_in_uniform_domain": 0.02857142857142857,
+        "latency_ms": {
+          "n": 329,
+          "median": 0.092584,
+          "p95": 1.107208399999996
+        }
+      },
+      "one-card-goal-trade": {
+        "issued_or_expected_offers": 21.0,
+        "dispatch_rate": 0.06382978723404255,
+        "dispatch_when_next_is_deal": 0.16216216216216217,
+        "abstain_when_next_is_ordinary": 0.9486301369863014,
+        "next_is_deal_among_dispatched": 0.2857142857142857,
+        "next_event_binary_agreement": 0.8601823708206687,
+        "executed_deal_match_count_or_expectation": 0.0,
+        "executed_deal_match": 0.0,
+        "executed_terms_match": 0.0,
+        "executed_partner_match": 0.05405405405405406,
+        "executed_deal_match_in_uniform_domain": 0.0,
+        "latency_ms": {
+          "n": 329,
+          "median": 0.02775,
+          "p95": 0.43546679999999965
+        }
+      },
+      "uniform-affordable-1-or-2-for-1": {
+        "issued_or_expected_offers": 328.0,
+        "dispatch_rate": 0.9969604863221885,
+        "dispatch_when_next_is_deal": 1.0,
+        "abstain_when_next_is_ordinary": 0.003424657534246575,
+        "next_is_deal_among_dispatched": 0.11280487804878049,
+        "next_event_binary_agreement": 0.11550151975683891,
+        "executed_deal_match_count_or_expectation": 0.433083224298228,
+        "executed_deal_match": 0.011704952008060215,
+        "executed_terms_match": 0.03511485602418065,
+        "executed_partner_match": 0.3333333333333333,
+        "executed_deal_match_in_uniform_domain": 0.0123738064085208
+      },
+      "no-offer": {
+        "issued_or_expected_offers": 0.0,
+        "dispatch_rate": 0.0,
+        "dispatch_when_next_is_deal": 0.0,
+        "abstain_when_next_is_ordinary": 1.0,
+        "next_is_deal_among_dispatched": null,
+        "next_event_binary_agreement": 0.8875379939209727,
+        "executed_deal_match_count_or_expectation": 0.0,
+        "executed_deal_match": 0.0,
+        "executed_terms_match": 0.0,
+        "executed_partner_match": 0.0,
+        "executed_deal_match_in_uniform_domain": 0.0
+      }
+    },
+    "whole_game_paired_differences": {
+      "executed_deal_match": {
+        "one-card-goal-trade": {
+          "eligible_rows": 37,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 36,
+            "primary_higher": 1
+          },
+          "difference": 0.02702702702702703,
+          "bootstrap_ci95": [
+            0.0,
+            0.06818181818181818
+          ],
+          "bootstrap_lower_one_sided95": 0.0,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "uniform-affordable-1-or-2-for-1": {
+          "eligible_rows": 37,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 2,
+            "primary_lower": 34,
+            "primary_higher": 1
+          },
+          "difference": 0.015322075018966812,
+          "bootstrap_ci95": [
+            -0.013542600222536996,
+            0.056059210913195406
+          ],
+          "bootstrap_lower_one_sided95": -0.01293033181783204,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "no-offer": {
+          "eligible_rows": 37,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 36,
+            "primary_higher": 1
+          },
+          "difference": 0.02702702702702703,
+          "bootstrap_ci95": [
+            0.0,
+            0.06818181818181818
+          ],
+          "bootstrap_lower_one_sided95": 0.0,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        }
+      },
+      "next_event_agreement": {
+        "one-card-goal-trade": {
+          "eligible_rows": 329,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 296,
+            "primary_higher": 9,
+            "primary_lower": 24
+          },
+          "difference": -0.04559270516717325,
+          "bootstrap_ci95": [
+            -0.06804733727810651,
+            -0.025236593059936908
+          ],
+          "bootstrap_lower_one_sided95": -0.06571428571428571,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "uniform-affordable-1-or-2-for-1": {
+          "eligible_rows": 329,
+          "eligible_games": 5,
+          "row_comparison": {
+            "primary_higher": 252,
+            "primary_lower": 22,
+            "same": 55
+          },
+          "difference": 0.6990881458966566,
+          "bootstrap_ci95": [
+            0.6310975609756098,
+            0.7796052631578947
+          ],
+          "bootstrap_lower_one_sided95": 0.6403785488958991,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        },
+        "no-offer": {
+          "eligible_rows": 329,
+          "eligible_games": 5,
+          "row_comparison": {
+            "same": 275,
+            "primary_higher": 15,
+            "primary_lower": 39
+          },
+          "difference": -0.0729483282674772,
+          "bootstrap_ci95": [
+            -0.10410094637223975,
+            -0.04398826979472141
+          ],
+          "bootstrap_lower_one_sided95": -0.09868421052631579,
+          "bootstrap_nonempty_replicates": 2000,
+          "bootstrap_degenerate": false
+        }
+      }
+    }
+  },
+  "hypothetical_recipients_of_completed_deals": {
+    "explicit_replies": {
+      "input_rows": 0,
+      "eligible": 0,
+      "games": 0,
+      "human_positive": 0,
+      "explicit_human_negative": 0,
+      "excluded_reasons": {},
+      "policies": {
+        "primary_accept": {
+          "accept_count": 0,
+          "accept_on_human_completed_or_accepted": null,
+          "agreement": null,
+          "reject_on_explicit_human_rejection": null
+        },
+        "card_count_baseline_accept": {
+          "accept_count": 0,
+          "accept_on_human_completed_or_accepted": null,
+          "agreement": null,
+          "reject_on_explicit_human_rejection": null
+        },
+        "always_accept": {
+          "accept_count": 0,
+          "accept_on_human_completed_or_accepted": null,
+          "agreement": null,
+          "reject_on_explicit_human_rejection": null
+        },
+        "always_reject": {
+          "accept_count": 0,
+          "accept_on_human_completed_or_accepted": null,
+          "agreement": null,
+          "reject_on_explicit_human_rejection": null
+        }
+      }
+    },
+    "completed_deal_prompts": {
+      "input_rows": 46,
+      "eligible": 46,
+      "games": 5,
+      "human_positive": 46,
+      "explicit_human_negative": 0,
+      "excluded_reasons": {},
+      "policies": {
+        "primary_accept": {
+          "accept_count": 43,
+          "accept_on_human_completed_or_accepted": 0.9347826086956522
+        },
+        "card_count_baseline_accept": {
+          "accept_count": 44,
+          "accept_on_human_completed_or_accepted": 0.9565217391304348
+        },
+        "always_accept": {
+          "accept_count": 46,
+          "accept_on_human_completed_or_accepted": 1.0
+        },
+        "always_reject": {
+          "accept_count": 0,
+          "accept_on_human_completed_or_accepted": 0.0
+        }
+      }
+    }
+  }
+}

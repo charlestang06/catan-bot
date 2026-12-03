@@ -1,0 +1,90 @@
+{
+  "identity": {
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "policy_manifest_sha256": "d30695e0de17f428541d4b92aae829b4125f6081bad46bd6464654d90e22735e",
+    "continuation_protocol_sha256": "0f01ce900a44d3e50f4bc2253d742d954e7a9b45909f45135fb009dbd63dad48"
+  },
+  "families": {
+    "first_paid_build": {
+      "games": 5,
+      "pairs": 40,
+      "complete_games": 5,
+      "layout_clusters": 5,
+      "identical_games": 3,
+      "human_wins": 12,
+      "planner_wins": 9,
+      "paired_counts": {
+        "neither": 28,
+        "both": 9,
+        "human_only": 3
+      },
+      "equal_game_win_delta": -0.075,
+      "bootstrap_95": [
+        -0.225,
+        0.0
+      ],
+      "one_sided_lower_95": -0.225,
+      "minus_five_point_noninferiority": "inconclusive",
+      "decision_ms_median_across_root_medians": 3.6362914834171534,
+      "decision_ms_p95_across_root_medians": 4.805229441262782
+    },
+    "first_domestic_trade": {
+      "games": 5,
+      "pairs": 40,
+      "complete_games": 5,
+      "layout_clusters": 5,
+      "identical_games": 0,
+      "human_wins": 14,
+      "planner_wins": 12,
+      "paired_counts": {
+        "neither": 20,
+        "human_only": 8,
+        "both": 6,
+        "planner_only": 6
+      },
+      "equal_game_win_delta": -0.05,
+      "bootstrap_95": [
+        -0.25,
+        0.15
+      ],
+      "one_sided_lower_95": -0.225,
+      "minus_five_point_noninferiority": "inconclusive",
+      "decision_ms_median_across_root_medians": 0.2089794143103063,
+      "decision_ms_p95_across_root_medians": 5.615316808689385
+    },
+    "first_settlement": {
+      "games": 5,
+      "pairs": 40,
+      "complete_games": 5,
+      "layout_clusters": 5,
+      "identical_games": 1,
+      "human_wins": 18,
+      "planner_wins": 15,
+      "paired_counts": {
+        "planner_only": 6,
+        "both": 9,
+        "neither": 16,
+        "human_only": 9
+      },
+      "equal_game_win_delta": -0.075,
+      "bootstrap_95": [
+        -0.55,
+        0.275
+      ],
+      "one_sided_lower_95": -0.5,
+      "minus_five_point_noninferiority": "inconclusive",
+      "decision_ms_median_across_root_medians": 49.028375011403114,
+      "decision_ms_p95_across_root_medians": 64.12162083433941
+    }
+  },
+  "root_count": 15,
+  "domain_count": 8
+}

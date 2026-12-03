@@ -1,0 +1,314 @@
+{
+  "direct_proposals": {
+    "eligible_direct_proposals": 20,
+    "excluded": {
+      "maritime_or_compound_menu_may_differ": 27,
+      "no_independent_current_actor_hand": 1,
+      "playable_old_dev_card_may_extend_menu": 5,
+      "prior_bank_trade_undo_may_be_available": 1,
+      "public_wire_and_SQL_hand_counts_disagree_or_unverified": 2
+    },
+    "games": 5,
+    "input_unique_machine_offers": 56,
+    "policies": {
+      "no-offer": {
+        "direct_partner_match": 0.0,
+        "direct_proposal_match": 0.0,
+        "direct_proposal_match_count_or_expectation": 0.0,
+        "direct_proposal_match_in_uniform_domain": 0.0,
+        "direct_terms_match": 0.0,
+        "dispatch_rate": 0.0,
+        "issued_or_expected_offers": 0.0
+      },
+      "one-card-goal-trade": {
+        "direct_partner_match": 0.25,
+        "direct_proposal_match": 0.15,
+        "direct_proposal_match_count_or_expectation": 3.0,
+        "direct_proposal_match_in_uniform_domain": 0.17647058823529413,
+        "direct_terms_match": 0.3,
+        "dispatch_rate": 0.45,
+        "issued_or_expected_offers": 9.0,
+        "latency_ms": {
+          "median": 0.14722849999999998,
+          "n": 20,
+          "p95": 2.7068497000000002
+        }
+      },
+      "public-planner-v5+protected-pricing-v1": {
+        "direct_partner_match": 0.05,
+        "direct_proposal_match": 0.0,
+        "direct_proposal_match_count_or_expectation": 0.0,
+        "direct_proposal_match_in_uniform_domain": 0.0,
+        "direct_terms_match": 0.2,
+        "dispatch_rate": 0.45,
+        "issued_or_expected_offers": 9.0,
+        "latency_ms": {
+          "median": 1.652187,
+          "n": 20,
+          "p95": 13.391494050000004
+        }
+      },
+      "uniform-affordable-1-or-2-for-1": {
+        "direct_partner_match": 0.3333333333333333,
+        "direct_proposal_match": 0.0104974843405365,
+        "direct_proposal_match_count_or_expectation": 0.20994968681072998,
+        "direct_proposal_match_in_uniform_domain": 0.012349981577101763,
+        "direct_terms_match": 0.031492453021609496,
+        "dispatch_rate": 1.0,
+        "issued_or_expected_offers": 20.0
+      }
+    },
+    "whole_game_paired_exact_match_differences": {
+      "no-offer": {
+        "bootstrap_ci95": [
+          0.0,
+          0.0
+        ],
+        "bootstrap_degenerate": true,
+        "bootstrap_lower_one_sided95": 0.0,
+        "bootstrap_nonempty_replicates": 2000,
+        "difference": 0.0,
+        "eligible_games": 5,
+        "eligible_rows": 20,
+        "row_comparison": {
+          "same": 20
+        }
+      },
+      "one-card-goal-trade": {
+        "bootstrap_ci95": [
+          -0.23076923076923078,
+          0.0
+        ],
+        "bootstrap_degenerate": false,
+        "bootstrap_lower_one_sided95": -0.2222222222222222,
+        "bootstrap_nonempty_replicates": 2000,
+        "difference": -0.15,
+        "eligible_games": 5,
+        "eligible_rows": 20,
+        "row_comparison": {
+          "primary_lower": 3,
+          "same": 17
+        }
+      },
+      "uniform-affordable-1-or-2-for-1": {
+        "bootstrap_ci95": [
+          -0.013843696885892893,
+          -0.008085481068989315
+        ],
+        "bootstrap_degenerate": false,
+        "bootstrap_lower_one_sided95": -0.013527734142658879,
+        "bootstrap_nonempty_replicates": 2000,
+        "difference": -0.010497484340536498,
+        "eligible_games": 5,
+        "eligible_rows": 20,
+        "row_comparison": {
+          "primary_lower": 17,
+          "same": 3
+        }
+      }
+    }
+  },
+  "freeze_sha256": "d3cec58bce9e6f9055fe3bf5eb91641168fb78cd78773ab1a9216cc6923e386b",
+  "games": [
+    {
+      "counts": {
+        "explicit_unique_accepts": 5,
+        "fully_joined_turns": 62,
+        "offer_server_echo": 6,
+        "response_server_echo": 5,
+        "turns": 62,
+        "unique_machine_offers": 6
+      },
+      "excluded": {
+        "offers": {
+          "maritime_or_compound_menu_may_differ": 2,
+          "playable_old_dev_card_may_extend_menu": 1,
+          "public_wire_and_SQL_hand_counts_disagree_or_unverified": 1
+        },
+        "responses": {
+          "public_wire_and_SQL_hand_counts_disagree_or_unverified": 1
+        }
+      },
+      "game_id": "s2-league5-game1",
+      "sql_id": 28
+    },
+    {
+      "counts": {
+        "explicit_unique_accepts": 10,
+        "explicit_unique_rejects": 1,
+        "fully_joined_turns": 73,
+        "offer_server_echo": 12,
+        "response_server_echo": 11,
+        "turns": 73,
+        "unique_machine_offers": 12
+      },
+      "excluded": {
+        "offers": {
+          "maritime_or_compound_menu_may_differ": 3,
+          "no_independent_current_actor_hand": 1
+        },
+        "responses": {
+          "forced_or_unaffordable_response": 1
+        }
+      },
+      "game_id": "s2-league5-game2",
+      "sql_id": 29
+    },
+    {
+      "counts": {
+        "explicit_unique_accepts": 11,
+        "explicit_unique_rejects": 1,
+        "fully_joined_turns": 86,
+        "offer_server_echo": 14,
+        "repeated_response_same_actor_and_offer": 1,
+        "response_server_echo": 13,
+        "turns": 86,
+        "unique_machine_offers": 14
+      },
+      "excluded": {
+        "offers": {
+          "maritime_or_compound_menu_may_differ": 9,
+          "prior_bank_trade_undo_may_be_available": 1
+        },
+        "responses": {
+          "forced_or_unaffordable_response": 1
+        }
+      },
+      "game_id": "s2-league5-game3",
+      "sql_id": 30
+    },
+    {
+      "counts": {
+        "explicit_unique_accepts": 14,
+        "explicit_unique_rejects": 2,
+        "fully_joined_turns": 86,
+        "offer_server_echo": 17,
+        "response_server_echo": 16,
+        "turns": 86,
+        "unique_machine_offers": 17
+      },
+      "excluded": {
+        "offers": {
+          "maritime_or_compound_menu_may_differ": 10,
+          "playable_old_dev_card_may_extend_menu": 3,
+          "public_wire_and_SQL_hand_counts_disagree_or_unverified": 1
+        },
+        "responses": {
+          "forced_or_unaffordable_response": 1,
+          "public_wire_and_SQL_hand_counts_disagree_or_unverified": 1
+        }
+      },
+      "game_id": "s2-league5-game4",
+      "sql_id": 31
+    },
+    {
+      "counts": {
+        "explicit_unique_accepts": 7,
+        "fully_joined_turns": 80,
+        "offer_server_echo": 7,
+        "response_server_echo": 7,
+        "turns": 80,
+        "unique_machine_offers": 7
+      },
+      "excluded": {
+        "offers": {
+          "maritime_or_compound_menu_may_differ": 3,
+          "playable_old_dev_card_may_extend_menu": 1
+        },
+        "responses": {}
+      },
+      "game_id": "s2-league5-game5",
+      "sql_id": 32
+    }
+  ],
+  "voluntary_explicit_responses": {
+    "eligible": 46,
+    "excluded_reasons": {
+      "forced_or_unaffordable_response": 3,
+      "public_wire_and_SQL_hand_counts_disagree_or_unverified": 2
+    },
+    "explicit_human_negative": 1,
+    "games": 5,
+    "human_positive": 45,
+    "input_rows": 51,
+    "latency_ms": {
+      "median": 0.15181250000000002,
+      "n": 46,
+      "p95": 0.2163855
+    },
+    "policies": {
+      "always_accept": {
+        "accept_count": 46,
+        "accept_on_human_completed_or_accepted": 1.0,
+        "agreement": 0.9782608695652174,
+        "balanced_accuracy": 0.5,
+        "confusion": {
+          "FN": 0,
+          "FP": 1,
+          "TN": 0,
+          "TP": 45
+        },
+        "paired_game_ci95": [
+          -0.08695652173913043,
+          0.0
+        ],
+        "primary_minus_reference_agreement": -0.043478260869565216,
+        "reject_on_explicit_human_rejection": 0.0
+      },
+      "always_reject": {
+        "accept_count": 0,
+        "accept_on_human_completed_or_accepted": 0.0,
+        "agreement": 0.021739130434782608,
+        "balanced_accuracy": 0.5,
+        "confusion": {
+          "FN": 45,
+          "FP": 0,
+          "TN": 1,
+          "TP": 0
+        },
+        "paired_game_ci95": [
+          0.875,
+          0.9714285714285714
+        ],
+        "primary_minus_reference_agreement": 0.9130434782608695,
+        "reject_on_explicit_human_rejection": 1.0
+      },
+      "card_count_baseline_accept": {
+        "accept_count": 44,
+        "accept_on_human_completed_or_accepted": 0.9555555555555556,
+        "agreement": 0.9347826086956522,
+        "balanced_accuracy": 0.4777777777777778,
+        "confusion": {
+          "FN": 2,
+          "FP": 1,
+          "TN": 0,
+          "TP": 43
+        },
+        "paired_game_ci95": [
+          -0.06,
+          0.05357142857142857
+        ],
+        "primary_minus_reference_agreement": 0.0,
+        "reject_on_explicit_human_rejection": 0.0
+      },
+      "primary_accept": {
+        "accept_count": 42,
+        "accept_on_human_completed_or_accepted": 0.9333333333333333,
+        "agreement": 0.9347826086956522,
+        "balanced_accuracy": 0.9666666666666667,
+        "confusion": {
+          "FN": 3,
+          "FP": 0,
+          "TN": 1,
+          "TP": 42
+        },
+        "paired_game_ci95": [
+          0.0,
+          0.0
+        ],
+        "primary_minus_reference_agreement": 0.0,
+        "reject_on_explicit_human_rejection": 1.0
+      }
+    }
+  }
+}
