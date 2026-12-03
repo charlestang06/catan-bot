@@ -1,0 +1,578 @@
+{
+  "screen": {
+    "changed": 0,
+    "smaller_expected_haul_selected": 0,
+    "actual_haul_observed": 0,
+    "predicted_first_purchase": 0,
+    "exact_first_purchase_delivered": 0,
+    "realized_purchase_types": {},
+    "cases": []
+  },
+  "archive": {
+    "changed": 4,
+    "smaller_expected_haul_selected": 4,
+    "actual_haul_observed": 4,
+    "predicted_first_purchase": 0,
+    "exact_first_purchase_delivered": 0,
+    "realized_purchase_types": {
+      "BUILD_ROAD": 1,
+      "BUILD_CITY": 1
+    },
+    "cases": [
+      {
+        "board": 999342218,
+        "seat": 1,
+        "field": "peers",
+        "turn": 79,
+        "points": 7,
+        "stock": [
+          "PLAY_MONOPOLY",
+          "SHEEP"
+        ],
+        "selected": [
+          "PLAY_MONOPOLY",
+          "ORE"
+        ],
+        "stock_delivery": {
+          "mean_haul": 9.333333333333334,
+          "mean_points_now": 0.0,
+          "mean_points_next": 0.333333,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": [
+            "BUILD_ROAD",
+            53
+          ],
+          "modal_next_action_sequence": [],
+          "immediate_actions": [
+            {
+              "kind": "BUILD_ROAD",
+              "target": 53,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "give": [
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "give": [
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "give": [
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              "receive": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 54,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "next_spending_actions": [],
+          "won": false
+        },
+        "payout_delivery": {
+          "mean_haul": 2.0,
+          "mean_points_now": 0.0,
+          "mean_points_next": 0.541667,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": [
+            "BUILD_ROAD",
+            53
+          ],
+          "modal_next_action_sequence": [],
+          "immediate_actions": [
+            {
+              "kind": "BUILD_ROAD",
+              "target": 53,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "next_spending_actions": [
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "give": [
+                0,
+                0,
+                3,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            {
+              "kind": "BUILD_CITY",
+              "target": 39,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "won": false
+        },
+        "collected_if_observed": 2
+      },
+      {
+        "board": 999342228,
+        "seat": 2,
+        "field": "peers",
+        "turn": 52,
+        "points": 7,
+        "stock": [
+          "PLAY_MONOPOLY",
+          "WHEAT"
+        ],
+        "selected": [
+          "PLAY_MONOPOLY",
+          "BRICK"
+        ],
+        "stock_delivery": {
+          "mean_haul": 4.791666666666667,
+          "mean_points_now": 0.0,
+          "mean_points_next": 0.291667,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": null,
+          "modal_next_action_sequence": [],
+          "immediate_actions": [
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "give": [
+                0,
+                0,
+                0,
+                4,
+                0
+              ],
+              "receive": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "next_spending_actions": [
+            {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 9,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "won": true
+        },
+        "payout_delivery": {
+          "mean_haul": 4.0,
+          "mean_points_now": 0.291667,
+          "mean_points_next": 0.125,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": null,
+          "modal_next_action_sequence": [],
+          "immediate_actions": [],
+          "next_spending_actions": [
+            {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 9,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "won": false
+        },
+        "collected_if_observed": 4
+      },
+      {
+        "board": 999342275,
+        "seat": 1,
+        "field": "mixed",
+        "turn": 51,
+        "points": 6,
+        "stock": [
+          "PLAY_MONOPOLY",
+          "BRICK"
+        ],
+        "selected": [
+          "PLAY_MONOPOLY",
+          "ORE"
+        ],
+        "stock_delivery": {
+          "mean_haul": 3.0,
+          "mean_points_now": 0.0,
+          "mean_points_next": 0.208333,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": [
+            "BUILD_ROAD",
+            64
+          ],
+          "modal_next_action_sequence": [],
+          "immediate_actions": [
+            {
+              "kind": "BUILD_ROAD",
+              "target": 64,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 63,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "next_spending_actions": [
+            {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 48,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "won": false
+        },
+        "payout_delivery": {
+          "mean_haul": 2.3333333333333335,
+          "mean_points_now": 0.333333,
+          "mean_points_next": 0.333333,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": [
+            "BUILD_CITY",
+            22
+          ],
+          "modal_next_action_sequence": [],
+          "immediate_actions": [
+            {
+              "kind": "BUILD_CITY",
+              "target": 22,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 64,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 69,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "next_spending_actions": [],
+          "won": false
+        },
+        "collected_if_observed": 3
+      },
+      {
+        "board": 811250002,
+        "seat": 1,
+        "field": "peers",
+        "turn": 67,
+        "points": 9,
+        "stock": [
+          "PLAY_MONOPOLY",
+          "WHEAT"
+        ],
+        "selected": [
+          "PLAY_MONOPOLY",
+          "BRICK"
+        ],
+        "stock_delivery": {
+          "mean_haul": 4.875,
+          "mean_points_now": 0.0,
+          "mean_points_next": 0.166667,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": null,
+          "modal_next_action_sequence": [],
+          "immediate_actions": [],
+          "next_spending_actions": [
+            {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 19,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "won": true
+        },
+        "payout_delivery": {
+          "mean_haul": 4.0,
+          "mean_points_now": 0.0,
+          "mean_points_next": 0.416667,
+          "modal_projected_first_purchase": null,
+          "actual_first_purchase": null,
+          "modal_next_action_sequence": [],
+          "immediate_actions": [
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "give": [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            }
+          ],
+          "next_spending_actions": [
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "give": [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            {
+              "kind": "BUILD_SETTLEMENT",
+              "target": 19,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "won": true
+        },
+        "collected_if_observed": 4
+      }
+    ]
+  }
+}

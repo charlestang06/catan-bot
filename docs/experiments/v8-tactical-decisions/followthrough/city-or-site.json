@@ -1,0 +1,711 @@
+{
+  "board": {
+    "board": 811303033,
+    "chance": 12457078653103205406,
+    "layout": "80f4bc1057c24d37628cdd54d6d5d6c111658210ded41b74b1ae814273ee1307",
+    "seat": 0,
+    "field": "mixed"
+  },
+  "source_revision": "262e7104",
+  "source_sha256": "dd9125f096f0152e5171b63ae12886b2f4065aed6a6d45af56fe2abcd875d560",
+  "groups": {
+    "original": {
+      "pairs": 1,
+      "city_wins": 1,
+      "site_wins": 0,
+      "gained": 0,
+      "lost": 1
+    },
+    "new_futures": {
+      "pairs": 2,
+      "city_wins": 1,
+      "site_wins": 1,
+      "gained": 0,
+      "lost": 0
+    }
+  },
+  "futures": [
+    {
+      "future": 0,
+      "post_decision_seed": null,
+      "stock_city": {
+        "prefix_sha256": "204bc71b512f34d79f2d75b591d9dfba969008e00d384a534ab090adea0b3364",
+        "deck_sha256": "61764d442cadb19fde88df1ad34dc82077076274bc8d978efc9e29e029431093",
+        "turn_58": [
+          {
+            "version": 237,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "points_before": 6,
+            "points_after": 6,
+            "hand_before": [
+              2,
+              4,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              2,
+              3
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 238,
+            "action": "BUILD_CITY",
+            "target": 19,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 7,
+            "hand_before": [
+              2,
+              0,
+              1,
+              2,
+              3
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 239,
+            "action": "END_TURN",
+            "target": null,
+            "give": null,
+            "receive": null,
+            "points_before": 7,
+            "points_after": 7,
+            "hand_before": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "target_48_owned": false
+          }
+        ],
+        "points_after_purchase": 7,
+        "settlements_after_award": [
+          [
+            260,
+            62,
+            52
+          ],
+          [
+            280,
+            66,
+            45
+          ],
+          [
+            380,
+            86,
+            50
+          ]
+        ],
+        "end": {
+          "turn": 86,
+          "points": [
+            10,
+            9,
+            7,
+            8
+          ],
+          "winner": 0,
+          "trace": "12eb2cba7111d55b98ec4871ad89ac84da46293cdf1586e8b5ba11be19058479"
+        },
+        "root_version": 193
+      },
+      "forced_site": {
+        "prefix_sha256": "204bc71b512f34d79f2d75b591d9dfba969008e00d384a534ab090adea0b3364",
+        "deck_sha256": "61764d442cadb19fde88df1ad34dc82077076274bc8d978efc9e29e029431093",
+        "turn_58": [
+          {
+            "version": 237,
+            "action": "BUILD_ROAD",
+            "target": 65,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 6,
+            "hand_before": [
+              2,
+              4,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              1,
+              3,
+              1,
+              1,
+              3
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 238,
+            "action": "BUILD_SETTLEMENT",
+            "target": 48,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 7,
+            "hand_before": [
+              1,
+              3,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "target_48_owned": true
+          },
+          {
+            "version": 239,
+            "action": "END_TURN",
+            "target": null,
+            "give": null,
+            "receive": null,
+            "points_before": 7,
+            "points_after": 7,
+            "hand_before": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "hand_after": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "target_48_owned": true
+          }
+        ],
+        "points_after_purchase": 7,
+        "settlements_after_award": [
+          [
+            238,
+            58,
+            48
+          ],
+          [
+            259,
+            62,
+            52
+          ],
+          [
+            299,
+            70,
+            50
+          ]
+        ],
+        "end": {
+          "turn": 80,
+          "points": [
+            9,
+            8,
+            10,
+            7
+          ],
+          "winner": 2,
+          "trace": "6a4ea6feaeb575e3db4b46716a570ea205e23f58df5db0a8f5b4d8b54037ecca"
+        },
+        "root_version": 193
+      },
+      "overlap_native_dice": 75,
+      "focal_delta": -1
+    },
+    {
+      "future": 1,
+      "post_decision_seed": 3773850303891693067,
+      "stock_city": {
+        "prefix_sha256": "204bc71b512f34d79f2d75b591d9dfba969008e00d384a534ab090adea0b3364",
+        "deck_sha256": "61764d442cadb19fde88df1ad34dc82077076274bc8d978efc9e29e029431093",
+        "turn_58": [
+          {
+            "version": 237,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "points_before": 6,
+            "points_after": 6,
+            "hand_before": [
+              2,
+              4,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              2,
+              3
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 238,
+            "action": "BUILD_CITY",
+            "target": 19,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 7,
+            "hand_before": [
+              2,
+              0,
+              1,
+              2,
+              3
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 239,
+            "action": "END_TURN",
+            "target": null,
+            "give": null,
+            "receive": null,
+            "points_before": 7,
+            "points_after": 7,
+            "hand_before": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "target_48_owned": false
+          }
+        ],
+        "points_after_purchase": 7,
+        "settlements_after_award": [
+          [
+            293,
+            70,
+            52
+          ],
+          [
+            297,
+            70,
+            50
+          ]
+        ],
+        "end": {
+          "turn": 74,
+          "points": [
+            10,
+            7,
+            7,
+            5
+          ],
+          "winner": 0,
+          "trace": "60aac617b95edec1981a407df1a2e879104c370edfccdce26956b0a8c464913b"
+        },
+        "root_version": 193
+      },
+      "forced_site": {
+        "prefix_sha256": "204bc71b512f34d79f2d75b591d9dfba969008e00d384a534ab090adea0b3364",
+        "deck_sha256": "61764d442cadb19fde88df1ad34dc82077076274bc8d978efc9e29e029431093",
+        "turn_58": [
+          {
+            "version": 237,
+            "action": "BUILD_ROAD",
+            "target": 65,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 6,
+            "hand_before": [
+              2,
+              4,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              1,
+              3,
+              1,
+              1,
+              3
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 238,
+            "action": "BUILD_SETTLEMENT",
+            "target": 48,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 7,
+            "hand_before": [
+              1,
+              3,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "target_48_owned": true
+          },
+          {
+            "version": 239,
+            "action": "END_TURN",
+            "target": null,
+            "give": null,
+            "receive": null,
+            "points_before": 7,
+            "points_after": 7,
+            "hand_before": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "hand_after": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "target_48_owned": true
+          }
+        ],
+        "points_after_purchase": 7,
+        "settlements_after_award": [
+          [
+            238,
+            58,
+            48
+          ],
+          [
+            263,
+            62,
+            52
+          ],
+          [
+            294,
+            70,
+            45
+          ]
+        ],
+        "end": {
+          "turn": 82,
+          "points": [
+            10,
+            7,
+            9,
+            7
+          ],
+          "winner": 0,
+          "trace": "af921bc49b4d05f645dffeb2581de4d09a3fc2916f792d6ddecf46a93bec084a"
+        },
+        "root_version": 193
+      },
+      "overlap_native_dice": 69,
+      "focal_delta": 0
+    },
+    {
+      "future": 2,
+      "post_decision_seed": 17820595714698722388,
+      "stock_city": {
+        "prefix_sha256": "204bc71b512f34d79f2d75b591d9dfba969008e00d384a534ab090adea0b3364",
+        "deck_sha256": "61764d442cadb19fde88df1ad34dc82077076274bc8d978efc9e29e029431093",
+        "turn_58": [
+          {
+            "version": 237,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "points_before": 6,
+            "points_after": 6,
+            "hand_before": [
+              2,
+              4,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              2,
+              3
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 238,
+            "action": "BUILD_CITY",
+            "target": 19,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 7,
+            "hand_before": [
+              2,
+              0,
+              1,
+              2,
+              3
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 239,
+            "action": "END_TURN",
+            "target": null,
+            "give": null,
+            "receive": null,
+            "points_before": 7,
+            "points_after": 7,
+            "hand_before": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_after": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ],
+            "target_48_owned": false
+          }
+        ],
+        "points_after_purchase": 7,
+        "settlements_after_award": [
+          [
+            258,
+            62,
+            52
+          ]
+        ],
+        "end": {
+          "turn": 72,
+          "points": [
+            9,
+            6,
+            10,
+            5
+          ],
+          "winner": 2,
+          "trace": "70df0e1351e810008109d2c49dd77177a1f24e3357dbba17fcbd7272a4bccf7c"
+        },
+        "root_version": 193
+      },
+      "forced_site": {
+        "prefix_sha256": "204bc71b512f34d79f2d75b591d9dfba969008e00d384a534ab090adea0b3364",
+        "deck_sha256": "61764d442cadb19fde88df1ad34dc82077076274bc8d978efc9e29e029431093",
+        "turn_58": [
+          {
+            "version": 237,
+            "action": "BUILD_ROAD",
+            "target": 65,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 6,
+            "hand_before": [
+              2,
+              4,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              1,
+              3,
+              1,
+              1,
+              3
+            ],
+            "target_48_owned": false
+          },
+          {
+            "version": 238,
+            "action": "BUILD_SETTLEMENT",
+            "target": 48,
+            "give": null,
+            "receive": null,
+            "points_before": 6,
+            "points_after": 7,
+            "hand_before": [
+              1,
+              3,
+              1,
+              1,
+              3
+            ],
+            "hand_after": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "target_48_owned": true
+          },
+          {
+            "version": 239,
+            "action": "END_TURN",
+            "target": null,
+            "give": null,
+            "receive": null,
+            "points_before": 7,
+            "points_after": 7,
+            "hand_before": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "hand_after": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ],
+            "target_48_owned": true
+          }
+        ],
+        "points_after_purchase": 7,
+        "settlements_after_award": [
+          [
+            238,
+            58,
+            48
+          ],
+          [
+            317,
+            78,
+            52
+          ]
+        ],
+        "end": {
+          "turn": 84,
+          "points": [
+            9,
+            8,
+            10,
+            7
+          ],
+          "winner": 2,
+          "trace": "03e428413db833344bca83df92c8dfebd7cd9ae341f3746466f82ed8bd1f996b"
+        },
+        "root_version": 193
+      },
+      "overlap_native_dice": 67,
+      "focal_delta": 0
+    }
+  ]
+}

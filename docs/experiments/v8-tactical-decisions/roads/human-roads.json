@@ -1,0 +1,1039 @@
+{
+  "development": {
+    "counts": {
+      "paid_human_roads": 89,
+      "claimed_award": 5,
+      "equal_road_choices": 2,
+      "human_uniquely_best": 1,
+      "human_tied_best": 0,
+      "stock_matches_human": 0,
+      "candidate_matches_human": 0,
+      "completed_funding_matches_human": 0
+    },
+    "roots": [
+      {
+        "game": "s2-league5-game2",
+        "index": 71,
+        "turn": 21,
+        "seat": 3,
+        "known_points": 2,
+        "length": 5,
+        "edges": [
+          21,
+          26,
+          31,
+          32
+        ],
+        "human_edge": 31,
+        "highest_priced": [
+          31
+        ],
+        "prices": [
+          {
+            "edge": 21,
+            "option": null
+          },
+          {
+            "edge": 26,
+            "option": null
+          },
+          {
+            "edge": 31,
+            "option": {
+              "site": 16,
+              "path": [
+                31,
+                18
+              ],
+              "value": 12.90625,
+              "funded_by_five": 0.9375,
+              "mean_own_turns_capped": 3.96875
+            }
+          },
+          {
+            "edge": 32,
+            "option": {
+              "site": 27,
+              "path": [
+                32,
+                33
+              ],
+              "value": 11.5,
+              "funded_by_five": 0.9375,
+              "mean_own_turns_capped": 3.96875
+            }
+          }
+        ],
+        "human_site": 16,
+        "stock_snapshot": [
+          "BUILD_ROAD",
+          1
+        ],
+        "candidate_snapshot": [
+          "BUILD_ROAD",
+          1
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_ROAD",
+          1
+        ],
+        "later_settlements": [
+          [
+            37,
+            19
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            69,
+            5
+          ]
+        ],
+        "named_site_seen": false
+      },
+      {
+        "game": "s2-league5-game5",
+        "index": 235,
+        "turn": 62,
+        "seat": 0,
+        "known_points": 7,
+        "length": 5,
+        "edges": [
+          43,
+          44,
+          47,
+          48
+        ],
+        "human_edge": 44,
+        "highest_priced": [
+          47
+        ],
+        "prices": [
+          {
+            "edge": 43,
+            "option": {
+              "site": 23,
+              "path": [
+                43,
+                42,
+                29
+              ],
+              "value": 18.1875,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 2.46875
+            }
+          },
+          {
+            "edge": 44,
+            "option": null
+          },
+          {
+            "edge": 47,
+            "option": {
+              "site": 35,
+              "path": [
+                47,
+                46
+              ],
+              "value": 19.4375,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.71875
+            }
+          },
+          {
+            "edge": 48,
+            "option": {
+              "site": 23,
+              "path": [
+                48,
+                42,
+                29
+              ],
+              "value": 18.1875,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 2.46875
+            }
+          }
+        ],
+        "human_site": null,
+        "stock_snapshot": [
+          "BUILD_ROAD",
+          43
+        ],
+        "candidate_snapshot": [
+          "BUILD_ROAD",
+          43
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_ROAD",
+          43
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      }
+    ]
+  },
+  "holdout": {
+    "counts": {
+      "paid_human_roads": 150,
+      "claimed_award": 16,
+      "equal_road_choices": 13,
+      "human_uniquely_best": 6,
+      "human_tied_best": 2,
+      "stock_matches_human": 1,
+      "candidate_matches_human": 1,
+      "completed_funding_matches_human": 1
+    },
+    "roots": [
+      {
+        "game": "s1-league2-game2",
+        "index": 94,
+        "turn": 28,
+        "seat": 2,
+        "known_points": 3,
+        "length": 5,
+        "edges": [
+          37,
+          38,
+          67
+        ],
+        "human_edge": 67,
+        "highest_priced": [
+          67
+        ],
+        "prices": [
+          {
+            "edge": 37,
+            "option": null
+          },
+          {
+            "edge": 38,
+            "option": null
+          },
+          {
+            "edge": 67,
+            "option": {
+              "site": 50,
+              "path": [
+                67
+              ],
+              "value": 19.1875,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.0625
+            }
+          }
+        ],
+        "human_site": 50,
+        "stock_snapshot": [
+          "BUILD_SETTLEMENT",
+          51
+        ],
+        "candidate_snapshot": [
+          "BUILD_SETTLEMENT",
+          51
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_SETTLEMENT",
+          51
+        ],
+        "later_settlements": [
+          [
+            40,
+            50
+          ]
+        ],
+        "named_site_seen": true
+      },
+      {
+        "game": "s1-league2-game2",
+        "index": 117,
+        "turn": 34,
+        "seat": 0,
+        "known_points": 4,
+        "length": 6,
+        "edges": [
+          28,
+          41,
+          45,
+          53
+        ],
+        "human_edge": 45,
+        "highest_priced": [
+          45
+        ],
+        "prices": [
+          {
+            "edge": 28,
+            "option": {
+              "site": 22,
+              "path": [
+                28
+              ],
+              "value": 19.0625,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.8125
+            }
+          },
+          {
+            "edge": 41,
+            "option": null
+          },
+          {
+            "edge": 45,
+            "option": {
+              "site": 35,
+              "path": [
+                45
+              ],
+              "value": 19.15625,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.8125
+            }
+          },
+          {
+            "edge": 53,
+            "option": null
+          }
+        ],
+        "human_site": 35,
+        "stock_snapshot": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "candidate_snapshot": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "completed_funding_snapshot": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "later_settlements": [
+          [
+            42,
+            22
+          ]
+        ],
+        "named_site_seen": false
+      },
+      {
+        "game": "s1-league2-game2",
+        "index": 160,
+        "turn": 45,
+        "seat": 3,
+        "known_points": 4,
+        "length": 7,
+        "edges": [
+          46,
+          53,
+          54
+        ],
+        "human_edge": 54,
+        "highest_priced": [
+          46,
+          53,
+          54
+        ],
+        "prices": [
+          {
+            "edge": 46,
+            "option": null
+          },
+          {
+            "edge": 53,
+            "option": null
+          },
+          {
+            "edge": 54,
+            "option": null
+          }
+        ],
+        "human_site": null,
+        "stock_snapshot": [
+          "BUILD_ROAD",
+          46
+        ],
+        "candidate_snapshot": [
+          "BUILD_ROAD",
+          46
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_ROAD",
+          46
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      },
+      {
+        "game": "s1-league2-game2",
+        "index": 178,
+        "turn": 50,
+        "seat": 0,
+        "known_points": 5,
+        "length": 8,
+        "edges": [
+          27,
+          37,
+          46
+        ],
+        "human_edge": 37,
+        "highest_priced": [
+          27
+        ],
+        "prices": [
+          {
+            "edge": 27,
+            "option": {
+              "site": 11,
+              "path": [
+                27,
+                12
+              ],
+              "value": 22.125,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 0.0
+            }
+          },
+          {
+            "edge": 37,
+            "option": null
+          },
+          {
+            "edge": 46,
+            "option": null
+          }
+        ],
+        "human_site": null,
+        "stock_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "candidate_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "completed_funding_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      },
+      {
+        "game": "s1-league3-game3",
+        "index": 315,
+        "turn": 89,
+        "seat": 3,
+        "known_points": 8,
+        "length": 9,
+        "edges": [
+          6,
+          16,
+          23
+        ],
+        "human_edge": 6,
+        "highest_priced": [
+          6
+        ],
+        "prices": [
+          {
+            "edge": 6,
+            "option": {
+              "site": 11,
+              "path": [
+                6,
+                15,
+                11
+              ],
+              "value": 14.5625,
+              "funded_by_five": 0.90625,
+              "mean_own_turns_capped": 3.78125
+            }
+          },
+          {
+            "edge": 16,
+            "option": null
+          },
+          {
+            "edge": 23,
+            "option": null
+          }
+        ],
+        "human_site": 11,
+        "stock_snapshot": [
+          "BUILD_ROAD",
+          16
+        ],
+        "candidate_snapshot": [
+          "BUILD_ROAD",
+          16
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_ROAD",
+          16
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      },
+      {
+        "game": "s2-league1-game1",
+        "index": 134,
+        "turn": 40,
+        "seat": 2,
+        "known_points": 3,
+        "length": 5,
+        "edges": [
+          53,
+          54,
+          62,
+          63
+        ],
+        "human_edge": 63,
+        "highest_priced": [
+          63
+        ],
+        "prices": [
+          {
+            "edge": 53,
+            "option": null
+          },
+          {
+            "edge": 54,
+            "option": {
+              "site": 39,
+              "path": [
+                54,
+                55,
+                50
+              ],
+              "value": 11.3125,
+              "funded_by_five": 0.5,
+              "mean_own_turns_capped": 5.3125
+            }
+          },
+          {
+            "edge": 62,
+            "option": {
+              "site": 39,
+              "path": [
+                62,
+                55,
+                50
+              ],
+              "value": 11.3125,
+              "funded_by_five": 0.5,
+              "mean_own_turns_capped": 5.3125
+            }
+          },
+          {
+            "edge": 63,
+            "option": {
+              "site": 48,
+              "path": [
+                63
+              ],
+              "value": 16.3125,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 2.5625
+            }
+          }
+        ],
+        "human_site": 48,
+        "stock_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "candidate_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "completed_funding_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "later_settlements": [
+          [
+            60,
+            47
+          ]
+        ],
+        "named_site_seen": false
+      },
+      {
+        "game": "s2-league1-game1",
+        "index": 252,
+        "turn": 71,
+        "seat": 1,
+        "known_points": 7,
+        "length": 7,
+        "edges": [
+          1,
+          8,
+          10,
+          21
+        ],
+        "human_edge": 10,
+        "highest_priced": [
+          10
+        ],
+        "prices": [
+          {
+            "edge": 1,
+            "option": null
+          },
+          {
+            "edge": 8,
+            "option": {
+              "site": 7,
+              "path": [
+                8,
+                7
+              ],
+              "value": 19.75,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.71875
+            }
+          },
+          {
+            "edge": 10,
+            "option": {
+              "site": 6,
+              "path": [
+                10
+              ],
+              "value": 21.3125,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.03125
+            }
+          },
+          {
+            "edge": 21,
+            "option": null
+          }
+        ],
+        "human_site": 6,
+        "stock_snapshot": [
+          "BUILD_SETTLEMENT",
+          0
+        ],
+        "candidate_snapshot": [
+          "BUILD_SETTLEMENT",
+          0
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_SETTLEMENT",
+          0
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      },
+      {
+        "game": "s2-league3-game1",
+        "index": 146,
+        "turn": 41,
+        "seat": 3,
+        "known_points": 5,
+        "length": 5,
+        "edges": [
+          36,
+          37,
+          39,
+          44,
+          67,
+          71
+        ],
+        "human_edge": 44,
+        "highest_priced": [
+          71
+        ],
+        "prices": [
+          {
+            "edge": 36,
+            "option": null
+          },
+          {
+            "edge": 37,
+            "option": null
+          },
+          {
+            "edge": 39,
+            "option": null
+          },
+          {
+            "edge": 44,
+            "option": null
+          },
+          {
+            "edge": 67,
+            "option": {
+              "site": 48,
+              "path": [
+                67,
+                68,
+                63
+              ],
+              "value": 18.375,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 2.09375
+            }
+          },
+          {
+            "edge": 71,
+            "option": {
+              "site": 52,
+              "path": [
+                71,
+                70
+              ],
+              "value": 19.1875,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.71875
+            }
+          }
+        ],
+        "human_site": null,
+        "stock_snapshot": [
+          "PLAY_KNIGHT_CARD",
+          null
+        ],
+        "candidate_snapshot": [
+          "PLAY_KNIGHT_CARD",
+          null
+        ],
+        "completed_funding_snapshot": [
+          "PLAY_KNIGHT_CARD",
+          null
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      },
+      {
+        "game": "s2-league3-game5",
+        "index": 130,
+        "turn": 35,
+        "seat": 1,
+        "known_points": 2,
+        "length": 6,
+        "edges": [
+          6,
+          15,
+          43,
+          48
+        ],
+        "human_edge": 48,
+        "highest_priced": [
+          6
+        ],
+        "prices": [
+          {
+            "edge": 6,
+            "option": {
+              "site": 6,
+              "path": [
+                6
+              ],
+              "value": 12.40625,
+              "funded_by_five": 0.96875,
+              "mean_own_turns_capped": 3.0
+            }
+          },
+          {
+            "edge": 15,
+            "option": {
+              "site": 10,
+              "path": [
+                15
+              ],
+              "value": 10.46875,
+              "funded_by_five": 0.96875,
+              "mean_own_turns_capped": 3.0
+            }
+          },
+          {
+            "edge": 43,
+            "option": null
+          },
+          {
+            "edge": 48,
+            "option": {
+              "site": 37,
+              "path": [
+                48
+              ],
+              "value": 11.71875,
+              "funded_by_five": 0.96875,
+              "mean_own_turns_capped": 3.0
+            }
+          }
+        ],
+        "human_site": 37,
+        "stock_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "candidate_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "completed_funding_snapshot": [
+          "PLAY_MONOPOLY",
+          null
+        ],
+        "later_settlements": [
+          [
+            39,
+            37
+          ],
+          [
+            51,
+            7
+          ]
+        ],
+        "named_site_seen": true
+      },
+      {
+        "game": "s2-league3-game5",
+        "index": 156,
+        "turn": 41,
+        "seat": 3,
+        "known_points": 6,
+        "length": 7,
+        "edges": [
+          54,
+          58,
+          64
+        ],
+        "human_edge": 58,
+        "highest_priced": [
+          58
+        ],
+        "prices": [
+          {
+            "edge": 54,
+            "option": {
+              "site": 47,
+              "path": [
+                54,
+                62
+              ],
+              "value": 13.59375,
+              "funded_by_five": 0.78125,
+              "mean_own_turns_capped": 4.40625
+            }
+          },
+          {
+            "edge": 58,
+            "option": {
+              "site": 44,
+              "path": [
+                58
+              ],
+              "value": 15.78125,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 3.0625
+            }
+          },
+          {
+            "edge": 64,
+            "option": {
+              "site": 47,
+              "path": [
+                64,
+                63
+              ],
+              "value": 13.59375,
+              "funded_by_five": 0.78125,
+              "mean_own_turns_capped": 4.40625
+            }
+          }
+        ],
+        "human_site": 44,
+        "stock_snapshot": [
+          "BUILD_ROAD",
+          58
+        ],
+        "candidate_snapshot": [
+          "BUILD_ROAD",
+          58
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_ROAD",
+          58
+        ],
+        "later_settlements": [
+          [
+            45,
+            44
+          ]
+        ],
+        "named_site_seen": true
+      },
+      {
+        "game": "s2-leagueM-game2",
+        "index": 259,
+        "turn": 73,
+        "seat": 3,
+        "known_points": 8,
+        "length": 5,
+        "edges": [
+          23,
+          36
+        ],
+        "human_edge": 36,
+        "highest_priced": [
+          23
+        ],
+        "prices": [
+          {
+            "edge": 23,
+            "option": {
+              "site": 4,
+              "path": [
+                23,
+                16,
+                3
+              ],
+              "value": 19.125,
+              "funded_by_five": 1.0,
+              "mean_own_turns_capped": 1.875
+            }
+          },
+          {
+            "edge": 36,
+            "option": null
+          }
+        ],
+        "human_site": null,
+        "stock_snapshot": [
+          "BUILD_ROAD",
+          23
+        ],
+        "candidate_snapshot": [
+          "BUILD_ROAD",
+          23
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_ROAD",
+          23
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "index": 81,
+        "turn": 24,
+        "seat": 2,
+        "known_points": 2,
+        "length": 5,
+        "edges": [
+          52,
+          62,
+          68
+        ],
+        "human_edge": 62,
+        "highest_priced": [
+          68
+        ],
+        "prices": [
+          {
+            "edge": 52,
+            "option": null
+          },
+          {
+            "edge": 62,
+            "option": null
+          },
+          {
+            "edge": 68,
+            "option": {
+              "site": 51,
+              "path": [
+                68
+              ],
+              "value": 13.34375,
+              "funded_by_five": 0.8125,
+              "mean_own_turns_capped": 4.0625
+            }
+          }
+        ],
+        "human_site": null,
+        "stock_snapshot": [
+          "BUILD_ROAD",
+          58
+        ],
+        "candidate_snapshot": [
+          "BUILD_ROAD",
+          58
+        ],
+        "completed_funding_snapshot": [
+          "BUILD_ROAD",
+          58
+        ],
+        "later_settlements": [
+          [
+            44,
+            48
+          ]
+        ],
+        "named_site_seen": false
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "index": 234,
+        "turn": 66,
+        "seat": 0,
+        "known_points": 6,
+        "length": 8,
+        "edges": [
+          8,
+          9,
+          50,
+          55
+        ],
+        "human_edge": 9,
+        "highest_priced": [
+          8,
+          9,
+          50,
+          55
+        ],
+        "prices": [
+          {
+            "edge": 8,
+            "option": null
+          },
+          {
+            "edge": 9,
+            "option": null
+          },
+          {
+            "edge": 50,
+            "option": null
+          },
+          {
+            "edge": 55,
+            "option": null
+          }
+        ],
+        "human_site": null,
+        "stock_snapshot": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "candidate_snapshot": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "completed_funding_snapshot": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "later_settlements": [],
+        "named_site_seen": false
+      }
+    ]
+  }
+}

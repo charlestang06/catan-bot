@@ -1,0 +1,323 @@
+{
+  "baseline": "262e7104",
+  "gameplay_digest": "f33392ee817d4ad89e360e67877f490e082f9f236aedaceae1a1661137543a71",
+  "source_sha256": {
+    "policy.py": "830541b968ad33fcde9bf1838944cda52a1a8707414d7823cd1f6dd8514fae3d",
+    "destination_followthrough.py": "9e4255a50fa1d19ca740e6ac0cfcaa134bd6193d34dd1abad87b049290143107",
+    "study.py": "81841446beadf56c033c4da59a2686caec9bfdfeafd8c76666a54d71d701baf8"
+  },
+  "board": 811303033,
+  "seat": 0,
+  "trace": "12eb2cba7111d55b98ec4871ad89ac84da46293cdf1586e8b5ba11be19058479",
+  "winner": 0,
+  "turn": 86,
+  "key_menus": [
+    {
+      "turn": 46,
+      "version": 193,
+      "points": 4,
+      "rival_max": 4,
+      "hand": [
+        1,
+        1,
+        0,
+        0,
+        2
+      ],
+      "target_before": 40,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": false,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": false,
+      "funding_commitment": {
+        "kind": "BUILD_ROAD",
+        "target": 23
+      },
+      "destination_received": null,
+      "native_action": {
+        "kind": "BUILD_ROAD",
+        "target": 60
+      }
+    },
+    {
+      "turn": 46,
+      "version": 194,
+      "points": 6,
+      "rival_max": 4,
+      "hand": [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      "target_before": 48,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": false,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": false,
+      "funding_commitment": null,
+      "destination_received": {
+        "kind": "END_TURN",
+        "target": null
+      },
+      "native_action": {
+        "kind": "END_TURN",
+        "target": null
+      }
+    },
+    {
+      "turn": 58,
+      "version": 237,
+      "points": 6,
+      "rival_max": 5,
+      "hand": [
+        2,
+        4,
+        1,
+        1,
+        3
+      ],
+      "target_before": 48,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": true,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": false,
+      "funding_commitment": {
+        "kind": "MARITIME_TRADE",
+        "target": null,
+        "give": [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "destination_received": null,
+      "native_action": {
+        "kind": "MARITIME_TRADE",
+        "target": null,
+        "give": [
+          0,
+          4,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "turn": 58,
+      "version": 238,
+      "points": 6,
+      "rival_max": 5,
+      "hand": [
+        2,
+        0,
+        1,
+        2,
+        3
+      ],
+      "target_before": 48,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": false,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": false,
+      "funding_commitment": null,
+      "destination_received": {
+        "kind": "BUILD_CITY",
+        "target": 19
+      },
+      "native_action": {
+        "kind": "BUILD_CITY",
+        "target": 19
+      }
+    },
+    {
+      "turn": 58,
+      "version": 239,
+      "points": 7,
+      "rival_max": 5,
+      "hand": [
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "target_before": 48,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": false,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": true,
+      "funding_commitment": null,
+      "destination_received": {
+        "kind": "END_TURN",
+        "target": null
+      },
+      "native_action": {
+        "kind": "END_TURN",
+        "target": null
+      }
+    },
+    {
+      "turn": 62,
+      "version": 260,
+      "points": 7,
+      "rival_max": 6,
+      "hand": [
+        4,
+        2,
+        3,
+        1,
+        0
+      ],
+      "target_before": 48,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": true,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": true,
+      "funding_commitment": null,
+      "destination_received": {
+        "kind": "BUILD_SETTLEMENT",
+        "target": 52
+      },
+      "native_action": {
+        "kind": "BUILD_SETTLEMENT",
+        "target": 52
+      }
+    },
+    {
+      "turn": 62,
+      "version": 261,
+      "points": 8,
+      "rival_max": 6,
+      "hand": [
+        3,
+        1,
+        2,
+        0,
+        0
+      ],
+      "target_before": 48,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": true,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": true,
+      "funding_commitment": null,
+      "destination_received": {
+        "kind": "BUILD_ROAD",
+        "target": 59
+      },
+      "native_action": {
+        "kind": "BUILD_ROAD",
+        "target": 59
+      }
+    },
+    {
+      "turn": 86,
+      "version": 380,
+      "points": 9,
+      "rival_max": 7,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        0
+      ],
+      "target_before": 48,
+      "target_after": 48,
+      "remaining_edges": [
+        65
+      ],
+      "road_65_legal": true,
+      "site_48_legal": false,
+      "site_48_connected": false,
+      "near_finish": true,
+      "funding_commitment": null,
+      "destination_received": null,
+      "native_action": {
+        "kind": "BUILD_SETTLEMENT",
+        "target": 50
+      }
+    }
+  ],
+  "post_award_legal_road_65_versions": [
+    237,
+    260,
+    261,
+    280,
+    298,
+    337,
+    377,
+    378,
+    379,
+    380
+  ],
+  "post_award_legal_site_48_versions": [],
+  "available_two_purchase_line": {
+    "version": 237,
+    "fundable_sequence": [
+      [
+        "BUILD_ROAD",
+        65
+      ],
+      [
+        "BUILD_SETTLEMENT",
+        48
+      ]
+    ],
+    "points_after": 7,
+    "hand_after": [
+      0,
+      2,
+      0,
+      0,
+      3
+    ]
+  }
+}
