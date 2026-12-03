@@ -43,3 +43,9 @@ To refit or regenerate the historical experiments, use the [conditional trade fi
 The separate [championship spending forecast](tournament-spending/README.md) fits directly to the committed public event archive, with 70 development boards and 35 evaluation boards.
 
 The [isolated price and partner comparison](price-ablation/REPRODUCE.md) uses a separate block of 32 boards. Its verifier re-scores both candidates on the same saved actor observation at the first different offer and can replay a complete matched pair.
+
+## Verification on a clean export
+
+All 11 scorer tests passed using only committed files and the frozen environment. The corpus verifier joined all 2,962 observations and labels, and the primary gameplay verifier reproduced all summaries and 24 rerun games. The separate ranking verifier checked all 128 evaluation assignments. Refitting the championship spending model regenerated the committed parameters and summary byte for byte.
+
+The broader project suite on the locked packages reported 2,146 passed, two skipped and seven failures in an isolated temporary environment. The engine-identity test requires a virtual environment named `.venv` and passed in the project environment. The remaining six failures also reproduced in a clean checkout of the pre-study revision `3d66139e` using its own locked `.venv`. One native-opponent test pins the older upstream player-file hash, and five public-fact replay tests expect the older Catanatron revision. The experiment runner independently verifies the corrected engine revision and its frozen opponent policies.
