@@ -46,6 +46,8 @@ When all three opponents also used learned pricing, learned v7 won 92 of 384 ass
 
 On 32 new v8 assignments with those two opponent fields, the learned player won 13 and protected pricing won 11. It gained eight games and lost six. Partners accepted 77 of its 164 extra proposals. All 545 pricing decisions on the learned player's trajectories matched the upstream prices, and separate tests verified that v8 withheld an otherwise viable offer when it could win with Road Building. The small v8 sample is a compatibility check. [All 64 games and scorecard](pricing/README.md)
 
+On 256 further boards, learned v8 won 88 games (34.38%) and default v8 won 82 (32.03%). Learned pricing gained 33 wins and lost 27. The paired difference of +2.34 percentage points had a 95% interval of −3.52 to +8.20. The result leaves the size and direction of the pricing advantage on v8 uncertain. [Direct v8 comparison and game records](../v8-pricing-at-scale/README.md)
+
 ## When to make a second offer
 
 **The standard dispatcher keeps one lookup per turn.** On 256 fresh independent boards the released v7 won 112 games. Reconsidering only after a pass and an economic move also won 112 (18 gained, 18 lost). Immediately retrying a different partner after a refusal won 102. The full second-window rule won 106. The earlier 256-board result had favored the full rule by twelve wins. Across both samples it won 226/512 versus 220/512, a paired gain of +1.17 percentage points with a 95% interval of −2.34 to +4.69. These results leave the alternative timings available for experiments. [Four-arm comparison, uncertainty and replication](trade/RESULT.md)

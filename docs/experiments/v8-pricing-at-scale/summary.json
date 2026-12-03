@@ -1,0 +1,82 @@
+{
+  "games": 512,
+  "journal_sha256": "cb4059dd1268da273ceead7db6d725cf844a204b32d92a8979d5dad1783a3154",
+  "freeze_sha256": "0419522b8c19f33ea23ae31e3c13971e252c6cc5515d8b0321f49757b0b2d8ea",
+  "fields": {
+    "all": {
+      "boards": 256,
+      "protected": {
+        "wins": 82,
+        "sent": 659,
+        "accepted": 469,
+        "fallback_sent": 0,
+        "fallback_accepted": 0
+      },
+      "learned": {
+        "wins": 88,
+        "sent": 1897,
+        "accepted": 1099,
+        "fallback_sent": 1246,
+        "fallback_accepted": 654
+      },
+      "gained": 33,
+      "lost": 27,
+      "delta_pp": 2.34375,
+      "ci95_pp": [
+        -3.515625,
+        8.203125
+      ],
+      "changed_traces": 251
+    },
+    "peer": {
+      "boards": 128,
+      "protected": {
+        "wins": 35,
+        "sent": 325,
+        "accepted": 230,
+        "fallback_sent": 0,
+        "fallback_accepted": 0
+      },
+      "learned": {
+        "wins": 37,
+        "sent": 943,
+        "accepted": 533,
+        "fallback_sent": 626,
+        "fallback_accepted": 322
+      },
+      "gained": 14,
+      "lost": 12,
+      "delta_pp": 1.5625,
+      "ci95_pp": [
+        -6.25,
+        9.375
+      ],
+      "changed_traces": 126
+    },
+    "mixed": {
+      "boards": 128,
+      "protected": {
+        "wins": 47,
+        "sent": 334,
+        "accepted": 239,
+        "fallback_sent": 0,
+        "fallback_accepted": 0
+      },
+      "learned": {
+        "wins": 51,
+        "sent": 954,
+        "accepted": 566,
+        "fallback_sent": 620,
+        "fallback_accepted": 332
+      },
+      "gained": 19,
+      "lost": 15,
+      "delta_pp": 3.125,
+      "ci95_pp": [
+        -5.46875,
+        11.71875
+      ],
+      "changed_traces": 125
+    }
+  }
+}

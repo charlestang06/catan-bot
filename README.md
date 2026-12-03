@@ -50,7 +50,7 @@ The planner can offer one or two cards for a resource that funds a city or
 settlement. It withholds the offer when it can already win that turn.
 To enable learned pricing for offers that fund roads or development cards, run
 `uv run colonist-rl simulate --candidate planner --planner-pricing learned --games 4`.
-[Planner trading and matched results](docs/trades.md#priced-planner-offers)
+[Planner trading](docs/trades.md#priced-planner-offers) · [Performance on 256 fresh boards](docs/experiments/v8-pricing-at-scale/README.md)
 
 The `train` CLI is available experimental PPO infrastructure; sustained PPO is
 deferred in the research roadmap. It uses a small graph encoder and GRU with
