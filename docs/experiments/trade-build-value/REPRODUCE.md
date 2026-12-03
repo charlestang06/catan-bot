@@ -43,3 +43,7 @@ To regenerate the summary figure, use base R, `jq` and Poppler's `pdftoppm` from
 ```sh
 (cd "$study" && Rscript --vanilla plot_results.R)
 ```
+
+## Clean export verification
+
+A fresh Git export of `f14e0aa7` passed all five project gameplay tests selected by the gameplay marker and all 15 focused forecast, candidate and comparison tests. The ordinary policy entry points reproduced all four smoke trajectories. Re-running the two human splits, affordability checks, recipient analysis and secondary comparisons regenerated ten saved artifacts byte for byte. Using only the export and its thawed v5 archive, the independent confirmation verifier recomputed 29,464 fallback forecasts, 1,561 first differences and 17 archived menus, as well as the complete paired win results. The [confirmation receipt](verification/confirmation-verification.json) also records separate end-to-end reruns on the two prescribed confirmation seats.
