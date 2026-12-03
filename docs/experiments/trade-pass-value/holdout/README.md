@@ -1,5 +1,15 @@
 # Independent send/pass positions
 
+Across all 64 held-out boards, 96 sampled positions represented 375 learned fallback opportunities. The fitted gate withheld three sampled trades, representing 15/375 opportunities (4%). Two recipients would have declined. The third would have accepted, but won both future games even if the proposer passed. The terminal winner was identical after sending and passing on all six futures at these three positions. Resampling the same three zero-effect positions necessarily gives a zero-width empirical interval; this small sample cannot bound the population effect of the veto tightly. [Predictions by position](predictions.jsonl.gz) · [Paired terminal results](summary.json)
+
+| Focal outcome, weighted by learned opportunities | Estimated win difference | 95% whole-board interval |
+| --- | ---: | ---: |
+| Fitted gate vs. always sending | 0.00 pp | 0.00 to 0.00 on the sampled positions |
+| Fitted gate vs. always passing | +3.33 pp | −1.50 to +8.79 |
+| Fitted gate vs. withholding randomly at the same rate | +0.13 pp | −0.06 to +0.50 |
+
+The estimates of individual offer effects had larger mean squared error than using the development mean for every proposal, for both focal and recipient wins. Requiring a positive estimated recipient effect prevented many extra vetoes: at 46 sampled positions (182 weighted opportunities), the model predicted a negative effect for the focal player and the recipient. The actual weighted result of sending at those positions was +7.97 points for the proposer. This explains the joint rule's +3.87-point advantage over vetoing on the focal estimate alone in this secondary analysis. [Component results and board intervals](component-results.json)
+
 This panel evaluates the effect predicted for one trade. The 64 boards start at seed 199108000 and share no layouts with training or either full-game panel. Each assigned seat follows the learned policy through an entire game. We count every guarded fallback opportunity and sample up to two of them per game, one from each group where learned and championship pricing agree or disagree. The chosen position is fixed before either alternative is resolved. Each selected position represents the number of opportunities in its group. [Registered boards and seats](boards.json) · [Sampling and weights](../model/collect.py)
 
 At each position the send branch issues the proposed offer and the pass branch consumes the trading opportunity. The intended counterparty actually responds. Both branches then use the same learned policy to the end. We play two shared future chance tapes per position. Sampling complete physical boards for each uncertainty draw retains the dependence between two positions on the same original path and between multiple tapes of the same decision. The estimand is the effect at a representative eligible offer under the learned policy. The [full-game results](../RESULT.md) measure the effect of repeatedly applying the gate at deployment.

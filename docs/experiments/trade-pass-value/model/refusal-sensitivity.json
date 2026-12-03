@@ -1,0 +1,125 @@
+{
+  "scope": "Post hoc development sensitivity. Assign all refused paired futures zero own and recipient win difference and repeat the fixed regression. All recorded terminal game results and the prespecified candidate retain their original values.",
+  "original_fit_sha256": "1867f55cbe3968aa4c3b0fd31a24e23a656263e11f1919c48fe26c9393faecba",
+  "development_archive_sha256": "aa86641892da854aa4bd357e56bd0e605e859e91bd76a50c364da180ac9e4ea0",
+  "targets": [
+    "focal",
+    "recipient"
+  ],
+  "refused_pairs": 300,
+  "refused_roots": 75,
+  "different_winner_tapes": [
+    {
+      "board": 199103008,
+      "turn": 6,
+      "stratum": "agree",
+      "weight": 3,
+      "tape": 10223723367679208052,
+      "send_winner": 0,
+      "pass_winner": 1,
+      "original_send_minus_pass_targets": [
+        1,
+        0
+      ]
+    },
+    {
+      "board": 199103024,
+      "turn": 6,
+      "stratum": "agree",
+      "weight": 3,
+      "tape": 9470260476458501408,
+      "send_winner": 0,
+      "pass_winner": 2,
+      "original_send_minus_pass_targets": [
+        1,
+        -1
+      ]
+    }
+  ],
+  "number_of_nonzero_refusal_labels_per_target": [
+    2,
+    1
+  ],
+  "original_intercepts": [
+    -0.00048828125,
+    -0.01806640625
+  ],
+  "sensitivity_intercepts": [
+    -0.00341796875,
+    -0.0166015625
+  ],
+  "change_in_standardized_slopes": {
+    "focal_public_points_fraction": [
+      0.0014547352217364595,
+      -0.0007195921395288084
+    ],
+    "recipient_lead_over_other_players": [
+      -0.000629085886726272,
+      0.00026189425321520004
+    ],
+    "focal_newly_funds_development_recipe": [
+      0.0016575169262995435,
+      -0.0007436044537102587
+    ],
+    "focal_new_road_site_readiness": [
+      -0.0017475802283836673,
+      0.0012091458231662147
+    ],
+    "focal_point_recipe_progress_change": [
+      0.0018545775290959472,
+      -0.00034352276319462704
+    ],
+    "recipient_can_pay_sample_share": [
+      -0.0007280725859910991,
+      0.00039267841920251866
+    ],
+    "recipient_immediate_build_points_change": [
+      -0.0006382765275016874,
+      0.00032203019635346653
+    ],
+    "recipient_development_recipe_change": [
+      0.0006902866055843878,
+      -0.0003683049351720256
+    ],
+    "recipient_point_recipe_progress_change": [
+      -1.742088267947181e-05,
+      4.714791958049594e-05
+    ]
+  },
+  "full_fit": {
+    "base_pass_roots": 6,
+    "zero_refusal_pass_roots": 7,
+    "base_pass_opportunities": 27,
+    "zero_refusal_pass_opportunities": 32,
+    "pass_to_send_root_count": 0,
+    "send_to_pass_root_count": 1,
+    "pass_to_send_weighted_opportunities": 0,
+    "send_to_pass_weighted_opportunities": 5,
+    "mean_weighted_prediction_change": [
+      -0.002929687500000002,
+      0.0014648437500000024
+    ],
+    "max_absolute_prediction_change_at_a_root": [
+      0.01537417950368123,
+      0.007970703527972765
+    ]
+  },
+  "six_fold": {
+    "base_pass_roots": 10,
+    "zero_refusal_pass_roots": 13,
+    "base_pass_opportunities": 37,
+    "zero_refusal_pass_opportunities": 52,
+    "pass_to_send_root_count": 1,
+    "send_to_pass_root_count": 4,
+    "pass_to_send_weighted_opportunities": 4,
+    "send_to_pass_weighted_opportunities": 19,
+    "mean_weighted_prediction_change": [
+      -0.0030126149463448213,
+      0.0013429700022993024
+    ],
+    "max_absolute_prediction_change_at_a_root": [
+      0.02025565831653868,
+      0.010564231094951946
+    ]
+  }
+}

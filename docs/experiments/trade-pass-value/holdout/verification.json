@@ -1,0 +1,345 @@
+{
+  "boards": 64,
+  "common_roll_checks": 7217,
+  "coverage": {
+    "agree": {
+      "accepted_roots": 32,
+      "boards_with_roots": 64,
+      "proposer_pass_only_tapes": 2,
+      "proposer_send_only_tapes": 7,
+      "recipient_pass_only_tapes": 5,
+      "recipient_send_only_tapes": 1,
+      "roots": 64,
+      "veto_roots": 2,
+      "weighted_opportunities": 322,
+      "weighted_veto_opportunities": 13
+    },
+    "all": {
+      "accepted_roots": 52,
+      "boards_with_opportunities": 64,
+      "boards_with_roots": 64,
+      "proposer_pass_only_tapes": 5,
+      "proposer_send_only_tapes": 13,
+      "recipient_pass_only_tapes": 11,
+      "recipient_send_only_tapes": 5,
+      "roots": 96,
+      "veto_roots": 3,
+      "weighted_opportunities": 375,
+      "weighted_veto_opportunities": 15
+    },
+    "all_v5": {
+      "accepted_roots": 28,
+      "boards": 32,
+      "boards_with_roots": 32,
+      "proposer_pass_only_tapes": 5,
+      "proposer_send_only_tapes": 7,
+      "recipient_pass_only_tapes": 3,
+      "recipient_send_only_tapes": 3,
+      "roots": 54,
+      "veto_roots": 2,
+      "weighted_opportunities": 198,
+      "weighted_veto_opportunities": 7
+    },
+    "disagree": {
+      "accepted_roots": 20,
+      "boards_with_roots": 32,
+      "proposer_pass_only_tapes": 3,
+      "proposer_send_only_tapes": 6,
+      "recipient_pass_only_tapes": 6,
+      "recipient_send_only_tapes": 4,
+      "roots": 32,
+      "veto_roots": 1,
+      "weighted_opportunities": 53,
+      "weighted_veto_opportunities": 2
+    },
+    "mixed": {
+      "accepted_roots": 24,
+      "boards": 32,
+      "boards_with_roots": 32,
+      "proposer_pass_only_tapes": 0,
+      "proposer_send_only_tapes": 6,
+      "recipient_pass_only_tapes": 8,
+      "recipient_send_only_tapes": 2,
+      "roots": 42,
+      "veto_roots": 1,
+      "weighted_opportunities": 177,
+      "weighted_veto_opportunities": 8
+    },
+    "seat_1": {
+      "accepted_roots": 18,
+      "boards": 16,
+      "boards_with_roots": 16,
+      "proposer_pass_only_tapes": 3,
+      "proposer_send_only_tapes": 4,
+      "recipient_pass_only_tapes": 1,
+      "recipient_send_only_tapes": 3,
+      "roots": 29,
+      "veto_roots": 2,
+      "weighted_opportunities": 91,
+      "weighted_veto_opportunities": 7
+    },
+    "seat_2": {
+      "accepted_roots": 13,
+      "boards": 16,
+      "boards_with_roots": 16,
+      "proposer_pass_only_tapes": 0,
+      "proposer_send_only_tapes": 3,
+      "recipient_pass_only_tapes": 5,
+      "recipient_send_only_tapes": 2,
+      "roots": 20,
+      "veto_roots": 0,
+      "weighted_opportunities": 91,
+      "weighted_veto_opportunities": 0
+    },
+    "seat_3": {
+      "accepted_roots": 10,
+      "boards": 16,
+      "boards_with_roots": 16,
+      "proposer_pass_only_tapes": 2,
+      "proposer_send_only_tapes": 3,
+      "recipient_pass_only_tapes": 2,
+      "recipient_send_only_tapes": 0,
+      "roots": 25,
+      "veto_roots": 0,
+      "weighted_opportunities": 107,
+      "weighted_veto_opportunities": 0
+    },
+    "seat_4": {
+      "accepted_roots": 11,
+      "boards": 16,
+      "boards_with_roots": 16,
+      "proposer_pass_only_tapes": 0,
+      "proposer_send_only_tapes": 3,
+      "recipient_pass_only_tapes": 3,
+      "recipient_send_only_tapes": 0,
+      "roots": 22,
+      "veto_roots": 1,
+      "weighted_opportunities": 86,
+      "weighted_veto_opportunities": 8
+    },
+    "send": {
+      "accepted_roots": 51,
+      "boards_with_roots": 63,
+      "proposer_pass_only_tapes": 5,
+      "proposer_send_only_tapes": 13,
+      "recipient_pass_only_tapes": 11,
+      "recipient_send_only_tapes": 5,
+      "roots": 93,
+      "veto_roots": 0,
+      "weighted_opportunities": 360,
+      "weighted_veto_opportunities": 0
+    },
+    "veto": {
+      "accepted_roots": 1,
+      "boards_with_roots": 3,
+      "proposer_pass_only_tapes": 0,
+      "proposer_send_only_tapes": 0,
+      "recipient_pass_only_tapes": 0,
+      "recipient_send_only_tapes": 0,
+      "roots": 3,
+      "veto_roots": 3,
+      "weighted_opportunities": 15,
+      "weighted_veto_opportunities": 15
+    }
+  },
+  "paired_contrasts": {
+    "proposer": {
+      "gate_minus_pass": {
+        "whole_board_ci95": [
+          -0.014970467783778498,
+          0.08791428571428554
+        ],
+        "win_rate_difference": 0.033333333333333326
+      },
+      "gate_minus_random": {
+        "whole_board_ci95": [
+          -0.0006056778729224138,
+          0.005036784887009134
+        ],
+        "win_rate_difference": 0.0013333333333332975
+      },
+      "gate_minus_send": {
+        "whole_board_ci95": [
+          0.0,
+          0.0
+        ],
+        "win_rate_difference": 0.0
+      },
+      "joint_rule_minus_proposer_sign_only": {
+        "whole_board_ci95": [
+          0.003989361702127658,
+          0.08289490728115623
+        ],
+        "win_rate_difference": 0.03866666666666663
+      },
+      "joint_rule_minus_recipient_sign_only": {
+        "whole_board_ci95": [
+          0.0,
+          0.0
+        ],
+        "win_rate_difference": 0.0
+      }
+    },
+    "recipient": {
+      "gate_minus_pass": {
+        "whole_board_ci95": [
+          -0.08602150537634409,
+          0.012821336760925388
+        ],
+        "win_rate_difference": -0.033333333333333326
+      },
+      "gate_minus_random": {
+        "whole_board_ci95": [
+          -0.0046981525592680335,
+          0.0005347935225546967
+        ],
+        "win_rate_difference": -0.0013333333333333253
+      },
+      "gate_minus_send": {
+        "whole_board_ci95": [
+          0.0,
+          0.0
+        ],
+        "win_rate_difference": 0.0
+      },
+      "joint_rule_minus_proposer_sign_only": {
+        "whole_board_ci95": [
+          -0.0758810612659698,
+          -0.005813616252090904
+        ],
+        "win_rate_difference": -0.03733333333333333
+      },
+      "joint_rule_minus_recipient_sign_only": {
+        "whole_board_ci95": [
+          0.0,
+          0.0
+        ],
+        "win_rate_difference": 0.0
+      }
+    }
+  },
+  "paired_futures": 192,
+  "refused_different_winner": 1,
+  "refused_futures": 88,
+  "sha256": {
+    "boards.json": "3f7a946f1eba03243a6cfcc0e2397c35c011ee1dc5d298569d0632b8245e9249",
+    "cases.jsonl.gz": "ed29bd71196730bacf2cf2c19eea5dcaa2e4b400b8b5cb814118b450b0946467",
+    "component-results.json": "a7d4f8cca595576ddd98e538030f54df564aa3410373c951935fa55aeb4925dd",
+    "components.py": "38174b235b08e9494b6d2fb0b9f883da1e0aa6ff45d0f83805b9ee14d2c8b9b1",
+    "inference-lock.json": "1bf3c4f3a15d84d458e370080d0cd826435b58dedf40aaf35406799b1c683e75",
+    "predictions.jsonl.gz": "22f008e11e6d09be97c5860b71c2736a5b718f34efe8736fb3db0988fe24445a",
+    "score.py": "4e7f9031c85d6124f861e545034fae7380f559aae45a67bbe26e222bd924c44a",
+    "summary.json": "f284cb78e9c98db8ef4a6a049a9e14eff2d185efb3ef9cf7f2b49dc39392d136",
+    "verify_holdout.py": "eab05f3502e546eddbcea145bff9c8e376e98966ace8b8b8fc930a1be72bfde8"
+  },
+  "sign_groups": {
+    "own_predicted_harm=False,recipient_predicted_gain=False": {
+      "roots": 39,
+      "weighted_opportunities": 139
+    },
+    "own_predicted_harm=False,recipient_predicted_gain=True": {
+      "roots": 8,
+      "weighted_opportunities": 39
+    },
+    "own_predicted_harm=True,recipient_predicted_gain=False": {
+      "roots": 46,
+      "weighted_opportunities": 182
+    },
+    "own_predicted_harm=True,recipient_predicted_gain=True": {
+      "roots": 3,
+      "weighted_opportunities": 15
+    }
+  },
+  "terminal_continuations": 384,
+  "weighted_veto_rate": 0.04,
+  "weighted_win_rates": {
+    "proposer": {
+      "always_pass": {
+        "whole_board_ci95": [
+          0.22153342240722745,
+          0.4148966307033931
+        ],
+        "win_rate": 0.31466666666666665
+      },
+      "always_send": {
+        "whole_board_ci95": [
+          0.25194780026175373,
+          0.4521608293075684
+        ],
+        "win_rate": 0.348
+      },
+      "gate": {
+        "whole_board_ci95": [
+          0.25194780026175373,
+          0.4521608293075684
+        ],
+        "win_rate": 0.348
+      },
+      "matched_random": {
+        "whole_board_ci95": [
+          0.2509337921897443,
+          0.4504024217313274
+        ],
+        "win_rate": 0.3466666666666667
+      },
+      "proposer_sign_only": {
+        "whole_board_ci95": [
+          0.21721174130883839,
+          0.41096100512648104
+        ],
+        "win_rate": 0.30933333333333335
+      },
+      "recipient_sign_only": {
+        "whole_board_ci95": [
+          0.25194780026175373,
+          0.4521608293075684
+        ],
+        "win_rate": 0.348
+      }
+    },
+    "recipient": {
+      "always_pass": {
+        "whole_board_ci95": [
+          0.17733239795918368,
+          0.33375634517766495
+        ],
+        "win_rate": 0.252
+      },
+      "always_send": {
+        "whole_board_ci95": [
+          0.14664676504138757,
+          0.29781566096965456
+        ],
+        "win_rate": 0.21866666666666668
+      },
+      "gate": {
+        "whole_board_ci95": [
+          0.14664676504138757,
+          0.29781566096965456
+        ],
+        "win_rate": 0.21866666666666668
+      },
+      "matched_random": {
+        "whole_board_ci95": [
+          0.14758187467819017,
+          0.2994296246256563
+        ],
+        "win_rate": 0.22
+      },
+      "proposer_sign_only": {
+        "whole_board_ci95": [
+          0.18273925549915396,
+          0.33509234828496043
+        ],
+        "win_rate": 0.256
+      },
+      "recipient_sign_only": {
+        "whole_board_ci95": [
+          0.14664676504138757,
+          0.29781566096965456
+        ],
+        "win_rate": 0.21866666666666668
+      }
+    }
+  }
+}

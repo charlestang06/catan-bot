@@ -1,0 +1,87 @@
+{
+  "development_boards": 96,
+  "roots": 152,
+  "pairs": 608,
+  "sum_inclusion_weights": 512,
+  "metadata_invariance_checks": 152,
+  "largest_independent_fit_error": 1.2088854223213374e-16,
+  "oof_single_decision_change_per_opportunity": {
+    "targets": [
+      "focal",
+      "recipient"
+    ],
+    "point": [
+      -0.00048828125,
+      0.00048828125
+    ],
+    "board_ci95": [
+      [
+        -0.0015789473684210526,
+        0.0
+      ],
+      [
+        0.0,
+        0.0015789473684210526
+      ]
+    ]
+  },
+  "sha256": {
+    "development.jsonl.gz": "aa86641892da854aa4bd357e56bd0e605e859e91bd76a50c364da180ac9e4ea0",
+    "boards.json": "ad9ea0c90cb23123fe856437f6c3f2b7a2ca7c394035d805ca937398cd9f6ffd",
+    "coefficients.json": "1867f55cbe3968aa4c3b0fd31a24e23a656263e11f1919c48fe26c9393faecba",
+    "development-results.json": "514e5b3b474a0be5c74c9cb468a67a0533c1db766befd9231b92cd60fc393f0c",
+    "verify_model.py": "ec7143420417c6674374e8fa4c6ca8223d39aac8b3d93a04259258644efa69f9"
+  },
+  "first_out_of_fold_pass": {
+    "board": 199103003,
+    "seat": 2,
+    "turn": 32,
+    "stratum": "agree",
+    "prefix_trace": "aa51ac049a0ad6a5398fe8b45a35e6265e8c8d3ea6f5d160e8df453011ea0921",
+    "public_hand": [
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "offer": {
+      "give": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "receive": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "recipient": 0
+    },
+    "accepted": true,
+    "send_winners": [
+      1,
+      1,
+      3,
+      3
+    ],
+    "pass_winners": [
+      1,
+      1,
+      3,
+      1
+    ],
+    "estimated_send_minus_pass": [
+      -0.00022004100031227302,
+      0.01885590397347195
+    ],
+    "realized_send_minus_pass": [
+      0.0,
+      0.0
+    ]
+  }
+}

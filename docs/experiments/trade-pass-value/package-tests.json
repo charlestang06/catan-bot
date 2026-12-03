@@ -1,0 +1,19 @@
+{
+  "package_commit": "ab93442e",
+  "published_base": "06916b52874562dca96bb05420096add932fba4a",
+  "command": "python -m pytest -q -p no:cacheprovider --tb=short",
+  "tests_passed": 2186,
+  "skipped": 4,
+  "subtests_passed": 48,
+  "tests_failed": 6,
+  "failures_also_reproduced_on_published_default": [
+    "tests/test_native_opponents.py::test_metadata_verification_checks_installed_audited_hashes",
+    "tests/test_public_fact_replay.py::test_structured_trade_trade_settlement_route_replays_from_own_menus",
+    "tests/test_public_fact_replay.py::test_identity_command_emits_runtime_binding_without_an_input_packet",
+    "tests/test_public_fact_replay.py::test_cli_write_is_idempotent_and_never_replaces_a_changed_report",
+    "tests/test_public_fact_replay.py::test_cli_rejects_byte_changed_report_even_when_json_is_equal",
+    "tests/test_public_fact_replay.py::test_cli_rejects_symlinked_report_output"
+  ],
+  "focused_proposer_and_guard_tests_passed": 13,
+  "verified_wheel": "Unpacked the offline-built wheel out of tree, verified module import under its extracted root, parsed the native hand for STAC s2-league5-game1 ordinary event 25, matched its legal sheep-for-brick learned price with protected v6 passing."
+}

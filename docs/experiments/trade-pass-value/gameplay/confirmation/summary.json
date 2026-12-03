@@ -1,0 +1,523 @@
+{
+  "assignments": 768,
+  "boards": 192,
+  "outcomes": 2304,
+  "arms": {
+    "v5": {
+      "wins": 219,
+      "proposal_windows": 13181,
+      "offers": 1963,
+      "accepted": 1395,
+      "fallback_sent": 0,
+      "fallback_accepted": 0,
+      "withheld": 0,
+      "ms_median_p95": [
+        0.335,
+        14.443542
+      ]
+    },
+    "learned": {
+      "wins": 272,
+      "proposal_windows": 13128,
+      "offers": 6339,
+      "accepted": 3551,
+      "fallback_sent": 4356,
+      "fallback_accepted": 2208,
+      "withheld": 0,
+      "ms_median_p95": [
+        0.9718745,
+        19.629827199999983
+      ]
+    },
+    "gate": {
+      "wins": 266,
+      "proposal_windows": 13144,
+      "offers": 6162,
+      "accepted": 3457,
+      "fallback_sent": 4158,
+      "fallback_accepted": 2098,
+      "withheld": 185,
+      "ms_median_p95": [
+        0.8722915,
+        16.257260599999984
+      ]
+    }
+  },
+  "contrasts": {
+    "gate_vs_learned": {
+      "assignments": 768,
+      "boards": 192,
+      "left_wins": 266,
+      "right_wins": 272,
+      "difference": -0.0078125,
+      "whole_board_ci95": [
+        -0.01953125,
+        0.00390625
+      ],
+      "discordance": {
+        "left_only": 8,
+        "right_only": 14,
+        "both": 258,
+        "neither": 488
+      },
+      "pool": {
+        "three_v5": {
+          "assignments": 384,
+          "boards": 96,
+          "left_wins": 119,
+          "right_wins": 124,
+          "difference": -0.013020833333333334,
+          "whole_board_ci95": [
+            -0.026041666666666668,
+            0.0
+          ],
+          "discordance": {
+            "left_only": 1,
+            "right_only": 6,
+            "both": 118,
+            "neither": 259
+          }
+        },
+        "v5_and_specialists": {
+          "assignments": 384,
+          "boards": 96,
+          "left_wins": 147,
+          "right_wins": 148,
+          "difference": -0.0026041666666666665,
+          "whole_board_ci95": [
+            -0.0234375,
+            0.018229166666666668
+          ],
+          "discordance": {
+            "left_only": 7,
+            "right_only": 8,
+            "both": 140,
+            "neither": 229
+          }
+        }
+      },
+      "by_seat": [
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 71,
+          "right_wins": 72,
+          "difference": -0.005208333333333333,
+          "whole_board_ci95": [
+            -0.03125,
+            0.020833333333333332
+          ],
+          "discordance": {
+            "left_only": 3,
+            "right_only": 4,
+            "both": 68,
+            "neither": 117
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 74,
+          "right_wins": 76,
+          "difference": -0.010416666666666666,
+          "whole_board_ci95": [
+            -0.041666666666666664,
+            0.015625
+          ],
+          "discordance": {
+            "left_only": 3,
+            "right_only": 5,
+            "both": 71,
+            "neither": 113
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 61,
+          "right_wins": 62,
+          "difference": -0.005208333333333333,
+          "whole_board_ci95": [
+            -0.026041666666666668,
+            0.010416666666666666
+          ],
+          "discordance": {
+            "left_only": 1,
+            "right_only": 2,
+            "both": 60,
+            "neither": 129
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 60,
+          "right_wins": 62,
+          "difference": -0.010416666666666666,
+          "whole_board_ci95": [
+            -0.03125,
+            0.010416666666666666
+          ],
+          "discordance": {
+            "left_only": 1,
+            "right_only": 3,
+            "both": 59,
+            "neither": 129
+          }
+        }
+      ],
+      "first_different_assignments": 154
+    },
+    "learned_vs_v5": {
+      "assignments": 768,
+      "boards": 192,
+      "left_wins": 272,
+      "right_wins": 219,
+      "difference": 0.06901041666666667,
+      "whole_board_ci95": [
+        0.032552083333333336,
+        0.10546875
+      ],
+      "discordance": {
+        "left_only": 132,
+        "right_only": 79,
+        "both": 140,
+        "neither": 417
+      },
+      "pool": {
+        "three_v5": {
+          "assignments": 384,
+          "boards": 96,
+          "left_wins": 124,
+          "right_wins": 93,
+          "difference": 0.08072916666666667,
+          "whole_board_ci95": [
+            0.033854166666666664,
+            0.13020833333333334
+          ],
+          "discordance": {
+            "left_only": 62,
+            "right_only": 31,
+            "both": 62,
+            "neither": 229
+          }
+        },
+        "v5_and_specialists": {
+          "assignments": 384,
+          "boards": 96,
+          "left_wins": 148,
+          "right_wins": 126,
+          "difference": 0.057291666666666664,
+          "whole_board_ci95": [
+            0.0026041666666666665,
+            0.109375
+          ],
+          "discordance": {
+            "left_only": 70,
+            "right_only": 48,
+            "both": 78,
+            "neither": 188
+          }
+        }
+      },
+      "by_seat": [
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 72,
+          "right_wins": 59,
+          "difference": 0.06770833333333333,
+          "whole_board_ci95": [
+            -0.010416666666666666,
+            0.14583333333333334
+          ],
+          "discordance": {
+            "left_only": 36,
+            "right_only": 23,
+            "both": 36,
+            "neither": 97
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 76,
+          "right_wins": 58,
+          "difference": 0.09375,
+          "whole_board_ci95": [
+            0.015625,
+            0.171875
+          ],
+          "discordance": {
+            "left_only": 39,
+            "right_only": 21,
+            "both": 37,
+            "neither": 95
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 62,
+          "right_wins": 54,
+          "difference": 0.041666666666666664,
+          "whole_board_ci95": [
+            -0.020833333333333332,
+            0.109375
+          ],
+          "discordance": {
+            "left_only": 25,
+            "right_only": 17,
+            "both": 37,
+            "neither": 113
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 62,
+          "right_wins": 48,
+          "difference": 0.07291666666666667,
+          "whole_board_ci95": [
+            0.0,
+            0.14583333333333334
+          ],
+          "discordance": {
+            "left_only": 32,
+            "right_only": 18,
+            "both": 30,
+            "neither": 112
+          }
+        }
+      ],
+      "first_different_assignments": 765
+    },
+    "gate_vs_v5": {
+      "assignments": 768,
+      "boards": 192,
+      "left_wins": 266,
+      "right_wins": 219,
+      "difference": 0.061197916666666664,
+      "whole_board_ci95": [
+        0.026041666666666668,
+        0.09765625
+      ],
+      "discordance": {
+        "left_only": 128,
+        "right_only": 81,
+        "both": 138,
+        "neither": 421
+      },
+      "pool": {
+        "three_v5": {
+          "assignments": 384,
+          "boards": 96,
+          "left_wins": 119,
+          "right_wins": 93,
+          "difference": 0.06770833333333333,
+          "whole_board_ci95": [
+            0.020833333333333332,
+            0.1171875
+          ],
+          "discordance": {
+            "left_only": 59,
+            "right_only": 33,
+            "both": 60,
+            "neither": 232
+          }
+        },
+        "v5_and_specialists": {
+          "assignments": 384,
+          "boards": 96,
+          "left_wins": 147,
+          "right_wins": 126,
+          "difference": 0.0546875,
+          "whole_board_ci95": [
+            -0.0026041666666666665,
+            0.109375
+          ],
+          "discordance": {
+            "left_only": 69,
+            "right_only": 48,
+            "both": 78,
+            "neither": 189
+          }
+        }
+      },
+      "by_seat": [
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 71,
+          "right_wins": 59,
+          "difference": 0.0625,
+          "whole_board_ci95": [
+            -0.015625,
+            0.140625
+          ],
+          "discordance": {
+            "left_only": 37,
+            "right_only": 25,
+            "both": 34,
+            "neither": 96
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 74,
+          "right_wins": 58,
+          "difference": 0.08333333333333333,
+          "whole_board_ci95": [
+            0.005208333333333333,
+            0.15625
+          ],
+          "discordance": {
+            "left_only": 36,
+            "right_only": 20,
+            "both": 38,
+            "neither": 98
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 61,
+          "right_wins": 54,
+          "difference": 0.036458333333333336,
+          "whole_board_ci95": [
+            -0.03125,
+            0.10416666666666667
+          ],
+          "discordance": {
+            "left_only": 25,
+            "right_only": 18,
+            "both": 36,
+            "neither": 113
+          }
+        },
+        {
+          "assignments": 192,
+          "boards": 192,
+          "left_wins": 60,
+          "right_wins": 48,
+          "difference": 0.0625,
+          "whole_board_ci95": [
+            -0.005208333333333333,
+            0.13541666666666666
+          ],
+          "discordance": {
+            "left_only": 30,
+            "right_only": 18,
+            "both": 30,
+            "neither": 114
+          }
+        }
+      ],
+      "first_different_assignments": 765
+    }
+  },
+  "first_withheld": {
+    "count": 154,
+    "original_accepted": 90,
+    "all": {
+      "n": 154,
+      "focal_wins": {
+        "learned": 50,
+        "gate": 44
+      },
+      "intended_recipient_wins": {
+        "learned": 71,
+        "gate": 75
+      }
+    },
+    "accepted": {
+      "n": 90,
+      "focal_wins": {
+        "learned": 26,
+        "gate": 20
+      },
+      "intended_recipient_wins": {
+        "learned": 42,
+        "gate": 46
+      }
+    },
+    "declined": {
+      "n": 64,
+      "focal_wins": {
+        "learned": 24,
+        "gate": 24
+      },
+      "intended_recipient_wins": {
+        "learned": 29,
+        "gate": 29
+      }
+    },
+    "example": {
+      "board": 199105001,
+      "seat": 1,
+      "chance": 7320424248002112726,
+      "clockwise": [
+        "planner",
+        "ore_wheat_sheep",
+        "port"
+      ],
+      "turn": 31,
+      "trace": "0120d54b6ded89a6f3289ffcbf28abe3cdee36b71775549e9a3fb5ec35cce34f",
+      "offer": {
+        "give": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "recipient": 2
+      },
+      "hand": [
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      "public_vp": [
+        2,
+        2,
+        3,
+        3
+      ],
+      "explanation": {
+        "features": {
+          "focal_new_road_site_readiness": 0.08333333333333333,
+          "focal_newly_funds_development_recipe": 0.0,
+          "focal_point_recipe_progress_change": 0.5,
+          "focal_public_points_fraction": 0.2,
+          "recipient_can_pay_sample_share": 0.25,
+          "recipient_development_recipe_change": 0.0,
+          "recipient_immediate_build_points_change": -2.0,
+          "recipient_lead_over_other_players": 0.0,
+          "recipient_point_recipe_progress_change": -0.5
+        },
+        "focal_send_minus_pass": -0.02307321284752233,
+        "pass": true,
+        "recipient_send_minus_pass": 0.013227374472996038
+      },
+      "accepted": false,
+      "first_paid": null,
+      "newly_legal": [],
+      "winners": {
+        "v5": 3,
+        "learned": 1,
+        "gate": 1
+      }
+    }
+  }
+}

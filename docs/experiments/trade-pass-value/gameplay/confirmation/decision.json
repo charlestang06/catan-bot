@@ -1,0 +1,196 @@
+{
+  "selection": "First confirmation assignment in frozen order where gate withheld and the recipient accepted the paired learned offer.",
+  "board": 199105002,
+  "seat": 1,
+  "clockwise": [
+    "planner",
+    "planner",
+    "planner"
+  ],
+  "slot_chance": 9204343542219828092,
+  "accepted": true,
+  "explanation": {
+    "features": {
+      "focal_new_road_site_readiness": 0.0,
+      "focal_newly_funds_development_recipe": 0.0,
+      "focal_point_recipe_progress_change": 0.5,
+      "focal_public_points_fraction": 0.5,
+      "recipient_can_pay_sample_share": 1.0,
+      "recipient_development_recipe_change": 0.0,
+      "recipient_immediate_build_points_change": 0.0,
+      "recipient_lead_over_other_players": 0.1,
+      "recipient_point_recipe_progress_change": 0.0
+    },
+    "focal_send_minus_pass": -0.04439397372204987,
+    "pass": true,
+    "recipient_send_minus_pass": 0.0007169576919730906
+  },
+  "first_paid": "BUILD_ROAD",
+  "hand": [
+    3,
+    0,
+    2,
+    1,
+    0
+  ],
+  "newly_legal": [
+    "BUILD_ROAD"
+  ],
+  "offer": {
+    "give": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "receive": [
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    "recipient": 3
+  },
+  "public_vp": [
+    6,
+    5,
+    5,
+    7
+  ],
+  "trace": "4e0f74a22b156b4656dfd42472009858e05acc039656868d2054b238a0f577e0",
+  "turn": 63,
+  "outcomes": {
+    "gate": {
+      "proposer_same_turn": [
+        {
+          "turn": 63,
+          "kind": "END_TURN"
+        }
+      ],
+      "recipient_next_turn": [
+        {
+          "turn": 65,
+          "kind": "ROLL"
+        },
+        {
+          "turn": 65,
+          "kind": "BUILD_ROAD",
+          "target": 69,
+          "paid": true
+        },
+        {
+          "turn": 65,
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "turn": 65,
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "paid": true
+        },
+        {
+          "turn": 65,
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "turn": 65,
+          "kind": "END_TURN"
+        }
+      ],
+      "recipient_turn": 65,
+      "winner": 3,
+      "trace": "8f61dd88c60a5b27e481fc4a9eed8b54aff4884334cd21a79b951e5f32346173"
+    },
+    "learned": {
+      "proposer_same_turn": [
+        {
+          "turn": 63,
+          "kind": "BUILD_ROAD",
+          "target": 21,
+          "paid": true
+        },
+        {
+          "turn": 63,
+          "kind": "END_TURN"
+        }
+      ],
+      "recipient_next_turn": [
+        {
+          "turn": 65,
+          "kind": "ROLL"
+        },
+        {
+          "turn": 65,
+          "kind": "BUILD_ROAD",
+          "target": 69,
+          "paid": true
+        },
+        {
+          "turn": 65,
+          "kind": "BUILD_ROAD",
+          "target": 66,
+          "paid": true
+        },
+        {
+          "turn": 65,
+          "kind": "MARITIME_TRADE",
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "turn": 65,
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "paid": true
+        },
+        {
+          "turn": 65,
+          "kind": "END_TURN"
+        }
+      ],
+      "recipient_turn": 65,
+      "winner": 1,
+      "trace": "2befdc19d081ec35f6dc1990419744db702816201434479196a7c70f6a0cddeb"
+    }
+  }
+}

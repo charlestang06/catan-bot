@@ -1,0 +1,121 @@
+{
+  "boards": 64,
+  "boards_with_offers": 64,
+  "roots": 96,
+  "paired_futures": 192,
+  "terminal_games": 384,
+  "declined_futures": 88,
+  "declined_different_winner": 1,
+  "weighted_veto_rate": 0.04,
+  "diagnostics": {
+    "veto": {
+      "roots": 3,
+      "weighted_opportunities": 15,
+      "mean_predicted": [
+        -0.01960920851266373,
+        0.002672950705316282
+      ],
+      "mean_observed": [
+        0.0,
+        0.0
+      ],
+      "mse": [
+        0.0005244828981939084,
+        1.1163513710138779e-05
+      ],
+      "constant_mse": [
+        2.384185791015625e-07,
+        0.00032639503479003906
+      ]
+    },
+    "send": {
+      "roots": 93,
+      "weighted_opportunities": 360,
+      "mean_predicted": [
+        0.0013575145019545363,
+        -0.02099259690582288
+      ],
+      "mean_observed": [
+        0.034722222222222224,
+        -0.034722222222222224
+      ],
+      "mse": [
+        0.0612728494614533,
+        0.04322161227735012
+      ],
+      "constant_mse": [
+        0.05767303572760688,
+        0.04282178348965115
+      ]
+    },
+    "all": {
+      "roots": 96,
+      "weighted_opportunities": 375,
+      "mean_predicted": [
+        0.0005188455813698058,
+        -0.020045975001377316
+      ],
+      "mean_observed": [
+        0.03333333333333333,
+        -0.03333333333333333
+      ],
+      "mse": [
+        0.05884291479892293,
+        0.041493194326804525
+      ],
+      "constant_mse": [
+        0.05536612383524577,
+        0.04112196795145671
+      ]
+    }
+  },
+  "contrasts": {
+    "proposer": {
+      "gate_minus_send": {
+        "difference": -0.0,
+        "whole_board_ci95": [
+          -0.0,
+          0.0
+        ]
+      },
+      "gate_minus_pass": {
+        "difference": 0.03333333333333333,
+        "whole_board_ci95": [
+          -0.014970467783778491,
+          0.08791428571428553
+        ]
+      },
+      "gate_minus_random": {
+        "difference": 0.0013333333333333333,
+        "whole_board_ci95": [
+          -0.0006056778729224315,
+          0.005036784887009152
+        ]
+      }
+    },
+    "recipient": {
+      "gate_minus_send": {
+        "difference": -0.0,
+        "whole_board_ci95": [
+          -0.0,
+          0.0
+        ]
+      },
+      "gate_minus_pass": {
+        "difference": -0.03333333333333333,
+        "whole_board_ci95": [
+          -0.08602150537634409,
+          0.012821336760925377
+        ]
+      },
+      "gate_minus_random": {
+        "difference": -0.0013333333333333333,
+        "whole_board_ci95": [
+          -0.004698152559268054,
+          0.0005347935225546846
+        ]
+      }
+    }
+  },
+  "cases_sha256": "ed29bd71196730bacf2cf2c19eea5dcaa2e4b400b8b5cb814118b450b0946467"
+}

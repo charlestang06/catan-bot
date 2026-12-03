@@ -1,0 +1,72 @@
+{
+  "scope": "Secondary paired diagnostic on learned-policy roots. Neither sign alone is a release candidate.",
+  "source_sha256": "22f008e11e6d09be97c5860b71c2736a5b718f34efe8736fb3db0988fe24445a",
+  "groups": {
+    "own_predicted_harm=False,recipient_predicted_gain=True": {
+      "roots": 8,
+      "weighted_opportunities": 39,
+      "mean_send_minus_pass": [
+        0.0,
+        0.0
+      ]
+    },
+    "own_predicted_harm=True,recipient_predicted_gain=False": {
+      "roots": 46,
+      "weighted_opportunities": 182,
+      "mean_send_minus_pass": [
+        0.07967032967032966,
+        -0.07692307692307693
+      ]
+    },
+    "own_predicted_harm=False,recipient_predicted_gain=False": {
+      "roots": 39,
+      "weighted_opportunities": 139,
+      "mean_send_minus_pass": [
+        -0.014388489208633094,
+        0.01079136690647482
+      ]
+    },
+    "own_predicted_harm=True,recipient_predicted_gain=True": {
+      "roots": 3,
+      "weighted_opportunities": 15,
+      "mean_send_minus_pass": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "contrasts": {
+    "joint_rule_minus_proposer_sign_only": {
+      "proposer": {
+        "difference": 0.03866666666666667,
+        "whole_board_ci95": [
+          0.003989361702127659,
+          0.08289490728115624
+        ]
+      },
+      "recipient": {
+        "difference": -0.037333333333333336,
+        "whole_board_ci95": [
+          -0.0758810612659698,
+          -0.005813616252090894
+        ]
+      }
+    },
+    "joint_rule_minus_recipient_sign_only": {
+      "proposer": {
+        "difference": 0.0,
+        "whole_board_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recipient": {
+        "difference": 0.0,
+        "whole_board_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

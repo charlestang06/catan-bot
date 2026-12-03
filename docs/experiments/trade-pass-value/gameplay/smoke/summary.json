@@ -1,0 +1,352 @@
+{
+  "assignments": 4,
+  "boards": 1,
+  "outcomes": 12,
+  "arms": {
+    "v5": {
+      "wins": 1,
+      "proposal_windows": 59,
+      "offers": 5,
+      "accepted": 5,
+      "fallback_sent": 0,
+      "fallback_accepted": 0,
+      "withheld": 0,
+      "ms_median_p95": [
+        0.268167,
+        2.064537199999999
+      ]
+    },
+    "learned": {
+      "wins": 1,
+      "proposal_windows": 51,
+      "offers": 27,
+      "accepted": 13,
+      "fallback_sent": 19,
+      "fallback_accepted": 7,
+      "withheld": 0,
+      "ms_median_p95": [
+        0.787875,
+        7.084250000000001
+      ]
+    },
+    "gate": {
+      "wins": 1,
+      "proposal_windows": 51,
+      "offers": 27,
+      "accepted": 13,
+      "fallback_sent": 19,
+      "fallback_accepted": 7,
+      "withheld": 0,
+      "ms_median_p95": [
+        1.29025,
+        29.6810415
+      ]
+    }
+  },
+  "contrasts": {
+    "gate_vs_learned": {
+      "assignments": 4,
+      "boards": 1,
+      "left_wins": 1,
+      "right_wins": 1,
+      "difference": 0.0,
+      "whole_board_ci95": null,
+      "discordance": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 1,
+        "neither": 3
+      },
+      "pool": {
+        "three_v5": {
+          "assignments": 4,
+          "boards": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 1,
+            "neither": 3
+          }
+        }
+      },
+      "by_seat": [
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 1,
+            "neither": 0
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        }
+      ],
+      "first_different_assignments": 0
+    },
+    "learned_vs_v5": {
+      "assignments": 4,
+      "boards": 1,
+      "left_wins": 1,
+      "right_wins": 1,
+      "difference": 0.0,
+      "whole_board_ci95": null,
+      "discordance": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 1,
+        "neither": 3
+      },
+      "pool": {
+        "three_v5": {
+          "assignments": 4,
+          "boards": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 1,
+            "neither": 3
+          }
+        }
+      },
+      "by_seat": [
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 1,
+            "neither": 0
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        }
+      ],
+      "first_different_assignments": 4
+    },
+    "gate_vs_v5": {
+      "assignments": 4,
+      "boards": 1,
+      "left_wins": 1,
+      "right_wins": 1,
+      "difference": 0.0,
+      "whole_board_ci95": null,
+      "discordance": {
+        "left_only": 0,
+        "right_only": 0,
+        "both": 1,
+        "neither": 3
+      },
+      "pool": {
+        "three_v5": {
+          "assignments": 4,
+          "boards": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 1,
+            "neither": 3
+          }
+        }
+      },
+      "by_seat": [
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 1,
+            "neither": 0
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        },
+        {
+          "assignments": 1,
+          "boards": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "difference": 0.0,
+          "whole_board_ci95": null,
+          "discordance": {
+            "left_only": 0,
+            "right_only": 0,
+            "both": 0,
+            "neither": 1
+          }
+        }
+      ],
+      "first_different_assignments": 4
+    }
+  },
+  "first_withheld": {
+    "count": 0,
+    "original_accepted": 0,
+    "all": {
+      "n": 0,
+      "focal_wins": {
+        "learned": 0,
+        "gate": 0
+      },
+      "intended_recipient_wins": {
+        "learned": 0,
+        "gate": 0
+      }
+    },
+    "accepted": {
+      "n": 0,
+      "focal_wins": {
+        "learned": 0,
+        "gate": 0
+      },
+      "intended_recipient_wins": {
+        "learned": 0,
+        "gate": 0
+      }
+    },
+    "declined": {
+      "n": 0,
+      "focal_wins": {
+        "learned": 0,
+        "gate": 0
+      },
+      "intended_recipient_wins": {
+        "learned": 0,
+        "gate": 0
+      }
+    }
+  }
+}

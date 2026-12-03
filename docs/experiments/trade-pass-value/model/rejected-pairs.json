@@ -1,0 +1,400 @@
+{
+  "refused_tapes": 300,
+  "different_winner_and_both_branches_authenticated": 2,
+  "cases": [
+    {
+      "board": 199103008,
+      "seat": 0,
+      "root_turn": 6,
+      "stratum": "agree",
+      "tape": 10223723367679208052,
+      "offer": {
+        "give": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "recipient": 2
+      },
+      "immediate_after": {
+        "observation_diff": [
+          "context",
+          "events"
+        ],
+        "context_diff": [
+          "version"
+        ],
+        "equal_strategic_seed": true,
+        "event_counts": [
+          20,
+          19
+        ],
+        "turn": 6,
+        "actor": 0
+      },
+      "identical_suffix_actions": 50,
+      "first_difference": {
+        "observation_diff": [
+          "context",
+          "events"
+        ],
+        "context_diff": [
+          "version"
+        ],
+        "equal_strategic_seed": true,
+        "event_counts": [
+          64,
+          64
+        ],
+        "turn": 20,
+        "actor": 2
+      },
+      "send_choice": [
+        "action",
+        {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "pass_choice": [
+        "action",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "city_saver_at_recipient_reply": {
+        "before": {
+          "turns": [],
+          "finished": false
+        },
+        "after": {
+          "turns": [
+            6
+          ],
+          "finished": false
+        },
+        "turn_owner": 0,
+        "context": "TRADE_RESPONSE",
+        "unfiltered": "REJECT_TRADE",
+        "chosen": "REJECT_TRADE"
+      },
+      "city_saver_at_first_difference": {
+        "send": {
+          "before": {
+            "turns": [
+              6,
+              8,
+              10,
+              12,
+              16
+            ],
+            "finished": false
+          },
+          "after": {
+            "turns": [
+              6,
+              8,
+              10,
+              12,
+              16,
+              20
+            ],
+            "finished": true
+          },
+          "turn_owner": 2,
+          "context": "PLAY_TURN",
+          "unfiltered": "BUY_DEVELOPMENT_CARD",
+          "chosen": "BUY_DEVELOPMENT_CARD"
+        },
+        "pass": {
+          "before": {
+            "turns": [
+              8,
+              10,
+              12,
+              16
+            ],
+            "finished": false
+          },
+          "after": {
+            "turns": [
+              8,
+              10,
+              12,
+              16,
+              20
+            ],
+            "finished": false
+          },
+          "turn_owner": 2,
+          "context": "PLAY_TURN",
+          "unfiltered": "BUY_DEVELOPMENT_CARD",
+          "chosen": "END_TURN"
+        }
+      },
+      "terminal": {
+        "send": {
+          "accepted": false,
+          "end_turn": 110,
+          "first_paid": null,
+          "newly_legal": [],
+          "trace": "d60f9c15899416d6181515dabbc3931e79108e0008377d6787d79c3a40db329e",
+          "winner": 0,
+          "won": true
+        },
+        "pass": {
+          "accepted": null,
+          "end_turn": 119,
+          "first_paid": null,
+          "newly_legal": null,
+          "trace": "76518ccc8802380998222c7cfe341de222159c8bd22762f43057354aadc2c64f",
+          "winner": 1,
+          "won": false
+        }
+      }
+    },
+    {
+      "board": 199103024,
+      "seat": 0,
+      "root_turn": 6,
+      "stratum": "agree",
+      "tape": 9470260476458501408,
+      "offer": {
+        "give": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "recipient": 2
+      },
+      "immediate_after": {
+        "observation_diff": [
+          "context",
+          "events"
+        ],
+        "context_diff": [
+          "version"
+        ],
+        "equal_strategic_seed": true,
+        "event_counts": [
+          20,
+          19
+        ],
+        "turn": 6,
+        "actor": 0
+      },
+      "identical_suffix_actions": 43,
+      "first_difference": {
+        "observation_diff": [
+          "context",
+          "events"
+        ],
+        "context_diff": [
+          "version"
+        ],
+        "equal_strategic_seed": true,
+        "event_counts": [
+          64,
+          64
+        ],
+        "turn": 20,
+        "actor": 2
+      },
+      "send_choice": [
+        "action",
+        {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "pass_choice": [
+        "action",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "city_saver_at_recipient_reply": {
+        "before": {
+          "turns": [],
+          "finished": false
+        },
+        "after": {
+          "turns": [
+            6
+          ],
+          "finished": false
+        },
+        "turn_owner": 0,
+        "context": "TRADE_RESPONSE",
+        "unfiltered": "REJECT_TRADE",
+        "chosen": "REJECT_TRADE"
+      },
+      "city_saver_at_first_difference": {
+        "send": {
+          "before": {
+            "turns": [
+              6,
+              8,
+              10,
+              12,
+              16
+            ],
+            "finished": false
+          },
+          "after": {
+            "turns": [
+              6,
+              8,
+              10,
+              12,
+              16,
+              20
+            ],
+            "finished": true
+          },
+          "turn_owner": 2,
+          "context": "PLAY_TURN",
+          "unfiltered": "BUY_DEVELOPMENT_CARD",
+          "chosen": "BUY_DEVELOPMENT_CARD"
+        },
+        "pass": {
+          "before": {
+            "turns": [
+              8,
+              10,
+              12,
+              16
+            ],
+            "finished": false
+          },
+          "after": {
+            "turns": [
+              8,
+              10,
+              12,
+              16,
+              20
+            ],
+            "finished": false
+          },
+          "turn_owner": 2,
+          "context": "PLAY_TURN",
+          "unfiltered": "BUY_DEVELOPMENT_CARD",
+          "chosen": "END_TURN"
+        }
+      },
+      "terminal": {
+        "send": {
+          "accepted": false,
+          "end_turn": 82,
+          "first_paid": null,
+          "newly_legal": [],
+          "trace": "0d4aaad5cff4011198b51d6b0466c90989f7106450ec2782851e130dbb416f9c",
+          "winner": 0,
+          "won": true
+        },
+        "pass": {
+          "accepted": null,
+          "end_turn": 80,
+          "first_paid": null,
+          "newly_legal": null,
+          "trace": "98c365c3d371dd70ce98d270fbaa6b1612b4fdf42b701a747ce4aa02b1b5ae4c",
+          "winner": 2,
+          "won": false
+        }
+      }
+    }
+  ]
+}
