@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..contracts import Action, Observation, TradeOffer
+from .building_ceiling import BuildingPointCeiling, building_point_ceiling
 from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly
 from .multi_plan_policy import recipe_placement
@@ -55,6 +56,14 @@ class PlannerPolicy:
             if any(b.owner == view.player_id and b.vertex in vertices for b in view.buildings):
                 return knight
         return action
+
+    def building_point_ceiling(self, view: Observation) -> BuildingPointCeiling | None:
+        """Report the public building-point bound for this decision."""
+        return building_point_ceiling(view)
+
+    def building_point_ceiling(self, view: Observation) -> BuildingPointCeiling | None:
+        """Report the public building-point bound for this decision."""
+        return building_point_ceiling(view)
 
     def propose(self, view: Observation) -> TradeOffer | None:
         """Price a domestic offer while preserving a certified same-turn win."""

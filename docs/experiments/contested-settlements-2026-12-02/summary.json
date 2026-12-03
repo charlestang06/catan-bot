@@ -1,0 +1,298 @@
+{
+  "games": 96,
+  "counts": {
+    "ordinary": 4405,
+    "pass_turns": 2170,
+    "contests": 860,
+    "direct_contests": 271,
+    "contest_passes": 440,
+    "alternatives": 1,
+    "covered": 1,
+    "disagreements": 1
+  },
+  "games_with_contest_pass": 72,
+  "boards_with_contest_pass": 24,
+  "calibration_covered": 440,
+  "positive_windows": 27,
+  "exact_claim_windows": 24,
+  "adjacent_block_windows": 3,
+  "any_contested_site_denied_windows": 28,
+  "contested_site_windows": 563,
+  "contested_sites_denied": 34,
+  "contested_sites_claimed_exactly": 27,
+  "windows_ended_with_game": 3,
+  "site_brier_delta_board_bootstrap_95": [
+    -0.056233651234567916,
+    -0.03091598963998965
+  ],
+  "leave_one_board_out_base_rate_brier": 0.05783002281312306,
+  "calibration": {
+    "control": {
+      "site": {
+        "n": 440,
+        "positives": 27,
+        "mean_probability": 0.23323636363636366,
+        "brier": 0.08620989090909092,
+        "bins": [
+          {
+            "range": [
+              0.1,
+              0.3
+            ],
+            "n": 355,
+            "predicted": 0.2,
+            "observed": 0.04225352112676056
+          },
+          {
+            "range": [
+              0.3,
+              0.6
+            ],
+            "n": 85,
+            "predicted": 0.37204705882352945,
+            "observed": 0.1411764705882353
+          }
+        ]
+      },
+      "rival_site": {
+        "n": 1320,
+        "positives": 27,
+        "mean_probability": 0.07774545454545455,
+        "brier": 0.027826569696969703,
+        "bins": [
+          {
+            "range": [
+              0,
+              0.001
+            ],
+            "n": 787,
+            "predicted": 0.0,
+            "observed": 0
+          },
+          {
+            "range": [
+              0.1,
+              0.3
+            ],
+            "n": 533,
+            "predicted": 0.19254033771106943,
+            "observed": 0.05065666041275797
+          }
+        ]
+      }
+    },
+    "forecast": {
+      "site": {
+        "n": 440,
+        "positives": 27,
+        "mean_probability": 0.07045454545454545,
+        "brier": 0.04232954545454545,
+        "bins": [
+          {
+            "range": [
+              0,
+              0.001
+            ],
+            "n": 337,
+            "predicted": 0.0,
+            "observed": 0.017804154302670624
+          },
+          {
+            "range": [
+              0.001,
+              0.1
+            ],
+            "n": 32,
+            "predicted": 0.08333333333333333,
+            "observed": 0.0625
+          },
+          {
+            "range": [
+              0.1,
+              0.3
+            ],
+            "n": 26,
+            "predicted": 0.1923076923076923,
+            "observed": 0.038461538461538464
+          },
+          {
+            "range": [
+              0.3,
+              0.6
+            ],
+            "n": 35,
+            "predicted": 0.4380952380952381,
+            "observed": 0.2857142857142857
+          },
+          {
+            "range": [
+              0.6,
+              1.01
+            ],
+            "n": 10,
+            "predicted": 0.8,
+            "observed": 0.8
+          }
+        ]
+      },
+      "rival_site": {
+        "n": 1320,
+        "positives": 27,
+        "mean_probability": 0.023484848484848483,
+        "brier": 0.014109848484848486,
+        "bins": [
+          {
+            "range": [
+              0,
+              0.001
+            ],
+            "n": 1214,
+            "predicted": 0.0,
+            "observed": 0.004942339373970346
+          },
+          {
+            "range": [
+              0.001,
+              0.1
+            ],
+            "n": 34,
+            "predicted": 0.08333333333333333,
+            "observed": 0.058823529411764705
+          },
+          {
+            "range": [
+              0.1,
+              0.3
+            ],
+            "n": 28,
+            "predicted": 0.19345238095238096,
+            "observed": 0.03571428571428571
+          },
+          {
+            "range": [
+              0.3,
+              0.6
+            ],
+            "n": 34,
+            "predicted": 0.4387254901960784,
+            "observed": 0.29411764705882354
+          },
+          {
+            "range": [
+              0.6,
+              1.01
+            ],
+            "n": 10,
+            "predicted": 0.7833333333333333,
+            "observed": 0.8
+          }
+        ]
+      }
+    }
+  },
+  "wins": {
+    "control": 1,
+    "forecast": 0
+  },
+  "splits": [
+    {
+      "board": 202612026,
+      "seat": 0,
+      "turn": 62,
+      "version": 199,
+      "points": 4,
+      "probabilities": [
+        {
+          "site": 19,
+          "static": 0.19999999999999996,
+          "forecast": 0.0
+        },
+        {
+          "site": 21,
+          "static": 0.19999999999999996,
+          "forecast": 0.0
+        }
+      ],
+      "arms": {
+        "control": {
+          "action": {
+            "kind": "BUILD_SETTLEMENT",
+            "target": 21,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          "winner": 0,
+          "won": true,
+          "focal_vp": 10,
+          "window_builds": [
+            [
+              19,
+              0,
+              21
+            ],
+            [
+              21,
+              0,
+              21
+            ]
+          ]
+        },
+        "forecast": {
+          "action": {
+            "kind": "BUILD_CITY",
+            "target": 22,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          "winner": 3,
+          "won": false,
+          "focal_vp": 6,
+          "window_builds": [
+            [
+              19,
+              0,
+              21
+            ],
+            [
+              21,
+              0,
+              21
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
