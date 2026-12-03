@@ -58,4 +58,6 @@ Across 99 archived decision positions with eight paired futures each, stock sett
 
 ## What to test next
 
+The subsequent four-turn Largest Army test ran 128 fresh boards. The Army rule and this pricer won the same 44 games, against 42 for stock. Both incremental wins drew a victory-point card. [Completed Army race experiment and game positions](../../largest-army-race/README.md)
+
 Keep the projected production and exact-site recovery as inputs to planning. Every fresh card recommendation depended on the modeled value of drawing a Knight, across both the five full games and the seven positions. The next comparison should target **the race for Largest Army and the next city**. From positions where either purchase is legal, compare how soon each line can claim and hold Army, settle or upgrade the intended vertex, and whether the closest rival can reach ten first. Include positions both with and without two Knights already played. Freeze the candidate before using fresh positions and retain a representative full-game panel to measure how often it actually helps. [Card-face contributions](standings.json) · [Win, production and recovery outcomes](positions/README.md)

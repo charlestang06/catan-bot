@@ -1,0 +1,1258 @@
+{
+  "freeze_sha256": "efb064f41f64552fbec08d608162db505b479e1277fefbb29cfde3a02ce26bcf",
+  "extra_pairs_sha256": "f79e38eac44dbdc50078bc93984830ee9874f774f5370da526e117c666338a81",
+  "original_pairs_sha256": "b95dfab0d0776f821a884c3fd5be8f3f979d57127c97757744e09c827fa9b340",
+  "index_8_to_31": {
+    "positions": 2,
+    "pairs": 48,
+    "first_card_faces": {
+      "KNIGHT": 25,
+      "VICTORY_POINT": 9,
+      "YEAR_OF_PLENTY": 10,
+      "MONOPOLY": 3,
+      "ROAD_BUILDING": 1
+    },
+    "candidate": {
+      "won": 22,
+      "held_army_ever": 18,
+      "claimed_army": 18,
+      "new_claim_by_four": 18,
+      "held_army_at_four": 18,
+      "held_army_at_finish": 17,
+      "lost_army": 1,
+      "held_from_first_possession_to_finish": 17,
+      "built_city_by_four": 20,
+      "built_city": 21,
+      "target_city_by_four": 7,
+      "settled_exact_by_four": 43,
+      "rival_won_by_four": 15,
+      "root_leading_rival_won": 24,
+      "knights_played_by_four": 27,
+      "focal_won_by_four": 21
+    },
+    "released": {
+      "won": 19,
+      "held_army_ever": 10,
+      "claimed_army": 10,
+      "new_claim_by_four": 7,
+      "held_army_at_four": 7,
+      "held_army_at_finish": 10,
+      "lost_army": 0,
+      "held_from_first_possession_to_finish": 10,
+      "built_city_by_four": 19,
+      "built_city": 19,
+      "target_city_by_four": 8,
+      "settled_exact_by_four": 40,
+      "rival_won_by_four": 17,
+      "root_leading_rival_won": 27,
+      "knights_played_by_four": 28,
+      "focal_won_by_four": 14
+    },
+    "win_change": {
+      "candidate_only": 8,
+      "released_only": 5,
+      "delta_pp": 6.25,
+      "fixed_position_ci95_pp": [
+        -8.333333333333332,
+        20.833333333333336
+      ]
+    },
+    "by_board": {
+      "998614014": {
+        "pairs": 24,
+        "candidate_action": "settlement",
+        "released_action": "card",
+        "first_card_faces": {
+          "KNIGHT": 11,
+          "VICTORY_POINT": 5,
+          "YEAR_OF_PLENTY": 4,
+          "MONOPOLY": 3,
+          "ROAD_BUILDING": 1
+        },
+        "candidate": {
+          "won": 2,
+          "held_army_ever": 0,
+          "claimed_army": 0,
+          "new_claim_by_four": 0,
+          "held_army_at_four": 0,
+          "held_army_at_finish": 0,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 0,
+          "built_city_by_four": 13,
+          "built_city": 14,
+          "target_city_by_four": 0,
+          "settled_exact_by_four": 24,
+          "rival_won_by_four": 14,
+          "root_leading_rival_won": 21,
+          "knights_played_by_four": 6,
+          "focal_won_by_four": 1
+        },
+        "released": {
+          "won": 3,
+          "held_army_ever": 3,
+          "claimed_army": 3,
+          "new_claim_by_four": 0,
+          "held_army_at_four": 0,
+          "held_army_at_finish": 3,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 3,
+          "built_city_by_four": 10,
+          "built_city": 10,
+          "target_city_by_four": 0,
+          "settled_exact_by_four": 16,
+          "rival_won_by_four": 10,
+          "root_leading_rival_won": 20,
+          "knights_played_by_four": 19,
+          "focal_won_by_four": 0
+        },
+        "event_timing": {
+          "candidate": {
+            "turns_until_claim": {
+              "events": 0,
+              "median_table_turns": null
+            },
+            "turns_until_city": {
+              "events": 14,
+              "median_table_turns": 12.0
+            },
+            "rival_finish_turns": {
+              "events": 22,
+              "median_table_turns": 14.0
+            }
+          },
+          "released": {
+            "turns_until_claim": {
+              "events": 3,
+              "median_table_turns": 20
+            },
+            "turns_until_city": {
+              "events": 10,
+              "median_table_turns": 10.0
+            },
+            "rival_finish_turns": {
+              "events": 21,
+              "median_table_turns": 18
+            }
+          }
+        },
+        "win_change": {
+          "candidate_only": 1,
+          "released_only": 2,
+          "delta_pp": -4.166666666666666,
+          "fixed_position_ci95_pp": [
+            -16.666666666666664,
+            8.333333333333332
+          ]
+        },
+        "actual_knight_pairs": {
+          "pairs": 11,
+          "candidate_action": "settlement",
+          "released_action": "card",
+          "first_card_faces": {
+            "KNIGHT": 11
+          },
+          "candidate": {
+            "won": 1,
+            "held_army_ever": 0,
+            "claimed_army": 0,
+            "new_claim_by_four": 0,
+            "held_army_at_four": 0,
+            "held_army_at_finish": 0,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 0,
+            "built_city_by_four": 4,
+            "built_city": 5,
+            "target_city_by_four": 0,
+            "settled_exact_by_four": 11,
+            "rival_won_by_four": 7,
+            "root_leading_rival_won": 10,
+            "knights_played_by_four": 3,
+            "focal_won_by_four": 1
+          },
+          "released": {
+            "won": 2,
+            "held_army_ever": 2,
+            "claimed_army": 2,
+            "new_claim_by_four": 0,
+            "held_army_at_four": 0,
+            "held_army_at_finish": 2,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 2,
+            "built_city_by_four": 4,
+            "built_city": 4,
+            "target_city_by_four": 0,
+            "settled_exact_by_four": 7,
+            "rival_won_by_four": 6,
+            "root_leading_rival_won": 9,
+            "knights_played_by_four": 12,
+            "focal_won_by_four": 0
+          },
+          "event_timing": {
+            "candidate": {
+              "turns_until_claim": {
+                "events": 0,
+                "median_table_turns": null
+              },
+              "turns_until_city": {
+                "events": 5,
+                "median_table_turns": 8
+              },
+              "rival_finish_turns": {
+                "events": 10,
+                "median_table_turns": 12.0
+              }
+            },
+            "released": {
+              "turns_until_claim": {
+                "events": 2,
+                "median_table_turns": 20.0
+              },
+              "turns_until_city": {
+                "events": 4,
+                "median_table_turns": 8.0
+              },
+              "rival_finish_turns": {
+                "events": 9,
+                "median_table_turns": 14
+              }
+            }
+          },
+          "win_change": {
+            "candidate_only": 0,
+            "released_only": 1,
+            "delta_pp": -9.090909090909092,
+            "fixed_position_ci95_pp": [
+              -27.27272727272727,
+              0.0
+            ]
+          }
+        },
+        "public_position": {
+          "field": "peers",
+          "seat": 3,
+          "turn": 45,
+          "target": 36,
+          "root_holder": null,
+          "played": 2,
+          "held_knights": 0,
+          "points": 4,
+          "max_rival_points": 8
+        }
+      },
+      "998614025": {
+        "pairs": 24,
+        "candidate_action": "card",
+        "released_action": "settlement",
+        "first_card_faces": {
+          "KNIGHT": 14,
+          "YEAR_OF_PLENTY": 6,
+          "VICTORY_POINT": 4
+        },
+        "candidate": {
+          "won": 20,
+          "held_army_ever": 18,
+          "claimed_army": 18,
+          "new_claim_by_four": 18,
+          "held_army_at_four": 18,
+          "held_army_at_finish": 17,
+          "lost_army": 1,
+          "held_from_first_possession_to_finish": 17,
+          "built_city_by_four": 7,
+          "built_city": 7,
+          "target_city_by_four": 7,
+          "settled_exact_by_four": 19,
+          "rival_won_by_four": 1,
+          "root_leading_rival_won": 3,
+          "knights_played_by_four": 21,
+          "focal_won_by_four": 20
+        },
+        "released": {
+          "won": 16,
+          "held_army_ever": 7,
+          "claimed_army": 7,
+          "new_claim_by_four": 7,
+          "held_army_at_four": 7,
+          "held_army_at_finish": 7,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 7,
+          "built_city_by_four": 9,
+          "built_city": 9,
+          "target_city_by_four": 8,
+          "settled_exact_by_four": 24,
+          "rival_won_by_four": 7,
+          "root_leading_rival_won": 7,
+          "knights_played_by_four": 9,
+          "focal_won_by_four": 14
+        },
+        "event_timing": {
+          "candidate": {
+            "turns_until_claim": {
+              "events": 18,
+              "median_table_turns": 4.0
+            },
+            "turns_until_city": {
+              "events": 7,
+              "median_table_turns": 12
+            },
+            "rival_finish_turns": {
+              "events": 4,
+              "median_table_turns": 17.5
+            }
+          },
+          "released": {
+            "turns_until_claim": {
+              "events": 7,
+              "median_table_turns": 12
+            },
+            "turns_until_city": {
+              "events": 9,
+              "median_table_turns": 4
+            },
+            "rival_finish_turns": {
+              "events": 8,
+              "median_table_turns": 12.0
+            }
+          }
+        },
+        "win_change": {
+          "candidate_only": 7,
+          "released_only": 3,
+          "delta_pp": 16.666666666666664,
+          "fixed_position_ci95_pp": [
+            -8.333333333333332,
+            41.66666666666667
+          ]
+        },
+        "actual_knight_pairs": {
+          "pairs": 14,
+          "candidate_action": "card",
+          "released_action": "settlement",
+          "first_card_faces": {
+            "KNIGHT": 14
+          },
+          "candidate": {
+            "won": 13,
+            "held_army_ever": 14,
+            "claimed_army": 14,
+            "new_claim_by_four": 14,
+            "held_army_at_four": 14,
+            "held_army_at_finish": 13,
+            "lost_army": 1,
+            "held_from_first_possession_to_finish": 13,
+            "built_city_by_four": 3,
+            "built_city": 3,
+            "target_city_by_four": 3,
+            "settled_exact_by_four": 10,
+            "rival_won_by_four": 0,
+            "root_leading_rival_won": 1,
+            "knights_played_by_four": 14,
+            "focal_won_by_four": 13
+          },
+          "released": {
+            "won": 8,
+            "held_army_ever": 2,
+            "claimed_army": 2,
+            "new_claim_by_four": 2,
+            "held_army_at_four": 2,
+            "held_army_at_finish": 2,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 2,
+            "built_city_by_four": 4,
+            "built_city": 4,
+            "target_city_by_four": 4,
+            "settled_exact_by_four": 14,
+            "rival_won_by_four": 5,
+            "root_leading_rival_won": 5,
+            "knights_played_by_four": 3,
+            "focal_won_by_four": 7
+          },
+          "event_timing": {
+            "candidate": {
+              "turns_until_claim": {
+                "events": 14,
+                "median_table_turns": 4.0
+              },
+              "turns_until_city": {
+                "events": 3,
+                "median_table_turns": 12
+              },
+              "rival_finish_turns": {
+                "events": 1,
+                "median_table_turns": 22
+              }
+            },
+            "released": {
+              "turns_until_claim": {
+                "events": 2,
+                "median_table_turns": 12.0
+              },
+              "turns_until_city": {
+                "events": 4,
+                "median_table_turns": 4.0
+              },
+              "rival_finish_turns": {
+                "events": 6,
+                "median_table_turns": 14.0
+              }
+            }
+          },
+          "win_change": {
+            "candidate_only": 5,
+            "released_only": 0,
+            "delta_pp": 35.714285714285715,
+            "fixed_position_ci95_pp": [
+              14.285714285714285,
+              64.28571428571429
+            ]
+          }
+        },
+        "public_position": {
+          "field": "mixed",
+          "seat": 0,
+          "turn": 62,
+          "target": 39,
+          "root_holder": 2,
+          "played": 3,
+          "held_knights": 0,
+          "points": 5,
+          "max_rival_points": 7
+        }
+      }
+    }
+  },
+  "index_0_to_31": {
+    "positions": 2,
+    "pairs": 64,
+    "first_card_faces": {
+      "KNIGHT": 34,
+      "ROAD_BUILDING": 2,
+      "MONOPOLY": 4,
+      "VICTORY_POINT": 13,
+      "YEAR_OF_PLENTY": 11
+    },
+    "candidate": {
+      "won": 26,
+      "held_army_ever": 23,
+      "claimed_army": 23,
+      "new_claim_by_four": 23,
+      "held_army_at_four": 23,
+      "held_army_at_finish": 22,
+      "lost_army": 1,
+      "held_from_first_possession_to_finish": 22,
+      "built_city_by_four": 24,
+      "built_city": 25,
+      "target_city_by_four": 9,
+      "settled_exact_by_four": 57,
+      "rival_won_by_four": 21,
+      "root_leading_rival_won": 35,
+      "knights_played_by_four": 38,
+      "focal_won_by_four": 24
+    },
+    "released": {
+      "won": 23,
+      "held_army_ever": 14,
+      "claimed_army": 14,
+      "new_claim_by_four": 11,
+      "held_army_at_four": 11,
+      "held_army_at_finish": 14,
+      "lost_army": 0,
+      "held_from_first_possession_to_finish": 14,
+      "built_city_by_four": 27,
+      "built_city": 27,
+      "target_city_by_four": 14,
+      "settled_exact_by_four": 54,
+      "rival_won_by_four": 28,
+      "root_leading_rival_won": 39,
+      "knights_played_by_four": 38,
+      "focal_won_by_four": 17
+    },
+    "win_change": {
+      "candidate_only": 8,
+      "released_only": 5,
+      "delta_pp": 4.6875,
+      "fixed_position_ci95_pp": [
+        -6.25,
+        15.625
+      ]
+    },
+    "by_board": {
+      "998614014": {
+        "pairs": 32,
+        "candidate_action": "settlement",
+        "released_action": "card",
+        "first_card_faces": {
+          "KNIGHT": 16,
+          "ROAD_BUILDING": 2,
+          "MONOPOLY": 4,
+          "VICTORY_POINT": 6,
+          "YEAR_OF_PLENTY": 4
+        },
+        "candidate": {
+          "won": 2,
+          "held_army_ever": 0,
+          "claimed_army": 0,
+          "new_claim_by_four": 0,
+          "held_army_at_four": 0,
+          "held_army_at_finish": 0,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 0,
+          "built_city_by_four": 15,
+          "built_city": 16,
+          "target_city_by_four": 0,
+          "settled_exact_by_four": 32,
+          "rival_won_by_four": 19,
+          "root_leading_rival_won": 29,
+          "knights_played_by_four": 11,
+          "focal_won_by_four": 1
+        },
+        "released": {
+          "won": 3,
+          "held_army_ever": 6,
+          "claimed_army": 6,
+          "new_claim_by_four": 3,
+          "held_army_at_four": 3,
+          "held_army_at_finish": 6,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 6,
+          "built_city_by_four": 12,
+          "built_city": 12,
+          "target_city_by_four": 0,
+          "settled_exact_by_four": 22,
+          "rival_won_by_four": 17,
+          "root_leading_rival_won": 28,
+          "knights_played_by_four": 27,
+          "focal_won_by_four": 0
+        },
+        "event_timing": {
+          "candidate": {
+            "turns_until_claim": {
+              "events": 0,
+              "median_table_turns": null
+            },
+            "turns_until_city": {
+              "events": 16,
+              "median_table_turns": 12.0
+            },
+            "rival_finish_turns": {
+              "events": 30,
+              "median_table_turns": 14.0
+            }
+          },
+          "released": {
+            "turns_until_claim": {
+              "events": 6,
+              "median_table_turns": 16.0
+            },
+            "turns_until_city": {
+              "events": 12,
+              "median_table_turns": 10.0
+            },
+            "rival_finish_turns": {
+              "events": 29,
+              "median_table_turns": 14
+            }
+          }
+        },
+        "win_change": {
+          "candidate_only": 1,
+          "released_only": 2,
+          "delta_pp": -3.125,
+          "fixed_position_ci95_pp": [
+            -12.5,
+            6.25
+          ]
+        },
+        "actual_knight_pairs": {
+          "pairs": 16,
+          "candidate_action": "settlement",
+          "released_action": "card",
+          "first_card_faces": {
+            "KNIGHT": 16
+          },
+          "candidate": {
+            "won": 1,
+            "held_army_ever": 0,
+            "claimed_army": 0,
+            "new_claim_by_four": 0,
+            "held_army_at_four": 0,
+            "held_army_at_finish": 0,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 0,
+            "built_city_by_four": 6,
+            "built_city": 7,
+            "target_city_by_four": 0,
+            "settled_exact_by_four": 16,
+            "rival_won_by_four": 10,
+            "root_leading_rival_won": 15,
+            "knights_played_by_four": 7,
+            "focal_won_by_four": 1
+          },
+          "released": {
+            "won": 2,
+            "held_army_ever": 5,
+            "claimed_army": 5,
+            "new_claim_by_four": 3,
+            "held_army_at_four": 3,
+            "held_army_at_finish": 5,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 5,
+            "built_city_by_four": 6,
+            "built_city": 6,
+            "target_city_by_four": 0,
+            "settled_exact_by_four": 10,
+            "rival_won_by_four": 10,
+            "root_leading_rival_won": 14,
+            "knights_played_by_four": 20,
+            "focal_won_by_four": 0
+          },
+          "event_timing": {
+            "candidate": {
+              "turns_until_claim": {
+                "events": 0,
+                "median_table_turns": null
+              },
+              "turns_until_city": {
+                "events": 7,
+                "median_table_turns": 12
+              },
+              "rival_finish_turns": {
+                "events": 15,
+                "median_table_turns": 14
+              }
+            },
+            "released": {
+              "turns_until_claim": {
+                "events": 5,
+                "median_table_turns": 12
+              },
+              "turns_until_city": {
+                "events": 6,
+                "median_table_turns": 8.0
+              },
+              "rival_finish_turns": {
+                "events": 14,
+                "median_table_turns": 14.0
+              }
+            }
+          },
+          "win_change": {
+            "candidate_only": 0,
+            "released_only": 1,
+            "delta_pp": -6.25,
+            "fixed_position_ci95_pp": [
+              -18.75,
+              0.0
+            ]
+          }
+        },
+        "public_position": {
+          "field": "peers",
+          "seat": 3,
+          "turn": 45,
+          "target": 36,
+          "root_holder": null,
+          "played": 2,
+          "held_knights": 0,
+          "points": 4,
+          "max_rival_points": 8
+        }
+      },
+      "998614025": {
+        "pairs": 32,
+        "candidate_action": "card",
+        "released_action": "settlement",
+        "first_card_faces": {
+          "VICTORY_POINT": 7,
+          "KNIGHT": 18,
+          "YEAR_OF_PLENTY": 7
+        },
+        "candidate": {
+          "won": 24,
+          "held_army_ever": 23,
+          "claimed_army": 23,
+          "new_claim_by_four": 23,
+          "held_army_at_four": 23,
+          "held_army_at_finish": 22,
+          "lost_army": 1,
+          "held_from_first_possession_to_finish": 22,
+          "built_city_by_four": 9,
+          "built_city": 9,
+          "target_city_by_four": 9,
+          "settled_exact_by_four": 25,
+          "rival_won_by_four": 2,
+          "root_leading_rival_won": 6,
+          "knights_played_by_four": 27,
+          "focal_won_by_four": 23
+        },
+        "released": {
+          "won": 20,
+          "held_army_ever": 8,
+          "claimed_army": 8,
+          "new_claim_by_four": 8,
+          "held_army_at_four": 8,
+          "held_army_at_finish": 8,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 8,
+          "built_city_by_four": 15,
+          "built_city": 15,
+          "target_city_by_four": 14,
+          "settled_exact_by_four": 32,
+          "rival_won_by_four": 11,
+          "root_leading_rival_won": 11,
+          "knights_played_by_four": 11,
+          "focal_won_by_four": 17
+        },
+        "event_timing": {
+          "candidate": {
+            "turns_until_claim": {
+              "events": 23,
+              "median_table_turns": 4
+            },
+            "turns_until_city": {
+              "events": 9,
+              "median_table_turns": 12
+            },
+            "rival_finish_turns": {
+              "events": 8,
+              "median_table_turns": 18.0
+            }
+          },
+          "released": {
+            "turns_until_claim": {
+              "events": 8,
+              "median_table_turns": 10.0
+            },
+            "turns_until_city": {
+              "events": 15,
+              "median_table_turns": 4
+            },
+            "rival_finish_turns": {
+              "events": 12,
+              "median_table_turns": 12.0
+            }
+          }
+        },
+        "win_change": {
+          "candidate_only": 7,
+          "released_only": 3,
+          "delta_pp": 12.5,
+          "fixed_position_ci95_pp": [
+            -6.25,
+            31.25
+          ]
+        },
+        "actual_knight_pairs": {
+          "pairs": 18,
+          "candidate_action": "card",
+          "released_action": "settlement",
+          "first_card_faces": {
+            "KNIGHT": 18
+          },
+          "candidate": {
+            "won": 16,
+            "held_army_ever": 18,
+            "claimed_army": 18,
+            "new_claim_by_four": 18,
+            "held_army_at_four": 18,
+            "held_army_at_finish": 17,
+            "lost_army": 1,
+            "held_from_first_possession_to_finish": 17,
+            "built_city_by_four": 4,
+            "built_city": 4,
+            "target_city_by_four": 4,
+            "settled_exact_by_four": 13,
+            "rival_won_by_four": 0,
+            "root_leading_rival_won": 1,
+            "knights_played_by_four": 19,
+            "focal_won_by_four": 15
+          },
+          "released": {
+            "won": 11,
+            "held_army_ever": 2,
+            "claimed_army": 2,
+            "new_claim_by_four": 2,
+            "held_army_at_four": 2,
+            "held_army_at_finish": 2,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 2,
+            "built_city_by_four": 7,
+            "built_city": 7,
+            "target_city_by_four": 7,
+            "settled_exact_by_four": 18,
+            "rival_won_by_four": 6,
+            "root_leading_rival_won": 6,
+            "knights_played_by_four": 4,
+            "focal_won_by_four": 9
+          },
+          "event_timing": {
+            "candidate": {
+              "turns_until_claim": {
+                "events": 18,
+                "median_table_turns": 4.0
+              },
+              "turns_until_city": {
+                "events": 4,
+                "median_table_turns": 14.0
+              },
+              "rival_finish_turns": {
+                "events": 2,
+                "median_table_turns": 21.5
+              }
+            },
+            "released": {
+              "turns_until_claim": {
+                "events": 2,
+                "median_table_turns": 12.0
+              },
+              "turns_until_city": {
+                "events": 7,
+                "median_table_turns": 4
+              },
+              "rival_finish_turns": {
+                "events": 7,
+                "median_table_turns": 14
+              }
+            }
+          },
+          "win_change": {
+            "candidate_only": 5,
+            "released_only": 0,
+            "delta_pp": 27.77777777777778,
+            "fixed_position_ci95_pp": [
+              11.11111111111111,
+              50.0
+            ]
+          }
+        },
+        "public_position": {
+          "field": "mixed",
+          "seat": 0,
+          "turn": 62,
+          "target": 39,
+          "root_holder": 2,
+          "played": 3,
+          "held_knights": 0,
+          "points": 5,
+          "max_rival_points": 7
+        }
+      }
+    }
+  },
+  "index_0_to_7": {
+    "positions": 2,
+    "pairs": 16,
+    "first_card_faces": {
+      "KNIGHT": 9,
+      "ROAD_BUILDING": 1,
+      "MONOPOLY": 1,
+      "VICTORY_POINT": 4,
+      "YEAR_OF_PLENTY": 1
+    },
+    "candidate": {
+      "won": 4,
+      "held_army_ever": 5,
+      "claimed_army": 5,
+      "new_claim_by_four": 5,
+      "held_army_at_four": 5,
+      "held_army_at_finish": 5,
+      "lost_army": 0,
+      "held_from_first_possession_to_finish": 5,
+      "built_city_by_four": 4,
+      "built_city": 4,
+      "target_city_by_four": 2,
+      "settled_exact_by_four": 14,
+      "rival_won_by_four": 6,
+      "root_leading_rival_won": 11,
+      "knights_played_by_four": 11,
+      "focal_won_by_four": 3
+    },
+    "released": {
+      "won": 4,
+      "held_army_ever": 4,
+      "claimed_army": 4,
+      "new_claim_by_four": 4,
+      "held_army_at_four": 4,
+      "held_army_at_finish": 4,
+      "lost_army": 0,
+      "held_from_first_possession_to_finish": 4,
+      "built_city_by_four": 8,
+      "built_city": 8,
+      "target_city_by_four": 6,
+      "settled_exact_by_four": 14,
+      "rival_won_by_four": 11,
+      "root_leading_rival_won": 12,
+      "knights_played_by_four": 10,
+      "focal_won_by_four": 3
+    },
+    "win_change": {
+      "candidate_only": 0,
+      "released_only": 0,
+      "delta_pp": 0.0,
+      "fixed_position_ci95_pp": [
+        0.0,
+        0.0
+      ]
+    },
+    "by_board": {
+      "998614014": {
+        "pairs": 8,
+        "candidate_action": "settlement",
+        "released_action": "card",
+        "first_card_faces": {
+          "KNIGHT": 5,
+          "ROAD_BUILDING": 1,
+          "MONOPOLY": 1,
+          "VICTORY_POINT": 1
+        },
+        "candidate": {
+          "won": 0,
+          "held_army_ever": 0,
+          "claimed_army": 0,
+          "new_claim_by_four": 0,
+          "held_army_at_four": 0,
+          "held_army_at_finish": 0,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 0,
+          "built_city_by_four": 2,
+          "built_city": 2,
+          "target_city_by_four": 0,
+          "settled_exact_by_four": 8,
+          "rival_won_by_four": 5,
+          "root_leading_rival_won": 8,
+          "knights_played_by_four": 5,
+          "focal_won_by_four": 0
+        },
+        "released": {
+          "won": 0,
+          "held_army_ever": 3,
+          "claimed_army": 3,
+          "new_claim_by_four": 3,
+          "held_army_at_four": 3,
+          "held_army_at_finish": 3,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 3,
+          "built_city_by_four": 2,
+          "built_city": 2,
+          "target_city_by_four": 0,
+          "settled_exact_by_four": 6,
+          "rival_won_by_four": 7,
+          "root_leading_rival_won": 8,
+          "knights_played_by_four": 8,
+          "focal_won_by_four": 0
+        },
+        "event_timing": {
+          "candidate": {
+            "turns_until_claim": {
+              "events": 0,
+              "median_table_turns": null
+            },
+            "turns_until_city": {
+              "events": 2,
+              "median_table_turns": 14.0
+            },
+            "rival_finish_turns": {
+              "events": 8,
+              "median_table_turns": 12.0
+            }
+          },
+          "released": {
+            "turns_until_claim": {
+              "events": 3,
+              "median_table_turns": 12
+            },
+            "turns_until_city": {
+              "events": 2,
+              "median_table_turns": 10.0
+            },
+            "rival_finish_turns": {
+              "events": 8,
+              "median_table_turns": 12.0
+            }
+          }
+        },
+        "win_change": {
+          "candidate_only": 0,
+          "released_only": 0,
+          "delta_pp": 0.0,
+          "fixed_position_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "actual_knight_pairs": {
+          "pairs": 5,
+          "candidate_action": "settlement",
+          "released_action": "card",
+          "first_card_faces": {
+            "KNIGHT": 5
+          },
+          "candidate": {
+            "won": 0,
+            "held_army_ever": 0,
+            "claimed_army": 0,
+            "new_claim_by_four": 0,
+            "held_army_at_four": 0,
+            "held_army_at_finish": 0,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 0,
+            "built_city_by_four": 2,
+            "built_city": 2,
+            "target_city_by_four": 0,
+            "settled_exact_by_four": 5,
+            "rival_won_by_four": 3,
+            "root_leading_rival_won": 5,
+            "knights_played_by_four": 4,
+            "focal_won_by_four": 0
+          },
+          "released": {
+            "won": 0,
+            "held_army_ever": 3,
+            "claimed_army": 3,
+            "new_claim_by_four": 3,
+            "held_army_at_four": 3,
+            "held_army_at_finish": 3,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 3,
+            "built_city_by_four": 2,
+            "built_city": 2,
+            "target_city_by_four": 0,
+            "settled_exact_by_four": 3,
+            "rival_won_by_four": 4,
+            "root_leading_rival_won": 5,
+            "knights_played_by_four": 8,
+            "focal_won_by_four": 0
+          },
+          "event_timing": {
+            "candidate": {
+              "turns_until_claim": {
+                "events": 0,
+                "median_table_turns": null
+              },
+              "turns_until_city": {
+                "events": 2,
+                "median_table_turns": 14.0
+              },
+              "rival_finish_turns": {
+                "events": 5,
+                "median_table_turns": 14
+              }
+            },
+            "released": {
+              "turns_until_claim": {
+                "events": 3,
+                "median_table_turns": 12
+              },
+              "turns_until_city": {
+                "events": 2,
+                "median_table_turns": 10.0
+              },
+              "rival_finish_turns": {
+                "events": 5,
+                "median_table_turns": 14
+              }
+            }
+          },
+          "win_change": {
+            "candidate_only": 0,
+            "released_only": 0,
+            "delta_pp": 0.0,
+            "fixed_position_ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "public_position": {
+          "field": "peers",
+          "seat": 3,
+          "turn": 45,
+          "target": 36,
+          "root_holder": null,
+          "played": 2,
+          "held_knights": 0,
+          "points": 4,
+          "max_rival_points": 8
+        }
+      },
+      "998614025": {
+        "pairs": 8,
+        "candidate_action": "card",
+        "released_action": "settlement",
+        "first_card_faces": {
+          "VICTORY_POINT": 3,
+          "KNIGHT": 4,
+          "YEAR_OF_PLENTY": 1
+        },
+        "candidate": {
+          "won": 4,
+          "held_army_ever": 5,
+          "claimed_army": 5,
+          "new_claim_by_four": 5,
+          "held_army_at_four": 5,
+          "held_army_at_finish": 5,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 5,
+          "built_city_by_four": 2,
+          "built_city": 2,
+          "target_city_by_four": 2,
+          "settled_exact_by_four": 6,
+          "rival_won_by_four": 1,
+          "root_leading_rival_won": 3,
+          "knights_played_by_four": 6,
+          "focal_won_by_four": 3
+        },
+        "released": {
+          "won": 4,
+          "held_army_ever": 1,
+          "claimed_army": 1,
+          "new_claim_by_four": 1,
+          "held_army_at_four": 1,
+          "held_army_at_finish": 1,
+          "lost_army": 0,
+          "held_from_first_possession_to_finish": 1,
+          "built_city_by_four": 6,
+          "built_city": 6,
+          "target_city_by_four": 6,
+          "settled_exact_by_four": 8,
+          "rival_won_by_four": 4,
+          "root_leading_rival_won": 4,
+          "knights_played_by_four": 2,
+          "focal_won_by_four": 3
+        },
+        "event_timing": {
+          "candidate": {
+            "turns_until_claim": {
+              "events": 5,
+              "median_table_turns": 4
+            },
+            "turns_until_city": {
+              "events": 2,
+              "median_table_turns": 14.0
+            },
+            "rival_finish_turns": {
+              "events": 4,
+              "median_table_turns": 19.5
+            }
+          },
+          "released": {
+            "turns_until_claim": {
+              "events": 1,
+              "median_table_turns": 8
+            },
+            "turns_until_city": {
+              "events": 6,
+              "median_table_turns": 4.0
+            },
+            "rival_finish_turns": {
+              "events": 4,
+              "median_table_turns": 12.0
+            }
+          }
+        },
+        "win_change": {
+          "candidate_only": 0,
+          "released_only": 0,
+          "delta_pp": 0.0,
+          "fixed_position_ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "actual_knight_pairs": {
+          "pairs": 4,
+          "candidate_action": "card",
+          "released_action": "settlement",
+          "first_card_faces": {
+            "KNIGHT": 4
+          },
+          "candidate": {
+            "won": 3,
+            "held_army_ever": 4,
+            "claimed_army": 4,
+            "new_claim_by_four": 4,
+            "held_army_at_four": 4,
+            "held_army_at_finish": 4,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 4,
+            "built_city_by_four": 1,
+            "built_city": 1,
+            "target_city_by_four": 1,
+            "settled_exact_by_four": 3,
+            "rival_won_by_four": 0,
+            "root_leading_rival_won": 0,
+            "knights_played_by_four": 5,
+            "focal_won_by_four": 2
+          },
+          "released": {
+            "won": 3,
+            "held_army_ever": 0,
+            "claimed_army": 0,
+            "new_claim_by_four": 0,
+            "held_army_at_four": 0,
+            "held_army_at_finish": 0,
+            "lost_army": 0,
+            "held_from_first_possession_to_finish": 0,
+            "built_city_by_four": 3,
+            "built_city": 3,
+            "target_city_by_four": 3,
+            "settled_exact_by_four": 4,
+            "rival_won_by_four": 1,
+            "root_leading_rival_won": 1,
+            "knights_played_by_four": 1,
+            "focal_won_by_four": 2
+          },
+          "event_timing": {
+            "candidate": {
+              "turns_until_claim": {
+                "events": 4,
+                "median_table_turns": 4.0
+              },
+              "turns_until_city": {
+                "events": 1,
+                "median_table_turns": 16
+              },
+              "rival_finish_turns": {
+                "events": 1,
+                "median_table_turns": 21
+              }
+            },
+            "released": {
+              "turns_until_claim": {
+                "events": 0,
+                "median_table_turns": null
+              },
+              "turns_until_city": {
+                "events": 3,
+                "median_table_turns": 8
+              },
+              "rival_finish_turns": {
+                "events": 1,
+                "median_table_turns": 14
+              }
+            }
+          },
+          "win_change": {
+            "candidate_only": 0,
+            "released_only": 0,
+            "delta_pp": 0.0,
+            "fixed_position_ci95_pp": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "public_position": {
+          "field": "mixed",
+          "seat": 0,
+          "turn": 62,
+          "target": 39,
+          "root_holder": 2,
+          "played": 3,
+          "held_knights": 0,
+          "points": 5,
+          "max_rival_points": 7
+        }
+      }
+    }
+  }
+}
