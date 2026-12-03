@@ -138,12 +138,28 @@ Offering brick and wheat for ore instead funded a city upgrade but left it
 at nine. The planner withholds the player offer when it can certify the win.
 [Replayed position](experiments/finish-protected-pricing/README.md)
 
-The simulator gives the planner one proposal opportunity per turn and reports
-`focal_offers` and `focal_offers_accepted`. Runs with pricing carry the
+The simulator normally gives the planner one proposal opportunity per turn and reports
+`focal_offers` and `focal_offers_accepted`. Runs with standard pricing carry the
 `+protected-pricing-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
 focal offers, or pass `planner_trades=False` to the evaluation API. Heuristic
 opponents can still propose trades. Native evaluation and explicit
 `no_offers=True` protocols suppress all domestic offers.
+
+For matched experiments, `--planner-trade-timing after-abstention` lets the focal
+planner look again after passing and then paying for a build, trading with the
+bank, or playing Monopoly or Year of Plenty. `after-refusal` lets it approach
+another eligible partner after a rejection. `second-window` enables both
+triggers and can also reassess after a completed trade followed by an economic
+move. Each rule allows at most one additional lookup per turn. The ordinary
+price and same-turn win checks run at each lookup. Python evaluations take the
+same values in `planner_trade_timing`. [Tournament examples and paired games](experiments/v7-improvements/README.md)
+
+Use `--planner-pricing learned` or `planner_pricing="learned"` to try a scorer
+fitted to recorded human trade choices. When the usual point-building price
+has no offer, the scorer can propose an exchange that funds a road or
+development card. It evaluates resource scarcity and which partner can pay.
+Both kinds of offer pass the v8 same-turn win check.
+[Pricing evidence and v8 compatibility](experiments/v7-improvements/pricing/README.md)
 
 Against the hybrid pool, the default won 170/384 games versus 131/384 with
 outgoing offers disabled. The paired gain was 10.16 percentage points

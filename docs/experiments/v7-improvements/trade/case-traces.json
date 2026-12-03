@@ -1,0 +1,1119 @@
+[
+  {
+    "arm": "after_abstention",
+    "outcome": "gain",
+    "board": 941360007,
+    "focal_seat": 1,
+    "field": "mixed",
+    "turn": 39,
+    "base": {
+      "turn": [
+        {
+          "version": 121,
+          "actor": 1,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 3,
+          "focal_hand_before_action": {
+            "BRICK": 2,
+            "SHEEP": 2,
+            "ORE": 4
+          },
+          "legal_point_builds": [],
+          "give": {
+            "ORE": 4
+          },
+          "receive": {
+            "WHEAT": 1
+          }
+        },
+        {
+          "version": 122,
+          "actor": 1,
+          "action": "END_TURN",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 3,
+          "focal_hand_before_action": {
+            "BRICK": 2,
+            "SHEEP": 2,
+            "WHEAT": 1
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 2,
+      "scores": [
+        6,
+        9,
+        10,
+        8
+      ],
+      "complete_game_sha256": "c099c18a399f56698f7be8c655e725717d3dcbecf13322d85bf1d80072dcb60a"
+    },
+    "alternative": {
+      "turn": [
+        {
+          "version": 121,
+          "actor": 1,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 3,
+          "focal_hand_before_action": {
+            "BRICK": 2,
+            "SHEEP": 2,
+            "ORE": 4
+          },
+          "legal_point_builds": [],
+          "give": {
+            "ORE": 4
+          },
+          "receive": {
+            "WHEAT": 1
+          }
+        },
+        {
+          "version": 123,
+          "actor": 0,
+          "action": "ACCEPT_TRADE",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 3,
+          "proposal": {
+            "from": 1,
+            "to": 0,
+            "give": {
+              "BRICK": 1,
+              "SHEEP": 1
+            },
+            "receive": {
+              "WOOD": 1
+            }
+          }
+        },
+        {
+          "version": 124,
+          "actor": 1,
+          "action": "BUILD_SETTLEMENT",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 4,
+          "target": 47,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 1,
+            "SHEEP": 1,
+            "WHEAT": 1
+          },
+          "legal_point_builds": [
+            [
+              "BUILD_SETTLEMENT",
+              47
+            ]
+          ]
+        },
+        {
+          "version": 125,
+          "actor": 1,
+          "action": "END_TURN",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "focal_hand_before_action": {},
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 1,
+      "scores": [
+        5,
+        10,
+        9,
+        8
+      ],
+      "complete_game_sha256": "fee25b2775f654284314ee8743c2960355baa73d47aaa9480159606516ff2988"
+    }
+  },
+  {
+    "arm": "after_abstention",
+    "outcome": "loss",
+    "board": 941360014,
+    "focal_seat": 3,
+    "field": "peer",
+    "turn": 85,
+    "base": {
+      "turn": [
+        {
+          "version": 305,
+          "actor": 3,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 6,
+          "focal_hand_before_action": {
+            "BRICK": 4,
+            "ORE": 6
+          },
+          "legal_point_builds": [],
+          "give": {
+            "ORE": 3
+          },
+          "receive": {
+            "WHEAT": 1
+          }
+        },
+        {
+          "version": 306,
+          "actor": 3,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 6,
+          "focal_hand_before_action": {
+            "BRICK": 4,
+            "WHEAT": 1,
+            "ORE": 3
+          },
+          "legal_point_builds": [],
+          "give": {
+            "BRICK": 3
+          },
+          "receive": {
+            "WHEAT": 1
+          }
+        },
+        {
+          "version": 307,
+          "actor": 3,
+          "action": "BUILD_CITY",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 7,
+          "target": 2,
+          "focal_hand_before_action": {
+            "BRICK": 1,
+            "WHEAT": 2,
+            "ORE": 3
+          },
+          "legal_point_builds": [
+            [
+              "BUILD_CITY",
+              2
+            ],
+            [
+              "BUILD_CITY",
+              39
+            ],
+            [
+              "BUILD_CITY",
+              44
+            ],
+            [
+              "BUILD_CITY",
+              8
+            ]
+          ]
+        },
+        {
+          "version": 308,
+          "actor": 3,
+          "action": "END_TURN",
+          "focal_public_vp_before": 7,
+          "focal_public_vp_after": 7,
+          "focal_hand_before_action": {
+            "BRICK": 1
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 3,
+      "scores": [
+        7,
+        7,
+        6,
+        10
+      ],
+      "complete_game_sha256": "3f4a2a87848f4d51a11620d8b91bc59625a01aafc5088c03a5b900843c8f52fd"
+    },
+    "alternative": {
+      "turn": [
+        {
+          "version": 305,
+          "actor": 3,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 6,
+          "focal_hand_before_action": {
+            "BRICK": 4,
+            "ORE": 6
+          },
+          "legal_point_builds": [],
+          "give": {
+            "ORE": 3
+          },
+          "receive": {
+            "WHEAT": 1
+          }
+        },
+        {
+          "version": 307,
+          "actor": 0,
+          "action": "ACCEPT_TRADE",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 6,
+          "proposal": {
+            "from": 3,
+            "to": 0,
+            "give": {
+              "BRICK": 2
+            },
+            "receive": {
+              "WHEAT": 1
+            }
+          }
+        },
+        {
+          "version": 308,
+          "actor": 3,
+          "action": "BUILD_CITY",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 7,
+          "target": 2,
+          "focal_hand_before_action": {
+            "BRICK": 2,
+            "WHEAT": 2,
+            "ORE": 3
+          },
+          "legal_point_builds": [
+            [
+              "BUILD_CITY",
+              2
+            ],
+            [
+              "BUILD_CITY",
+              39
+            ],
+            [
+              "BUILD_CITY",
+              44
+            ],
+            [
+              "BUILD_CITY",
+              8
+            ]
+          ]
+        },
+        {
+          "version": 309,
+          "actor": 3,
+          "action": "END_TURN",
+          "focal_public_vp_before": 7,
+          "focal_public_vp_after": 7,
+          "focal_hand_before_action": {
+            "BRICK": 2
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 0,
+      "scores": [
+        10,
+        5,
+        3,
+        7
+      ],
+      "complete_game_sha256": "3b0e1c34e4c98834f40671dcd5769869962ee096cfd08d5810446112343dfeab"
+    }
+  },
+  {
+    "arm": "after_abstention",
+    "outcome": "accepted_without_point_build_1",
+    "board": 941360027,
+    "focal_seat": 2,
+    "field": "mixed",
+    "turn": 28,
+    "base": {
+      "turn": [
+        {
+          "version": 95,
+          "actor": 2,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 3,
+          "focal_hand_before_action": {
+            "BRICK": 3,
+            "SHEEP": 6,
+            "ORE": 1
+          },
+          "legal_point_builds": [],
+          "give": {
+            "SHEEP": 4
+          },
+          "receive": {
+            "WOOD": 1
+          }
+        },
+        {
+          "version": 96,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 5,
+          "target": 0,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 3,
+            "SHEEP": 2,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 97,
+          "actor": 2,
+          "action": "END_TURN",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {
+            "BRICK": 2,
+            "SHEEP": 2,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 2,
+      "scores": [
+        5,
+        8,
+        10,
+        6
+      ],
+      "complete_game_sha256": "6d556d1d84e249c4603b9c608d366ab0122ce601024e6b22018303ffcb26644b"
+    },
+    "alternative": {
+      "turn": [
+        {
+          "version": 95,
+          "actor": 2,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 3,
+          "focal_hand_before_action": {
+            "BRICK": 3,
+            "SHEEP": 6,
+            "ORE": 1
+          },
+          "legal_point_builds": [],
+          "give": {
+            "SHEEP": 4
+          },
+          "receive": {
+            "WOOD": 1
+          }
+        },
+        {
+          "version": 97,
+          "actor": 0,
+          "action": "ACCEPT_TRADE",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 3,
+          "proposal": {
+            "from": 2,
+            "to": 0,
+            "give": {
+              "BRICK": 1,
+              "ORE": 1
+            },
+            "receive": {
+              "WHEAT": 1
+            }
+          }
+        },
+        {
+          "version": 98,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 3,
+          "focal_public_vp_after": 5,
+          "target": 0,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 2,
+            "SHEEP": 2,
+            "WHEAT": 1
+          },
+          "legal_point_builds": [
+            [
+              "BUILD_SETTLEMENT",
+              14
+            ],
+            [
+              "BUILD_SETTLEMENT",
+              15
+            ]
+          ]
+        },
+        {
+          "version": 99,
+          "actor": 2,
+          "action": "END_TURN",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {
+            "BRICK": 1,
+            "SHEEP": 2,
+            "WHEAT": 1
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 2,
+      "scores": [
+        6,
+        6,
+        10,
+        6
+      ],
+      "complete_game_sha256": "20238758dfd14912366cedb0791fdcec98e867d70ad893e4a143cf5d4177f47c"
+    }
+  },
+  {
+    "arm": "after_abstention",
+    "outcome": "accepted_without_point_build_2",
+    "board": 941360061,
+    "focal_seat": 3,
+    "field": "premium",
+    "turn": 45,
+    "base": {
+      "turn": [
+        {
+          "version": 154,
+          "actor": 3,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {
+            "WOOD": 3,
+            "SHEEP": 4,
+            "WHEAT": 2
+          },
+          "legal_point_builds": [],
+          "give": {
+            "SHEEP": 4
+          },
+          "receive": {
+            "BRICK": 1
+          }
+        },
+        {
+          "version": 155,
+          "actor": 3,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 7,
+          "target": 1,
+          "focal_hand_before_action": {
+            "WOOD": 3,
+            "BRICK": 1,
+            "WHEAT": 2
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 156,
+          "actor": 3,
+          "action": "END_TURN",
+          "focal_public_vp_before": 7,
+          "focal_public_vp_after": 7,
+          "focal_hand_before_action": {
+            "WOOD": 2,
+            "WHEAT": 2
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 3,
+      "scores": [
+        6,
+        3,
+        4,
+        10
+      ],
+      "complete_game_sha256": "dfd5d11939f0c3b0c656be3e86894be9d82812251318288b8037d02d3e76d6b9"
+    },
+    "alternative": {
+      "turn": [
+        {
+          "version": 159,
+          "actor": 3,
+          "action": "MARITIME_TRADE",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "SHEEP": 4,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": [],
+          "give": {
+            "SHEEP": 4
+          },
+          "receive": {
+            "BRICK": 1
+          }
+        },
+        {
+          "version": 161,
+          "actor": 0,
+          "action": "ACCEPT_TRADE",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "proposal": {
+            "from": 3,
+            "to": 0,
+            "give": {
+              "ORE": 1
+            },
+            "receive": {
+              "SHEEP": 1
+            }
+          }
+        },
+        {
+          "version": 162,
+          "actor": 3,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 7,
+          "target": 1,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 1,
+            "SHEEP": 1,
+            "WHEAT": 1
+          },
+          "legal_point_builds": [
+            [
+              "BUILD_SETTLEMENT",
+              12
+            ]
+          ]
+        },
+        {
+          "version": 163,
+          "actor": 3,
+          "action": "END_TURN",
+          "focal_public_vp_before": 7,
+          "focal_public_vp_after": 7,
+          "focal_hand_before_action": {
+            "SHEEP": 1,
+            "WHEAT": 1
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 0,
+      "scores": [
+        10,
+        5,
+        5,
+        6
+      ],
+      "complete_game_sha256": "8b7c42945d50dd203d64a13aa983cf88491e4799282f3f23562875aaaa18e5c8"
+    }
+  },
+  {
+    "arm": "after_refusal",
+    "outcome": "loss",
+    "board": 941360014,
+    "focal_seat": 3,
+    "field": "peer",
+    "turn": 57,
+    "base": {
+      "turn": [
+        {
+          "version": 191,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "ORE",
+          "focal_hand_before_action": {
+            "WOOD": 3,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 2
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 192,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "WOOD",
+          "focal_hand_before_action": {
+            "WOOD": 3,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 193,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "WOOD",
+          "focal_hand_before_action": {
+            "WOOD": 2,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 194,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "BRICK",
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 195,
+          "actor": 3,
+          "action": "MOVE_ROBBER",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "target": 3,
+          "partner": 1,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 1,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 197,
+          "actor": 1,
+          "action": "REJECT_TRADE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "proposal": {
+            "from": 3,
+            "to": 1,
+            "give": {
+              "WOOD": 1,
+              "ORE": 1
+            },
+            "receive": {
+              "SHEEP": 1
+            }
+          }
+        },
+        {
+          "version": 198,
+          "actor": 3,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 6,
+          "target": 50,
+          "focal_hand_before_action": {
+            "WOOD": 2,
+            "BRICK": 1,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 199,
+          "actor": 3,
+          "action": "END_TURN",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 6,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 3,
+      "scores": [
+        7,
+        7,
+        6,
+        10
+      ],
+      "complete_game_sha256": "3f4a2a87848f4d51a11620d8b91bc59625a01aafc5088c03a5b900843c8f52fd"
+    },
+    "alternative": {
+      "turn": [
+        {
+          "version": 191,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "ORE",
+          "focal_hand_before_action": {
+            "WOOD": 3,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 2
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 192,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "WOOD",
+          "focal_hand_before_action": {
+            "WOOD": 3,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 193,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "WOOD",
+          "focal_hand_before_action": {
+            "WOOD": 2,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 194,
+          "actor": 3,
+          "action": "DISCARD_RESOURCE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "resource": "BRICK",
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 2,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 195,
+          "actor": 3,
+          "action": "MOVE_ROBBER",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "target": 3,
+          "partner": 1,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 1,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 197,
+          "actor": 1,
+          "action": "REJECT_TRADE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "proposal": {
+            "from": 3,
+            "to": 1,
+            "give": {
+              "WOOD": 1,
+              "ORE": 1
+            },
+            "receive": {
+              "SHEEP": 1
+            }
+          }
+        },
+        {
+          "version": 199,
+          "actor": 0,
+          "action": "ACCEPT_TRADE",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 4,
+          "proposal": {
+            "from": 3,
+            "to": 0,
+            "give": {
+              "WOOD": 1,
+              "ORE": 1
+            },
+            "receive": {
+              "SHEEP": 1
+            }
+          }
+        },
+        {
+          "version": 200,
+          "actor": 3,
+          "action": "BUILD_SETTLEMENT",
+          "focal_public_vp_before": 4,
+          "focal_public_vp_after": 5,
+          "target": 44,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 1,
+            "SHEEP": 1,
+            "WHEAT": 1
+          },
+          "legal_point_builds": [
+            [
+              "BUILD_SETTLEMENT",
+              44
+            ]
+          ]
+        },
+        {
+          "version": 201,
+          "actor": 3,
+          "action": "END_TURN",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {},
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 0,
+      "scores": [
+        10,
+        5,
+        3,
+        6
+      ],
+      "complete_game_sha256": "5cff5e7fb83c9b5bafd9d1aa43e1056d637354bd63d03d88723dd95c789a0447"
+    }
+  },
+  {
+    "arm": "after_refusal",
+    "outcome": "gain",
+    "board": 941360025,
+    "focal_seat": 2,
+    "field": "premium",
+    "turn": 56,
+    "base": {
+      "turn": [
+        {
+          "version": 181,
+          "actor": 3,
+          "action": "REJECT_TRADE",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "proposal": {
+            "from": 2,
+            "to": 3,
+            "give": {
+              "WOOD": 1,
+              "BRICK": 1
+            },
+            "receive": {
+              "ORE": 1
+            }
+          }
+        },
+        {
+          "version": 182,
+          "actor": 2,
+          "action": "BUY_DEVELOPMENT_CARD",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {
+            "WOOD": 2,
+            "BRICK": 2,
+            "SHEEP": 2,
+            "WHEAT": 2,
+            "ORE": 2
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 183,
+          "actor": 2,
+          "action": "BUY_DEVELOPMENT_CARD",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {
+            "WOOD": 2,
+            "BRICK": 2,
+            "SHEEP": 1,
+            "WHEAT": 1,
+            "ORE": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 184,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "target": 13,
+          "focal_hand_before_action": {
+            "WOOD": 2,
+            "BRICK": 2
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 185,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "target": 15,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 1
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 186,
+          "actor": 2,
+          "action": "END_TURN",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "focal_hand_before_action": {},
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 1,
+      "scores": [
+        5,
+        11,
+        7,
+        7
+      ],
+      "complete_game_sha256": "241fda07c8a85a5af61e7b8040a795faa26a1bccc1ff0f984d66f3c100bc6fff"
+    },
+    "alternative": {
+      "turn": [
+        {
+          "version": 181,
+          "actor": 3,
+          "action": "REJECT_TRADE",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "proposal": {
+            "from": 2,
+            "to": 3,
+            "give": {
+              "WOOD": 1,
+              "BRICK": 1
+            },
+            "receive": {
+              "ORE": 1
+            }
+          }
+        },
+        {
+          "version": 183,
+          "actor": 0,
+          "action": "ACCEPT_TRADE",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 5,
+          "proposal": {
+            "from": 2,
+            "to": 0,
+            "give": {
+              "WOOD": 1
+            },
+            "receive": {
+              "ORE": 1
+            }
+          }
+        },
+        {
+          "version": 184,
+          "actor": 2,
+          "action": "BUILD_CITY",
+          "focal_public_vp_before": 5,
+          "focal_public_vp_after": 6,
+          "target": 43,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 2,
+            "SHEEP": 2,
+            "WHEAT": 2,
+            "ORE": 3
+          },
+          "legal_point_builds": [
+            [
+              "BUILD_CITY",
+              10
+            ],
+            [
+              "BUILD_CITY",
+              32
+            ],
+            [
+              "BUILD_CITY",
+              43
+            ]
+          ]
+        },
+        {
+          "version": 185,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 6,
+          "target": 22,
+          "focal_hand_before_action": {
+            "WOOD": 1,
+            "BRICK": 2,
+            "SHEEP": 2
+          },
+          "legal_point_builds": []
+        },
+        {
+          "version": 186,
+          "actor": 2,
+          "action": "END_TURN",
+          "focal_public_vp_before": 6,
+          "focal_public_vp_after": 6,
+          "focal_hand_before_action": {
+            "BRICK": 1,
+            "SHEEP": 2
+          },
+          "legal_point_builds": []
+        }
+      ],
+      "winner": 2,
+      "scores": [
+        4,
+        9,
+        10,
+        7
+      ],
+      "complete_game_sha256": "fb08e65eac7c54f6583fc6040512eb058d03c58790006b5dcfcb5465b81e5ed1"
+    }
+  }
+]

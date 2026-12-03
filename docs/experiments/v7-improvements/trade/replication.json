@@ -1,0 +1,164 @@
+{
+  "journal_sha256": [
+    "7529f1ea550b375ed3c67101ffb5fa0edc4bcf6035e71bab239c934134a0b053",
+    "c824c3713ba118997f6cb76e7be0159a89c643ce7a55e368407e93be9ba4e6dc"
+  ],
+  "pooled": {
+    "boards": 512,
+    "wins": {
+      "base": 220,
+      "full_second": 226
+    },
+    "full_second_vs_base": {
+      "gained": 44,
+      "lost": 38,
+      "win_pp": 1.171875,
+      "win_95": [
+        -2.34375,
+        4.6875
+      ],
+      "exact_p": 0.5811144541766469,
+      "capped_vp_delta": 0.115234375,
+      "capped_vp_95": [
+        0.00390625,
+        0.228515625
+      ]
+    }
+  },
+  "fields": {
+    "ordinary": {
+      "boards": 128,
+      "wins": {
+        "base": 61,
+        "full_second": 62
+      },
+      "full_second_vs_base": {
+        "gained": 11,
+        "lost": 10,
+        "win_pp": 0.78125,
+        "win_95": [
+          -6.25,
+          7.8125
+        ],
+        "exact_p": 1.0,
+        "capped_vp_delta": 0.03125,
+        "capped_vp_95": [
+          -0.171875,
+          0.234375
+        ]
+      }
+    },
+    "premium": {
+      "boards": 128,
+      "wins": {
+        "base": 62,
+        "full_second": 63
+      },
+      "full_second_vs_base": {
+        "gained": 11,
+        "lost": 10,
+        "win_pp": 0.78125,
+        "win_95": [
+          -6.25,
+          7.8125
+        ],
+        "exact_p": 1.0,
+        "capped_vp_delta": 0.125,
+        "capped_vp_95": [
+          -0.1171875,
+          0.375
+        ]
+      }
+    },
+    "peer": {
+      "boards": 128,
+      "wins": {
+        "base": 29,
+        "full_second": 33
+      },
+      "full_second_vs_base": {
+        "gained": 12,
+        "lost": 8,
+        "win_pp": 3.125,
+        "win_95": [
+          -3.125,
+          9.375
+        ],
+        "exact_p": 0.5034446716308594,
+        "capped_vp_delta": 0.25,
+        "capped_vp_95": [
+          0.0234375,
+          0.4765625
+        ]
+      }
+    },
+    "mixed": {
+      "boards": 128,
+      "wins": {
+        "base": 68,
+        "full_second": 68
+      },
+      "full_second_vs_base": {
+        "gained": 10,
+        "lost": 10,
+        "win_pp": 0.0,
+        "win_95": [
+          -7.03125,
+          7.03125
+        ],
+        "exact_p": 1.0,
+        "capped_vp_delta": 0.0546875,
+        "capped_vp_95": [
+          -0.15625,
+          0.2734375
+        ]
+      }
+    }
+  },
+  "cohorts": {
+    "926481": {
+      "boards": 256,
+      "wins": {
+        "base": 108,
+        "full_second": 120
+      },
+      "full_second_vs_base": {
+        "gained": 27,
+        "lost": 15,
+        "win_pp": 4.6875,
+        "win_95": [
+          -0.390625,
+          9.765625
+        ],
+        "exact_p": 0.08842954698775429,
+        "capped_vp_delta": 0.203125,
+        "capped_vp_95": [
+          0.03515625,
+          0.3671875
+        ]
+      }
+    },
+    "941360": {
+      "boards": 256,
+      "wins": {
+        "base": 112,
+        "full_second": 106
+      },
+      "full_second_vs_base": {
+        "gained": 17,
+        "lost": 23,
+        "win_pp": -2.34375,
+        "win_95": [
+          -7.03125,
+          2.34375
+        ],
+        "exact_p": 0.42959050784338615,
+        "capped_vp_delta": 0.02734375,
+        "capped_vp_95": [
+          -0.1171875,
+          0.17578125
+        ]
+      }
+    }
+  }
+}

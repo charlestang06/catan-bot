@@ -1,0 +1,5 @@
+# Trade timing when opponents can also reopen negotiations
+
+Earlier comparisons gave all three opponents one outgoing lookup per turn. To check how that restriction affects transfer, give each opponent the v8 policy, protected prices and full second window in every game. Compare a focal v8 with single, after-abstention, or full second timing. The last setting seats four copies of the same player. Each seat receives its own planner, public hand beliefs and proposal history.
+
+Use 48 fresh boards starting at 974623000 and chance domain 974623. Each board contributes one matched triple with the same focal seat, alternating through all four seats. Run all games to ten points. Check identical starting deck and dice prefix and record final scores and offers by seat. Report focal wins, both directions of winner changes and whole-board 95% bootstrap intervals. This single synthetic opponent field is a transfer check. The comparison on 256 previously registered boards retains its original criteria.

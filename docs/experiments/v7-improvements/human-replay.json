@@ -1,0 +1,156 @@
+{
+  "development": {
+    "boards": 5,
+    "counts": {
+      "ordinary": 1232,
+      "labeled": 1160,
+      "v7_exact": 814,
+      "v8_exact": 814,
+      "road_card_legal": 29,
+      "road_card_certified": 0,
+      "directed_offers": 20,
+      "at_first_window": 17,
+      "at_later_window": 3,
+      "late_with_verified_economic_action": 2,
+      "late_with_prior_economic_action_after_v7_pass": 2
+    },
+    "changed_moves": [],
+    "later_directed_offers": [
+      {
+        "id": "s2-league5-game1:proposal:2430",
+        "turn": 42,
+        "prior_paid_or_economic_actions": [
+          "BUILD_ROAD"
+        ],
+        "v7_first_window": "pass",
+        "give": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "s2-league5-game3:proposal:912",
+        "turn": 16,
+        "prior_paid_or_economic_actions": [],
+        "v7_first_window": "pass",
+        "give": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "s2-league5-game4:proposal:3237",
+        "turn": 52,
+        "prior_paid_or_economic_actions": [
+          "BUILD_ROAD"
+        ],
+        "v7_first_window": "pass",
+        "give": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "input_sha256": {
+      "decisions.jsonl.gz": "25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1",
+      "labels.jsonl.gz": "748632204aa49a5655e422a4f514a388ba65bf6f34ae93581733fac6ec55968d"
+    }
+  },
+  "holdout": {
+    "boards": 7,
+    "counts": {
+      "ordinary": 1591,
+      "labeled": 1517,
+      "v7_exact": 1011,
+      "v8_exact": 1011,
+      "road_card_legal": 6,
+      "road_card_certified": 0,
+      "directed_offers": 18,
+      "at_first_window": 16,
+      "at_later_window": 2,
+      "late_with_verified_economic_action": 2,
+      "late_with_prior_economic_action_after_v7_pass": 1
+    },
+    "changed_moves": [],
+    "later_directed_offers": [
+      {
+        "id": "s1-league3-game3:proposal:2285",
+        "turn": 40,
+        "prior_paid_or_economic_actions": [
+          "BUY_DEVELOPMENT_CARD"
+        ],
+        "v7_first_window": "offer",
+        "give": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "id": "s2-leagueM-game3:proposal:2260",
+        "turn": 36,
+        "prior_paid_or_economic_actions": [
+          "BUILD_ROAD"
+        ],
+        "v7_first_window": "pass",
+        "give": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "input_sha256": {
+      "decisions.jsonl.gz": "3c1812d71cd5547c6d830ebc70d35e5a43892d3cdf05482dc629a7162e217c2b",
+      "labels.jsonl.gz": "14bb91343363997de9040a6ff40cdfddef3d298a0a40f4ddc77da2bfd44f4df8"
+    }
+  }
+}

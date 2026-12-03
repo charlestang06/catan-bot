@@ -1,0 +1,96 @@
+{
+  "development": {
+    "source_sha256": {
+      "decisions.jsonl.gz": "25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1",
+      "labels.jsonl.gz": "748632204aa49a5655e422a4f514a388ba65bf6f34ae93581733fac6ec55968d"
+    },
+    "by_window": {
+      "first": {
+        "directed_human_proposals": 17,
+        "could_buy_connected_point_build_before_human_offer": 0,
+        "could_buy_connected_point_build_if_human_offer_accepted": 6,
+        "human_terms_newly_fund_a_connected_point_build": 6,
+        "human_price_in_stock_shape": 15,
+        "would_propose_on_this_observation": 7,
+        "matched_terms": 3,
+        "matched_recipient_regardless_of_terms": 3,
+        "matched_terms_and_recipient": 1
+      },
+      "later": {
+        "directed_human_proposals": 3,
+        "could_buy_connected_point_build_before_human_offer": 0,
+        "could_buy_connected_point_build_if_human_offer_accepted": 3,
+        "human_terms_newly_fund_a_connected_point_build": 3,
+        "human_price_in_stock_shape": 2,
+        "would_propose_on_this_observation": 2,
+        "matched_terms": 1,
+        "matched_recipient_regardless_of_terms": 1,
+        "matched_terms_and_recipient": 1
+      }
+    },
+    "next_native_action_after_exact_linked_acceptances": {
+      "point_fundable": {
+        "BUILD_SETTLEMENT": 5,
+        "BUILD_CITY": 2,
+        "END_TURN": 1
+      },
+      "no_point_fundable": {
+        "END_TURN": 3,
+        "BUILD_ROAD": 6,
+        "BUY_DEVELOPMENT_CARD": 2
+      }
+    },
+    "later_request_examples_where_v7_proposes": [
+      {
+        "game": "s2-league5-game1",
+        "event_index": 2430,
+        "terms_matched": true,
+        "recipient_matched": true
+      },
+      {
+        "game": "s2-league5-game3",
+        "event_index": 912,
+        "terms_matched": false,
+        "recipient_matched": false
+      }
+    ]
+  },
+  "holdout": {
+    "source_sha256": {
+      "decisions.jsonl.gz": "3c1812d71cd5547c6d830ebc70d35e5a43892d3cdf05482dc629a7162e217c2b",
+      "labels.jsonl.gz": "14bb91343363997de9040a6ff40cdfddef3d298a0a40f4ddc77da2bfd44f4df8"
+    },
+    "by_window": {
+      "first": {
+        "directed_human_proposals": 16,
+        "could_buy_connected_point_build_before_human_offer": 0,
+        "could_buy_connected_point_build_if_human_offer_accepted": 5,
+        "human_terms_newly_fund_a_connected_point_build": 5,
+        "human_price_in_stock_shape": 15,
+        "would_propose_on_this_observation": 8,
+        "matched_terms": 2,
+        "matched_recipient_regardless_of_terms": 2,
+        "matched_terms_and_recipient": 1
+      },
+      "later": {
+        "directed_human_proposals": 2,
+        "could_buy_connected_point_build_before_human_offer": 0,
+        "could_buy_connected_point_build_if_human_offer_accepted": 0,
+        "human_terms_newly_fund_a_connected_point_build": 0,
+        "human_price_in_stock_shape": 2,
+        "would_propose_on_this_observation": 0
+      }
+    },
+    "next_native_action_after_exact_linked_acceptances": {
+      "point_fundable": {
+        "BUILD_SETTLEMENT": 5
+      },
+      "no_point_fundable": {
+        "BUY_DEVELOPMENT_CARD": 3,
+        "BUILD_ROAD": 6,
+        "END_TURN": 3
+      }
+    },
+    "later_request_examples_where_v7_proposes": []
+  }
+}

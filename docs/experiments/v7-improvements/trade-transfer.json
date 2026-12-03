@@ -1,0 +1,63 @@
+{
+  "games": 256,
+  "journal_sha256": "5377536fd6f0cb540d420f1a331fef40c9cb41eb626e9ab36618d922ec9db24e",
+  "wins": {
+    "single": 28,
+    "after-abstention": 25,
+    "second-window": 29,
+    "defer-until-offer": 28
+  },
+  "contrasts": [
+    {
+      "mode": "after-abstention",
+      "base": "single",
+      "won_gained": 2,
+      "won_lost": 5,
+      "delta_pp": -4.6875,
+      "ci95_pp": [
+        -12.5,
+        3.125
+      ],
+      "changed": 38
+    },
+    {
+      "mode": "second-window",
+      "base": "single",
+      "won_gained": 7,
+      "won_lost": 6,
+      "delta_pp": 1.5625,
+      "ci95_pp": [
+        -9.375,
+        12.5
+      ],
+      "changed": 48
+    },
+    {
+      "mode": "defer-until-offer",
+      "base": "single",
+      "won_gained": 4,
+      "won_lost": 4,
+      "delta_pp": 0.0,
+      "ci95_pp": [
+        -9.375,
+        7.8125
+      ],
+      "changed": 44
+    },
+    {
+      "mode": "defer-until-offer",
+      "base": "after-abstention",
+      "won_gained": 4,
+      "won_lost": 1,
+      "delta_pp": 4.6875,
+      "ci95_pp": [
+        -1.5625,
+        10.9375
+      ],
+      "changed": 16
+    }
+  ],
+  "late_offers": 16,
+  "accepted": 11,
+  "followed_by_point_build": 11
+}

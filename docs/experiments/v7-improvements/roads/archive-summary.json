@@ -1,0 +1,1963 @@
+{
+  "boards": 23,
+  "boards_with_sites": 23,
+  "sites": 23,
+  "outcomes": {
+    "acquired": 19,
+    "open_at_end": 3,
+    "self_adjacent": 1
+  },
+  "acquired_own_turns": {
+    "1": 2,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 3,
+    "6": 1,
+    "7": 1,
+    "9": 2,
+    "10": 1
+  },
+  "rival_distance": {
+    "1": 5,
+    "2": 13,
+    "3": 3,
+    "4": 2
+  },
+  "route_lengths": {
+    "1": 16,
+    "2": 7
+  },
+  "missing_hand_support": 0,
+  "mean_original_forecast": 0.9945652173913043,
+  "prior_purchases_among_acquisitions": {
+    "BUILD_ROAD": 19,
+    "BUILD_CITY": 13,
+    "BUY_DEVELOPMENT_CARD": 8,
+    "BUILD_SETTLEMENT": 1
+  },
+  "cases": [
+    {
+      "board": 927592008,
+      "seat": 2,
+      "table": "mixed",
+      "scores": [
+        7,
+        10,
+        8,
+        9
+      ],
+      "winner": 1,
+      "site": 32,
+      "route": [
+        12,
+        41
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          32,
+          2,
+          2
+        ]
+      ],
+      "own_turns": 5,
+      "turns_to_terminal": 55,
+      "direct_own_turns": [
+        5
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          12
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          9
+        ],
+        [
+          16,
+          "BUILD_ROAD",
+          41
+        ],
+        [
+          20,
+          "BUILD_SETTLEMENT",
+          32
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 2
+    },
+    {
+      "board": 927592010,
+      "seat": 3,
+      "table": "peer",
+      "scores": [
+        3,
+        10,
+        4,
+        5
+      ],
+      "winner": 1,
+      "site": 28,
+      "route": [
+        35
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          28,
+          3,
+          1
+        ]
+      ],
+      "own_turns": 9,
+      "turns_to_terminal": 42,
+      "direct_own_turns": [
+        9
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          35
+        ],
+        [
+          4,
+          "BUILD_ROAD",
+          36
+        ],
+        [
+          8,
+          "BUILD_CITY",
+          8
+        ],
+        [
+          20,
+          "BUILD_CITY",
+          22
+        ],
+        [
+          36,
+          "BUILD_SETTLEMENT",
+          28
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 1
+    },
+    {
+      "board": 927592011,
+      "seat": 3,
+      "table": "mixed",
+      "scores": [
+        7,
+        10,
+        7,
+        8
+      ],
+      "winner": 1,
+      "site": 52,
+      "route": [
+        68
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          52,
+          3,
+          1
+        ]
+      ],
+      "own_turns": 1,
+      "turns_to_terminal": 78,
+      "direct_own_turns": [
+        1
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          68
+        ],
+        [
+          4,
+          "BUILD_SETTLEMENT",
+          52
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592018,
+      "seat": 2,
+      "table": "hybrid",
+      "scores": [
+        2,
+        4,
+        6,
+        10
+      ],
+      "winner": 3,
+      "site": 38,
+      "route": [
+        51,
+        50
+      ],
+      "outcome": "open_at_end",
+      "terminal_connected": true,
+      "terminal_buildings": [],
+      "own_turns": null,
+      "turns_to_terminal": 21,
+      "direct_own_turns": [],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          51
+        ],
+        [
+          8,
+          "BUILD_CITY",
+          0
+        ],
+        [
+          8,
+          "BUILD_ROAD",
+          50
+        ],
+        [
+          12,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0,
+      "connected_own_turns": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "connected_end_turn_hands": [
+        {
+          "own_turn": 2,
+          "version": 215,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            0,
+            0,
+            2,
+            0,
+            1
+          ],
+          "missing": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 3,
+          "version": 233,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 4,
+          "version": 252,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 5,
+          "version": 265,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        }
+      ]
+    },
+    {
+      "board": 927592032,
+      "seat": 2,
+      "table": "mixed",
+      "scores": [
+        5,
+        8,
+        10,
+        3
+      ],
+      "winner": 2,
+      "site": 23,
+      "route": [
+        27
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          23,
+          2,
+          1
+        ]
+      ],
+      "own_turns": 7,
+      "turns_to_terminal": 68,
+      "direct_own_turns": [
+        3,
+        7
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          27
+        ],
+        [
+          4,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          8,
+          "BUILD_ROAD",
+          23
+        ],
+        [
+          8,
+          "BUILD_ROAD",
+          60
+        ],
+        [
+          12,
+          "BUILD_SETTLEMENT",
+          46
+        ],
+        [
+          16,
+          "BUILD_ROAD",
+          28
+        ],
+        [
+          16,
+          "BUILD_ROAD",
+          6
+        ],
+        [
+          28,
+          "BUILD_SETTLEMENT",
+          23
+        ]
+      ],
+      "switches": [
+        [
+          8,
+          46
+        ],
+        [
+          12,
+          null
+        ],
+        [
+          28,
+          23
+        ]
+      ],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592042,
+      "seat": 2,
+      "table": "hybrid",
+      "scores": [
+        4,
+        9,
+        10,
+        4
+      ],
+      "winner": 2,
+      "site": 14,
+      "route": [
+        15,
+        16
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          14,
+          2,
+          1
+        ]
+      ],
+      "own_turns": 3,
+      "turns_to_terminal": 40,
+      "direct_own_turns": [
+        3
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          15
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          22
+        ],
+        [
+          8,
+          "BUILD_ROAD",
+          16
+        ],
+        [
+          12,
+          "BUILD_SETTLEMENT",
+          14
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592049,
+      "seat": 0,
+      "table": "peer",
+      "scores": [
+        8,
+        10,
+        6,
+        9
+      ],
+      "winner": 1,
+      "site": 20,
+      "route": [
+        23
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          20,
+          0,
+          2
+        ]
+      ],
+      "own_turns": 5,
+      "turns_to_terminal": 49,
+      "direct_own_turns": [
+        5
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          23
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          4
+        ],
+        [
+          16,
+          "BUILD_CITY",
+          21
+        ],
+        [
+          20,
+          "BUILD_SETTLEMENT",
+          20
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592061,
+      "seat": 0,
+      "table": "peer",
+      "scores": [
+        10,
+        9,
+        7,
+        7
+      ],
+      "winner": 0,
+      "site": 43,
+      "route": [
+        56
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          43,
+          0,
+          2
+        ]
+      ],
+      "own_turns": 4,
+      "turns_to_terminal": 60,
+      "direct_own_turns": [
+        4
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          56
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          19
+        ],
+        [
+          16,
+          "BUILD_SETTLEMENT",
+          43
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592066,
+      "seat": 2,
+      "table": "hybrid",
+      "scores": [
+        10,
+        5,
+        8,
+        7
+      ],
+      "winner": 0,
+      "site": 50,
+      "route": [
+        69
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          50,
+          2,
+          1
+        ]
+      ],
+      "own_turns": 4,
+      "turns_to_terminal": 46,
+      "direct_own_turns": [
+        4
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          69
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          22
+        ],
+        [
+          16,
+          "BUILD_ROAD",
+          27
+        ],
+        [
+          16,
+          "BUILD_SETTLEMENT",
+          50
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592080,
+      "seat": 2,
+      "table": "mixed",
+      "scores": [
+        9,
+        9,
+        10,
+        9
+      ],
+      "winner": 2,
+      "site": 39,
+      "route": [
+        20,
+        51
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          39,
+          2,
+          2
+        ]
+      ],
+      "own_turns": 10,
+      "turns_to_terminal": 112,
+      "direct_own_turns": [
+        10
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          20
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          4
+        ],
+        [
+          16,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          20,
+          "BUILD_ROAD",
+          51
+        ],
+        [
+          40,
+          "BUILD_SETTLEMENT",
+          39
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 13
+    },
+    {
+      "board": 927592093,
+      "seat": 3,
+      "table": "hybrid",
+      "scores": [
+        8,
+        8,
+        10,
+        7
+      ],
+      "winner": 2,
+      "site": 28,
+      "route": [
+        36
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          28,
+          3,
+          1
+        ]
+      ],
+      "own_turns": 2,
+      "turns_to_terminal": 47,
+      "direct_own_turns": [
+        2
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          36
+        ],
+        [
+          4,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          8,
+          "BUILD_SETTLEMENT",
+          28
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592096,
+      "seat": 0,
+      "table": "hybrid",
+      "scores": [
+        7,
+        10,
+        8,
+        6
+      ],
+      "winner": 1,
+      "site": 44,
+      "route": [
+        52,
+        57
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          44,
+          0,
+          1
+        ]
+      ],
+      "own_turns": 9,
+      "turns_to_terminal": 53,
+      "direct_own_turns": [
+        9
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          52
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          18
+        ],
+        [
+          8,
+          "BUILD_CITY",
+          3
+        ],
+        [
+          16,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          16,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          36,
+          "BUILD_ROAD",
+          57
+        ],
+        [
+          36,
+          "BUILD_SETTLEMENT",
+          44
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 1
+    },
+    {
+      "board": 927592104,
+      "seat": 2,
+      "table": "mixed",
+      "scores": [
+        8,
+        10,
+        4,
+        6
+      ],
+      "winner": 1,
+      "site": 29,
+      "route": [
+        37
+      ],
+      "outcome": "open_at_end",
+      "terminal_connected": true,
+      "terminal_buildings": [],
+      "own_turns": null,
+      "turns_to_terminal": 23,
+      "direct_own_turns": [],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          37
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          3
+        ],
+        [
+          4,
+          "BUILD_ROAD",
+          38
+        ],
+        [
+          8,
+          "BUILD_ROAD",
+          39
+        ],
+        [
+          12,
+          "BUILD_ROAD",
+          40
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0,
+      "connected_own_turns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "connected_end_turn_hands": [
+        {
+          "own_turn": 0,
+          "version": 170,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            3,
+            0,
+            0,
+            2,
+            1
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 1,
+          "version": 188,
+          "connected": true,
+          "stock": 3,
+          "hand": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "missing": [
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 2,
+          "version": 205,
+          "connected": true,
+          "stock": 3,
+          "hand": [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          "missing": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 3,
+          "version": 225,
+          "connected": true,
+          "stock": 3,
+          "hand": [
+            1,
+            0,
+            2,
+            0,
+            0
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 4,
+          "version": 242,
+          "connected": true,
+          "stock": 3,
+          "hand": [
+            0,
+            1,
+            1,
+            0,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 5,
+          "version": 260,
+          "connected": true,
+          "stock": 3,
+          "hand": [
+            0,
+            2,
+            1,
+            0,
+            2
+          ],
+          "missing": [
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        }
+      ]
+    },
+    {
+      "board": 927592106,
+      "seat": 3,
+      "table": "peer",
+      "scores": [
+        7,
+        8,
+        4,
+        10
+      ],
+      "winner": 3,
+      "site": 42,
+      "route": [
+        54
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          42,
+          3,
+          2
+        ]
+      ],
+      "own_turns": 3,
+      "turns_to_terminal": 24,
+      "direct_own_turns": [
+        3
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          54
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          18
+        ],
+        [
+          4,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          8,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          12,
+          "BUILD_SETTLEMENT",
+          42
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592120,
+      "seat": 0,
+      "table": "hybrid",
+      "scores": [
+        6,
+        10,
+        3,
+        3
+      ],
+      "winner": 1,
+      "site": 53,
+      "route": [
+        70
+      ],
+      "outcome": "open_at_end",
+      "terminal_connected": true,
+      "terminal_buildings": [],
+      "own_turns": null,
+      "turns_to_terminal": 41,
+      "direct_own_turns": [],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          70
+        ],
+        [
+          0,
+          "BUILD_ROAD",
+          71
+        ],
+        [
+          16,
+          "BUILD_ROAD",
+          30
+        ],
+        [
+          24,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0,
+      "connected_own_turns": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "connected_end_turn_hands": [
+        {
+          "own_turn": 0,
+          "version": 98,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            1,
+            0,
+            2,
+            0,
+            3
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 1,
+          "version": 110,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            3,
+            0,
+            2,
+            0,
+            3
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 2,
+          "version": 130,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            0,
+            0,
+            2,
+            0,
+            3
+          ],
+          "missing": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 3,
+          "version": 145,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            2,
+            0,
+            2,
+            0,
+            3
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 4,
+          "version": 170,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            0,
+            0,
+            2,
+            0,
+            3
+          ],
+          "missing": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 5,
+          "version": 188,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            2,
+            0,
+            1,
+            0,
+            3
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 6,
+          "version": 201,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            0,
+            0,
+            2,
+            0,
+            2
+          ],
+          "missing": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 7,
+          "version": 216,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          "missing": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 8,
+          "version": 230,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "missing": [
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 9,
+          "version": 244,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        },
+        {
+          "own_turn": 10,
+          "version": 260,
+          "connected": true,
+          "stock": 2,
+          "hand": [
+            1,
+            0,
+            1,
+            0,
+            2
+          ],
+          "missing": [
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "bank_fundable": false,
+          "legal": false,
+          "chosen": {
+            "kind": "END_TURN"
+          }
+        }
+      ]
+    },
+    {
+      "board": 927592125,
+      "seat": 1,
+      "table": "mixed",
+      "scores": [
+        3,
+        10,
+        5,
+        5
+      ],
+      "winner": 1,
+      "site": 2,
+      "route": [
+        1
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          2,
+          1,
+          2
+        ]
+      ],
+      "own_turns": 6,
+      "turns_to_terminal": 44,
+      "direct_own_turns": [
+        6
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          1
+        ],
+        [
+          8,
+          "BUILD_CITY",
+          18
+        ],
+        [
+          8,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          12,
+          "BUILD_CITY",
+          6
+        ],
+        [
+          12,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          24,
+          "BUILD_SETTLEMENT",
+          2
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592134,
+      "seat": 0,
+      "table": "mixed",
+      "scores": [
+        10,
+        4,
+        4,
+        5
+      ],
+      "winner": 0,
+      "site": 50,
+      "route": [
+        67,
+        66
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          50,
+          0,
+          1
+        ]
+      ],
+      "own_turns": 2,
+      "turns_to_terminal": 28,
+      "direct_own_turns": [
+        2
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          67
+        ],
+        [
+          0,
+          "BUILD_ROAD",
+          66
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          4
+        ],
+        [
+          8,
+          "BUILD_SETTLEMENT",
+          50
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592145,
+      "seat": 0,
+      "table": "peer",
+      "scores": [
+        4,
+        10,
+        6,
+        6
+      ],
+      "winner": 1,
+      "site": 39,
+      "route": [
+        51
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          39,
+          0,
+          1
+        ]
+      ],
+      "own_turns": 1,
+      "turns_to_terminal": 37,
+      "direct_own_turns": [
+        1
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          51
+        ],
+        [
+          4,
+          "BUILD_SETTLEMENT",
+          39
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 1
+    },
+    {
+      "board": 927592148,
+      "seat": 1,
+      "table": "peer",
+      "scores": [
+        4,
+        4,
+        7,
+        10
+      ],
+      "winner": 3,
+      "site": 36,
+      "route": [
+        48,
+        47
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          36,
+          1,
+          1
+        ]
+      ],
+      "own_turns": 5,
+      "turns_to_terminal": 26,
+      "direct_own_turns": [
+        5
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          48
+        ],
+        [
+          4,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          8,
+          "BUILD_ROAD",
+          47
+        ],
+        [
+          8,
+          "BUILD_ROAD",
+          46
+        ],
+        [
+          20,
+          "BUILD_SETTLEMENT",
+          36
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592175,
+      "seat": 2,
+      "table": "peer",
+      "scores": [
+        4,
+        3,
+        10,
+        4
+      ],
+      "winner": 2,
+      "site": 47,
+      "route": [
+        61
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          47,
+          2,
+          1
+        ]
+      ],
+      "own_turns": 4,
+      "turns_to_terminal": 28,
+      "direct_own_turns": [
+        4
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          61
+        ],
+        [
+          4,
+          "BUILD_CITY",
+          21
+        ],
+        [
+          8,
+          "BUILD_CITY",
+          4
+        ],
+        [
+          8,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          12,
+          "BUILD_CITY",
+          0
+        ],
+        [
+          12,
+          "BUILD_ROAD",
+          62
+        ],
+        [
+          16,
+          "BUILD_SETTLEMENT",
+          47
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 2
+    },
+    {
+      "board": 927592203,
+      "seat": 3,
+      "table": "mixed",
+      "scores": [
+        4,
+        4,
+        10,
+        6
+      ],
+      "winner": 2,
+      "site": 47,
+      "route": [
+        61
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          47,
+          3,
+          1
+        ]
+      ],
+      "own_turns": 3,
+      "turns_to_terminal": 43,
+      "direct_own_turns": [
+        3
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          61
+        ],
+        [
+          8,
+          "BUILD_CITY",
+          1
+        ],
+        [
+          12,
+          "BUILD_SETTLEMENT",
+          47
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 1
+    },
+    {
+      "board": 927592206,
+      "seat": 0,
+      "table": "mixed",
+      "scores": [
+        7,
+        5,
+        3,
+        10
+      ],
+      "winner": 3,
+      "site": 4,
+      "route": [
+        3
+      ],
+      "outcome": "acquired",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          4,
+          0,
+          1
+        ]
+      ],
+      "own_turns": 2,
+      "turns_to_terminal": 79,
+      "direct_own_turns": [
+        2
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          3
+        ],
+        [
+          8,
+          "BUILD_SETTLEMENT",
+          4
+        ]
+      ],
+      "switches": [],
+      "route_taken": [],
+      "unique_port_uses": 0
+    },
+    {
+      "board": 927592214,
+      "seat": 3,
+      "table": "peer",
+      "scores": [
+        5,
+        6,
+        10,
+        5
+      ],
+      "winner": 2,
+      "site": 46,
+      "route": [
+        60
+      ],
+      "outcome": "self_adjacent",
+      "terminal_connected": false,
+      "terminal_buildings": [
+        [
+          45,
+          3,
+          1
+        ]
+      ],
+      "own_turns": null,
+      "turns_to_terminal": 47,
+      "direct_own_turns": [
+        4,
+        11
+      ],
+      "bank_fundable_own_turns": [],
+      "purchases_through_settlement_or_end": [
+        [
+          0,
+          "BUILD_ROAD",
+          60
+        ],
+        [
+          4,
+          "BUILD_ROAD",
+          44
+        ],
+        [
+          4,
+          "BUILD_ROAD",
+          45
+        ],
+        [
+          4,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          16,
+          "BUILD_SETTLEMENT",
+          35
+        ],
+        [
+          32,
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        [
+          36,
+          "BUILD_CITY",
+          13
+        ],
+        [
+          40,
+          "BUILD_ROAD",
+          59
+        ],
+        [
+          44,
+          "BUILD_SETTLEMENT",
+          45
+        ]
+      ],
+      "switches": [
+        [
+          4,
+          35
+        ],
+        [
+          16,
+          null
+        ],
+        [
+          40,
+          45
+        ]
+      ],
+      "route_taken": [],
+      "unique_port_uses": 0
+    }
+  ]
+}
