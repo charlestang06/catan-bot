@@ -5,12 +5,14 @@ from __future__ import annotations
 from ..contracts import Action, Observation, TradeOffer
 from .bank_settlement import MODES, BankSettlement
 from .building_ceiling import BuildingPointCeiling, building_point_ceiling
+from .destination_followthrough import DestinationFollowThrough
 from .draft_opening import EarlyCitySaving, draft_placement
 from .funding import FundingPolicy
 from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly
 from .multi_plan_policy import recipe_placement
 from .public_turn_planner import PublicTurnPlannerPolicy, TurnPlannerConfig
+from .road_opening_plan import plan_setup_road
 from .robber_policy import select_robber_move
 from .turn_win_search import TurnWinPolicy
 
@@ -30,13 +32,13 @@ class _PlannerEconomy:
 
 
 class PlannerPolicy:
-    """Combine the snake draft, scoring-route funding, and certain finishes.
+    """Plan openings and expansion destinations alongside scoring routes and certain finishes.
 
-    Use one instance per player per game. Set funding=False for v5,
+    Use one instance per player per game. Disable destination_planning for v6, funding for v5,
     draft_opening=False for v4, or selective_robber=False for the v3 preset.
     """
 
-    identity = "public-planner-v6"
+    identity = "public-planner-v7"
     trade_identity = "protected-pricing-v1"
 
     def __init__(
@@ -47,6 +49,7 @@ class PlannerPolicy:
         selective_robber: bool = True,
         draft_opening: bool | None = None,
         funding: bool | None = None,
+        destination_planning: bool | None = None,
         bank_settlement: str = "off",
     ):
         self._unblock_before_roll = unblock_before_roll
@@ -61,8 +64,20 @@ class PlannerPolicy:
             self.identity = "public-planner-v3+draft-save"
         elif not funding:
             self.identity = "public-planner-v5"
+        else:
+            self.identity = "public-planner-v6"
         if funding and self.identity != "public-planner-v6":
             self.identity += "+funding"
+        if destination_planning is None:
+            destination_planning = self.identity == "public-planner-v6"
+        self._last_setup: tuple[Observation, Action] | None = None
+        self.destination_plan = DestinationFollowThrough() if destination_planning else None
+        if destination_planning:
+            self.identity = (
+                "public-planner-v7"
+                if self.identity == "public-planner-v6"
+                else self.identity + "+destinations"
+            )
         if bank_settlement not in MODES:
             raise ValueError(f"unknown bank settlement mode: {bank_settlement}")
         self._bank_settlement = None
@@ -87,8 +102,16 @@ class PlannerPolicy:
             if decision.route:
                 return decision.action
             action = decision.action
+        ordinary = action
         if self._city_saving is not None:
             action = self._city_saving.choose(view, action)
+        if self.destination_plan is not None and action is ordinary:
+            funded = (
+                isinstance(self._economy, FundingPolicy)
+                and self._economy.committed_action is action
+            )
+            if self._finisher.certified_action is not action and not funded:
+                action = self._plan_destination(view, action)
         if self._bank_settlement is not None:
             action = self._bank_settlement.choose(view, action)
         if self._selective_robber and action.kind == "MOVE_ROBBER":
@@ -102,6 +125,25 @@ class PlannerPolicy:
             if any(b.owner == view.player_id and b.vertex in vertices for b in view.buildings):
                 return knight
         return action
+
+    def _plan_destination(self, view: Observation, action: Action) -> Action:
+        tracker = self.destination_plan
+        if view.context.kind != "BUILD_INITIAL_ROAD":
+            self._last_setup = None
+            return tracker.choose(view, action)
+        if self._last_setup is not None and self._last_setup[0] == view:
+            return next(a for a in view.legal_actions if a == self._last_setup[1])
+
+        # Return placements can claim or block a site provisionally named on the first pick.
+        tracker.choose(view, action)
+        opening = plan_setup_road(view, action, prior_target=tracker.target)
+        if opening.target is not None and opening.connector is not None:
+            alternate = None
+            if opening.alternate_target is not None and opening.alternate_connector is not None:
+                alternate = (opening.alternate_target, (opening.alternate_connector,))
+            tracker.remember(opening.target, (opening.connector,), alternate=alternate)
+        self._last_setup = view, opening.action
+        return opening.action
 
     def building_point_ceiling(self, view: Observation) -> BuildingPointCeiling | None:
         """Report the public building-point bound for this decision."""

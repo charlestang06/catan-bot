@@ -1,0 +1,269 @@
+{
+  "all": {
+    "board_bootstrap_95_pp": [
+      -5.46875,
+      5.46875
+    ],
+    "delta_pp": 0.0,
+    "first_difference": {
+      "BUILD_ROAD to BUILD_ROAD": 101,
+      "BUILD_ROAD to BUILD_SETTLEMENT": 1,
+      "BUILD_ROAD to END_TURN": 19
+    },
+    "opening_targets_in_both_games": {
+      "first": {
+        "chosen_road_follows_plan": 128,
+        "named_opening_sites": 128,
+        "v6_acquired_same_site": 23,
+        "v6_games_used_unique_discount": 7,
+        "v6_paid_settlement_same_site": 22,
+        "v6_unique_exchanges": 18,
+        "v7_acquired_same_site": 55,
+        "v7_games_used_unique_discount": 34,
+        "v7_paid_settlement_same_site": 54,
+        "v7_unique_exchanges": 112
+      },
+      "second": {
+        "chosen_road_follows_plan": 84,
+        "named_opening_sites": 84,
+        "v6_acquired_same_site": 29,
+        "v6_games_used_unique_discount": 2,
+        "v6_paid_settlement_same_site": 29,
+        "v6_unique_exchanges": 8,
+        "v7_acquired_same_site": 36,
+        "v7_games_used_unique_discount": 4,
+        "v7_paid_settlement_same_site": 36,
+        "v7_unique_exchanges": 17
+      }
+    },
+    "road_and_site_counts": {
+      "v6": {
+        "cities": 222,
+        "free_roads": 68,
+        "games_realizing_a_road_target": 0,
+        "games_with_road_target": 0,
+        "paid_roads": 758,
+        "paid_settlements": 321,
+        "setup_roads": 256,
+        "those_targets_later_settled": 0,
+        "unique_targets_named_on_roads": 0
+      },
+      "v7": {
+        "cities": 238,
+        "free_roads": 52,
+        "free_roads_on_named_route": 26,
+        "free_roads_reduced_distance_to_named_site": 27,
+        "games_realizing_a_road_target": 126,
+        "games_with_road_target": 128,
+        "paid_roads": 688,
+        "paid_roads_on_named_route": 343,
+        "paid_roads_reduced_distance_to_named_site": 363,
+        "paid_settlements": 335,
+        "passed_instead_of_paying_for_road": 92,
+        "settled_current_target": 258,
+        "settled_exact_target_of_last_road": 215,
+        "setup_roads": 256,
+        "setup_roads_on_named_route": 212,
+        "those_targets_later_settled": 269,
+        "unique_targets_named_on_roads": 435
+      }
+    },
+    "v7_nonsetup_road_reasons": {
+      "destination_acquired": 8,
+      "no_fundable_safe_route": 1,
+      "no_plan_decision": 333,
+      "preserve_road_award": 8,
+      "retain_connected_destination": 22,
+      "road_to_destination": 368
+    },
+    "wins": {
+      "assignments": 128,
+      "gained": 13,
+      "lost": 13,
+      "v6_capped_vp": 1006,
+      "v6_wins": 50,
+      "v7_capped_vp": 1007,
+      "v7_wins": 50
+    }
+  },
+  "by_lineup": {
+    "hybrid": {
+      "board_bootstrap_95_pp": [
+        -14.0625,
+        7.8125
+      ],
+      "delta_pp": -3.125,
+      "first_difference": {
+        "BUILD_ROAD to BUILD_ROAD": 52,
+        "BUILD_ROAD to END_TURN": 11
+      },
+      "opening_targets_in_both_games": {
+        "first": {
+          "chosen_road_follows_plan": 64,
+          "named_opening_sites": 64,
+          "v6_acquired_same_site": 9,
+          "v6_games_used_unique_discount": 4,
+          "v6_paid_settlement_same_site": 9,
+          "v6_unique_exchanges": 11,
+          "v7_acquired_same_site": 25,
+          "v7_games_used_unique_discount": 17,
+          "v7_paid_settlement_same_site": 25,
+          "v7_unique_exchanges": 50
+        },
+        "second": {
+          "chosen_road_follows_plan": 40,
+          "named_opening_sites": 40,
+          "v6_acquired_same_site": 13,
+          "v6_games_used_unique_discount": 0,
+          "v6_paid_settlement_same_site": 13,
+          "v6_unique_exchanges": 0,
+          "v7_acquired_same_site": 17,
+          "v7_games_used_unique_discount": 3,
+          "v7_paid_settlement_same_site": 17,
+          "v7_unique_exchanges": 14
+        }
+      },
+      "road_and_site_counts": {
+        "v6": {
+          "cities": 121,
+          "free_roads": 38,
+          "games_realizing_a_road_target": 0,
+          "games_with_road_target": 0,
+          "paid_roads": 403,
+          "paid_settlements": 176,
+          "setup_roads": 128,
+          "those_targets_later_settled": 0,
+          "unique_targets_named_on_roads": 0
+        },
+        "v7": {
+          "cities": 128,
+          "free_roads": 32,
+          "free_roads_on_named_route": 18,
+          "free_roads_reduced_distance_to_named_site": 18,
+          "games_realizing_a_road_target": 63,
+          "games_with_road_target": 64,
+          "paid_roads": 348,
+          "paid_roads_on_named_route": 177,
+          "paid_roads_reduced_distance_to_named_site": 190,
+          "paid_settlements": 178,
+          "passed_instead_of_paying_for_road": 50,
+          "settled_current_target": 135,
+          "settled_exact_target_of_last_road": 112,
+          "setup_roads": 128,
+          "setup_roads_on_named_route": 104,
+          "those_targets_later_settled": 142,
+          "unique_targets_named_on_roads": 228
+        }
+      },
+      "v7_nonsetup_road_reasons": {
+        "destination_acquired": 4,
+        "no_plan_decision": 164,
+        "preserve_road_award": 6,
+        "retain_connected_destination": 12,
+        "road_to_destination": 194
+      },
+      "wins": {
+        "assignments": 64,
+        "gained": 7,
+        "lost": 9,
+        "v6_capped_vp": 550,
+        "v6_wins": 34,
+        "v7_capped_vp": 540,
+        "v7_wins": 32
+      }
+    },
+    "peer": {
+      "board_bootstrap_95_pp": [
+        -4.6875,
+        10.9375
+      ],
+      "delta_pp": 3.125,
+      "first_difference": {
+        "BUILD_ROAD to BUILD_ROAD": 49,
+        "BUILD_ROAD to BUILD_SETTLEMENT": 1,
+        "BUILD_ROAD to END_TURN": 8
+      },
+      "opening_targets_in_both_games": {
+        "first": {
+          "chosen_road_follows_plan": 64,
+          "named_opening_sites": 64,
+          "v6_acquired_same_site": 14,
+          "v6_games_used_unique_discount": 3,
+          "v6_paid_settlement_same_site": 13,
+          "v6_unique_exchanges": 7,
+          "v7_acquired_same_site": 30,
+          "v7_games_used_unique_discount": 17,
+          "v7_paid_settlement_same_site": 29,
+          "v7_unique_exchanges": 62
+        },
+        "second": {
+          "chosen_road_follows_plan": 44,
+          "named_opening_sites": 44,
+          "v6_acquired_same_site": 16,
+          "v6_games_used_unique_discount": 2,
+          "v6_paid_settlement_same_site": 16,
+          "v6_unique_exchanges": 8,
+          "v7_acquired_same_site": 19,
+          "v7_games_used_unique_discount": 1,
+          "v7_paid_settlement_same_site": 19,
+          "v7_unique_exchanges": 3
+        }
+      },
+      "road_and_site_counts": {
+        "v6": {
+          "cities": 101,
+          "free_roads": 30,
+          "games_realizing_a_road_target": 0,
+          "games_with_road_target": 0,
+          "paid_roads": 355,
+          "paid_settlements": 145,
+          "setup_roads": 128,
+          "those_targets_later_settled": 0,
+          "unique_targets_named_on_roads": 0
+        },
+        "v7": {
+          "cities": 110,
+          "free_roads": 20,
+          "free_roads_on_named_route": 8,
+          "free_roads_reduced_distance_to_named_site": 9,
+          "games_realizing_a_road_target": 63,
+          "games_with_road_target": 64,
+          "paid_roads": 340,
+          "paid_roads_on_named_route": 166,
+          "paid_roads_reduced_distance_to_named_site": 173,
+          "paid_settlements": 157,
+          "passed_instead_of_paying_for_road": 42,
+          "settled_current_target": 123,
+          "settled_exact_target_of_last_road": 103,
+          "setup_roads": 128,
+          "setup_roads_on_named_route": 108,
+          "those_targets_later_settled": 127,
+          "unique_targets_named_on_roads": 207
+        }
+      },
+      "v7_nonsetup_road_reasons": {
+        "destination_acquired": 4,
+        "no_fundable_safe_route": 1,
+        "no_plan_decision": 169,
+        "preserve_road_award": 2,
+        "retain_connected_destination": 10,
+        "road_to_destination": 174
+      },
+      "wins": {
+        "assignments": 64,
+        "gained": 6,
+        "lost": 4,
+        "v6_capped_vp": 456,
+        "v6_wins": 16,
+        "v7_capped_vp": 467,
+        "v7_wins": 18
+      }
+    }
+  },
+  "journal_sha256": "acf5cd2faad8c7302a8c6abcff93e4c458e788dbb061e49389fc1c5b42ce5ffa",
+  "original_journal_sha256": "c60edc536fb07be739a4ac6a16c593307a0d210d69eb8a9fccd81bf81dc34473",
+  "protocol_sha256": "593ffe34cc04016052ebceaf1dcedc7edb54a596c1121aa61a28c8502001d55e",
+  "source_manifest_sha256": "14e8652626f32ebc685bf116fb239a085057958495395710f8b1e5b4a3bd3ac1",
+  "unmodified_v6_full_trace_matches": 128,
+  "verified_die_totals": 18592
+}

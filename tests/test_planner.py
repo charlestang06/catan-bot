@@ -60,10 +60,33 @@ def test_funding_presets_and_variant_rules(monkeypatch):
         assert policy.act(view) is view.legal_actions[-1]
 
     planner = PlannerPolicy()
-    assert planner.identity == PlannerPolicy.identity == "public-planner-v6"
+    assert planner.identity == PlannerPolicy.identity == "public-planner-v7"
+    prior = PlannerPolicy(destination_planning=False)
+    assert prior.identity == "public-planner-v6"
+    assert prior.destination_plan is None
+    assert prior.act(view) is view.legal_actions[0]
     assert planner.act(view) is view.legal_actions[0]
     variant = replace(view, rules=replace(view.rules, victory_points=12))
     assert planner.act(variant) is variant.legal_actions[-1]
+
+
+def test_default_names_the_exact_opening_route_and_returns_fresh_menu_actions():
+    from colonist_rl.planner import PlannerPolicy
+    from colonist_rl.simulator import FourPlayerGame
+
+    game = FourPlayerGame(corrected_topology=True)
+    game.reset(255)
+    game.step(next(a for a in game.observe().legal_actions if a.target == 18))
+    view = game.observe()
+    prior, default = PlannerPolicy(destination_planning=False), PlannerPolicy()
+    assert prior.act(view).target == 22
+    road = default.act(view)
+    assert road is next(a for a in view.legal_actions if a.target == 21)
+    assert (default.destination_plan.target, default.destination_plan.route) == (39, (51,))
+
+    retry = replace(view, legal_actions=tuple(replace(a) for a in view.legal_actions))
+    assert default.act(retry) is next(a for a in retry.legal_actions if a.target == 21)
+    assert (default.destination_plan.target, default.destination_plan.route) == (39, (51,))
 
 
 def test_previous_opening_remains_selectable_on_live_setup():
@@ -92,12 +115,12 @@ def test_previous_opening_remains_selectable_on_live_setup():
         (712240061, 3, [10, 12, 14, 16]),  # changed second settlement
     ],
 )
-def test_default_opening_reproduces_archived_planner_peer_drafts(board, seat, expected):
+def test_v6_opening_reproduces_archived_planner_peer_drafts(board, seat, expected):
     from colonist_rl.planner import PlannerPolicy
 
     driver = new_match(board, seat, "heuristics")
     driver.policies = {p: PlannerPolicy(draft_opening=False) for p in driver.policies}
-    planner = PlannerPolicy()
+    planner = PlannerPolicy(destination_planning=False)
     _, setup = play_setup(driver, lambda view, _: planner.act(view))
     assert [entry["action"]["target"] for entry in setup if entry["actor"] == seat] == expected
 

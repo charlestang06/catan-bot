@@ -15,10 +15,15 @@ revision.
 ## Full-game policy
 
 Use one `PlannerPolicy` per player per game. It consumes a public observation
-and returns an original action from the current legal menu. Recipe scoring
-chooses both initial settlements. Ordinary road placement, port-aware trade
-and build search, and public development-card and trade-response choices use
-the existing policy. The planner checks for an immediate win first, then
+and returns an original action from the current legal menu. The opening policy chooses an initial settlement and a road with a named expansion
+site. The return road accounts for both starting networks. In ordinary play
+the destination planner compares affordable routes up to three roads long,
+using public production, trade rates, competing claims and settlement costs.
+It carries the remaining edge IDs and exact vertex across turns, and reprices
+them against legal alternatives. A blocked site can give way to another
+reachable destination. Use `planner.destination_plan.target` and
+`planner.destination_plan.route` to inspect a live v7 plan. The v6 baseline
+is available as `PlannerPolicy(destination_planning=False)`. The planner checks for an immediate win first, then
 searches for a provable winning sequence near ten points. It revalidates the
 remaining sequence after every action. If the next action would be Roll, the
 planner plays a legal Knight first when the robber blocks a productive tile

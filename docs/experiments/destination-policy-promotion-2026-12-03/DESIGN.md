@@ -1,0 +1,22 @@
+# Road and settlement planning in v7
+
+A setup or expansion road can name a settlement vertex and the edges still needed to reach it. The agent uses the acting seat’s hand, public terrain and ports, occupied pieces, legal actions and visible rival opportunities. Each playing seat owns its own plan. The tournament data motivated the rules. The agent can play a new board without replay files or a learned checkpoint.
+
+## How it chooses
+
+- On the first setup road, the tested harbor policy can redirect a v6 inland choice. It compares two public draft projections and 32 common hypothetical dice sequences, including the cost of the next road and settlement, a possible rival taking the site, and the timing of a city. It can also name a site on the original road.
+- The return setup road compares destinations available from both starting networks. The actual second settlement can occupy or exclude an earlier target. The planner favors a second independent opportunity when routes offer the same best destination, and remembers a backup when one is available.
+- In ordinary play it prices legal paths up to three roads from its network. A road-building card reduces the paid cost. It updates remaining edges from pieces actually observed on the board. Once connected, a destination can influence the exact settlement purchase or justify keeping wood and brick for it. New rival claims and better legal sites can change the plan.
+- The existing funding and finish solvers take precedence over expansion. The agent preserves a paid road with an immediate award or defensive purpose, and can keep its cards when a discretionary edge serves no expansion, award or denial objective. The finish window preserves ordinary racing decisions. Qualified settlement choices can still compare purchase locations.
+
+Two reproducible positions exercise the playing entry point. On simulator seed 255, after placing the first settlement at vertex 18, v6 picks road 22. V7 picks road 21 and remembers connector 51 to site 39. Another test supplies two possible settlement purchases on a road network. Settling on the ore port permits two ore for the sheep that buys a second settlement this turn. The planner preserves that sequence when the middle site scores higher on its longer-term production forecast. [Opening through the public policy](../../../tests/test_planner.py) · [Paid settlement and scoring regressions](../../../tests/test_destination_followthrough.py)
+
+Use `PlannerPolicy()` for v7 and `PlannerPolicy(destination_planning=False)` for v6. The current vertex and the ordered remaining edge IDs are exposed as `planner.destination_plan.target` and `planner.destination_plan.route`. The return can be empty when the site is connected and still awaits a settlement.
+
+## Why this was added
+
+In one Division 1 game a player with sheep production aimed toward a three-pip sheep harbor and subsequently used its discount nine times. In a fourth-seat game the first road went inland and the second free road kept the wood-port approach available. Both choices can preserve economic opportunities despite lower immediate production. [Sheep-port game](https://twosheep.io/replay/-NqZljzUaXdlPB6EkQu9) · [Fourth-seat game](https://twosheep.io/replay/-Npm50DkvEIHNkxgTbAQ) · [Tournament replay archive and methods](https://github.com/charlestang06/colonist-rl/tree/94384e81/docs/experiments/tournament-replays-2026-12-02)
+
+The first research policy won 46 of 128 assignments versus 43 for v6. A second experiment held that opening fixed. Remembering its next edge got the agent to the named harbor by its twelfth turn in 27 of 34 redirected games, versus 10 without that memory. It won 45 of 128 versus 42. Each experiment used a different board schedule and tested a different change. The two compressed journals contain one row per paired assignment. In each arm a focal win is `arm["winner"] == row["seat"]`. [First-road journal](prior/first-road-games.jsonl.gz) · [Paid-connector journal](prior/connector-games.jsonl.gz)
+
+The production release extends those experiments to the return road, new destinations after setup, and exact settlement purchases. The fresh release comparison measures the complete default against v6. The twelve-turn forecast simplifies robber losses, domestic bargaining, bank supply and later changes of plan. A site can earn a high forecast score and never be built. The release report counts actual builds, trades and wins separately. [Release panel](RESULT.md)

@@ -65,8 +65,10 @@ class FundingPolicy:
         self._remaining: tuple[Action, ...] = ()
         self._route_turn: int | None = None
         self._last_hold = -100
+        self.committed_action: Action | None = None
 
     def act(self, view: Observation) -> Action:
+        self.committed_action = None
         base = self.parent.act(view)
         if (
             view.rules != _STANDARD
@@ -80,6 +82,7 @@ class FundingPolicy:
             next_action = menu.get(self._remaining[0])
             if next_action is not None:
                 self._remaining = self._remaining[1:]
+                self.committed_action = next_action
                 return next_action
         self._remaining = ()
         if base.kind not in _COMPARISONS:
@@ -96,6 +99,7 @@ class FundingPolicy:
         after, holder = spent
         state, earned, _ = race._turn(after, holder, frozenset())
         if base.kind != "END_TURN" and race.points(state, earned) > view.own_victory_points:
+            self.committed_action = base
             return base
 
         state, earned, steps = race._turn(race.initial, race.holder, frozenset())
@@ -104,6 +108,7 @@ class FundingPolicy:
             action = menu.get(route[0])
             if action is not None:
                 self._route_turn, self._remaining = turn, route[1:]
+                self.committed_action = action
                 return action
         if (
             base.kind == "END_TURN"
@@ -117,5 +122,6 @@ class FundingPolicy:
             end = next((a for a in view.legal_actions if a.kind == "END_TURN"), None)
             if end is not None:
                 self._last_hold = turn
+                self.committed_action = end
                 return end
         return base
