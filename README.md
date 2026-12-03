@@ -25,13 +25,18 @@ uv run colonist-rl evaluate --checkpoint checkpoints/latest.pt --games 16 --comp
 uv run pytest -q
 ```
 
-The default four-player planner, `public-planner-v6`, estimates which sites
-will survive the opening draft and saves toward an early city. At 3–8 VP it
-looks for a sequence of trades and builds that earns a point this turn.
-When no such route is available, it can save cards for a scoring build on
-the next turn. It uses the selective robber from v5.
-Use `PlannerPolicy(funding=False)` to play v5 with its original spending
-decisions, or `PlannerPolicy(draft_opening=False)` for v4.
+The default four-player planner, `public-planner-v7`, chooses opening roads with
+a settlement site in mind. It considers the other starting settlement and the
+expansion routes that each road leaves available. During play it compares
+routes to specific legal sites, remembers which edges are still needed,
+and revisits the plan when the board or its hand changes. A connected
+destination can guide the next settlement purchase. Certain wins and funded
+scoring sequences take priority.
+[Matched games and destination tracking](docs/experiments/destination-policy-promotion-2026-12-03/RESULT.md)
+
+Use `PlannerPolicy(destination_planning=False)` to play the previous v6.
+`PlannerPolicy(funding=False)` selects v5, and
+`PlannerPolicy(draft_opening=False)` selects v4.
 [Matched results and release verification](docs/experiments/funding-default/README.md)
 
 The planner can offer one or two cards for a resource that funds a city or

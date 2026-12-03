@@ -16,7 +16,7 @@ def test_cli_runs_named_planner_candidate(command, capsys):
     assert status == 0
     result = json.loads(capsys.readouterr().out)
     assert result["candidate"] == "planner"
-    assert result["candidate_identity"] == "public-planner-v6+protected-pricing-v1"
+    assert result["candidate_identity"] == "public-planner-v7+protected-pricing-v1"
     assert result["action_mode"] == "deterministic_planner"
     assert result["baseline"] == "heuristic"
     assert result["no_offers"] is False
@@ -48,7 +48,7 @@ def test_named_planner_runs_each_seat_with_a_fresh_actor_and_corrected_topology(
     )
 
     assert result["games"] == len(games) == 4
-    assert result["candidate_identity"] == "public-planner-v6"
+    assert result["candidate_identity"] == "public-planner-v7"
     assert "focal_offers" not in result
     assert {row["seat"] for row in result["outcomes"]} == set(range(4))
     assert sorted(seat for seats in actor_seats.values() for seat in seats) == list(range(4))
@@ -59,7 +59,7 @@ def test_named_planner_runs_each_seat_with_a_fresh_actor_and_corrected_topology(
 def test_python_planner_evaluation_initiates_priced_offers_by_default(evaluate):
     result = evaluate(board_seeds=[189201001], candidate="planner", max_game_steps=160)
     assert result.get("focal_offers", 0) > 0
-    assert result["candidate_identity"] == "public-planner-v6+protected-pricing-v1"
+    assert result["candidate_identity"] == "public-planner-v7+protected-pricing-v1"
 
 
 def test_native_opponent_protocol_keeps_implicit_planner_offers_disabled():
@@ -68,7 +68,7 @@ def test_native_opponent_protocol_keeps_implicit_planner_offers_disabled():
     result = evaluation.evaluate_blocks(
         board_seeds=[413], candidate="planner", baseline=NATIVE_IDS[0], deadline=0.0
     )
-    assert result["candidate_identity"] == "public-planner-v6"
+    assert result["candidate_identity"] == "public-planner-v7"
     assert "focal_offers" not in result
 
 
