@@ -1,0 +1,2841 @@
+{
+  "journal_sha256": "025ed46895f5d12058f8de9a930d2f20855427f974261b311a96cb75510883ae",
+  "freeze_sha256": "591ce9fa5603f09083020f3ffacbea2e8321adda018e92315a7db93564822776",
+  "screened": 128,
+  "enrolled": 56,
+  "groups": {
+    "all": {
+      "boards": 56,
+      "pairs": 448,
+      "settlement_wins": 179,
+      "card_wins": 147,
+      "card_only_wins": 44,
+      "settlement_only_wins": 76,
+      "funded_by_1": 276,
+      "acquired_by_1": 255,
+      "rival_closed_by_1": 15,
+      "ended_before_1": 6,
+      "funded_by_2": 351,
+      "acquired_by_2": 314,
+      "rival_closed_by_2": 15,
+      "ended_before_2": 14,
+      "site_fates": {
+        "adjacent_focal": 21,
+        "open": 19,
+        "exact_focal": 382,
+        "exact_rival": 10,
+        "adjacent_rival": 16
+      },
+      "card_minus_settle_pp": -7.142857142857142,
+      "board_ci95_pp": [
+        -11.160714285714286,
+        -3.125
+      ],
+      "forecast_pay_1": 0.37779017857142855,
+      "forecast_pay_2": 0.6579241071428571
+    },
+    "accepted": {
+      "boards": 37,
+      "pairs": 296,
+      "settlement_wins": 120,
+      "card_wins": 100,
+      "card_only_wins": 27,
+      "settlement_only_wins": 47,
+      "funded_by_1": 199,
+      "acquired_by_1": 187,
+      "rival_closed_by_1": 5,
+      "ended_before_1": 6,
+      "funded_by_2": 240,
+      "acquired_by_2": 219,
+      "rival_closed_by_2": 5,
+      "ended_before_2": 14,
+      "site_fates": {
+        "adjacent_focal": 9,
+        "open": 18,
+        "exact_focal": 260,
+        "exact_rival": 3,
+        "adjacent_rival": 6
+      },
+      "card_minus_settle_pp": -6.756756756756757,
+      "board_ci95_pp": [
+        -11.14864864864865,
+        -2.364864864864865
+      ],
+      "forecast_pay_1": 0.4890202702702703,
+      "forecast_pay_2": 0.793918918918919
+    },
+    "rejected": {
+      "boards": 19,
+      "pairs": 152,
+      "settlement_wins": 59,
+      "card_wins": 47,
+      "card_only_wins": 17,
+      "settlement_only_wins": 29,
+      "funded_by_1": 77,
+      "acquired_by_1": 68,
+      "rival_closed_by_1": 10,
+      "ended_before_1": 0,
+      "funded_by_2": 111,
+      "acquired_by_2": 95,
+      "rival_closed_by_2": 10,
+      "ended_before_2": 0,
+      "site_fates": {
+        "exact_focal": 122,
+        "adjacent_focal": 12,
+        "exact_rival": 7,
+        "adjacent_rival": 10,
+        "open": 1
+      },
+      "card_minus_settle_pp": -7.894736842105263,
+      "board_ci95_pp": [
+        -15.789473684210526,
+        0.0
+      ],
+      "forecast_pay_1": 0.1611842105263158,
+      "forecast_pay_2": 0.3930921052631579
+    },
+    "peers": {
+      "boards": 27,
+      "pairs": 216,
+      "settlement_wins": 69,
+      "card_wins": 54,
+      "card_only_wins": 19,
+      "settlement_only_wins": 34,
+      "funded_by_1": 128,
+      "acquired_by_1": 120,
+      "rival_closed_by_1": 5,
+      "ended_before_1": 6,
+      "funded_by_2": 161,
+      "acquired_by_2": 147,
+      "rival_closed_by_2": 5,
+      "ended_before_2": 11,
+      "site_fates": {
+        "adjacent_focal": 12,
+        "open": 13,
+        "exact_focal": 181,
+        "exact_rival": 4,
+        "adjacent_rival": 6
+      },
+      "card_minus_settle_pp": -6.944444444444445,
+      "board_ci95_pp": [
+        -12.5,
+        -1.8518518518518516
+      ],
+      "forecast_pay_1": 0.4027777777777778,
+      "forecast_pay_2": 0.6805555555555556
+    },
+    "mixed": {
+      "boards": 29,
+      "pairs": 232,
+      "settlement_wins": 110,
+      "card_wins": 93,
+      "card_only_wins": 25,
+      "settlement_only_wins": 42,
+      "funded_by_1": 148,
+      "acquired_by_1": 135,
+      "rival_closed_by_1": 10,
+      "ended_before_1": 0,
+      "funded_by_2": 190,
+      "acquired_by_2": 167,
+      "rival_closed_by_2": 10,
+      "ended_before_2": 3,
+      "site_fates": {
+        "exact_focal": 201,
+        "adjacent_focal": 9,
+        "exact_rival": 6,
+        "adjacent_rival": 10,
+        "open": 6
+      },
+      "card_minus_settle_pp": -7.327586206896551,
+      "board_ci95_pp": [
+        -13.36206896551724,
+        -1.713362068966458
+      ],
+      "forecast_pay_1": 0.3545258620689655,
+      "forecast_pay_2": 0.6368534482758621
+    },
+    "selective_minus_settle": {
+      "delta_pp": -4.464285714285714,
+      "board_ci95_pp": [
+        -7.5892857142857135,
+        -1.5625
+      ]
+    },
+    "selective_minus_card": {
+      "delta_pp": 2.6785714285714284,
+      "board_ci95_pp": [
+        0.0,
+        5.580357142857143
+      ]
+    },
+    "accepted_minus_rejected_card_effect": {
+      "delta_pp": 1.1379800853485056,
+      "board_ci95_pp": [
+        -7.805832147937411,
+        10.33116998577521
+      ]
+    }
+  },
+  "examples": {
+    "accepted_card_loss": 999243002,
+    "rejected_card_gain": 999243027,
+    "accepted_card_gain": 999243071
+  },
+  "by_board": [
+    {
+      "board": 999243002,
+      "seat": 1,
+      "field": "peers",
+      "turn": 55,
+      "target": 49,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 49,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 12,
+        "pay_by_two": 27,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 27,
+        "target": 49,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 2,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 1,
+        "acquired_by_1": 1,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 4,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "adjacent_focal": 2,
+        "open": 2,
+        "exact_focal": 4
+      }
+    },
+    {
+      "board": 999243004,
+      "seat": 2,
+      "field": "peers",
+      "turn": 20,
+      "target": 34,
+      "hand": [
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "prior": 34,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          1
+        ],
+        "paths": 32,
+        "pay_by_one": 5,
+        "pay_by_two": 18,
+        "pay_now": 0,
+        "reason": "one_road_race",
+        "safe_by_two": 9,
+        "target": 34,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 2,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 6,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "adjacent_focal": 2
+      }
+    },
+    {
+      "board": 999243005,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 52,
+      "target": 11,
+      "hand": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 33,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [
+          3
+        ],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 15,
+        "pay_by_two": 27,
+        "pay_now": 0,
+        "reason": "direct_rival",
+        "safe_by_two": 0,
+        "target": 11,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 3,
+        "card_only_wins": 1,
+        "settlement_only_wins": 4,
+        "funded_by_1": 3,
+        "acquired_by_1": 2,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 5,
+        "adjacent_focal": 2,
+        "exact_rival": 1
+      }
+    },
+    {
+      "board": 999243007,
+      "seat": 3,
+      "field": "mixed",
+      "turn": 25,
+      "target": 1,
+      "hand": [
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "prior": null,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          0,
+          1,
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 20,
+        "pay_by_two": 29,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 25,
+        "target": 1,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 4,
+        "card_only_wins": 1,
+        "settlement_only_wins": 3,
+        "funded_by_1": 1,
+        "acquired_by_1": 1,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 5,
+        "acquired_by_2": 3,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "exact_rival": 2
+      }
+    },
+    {
+      "board": 999243008,
+      "seat": 0,
+      "field": "peers",
+      "turn": 42,
+      "target": 46,
+      "hand": [
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "prior": 46,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 22,
+        "pay_by_two": 30,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 30,
+        "target": 46,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 4,
+        "card_only_wins": 2,
+        "settlement_only_wins": 4,
+        "funded_by_1": 3,
+        "acquired_by_1": 3,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "adjacent_focal": 1
+      }
+    },
+    {
+      "board": 999243011,
+      "seat": 1,
+      "field": "mixed",
+      "turn": 35,
+      "target": 37,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 37,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 9,
+        "pay_by_two": 22,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 22,
+        "target": 37,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 5,
+        "card_only_wins": 1,
+        "settlement_only_wins": 2,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243012,
+      "seat": 2,
+      "field": "peers",
+      "turn": 24,
+      "target": 6,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 6,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          1
+        ],
+        "paths": 32,
+        "pay_by_one": 7,
+        "pay_by_two": 13,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 12,
+        "target": 6,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 2,
+        "card_only_wins": 2,
+        "settlement_only_wins": 2,
+        "funded_by_1": 3,
+        "acquired_by_1": 3,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_rival": 2,
+        "exact_focal": 6
+      }
+    },
+    {
+      "board": 999243014,
+      "seat": 3,
+      "field": "peers",
+      "turn": 17,
+      "target": 16,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 16,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          0
+        ],
+        "paths": 32,
+        "pay_by_one": 4,
+        "pay_by_two": 14,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 13,
+        "target": 16,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 2,
+        "funded_by_1": 1,
+        "acquired_by_1": 0,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 3,
+        "acquired_by_2": 2,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 5,
+        "adjacent_focal": 3
+      }
+    },
+    {
+      "board": 999243027,
+      "seat": 1,
+      "field": "mixed",
+      "turn": 35,
+      "target": 5,
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 5,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 0,
+        "pay_by_two": 7,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 7,
+        "target": 5,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 7,
+        "card_only_wins": 2,
+        "settlement_only_wins": 1,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243031,
+      "seat": 3,
+      "field": "mixed",
+      "turn": 33,
+      "target": 29,
+      "hand": [
+        4,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 29,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 6,
+        "pay_by_two": 17,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 17,
+        "target": 29,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 1,
+        "card_wins": 1,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 1,
+        "acquired_by_1": 0,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 4,
+        "acquired_by_2": 3,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243032,
+      "seat": 0,
+      "field": "peers",
+      "turn": 10,
+      "target": 28,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 28,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 3,
+        "pay_by_two": 7,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 7,
+        "target": 28,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 1,
+        "card_wins": 2,
+        "card_only_wins": 1,
+        "settlement_only_wins": 0,
+        "funded_by_1": 1,
+        "acquired_by_1": 1,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 4,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "exact_rival": 1
+      }
+    },
+    {
+      "board": 999243033,
+      "seat": 0,
+      "field": "mixed",
+      "turn": 26,
+      "target": 0,
+      "hand": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "prior": 39,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [
+          3
+        ],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 14,
+        "pay_by_two": 24,
+        "pay_now": 0,
+        "reason": "direct_rival",
+        "safe_by_two": 0,
+        "target": 0,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 7,
+        "card_wins": 7,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 7,
+        "acquired_by_1": 6,
+        "rival_closed_by_1": 2,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 2,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "adjacent_rival": 2
+      }
+    },
+    {
+      "board": 999243036,
+      "seat": 2,
+      "field": "peers",
+      "turn": 28,
+      "target": 44,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 44,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 7,
+        "pay_by_two": 21,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 21,
+        "target": 44,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 5,
+        "acquired_by_1": 5,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "open": 2
+      }
+    },
+    {
+      "board": 999243039,
+      "seat": 3,
+      "field": "mixed",
+      "turn": 37,
+      "target": 28,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 28,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 2,
+        "pay_by_two": 12,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 12,
+        "target": 28,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 4,
+        "card_only_wins": 3,
+        "settlement_only_wins": 1,
+        "funded_by_1": 0,
+        "acquired_by_1": 0,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 4,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243040,
+      "seat": 0,
+      "field": "peers",
+      "turn": 30,
+      "target": 10,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        3
+      ],
+      "prior": 10,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          1
+        ],
+        "paths": 32,
+        "pay_by_one": 6,
+        "pay_by_two": 17,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 17,
+        "target": 10,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 1,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 4,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "adjacent_focal": 2,
+        "exact_focal": 5,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243041,
+      "seat": 0,
+      "field": "mixed",
+      "turn": 30,
+      "target": 11,
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 11,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 6,
+        "pay_by_two": 21,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 21,
+        "target": 11,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 4,
+        "card_wins": 4,
+        "card_only_wins": 3,
+        "settlement_only_wins": 3,
+        "funded_by_1": 5,
+        "acquired_by_1": 3,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "adjacent_focal": 2
+      }
+    },
+    {
+      "board": 999243042,
+      "seat": 1,
+      "field": "peers",
+      "turn": 43,
+      "target": 29,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "prior": 29,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          3
+        ],
+        "paths": 32,
+        "pay_by_one": 16,
+        "pay_by_two": 32,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 30,
+        "target": 29,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 6,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 3,
+        "acquired_by_1": 2,
+        "rival_closed_by_1": 5,
+        "ended_before_1": 0,
+        "funded_by_2": 5,
+        "acquired_by_2": 2,
+        "rival_closed_by_2": 5,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "adjacent_rival": 6,
+        "exact_focal": 2
+      }
+    },
+    {
+      "board": 999243044,
+      "seat": 2,
+      "field": "peers",
+      "turn": 28,
+      "target": 28,
+      "hand": [
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "prior": 28,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          1
+        ],
+        "paths": 32,
+        "pay_by_one": 14,
+        "pay_by_two": 25,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 25,
+        "target": 28,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 2,
+        "card_only_wins": 1,
+        "settlement_only_wins": 2,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 5,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243045,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 40,
+      "target": 24,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 24,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          1
+        ],
+        "paths": 32,
+        "pay_by_one": 3,
+        "pay_by_two": 19,
+        "pay_now": 0,
+        "reason": "one_road_race",
+        "safe_by_two": 15,
+        "target": 24,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 1,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 3,
+        "acquired_by_1": 3,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 5,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "exact_rival": 1,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243046,
+      "seat": 3,
+      "field": "peers",
+      "turn": 21,
+      "target": 10,
+      "hand": [
+        4,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 10,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 13,
+        "pay_by_two": 25,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 25,
+        "target": 10,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 2,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 1,
+        "acquired_by_1": 0,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 5,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243047,
+      "seat": 3,
+      "field": "mixed",
+      "turn": 33,
+      "target": 23,
+      "hand": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "prior": 23,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 11,
+        "pay_by_two": 21,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 21,
+        "target": 23,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 3,
+        "card_only_wins": 1,
+        "settlement_only_wins": 4,
+        "funded_by_1": 6,
+        "acquired_by_1": 6,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243051,
+      "seat": 1,
+      "field": "mixed",
+      "turn": 35,
+      "target": 24,
+      "hand": [
+        4,
+        1,
+        1,
+        3,
+        2
+      ],
+      "prior": 24,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 32,
+        "pay_by_two": 32,
+        "pay_now": 32,
+        "reason": "recoverable",
+        "safe_by_two": 32,
+        "target": 24,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 4,
+        "card_wins": 1,
+        "card_only_wins": 1,
+        "settlement_only_wins": 4,
+        "funded_by_1": 8,
+        "acquired_by_1": 8,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243053,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 36,
+      "target": 5,
+      "hand": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "prior": 5,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 16,
+        "pay_by_two": 30,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 30,
+        "target": 5,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 6,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 8,
+        "acquired_by_1": 8,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243058,
+      "seat": 1,
+      "field": "peers",
+      "turn": 39,
+      "target": 14,
+      "hand": [
+        2,
+        1,
+        1,
+        4,
+        2
+      ],
+      "prior": 14,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 24,
+        "pay_by_two": 31,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 31,
+        "target": 14,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 6,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 7,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243060,
+      "seat": 2,
+      "field": "peers",
+      "turn": 52,
+      "target": 32,
+      "hand": [
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "prior": 32,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 17,
+        "pay_by_two": 27,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 27,
+        "target": 32,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 6,
+        "acquired_by_1": 6,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 1,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 6
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243061,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 48,
+      "target": 45,
+      "hand": [
+        1,
+        1,
+        1,
+        2,
+        4
+      ],
+      "prior": 46,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 22,
+        "pay_by_two": 32,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 32,
+        "target": 45,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 3,
+        "card_only_wins": 3,
+        "settlement_only_wins": 3,
+        "funded_by_1": 5,
+        "acquired_by_1": 5,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 5,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243062,
+      "seat": 3,
+      "field": "peers",
+      "turn": 33,
+      "target": 32,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 32,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 4,
+        "pay_by_two": 17,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 17,
+        "target": 32,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 4,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243070,
+      "seat": 3,
+      "field": "peers",
+      "turn": 45,
+      "target": 51,
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 51,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 11,
+        "pay_by_two": 18,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 18,
+        "target": 51,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 2,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 8,
+        "acquired_by_1": 8,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243071,
+      "seat": 3,
+      "field": "mixed",
+      "turn": 33,
+      "target": 22,
+      "hand": [
+        1,
+        1,
+        2,
+        1,
+        3
+      ],
+      "prior": 23,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 16,
+        "pay_by_two": 25,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 25,
+        "target": 22,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 5,
+        "card_wins": 7,
+        "card_only_wins": 2,
+        "settlement_only_wins": 0,
+        "funded_by_1": 6,
+        "acquired_by_1": 6,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243075,
+      "seat": 1,
+      "field": "mixed",
+      "turn": 31,
+      "target": 2,
+      "hand": [
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "prior": 2,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 13,
+        "pay_by_two": 26,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 26,
+        "target": 2,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 7,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243076,
+      "seat": 2,
+      "field": "peers",
+      "turn": 16,
+      "target": 45,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "prior": 45,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 7,
+        "pay_by_two": 11,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 11,
+        "target": 45,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 5,
+        "card_wins": 2,
+        "card_only_wins": 1,
+        "settlement_only_wins": 4,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243077,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 28,
+      "target": 37,
+      "hand": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "prior": 37,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 10,
+        "pay_by_two": 16,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 16,
+        "target": 37,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 1,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 5,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243081,
+      "seat": 0,
+      "field": "mixed",
+      "turn": 34,
+      "target": 46,
+      "hand": [
+        3,
+        1,
+        1,
+        1,
+        3
+      ],
+      "prior": 46,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [
+          1
+        ],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 12,
+        "pay_by_two": 20,
+        "pay_now": 0,
+        "reason": "direct_rival",
+        "safe_by_two": 0,
+        "target": 46,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 3,
+        "card_only_wins": 2,
+        "settlement_only_wins": 2,
+        "funded_by_1": 3,
+        "acquired_by_1": 0,
+        "rival_closed_by_1": 8,
+        "ended_before_1": 0,
+        "funded_by_2": 4,
+        "acquired_by_2": 0,
+        "rival_closed_by_2": 8,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "adjacent_rival": 8
+      }
+    },
+    {
+      "board": 999243082,
+      "seat": 1,
+      "field": "peers",
+      "turn": 35,
+      "target": 52,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 52,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 1,
+        "pay_by_two": 3,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 3,
+        "target": 52,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 1,
+        "card_only_wins": 1,
+        "settlement_only_wins": 2,
+        "funded_by_1": 3,
+        "acquired_by_1": 3,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 3,
+        "acquired_by_2": 3,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243084,
+      "seat": 2,
+      "field": "peers",
+      "turn": 16,
+      "target": 43,
+      "hand": [
+        2,
+        1,
+        2,
+        1,
+        3
+      ],
+      "prior": 43,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 15,
+        "pay_by_two": 28,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 28,
+        "target": 43,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 4,
+        "card_wins": 3,
+        "card_only_wins": 1,
+        "settlement_only_wins": 2,
+        "funded_by_1": 7,
+        "acquired_by_1": 5,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "adjacent_focal": 2
+      }
+    },
+    {
+      "board": 999243085,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 20,
+      "target": 12,
+      "hand": [
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 12,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          3
+        ],
+        "paths": 32,
+        "pay_by_one": 0,
+        "pay_by_two": 1,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 1,
+        "target": 12,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 3,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 5,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 5,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "exact_rival": 1,
+        "adjacent_focal": 1
+      }
+    },
+    {
+      "board": 999243086,
+      "seat": 3,
+      "field": "peers",
+      "turn": 49,
+      "target": 52,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "prior": 26,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 11,
+        "pay_by_two": 26,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 26,
+        "target": 52,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 5,
+        "card_only_wins": 2,
+        "settlement_only_wins": 0,
+        "funded_by_1": 4,
+        "acquired_by_1": 3,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 3,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "exact_rival": 1,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243087,
+      "seat": 3,
+      "field": "mixed",
+      "turn": 29,
+      "target": 43,
+      "hand": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "prior": 43,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 8,
+        "pay_by_two": 14,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 14,
+        "target": 43,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 1,
+        "card_wins": 1,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 6,
+        "acquired_by_1": 6,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "adjacent_focal": 2
+      }
+    },
+    {
+      "board": 999243090,
+      "seat": 1,
+      "field": "peers",
+      "turn": 23,
+      "target": 32,
+      "hand": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "prior": 32,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 8,
+        "pay_by_two": 13,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 13,
+        "target": 32,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 4,
+        "card_only_wins": 0,
+        "settlement_only_wins": 2,
+        "funded_by_1": 5,
+        "acquired_by_1": 5,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243091,
+      "seat": 1,
+      "field": "mixed",
+      "turn": 19,
+      "target": 39,
+      "hand": [
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "prior": 39,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 11,
+        "pay_by_two": 22,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 22,
+        "target": 39,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 8,
+        "card_wins": 7,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 8,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243094,
+      "seat": 3,
+      "field": "peers",
+      "turn": 37,
+      "target": 38,
+      "hand": [
+        1,
+        2,
+        1,
+        3,
+        1
+      ],
+      "prior": 38,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 12,
+        "pay_by_two": 23,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 18,
+        "target": 38,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 7,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243097,
+      "seat": 0,
+      "field": "mixed",
+      "turn": 10,
+      "target": 6,
+      "hand": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "prior": 6,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          1
+        ],
+        "paths": 32,
+        "pay_by_one": 24,
+        "pay_by_two": 30,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 30,
+        "target": 6,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 4,
+        "card_only_wins": 0,
+        "settlement_only_wins": 2,
+        "funded_by_1": 8,
+        "acquired_by_1": 8,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243099,
+      "seat": 1,
+      "field": "mixed",
+      "turn": 15,
+      "target": 20,
+      "hand": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "prior": 20,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 11,
+        "pay_by_two": 19,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 19,
+        "target": 20,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 5,
+        "card_wins": 4,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 7,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243100,
+      "seat": 2,
+      "field": "peers",
+      "turn": 32,
+      "target": 44,
+      "hand": [
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "prior": 44,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 10,
+        "pay_by_two": 17,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 17,
+        "target": 44,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 1,
+        "card_wins": 1,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 7,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243102,
+      "seat": 3,
+      "field": "peers",
+      "turn": 33,
+      "target": 5,
+      "hand": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "prior": 5,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 23,
+        "pay_by_two": 31,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 31,
+        "target": 5,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 6,
+        "card_wins": 4,
+        "card_only_wins": 1,
+        "settlement_only_wins": 3,
+        "funded_by_1": 8,
+        "acquired_by_1": 8,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243104,
+      "seat": 0,
+      "field": "peers",
+      "turn": 54,
+      "target": 15,
+      "hand": [
+        1,
+        4,
+        3,
+        1,
+        1
+      ],
+      "prior": 15,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 32,
+        "pay_by_two": 32,
+        "pay_now": 32,
+        "reason": "recoverable",
+        "safe_by_two": 32,
+        "target": 15,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 2,
+        "funded_by_1": 8,
+        "acquired_by_1": 8,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243105,
+      "seat": 0,
+      "field": "mixed",
+      "turn": 22,
+      "target": 37,
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 37,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 1,
+        "pay_by_two": 12,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 12,
+        "target": 37,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 6,
+        "acquired_by_1": 6,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243110,
+      "seat": 3,
+      "field": "peers",
+      "turn": 37,
+      "target": 15,
+      "hand": [
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "prior": 15,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 10,
+        "pay_by_two": 19,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 19,
+        "target": 15,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 7,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243111,
+      "seat": 3,
+      "field": "mixed",
+      "turn": 17,
+      "target": 2,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 2,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          0,
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 5,
+        "pay_by_two": 11,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 11,
+        "target": 2,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 5,
+        "card_wins": 2,
+        "card_only_wins": 0,
+        "settlement_only_wins": 3,
+        "funded_by_1": 5,
+        "acquired_by_1": 5,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "exact_rival": 1
+      }
+    },
+    {
+      "board": 999243113,
+      "seat": 0,
+      "field": "mixed",
+      "turn": 38,
+      "target": 6,
+      "hand": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "prior": 6,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "paths": 32,
+        "pay_by_one": 28,
+        "pay_by_two": 32,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 30,
+        "target": 6,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 8,
+        "card_wins": 7,
+        "card_only_wins": 0,
+        "settlement_only_wins": 1,
+        "funded_by_1": 7,
+        "acquired_by_1": 6,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 1
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243114,
+      "seat": 1,
+      "field": "peers",
+      "turn": 55,
+      "target": 52,
+      "hand": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "prior": 52,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 26,
+        "pay_by_two": 32,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 32,
+        "target": 52,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 2,
+        "card_wins": 3,
+        "card_only_wins": 2,
+        "settlement_only_wins": 1,
+        "funded_by_1": 7,
+        "acquired_by_1": 7,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 1,
+        "funded_by_2": 7,
+        "acquired_by_2": 7,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 1
+      },
+      "site_fates": {
+        "exact_focal": 7,
+        "open": 1
+      }
+    },
+    {
+      "board": 999243115,
+      "seat": 1,
+      "field": "mixed",
+      "turn": 31,
+      "target": 21,
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "prior": 21,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 0,
+        "pay_by_two": 1,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 1,
+        "target": 21,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 8,
+        "acquired_by_1": 8,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 8,
+        "acquired_by_2": 8,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243117,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 52,
+      "target": 33,
+      "hand": [
+        2,
+        3,
+        1,
+        1,
+        1
+      ],
+      "prior": 33,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 14,
+        "pay_by_two": 27,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 27,
+        "target": 33,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 5,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 7,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 2
+      },
+      "site_fates": {
+        "open": 2,
+        "exact_focal": 6
+      }
+    },
+    {
+      "board": 999243121,
+      "seat": 0,
+      "field": "mixed",
+      "turn": 54,
+      "target": 33,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 33,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 17,
+        "pay_by_two": 30,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 30,
+        "target": 33,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 3,
+        "card_wins": 3,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 4,
+        "acquired_by_1": 3,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 6,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 8
+      }
+    },
+    {
+      "board": 999243122,
+      "seat": 1,
+      "field": "peers",
+      "turn": 67,
+      "target": 35,
+      "hand": [
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "prior": 35,
+      "forecast": {
+        "accept": true,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 28,
+        "pay_by_two": 31,
+        "pay_now": 0,
+        "reason": "recoverable",
+        "safe_by_two": 31,
+        "target": 35,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 0,
+        "card_wins": 0,
+        "card_only_wins": 0,
+        "settlement_only_wins": 0,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 4,
+        "funded_by_2": 4,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 4
+      },
+      "site_fates": {
+        "exact_focal": 4,
+        "open": 4
+      }
+    },
+    {
+      "board": 999243125,
+      "seat": 2,
+      "field": "mixed",
+      "turn": 12,
+      "target": 34,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "prior": 34,
+      "forecast": {
+        "accept": false,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "paths": 32,
+        "pay_by_one": 3,
+        "pay_by_two": 12,
+        "pay_now": 0,
+        "reason": "slow_recovery",
+        "safe_by_two": 12,
+        "target": 34,
+        "unknown_hand_rivals": []
+      },
+      "pairs": 8,
+      "counts": {
+        "settlement_wins": 4,
+        "card_wins": 4,
+        "card_only_wins": 1,
+        "settlement_only_wins": 1,
+        "funded_by_1": 4,
+        "acquired_by_1": 4,
+        "rival_closed_by_1": 0,
+        "ended_before_1": 0,
+        "funded_by_2": 6,
+        "acquired_by_2": 4,
+        "rival_closed_by_2": 0,
+        "ended_before_2": 0
+      },
+      "site_fates": {
+        "exact_focal": 6,
+        "adjacent_focal": 2
+      }
+    }
+  ]
+}

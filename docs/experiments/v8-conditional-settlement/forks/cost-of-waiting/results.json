@@ -1,0 +1,1625 @@
+{
+  "parent_journal_sha256": "025ed46895f5d12058f8de9a930d2f20855427f974261b311a96cb75510883ae",
+  "examples": {
+    "accepted_card_loss": 999243002,
+    "rejected_card_gain": 999243027,
+    "accepted_card_gain": 999243071
+  },
+  "by_board": [
+    {
+      "board": 999243002,
+      "acquired_by_two": 4,
+      "stock_wins": 3,
+      "card_wins": 2,
+      "at_least_one_paid": 4,
+      "common_rolls": 57,
+      "paid_rolls": 4,
+      "short_cards": 0,
+      "cards": {
+        "KNIGHT": 7,
+        "VICTORY_POINT": 1
+      },
+      "use": {
+        "definite": 6,
+        "no_matching_play": 1,
+        "passive_point": 1
+      },
+      "paid_resources": {
+        "WHEAT": 4
+      }
+    },
+    {
+      "board": 999243027,
+      "acquired_by_two": 5,
+      "stock_wins": 6,
+      "card_wins": 7,
+      "at_least_one_paid": 5,
+      "common_rolls": 48,
+      "paid_rolls": 7,
+      "short_cards": 0,
+      "cards": {
+        "KNIGHT": 5,
+        "VICTORY_POINT": 3
+      },
+      "use": {
+        "definite": 5,
+        "passive_point": 3
+      },
+      "paid_resources": {
+        "SHEEP": 6,
+        "WOOD": 1
+      }
+    },
+    {
+      "board": 999243071,
+      "acquired_by_two": 7,
+      "stock_wins": 5,
+      "card_wins": 7,
+      "at_least_one_paid": 4,
+      "common_rolls": 40,
+      "paid_rolls": 4,
+      "short_cards": 0,
+      "cards": {
+        "YEAR_OF_PLENTY": 2,
+        "VICTORY_POINT": 3,
+        "KNIGHT": 1,
+        "ROAD_BUILDING": 1,
+        "MONOPOLY": 1
+      },
+      "use": {
+        "no_matching_play": 5,
+        "passive_point": 3
+      },
+      "paid_resources": {
+        "WOOD": 3,
+        "SHEEP": 1
+      }
+    }
+  ],
+  "traces": [
+    {
+      "board": 999243002,
+      "seat": 1,
+      "target": 49,
+      "start": 55,
+      "futures": [
+        {
+          "seed": 13712211188762643493,
+          "stop_turn": 63,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 280,
+              "turn": 59,
+              "act": "play",
+              "type": "KNIGHT"
+            },
+            {
+              "version": 286,
+              "turn": 59,
+              "act": "buy",
+              "type": "VICTORY_POINT",
+              "prior_copies": 0
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 60,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 61,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 62,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 63,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 1
+          }
+        },
+        {
+          "seed": 6398302136615932222,
+          "stop_turn": 63,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 279,
+              "turn": 59,
+              "act": "play",
+              "type": "KNIGHT"
+            },
+            {
+              "version": 300,
+              "turn": 63,
+              "act": "buy",
+              "type": "KNIGHT",
+              "prior_copies": 0
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 2,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 6,
+              "paid": {
+                "WHEAT": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 60,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 61,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 62,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 63,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 3
+          }
+        },
+        {
+          "seed": 2168710163330648692,
+          "stop_turn": 63,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 276,
+              "turn": 59,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 6,
+              "paid": {
+                "WHEAT": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 60,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 61,
+              "number": 3,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 62,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 63,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 1
+          }
+        },
+        {
+          "seed": 8131702329003052502,
+          "stop_turn": 59,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "no_matching_play",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 59,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 0
+          }
+        },
+        {
+          "seed": 1317792758637275030,
+          "stop_turn": 63,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 277,
+              "turn": 59,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 63,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 6,
+              "paid": {
+                "WHEAT": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 60,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 61,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 62,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 63,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 2,
+            "card": 2
+          }
+        },
+        {
+          "seed": 12732299016588049825,
+          "stop_turn": 61,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 279,
+              "turn": 59,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 63,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 60,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 61,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 3
+          }
+        },
+        {
+          "seed": 5505047826929676783,
+          "stop_turn": 62,
+          "card": "VICTORY_POINT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "passive_point",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 63,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 2,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 60,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 61,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 62,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 0,
+            "card": 0
+          }
+        },
+        {
+          "seed": 5634772407082465375,
+          "stop_turn": 63,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 281,
+              "turn": 59,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 56,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 57,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 58,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 59,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 60,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 61,
+              "number": 6,
+              "paid": {
+                "WHEAT": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 62,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 63,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 2
+          }
+        }
+      ]
+    },
+    {
+      "board": 999243027,
+      "seat": 1,
+      "target": 5,
+      "start": 35,
+      "futures": [
+        {
+          "seed": 9944857485290634308,
+          "stop_turn": 39,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 121,
+              "turn": 39,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 39,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 5,
+              "paid": {
+                "SHEEP": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 6,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 1
+          }
+        },
+        {
+          "seed": 7952630665236433843,
+          "stop_turn": 39,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 121,
+              "turn": 39,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 39,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 11,
+              "paid": {
+                "SHEEP": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 3,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 5,
+              "paid": {
+                "SHEEP": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 1
+          }
+        },
+        {
+          "seed": 4788944118586108410,
+          "stop_turn": 39,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 122,
+              "turn": 39,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 39,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 6,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 5,
+              "paid": {
+                "SHEEP": 1
+              },
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 1
+          }
+        },
+        {
+          "seed": 4957358919567335919,
+          "stop_turn": 43,
+          "card": "VICTORY_POINT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "passive_point",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 43,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 5,
+              "paid": {
+                "SHEEP": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 40,
+              "number": 3,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 41,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 42,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 43,
+              "number": 4,
+              "paid": {
+                "WOOD": 1
+              },
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 1
+          }
+        },
+        {
+          "seed": 7629412283619584732,
+          "stop_turn": 43,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 124,
+              "turn": 39,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 2,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 40,
+              "number": 6,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 41,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 42,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 43,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 0
+          }
+        },
+        {
+          "seed": 6003228510184249019,
+          "stop_turn": 43,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [
+            {
+              "version": 123,
+              "turn": 39,
+              "act": "play",
+              "type": "KNIGHT"
+            }
+          ],
+          "matching_play_status": "definite",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 12,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 40,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 41,
+              "number": 12,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 42,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 43,
+              "number": 12,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 1
+          }
+        },
+        {
+          "seed": 16808451126487013702,
+          "stop_turn": 39,
+          "card": "VICTORY_POINT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "passive_point",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 39,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 6,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 3,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 3,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 1
+          }
+        },
+        {
+          "seed": 12033477704695328858,
+          "stop_turn": 43,
+          "card": "VICTORY_POINT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "passive_point",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 36,
+              "number": 6,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 2,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 40,
+              "number": 5,
+              "paid": {
+                "SHEEP": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 41,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 42,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 43,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 1
+          }
+        }
+      ]
+    },
+    {
+      "board": 999243071,
+      "seat": 3,
+      "target": 22,
+      "start": 33,
+      "futures": [
+        {
+          "seed": 13362299323706693250,
+          "stop_turn": 37,
+          "card": "YEAR_OF_PLENTY",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "no_matching_play",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 37,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 6,
+              "paid": {
+                "WOOD": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 3
+          }
+        },
+        {
+          "seed": 14445999096874591831,
+          "stop_turn": 41,
+          "card": "VICTORY_POINT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "passive_point",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 41,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 6,
+              "paid": {
+                "WOOD": 1
+              },
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 40,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 41,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 3
+          }
+        },
+        {
+          "seed": 6571784963557151382,
+          "stop_turn": 37,
+          "card": "KNIGHT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "no_matching_play",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 37,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 3
+          }
+        },
+        {
+          "seed": 7892684735983534851,
+          "stop_turn": 41,
+          "card": "VICTORY_POINT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "passive_point",
+          "card_acquired_target_by_two": false,
+          "acquired_turn": null,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 38,
+              "number": 10,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 39,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 40,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 41,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 3
+          }
+        },
+        {
+          "seed": 8149738371684932311,
+          "stop_turn": 37,
+          "card": "VICTORY_POINT",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "passive_point",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 37,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 8,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 0
+          }
+        },
+        {
+          "seed": 16747534657292951327,
+          "stop_turn": 37,
+          "card": "ROAD_BUILDING",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "no_matching_play",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 37,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 7,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 3,
+              "paid": {
+                "SHEEP": 1
+              },
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 1,
+            "card": 3
+          }
+        },
+        {
+          "seed": 13141060089286921928,
+          "stop_turn": 37,
+          "card": "MONOPOLY",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "no_matching_play",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 37,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 5,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 2,
+              "paid": {},
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 2,
+            "card": 3
+          }
+        },
+        {
+          "seed": 13319391987678244444,
+          "stop_turn": 37,
+          "card": "YEAR_OF_PLENTY",
+          "prior_copies": 0,
+          "card_actions_before_settlement": [],
+          "matching_play_status": "no_matching_play",
+          "card_acquired_target_by_two": true,
+          "acquired_turn": 37,
+          "stock_site_rolls": [
+            {
+              "turn": 34,
+              "number": 9,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 35,
+              "number": 11,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 36,
+              "number": 4,
+              "paid": {},
+              "short": {},
+              "level": 1
+            },
+            {
+              "turn": 37,
+              "number": 6,
+              "paid": {
+                "WOOD": 1
+              },
+              "short": {},
+              "level": 1
+            }
+          ],
+          "winners": {
+            "settlement": 3,
+            "card": 3
+          }
+        }
+      ]
+    }
+  ]
+}

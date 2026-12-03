@@ -1,0 +1,2613 @@
+{
+  "summary": {
+    "development": {
+      "observations": 16,
+      "represented_boards": 5,
+      "eligible_for_once_rule": 12,
+      "recommended_cards": 7,
+      "human": {
+        "BUILD_SETTLEMENT": 14,
+        "BUILD_ROAD": 1,
+        "BUY_DEVELOPMENT_CARD": 1
+      },
+      "human_when_conditional_buys": {
+        "BUILD_SETTLEMENT": 6,
+        "BUY_DEVELOPMENT_CARD": 1
+      },
+      "exact_agreement": {
+        "stock": 12,
+        "card": 3,
+        "conditional": 7
+      }
+    },
+    "holdout": {
+      "observations": 31,
+      "represented_boards": 7,
+      "eligible_for_once_rule": 27,
+      "recommended_cards": 18,
+      "human": {
+        "BUILD_SETTLEMENT": 22,
+        "PLAY_KNIGHT_CARD": 1,
+        "BUILD_ROAD": 7,
+        "BUY_DEVELOPMENT_CARD": 1
+      },
+      "human_when_conditional_buys": {
+        "PLAY_KNIGHT_CARD": 1,
+        "BUILD_ROAD": 3,
+        "BUY_DEVELOPMENT_CARD": 1,
+        "BUILD_SETTLEMENT": 13
+      },
+      "exact_agreement": {
+        "stock": 18,
+        "card": 1,
+        "conditional": 8
+      }
+    },
+    "all": {
+      "observations": 47,
+      "represented_boards": 12,
+      "eligible_for_once_rule": 39,
+      "recommended_cards": 25,
+      "human": {
+        "BUILD_SETTLEMENT": 36,
+        "BUILD_ROAD": 8,
+        "BUY_DEVELOPMENT_CARD": 2,
+        "PLAY_KNIGHT_CARD": 1
+      },
+      "human_when_conditional_buys": {
+        "BUILD_SETTLEMENT": 19,
+        "BUY_DEVELOPMENT_CARD": 2,
+        "PLAY_KNIGHT_CARD": 1,
+        "BUILD_ROAD": 3
+      },
+      "exact_agreement": {
+        "stock": 30,
+        "card": 4,
+        "conditional": 15
+      }
+    }
+  },
+  "positions": [
+    {
+      "id": "s2-league5-game1:ordinary:90",
+      "split": "development",
+      "turn": 26,
+      "seat": 0,
+      "game": "s2-league5-game1",
+      "points": 3,
+      "hand": [
+        1,
+        1,
+        5,
+        1,
+        3
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        49
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        49
+      ],
+      "models": {
+        "stock": [
+          "MARITIME_TRADE",
+          null
+        ],
+        "card": [
+          "MARITIME_TRADE",
+          null
+        ],
+        "conditional": [
+          "MARITIME_TRADE",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": null
+    },
+    {
+      "id": "s2-league5-game1:ordinary:107",
+      "split": "development",
+      "turn": 31,
+      "seat": 1,
+      "game": "s2-league5-game1",
+      "points": 2,
+      "hand": [
+        3,
+        1,
+        3,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        51
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        51
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          51
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 51,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 8,
+        "pay_by_two": 22,
+        "safe_by_two": 22,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game1:ordinary:162",
+      "split": "development",
+      "turn": 45,
+      "seat": 3,
+      "game": "s2-league5-game1",
+      "points": 7,
+      "hand": [
+        1,
+        1,
+        1,
+        4,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        16
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        16
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          16
+        ],
+        "card": [
+          "BUILD_SETTLEMENT",
+          16
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          16
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": true,
+        "conditional": true
+      },
+      "forecast": null
+    },
+    {
+      "id": "s2-league5-game2:ordinary:55",
+      "split": "development",
+      "turn": 16,
+      "seat": 2,
+      "game": "s2-league5-game2",
+      "points": 2,
+      "hand": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        44
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        44
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          44
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          44
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 44,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 1,
+        "pay_by_two": 7,
+        "safe_by_two": 7,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game2:ordinary:129",
+      "split": "development",
+      "turn": 37,
+      "seat": 3,
+      "game": "s2-league5-game2",
+      "points": 4,
+      "hand": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        19
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        19
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          19
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          19
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 19,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 1,
+        "pay_by_two": 5,
+        "safe_by_two": 5,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game2:ordinary:164",
+      "split": "development",
+      "turn": 45,
+      "seat": 3,
+      "game": "s2-league5-game2",
+      "points": 5,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        1
+      ],
+      "human": [
+        "BUILD_ROAD",
+        0
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          1
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          1
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 1,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 0,
+        "pay_by_two": 8,
+        "safe_by_two": 2,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          0
+        ],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game2:ordinary:203",
+      "split": "development",
+      "turn": 54,
+      "seat": 0,
+      "game": "s2-league5-game2",
+      "points": 6,
+      "hand": [
+        1,
+        2,
+        3,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        37
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        37
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          37
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 37,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 32,
+        "pay_by_two": 32,
+        "safe_by_two": 32,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game2:ordinary:218",
+      "split": "development",
+      "turn": 58,
+      "seat": 0,
+      "game": "s2-league5-game2",
+      "points": 7,
+      "hand": [
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        24
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        24
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          24
+        ],
+        "card": [
+          "BUILD_SETTLEMENT",
+          24
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          24
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": true,
+        "conditional": true
+      },
+      "forecast": null
+    },
+    {
+      "id": "s2-league5-game3:ordinary:153",
+      "split": "development",
+      "turn": 43,
+      "seat": 1,
+      "game": "s2-league5-game3",
+      "points": 2,
+      "hand": [
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        35
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        35
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          35
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          35
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 35,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 2,
+        "pay_by_two": 15,
+        "safe_by_two": 15,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game3:ordinary:212",
+      "split": "development",
+      "turn": 60,
+      "seat": 2,
+      "game": "s2-league5-game3",
+      "points": 4,
+      "hand": [
+        1,
+        1,
+        1,
+        3,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        50
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        50
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          50
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 50,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 19,
+        "pay_by_two": 29,
+        "safe_by_two": 29,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game4:ordinary:134",
+      "split": "development",
+      "turn": 39,
+      "seat": 1,
+      "game": "s2-league5-game4",
+      "points": 4,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        29
+      ],
+      "human": [
+        "BUY_DEVELOPMENT_CARD",
+        null
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          29
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": true,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 29,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 12,
+        "pay_by_two": 24,
+        "safe_by_two": 24,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      },
+      "recorded_continuation": {
+        "first_later_purchase": {
+          "id": "s2-league5-game4:ordinary:135",
+          "turn": 39,
+          "purchase": [
+            "BUILD_ROAD",
+            23
+          ]
+        },
+        "occupied_by": 1,
+        "occupied_at": {
+          "id": "s2-league5-game4:ordinary:199",
+          "turn": 55
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game4:ordinary:311",
+      "split": "development",
+      "turn": 81,
+      "seat": 3,
+      "game": "s2-league5-game4",
+      "points": 8,
+      "hand": [
+        2,
+        1,
+        4,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        27,
+        40
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        40
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          27
+        ],
+        "card": [
+          "BUILD_SETTLEMENT",
+          27
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          27
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": null
+    },
+    {
+      "id": "s2-league5-game5:ordinary:81",
+      "split": "development",
+      "turn": 22,
+      "seat": 0,
+      "game": "s2-league5-game5",
+      "points": 2,
+      "hand": [
+        3,
+        1,
+        1,
+        2,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        46
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        46
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          46
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 46,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 11,
+        "pay_by_two": 21,
+        "safe_by_two": 21,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game5:ordinary:117",
+      "split": "development",
+      "turn": 31,
+      "seat": 1,
+      "game": "s2-league5-game5",
+      "points": 3,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        12
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        12
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          12
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          12
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 12,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 2,
+        "pay_by_two": 15,
+        "safe_by_two": 15,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game5:ordinary:212",
+      "split": "development",
+      "turn": 56,
+      "seat": 2,
+      "game": "s2-league5-game5",
+      "points": 4,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        47
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        47
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          47
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 47,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 12,
+        "pay_by_two": 28,
+        "safe_by_two": 28,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league5-game5:ordinary:222",
+      "split": "development",
+      "turn": 58,
+      "seat": 0,
+      "game": "s2-league5-game5",
+      "points": 6,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        37
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        37
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          37
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 37,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 22,
+        "pay_by_two": 30,
+        "safe_by_two": 30,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league2-game2:ordinary:57",
+      "split": "holdout",
+      "turn": 18,
+      "seat": 0,
+      "game": "s1-league2-game2",
+      "points": 2,
+      "hand": [
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        21
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        21
+      ],
+      "models": {
+        "stock": [
+          "BUILD_ROAD",
+          24
+        ],
+        "card": [
+          "BUILD_ROAD",
+          24
+        ],
+        "conditional": [
+          "BUILD_ROAD",
+          24
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": null
+    },
+    {
+      "id": "s1-league2-game2:ordinary:90",
+      "split": "holdout",
+      "turn": 27,
+      "seat": 1,
+      "game": "s1-league2-game2",
+      "points": 2,
+      "hand": [
+        3,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        25
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        25
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          25
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          25
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 25,
+        "accept": false,
+        "reason": "one_road_race",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 3,
+        "pay_by_two": 17,
+        "safe_by_two": 8,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league2-game2:ordinary:139",
+      "split": "holdout",
+      "turn": 40,
+      "seat": 2,
+      "game": "s1-league2-game2",
+      "points": 4,
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        47,
+        50,
+        51
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        50
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          50
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          50
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 50,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 0,
+        "pay_by_two": 1,
+        "safe_by_two": 1,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          3
+        ],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league3-game3:ordinary:111",
+      "split": "holdout",
+      "turn": 34,
+      "seat": 0,
+      "game": "s1-league3-game3",
+      "points": 2,
+      "hand": [
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        18
+      ],
+      "human": [
+        "PLAY_KNIGHT_CARD",
+        null
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          18
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 18,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 12,
+        "pay_by_two": 23,
+        "safe_by_two": 23,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league3-game3:ordinary:113",
+      "split": "holdout",
+      "turn": 34,
+      "seat": 0,
+      "game": "s1-league3-game3",
+      "points": 2,
+      "hand": [
+        2,
+        1,
+        1,
+        3,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        18
+      ],
+      "human": [
+        "BUILD_ROAD",
+        22
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          18
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 18,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 12,
+        "pay_by_two": 25,
+        "safe_by_two": 25,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league3-game3:ordinary:139",
+      "split": "holdout",
+      "turn": 41,
+      "seat": 3,
+      "game": "s1-league3-game3",
+      "points": 2,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        16
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        16
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          16
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          16
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 16,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 6,
+        "pay_by_two": 10,
+        "safe_by_two": 10,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league3-game3:ordinary:193",
+      "split": "holdout",
+      "turn": 58,
+      "seat": 0,
+      "game": "s1-league3-game3",
+      "points": 2,
+      "hand": [
+        3,
+        2,
+        1,
+        4,
+        3
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        18
+      ],
+      "human": [
+        "BUILD_ROAD",
+        49
+      ],
+      "models": {
+        "stock": [
+          "BUILD_CITY",
+          2
+        ],
+        "card": [
+          "BUILD_CITY",
+          2
+        ],
+        "conditional": [
+          "BUILD_CITY",
+          2
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": null
+    },
+    {
+      "id": "s1-league3-game3:ordinary:194",
+      "split": "holdout",
+      "turn": 58,
+      "seat": 0,
+      "game": "s1-league3-game3",
+      "points": 2,
+      "hand": [
+        2,
+        1,
+        1,
+        4,
+        3
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        18
+      ],
+      "human": [
+        "BUILD_ROAD",
+        51
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          18
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 18,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 15,
+        "pay_by_two": 29,
+        "safe_by_two": 29,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league3-game3:ordinary:251",
+      "split": "holdout",
+      "turn": 73,
+      "seat": 3,
+      "game": "s1-league3-game3",
+      "points": 5,
+      "hand": [
+        2,
+        3,
+        1,
+        2,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        4
+      ],
+      "human": [
+        "BUILD_ROAD",
+        4
+      ],
+      "models": {
+        "stock": [
+          "BUILD_ROAD",
+          31
+        ],
+        "card": [
+          "BUILD_ROAD",
+          31
+        ],
+        "conditional": [
+          "BUILD_ROAD",
+          31
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": null
+    },
+    {
+      "id": "s1-league3-game3:ordinary:252",
+      "split": "holdout",
+      "turn": 73,
+      "seat": 3,
+      "game": "s1-league3-game3",
+      "points": 5,
+      "hand": [
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        4,
+        5
+      ],
+      "human": [
+        "BUILD_ROAD",
+        5
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          4
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 4,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 24,
+        "pay_by_two": 30,
+        "safe_by_two": 30,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s1-league3-game3:ordinary:303",
+      "split": "holdout",
+      "turn": 86,
+      "seat": 0,
+      "game": "s1-league3-game3",
+      "points": 5,
+      "hand": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        18
+      ],
+      "human": [
+        "BUY_DEVELOPMENT_CARD",
+        null
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          18
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": true,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 18,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 20,
+        "pay_by_two": 27,
+        "safe_by_two": 27,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      },
+      "recorded_continuation": {
+        "first_later_purchase": null,
+        "last_observed": {
+          "id": "s1-league3-game3:ordinary:315",
+          "turn": 89
+        }
+      }
+    },
+    {
+      "id": "s2-league1-game1:ordinary:118",
+      "split": "holdout",
+      "turn": 37,
+      "seat": 3,
+      "game": "s2-league1-game1",
+      "points": 2,
+      "hand": [
+        1,
+        1,
+        1,
+        6,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        16
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        16
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          16
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 16,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 32,
+        "pay_by_one": 32,
+        "pay_by_two": 32,
+        "safe_by_two": 32,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league3-game1:ordinary:92",
+      "split": "holdout",
+      "turn": 27,
+      "seat": 1,
+      "game": "s2-league3-game1",
+      "points": 2,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        42
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        42
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          42
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          42
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 42,
+        "accept": false,
+        "reason": "direct_rival",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 1,
+        "pay_by_two": 8,
+        "safe_by_two": 0,
+        "direct_rivals": [
+          3
+        ],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league3-game1:ordinary:109",
+      "split": "holdout",
+      "turn": 32,
+      "seat": 2,
+      "game": "s2-league3-game1",
+      "points": 2,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        1,
+        6
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        6
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          6
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          6
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 6,
+        "accept": false,
+        "reason": "direct_rival",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 4,
+        "pay_by_two": 6,
+        "safe_by_two": 0,
+        "direct_rivals": [
+          0
+        ],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league3-game1:ordinary:120",
+      "split": "holdout",
+      "turn": 34,
+      "seat": 0,
+      "game": "s2-league3-game1",
+      "points": 2,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        4
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        21
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        21
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          21
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 21,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 6,
+        "pay_by_two": 18,
+        "safe_by_two": 18,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league3-game1:ordinary:138",
+      "split": "holdout",
+      "turn": 39,
+      "seat": 1,
+      "game": "s2-league3-game1",
+      "points": 3,
+      "hand": [
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        26
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        26
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          26
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 26,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 4,
+        "pay_by_two": 17,
+        "safe_by_two": 17,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          2
+        ],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league3-game5:ordinary:121",
+      "split": "holdout",
+      "turn": 33,
+      "seat": 3,
+      "game": "s2-league3-game5",
+      "points": 5,
+      "hand": [
+        2,
+        3,
+        1,
+        1,
+        3
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        49
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        49
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          49
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 49,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 15,
+        "pay_by_two": 29,
+        "safe_by_two": 29,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league3-game5:ordinary:150",
+      "split": "holdout",
+      "turn": 39,
+      "seat": 1,
+      "game": "s2-league3-game5",
+      "points": 4,
+      "hand": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        37,
+        7
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        37
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          7
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 7,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 12,
+        "pay_by_two": 24,
+        "safe_by_two": 24,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-league3-game5:ordinary:190",
+      "split": "holdout",
+      "turn": 51,
+      "seat": 1,
+      "game": "s2-league3-game5",
+      "points": 3,
+      "hand": [
+        1,
+        1,
+        3,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        6,
+        7
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        7
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          7
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 7,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 20,
+        "pay_by_two": 28,
+        "safe_by_two": 28,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:106",
+      "split": "holdout",
+      "turn": 32,
+      "seat": 2,
+      "game": "s2-leagueM-game2",
+      "points": 2,
+      "hand": [
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        22
+      ],
+      "human": [
+        "BUILD_ROAD",
+        28
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          22
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          22
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 22,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 7,
+        "pay_by_two": 12,
+        "safe_by_two": 12,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:123",
+      "split": "holdout",
+      "turn": 36,
+      "seat": 2,
+      "game": "s2-leagueM-game2",
+      "points": 2,
+      "hand": [
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        22,
+        23
+      ],
+      "human": [
+        "BUILD_ROAD",
+        29
+      ],
+      "models": {
+        "stock": [
+          "BUILD_ROAD",
+          17
+        ],
+        "card": [
+          "BUILD_ROAD",
+          17
+        ],
+        "conditional": [
+          "BUILD_ROAD",
+          17
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": null
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:124",
+      "split": "holdout",
+      "turn": 36,
+      "seat": 2,
+      "game": "s2-leagueM-game2",
+      "points": 2,
+      "hand": [
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        22,
+        23,
+        24
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        24
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          22
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          22
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 22,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 7,
+        "pay_by_two": 12,
+        "safe_by_two": 12,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:159",
+      "split": "holdout",
+      "turn": 46,
+      "seat": 0,
+      "game": "s2-leagueM-game2",
+      "points": 4,
+      "hand": [
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        0,
+        1
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        0
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          0
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 0,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 18,
+        "pay_by_two": 29,
+        "safe_by_two": 29,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:75",
+      "split": "holdout",
+      "turn": 22,
+      "seat": 0,
+      "game": "s2-leagueM-game3",
+      "points": 2,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        31
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        31
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          31
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          31
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 31,
+        "accept": false,
+        "reason": "slow_recovery",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 4,
+        "pay_by_two": 13,
+        "safe_by_two": 13,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:84",
+      "split": "holdout",
+      "turn": 25,
+      "seat": 3,
+      "game": "s2-leagueM-game3",
+      "points": 2,
+      "hand": [
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        5
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        5
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          5
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 5,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 11,
+        "pay_by_two": 22,
+        "safe_by_two": 22,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:89",
+      "split": "holdout",
+      "turn": 27,
+      "seat": 1,
+      "game": "s2-leagueM-game3",
+      "points": 2,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        6
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        16
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        16
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          16
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 16,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 15,
+        "pay_by_two": 23,
+        "safe_by_two": 22,
+        "direct_rivals": [],
+        "one_road_rivals": [
+          3
+        ],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:148",
+      "split": "holdout",
+      "turn": 44,
+      "seat": 2,
+      "game": "s2-leagueM-game3",
+      "points": 4,
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        3
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        41,
+        47,
+        48,
+        49
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        48
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          41
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": false,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 41,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 5,
+        "pay_by_two": 18,
+        "safe_by_two": 18,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:186",
+      "split": "holdout",
+      "turn": 54,
+      "seat": 0,
+      "game": "s2-leagueM-game3",
+      "points": 5,
+      "hand": [
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        41
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        41
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          41
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUILD_SETTLEMENT",
+          41
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": true
+      },
+      "forecast": {
+        "target": 41,
+        "accept": false,
+        "reason": "direct_rival",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 19,
+        "pay_by_two": 32,
+        "safe_by_two": 0,
+        "direct_rivals": [
+          2
+        ],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:191",
+      "split": "holdout",
+      "turn": 55,
+      "seat": 1,
+      "game": "s2-leagueM-game3",
+      "points": 3,
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        22
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        22
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          22
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 22,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 6,
+        "pay_by_two": 20,
+        "safe_by_two": 20,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:197",
+      "split": "holdout",
+      "turn": 57,
+      "seat": 3,
+      "game": "s2-leagueM-game3",
+      "points": 4,
+      "hand": [
+        1,
+        4,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        7
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        7
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          7
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 7,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 23,
+        "pay_by_two": 31,
+        "safe_by_two": 31,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:262",
+      "split": "holdout",
+      "turn": 73,
+      "seat": 3,
+      "game": "s2-leagueM-game3",
+      "points": 5,
+      "hand": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "strict_public_prefix": false,
+      "legal_sites": [
+        1
+      ],
+      "human": [
+        "BUILD_SETTLEMENT",
+        1
+      ],
+      "models": {
+        "stock": [
+          "BUILD_SETTLEMENT",
+          1
+        ],
+        "card": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ],
+        "conditional": [
+          "BUY_DEVELOPMENT_CARD",
+          null
+        ]
+      },
+      "exact_human_agreement": {
+        "stock": true,
+        "card": false,
+        "conditional": false
+      },
+      "forecast": {
+        "target": 1,
+        "accept": true,
+        "reason": "recoverable",
+        "paths": 32,
+        "pay_now": 0,
+        "pay_by_one": 19,
+        "pay_by_two": 32,
+        "safe_by_two": 32,
+        "direct_rivals": [],
+        "one_road_rivals": [],
+        "unknown_hand_rivals": []
+      }
+    }
+  ]
+}

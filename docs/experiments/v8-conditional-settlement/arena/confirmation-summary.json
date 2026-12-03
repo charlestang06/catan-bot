@@ -1,0 +1,729 @@
+{
+  "freeze_sha256": "caed6a7ceef6c3bb03378ace3f9210534dd0a1501b99e5da3dfe361dc2926785",
+  "journal_sha256": "c1a2a6c9044604cb49b8ab0d8a08fb7fc7219becba6074a9ac155832dc4266b3",
+  "stage": "confirmation",
+  "passed": false,
+  "gates": {
+    "gain_at_least_two_points": false,
+    "nonnegative_each_field": false,
+    "at_least_unconditional": true,
+    "positive_lower_bound": false
+  },
+  "panels": {
+    "all": {
+      "boards": 512,
+      "focal_wins": {
+        "stock": 162,
+        "unconditional": 155,
+        "selective": 159
+      },
+      "gate_reasons": {
+        "recoverable": 170,
+        "slow_recovery": 40,
+        "direct_rival": 20,
+        "one_road_race": 4
+      },
+      "site_if_card_first": {
+        "exact_focal": 197,
+        "open_at_end": 16,
+        "blocked_adjacent_rival": 5,
+        "exact_rival": 6,
+        "blocked_adjacent_focal": 10
+      },
+      "own_turns_to_delivery": {
+        "0": 12,
+        "1": 121,
+        "2": 20,
+        "3": 18,
+        "4": 10,
+        "5": 7,
+        "6": 2,
+        "7": 2,
+        "8": 4,
+        "9": 1
+      },
+      "delivery_fraction": 0.8418803418803419,
+      "delivery_odds_counts": [
+        197,
+        37
+      ],
+      "comparisons": {
+        "selective_vs_stock": {
+          "delta_pp": -0.5859375,
+          "ci95_pp": [
+            -2.9296875,
+            1.7578125
+          ],
+          "gained": [
+            999342045,
+            999342082,
+            999342090,
+            999342108,
+            999342210,
+            999342222,
+            999342223,
+            999342256,
+            999342279,
+            999342298,
+            999342317,
+            999342333,
+            999342357,
+            999342379,
+            999342380,
+            999342435,
+            999342436,
+            999342445,
+            999342464
+          ],
+          "lost": [
+            999342001,
+            999342017,
+            999342020,
+            999342021,
+            999342028,
+            999342033,
+            999342035,
+            999342096,
+            999342166,
+            999342187,
+            999342189,
+            999342207,
+            999342228,
+            999342270,
+            999342278,
+            999342331,
+            999342359,
+            999342369,
+            999342405,
+            999342415,
+            999342480,
+            999342482
+          ]
+        },
+        "selective_vs_unconditional": {
+          "delta_pp": 0.78125,
+          "ci95_pp": [
+            -0.9765625,
+            2.5390625
+          ],
+          "gained": [
+            999342089,
+            999342123,
+            999342312,
+            999342319,
+            999342358,
+            999342395,
+            999342417,
+            999342423,
+            999342427,
+            999342455,
+            999342466,
+            999342491,
+            999342501
+          ],
+          "lost": [
+            999342088,
+            999342103,
+            999342111,
+            999342158,
+            999342254,
+            999342299,
+            999342345,
+            999342420,
+            999342499
+          ]
+        },
+        "unconditional_vs_stock": {
+          "delta_pp": -1.3671875,
+          "ci95_pp": [
+            -4.296875,
+            1.5625
+          ],
+          "gained": [
+            999342045,
+            999342082,
+            999342088,
+            999342090,
+            999342103,
+            999342108,
+            999342111,
+            999342158,
+            999342210,
+            999342222,
+            999342223,
+            999342254,
+            999342256,
+            999342279,
+            999342298,
+            999342299,
+            999342317,
+            999342333,
+            999342345,
+            999342357,
+            999342379,
+            999342380,
+            999342420,
+            999342435,
+            999342436,
+            999342445,
+            999342464,
+            999342499
+          ],
+          "lost": [
+            999342001,
+            999342017,
+            999342020,
+            999342021,
+            999342028,
+            999342033,
+            999342035,
+            999342089,
+            999342096,
+            999342123,
+            999342166,
+            999342187,
+            999342189,
+            999342207,
+            999342228,
+            999342270,
+            999342278,
+            999342312,
+            999342319,
+            999342331,
+            999342358,
+            999342359,
+            999342369,
+            999342395,
+            999342405,
+            999342415,
+            999342417,
+            999342423,
+            999342427,
+            999342455,
+            999342466,
+            999342480,
+            999342482,
+            999342491,
+            999342501
+          ]
+        }
+      },
+      "opportunities": {
+        "accepted": {
+          "boards": 170,
+          "focal_wins": {
+            "stock": 52,
+            "unconditional": 49,
+            "selective": 49
+          },
+          "gate_reasons": {
+            "recoverable": 170
+          },
+          "site_if_card_first": {
+            "exact_focal": 146,
+            "open_at_end": 14,
+            "blocked_adjacent_focal": 8,
+            "blocked_adjacent_rival": 2
+          },
+          "own_turns_to_delivery": {
+            "0": 8,
+            "1": 94,
+            "2": 14,
+            "3": 15,
+            "4": 9,
+            "5": 2,
+            "6": 1,
+            "8": 3
+          },
+          "delivery_fraction": 0.8588235294117647,
+          "delivery_odds_counts": [
+            146,
+            24
+          ]
+        },
+        "declined": {
+          "boards": 64,
+          "focal_wins": {
+            "stock": 24,
+            "unconditional": 20,
+            "selective": 24
+          },
+          "gate_reasons": {
+            "slow_recovery": 40,
+            "direct_rival": 20,
+            "one_road_race": 4
+          },
+          "site_if_card_first": {
+            "exact_focal": 51,
+            "open_at_end": 2,
+            "blocked_adjacent_rival": 3,
+            "exact_rival": 6,
+            "blocked_adjacent_focal": 2
+          },
+          "own_turns_to_delivery": {
+            "0": 4,
+            "1": 27,
+            "2": 6,
+            "3": 3,
+            "4": 1,
+            "5": 5,
+            "6": 1,
+            "7": 2,
+            "8": 1,
+            "9": 1
+          },
+          "delivery_fraction": 0.796875,
+          "delivery_odds_counts": [
+            51,
+            13
+          ]
+        },
+        "ineligible": {
+          "boards": 278,
+          "focal_wins": {
+            "stock": 86,
+            "unconditional": 86,
+            "selective": 86
+          },
+          "gate_reasons": {},
+          "site_if_card_first": {},
+          "own_turns_to_delivery": {},
+          "delivery_fraction": null,
+          "delivery_odds_counts": null
+        }
+      }
+    },
+    "peers": {
+      "boards": 256,
+      "focal_wins": {
+        "stock": 62,
+        "unconditional": 64,
+        "selective": 63
+      },
+      "gate_reasons": {
+        "slow_recovery": 15,
+        "recoverable": 84,
+        "direct_rival": 5,
+        "one_road_race": 3
+      },
+      "site_if_card_first": {
+        "exact_focal": 88,
+        "open_at_end": 12,
+        "blocked_adjacent_rival": 2,
+        "blocked_adjacent_focal": 4,
+        "exact_rival": 1
+      },
+      "own_turns_to_delivery": {
+        "0": 6,
+        "1": 57,
+        "2": 5,
+        "3": 10,
+        "4": 4,
+        "5": 3,
+        "6": 1,
+        "7": 1,
+        "8": 1
+      },
+      "delivery_fraction": 0.822429906542056,
+      "delivery_odds_counts": [
+        88,
+        19
+      ],
+      "comparisons": {
+        "selective_vs_stock": {
+          "delta_pp": 0.390625,
+          "ci95_pp": [
+            -2.734375,
+            3.90625
+          ],
+          "gained": [
+            999342082,
+            999342090,
+            999342108,
+            999342210,
+            999342222,
+            999342256,
+            999342298,
+            999342380,
+            999342436,
+            999342464
+          ],
+          "lost": [
+            999342020,
+            999342028,
+            999342096,
+            999342166,
+            999342228,
+            999342270,
+            999342278,
+            999342480,
+            999342482
+          ]
+        },
+        "selective_vs_unconditional": {
+          "delta_pp": -0.390625,
+          "ci95_pp": [
+            -2.34375,
+            1.5625
+          ],
+          "gained": [
+            999342312,
+            999342358,
+            999342466
+          ],
+          "lost": [
+            999342088,
+            999342158,
+            999342254,
+            999342420
+          ]
+        },
+        "unconditional_vs_stock": {
+          "delta_pp": 0.78125,
+          "ci95_pp": [
+            -3.125,
+            4.6875
+          ],
+          "gained": [
+            999342082,
+            999342088,
+            999342090,
+            999342108,
+            999342158,
+            999342210,
+            999342222,
+            999342254,
+            999342256,
+            999342298,
+            999342380,
+            999342420,
+            999342436,
+            999342464
+          ],
+          "lost": [
+            999342020,
+            999342028,
+            999342096,
+            999342166,
+            999342228,
+            999342270,
+            999342278,
+            999342312,
+            999342358,
+            999342466,
+            999342480,
+            999342482
+          ]
+        }
+      },
+      "opportunities": {
+        "accepted": {
+          "boards": 84,
+          "focal_wins": {
+            "stock": 18,
+            "unconditional": 19,
+            "selective": 19
+          },
+          "gate_reasons": {
+            "recoverable": 84
+          },
+          "site_if_card_first": {
+            "exact_focal": 69,
+            "open_at_end": 11,
+            "blocked_adjacent_focal": 4
+          },
+          "own_turns_to_delivery": {
+            "0": 5,
+            "1": 45,
+            "2": 4,
+            "3": 8,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "8": 1
+          },
+          "delivery_fraction": 0.8214285714285714,
+          "delivery_odds_counts": [
+            69,
+            15
+          ]
+        },
+        "declined": {
+          "boards": 23,
+          "focal_wins": {
+            "stock": 7,
+            "unconditional": 8,
+            "selective": 7
+          },
+          "gate_reasons": {
+            "slow_recovery": 15,
+            "direct_rival": 5,
+            "one_road_race": 3
+          },
+          "site_if_card_first": {
+            "exact_focal": 19,
+            "open_at_end": 1,
+            "blocked_adjacent_rival": 2,
+            "exact_rival": 1
+          },
+          "own_turns_to_delivery": {
+            "0": 1,
+            "1": 12,
+            "2": 1,
+            "3": 2,
+            "5": 2,
+            "7": 1
+          },
+          "delivery_fraction": 0.8260869565217391,
+          "delivery_odds_counts": [
+            19,
+            4
+          ]
+        },
+        "ineligible": {
+          "boards": 149,
+          "focal_wins": {
+            "stock": 37,
+            "unconditional": 37,
+            "selective": 37
+          },
+          "gate_reasons": {},
+          "site_if_card_first": {},
+          "own_turns_to_delivery": {},
+          "delivery_fraction": null,
+          "delivery_odds_counts": null
+        }
+      }
+    },
+    "mixed": {
+      "boards": 256,
+      "focal_wins": {
+        "stock": 100,
+        "unconditional": 91,
+        "selective": 96
+      },
+      "gate_reasons": {
+        "recoverable": 86,
+        "slow_recovery": 25,
+        "direct_rival": 15,
+        "one_road_race": 1
+      },
+      "site_if_card_first": {
+        "exact_focal": 109,
+        "open_at_end": 4,
+        "exact_rival": 5,
+        "blocked_adjacent_focal": 6,
+        "blocked_adjacent_rival": 3
+      },
+      "own_turns_to_delivery": {
+        "0": 6,
+        "1": 64,
+        "2": 15,
+        "3": 8,
+        "4": 6,
+        "5": 4,
+        "6": 1,
+        "7": 1,
+        "8": 3,
+        "9": 1
+      },
+      "delivery_fraction": 0.8582677165354331,
+      "delivery_odds_counts": [
+        109,
+        18
+      ],
+      "comparisons": {
+        "selective_vs_stock": {
+          "delta_pp": -1.5625,
+          "ci95_pp": [
+            -5.078125,
+            1.953125
+          ],
+          "gained": [
+            999342045,
+            999342223,
+            999342279,
+            999342317,
+            999342333,
+            999342357,
+            999342379,
+            999342435,
+            999342445
+          ],
+          "lost": [
+            999342001,
+            999342017,
+            999342021,
+            999342033,
+            999342035,
+            999342187,
+            999342189,
+            999342207,
+            999342331,
+            999342359,
+            999342369,
+            999342405,
+            999342415
+          ]
+        },
+        "selective_vs_unconditional": {
+          "delta_pp": 1.953125,
+          "ci95_pp": [
+            -1.171875,
+            5.078125
+          ],
+          "gained": [
+            999342089,
+            999342123,
+            999342319,
+            999342395,
+            999342417,
+            999342423,
+            999342427,
+            999342455,
+            999342491,
+            999342501
+          ],
+          "lost": [
+            999342103,
+            999342111,
+            999342299,
+            999342345,
+            999342499
+          ]
+        },
+        "unconditional_vs_stock": {
+          "delta_pp": -3.515625,
+          "ci95_pp": [
+            -8.203125,
+            1.171875
+          ],
+          "gained": [
+            999342045,
+            999342103,
+            999342111,
+            999342223,
+            999342279,
+            999342299,
+            999342317,
+            999342333,
+            999342345,
+            999342357,
+            999342379,
+            999342435,
+            999342445,
+            999342499
+          ],
+          "lost": [
+            999342001,
+            999342017,
+            999342021,
+            999342033,
+            999342035,
+            999342089,
+            999342123,
+            999342187,
+            999342189,
+            999342207,
+            999342319,
+            999342331,
+            999342359,
+            999342369,
+            999342395,
+            999342405,
+            999342415,
+            999342417,
+            999342423,
+            999342427,
+            999342455,
+            999342491,
+            999342501
+          ]
+        }
+      },
+      "opportunities": {
+        "accepted": {
+          "boards": 86,
+          "focal_wins": {
+            "stock": 34,
+            "unconditional": 30,
+            "selective": 30
+          },
+          "gate_reasons": {
+            "recoverable": 86
+          },
+          "site_if_card_first": {
+            "exact_focal": 77,
+            "open_at_end": 3,
+            "blocked_adjacent_focal": 4,
+            "blocked_adjacent_rival": 2
+          },
+          "own_turns_to_delivery": {
+            "0": 3,
+            "1": 49,
+            "2": 10,
+            "3": 7,
+            "4": 5,
+            "5": 1,
+            "8": 2
+          },
+          "delivery_fraction": 0.8953488372093024,
+          "delivery_odds_counts": [
+            77,
+            9
+          ]
+        },
+        "declined": {
+          "boards": 41,
+          "focal_wins": {
+            "stock": 17,
+            "unconditional": 12,
+            "selective": 17
+          },
+          "gate_reasons": {
+            "slow_recovery": 25,
+            "direct_rival": 15,
+            "one_road_race": 1
+          },
+          "site_if_card_first": {
+            "exact_focal": 32,
+            "exact_rival": 5,
+            "blocked_adjacent_rival": 1,
+            "blocked_adjacent_focal": 2,
+            "open_at_end": 1
+          },
+          "own_turns_to_delivery": {
+            "0": 3,
+            "1": 15,
+            "2": 5,
+            "3": 1,
+            "4": 1,
+            "5": 3,
+            "6": 1,
+            "7": 1,
+            "8": 1,
+            "9": 1
+          },
+          "delivery_fraction": 0.7804878048780488,
+          "delivery_odds_counts": [
+            32,
+            9
+          ]
+        },
+        "ineligible": {
+          "boards": 129,
+          "focal_wins": {
+            "stock": 49,
+            "unconditional": 49,
+            "selective": 49
+          },
+          "gate_reasons": {},
+          "site_if_card_first": {},
+          "own_turns_to_delivery": {},
+          "delivery_fraction": null,
+          "delivery_odds_counts": null
+        }
+      }
+    }
+  }
+}
