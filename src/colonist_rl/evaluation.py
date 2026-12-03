@@ -17,6 +17,7 @@ from .contracts import Action, Observation
 from .greedy_no_trade import GreedyNoTrade
 from .native_opponents import NATIVE_IDS, NativeOpponentRunner
 from .opponents import HeuristicPolicy, RandomPolicy
+from .planner.trade_timing import TRADE_TIMINGS
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
 
@@ -64,6 +65,8 @@ def evaluate_blocks(
     corrected_topology=False,
     planner_trades: bool | None = None,
     bank_settlement: str = "off",
+    planner_trade_timing: str = "single",
+    planner_pricing: str = "protected",
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -86,6 +89,8 @@ def evaluate_blocks(
     The named ``candidate="planner"`` uses corrected topology and defaults to
     finish-protected priced offers in public games that allow trading. Pass
     ``planner_trades=False`` to disable only its outgoing offers.
+    ``planner_trade_timing`` controls when the focal planner may reconsider an offer.
+    ``planner_pricing="learned"`` also prices trades for a road or a development card.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -106,6 +111,8 @@ def evaluate_blocks(
         corrected_topology=corrected_topology,
         planner_trades=planner_trades,
         bank_settlement=bank_settlement,
+        planner_trade_timing=planner_trade_timing,
+        planner_pricing=planner_pricing,
     )
 
 
@@ -171,6 +178,8 @@ def _evaluate_matches(
     corrected_topology=False,
     planner_trades: bool | None = None,
     bank_settlement: str = "off",
+    planner_trade_timing: str = "single",
+    planner_pricing: str = "protected",
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -236,6 +245,14 @@ def _evaluate_matches(
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
+    if planner_trade_timing not in TRADE_TIMINGS:
+        raise ValueError(f"unknown planner trade timing {planner_trade_timing!r}")
+    if planner_trade_timing != "single" and not planner_trades:
+        raise ValueError("a second trade window requires enabled focal planner offers")
+    if planner_pricing not in ("protected", "learned"):
+        raise ValueError(f"unknown planner pricing {planner_pricing!r}")
+    if planner_pricing == "learned" and not planner_trades:
+        raise ValueError("learned pricing requires enabled focal planner offers")
     if has_native and deadline is None:
         raise ValueError("native evaluation requires an explicit whole-run deadline")
     historical = tuple(deepcopy(p).eval().requires_grad_(False) for p in historical_policies)
@@ -248,7 +265,12 @@ def _evaluate_matches(
     if planner_candidate:
         from .planner import PlannerPolicy
 
-        planner_identity = PlannerPolicy(bank_settlement=bank_settlement).identity
+        planner_type = PlannerPolicy
+        if planner_pricing == "learned":
+            from .planner.learned_trade import LearnedTradePlanner
+
+            planner_type = LearnedTradePlanner
+        planner_identity = planner_type(bank_settlement=bank_settlement).identity
 
         corrected_topology = True
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
@@ -303,6 +325,7 @@ def _evaluate_matches(
                 reject_trades=reject_trades,
                 opponent_lineup=opponent_lineup,
                 allow_native=True,
+                planner_trade_timing=planner_trade_timing,
             )
             native_focal = (
                 NativeOpponentRunner(
@@ -314,7 +337,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = PlannerPolicy(bank_settlement=bank_settlement)
+                actor = planner_type(bank_settlement=bank_settlement)
             else:
                 actor = (
                     (
@@ -387,7 +410,11 @@ def _evaluate_matches(
                 if deadline is not None and time.monotonic() >= deadline:
                     expired = True
                     break
-                result = driver.step(action)
+                if planner_trade_timing == "single":
+                    result = driver.step(action)
+                else:
+                    # Reuse the public context selected before the final deadline check.
+                    result = driver.step(action, context=view.context)
                 if on_candidate_step is not None and view.player_id == seat:
                     on_candidate_step(
                         CandidatePublicStep(
@@ -531,7 +558,8 @@ def _evaluate_matches(
         **(
             {
                 "candidate_identity": planner_identity
-                + (f"+{PlannerPolicy.trade_identity}" if planner_trades else "")
+                + (f"+{planner_type.trade_identity}" if planner_trades else "")
+                + (f"+{planner_trade_timing}" if planner_trade_timing != "single" else "")
             }
             if planner_candidate
             else {}

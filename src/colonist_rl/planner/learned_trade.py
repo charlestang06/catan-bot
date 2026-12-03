@@ -21,6 +21,7 @@ from .goal_trade import (
 from .immediate_turn_win import immediate_win_action
 from .policy import PlannerPolicy
 from .priced_trade import _prices, protected_priced_trade_decision
+from .road_building_finish import find_road_building_finish
 from .turn_win_search import search_turn_win
 
 # Frozen conditional-logit coefficients, in the feature order assembled below.
@@ -195,21 +196,25 @@ def _ranked_fallback(view):
 
 
 class LearnedTradePlanner(PlannerPolicy):
-    """Keep protected v6 offers and rank additional road- or development-funding offers."""
+    """Keep protected prices and rank extra offers that fund roads or development cards."""
 
     trade_identity = "protected-pricing+conditional-logit-road-dev-v1"
 
     def propose(self, view: Observation) -> TradeOffer | None:
         incumbent = protected_priced_trade_decision(view, finisher=self._finisher)
-        if incumbent.offer is not None or incumbent.blocked_offer is not None:
-            return incumbent.offer
-        offer = _ranked_fallback(view)
-        if offer is None:
+        if incumbent.blocked_offer is not None:
             return None
-        if (
-            immediate_win_action(view) is not None
-            or self._finisher.pending_proof(view) is not None
-            or search_turn_win(view).proof is not None
-        ):
+        offer = incumbent.offer
+        if offer is None:
+            offer = _ranked_fallback(view)
+            if offer is None:
+                return None
+            if (
+                immediate_win_action(view) is not None
+                or self._finisher.pending_proof(view) is not None
+                or search_turn_win(view).proof is not None
+            ):
+                return None
+        if self._road_building_finish and find_road_building_finish(view):
             return None
         return offer

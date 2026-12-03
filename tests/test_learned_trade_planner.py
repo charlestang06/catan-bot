@@ -1,14 +1,16 @@
-"""The optional installed proposer must preserve v6's finish and ordinary price rules."""
+"""The optional installed proposer must preserve the planner's finish and ordinary price rules."""
 
 import gzip
 import json
 from pathlib import Path
 
 import pytest
+from test_road_building_finish import card_game
 
 from colonist_rl.adapters.observation_io import view_from_dict
 from colonist_rl.planner import PlannerPolicy
 from colonist_rl.planner.learned_trade import LearnedTradePlanner
+from colonist_rl.planner.road_building_finish import find_road_building_finish
 from colonist_rl.trades import validate_trade_offer
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +24,10 @@ def test_learned_proposer_can_fund_a_road_from_a_real_league_hand():
         )
     view = view_from_dict(row["observation"])
     assert PlannerPolicy().propose(view) is None
-    offer = LearnedTradePlanner().propose(view)
+    v8 = LearnedTradePlanner()
+    assert v8.identity == "public-planner-v8"
+    offer = v8.propose(view)
+    assert offer == LearnedTradePlanner(road_building_finish=False).propose(view)
     assert (offer.recipient, offer.give, offer.receive) == (1, (0, 0, 1, 0, 0), (0, 1, 0, 0, 0))
     assert validate_trade_offer(offer, view, view.context)
 
@@ -36,3 +41,24 @@ def test_learned_proposer_keeps_a_proven_finish_and_an_incumbent_offer(case):
     assert (protected is None) == (case == "winning")
     assert learned.propose(view) == protected
     assert learned.act(view) == incumbent.act(view)
+
+
+@pytest.mark.parametrize(
+    ("hand", "recipient", "price"),
+    [((0, 0, 1, 1, 3), 2, "priced"), ((0, 0, 2, 0, 1), 0, "choice")],
+)
+def test_both_real_price_paths_yield_to_a_proven_v8_road_building_win(hand, recipient, price):
+    view = card_game(hand, extra_vp=1).observe()
+    offer = LearnedTradePlanner(road_building_finish=False).propose(view)
+    assert offer.offer_id.startswith(price + "-")
+    assert (offer.recipient, offer.give, offer.receive) == (
+        recipient,
+        (0, 0, 1, 0, 0),
+        (0, 0, 0, 1, 0),
+    )
+    assert validate_trade_offer(offer, view, view.context)
+    route = find_road_building_finish(view)
+    assert [move.kind for move in route] == ["PLAY_ROAD_BUILDING", "BUILD_ROAD"]
+    v8 = LearnedTradePlanner()
+    assert v8.propose(view) is None
+    assert v8.act(view) is route[0]
