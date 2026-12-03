@@ -1,0 +1,222 @@
+{
+  "revision": "60e308361c929b3b10bfe7b180f112f412bd07f3",
+  "working_overlay": false,
+  "command_count": 31,
+  "byte_identical_output_count": 33,
+  "checks": [
+    {
+      "source": "package",
+      "operation": "-c import colonist_rl; from pathlib import Path; assert Path(colonist_rl.__file__).resolve()==Path('/private/tmp/trade-pass-clean-ubrlzb9j/repo/src/colonist_rl/__init__.py')",
+      "byte_identical_outputs": {}
+    },
+    {
+      "source": "v5",
+      "operation": "-c import colonist_rl; from pathlib import Path; assert Path(colonist_rl.__file__).resolve()==Path('/private/tmp/trade-pass-clean-ubrlzb9j/repo/runs/second-tournament-replay/policy/src/colonist_rl/__init__.py')",
+      "byte_identical_outputs": {}
+    },
+    {
+      "source": "v6",
+      "operation": "-c import colonist_rl; from pathlib import Path; assert Path(colonist_rl.__file__).resolve()==Path('/private/tmp/trade-pass-clean-ubrlzb9j/repo/runs/trade-pass-value/default-target/src/colonist_rl/__init__.py')",
+      "byte_identical_outputs": {}
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/model/fit.py",
+      "byte_identical_outputs": {
+        "model/coefficients.json": "1867f55cbe3968aa4c3b0fd31a24e23a656263e11f1919c48fe26c9393faecba",
+        "model/development-results.json": "514e5b3b474a0be5c74c9cb468a67a0533c1db766befd9231b92cd60fc393f0c"
+      }
+    },
+    {
+      "source": "package",
+      "operation": "docs/experiments/trade-pass-value/package-adapter.py",
+      "byte_identical_outputs": {
+        "package-adapter.json": "80d8a97af49e7e5c8fe4f3c385d5cb03b02d0f3e5536cb34ddff355d13c804fc"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/model/verify_model.py",
+      "byte_identical_outputs": {
+        "model/development-verification.json": "68566292628a665ac4aa762d89d1af7d47ee067b8661e617e3d657a8b5d9bd90"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/model/refusal_sensitivity.py",
+      "byte_identical_outputs": {
+        "model/refusal-sensitivity.json": "9d3805a6f79140cc6bd186cf401b700cc1b125880330e4c6adde5c82a287249a"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/holdout/score.py",
+      "byte_identical_outputs": {
+        "holdout/summary.json": "f284cb78e9c98db8ef4a6a049a9e14eff2d185efb3ef9cf7f2b49dc39392d136",
+        "holdout/predictions.jsonl.gz": "22f008e11e6d09be97c5860b71c2736a5b718f34efe8736fb3db0988fe24445a"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/holdout/components.py",
+      "byte_identical_outputs": {
+        "holdout/component-results.json": "a7d4f8cca595576ddd98e538030f54df564aa3410373c951935fa55aeb4925dd"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/holdout/verify_holdout.py",
+      "byte_identical_outputs": {
+        "holdout/verification.json": "329cbc33b5c38ca493f7000f562f69dbb58dd1bdea11ee98be12f5702fd5dc6b"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/gameplay/verify.py smoke",
+      "byte_identical_outputs": {
+        "gameplay/smoke/verification.json": "5bcd9803471370becc75fafce49a0189e247f438a89386596ec04f33e05b102a"
+      }
+    },
+    {
+      "source": "package",
+      "operation": "docs/experiments/trade-pass-value/human_replay.py",
+      "byte_identical_outputs": {
+        "human-replay.json": "c6d518aacaf6e3e953c4bcbfd4cc7ca9f5d9338ea530a7243819f7b205872374",
+        "human-replay-predictions.jsonl.gz": "03838da541241c9c0ef271646242763ef0e88e2307105ec0dcb04e80e18b7b46"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/gameplay/verify.py pilot",
+      "byte_identical_outputs": {
+        "gameplay/pilot/verification.json": "c2a339e16a23fbc27d57a650906decd1d16918d37f29a5ba77ab6a99982c541e"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/gameplay/verify.py confirmation",
+      "byte_identical_outputs": {
+        "gameplay/confirmation/verification.json": "6edc69eb437c59d3aeddfb2916c6d626366bda73d792780ac85cca8b1f7bc53d"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/gameplay/decision.py",
+      "byte_identical_outputs": {
+        "gameplay/confirmation/decision.json": "8ed1e9f0bd19dde033fe1a41759217bddda5fd9329b1a3a418bc7c96e3e58366"
+      }
+    },
+    {
+      "source": "v6",
+      "operation": "docs/experiments/trade-pass-value/default/feature_parity.py",
+      "byte_identical_outputs": {
+        "default/feature-parity.json": "37dd20aec042ee99bddc2fb6fc6a97c6e865de01364e406c3a949f9fc02d883e"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/holdout/freeze.py",
+      "byte_identical_outputs": {
+        "holdout/boards.json": "3f7a946f1eba03243a6cfcc0e2397c35c011ee1dc5d298569d0632b8245e9249"
+      }
+    },
+    {
+      "source": "package",
+      "operation": "docs/experiments/trade-pass-value/verify_package.py corpus",
+      "byte_identical_outputs": {
+        "package-corpus.json": "8a807e9356a84c19e96dd5483b7f23f64b517d0b40f9af0fb044bc1027c3b2df"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/model/rejected_pairs.py",
+      "byte_identical_outputs": {
+        "model/rejected-pairs.json": "a78e1f00ec56e96ee01d439ef85a7f87ddd75520743ea0c1b86bd33d7c670f94"
+      }
+    },
+    {
+      "source": "v5",
+      "operation": "docs/experiments/trade-pass-value/gameplay/check_coupling.py",
+      "byte_identical_outputs": {
+        "gameplay/coupling-check.json": "5abea8dda98f737221a3edcfbb676e8aa6480cb72a81464b2b2c638ed67e97bb"
+      }
+    },
+    {
+      "source": "package",
+      "operation": "docs/experiments/trade-pass-value/verify_package.py smoke",
+      "byte_identical_outputs": {
+        "package-smoke.json": "0a6302eea13a46414b3336295dbe203e5506fc3f597869fc9d76529ea16d6cca"
+      }
+    },
+    {
+      "source": "v6",
+      "operation": "-m pytest -q -p no:cacheprovider -o pythonpath=/private/tmp/trade-pass-clean-ubrlzb9j/repo/runs/trade-pass-value/default-target/src docs/experiments/trade-pass-value/default/test_bridge.py",
+      "byte_identical_outputs": {}
+    },
+    {
+      "source": "package",
+      "operation": "docs/experiments/trade-pass-value/verify_package.py confirmation",
+      "byte_identical_outputs": {
+        "package-confirmation.json": "496e7acd9eb2aa650ead1eafd5edd66a3415f01a0021defcec5c213d489daeee"
+      }
+    },
+    {
+      "source": "v6",
+      "operation": "docs/experiments/trade-pass-value/default/verify.py smoke pilot confirmation replication combined",
+      "byte_identical_outputs": {
+        "default/smoke/verification.json": "896552b38ba9503c3615a5ee8df0fe83bb46b5ec36c12a2131d88491ce166103",
+        "default/pilot/verification.json": "4962f68f8415d3a6c6de28cd72b320af3fc3e76d3d3a27fdd2194d7607155f51",
+        "default/confirmation/verification.json": "3845d678e95de2dc2d9be1d1dbc4505aa40466fd212f3da69a7562fd6ca1d4a9",
+        "default/replication/verification.json": "547790e0234d3d0fb715fc5bfac5fdfddfa5209838f50b09c361748ec2f77218",
+        "default/combined/verification.json": "631db78e047bd69db44158d7a8dc5f48df92823f6ef2c310d7fcfc1b7a343b0b"
+      }
+    },
+    {
+      "source": "v6",
+      "operation": "docs/experiments/trade-pass-value/default/inspect_decision.py confirmation --comparison pass",
+      "byte_identical_outputs": {
+        "default/confirmation/first-decision.json": "ca070d6fb05370e4ea1a6e34e9c421d53b0ce58fc0b81e27de74a7c6482104a2"
+      }
+    },
+    {
+      "source": "package",
+      "operation": "docs/experiments/trade-pass-value/verify_package.py replication",
+      "byte_identical_outputs": {
+        "package-replication.json": "5d2c7fd49cedb80f362517f2b71142b6df3af06782d01226a901484f74419487"
+      }
+    },
+    {
+      "source": "package",
+      "operation": "-m pytest -q -p no:cacheprovider tests/test_learned_trade_planner.py tests/test_finish_protected_priced_trade.py tests/test_incoming_trade_risk.py",
+      "byte_identical_outputs": {}
+    },
+    {
+      "source": "v6",
+      "operation": "docs/experiments/trade-pass-value/default/inspect_decision.py confirmation --comparison default",
+      "byte_identical_outputs": {
+        "default/confirmation/first-accepted-learned.json": "620a8f30564dd01008bebdc290835a46675e855d301d08f0c7eea9b3b6511be3"
+      }
+    },
+    {
+      "source": "v6",
+      "operation": "docs/experiments/trade-pass-value/default/inspect_decision.py replication",
+      "byte_identical_outputs": {
+        "default/replication/first-decision.json": "3819cbb923603960798d9f07470657b6dcf03ebba84000f2c3fb09e9897ff235"
+      }
+    },
+    {
+      "source": "v6",
+      "operation": "docs/experiments/trade-pass-value/default/first_outcomes.py",
+      "byte_identical_outputs": {
+        "default/combined/first-outcomes.json": "c28f36d2008e776fb60498bfb754b018a2ccb80db4ecb42ee1dac8affe7b1f15"
+      }
+    },
+    {
+      "source": "base R",
+      "operation": "Rscript --vanilla plot_results.R",
+      "byte_identical_outputs": {
+        "win-effects.png": "e361bb7d20f8c16a5e28324860a526ddb114e736b050058e35cc569f2c9f138a"
+      }
+    }
+  ]
+}

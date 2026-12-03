@@ -35,7 +35,7 @@ The production control and unmodified learned scorer can run blind while the dev
 
 The archived case files record every focal proposal opportunity, decision latency, outgoing price and recipient reply, immediate next paid purchase that turn, terminal winner, setup, turn-indexed dice and an action-history digest. Every differing offer must arise on the same earlier history with the same protected decision. Pairs with no differing actual offer must have equal final traces and winners. Timing excludes verification and observation capture and will vary across machines. [Analysis](analyze.py) · [Independent smoke check](native-smoke.json)
 
-The separate archive verifier checks every assigned board and seat, recovers wins, discordance and intervals from joint terminal outcomes, and reruns the saved withheld decisions from their public views and model coefficients. The runner saved one withheld observation per qualifying seat in the smoke and pilot. On subsequent panels it saved one only at seat zero of board seeds divisible by 32. The original 64-board panel happened to produce zero saved veto views under this filter. The independent decision inspection below reconstructs the first actual veto on that panel and verifies both predicted effects. To check the results using the archived cases, run the verifier and the first-offer breakdown with the same source environment.
+The separate archive verifier checks every assigned board and seat, recovers wins, discordance and intervals from joint terminal outcomes, and reruns the saved withheld decisions from their public views and model coefficients. The runner saved one withheld observation per qualifying seat in the smoke and pilot. On subsequent panels it saved one only at seat zero of board seeds divisible by 32. The two confirmation blocks happened to produce zero saved veto views under this filter. The independent decision inspection below reconstructs the first actual veto on each block and verifies both predicted effects from the public observations and actor’s hand. To check the results using the archived cases, run the verifier and the first-offer breakdown with the same source environment.
 
 ```sh
 .venv/bin/python "$study/verify.py" smoke pilot confirmation replication combined
@@ -49,4 +49,5 @@ For the pass rule, decision inspection selects the first confirmation divergence
 ```sh
 .venv/bin/python "$study/inspect_decision.py" confirmation
 .venv/bin/python "$study/inspect_decision.py" confirmation --comparison default
+.venv/bin/python "$study/inspect_decision.py" replication
 ```

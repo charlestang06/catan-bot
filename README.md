@@ -10,6 +10,7 @@ those same decisions in Colonist.
 - [Experiment quickstart](docs/experiment-quickstart.md) and [planner experiment results](docs/experiments/catan-follow-up-wave-2026-12-02/RESULT.md)
 - [Human replay datasets](datasets/README.md) and [trade and spending model results](docs/experiments/trade-scorer-replay/RESULT.md)
 - [Which build to fund with a trade](docs/experiments/trade-build-value/RESULT.md)
+- [When to pass on a trade, tested on the published v6 planner](docs/experiments/trade-pass-value/RESULT.md)
 - [Adapter boundaries](docs/adapters.md) and [Colonist controls](docs/colonist-controls.md)
 
 ## Run
