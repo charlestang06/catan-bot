@@ -106,7 +106,8 @@ def test_evaluation_rejects_goal_trades_when_all_offers_are_disabled():
         evaluate_blocks(board_seeds=[413], candidate="planner", no_offers=True, planner_trades=True)
 
 
-def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypatch):
+@pytest.mark.parametrize("flags", [(), ("--planner-trades",)], ids=["default", "explicit"])
+def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypatch, flags):
     from colonist_rl.simulator import FourPlayerGame
 
     offers = []
@@ -124,7 +125,7 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
             "simulate",
             "--candidate",
             "planner",
-            "--planner-trades",
+            *flags,
             "--games",
             "1",
             "--seed",

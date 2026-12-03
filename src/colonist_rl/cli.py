@@ -77,8 +77,8 @@ def parser():
         command.add_argument(
             "--planner-trades",
             action=argparse.BooleanOptionalAction,
-            default=False,
-            help="enable finish-protected priced player trades for the planner with public opponents",
+            default=None,
+            help="priced domestic offers (on by default for the planner with public opponents)",
         )
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)

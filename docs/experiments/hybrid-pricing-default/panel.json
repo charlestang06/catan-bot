@@ -1,0 +1,156 @@
+{
+  "source": "6f25e4cec906166a9864f7ea372dad21ed5c600add836206a00036b33dbc4b35",
+  "protocol": "8b216d6724e4df809ad21464919891ef7bb137eb8474602f253e5567cc444568",
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "archive_sha256": "a4a90b3ec08f0d27b64d09e25da5222e73b510e77003c6c09d7e3faf55afd1fb",
+  "results": {
+    "boards": 96,
+    "games_per_arm": 384,
+    "arms": {
+      "off": {
+        "wins": 131,
+        "background_offers": 1178,
+        "seat_wins": [
+          34,
+          25,
+          37,
+          35
+        ],
+        "recipients": {
+          "heuristic": {},
+          "ore_wheat_sheep": {},
+          "port": {}
+        },
+        "action_ms": [
+          0.455,
+          36.193
+        ],
+        "offer_dispatch_ms": null
+      },
+      "goal": {
+        "wins": 175,
+        "sent": 713,
+        "accepted": 581,
+        "two_card": 0,
+        "followed_by_point_build": 579,
+        "background_offers": 1074,
+        "seat_wins": [
+          45,
+          38,
+          52,
+          40
+        ],
+        "recipients": {
+          "heuristic": {
+            "sent": 254,
+            "accepted": 204,
+            "two_card": 0,
+            "followed_by_point_build": 204
+          },
+          "ore_wheat_sheep": {
+            "sent": 233,
+            "accepted": 188,
+            "two_card": 0,
+            "followed_by_point_build": 188
+          },
+          "port": {
+            "sent": 226,
+            "accepted": 189,
+            "two_card": 0,
+            "followed_by_point_build": 187
+          }
+        },
+        "action_ms": [
+          0.454,
+          40.624
+        ],
+        "offer_dispatch_ms": [
+          0.145,
+          3.201
+        ]
+      },
+      "priced": {
+        "wins": 170,
+        "sent": 1126,
+        "accepted": 835,
+        "two_card": 502,
+        "followed_by_point_build": 835,
+        "background_offers": 1111,
+        "seat_wins": [
+          40,
+          41,
+          44,
+          45
+        ],
+        "recipients": {
+          "heuristic": {
+            "sent": 413,
+            "accepted": 301,
+            "two_card": 183,
+            "followed_by_point_build": 301
+          },
+          "ore_wheat_sheep": {
+            "sent": 382,
+            "accepted": 278,
+            "two_card": 177,
+            "followed_by_point_build": 278
+          },
+          "port": {
+            "sent": 331,
+            "accepted": 256,
+            "two_card": 142,
+            "followed_by_point_build": 256
+          }
+        },
+        "action_ms": [
+          0.44,
+          41.664
+        ],
+        "offer_dispatch_ms": [
+          0.287,
+          11.97
+        ]
+      }
+    },
+    "paired": {
+      "priced-off": {
+        "delta_pp": 10.15625,
+        "board_95_pp": [
+          4.6875,
+          15.625
+        ],
+        "gained": 73,
+        "lost": 34,
+        "changed_histories": 370
+      },
+      "priced-goal": {
+        "delta_pp": -1.3020833333333333,
+        "board_95_pp": [
+          -5.729166666666667,
+          3.125
+        ],
+        "gained": 40,
+        "lost": 45,
+        "changed_histories": 357
+      },
+      "goal-off": {
+        "delta_pp": 11.458333333333334,
+        "board_95_pp": [
+          6.510416666666667,
+          16.40625
+        ],
+        "gained": 71,
+        "lost": 27,
+        "changed_histories": 330
+      }
+    }
+  }
+}

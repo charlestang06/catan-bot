@@ -116,12 +116,12 @@ even when the replacement offer reuses its ID. This rejects late responses.
 
 ## Priced planner offers
 
-Use `--planner-trades` to let the planner propose domestic trades to public
-opponents. Python callers use `PlannerPolicy.propose(view)` on the same
-instance that chooses their ordinary moves.
+The named planner proposes finish-protected priced trades by default against
+public opponents. Python callers use `PlannerPolicy.propose(view)` on the
+same instance that chooses their ordinary moves.
 
 ```sh
-uv run colonist-rl simulate --candidate planner --planner-trades --games 4 --seed 189201001
+uv run colonist-rl simulate --candidate planner --games 4 --seed 189201001
 ```
 
 The planner asks for one resource and can offer one or two cards for it. The
@@ -141,7 +141,14 @@ at nine. The planner withholds the player offer when it can certify the win.
 The simulator gives the planner one proposal opportunity per turn and reports
 `focal_offers` and `focal_offers_accepted`. Runs with pricing carry the
 `+protected-pricing-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
-focal offers. The heuristic opponents can propose trades in both runs.
+focal offers, or pass `planner_trades=False` to the evaluation API. Heuristic
+opponents can still propose trades. Native evaluation and explicit
+`no_offers=True` protocols suppress all domestic offers.
+
+Against the hybrid pool, the default won 170/384 games versus 131/384 with
+outgoing offers disabled. The paired gain was 10.16 percentage points
+(95% whole-board interval +4.69 to +15.63). The earlier one-for-one proposer
+won 175/384 on the same boards. [Default decision and evidence](experiments/hybrid-pricing-default/RESULT.md)
 
 With pre-roll Knights enabled, protected pricing won 123/384 matched games
 against 105/384 for the earlier one-for-one proposer, a gain of 4.69 percentage

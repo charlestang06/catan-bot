@@ -62,7 +62,7 @@ def evaluate_blocks(
     historical_policies=(),
     no_offers=False,
     corrected_topology=False,
-    planner_trades=False,
+    planner_trades: bool | None = None,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -82,9 +82,9 @@ def evaluate_blocks(
     ``no_offers=True`` explicitly suppresses all domestic proposals, including
     lineups without native opponents; the default preserves existing routing.
     ``corrected_topology=True`` selects the opt-in road topology repair.
-    The named ``candidate="planner"`` uses corrected topology. Pass
-    ``planner_trades=True`` to enable its finish-protected priced offers in
-    games with public opponents and offers enabled.
+    The named ``candidate="planner"`` uses corrected topology and defaults to
+    finish-protected priced offers in public games that allow trading. Pass
+    ``planner_trades=False`` to disable only its outgoing offers.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -167,7 +167,7 @@ def _evaluate_matches(
     historical_policies=(),
     no_offers=False,
     corrected_topology=False,
-    planner_trades=False,
+    planner_trades: bool | None = None,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -222,9 +222,12 @@ def _evaluate_matches(
     has_native = _native_focal_identity is not None or any(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
-    if type(planner_trades) is not bool:
-        raise ValueError("planner_trades must be a boolean")
-    if planner_trades and (not planner_candidate or no_offers or has_native):
+    can_offer = planner_candidate and not no_offers and not has_native
+    if planner_trades is None:
+        planner_trades = can_offer
+    elif type(planner_trades) is not bool:
+        raise ValueError("planner_trades must be a boolean or None")
+    elif planner_trades and not can_offer:
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
