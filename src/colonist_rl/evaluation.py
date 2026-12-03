@@ -248,7 +248,9 @@ def _evaluate_matches(
     if planner_candidate:
         from .planner import PlannerPolicy
 
-        planner_identity = PlannerPolicy(bank_settlement=bank_settlement).identity
+        planner = PlannerPolicy(bank_settlement=bank_settlement)
+        planner_identity = planner.identity
+        planner_trade_identity = planner.trade_identity
 
         corrected_topology = True
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
@@ -531,7 +533,7 @@ def _evaluate_matches(
         **(
             {
                 "candidate_identity": planner_identity
-                + (f"+{PlannerPolicy.trade_identity}" if planner_trades else "")
+                + (f"+{planner_trade_identity}" if planner_trades else "")
             }
             if planner_candidate
             else {}

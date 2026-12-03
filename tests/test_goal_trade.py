@@ -47,7 +47,9 @@ def _view():
 
 def test_proposer_asks_for_third_ore_without_feeding_the_leaders_settlement():
     view = _view()
-    offer = GoalTradePlannerPolicy().propose(view)
+    policy = GoalTradePlannerPolicy()
+    assert policy.trade_identity == "goal-directed-one-for-one-v1"
+    offer = policy.propose(view)
 
     assert offer is not None
     assert (offer.recipient, offer.give, offer.receive) == (1, WOOD, ORE)
@@ -108,19 +110,19 @@ def test_evaluation_rejects_goal_trades_when_all_offers_are_disabled():
 
 @pytest.mark.parametrize("flags", [(), ("--planner-trades",)], ids=["default", "explicit"])
 def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypatch, flags):
-    from colonist_rl.planner import priced_trade
+    from colonist_rl.planner import PlannerPolicy
     from colonist_rl.simulator import FourPlayerGame
 
     offers = []
     proposals = []
     submit = FourPlayerGame.offer_trade
-    decide = priced_trade.protected_priced_trade_decision
+    decide = PlannerPolicy.propose
 
-    def record_proposal(view, **kwargs):
-        decision = decide(view, **kwargs)
-        if view.player_id == 0 and decision.offer is not None:
-            proposals.append(decision.offer)
-        return decision
+    def record_proposal(policy, view):
+        offer = decide(policy, view)
+        if view.player_id == 0 and offer is not None:
+            proposals.append(offer)
+        return offer
 
     def record_offer(game, offer):
         result = submit(game, offer)
@@ -129,7 +131,7 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
         return result
 
     monkeypatch.setattr(FourPlayerGame, "offer_trade", record_offer)
-    monkeypatch.setattr(priced_trade, "protected_priced_trade_decision", record_proposal)
+    monkeypatch.setattr(PlannerPolicy, "propose", record_proposal)
     status = main(
         [
             "simulate",
@@ -148,7 +150,10 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
     assert 0 < result["focal_offers_accepted"] <= result["focal_offers"]
     assert len(offers) == result["focal_offers"]
     assert offers == proposals
-    assert result["candidate_identity"] == "public-planner-v7+protected-pricing-v1"
+    assert (
+        result["candidate_identity"]
+        == "public-planner-v7+protected-pricing+conditional-logit-road-dev-v1"
+    )
 
 
 def test_proposer_declines_when_the_trade_funds_a_winning_city_and_settlement():
