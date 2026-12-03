@@ -1,0 +1,7 @@
+# Single-road diagnostic
+
+Use the first paid road on each of the eight source boards where stock missed every qualifying pair. Force the stock edge or the lowest alternative edge whose newly connected first site and retained second site are both safe under the source public direct-rival tests. Among qualifying pairs on that edge choose the first and second vertices in ascending lexicographic order. Require at least one safe pair at every root. Keep these vertex identities fixed across both arms.
+
+Use eight future seeds for each root, indexed 0 through 7 with the simulator key function applied to (999127, board, focal seat, index). Copy the whole original pre-action driver and stock planner after it selected its actual road. Common remaining-card shuffles, paired turn-indexed dice and indexed steals start at the split. Force the selected paid road once and resume unchanged stock v8 with its ordinary pricing in both arms. Require legal actions, terminal native results, and reconstruction of the original source action/offer trace and selected road menu.
+
+Count focal wins and focal placements on the exact first site, retained site, and both sites, from the purchase through the next two focal turns inclusive (four players, table turn at the root plus eight). Repeat the exact-site counts through game end. Report all eight roots and the two original fields. Selection was post hoc from an existing stock journal. The futures repeat those roots and provide no independent full-game evaluation or promotion criterion.

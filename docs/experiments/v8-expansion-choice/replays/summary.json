@@ -1,0 +1,255 @@
+{
+  "championship": {
+    "counts": {
+      "intervening_city_or_card": 117,
+      "no_road": 1,
+      "post_setup_road": 419,
+      "subsequent_settlement": 409
+    },
+    "examples": {
+      "-NqZljzUaXdlPB6EkQu9": {
+        "first_four_builds_or_cards": [
+          [
+            55,
+            "road"
+          ],
+          [
+            101,
+            "settlement"
+          ],
+          [
+            121,
+            "card"
+          ],
+          [
+            146,
+            "card"
+          ]
+        ],
+        "scores": [
+          [
+            2,
+            10
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            1,
+            7
+          ]
+        ],
+        "winner_seat": 2
+      },
+      "-Nrm7BoVvcNpjphoWSgU": {
+        "first_four_builds_or_cards": [
+          [
+            60,
+            "city"
+          ],
+          [
+            80,
+            "city"
+          ],
+          [
+            108,
+            "road"
+          ],
+          [
+            153,
+            "settlement"
+          ]
+        ],
+        "scores": [
+          [
+            3,
+            10
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "winner_seat": 3
+      }
+    },
+    "games": 105,
+    "games_with_an_intervening_purchase": 75,
+    "next_after_first_road": {
+      "card": 73,
+      "city": 36,
+      "none": 1,
+      "road": 64,
+      "settlement": 245
+    },
+    "seats": 420
+  },
+  "league": {
+    "development": {
+      "direct_hand_cannot_buy_both": {
+        "BUILD_ROAD": 1,
+        "BUILD_SETTLEMENT": 14,
+        "BUY_DEVELOPMENT_CARD": 1
+      },
+      "direct_hand_cannot_buy_city_and_settlement": 0,
+      "distinct_city_or_site_turns": 0,
+      "example": [],
+      "games": 5,
+      "labeled_ordinary": 1160,
+      "next_verified_paid": {
+        "BUILD_CITY": 6,
+        "BUILD_ROAD": 5,
+        "BUY_DEVELOPMENT_CARD": 12,
+        "different_site": 3,
+        "none": 2,
+        "target": 26
+      },
+      "roads": {
+        "city_or_card_next": 18,
+        "paid_roads": 89,
+        "site_acquired_after_city_or_card": 11,
+        "site_acquired_in_visible_prefix": 43,
+        "unique_new_site": 54
+      },
+      "settlement_and_card_legal": {
+        "BUILD_ROAD": 1,
+        "BUILD_SETTLEMENT": 17,
+        "BUY_DEVELOPMENT_CARD": 1
+      },
+      "settlement_and_city_legal": {}
+    },
+    "holdout": {
+      "direct_hand_cannot_buy_both": {
+        "BUILD_ROAD": 7,
+        "BUILD_SETTLEMENT": 22,
+        "BUY_DEVELOPMENT_CARD": 1,
+        "PLAY_KNIGHT_CARD": 1
+      },
+      "direct_hand_cannot_buy_city_and_settlement": 0,
+      "distinct_city_or_site_turns": 1,
+      "example": [
+        {
+          "human": [
+            "BUILD_ROAD",
+            66
+          ],
+          "id": "s2-league3-game1:ordinary:116",
+          "legal_point_or_card": [
+            [
+              "BUILD_CITY",
+              32
+            ]
+          ],
+          "port_at_site_50": [
+            [
+              3,
+              null
+            ]
+          ],
+          "public_prefix_strict": false,
+          "seat": 3,
+          "turn": 33,
+          "v8_fresh": [
+            "BUILD_CITY",
+            32
+          ]
+        },
+        {
+          "human": [
+            "BUILD_CITY",
+            32
+          ],
+          "id": "s2-league3-game1:ordinary:117",
+          "legal_point_or_card": [
+            [
+              "BUILD_CITY",
+              32
+            ]
+          ],
+          "port_at_site_50": [
+            [
+              3,
+              null
+            ]
+          ],
+          "public_prefix_strict": false,
+          "seat": 3,
+          "turn": 33,
+          "v8_fresh": [
+            "BUILD_CITY",
+            32
+          ]
+        },
+        {
+          "human": [
+            "BUILD_SETTLEMENT",
+            50
+          ],
+          "id": "s2-league3-game1:ordinary:129",
+          "legal_point_or_card": [
+            [
+              "BUILD_SETTLEMENT",
+              50
+            ],
+            [
+              "BUY_DEVELOPMENT_CARD",
+              null
+            ]
+          ],
+          "port_at_site_50": [
+            [
+              3,
+              null
+            ]
+          ],
+          "public_prefix_strict": false,
+          "seat": 3,
+          "turn": 37,
+          "v8_fresh": [
+            "BUILD_SETTLEMENT",
+            50
+          ]
+        }
+      ],
+      "games": 7,
+      "labeled_ordinary": 1517,
+      "next_verified_paid": {
+        "BUILD_CITY": 8,
+        "BUILD_ROAD": 25,
+        "BUY_DEVELOPMENT_CARD": 17,
+        "different_site": 2,
+        "none": 4,
+        "target": 28
+      },
+      "roads": {
+        "city_or_card_next": 25,
+        "paid_roads": 150,
+        "site_acquired_after_city_or_card": 11,
+        "site_acquired_in_visible_prefix": 44,
+        "unique_new_site": 84
+      },
+      "settlement_and_card_legal": {
+        "BUILD_ROAD": 7,
+        "BUILD_SETTLEMENT": 26,
+        "BUY_DEVELOPMENT_CARD": 2,
+        "PLAY_KNIGHT_CARD": 1
+      },
+      "settlement_and_city_legal": {
+        "BUILD_ROAD": 2
+      }
+    }
+  }
+}

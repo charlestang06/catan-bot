@@ -1,0 +1,259 @@
+{
+  "first_forks": 8,
+  "observed_next_builds": {
+    "stock": 6,
+    "challenger": 7
+  },
+  "both_observed": 6,
+  "challenger_wait_on_both_observed": {
+    "equal": 3,
+    "slower": 2,
+    "faster": 1
+  },
+  "average_wait_when_both_observed": {
+    "stock": 2,
+    "challenger": 2
+  },
+  "average_predicted_wait_all_forks": {
+    "stock": 2.515625,
+    "challenger": 2.1953125
+  },
+  "forks": [
+    {
+      "board": 996821007,
+      "seat": 3,
+      "turn": 33,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          13
+        ],
+        "predicted_wait": 2.03125,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_CITY",
+          "target": 10
+        },
+        "won": false
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          12
+        ],
+        "predicted_wait": 1.84375,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_CITY",
+          "target": 10
+        },
+        "won": true
+      }
+    },
+    {
+      "board": 996821011,
+      "seat": 1,
+      "turn": 43,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          35
+        ],
+        "predicted_wait": 1.90625,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_SETTLEMENT",
+          "target": 6
+        },
+        "won": false
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          6
+        ],
+        "predicted_wait": 1.84375,
+        "next_point_purchase": {
+          "wait": 2,
+          "action": "BUILD_CITY",
+          "target": 32
+        },
+        "won": true
+      }
+    },
+    {
+      "board": 996821019,
+      "seat": 1,
+      "turn": 79,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          25
+        ],
+        "predicted_wait": 1.90625,
+        "next_point_purchase": null,
+        "won": false
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          26
+        ],
+        "predicted_wait": 1.28125,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_SETTLEMENT",
+          "target": 24
+        },
+        "won": true
+      }
+    },
+    {
+      "board": 996821032,
+      "seat": 0,
+      "turn": 38,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          47
+        ],
+        "predicted_wait": 1.90625,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_CITY",
+          "target": 40
+        },
+        "won": false
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          43
+        ],
+        "predicted_wait": 1.875,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_CITY",
+          "target": 40
+        },
+        "won": false
+      }
+    },
+    {
+      "board": 996821053,
+      "seat": 2,
+      "turn": 56,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          39
+        ],
+        "predicted_wait": 2.9375,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_SETTLEMENT",
+          "target": 2
+        },
+        "won": false
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          2
+        ],
+        "predicted_wait": 1.71875,
+        "next_point_purchase": {
+          "wait": 1,
+          "action": "BUILD_SETTLEMENT",
+          "target": 39
+        },
+        "won": false
+      }
+    },
+    {
+      "board": 996821061,
+      "seat": 2,
+      "turn": 20,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          48
+        ],
+        "predicted_wait": 3.59375,
+        "next_point_purchase": {
+          "wait": 4,
+          "action": "BUILD_SETTLEMENT",
+          "target": 45
+        },
+        "won": true
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          46
+        ],
+        "predicted_wait": 3.46875,
+        "next_point_purchase": {
+          "wait": 5,
+          "action": "BUILD_SETTLEMENT",
+          "target": 49
+        },
+        "won": true
+      }
+    },
+    {
+      "board": 996821101,
+      "seat": 2,
+      "turn": 16,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          52
+        ],
+        "predicted_wait": 3.0625,
+        "next_point_purchase": {
+          "wait": 4,
+          "action": "BUILD_SETTLEMENT",
+          "target": 39
+        },
+        "won": false
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          15
+        ],
+        "predicted_wait": 2.90625,
+        "next_point_purchase": {
+          "wait": 2,
+          "action": "BUILD_SETTLEMENT",
+          "target": 52
+        },
+        "won": false
+      }
+    },
+    {
+      "board": 996821127,
+      "seat": 3,
+      "turn": 61,
+      "stock": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          36
+        ],
+        "predicted_wait": 2.78125,
+        "next_point_purchase": null,
+        "won": false
+      },
+      "challenger": {
+        "choice": [
+          "BUILD_SETTLEMENT",
+          37
+        ],
+        "predicted_wait": 2.625,
+        "next_point_purchase": null,
+        "won": false
+      }
+    }
+  ]
+}

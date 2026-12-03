@@ -1,0 +1,183 @@
+{
+  "development": {
+    "boards_in_split": 5,
+    "boards_with_labelled_menus": [
+      "s2-league5-game2",
+      "s2-league5-game3",
+      "s2-league5-game4"
+    ],
+    "counts": {
+      "ordinary_snapshots": 1232,
+      "structural_menus": 7,
+      "labelled_menus": 7,
+      "strict_public_prefix": 0,
+      "eligible_for_intervention": 6,
+      "stock_exact_action": 5,
+      "challenger_exact_action": 3,
+      "human_bought_a_settlement": 7,
+      "stock_exact_settlement": 5,
+      "challenger_exact_settlement": 3,
+      "changed": 2,
+      "changed_stock_exact": 2,
+      "changed_challenger_exact": 0
+    },
+    "changed": [
+      {
+        "id": "s2-league5-game3:ordinary:77",
+        "actual": [
+          "BUILD_SETTLEMENT",
+          40
+        ],
+        "stock": [
+          "BUILD_SETTLEMENT",
+          40
+        ],
+        "challenger": [
+          "BUILD_SETTLEMENT",
+          17
+        ],
+        "stock_wait": 3.875,
+        "challenger_wait": 3.84375
+      },
+      {
+        "id": "s2-league5-game3:ordinary:94",
+        "actual": [
+          "BUILD_SETTLEMENT",
+          17
+        ],
+        "stock": [
+          "BUILD_SETTLEMENT",
+          17
+        ],
+        "challenger": [
+          "BUILD_SETTLEMENT",
+          4
+        ],
+        "stock_wait": 3.53125,
+        "challenger_wait": 3.5
+      }
+    ],
+    "data_hashes": {
+      "decisions.jsonl.gz": "25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1",
+      "labels.jsonl.gz": "748632204aa49a5655e422a4f514a388ba65bf6f34ae93581733fac6ec55968d"
+    }
+  },
+  "holdout": {
+    "boards_in_split": 7,
+    "boards_with_labelled_menus": [
+      "s1-league2-game2",
+      "s1-league3-game3",
+      "s2-league1-game1",
+      "s2-league3-game1",
+      "s2-league3-game5",
+      "s2-leagueM-game2",
+      "s2-leagueM-game3"
+    ],
+    "counts": {
+      "ordinary_snapshots": 1591,
+      "structural_menus": 17,
+      "labelled_menus": 17,
+      "strict_public_prefix": 0,
+      "eligible_for_intervention": 13,
+      "stock_exact_action": 6,
+      "challenger_exact_action": 8,
+      "human_bought_a_settlement": 11,
+      "stock_exact_settlement": 6,
+      "challenger_exact_settlement": 8,
+      "changed": 5,
+      "changed_stock_exact": 1,
+      "changed_challenger_exact": 3
+    },
+    "changed": [
+      {
+        "id": "s1-league3-game3:ordinary:252",
+        "actual": [
+          "BUILD_ROAD",
+          5
+        ],
+        "stock": [
+          "BUILD_SETTLEMENT",
+          4
+        ],
+        "challenger": [
+          "BUILD_SETTLEMENT",
+          5
+        ],
+        "stock_wait": 1.5,
+        "challenger_wait": 1.46875
+      },
+      {
+        "id": "s2-league1-game1:ordinary:186",
+        "actual": [
+          "BUILD_SETTLEMENT",
+          4
+        ],
+        "stock": [
+          "BUILD_SETTLEMENT",
+          23
+        ],
+        "challenger": [
+          "BUILD_SETTLEMENT",
+          4
+        ],
+        "stock_wait": 1.96875,
+        "challenger_wait": 1.9375
+      },
+      {
+        "id": "s2-league1-game1:ordinary:210",
+        "actual": [
+          "BUILD_SETTLEMENT",
+          47
+        ],
+        "stock": [
+          "BUILD_SETTLEMENT",
+          47
+        ],
+        "challenger": [
+          "BUILD_SETTLEMENT",
+          48
+        ],
+        "stock_wait": 2.1875,
+        "challenger_wait": 2.125
+      },
+      {
+        "id": "s2-leagueM-game2:ordinary:124",
+        "actual": [
+          "BUILD_SETTLEMENT",
+          24
+        ],
+        "stock": [
+          "BUILD_SETTLEMENT",
+          22
+        ],
+        "challenger": [
+          "BUILD_SETTLEMENT",
+          24
+        ],
+        "stock_wait": 3.03125,
+        "challenger_wait": 2.625
+      },
+      {
+        "id": "s2-leagueM-game3:ordinary:148",
+        "actual": [
+          "BUILD_SETTLEMENT",
+          48
+        ],
+        "stock": [
+          "BUILD_SETTLEMENT",
+          41
+        ],
+        "challenger": [
+          "BUILD_SETTLEMENT",
+          48
+        ],
+        "stock_wait": 1.71875,
+        "challenger_wait": 1.625
+      }
+    ],
+    "data_hashes": {
+      "decisions.jsonl.gz": "3c1812d71cd5547c6d830ebc70d35e5a43892d3cdf05482dc629a7162e217c2b",
+      "labels.jsonl.gz": "14bb91343363997de9040a6ff40cdfddef3d298a0a40f4ddc77da2bfd44f4df8"
+    }
+  }
+}

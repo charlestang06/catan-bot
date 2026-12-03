@@ -1,0 +1,312 @@
+{
+  "freeze_sha256": "6434bd70dc2b276b5ef393bda9343b7a8c5af82f1c730fbcf0408be25f106a85",
+  "journal_sha256": "73a607153231c7c83ed8e8053b3659816e5aa305b4de2a7293b89bf49787026b",
+  "fields": {
+    "all": {
+      "boards": 128,
+      "wins": {
+        "stock": 50,
+        "challenger": 53
+      },
+      "delta_pp": 2.34375,
+      "paired_ci95_pp": [
+        -3.125,
+        7.8125
+      ],
+      "gained": [
+        998231017,
+        998231038,
+        998231060,
+        998231076,
+        998231085,
+        998231103,
+        998231105,
+        998231120
+      ],
+      "lost": [
+        998231005,
+        998231023,
+        998231029,
+        998231056,
+        998231119
+      ],
+      "interventions": 49,
+      "previously_named": 46,
+      "funded": 6,
+      "site": {
+        "exact_focal": 42,
+        "open_at_end": 4,
+        "exact_rival": 2,
+        "blocked_adjacent_focal": 1
+      },
+      "delivered_same_turn": 1,
+      "drawn_cards": {
+        "KNIGHT": 21,
+        "YEAR_OF_PLENTY": 7,
+        "MONOPOLY": 3,
+        "ROAD_BUILDING": 7,
+        "VICTORY_POINT": 11
+      }
+    },
+    "peers": {
+      "boards": 64,
+      "wins": {
+        "stock": 18,
+        "challenger": 21
+      },
+      "delta_pp": 4.6875,
+      "paired_ci95_pp": [
+        -1.5625,
+        10.9375
+      ],
+      "gained": [
+        998231038,
+        998231060,
+        998231076,
+        998231120
+      ],
+      "lost": [
+        998231056
+      ],
+      "interventions": 23,
+      "previously_named": 21,
+      "funded": 2,
+      "site": {
+        "open_at_end": 2,
+        "exact_focal": 19,
+        "blocked_adjacent_focal": 1,
+        "exact_rival": 1
+      },
+      "delivered_same_turn": 1,
+      "drawn_cards": {
+        "MONOPOLY": 2,
+        "KNIGHT": 8,
+        "ROAD_BUILDING": 3,
+        "YEAR_OF_PLENTY": 3,
+        "VICTORY_POINT": 7
+      }
+    },
+    "mixed": {
+      "boards": 64,
+      "wins": {
+        "stock": 32,
+        "challenger": 32
+      },
+      "delta_pp": 0.0,
+      "paired_ci95_pp": [
+        -7.8125,
+        7.8125
+      ],
+      "gained": [
+        998231017,
+        998231085,
+        998231103,
+        998231105
+      ],
+      "lost": [
+        998231005,
+        998231023,
+        998231029,
+        998231119
+      ],
+      "interventions": 26,
+      "previously_named": 25,
+      "funded": 4,
+      "site": {
+        "exact_focal": 23,
+        "open_at_end": 2,
+        "exact_rival": 1
+      },
+      "delivered_same_turn": 0,
+      "drawn_cards": {
+        "KNIGHT": 13,
+        "YEAR_OF_PLENTY": 4,
+        "ROAD_BUILDING": 4,
+        "VICTORY_POINT": 4,
+        "MONOPOLY": 1
+      }
+    }
+  },
+  "examples": {
+    "gained": {
+      "board": 998231017,
+      "field": "mixed",
+      "seat": 0,
+      "after_purchase": {
+        "card": "ROAD_BUILDING",
+        "site": {
+          "status": "open_at_end"
+        }
+      },
+      "decision": {
+        "version": 132,
+        "turn": 34,
+        "stock": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 0
+        },
+        "selected": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null
+        },
+        "prior_target": 0,
+        "funded": false,
+        "hand": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "own_points": 5,
+        "rival_visible_points": [
+          2,
+          3,
+          6
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "points": [
+          8,
+          6,
+          4,
+          10
+        ],
+        "turn": 57
+      },
+      "challenger": {
+        "winner": 0,
+        "points": [
+          10,
+          6,
+          4,
+          7
+        ],
+        "turn": 54
+      }
+    },
+    "lost": {
+      "board": 998231005,
+      "field": "mixed",
+      "seat": 2,
+      "after_purchase": {
+        "card": "YEAR_OF_PLENTY",
+        "site": {
+          "status": "exact_focal",
+          "turn": 24,
+          "seat": 2,
+          "vertex": 49
+        }
+      },
+      "decision": {
+        "version": 69,
+        "turn": 20,
+        "stock": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 49
+        },
+        "selected": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null
+        },
+        "prior_target": 49,
+        "funded": false,
+        "hand": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "own_points": 2,
+        "rival_visible_points": [
+          2,
+          2,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "points": [
+          7,
+          5,
+          10,
+          9
+        ],
+        "turn": 84
+      },
+      "challenger": {
+        "winner": 3,
+        "points": [
+          9,
+          6,
+          7,
+          10
+        ],
+        "turn": 93
+      }
+    },
+    "delivered": {
+      "board": 998231003,
+      "field": "mixed",
+      "seat": 1,
+      "after_purchase": {
+        "card": "KNIGHT",
+        "site": {
+          "status": "exact_focal",
+          "turn": 43,
+          "seat": 1,
+          "vertex": 44
+        }
+      },
+      "decision": {
+        "version": 154,
+        "turn": 39,
+        "stock": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 44
+        },
+        "selected": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null
+        },
+        "prior_target": 44,
+        "funded": false,
+        "hand": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "own_points": 3,
+        "rival_visible_points": [
+          2,
+          4,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "points": [
+          5,
+          8,
+          6,
+          10
+        ],
+        "turn": 73
+      },
+      "challenger": {
+        "winner": 3,
+        "points": [
+          5,
+          9,
+          6,
+          10
+        ],
+        "turn": 73
+      }
+    }
+  }
+}

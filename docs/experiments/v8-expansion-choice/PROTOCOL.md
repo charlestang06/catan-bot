@@ -1,0 +1,15 @@
+# Expansion choice in complete four-player games
+
+Locked before any games on this schedule. The control is released v8 at `bfc19a90`. The challenger changes only the focal player's ordinary expansion decision. Both use v8's learned offer pricing and standard single proposal window. The challenger sees the same public observation and legal actions available to the control. A game where it never changes a decision counts in full.
+
+## Assignments
+
+Screen on 128 distinct physical boards with integer seeds 996821000 through 996821127. The chance domain is 996821. For the zero-based board index i, even indices face three stock learned-price v8 peers. Odd indices face one such peer, the ore–wheat–sheep specialist and the port specialist. Rotate the latter lineup clockwise by (board seed + focal seat) modulo three. Assign the focal seat as floor(i / 2) modulo four, for 16 games per field and focal seat per arm. All four players can propose, accept and decline. The first board in each field is the prespecified full-record replay check. Verify distinct physical layouts and check them against the released v7 and v8 pricing board books before play.
+
+Play each arm to ten native points on the same board, seat, shuffled development deck, turn-indexed dice and indexed robber steals. Each agent follows its own continuation once decisions differ. Require every action to be an original legal menu object, every newly dispatched offer to be publicly legal, terminal score agreement across all four native and observed seat scores, and identical dice for shared rolls. Record a digest of all observed actions and offers and the first changed move. Publish every board's resolved result. Lock the candidate, runner, protocol and production source hashes before running either arm. No parameter search or early stopping on this screen.
+
+## Decisions
+
+The primary endpoint is challenger minus control focal win percentage on all 128 boards. Report both counts, the two directions of changed wins, and a two-sided percentile 95% interval using 20,000 paired bootstrap draws of physical boards within each field and seat, RNG seed 996821903. Report field-specific wins and descriptive intervals. Also report changed decisions, affected boards, focal capped scores and whether the journal's full trace actually changed. These diagnostics explain the behavior and do not replace wins.
+
+Advance the exact same candidate to a separate confirmation only if the screen gains at least three percentage points overall, changes play on at least eight boards, and has a nonnegative win difference in each field. The confirmation uses 256 distinct boards at seeds 996822000 through 996822255, chance domain 996822, the same balancing and RNG seed 996822903. Promote only with a confirmation gain of at least two points, a strictly positive lower 95% paired bound and a nonnegative win difference in each field. Zero observed differences give a degenerate empirical bootstrap. In that case also give a one-sided exact 95% upper bound on the rate of changed focal outcomes under independent exchangeable boards. These tables measure simulated opponents.

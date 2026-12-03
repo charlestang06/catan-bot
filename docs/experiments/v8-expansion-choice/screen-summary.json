@@ -1,0 +1,97 @@
+{
+  "freeze_sha256": "0a3e1e5f250cafa5826036073dce65a4817c8c939f3e7a1ade2df22830836e82",
+  "journal_sha256": "a78697f610f16a03a9027427a55cbfbc69718c2115a4f96fb333e6463071d605",
+  "stage": "screen",
+  "pass": false,
+  "fields": {
+    "all": {
+      "boards": 128,
+      "wins": {
+        "stock": 40,
+        "challenger": 43
+      },
+      "delta_pp": 2.34375,
+      "paired_ci95_pp": [
+        0.0,
+        4.707031249998295
+      ],
+      "gained": 3,
+      "lost": 0,
+      "changed_focal_outcome_upper95_pp": null,
+      "changed_traces": 8,
+      "capped_focal_vp_mean": {
+        "stock": 7.5625,
+        "challenger": 7.6171875
+      },
+      "decisions": {
+        "settlement_decisions": 244,
+        "sole_purchase": 206,
+        "near_finish": 9,
+        "eligible": 25,
+        "fired": 8,
+        "settle_other_site": 8,
+        "stock_fastest_or_tied": 17,
+        "protected_site": 4
+      }
+    },
+    "peers": {
+      "boards": 64,
+      "wins": {
+        "stock": 16,
+        "challenger": 16
+      },
+      "delta_pp": 0.0,
+      "paired_ci95_pp": [
+        0.0,
+        0.0
+      ],
+      "gained": 0,
+      "lost": 0,
+      "changed_focal_outcome_upper95_pp": 4.572970233076246,
+      "changed_traces": 1,
+      "capped_focal_vp_mean": {
+        "stock": 7.390625,
+        "challenger": 7.390625
+      },
+      "decisions": {
+        "settlement_decisions": 118,
+        "sole_purchase": 104,
+        "eligible": 12,
+        "stock_fastest_or_tied": 11,
+        "fired": 1,
+        "settle_other_site": 1,
+        "near_finish": 2
+      }
+    },
+    "mixed": {
+      "boards": 64,
+      "wins": {
+        "stock": 24,
+        "challenger": 27
+      },
+      "delta_pp": 4.6875,
+      "paired_ci95_pp": [
+        0.0,
+        9.41406249999659
+      ],
+      "gained": 3,
+      "lost": 0,
+      "changed_focal_outcome_upper95_pp": null,
+      "changed_traces": 7,
+      "capped_focal_vp_mean": {
+        "stock": 7.734375,
+        "challenger": 7.84375
+      },
+      "decisions": {
+        "settlement_decisions": 126,
+        "sole_purchase": 102,
+        "near_finish": 7,
+        "eligible": 13,
+        "fired": 7,
+        "settle_other_site": 7,
+        "stock_fastest_or_tied": 6,
+        "protected_site": 4
+      }
+    }
+  }
+}
