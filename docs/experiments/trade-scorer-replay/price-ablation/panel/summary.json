@@ -1,0 +1,128 @@
+{
+  "board_manifest_sha256": "bd6166e95cd3067e7db297a6cc43c5d7ab498c8a2363f4a9c392a38e6fbb5604",
+  "assignments": 128,
+  "boards": 32,
+  "discordance": {
+    "learned_only": 26,
+    "neither": 54,
+    "both": 42,
+    "size_prior_only": 6
+  },
+  "learned_minus_prior": 0.15625,
+  "whole_board_ci95": [
+    0.078125,
+    0.234375
+  ],
+  "board_net_wins": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    -1,
+    1,
+    1,
+    1,
+    0,
+    -1,
+    1,
+    2,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    0,
+    -1,
+    0,
+    0,
+    1,
+    -1
+  ],
+  "first_change_games": 122,
+  "first_change_type": {
+    "price_only": 54,
+    "partner_only": 36,
+    "price_and_partner": 32
+  },
+  "common_rolls_checked": 8481,
+  "common_windows_checked": 638,
+  "arms": {
+    "learned": {
+      "wins": 68,
+      "windows": 2323,
+      "offers": 1126,
+      "accepted": 652,
+      "fallback_offers": 768,
+      "fallback_accepted": 413,
+      "fallback_price_size": {
+        "1": 768
+      },
+      "next_spend_after_accepted_fallback": {
+        "BUY_DEVELOPMENT_CARD": 185,
+        "none": 16,
+        "BUILD_ROAD": 201,
+        "BUILD_CITY": 4,
+        "BUILD_SETTLEMENT": 7
+      },
+      "spent_on_newly_funded_kind": 355,
+      "fallback_views_audited": 1956,
+      "proposal_ms_median_p95": [
+        0.916333,
+        20.841857700000002
+      ],
+      "wins_by_opponent": {
+        "planner": 25,
+        "heuristic": 43
+      },
+      "wins_by_seat": [
+        20,
+        17,
+        15,
+        16
+      ]
+    },
+    "size_prior": {
+      "wins": 48,
+      "windows": 2265,
+      "offers": 1131,
+      "accepted": 689,
+      "fallback_offers": 776,
+      "fallback_accepted": 443,
+      "fallback_price_size": {
+        "1": 776
+      },
+      "next_spend_after_accepted_fallback": {
+        "BUY_DEVELOPMENT_CARD": 203,
+        "BUILD_ROAD": 206,
+        "none": 27,
+        "BUILD_SETTLEMENT": 4,
+        "BUILD_CITY": 3
+      },
+      "spent_on_newly_funded_kind": 381,
+      "fallback_views_audited": 1902,
+      "proposal_ms_median_p95": [
+        0.902458,
+        20.5321416
+      ],
+      "wins_by_opponent": {
+        "planner": 17,
+        "heuristic": 31
+      },
+      "wins_by_seat": [
+        15,
+        9,
+        13,
+        11
+      ]
+    }
+  }
+}

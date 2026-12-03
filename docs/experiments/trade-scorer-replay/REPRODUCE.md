@@ -39,3 +39,7 @@ road = RoadTradePolicy()
 ```
 
 To refit or regenerate the historical experiments, use the [conditional trade fit](LEARNED-CHOICE.md), [direct proposal and response evaluation](HUMAN-OFFERS.md) and [spending model instructions](SPENDING.md). To reconstruct the historical actor views from the two publisher downloads, use the commands in the [STAC decision dataset card](../../../datasets/stac-decisions-v1/README.md).
+
+The separate [championship spending forecast](tournament-spending/README.md) fits directly to the committed public event archive, with 70 development boards and 35 evaluation boards.
+
+The [isolated price and partner comparison](price-ablation/REPRODUCE.md) uses a separate block of 32 boards. Its verifier re-scores both candidates on the same saved actor observation at the first different offer and can replay a complete matched pair.

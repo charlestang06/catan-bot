@@ -1,0 +1,787 @@
+{
+  "scope": "Exploratory prediction of the active player's first subsequent observed road, settlement, city or development purchase on the same turn after a completed exchange. A fifth class denotes no build or purchase before explicit turn end. Roads may be free. This season was already described in earlier research.",
+  "coverage": {
+    "development": {
+      "boards_with_examples": 70,
+      "eligible_per_board": {
+        "-Nr_xmG0RCtHDqNt3jkL": 13,
+        "-Nr2h3mie8oOEtGPChp8": 14,
+        "-NpvpXC5EvJKrvMyvphI": 15,
+        "-NpelQY9zKWS-yqcggFd": 11,
+        "-Nr9Byz8fgB1D_gms_HH": 7,
+        "-NrL5JqIW-yv45jg8Jy8": 15,
+        "-Nr8Yzfy0ZR39HXbCifS": 18,
+        "-Npq15030-hYUphBBN64": 13,
+        "-NqZljzUaXdlPB6EkQu9": 13,
+        "-NrLjULJ9Nd74HVBv4zO": 10,
+        "-NplKRxD_JeajiKo7I-h": 6,
+        "-NpkwPgPb_1W9_eOtHg7": 19,
+        "-Nr6azu-FY0D5LlHBWWo": 17,
+        "-NqdsjORYB-f-suLs2Sv": 19,
+        "-Nrm7BoVvcNpjphoWSgU": 5,
+        "-NrDooiAjkOinF-8I-3D": 11,
+        "-NplnFyAqTYsoJyrd0PV": 8,
+        "-NrSbciRkdG7T6YpD87r": 23,
+        "-NrVqGMzYPqVBroNGo6H": 22,
+        "-NqG48zwIJlUSkQHPFvB": 12,
+        "-NpnuxRVvNfbqz41U6Tp": 15,
+        "-NrMKIivBtMFK4uqta04": 16,
+        "-Nqu2wy77L6KcC6qAfqx": 5,
+        "-NqVHn6Xympd3j-zK_kc": 17,
+        "-NpofqnSBPJY1Mb3PV93": 8,
+        "-NrIon5gDrLsP0O3IoT7": 6,
+        "-NrQz-Rr3f4Xpj0DhyEt": 16,
+        "-NpTFqTdU7ffMRx-T8dU": 8,
+        "-NrGNInVPjCdGCWBOfIN": 15,
+        "-Nrl9IGm8gdp2fkT0Fbk": 15,
+        "-Nrbuf5w6c0bxaxKjd2Z": 22,
+        "-NpmLOrGRHXfO3Ai_giq": 12,
+        "-NrMp9Sux4By24FhCl8F": 16,
+        "-NrWgCX5-EYt67vsGaWr": 8,
+        "-Nq-GcGWC464TbZJX3A0": 2,
+        "-NpeXTWGx56jrbyeDTsL": 12,
+        "-Npjs_p15hAK52Cxs0jv": 12,
+        "-NpooXLPdnnkB3DnOTD3": 16,
+        "-NpdrsORNAEtrk7ckbD7": 6,
+        "-Nq4lksew1fcqkXTmPPf": 27,
+        "-Nqn1lWBqSbZjIWC8FDe": 8,
+        "-Nrq9cVho-e9C795F0Qz": 13,
+        "-NrLX6sICy7AkD2CxSZ4": 14,
+        "-Nr1oinwiiEpg8EUTuOj": 14,
+        "-NrBNJMZxtMB2m8DI7G5": 14,
+        "-NrSQaBFNe86FncOguaT": 13,
+        "-NqxliVoDcDTepCsS9GB": 14,
+        "-Npio1Ms9TE_pBkVJa8F": 9,
+        "-Npmbj5Ds5WmdG8Qr3FY": 10,
+        "-NplY2FV1IsOYqf1SdJp": 20,
+        "-NqrZKyoklzVe2JorsXD": 18,
+        "-Nrh7A9kxQSt88rq1DCn": 16,
+        "-NqFrsFVcrPsiQ5L6Mv_": 18,
+        "-NrHjL2nTOtYkyY9goy7": 17,
+        "-NrpPa-bIkxIsZkWbC3W": 19,
+        "-Nrf2_83-XEMO0VnoaMl": 17,
+        "-Nrlhz5E1o82WPQqh7uE": 9,
+        "-NpkYIYPhmUSZHXOCDFE": 24,
+        "-NrfZV_RjqpO1ShRGx-f": 6,
+        "-Nq9FF5cuYLF_Bun7XDV": 14,
+        "-NrqMyIjUkStdkp6r89N": 19,
+        "-Nre3M98DGvnNIb6mHhm": 11,
+        "-NrdvChWHnQMGQ3PFL0S": 3,
+        "-Nq3eVqdODvjX_YVd5-m": 21,
+        "-NrNdOqwYs727FUa8f-T": 15,
+        "-NrRF8irYaivQS4e7NMD": 19,
+        "-NpeqJghmSQiMe2HkQTQ": 9,
+        "-Nr8xeIX4IzjqCVp12my": 14,
+        "-NpvZwCr5t0bOJd-HTUE": 12,
+        "-NrCu6BP-yhxodXNDKVA": 15
+      },
+      "exchange_counts": {
+        "ambiguous_participants": 0,
+        "ambiguous_price": 0,
+        "domestic_total": 950,
+        "included": 950,
+        "missing_explicit_turn_end": 0,
+        "pre_roll": 0,
+        "setup_domestic": 0,
+        "setup_unverified": 0,
+        "unparsed_price": 0,
+        "unsupported_turn_or_subsequent_prefix": 0
+      },
+      "active_seat_listed_second": 0,
+      "unique_exchange_turns": 748,
+      "class_counts": {
+        "road": 242,
+        "no_build": 158,
+        "settlement": 211,
+        "buy_dev": 213,
+        "city": 126
+      }
+    },
+    "evaluation": {
+      "boards_with_examples": 35,
+      "eligible_per_board": {
+        "-NrDWdHcIbvPbJDT-qsW": 7,
+        "-NrE1I7-e6nTNz5OLrKk": 20,
+        "-NrWAdjDhpnQuaKqlSts": 10,
+        "-Npe5QNXHVSWhT2Mj-KF": 14,
+        "-Nq4GWhTsM8IDIKGKsrh": 11,
+        "-NrJ17KJi02YiDj80YvP": 10,
+        "-Nrg5w_CLC55Jqn-CeoZ": 13,
+        "-NrWBy8NldMTJ5a1rgsh": 17,
+        "-NraBl_WV9O-ReiEsAND": 28,
+        "-Nr34OKakBFqwBkSD0OJ": 5,
+        "-NrRieP95pQGYOkIcnH8": 17,
+        "-NrRCF8c_yYZAxkZq3Dj": 7,
+        "-NrkyvJCEXgQRVXuH9Bv": 17,
+        "-Nq40IFZ3ltLhxTdmyuk": 18,
+        "-Nqmd1kpedcB72hs5tMU": 5,
+        "-Nqon2tAEIvyltM2__-n": 10,
+        "-NqxXFVBSaJKaFNK-nOA": 9,
+        "-NrNLX-m0C2bbcAe-VrE": 10,
+        "-NqEHPfbmeG6RXnMDX8z": 11,
+        "-NrpbeN1yJeK35h4oxez": 5,
+        "-Nrpl67ySLUn9s04Dpk0": 7,
+        "-NpeJh5SlpGUKi3rQKWl": 13,
+        "-NrC455MV-e6frLnMeBd": 21,
+        "-Npm50DkvEIHNkxgTbAQ": 11,
+        "-Nrfu0PmDTQTzKdwslMS": 6,
+        "-NrQYbGhbFOEhMebKx2k": 23,
+        "-NrTPeGImfvU0bI-OWkn": 5,
+        "-Nr8rFWEm7PJWoc7vhmD": 12,
+        "-NrgglH1uzwU8jLewndv": 11,
+        "-Nq5Ge3L69J-23dNxd2y": 14,
+        "-NrhJjUusyFp2Z04fzwE": 18,
+        "-Nr23QCrTZ3y8d5YByHS": 5,
+        "-Nrq5QvInlhKlTi19OhR": 5,
+        "-NrlQhPEIm4IKuAuxHfj": 9,
+        "-NpfJb65TkRXoYawaYHk": 11
+      },
+      "exchange_counts": {
+        "ambiguous_participants": 0,
+        "ambiguous_price": 0,
+        "domestic_total": 416,
+        "included": 415,
+        "missing_explicit_turn_end": 1,
+        "pre_roll": 0,
+        "setup_domestic": 0,
+        "setup_unverified": 0,
+        "unparsed_price": 0,
+        "unsupported_turn_or_subsequent_prefix": 0
+      },
+      "active_seat_listed_second": 0,
+      "unique_exchange_turns": 340,
+      "class_counts": {
+        "road": 113,
+        "settlement": 105,
+        "no_build": 58,
+        "buy_dev": 95,
+        "city": 44
+      }
+    }
+  },
+  "evaluation": {
+    "models": {
+      "class_prior": {
+        "rows": 415,
+        "log_loss": 1.5603477286781504,
+        "accuracy": 0.27228915662650605,
+        "per_class": {
+          "road": {
+            "true": 113,
+            "predicted": 415,
+            "precision": 0.27228915662650605,
+            "recall": 1.0
+          },
+          "settlement": {
+            "true": 105,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "city": {
+            "true": 44,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "buy_dev": {
+            "true": 95,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "no_build": {
+            "true": 58,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          }
+        },
+        "confusion_actual_rows_predicted_columns": [
+          [
+            113,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            105,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            44,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            95,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            58,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "terms": {
+        "rows": 415,
+        "log_loss": 1.4327079029572454,
+        "accuracy": 0.41686746987951806,
+        "per_class": {
+          "road": {
+            "true": 113,
+            "predicted": 161,
+            "precision": 0.4720496894409938,
+            "recall": 0.672566371681416
+          },
+          "settlement": {
+            "true": 105,
+            "predicted": 89,
+            "precision": 0.4044943820224719,
+            "recall": 0.34285714285714286
+          },
+          "city": {
+            "true": 44,
+            "predicted": 9,
+            "precision": 0.4444444444444444,
+            "recall": 0.09090909090909091
+          },
+          "buy_dev": {
+            "true": 95,
+            "predicted": 146,
+            "precision": 0.3698630136986301,
+            "recall": 0.5684210526315789
+          },
+          "no_build": {
+            "true": 58,
+            "predicted": 10,
+            "precision": 0.3,
+            "recall": 0.05172413793103448
+          }
+        },
+        "confusion_actual_rows_predicted_columns": [
+          [
+            76,
+            20,
+            2,
+            14,
+            1
+          ],
+          [
+            37,
+            36,
+            1,
+            29,
+            2
+          ],
+          [
+            7,
+            8,
+            4,
+            24,
+            1
+          ],
+          [
+            19,
+            17,
+            2,
+            54,
+            3
+          ],
+          [
+            22,
+            8,
+            0,
+            25,
+            3
+          ]
+        ]
+      },
+      "terms_and_prefix": {
+        "rows": 415,
+        "log_loss": 1.24124458537262,
+        "accuracy": 0.5421686746987951,
+        "per_class": {
+          "road": {
+            "true": 113,
+            "predicted": 118,
+            "precision": 0.5423728813559322,
+            "recall": 0.5663716814159292
+          },
+          "settlement": {
+            "true": 105,
+            "predicted": 125,
+            "precision": 0.568,
+            "recall": 0.6761904761904762
+          },
+          "city": {
+            "true": 44,
+            "predicted": 45,
+            "precision": 0.4888888888888889,
+            "recall": 0.5
+          },
+          "buy_dev": {
+            "true": 95,
+            "predicted": 89,
+            "precision": 0.5056179775280899,
+            "recall": 0.47368421052631576
+          },
+          "no_build": {
+            "true": 58,
+            "predicted": 38,
+            "precision": 0.6052631578947368,
+            "recall": 0.39655172413793105
+          }
+        },
+        "confusion_actual_rows_predicted_columns": [
+          [
+            64,
+            17,
+            7,
+            18,
+            7
+          ],
+          [
+            20,
+            71,
+            1,
+            11,
+            2
+          ],
+          [
+            9,
+            5,
+            22,
+            6,
+            2
+          ],
+          [
+            15,
+            20,
+            11,
+            45,
+            4
+          ],
+          [
+            10,
+            12,
+            4,
+            9,
+            23
+          ]
+        ]
+      }
+    },
+    "paired_differences": {
+      "terms_and_prefix_over_class_prior": {
+        "log_loss_improvement": {
+          "estimate": 0.31910314330553086,
+          "whole_board_percentile_95": [
+            0.2618824807698821,
+            0.37560589859205806
+          ]
+        },
+        "accuracy_gain": {
+          "estimate": 0.26987951807228916,
+          "whole_board_percentile_95": [
+            0.22549019607843138,
+            0.31527093596059114
+          ]
+        }
+      },
+      "terms_and_prefix_over_terms": {
+        "log_loss_improvement": {
+          "estimate": 0.1914633175846257,
+          "whole_board_percentile_95": [
+            0.1474342728366449,
+            0.2354971395534207
+          ]
+        },
+        "accuracy_gain": {
+          "estimate": 0.12530120481927712,
+          "whole_board_percentile_95": [
+            0.07710816053328963,
+            0.17436046511627892
+          ]
+        }
+      },
+      "terms_over_class_prior": {
+        "log_loss_improvement": {
+          "estimate": 0.12763982572090513,
+          "whole_board_percentile_95": [
+            0.09152950904066293,
+            0.1673130555596516
+          ]
+        },
+        "accuracy_gain": {
+          "estimate": 0.14457831325301204,
+          "whole_board_percentile_95": [
+            0.10588169051404346,
+            0.18598382749326145
+          ]
+        }
+      }
+    }
+  },
+  "first_trade_per_turn_sensitivity": {
+    "models": {
+      "class_prior": {
+        "rows": 340,
+        "log_loss": 1.547298049833124,
+        "accuracy": 0.2852941176470588,
+        "per_class": {
+          "road": {
+            "true": 97,
+            "predicted": 340,
+            "precision": 0.2852941176470588,
+            "recall": 1.0
+          },
+          "settlement": {
+            "true": 96,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "city": {
+            "true": 35,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "buy_dev": {
+            "true": 76,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "no_build": {
+            "true": 36,
+            "predicted": 0,
+            "precision": null,
+            "recall": 0.0
+          }
+        },
+        "confusion_actual_rows_predicted_columns": [
+          [
+            97,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            96,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            35,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            76,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            36,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "terms": {
+        "rows": 340,
+        "log_loss": 1.399083459804131,
+        "accuracy": 0.4323529411764706,
+        "per_class": {
+          "road": {
+            "true": 97,
+            "predicted": 138,
+            "precision": 0.4782608695652174,
+            "recall": 0.6804123711340206
+          },
+          "settlement": {
+            "true": 96,
+            "predicted": 75,
+            "precision": 0.4533333333333333,
+            "recall": 0.3541666666666667
+          },
+          "city": {
+            "true": 35,
+            "predicted": 9,
+            "precision": 0.4444444444444444,
+            "recall": 0.11428571428571428
+          },
+          "buy_dev": {
+            "true": 76,
+            "predicted": 109,
+            "precision": 0.3761467889908257,
+            "recall": 0.5394736842105263
+          },
+          "no_build": {
+            "true": 36,
+            "predicted": 9,
+            "precision": 0.2222222222222222,
+            "recall": 0.05555555555555555
+          }
+        },
+        "confusion_actual_rows_predicted_columns": [
+          [
+            66,
+            17,
+            2,
+            11,
+            1
+          ],
+          [
+            36,
+            34,
+            1,
+            23,
+            2
+          ],
+          [
+            5,
+            7,
+            4,
+            18,
+            1
+          ],
+          [
+            16,
+            14,
+            2,
+            41,
+            3
+          ],
+          [
+            15,
+            3,
+            0,
+            16,
+            2
+          ]
+        ]
+      },
+      "terms_and_prefix": {
+        "rows": 340,
+        "log_loss": 1.2277956704270803,
+        "accuracy": 0.5588235294117647,
+        "per_class": {
+          "road": {
+            "true": 97,
+            "predicted": 102,
+            "precision": 0.5686274509803921,
+            "recall": 0.5979381443298969
+          },
+          "settlement": {
+            "true": 96,
+            "predicted": 120,
+            "precision": 0.5833333333333334,
+            "recall": 0.7291666666666666
+          },
+          "city": {
+            "true": 35,
+            "predicted": 38,
+            "precision": 0.5,
+            "recall": 0.5428571428571428
+          },
+          "buy_dev": {
+            "true": 76,
+            "predicted": 70,
+            "precision": 0.5142857142857142,
+            "recall": 0.47368421052631576
+          },
+          "no_build": {
+            "true": 36,
+            "predicted": 10,
+            "precision": 0.7,
+            "recall": 0.19444444444444445
+          }
+        },
+        "confusion_actual_rows_predicted_columns": [
+          [
+            58,
+            17,
+            6,
+            15,
+            1
+          ],
+          [
+            18,
+            70,
+            1,
+            6,
+            1
+          ],
+          [
+            6,
+            5,
+            19,
+            5,
+            0
+          ],
+          [
+            12,
+            18,
+            9,
+            36,
+            1
+          ],
+          [
+            8,
+            10,
+            3,
+            8,
+            7
+          ]
+        ]
+      }
+    },
+    "paired_differences": {
+      "terms_and_prefix_over_class_prior": {
+        "log_loss_improvement": {
+          "estimate": 0.3195023794060438,
+          "whole_board_percentile_95": [
+            0.2728230735374216,
+            0.3661215396497339
+          ]
+        },
+        "accuracy_gain": {
+          "estimate": 0.2735294117647059,
+          "whole_board_percentile_95": [
+            0.22514619883040934,
+            0.32344213649851633
+          ]
+        }
+      },
+      "terms_and_prefix_over_terms": {
+        "log_loss_improvement": {
+          "estimate": 0.17128778937705078,
+          "whole_board_percentile_95": [
+            0.13835333778930678,
+            0.20393051831601058
+          ]
+        },
+        "accuracy_gain": {
+          "estimate": 0.1264705882352941,
+          "whole_board_percentile_95": [
+            0.07763975155279502,
+            0.17378048780487804
+          ]
+        }
+      },
+      "terms_over_class_prior": {
+        "log_loss_improvement": {
+          "estimate": 0.148214590028993,
+          "whole_board_percentile_95": [
+            0.11203169781890135,
+            0.1855180504624233
+          ]
+        },
+        "accuracy_gain": {
+          "estimate": 0.14705882352941177,
+          "whole_board_percentile_95": [
+            0.10662824207492795,
+            0.1901840490797546
+          ]
+        }
+      }
+    }
+  },
+  "example": {
+    "game": "-Npe5QNXHVSWhT2Mj-KF",
+    "turn": 11,
+    "index": 78,
+    "end_index": 80,
+    "owner": 3,
+    "raw_trade": [
+      "trade",
+      3,
+      1,
+      [
+        "sheep",
+        "sheep"
+      ],
+      [
+        "wood"
+      ]
+    ],
+    "outgoing": [
+      "sheep",
+      "sheep"
+    ],
+    "incoming": [
+      "wood"
+    ],
+    "prefix": [
+      3,
+      1,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "target": "road",
+    "target_index": 79,
+    "raw_label_event": [
+      "build",
+      3,
+      "road"
+    ],
+    "prediction": {
+      "class_prior": {
+        "road": 0.2544502617801047,
+        "settlement": 0.22198952879581152,
+        "city": 0.13298429319371727,
+        "buy_dev": 0.22408376963350785,
+        "no_build": 0.16649214659685863
+      },
+      "terms": {
+        "road": 0.2719763369524559,
+        "settlement": 0.36053854091537113,
+        "city": 0.07772507140159425,
+        "buy_dev": 0.18257950614026758,
+        "no_build": 0.10718054459031116
+      },
+      "terms_and_prefix": {
+        "road": 0.3068824193031358,
+        "settlement": 0.31479138031667114,
+        "city": 0.0908089283001146,
+        "buy_dev": 0.13031671574915077,
+        "no_build": 0.15720055633092764
+      }
+    }
+  },
+  "inputs": {
+    "archive_sha256": "f4e15611e78000b63bc552d438c9e0c2aa09aff3c77dc6cb942f19863cc36d9d",
+    "protocol_sha256": "816b85827b1d10946b6951df52a0ca71b606acd1758a5f4f2ed14a6076a5a23a",
+    "split_sha256": "bfd25bf4f432d70957dc69d9ee799b37341506035a91fb3b4f5a56e5d0691a03",
+    "runner_sha256": "8dd7b8d68a3db9ad1779cddee90c5ca4e0f2dbfbb9a0c7f2f7ad704347e4736b",
+    "parameters_sha256": "684b19c782018ecfaf2add585dda93288fa5563608a8a1cc4579c6ca8eb0fdb0"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "purpose": "Exploratory prediction of the active player's first subsequent observed road, settlement, city or development purchase on the same turn after a completed exchange. A fifth class denotes no build or purchase before explicit turn end. Roads may be free. This season was already described in earlier research.",
+  "source": "docs/experiments/tournament-replays-2026-12-02/data/champs-s35-d1.jsonl.gz",
+  "split": "Sort the 105 distinct archive game IDs by SHA-256 of the UTF-8 string 's35-spend-v1/' concatenated with the exact ID. First 70 development, remaining 35 evaluation. Freeze IDs before model scores; do not tune from evaluation.",
+  "coverage": "Require trusted eight-pair setup and a full turn closed by the expected seat, with exactly one roll by that seat, supported events and recognized active-player builds. Exclude open terminal turns even if a build is present. Use post-roll domestic trades with two distinct known seats, one the active player, and known nonempty, nonidentical baskets. Orient outgoing/incoming to active seat, swapping if they occur second in the wire row. Repeated deals are individual examples; other trades and non-build events may intervene. No winner, terminal score, legal menu, hidden cards, future information, player identity or acceptance labels as inputs.",
+  "resource_order": ["wood", "brick", "sheep", "wheat", "ore"],
+  "class_order": ["road", "settlement", "city", "buy_dev", "no_build"],
+  "models": {
+    "class_prior": "Multinomial development class counts with one pseudocount per class.",
+    "terms": "L2-softmax from 10 exact oriented resource counts (outgoing then incoming).",
+    "terms_and_prefix": "Same softmax and terms plus active own roll count, post-setup roads built, settlements currently on board, cities built, total development purchases, cards publicly received on this turn, prior builds/purchases this turn, and prior active bank/domestic exchanges this turn. Chronological events only. Scale these eight counts by [10,5,3,2,5,4,2,2], respectively."
+  },
+  "fit": "Use all included development examples with equal weight. Fixed symmetric L2 precision 4 on slopes, 1 on intercepts, summed negative log likelihood. No hyperparameter search.",
+  "evaluation": "On frozen evaluation deals compute natural-log loss, top-one accuracy, class support/precision/recall and confusion. Paired differences with 20000 board-cluster bootstrap draws of 35 layouts with replacement (seed 198955718); divide by total included trades in the draw. As dependence diagnostic repeat comparison restricted to the first included trade per turn without refitting.",
+  "example": "Select the lexicographically first evaluation ID and earliest qualifying index with listed second-seat active, if present, else first eligible row. Report two oriented baskets, raw event indices, observed label and prediction irrespective of correctness."
+}
