@@ -40,6 +40,26 @@ purchase after rolling. For a paid road toward a named settlement, an optional
 forecast estimates arrival within two or eleven own turns.
 [Finishing replays](docs/experiments/v7-improvements/finish/README.md) · [Settlement arrival and matched games](docs/experiments/v7-improvements/README.md)
 
+To price buying a development card before settling a specific vertex, run this
+command on an archived four-player observation. It compares the two purchase
+orders in expected victory points over this turn and the next two own turns.
+
+```sh
+uv run colonist-rl price-wait --observation docs/experiments/waiting-cost-pricer/site-49.json --site 49
+```
+
+The JSON quote reports `margin` as card-first minus settlement-first expected
+points. It also gives the expected resources lost in wood, brick, sheep, wheat
+and ore order, the value of immediate port access, and the chance of claiming
+that exact site by the second turn. To play the experiment, use
+`PlannerPolicy(waiting_cost=True)` or
+`uv run colonist-rl simulate --candidate planner --waiting-cost --games 4`.
+Once per game, at two to six VP, it prices the first stock settlement that competes
+with a legal card purchase when all rivals have at most eight visible VP. A
+certain win takes priority. The planner retains its existing route memory when
+it buys the card. Each game's `waiting_cost_decision` records the target, choice
+and quote. [Game results and worked prices](docs/experiments/waiting-cost-pricer/README.md)
+
 Use `PlannerPolicy(road_building_finish=False)` to play v7 or
 `PlannerPolicy(destination_planning=False)` to play v6.
 `PlannerPolicy(funding=False)` selects v5, and

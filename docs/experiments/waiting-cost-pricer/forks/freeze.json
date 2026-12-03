@@ -1,0 +1,797 @@
+{
+  "identity": {
+    "study_files": {
+      "docs/experiments/waiting-cost-pricer/forks/study.py": "c709d3ecb361820866af674446d2e9814bd3eb297375c54a0e946d55bcae4950",
+      "docs/experiments/waiting-cost-pricer/forks/PROTOCOL.md": "81bd64b3702d3c5e2d4f21234a2d6b5b652fa768327e779febb610d11d094865",
+      "docs/experiments/waiting-cost-pricer/arena/run.py": "5453004b6b4d0366479c18f92d1e26ef16c767f5c531a030c4598fdcf9d74a0e",
+      "docs/experiments/v8-conditional-settlement/forks/study.py": "2068a698b97618ec127a173b4b8b4f15bda9c2799250189e0a7a6e6b6a7c4f0a",
+      "docs/experiments/v8-conditional-settlement/forks/cost-of-waiting/study.py": "f24e26dedfb626c2906276a153ed4138eb0e8bf0223ccbe1bd81e419fd9c6634",
+      "docs/experiments/v8-conditional-settlement/policy/candidate.py": "6c0bbfd271acfc641f0f3fe347ec5807324d5a8cd29ca565b04be94f19c1c5de",
+      "docs/experiments/v8-expansion-choice/arena.py": "3112b269ac42e103d36ab6cd5c5dda4cdec336e4629af7c19130a740ce1728e6",
+      "docs/experiments/v8-expansion-choice/card-forks/study.py": "a0e336c199cbc13f485d1cbfd1ebc5f6859d8a8963fc1d99a785d868d56232d8",
+      "docs/experiments/v7-improvements/pricing/panel.py": "814c330a5a09330eb7a352d1328c83e1eee649ffd3001ffef3bc3f0562c06b47"
+    },
+    "game_sources": {
+      "docs/experiments/v7-improvements/pricing/panel.py": "814c330a5a09330eb7a352d1328c83e1eee649ffd3001ffef3bc3f0562c06b47",
+      "docs/experiments/v8-conditional-settlement/forks/cost-of-waiting/study.py": "f24e26dedfb626c2906276a153ed4138eb0e8bf0223ccbe1bd81e419fd9c6634",
+      "docs/experiments/v8-conditional-settlement/forks/study.py": "2068a698b97618ec127a173b4b8b4f15bda9c2799250189e0a7a6e6b6a7c4f0a",
+      "docs/experiments/v8-conditional-settlement/policy/candidate.py": "6c0bbfd271acfc641f0f3fe347ec5807324d5a8cd29ca565b04be94f19c1c5de",
+      "docs/experiments/v8-expansion-choice/arena.py": "3112b269ac42e103d36ab6cd5c5dda4cdec336e4629af7c19130a740ce1728e6",
+      "docs/experiments/v8-expansion-choice/card-forks/study.py": "a0e336c199cbc13f485d1cbfd1ebc5f6859d8a8963fc1d99a785d868d56232d8",
+      "docs/experiments/waiting-cost-pricer/arena/run.py": "5453004b6b4d0366479c18f92d1e26ef16c767f5c531a030c4598fdcf9d74a0e",
+      "docs/experiments/waiting-cost-pricer/forks/study.py": "c709d3ecb361820866af674446d2e9814bd3eb297375c54a0e946d55bcae4950",
+      "src/colonist_rl/__init__.py": "dc63a9ea764b2460195add341d389628355748d78d598936974cd70ee0ff934e",
+      "src/colonist_rl/adapters/__init__.py": "50a75a2351dccc2b21e3ac18cf02ae6fbb4166044b4215e57e093a4fb1b5e9bd",
+      "src/colonist_rl/adapters/errors.py": "ca721fea96a8bf0a6ac4f34937d4a524462ff122a0cfc0c6fe0a7d69b181497d",
+      "src/colonist_rl/adapters/observation_io.py": "89cee6cbdcc71731675b4df35c08fd5742f880ad85bc9d19e6051afd2c731a22",
+      "src/colonist_rl/beliefs.py": "883fb67787f4103f17295ab39a27e71a65c5f7f7ba757439135c912971d9c534",
+      "src/colonist_rl/board.py": "1043fecf5f98db501d4f6253c10a45bf3d7f42f877f77313bcec9214b4301a82",
+      "src/colonist_rl/catanatron_topology.py": "c3fd4170495ab053a64c1d26e2eb91985bd3f1848f57b1f50f3d00389da489d8",
+      "src/colonist_rl/consequences.py": "3b8485af5b5c387f8783fa63b062e5b8e714262c1706aced4eb48894e9a20232",
+      "src/colonist_rl/contracts.py": "6a0553194539e002d991a7bd130e8780a6c922b7191636435518c1a53604f0b9",
+      "src/colonist_rl/destination_roads.py": "ca888032d60079e5fb48c1cff6b16b388a32755d5c093606acac7842c2fce56d",
+      "src/colonist_rl/engine_identity.py": "9b4026f1ad8c378b4194fe504d28da3a1c14b0d94772a2c64edb7ad0841bdcf8",
+      "src/colonist_rl/evaluation.py": "e664a8d39bd0cd903c25c49b750292401e0426c30d24c2cc5d9d536569c5dd0d",
+      "src/colonist_rl/graph_inputs.py": "789e8998f032da4192e8248d86999d1f658d8ea5c010d2aedea229c26ad53f13",
+      "src/colonist_rl/greedy_no_trade.py": "cc2482ecd73c0dea1a5f5d9a5b7b35aa3329a059c61f08ae701446e204f7ef45",
+      "src/colonist_rl/imitation.py": "d1f5bceac542e346e2f76ba9eabf9ce32c176c7e857b5af2424003cf6840fd4c",
+      "src/colonist_rl/immediate_turn_win.py": "cc84195ce1940a6bab3ea03448a21ea0685022aa7304123e4804c04b7438f704",
+      "src/colonist_rl/incoming_trade_risk.py": "4083e1b973451e492572f9a0b21c2d26d857321df2f64cc3d80057abcbe0be28",
+      "src/colonist_rl/joint_opening_router.py": "9adbfff4583f6b5e58046b63fef05c1b975624a9cb9459cc56c6f0ffd0427562",
+      "src/colonist_rl/joint_strategy.py": "3038fc806562a1c0ef6b0a559f0a279ceb3c107ffcb9f623704c976dba8cd55a",
+      "src/colonist_rl/midgame_router.py": "a7bae4da8243d65e8532e712aa6c333e1ba8ee8cda1257bfb6f9697e9e3c353a",
+      "src/colonist_rl/multi_plan_policy.py": "ac10cc6e6085a46ebd1502d3a2272a99b6ecaaf14a645bc88f89d0a8ca15fdcc",
+      "src/colonist_rl/native_opponents.py": "dea2bf05588cc82668fa40b26ab6698421e98844f3bfd6f397689c74608e7cb0",
+      "src/colonist_rl/opening_portfolios.py": "a7281f0bc870efb1d5fbe7862e974108e01ee1770369dc028eda5b9bce3388a7",
+      "src/colonist_rl/opening_position_value.py": "6b5e147c914e3f889153935aae6ade45b2c84dde2392398d40dda9808aa12136",
+      "src/colonist_rl/opponents.py": "6985a6dfef3535fd81b725aa500018ae625fa7a9bdb006345993bf6ff574a71f",
+      "src/colonist_rl/planner/__init__.py": "4a59d9097067ca743e70c990dd2f43039e9511254b41c6ffff9245d4870d44c0",
+      "src/colonist_rl/planner/bank_settlement.py": "5f7e54bf00b3f07757fd029e0764fe3a6b06b36c7e5cb3f1e5cf3ca3db7ddcc5",
+      "src/colonist_rl/planner/building_ceiling.py": "dfc102fbd1e51496e4571b983b11786e2b03bae46be3c2b073c55eca0413c031",
+      "src/colonist_rl/planner/destination_followthrough.py": "9e4255a50fa1d19ca740e6ac0cfcaa134bd6193d34dd1abad87b049290143107",
+      "src/colonist_rl/planner/destination_roads.py": "2a491a55887407ee87e655efe3b370aae022588a3e69823b15948d4458bc0652",
+      "src/colonist_rl/planner/draft_opening.py": "7e0509ed91575875f3db77979f21c37817525a032ff83b3cb8e8efa010e3945f",
+      "src/colonist_rl/planner/funding.py": "7356710c1d26edf0baca2284ead8525baf1d3253838835e31c553af35f1d88d4",
+      "src/colonist_rl/planner/goal_trade.py": "f73cb52e7d4c18b51120325d83400ff225fc1f0170ef484f4fee3274b5f5a4e2",
+      "src/colonist_rl/planner/immediate_turn_win.py": "9e7971f9bc707153f6dfa6321e894de79a81049e26db79af39970edc5e779b3b",
+      "src/colonist_rl/planner/joint_strategy.py": "939d6ad654b15e21318233dfa42467b48dc2fb6ff22570f542d00bf98209be94",
+      "src/colonist_rl/planner/learned_trade.py": "d2d17bfe572ff59245be0aa2dace746d73f4722191b179ea422531c33e46f3d0",
+      "src/colonist_rl/planner/monopoly_policy.py": "69363c62bbff16999c891b7676a54cfc5633fdd07d1b1c5833ddb0c69c075855",
+      "src/colonist_rl/planner/multi_plan_policy.py": "f559582dfd78d2798f46f5f9a2b892e1aab1fc94a896eca14ffcb452701f9497",
+      "src/colonist_rl/planner/next_turn_trade.py": "c370f67ea634688a8aa9f9bb61ce670dd10c14553d463c125e16bb2a4aa9a3c9",
+      "src/colonist_rl/planner/opening_portfolios.py": "df6ef20b3cbe2234327aaa6c2969b553c34ac11837005dee316a12bc0cb3fcac",
+      "src/colonist_rl/planner/opening_position_value.py": "aaa382dc7f4130c42a1b9b7c8b9a8b8e0848029080cf893bec8bbd05c3c4f756",
+      "src/colonist_rl/planner/policy.py": "830541b968ad33fcde9bf1838944cda52a1a8707414d7823cd1f6dd8514fae3d",
+      "src/colonist_rl/planner/priced_trade.py": "5fcfb8d2d03938913020ab92a768f4b0ae53244fc89898bbbeb919ee90f0c2bf",
+      "src/colonist_rl/planner/public_turn_planner.py": "1e680cc0fe78696997eb97454b7e0041680b0f8a3d98bc3310dfa6f0ba3c0f04",
+      "src/colonist_rl/planner/race_to_ten.py": "d79349519493994a917448f460938253ab991b2fb51bf937393a306172511b5f",
+      "src/colonist_rl/planner/road_award_defense.py": "a3e75febe50a3cd34b52ef3c9f398a52fe9854d022e9aafb3fefcf728f7eba47",
+      "src/colonist_rl/planner/road_building_finish.py": "ee1f373b2406db075c312a2d379e2e540726e80dba02f1a344ae93039c844c54",
+      "src/colonist_rl/planner/road_continuation.py": "f5cdbcaf931c3a09b3eb58da2e372f6e616d437f839d55b888c1e90dd102cf3d",
+      "src/colonist_rl/planner/road_opening_plan.py": "ece6db6c797a67910b892d2baff32c66e6c8529b6c7fb74b2ba06c694816520a",
+      "src/colonist_rl/planner/road_plan_value.py": "f2a00b0c4eb4e8c6e94ec5a8e25982f778524e5ceeb0a6fa1b6fcf05571b4895",
+      "src/colonist_rl/planner/robber_policy.py": "460d75b0afc217abd4a4d0d07f579a872df92685c221b2f05a4b4f5f4fafc024",
+      "src/colonist_rl/planner/robber_victim.py": "0c61b1d24f8a6e0dad0a357a59bbdac913edaf3e4aad2160d2fee935cc712dbe",
+      "src/colonist_rl/planner/trade_timing.py": "3359ad7a91062369b485baca79d77423d53c9f84067bb0315688389b20fed2a5",
+      "src/colonist_rl/planner/turn_win_search.py": "8cf1d24bd3e43535292f03d14ee5e62a98b1718dba99518e06fe1a188b909fd9",
+      "src/colonist_rl/planner/waiting_cost.py": "587f06140210beac2a0e9359c3a1df9cc1fcdaf180233636a598a131893fc208",
+      "src/colonist_rl/point_affordance.py": "1dea301cd7b6feb403d0370236a8ca45973529f3cc1d1f3495725dce5e1413d0",
+      "src/colonist_rl/policy.py": "2ba09aa95c1b8e4a15f084da0ea00c635ae0bf76a20f9432ffc9ea90cbf0d96b",
+      "src/colonist_rl/public_round_forecast.py": "947a7d7ce358879e769bef9dd0cf4f078c0ec68d3ef4a6c8ff80e57eec1da64c",
+      "src/colonist_rl/public_turn_planner.py": "d39ab5f32d4c3a8c79d42cebad67fe7a28abe33fa927d6604cb0e9c642a07afc",
+      "src/colonist_rl/race_action_effects.py": "4ecb9a213f0e1c133a208ea0ad4e4f7b6eba0d835c0de92616fbd2482ee1ffa0",
+      "src/colonist_rl/race_ssl.py": "479dfa98f6ec7503fa7f82d48226b73b3b431a0e8328b4399c430f457a74bff1",
+      "src/colonist_rl/race_to_ten.py": "df4dc1eeaea3c3a27d5554ef706ec2682ed0c617228e19f0701b7075b88da17e",
+      "src/colonist_rl/rewards.py": "5dd150df9cb444cc614d24d9cee42fb3542502e6c2c3b8fa66c1569085a8501e",
+      "src/colonist_rl/road_award_defense.py": "08e6030343f216dd7db85221aa16269581701a73ac9a5b8d710d0a1228152ea4",
+      "src/colonist_rl/second_placement.py": "5810339922adb79faefc1e491f0e806f4d7bb65f3ff53d2d469e3294e4a465d3",
+      "src/colonist_rl/settlement_sites.py": "42b68c6a82234667c57a8d279dee5346402a24f7a9330a6846ef70c85bcf15d5",
+      "src/colonist_rl/short_pivot.py": "7cdc1654f9d3fc021fa0fefe8fbe49ae5d9348e4883d2f71652a433aaa554ea5",
+      "src/colonist_rl/simulator.py": "42a559de6da4c40cb17f0cb9f5876a986db2c19b880dc152cb80e85f4a76b446",
+      "src/colonist_rl/strategy_controller.py": "4408c730e3840558abf0b808dce296eb3232e04424ceb0cc94791447238a5513",
+      "src/colonist_rl/successor_features.py": "df35cc34837c6308af298fe2a6823c8a18835d888698d96b8fd5cd638aba9686",
+      "src/colonist_rl/supervised_fit.py": "1ecc86fdc17c8e392f124d7da5c2e2565e1d56714a8333360b2385fcbd74b0a2",
+      "src/colonist_rl/trades.py": "37bb813f2fd49c598b1e72147ff13323a6fbfb6b64d8f2ad9f4cc49d7dd736e5",
+      "src/colonist_rl/trading_context.py": "30d538f961fda99e5b2bfe3bd52648e2a342ab0d28709f9da99a5a1ec0610bf3",
+      "src/colonist_rl/training.py": "1d5c27c365b67ebb0c37c359d2a11252e2411be46f2532fd3a55abbdaeadbdf5",
+      "src/colonist_rl/turn_win_search.py": "b99a5e8fbbc98450de52b7d38d65c562f809d85e7c9df02e9a093eba6ce41777",
+      "tools/catan_wave_mixed_study.py": "34dc6a3d88bafe648fbc12b3bb61b7e6960fb83aa0cb930460ae4e927f5a056d",
+      "tools/fast_paired_study.py": "b48430f7a39a06acf6bd86cdb99b81427677ad33c07fb9c4ee29686048db937b",
+      "tools/joint_strategy_match.py": "e9bb5da8e1ebdaad563f0877e9fc102246167d290fdce175788a1209c64e63b6",
+      "tools/joint_strategy_study.py": "3e75d1093e23bb3c9baed43d774c55ad78624768445dc94c4e8d9d91b194e2a6",
+      "tools/multi_plan_cross_study.py": "78040d8a22be3036d665bb1563b5681782f2224a59a395a93655d754fb56c4db",
+      "tools/opening_opponent_pool.py": "c45c0f39bb3930460b57fb675b7593cd81248b43d2ac2758b7c57c6373bfd54e",
+      "tools/opening_robber_stack_study.py": "3fd0052c277e7014edcacf66b39cdbc4421fb06a14f01dac1e9ea67ac6c8b2e2",
+      "tools/race_teacher_study.py": "5018a1219e911eca52d4d71a7407fcfa9b67b585d5d69cf7cc62f0873264f805",
+      "tools/shared_prefix_match.py": "cff727b41b53e1be1b9d3df496724e51ce1ef79f4f2587a3bd5ce3bdf15f8b95",
+      "tools/short_pivot_factorial.py": "385b84fdf681d268cb7f93e307169b1ff627166aa445b487003d7540c49da81a",
+      "tools/turn_win_study.py": "ab49986fdc32114146a757c021c901356835c8d88d8fefd8195e7527859c8788"
+    },
+    "environment_lock": "6f46faa978b8d1bb0ff695f67314a4e1df877270e04da8c28ef13347742d8f49",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    }
+  },
+  "schedule": [
+    {
+      "board": 997781000,
+      "field": "peers",
+      "seat": 0,
+      "chance": 11750122619942819973,
+      "layout": "3a6445166d3d25e2afecd1feb385c330afc1fea5dc0469df766a1afb826515f5"
+    },
+    {
+      "board": 997781001,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 1642076494651929254,
+      "layout": "bb5de6916fd948742977203cf871cd0d086eeb7bb1d0a08258bad70f8e46cd53"
+    },
+    {
+      "board": 997781002,
+      "field": "peers",
+      "seat": 1,
+      "chance": 6515574059525692388,
+      "layout": "4bc42141aac0e6eed737eb3b29a166c3362226757866c561ef2cc13daefa659a"
+    },
+    {
+      "board": 997781003,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 4879665002358474919,
+      "layout": "61e017604aca12a14edeb80788f1c8b21cf08b392db9f886c23aded0687002e3"
+    },
+    {
+      "board": 997781004,
+      "field": "peers",
+      "seat": 2,
+      "chance": 8909927253790652490,
+      "layout": "c9b251fd9899fa923208af7d20587f05e1c4aee2d7e1241c26e162359d281a4f"
+    },
+    {
+      "board": 997781005,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 2559492129191432193,
+      "layout": "fa8f15377491001feb01d716cb1003a11feda6c26d3c97c5d05f050fcacf5957"
+    },
+    {
+      "board": 997781006,
+      "field": "peers",
+      "seat": 3,
+      "chance": 9522710803525816185,
+      "layout": "c491a168ee2da34c7558256fe5bd09f55764f33e18a5f5ba892eb33355b88642"
+    },
+    {
+      "board": 997781007,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 33668370501026655,
+      "layout": "96cb37e7524673dd19e77a29c05cde055da0a63f74739db2e66bb90a20a26c14"
+    },
+    {
+      "board": 997781008,
+      "field": "peers",
+      "seat": 0,
+      "chance": 17909237680798862651,
+      "layout": "7bd87539f7612f2b45b70df5bb90d286918ed1f05b1e2fa03d482b56552b6b5d"
+    },
+    {
+      "board": 997781009,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 13355593813705256856,
+      "layout": "c4ce7a4524bbdf18dac390bf0ca2e28e860db3ddbcdd41f3f741a344333f5b19"
+    },
+    {
+      "board": 997781010,
+      "field": "peers",
+      "seat": 1,
+      "chance": 9040525809245767947,
+      "layout": "54b38047748ed473b72fa59c78d4080f6151d2f8b1804012d0f0f93dd1c2c33e"
+    },
+    {
+      "board": 997781011,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 13043385645400256853,
+      "layout": "32687026534204471c6df48dd6dc71015c62369d7fd2469ac865c54374d9febe"
+    },
+    {
+      "board": 997781012,
+      "field": "peers",
+      "seat": 2,
+      "chance": 16503725209599157602,
+      "layout": "4ca61468afc56fcf339f012826322f1a3cb61f8f75fefd94575e43c6e6e75242"
+    },
+    {
+      "board": 997781013,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 2519489731440767700,
+      "layout": "aaad8169941f4c4baeaf5000bf5b4dc025a3b7937336aa9f8a415d7d3c5d85d0"
+    },
+    {
+      "board": 997781014,
+      "field": "peers",
+      "seat": 3,
+      "chance": 5746588569786537427,
+      "layout": "b591d74c5f645c6ab0078126d4bff2df4302548400bd7052e9bd10796ba69db3"
+    },
+    {
+      "board": 997781015,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 10872759343306051337,
+      "layout": "2fa910e139974e617a5ad2b79965dbc29ffe4413aac46f152e371ca3f0b6687d"
+    },
+    {
+      "board": 997781016,
+      "field": "peers",
+      "seat": 0,
+      "chance": 4283932350254094672,
+      "layout": "3b260c1ca62a56042528ca9742fe37cd826d7b8db66d6c593d07090ee4b0588d"
+    },
+    {
+      "board": 997781017,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 8523926826762650596,
+      "layout": "db34c43418589d81736c0d7706b8eda6c8bf378eb69c2ddf95f7d00068bffa2c"
+    },
+    {
+      "board": 997781018,
+      "field": "peers",
+      "seat": 1,
+      "chance": 634470845093326092,
+      "layout": "ce264ba381d653067ff953024566f38713a19a3649fb5d86cfb9b26455bbe3d9"
+    },
+    {
+      "board": 997781019,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 8559893824470657614,
+      "layout": "26cc07ed4bc8f58cc16fa9da1cd498a9b1a152d049e9c0d67466d9c26f1e3c3f"
+    },
+    {
+      "board": 997781020,
+      "field": "peers",
+      "seat": 2,
+      "chance": 18026771891104401794,
+      "layout": "7370ef90cdfc6c601388c9ab5472f508ca490dc308bfd24404bbefb0944c3a23"
+    },
+    {
+      "board": 997781021,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 16964242629657412317,
+      "layout": "3a686e3c8ff6c7dff26bb6bf7abcd6f2f40050e4cd193d9df6b6e0d8e2852fcc"
+    },
+    {
+      "board": 997781022,
+      "field": "peers",
+      "seat": 3,
+      "chance": 2302905061179437446,
+      "layout": "ab064a4c2f0ea3bab2cc93b45c3b81858393174b36297815af215583c08341cb"
+    },
+    {
+      "board": 997781023,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 9517359796651044354,
+      "layout": "455de57febe082ef25fcef9f58117bdf250477e589def36de7346e2eb3f884ab"
+    },
+    {
+      "board": 997781024,
+      "field": "peers",
+      "seat": 0,
+      "chance": 10942868040834102720,
+      "layout": "40badf4e0eef28400a921c1fb8f316fc36b91f367fd7d36b90198c4a146f99c6"
+    },
+    {
+      "board": 997781025,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 13690193069235027041,
+      "layout": "0432ba4541e7c9bf740dacdddfd7192382d4ce24f65aa70ab56adeaaa56a9f68"
+    },
+    {
+      "board": 997781026,
+      "field": "peers",
+      "seat": 1,
+      "chance": 10408679360793806605,
+      "layout": "b6c1b5f542225d5ba5895fc2006593353c073c9bb81bab94a23ba3c4b803cf00"
+    },
+    {
+      "board": 997781027,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 4363988328533134640,
+      "layout": "a7b561d29bed5d63c11dd19c9036b21bc3c2da731980675c7aba36818bcb0cb4"
+    },
+    {
+      "board": 997781028,
+      "field": "peers",
+      "seat": 2,
+      "chance": 10264144031724640301,
+      "layout": "790534eea64d28d205afe2ea21a1e4928d98b525c40230933f7b05e238ac1e62"
+    },
+    {
+      "board": 997781029,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 6214599578305498667,
+      "layout": "ef1dd5e12b1893cf8aa0cdaafdfc75ab298ecaf17b6cff372b43af9b5767e378"
+    },
+    {
+      "board": 997781030,
+      "field": "peers",
+      "seat": 3,
+      "chance": 15097224990197380421,
+      "layout": "3acc1846cddc8df465e931722642142e8aac4d2f2560282a886d53ddd1ba93ac"
+    },
+    {
+      "board": 997781031,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 10758295017131776757,
+      "layout": "d13c475c84cb6ecd0f79359e33f46e4571cbc7146c61cd3754dd7fc8cbd01d28"
+    },
+    {
+      "board": 997781032,
+      "field": "peers",
+      "seat": 0,
+      "chance": 17719153241452837361,
+      "layout": "49caf7f1895d678cd60d85595ac55a53d346edc4af37a33a8f26b0b4b598972c"
+    },
+    {
+      "board": 997781033,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 3986065762632959155,
+      "layout": "89903702d759b0167e9b5dea143b200887125093e6d39f28529ccbdac3ba4318"
+    },
+    {
+      "board": 997781034,
+      "field": "peers",
+      "seat": 1,
+      "chance": 9352781898018496575,
+      "layout": "c7258014f03c39f3c55c307d92fd328562f10c6924460bba5cb6ff5a090febeb"
+    },
+    {
+      "board": 997781035,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 1968671845719365417,
+      "layout": "e485a6572bbfc68a1f9907029604e4a9b079109f526485ba8e54f4fa53d86b7b"
+    },
+    {
+      "board": 997781036,
+      "field": "peers",
+      "seat": 2,
+      "chance": 9737830625072675457,
+      "layout": "f1833cf18904279d12e13b3a2a6226e1a62dfce93967337905bc9abb617f8bcc"
+    },
+    {
+      "board": 997781037,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 17330681288883629942,
+      "layout": "1e23812c3d60d2e153db4d68cfad7f5fac59b61ece59bd0530ea7edadb92c31e"
+    },
+    {
+      "board": 997781038,
+      "field": "peers",
+      "seat": 3,
+      "chance": 11354341791501018568,
+      "layout": "fd5034d95bb39c78ceaf5e9e05edad316e2d2607bfe2e5390311ea51053497e4"
+    },
+    {
+      "board": 997781039,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 14382503617285678522,
+      "layout": "227ac96dc95b78d0709716e18491fab9e5f420e0e2015a0b31b1fd9275fc38d6"
+    },
+    {
+      "board": 997781040,
+      "field": "peers",
+      "seat": 0,
+      "chance": 3837098845033113557,
+      "layout": "a0f273fd2b8fd7e12d6a68435a416db1f36ed044e970da2325cab1323e1ec75e"
+    },
+    {
+      "board": 997781041,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 6380638902278160112,
+      "layout": "7a264cb3fe6f5192721a1b172725c94b85930a7f95bbec0902626649e475700a"
+    },
+    {
+      "board": 997781042,
+      "field": "peers",
+      "seat": 1,
+      "chance": 8602620434718354504,
+      "layout": "8278947635d2aaebc452b021353057e8c1271d47025cd44b26916117e58d0bff"
+    },
+    {
+      "board": 997781043,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 13886691620911285538,
+      "layout": "951dcf65640e6eb1741e7ed2111cef0c2098bd122be0a109090f03548993ffe2"
+    },
+    {
+      "board": 997781044,
+      "field": "peers",
+      "seat": 2,
+      "chance": 11575828780328838596,
+      "layout": "cb7f248c7f99ed35ded914a93a7a9a0d974d6f59f9873a0d10675ab9188e72c9"
+    },
+    {
+      "board": 997781045,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 4245907848924000024,
+      "layout": "1c827816254131e771ee949b8d5a835c10406994ec21f54c554fca42739050d9"
+    },
+    {
+      "board": 997781046,
+      "field": "peers",
+      "seat": 3,
+      "chance": 2881433167422145645,
+      "layout": "c278dd130e73be1dfb4344902a76b4e67f3cb3442c6b40fd86ca892200da553b"
+    },
+    {
+      "board": 997781047,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 6749417118892308577,
+      "layout": "6e63a1efa75cf34c6b8c6bf98d3e77bda0a9a57ff3c60d0ff003771e77ed3b4b"
+    },
+    {
+      "board": 997781048,
+      "field": "peers",
+      "seat": 0,
+      "chance": 2325719833612384739,
+      "layout": "12ccc2a49b1f3b0ef748da03d374ad76620664ad238a299680a4e658cc975601"
+    },
+    {
+      "board": 997781049,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 1619689641289470121,
+      "layout": "fab182d4de8d9d3cce99a567b1d45e19273e534a5fb3aeff68b68c71b18343e9"
+    },
+    {
+      "board": 997781050,
+      "field": "peers",
+      "seat": 1,
+      "chance": 11571411543965979025,
+      "layout": "f855ebaa0a4a800d746e52441424415d7a8f3151ca922a2833d736ff77f5c81d"
+    },
+    {
+      "board": 997781051,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 3525319522473921537,
+      "layout": "77459da5b518bed62edd576e23f0a4b22173d75e175802d921c9fbc97055b1d7"
+    },
+    {
+      "board": 997781052,
+      "field": "peers",
+      "seat": 2,
+      "chance": 2187185596237674106,
+      "layout": "c353ef559308182b81e18246f4e35ded5b8f4500fffeec64bb983a9abcebe5ed"
+    },
+    {
+      "board": 997781053,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 6522373701910339425,
+      "layout": "2bd2854c4202d6bab627124f1f4cce3c8456cfe303ac83b9925b07a10e79b612"
+    },
+    {
+      "board": 997781054,
+      "field": "peers",
+      "seat": 3,
+      "chance": 18116000725762907289,
+      "layout": "472d82b3a0c33d1756d24a8bd2302b3a6f5ecabba0c47224f0da6ab484961e33"
+    },
+    {
+      "board": 997781055,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 17167318978271386799,
+      "layout": "64aea1a46e64c752dac2d2e34dc630bdd1887debc969be2052191568fc467c0c"
+    },
+    {
+      "board": 997781056,
+      "field": "peers",
+      "seat": 0,
+      "chance": 13831997265558667617,
+      "layout": "dae87f4feaa09ca2126d7bba72bf470385f3b77ebce897ab026874d7f81974a2"
+    },
+    {
+      "board": 997781057,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 2158324240046469527,
+      "layout": "0075a35374f54052b4acdea735941e74942e82cb44262eac3c8078c9ad44f4cc"
+    },
+    {
+      "board": 997781058,
+      "field": "peers",
+      "seat": 1,
+      "chance": 381496564943775271,
+      "layout": "3a157d3c9df6ebfed3e0adb9f08ff4dbace1f732814b6e9b964405a60b3f45e7"
+    },
+    {
+      "board": 997781059,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 13631125008628654944,
+      "layout": "d68e8cb74c627c2b3481e7b22d9a2da3422738f42ad80f57575af344125b9fca"
+    },
+    {
+      "board": 997781060,
+      "field": "peers",
+      "seat": 2,
+      "chance": 14823402791628100578,
+      "layout": "7c603a2e2f583af9114f1e8c6963672fc72596bf466e492e8a34c2431825b632"
+    },
+    {
+      "board": 997781061,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 166572987865814670,
+      "layout": "3e19438e3b596f8634d747c759f658d01fc04a176ca896636cf9fe427ff396db"
+    },
+    {
+      "board": 997781062,
+      "field": "peers",
+      "seat": 3,
+      "chance": 8280547605426649872,
+      "layout": "c125dc84a9a649abadc3609ab2fc5410f8409365af8438fe4157adf18de7c800"
+    },
+    {
+      "board": 997781063,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 6183124029532739862,
+      "layout": "40b6e0b973d12c0200c2b74eb1187fa49003ab93f74e7198a3204477756830ff"
+    },
+    {
+      "board": 997781064,
+      "field": "peers",
+      "seat": 0,
+      "chance": 5392503730827227007,
+      "layout": "74974aa830d83a05b77f4742d01a667a27c07ab09c0b5433484c3169e783cc06"
+    },
+    {
+      "board": 997781065,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 17374777432236078907,
+      "layout": "b5eeb53555bb094767c2e0006728414dbe33061b0f1a2fc11a83ce065d2d2348"
+    },
+    {
+      "board": 997781066,
+      "field": "peers",
+      "seat": 1,
+      "chance": 237613301305894700,
+      "layout": "ad3fa78a15608d7ff3fafef5cb9961878a05ea63ada04966cae3cea3aee57bca"
+    },
+    {
+      "board": 997781067,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 9172158620246965432,
+      "layout": "d05ef8ff04c0ce87820bbff1fb44a5b20d39e87f2ca00ae824886e748ec9ba03"
+    },
+    {
+      "board": 997781068,
+      "field": "peers",
+      "seat": 2,
+      "chance": 7008449155554071131,
+      "layout": "0f9344ab931b1f3c64ccd693780cedefe689ddda83f275c92edb0f9c4bb11dba"
+    },
+    {
+      "board": 997781069,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 1374917103534127286,
+      "layout": "053387e19bd42991b52dc4c2c82a6a7a7fa17fd6b5e443188d45a2cd32cea78d"
+    },
+    {
+      "board": 997781070,
+      "field": "peers",
+      "seat": 3,
+      "chance": 1140090966983255485,
+      "layout": "a9d21b4357f3f6862e95730d71fbcc8439508b23612634896d2b6fc40da8b30e"
+    },
+    {
+      "board": 997781071,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 3975445710939312372,
+      "layout": "715309eecc197f96ac48d0783b466868e1a79fdae424d2ebeebe872a0c27ca76"
+    },
+    {
+      "board": 997781072,
+      "field": "peers",
+      "seat": 0,
+      "chance": 13513079177083372449,
+      "layout": "b481d31b0a4033e6868e26a82a8188b6b787d4e577cedba197c94d99c21793c1"
+    },
+    {
+      "board": 997781073,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 4964980204493649741,
+      "layout": "a0fa98a2861d09ff366ff51522e1e8063b7ba7443208f37b45b87dbedcd7b362"
+    },
+    {
+      "board": 997781074,
+      "field": "peers",
+      "seat": 1,
+      "chance": 8305928020370342941,
+      "layout": "e7482866c0d05b392eba1697f9e8c010804971d25a926c2530e07385b1943639"
+    },
+    {
+      "board": 997781075,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 3780635712316484221,
+      "layout": "028b4864b74a7c1481a5e7c5689ef148491628a3d5d88dd320c8e6a1a82cb836"
+    },
+    {
+      "board": 997781076,
+      "field": "peers",
+      "seat": 2,
+      "chance": 6613724173292354986,
+      "layout": "fa13ccb4d05f4d984f287384443d8544c9bcbfbc9cf2f381b3fb6a29e57a9b34"
+    },
+    {
+      "board": 997781077,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 10636743590034242833,
+      "layout": "3a11a78900291c4490c09cb7ec562252e5a75c3a7ea2edb3a19b6c078d569f59"
+    },
+    {
+      "board": 997781078,
+      "field": "peers",
+      "seat": 3,
+      "chance": 13963315724415935935,
+      "layout": "01dae512e154c1eeae77b5c555e7f32f744d9c28945e25131abe9ad202a75c10"
+    },
+    {
+      "board": 997781079,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 8459945486349925963,
+      "layout": "cdfd0f77a7aabaa577bea6b9434f7207c74a213dc47a64b6f376c29894ba9999"
+    },
+    {
+      "board": 997781080,
+      "field": "peers",
+      "seat": 0,
+      "chance": 4630805850622569282,
+      "layout": "f96b171860ff7d97f66520e2e58d180e32cefd36c7d63a18831104bbbeadf263"
+    },
+    {
+      "board": 997781081,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 14670916558253547655,
+      "layout": "b7c140b60813626b8985074f28e13e4855be504e7ee71056cd39876bf8459572"
+    },
+    {
+      "board": 997781082,
+      "field": "peers",
+      "seat": 1,
+      "chance": 10044725435834513460,
+      "layout": "da8ff8e62b0532e5686892bf94bc1b40de96c2c3275828bd41a31c0bee405476"
+    },
+    {
+      "board": 997781083,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 2200060110191251793,
+      "layout": "73617525eefade7a920c0f4a96c1c83c6d8b833df560a7fa8e79e5ba7183884e"
+    },
+    {
+      "board": 997781084,
+      "field": "peers",
+      "seat": 2,
+      "chance": 16500948552874963371,
+      "layout": "43cf4b310281736e3e3addbc5b5ccb3b4337658a4e8964976842ae9b20e32b8c"
+    },
+    {
+      "board": 997781085,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 14969467265948104282,
+      "layout": "526a0af61ebeb0bb2adf16e317302f3186ce639af85ae46124772a40f4674e0e"
+    },
+    {
+      "board": 997781086,
+      "field": "peers",
+      "seat": 3,
+      "chance": 12722676545587632647,
+      "layout": "287daeab91867c1c6ad1670a3bdc6a669149bbbf4690128a060b7125a4e41793"
+    },
+    {
+      "board": 997781087,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 2173763396153741319,
+      "layout": "5a5d5b153974908206adf64c4e7d2a8b25ac20b0292eb852dca12913399e9ff2"
+    },
+    {
+      "board": 997781088,
+      "field": "peers",
+      "seat": 0,
+      "chance": 7603697937277661497,
+      "layout": "b96463c7533916472ecf69ea4f8b4dd1ec15c2616feeb12a10642a48246da6f8"
+    },
+    {
+      "board": 997781089,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 13642997733687232879,
+      "layout": "246fd1078e6b1eeb9a2dbd48f88e21e9e9621e1aaf32b0e23e78cbdb93ab3c11"
+    },
+    {
+      "board": 997781090,
+      "field": "peers",
+      "seat": 1,
+      "chance": 13639565258337973095,
+      "layout": "8e7fdb51a8c7cd61961b20df98913091b9f9ad99e35fca4ff49eab8ad0dda3f7"
+    },
+    {
+      "board": 997781091,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 14811898532785652001,
+      "layout": "5fab07786fd7378f0141de0dc9d95f0736dc965b248366afd23279144898dda0"
+    },
+    {
+      "board": 997781092,
+      "field": "peers",
+      "seat": 2,
+      "chance": 1103862014688502057,
+      "layout": "2b4d53947a16387603810313416462bb06902d3c0b9a4487209df2121ed37045"
+    },
+    {
+      "board": 997781093,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 4076020951896311812,
+      "layout": "77c4b29ebbd57a7b0558d59fe30f9d7dbc06d8dc7e38c6674c2cfb227d34dfdf"
+    },
+    {
+      "board": 997781094,
+      "field": "peers",
+      "seat": 3,
+      "chance": 4306091484688200243,
+      "layout": "69d3b974d57fe55ffb098e4fa99742bccd028e15db761298f9fe01f3e0d05673"
+    },
+    {
+      "board": 997781095,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 5940569779874903342,
+      "layout": "9d9c1d7f484cf290fca50de421e14e164e3e8723e5af07592572096663180344"
+    }
+  ],
+  "previous": 2747,
+  "arena": 512
+}

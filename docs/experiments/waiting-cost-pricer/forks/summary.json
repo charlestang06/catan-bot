@@ -1,0 +1,1439 @@
+{
+  "journal_sha256": "0defe1f08113015fa179481cb819971feac87a6fb2ddc0f1042308c7b64070e3",
+  "starts": 96,
+  "groups": {
+    "all": {
+      "boards": 43,
+      "futures": 344,
+      "stock_wins": 128,
+      "card_wins": 130,
+      "acquired_by_two": 242,
+      "discount_cards_saved": 89,
+      "earned_resources": [
+        131,
+        68,
+        42,
+        45,
+        47
+      ],
+      "forecast_resources_per_decision": [
+        0.388164587929344,
+        0.18267344560001283,
+        0.124679461516877,
+        0.17519234487004962,
+        0.1540199352106482
+      ],
+      "realized_resources_per_decision": [
+        0.3808139534883721,
+        0.19767441860465115,
+        0.12209302325581395,
+        0.1308139534883721,
+        0.13662790697674418
+      ],
+      "forecast_recovery_by_two": 0.6807245537137341,
+      "observed_recovery_by_two": 0.7034883720930233,
+      "priced_minus_stock_pp": [
+        -0.29069767441860467,
+        -1.744186046511628,
+        0.872093023255814
+      ],
+      "priced_minus_safety_pp": [
+        -1.1627906976744187,
+        -6.395348837209303,
+        4.069767441860465
+      ],
+      "priced_minus_forced_card_pp": [
+        -0.872093023255814,
+        -6.686046511627906,
+        4.941860465116279
+      ],
+      "forced_card_minus_settle_pp": 0.5813953488372093
+    },
+    "priced_card": {
+      "boards": 2,
+      "futures": 16,
+      "stock_wins": 7,
+      "card_wins": 6,
+      "acquired_by_two": 11,
+      "discount_cards_saved": 0,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "forecast_resources_per_decision": [
+        0.0,
+        0.0,
+        0.0,
+        0.2542613636363636,
+        0.07343749999999999
+      ],
+      "realized_resources_per_decision": [
+        0.0,
+        0.0,
+        0.0,
+        0.0625,
+        0.1875
+      ],
+      "forecast_recovery_by_two": 0.841122159090909,
+      "observed_recovery_by_two": 0.6875,
+      "priced_minus_stock_pp": [
+        -6.25,
+        -25.0,
+        12.5
+      ],
+      "priced_minus_safety_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "priced_minus_forced_card_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forced_card_minus_settle_pp": -6.25
+    },
+    "kept_settlement": {
+      "boards": 41,
+      "futures": 328,
+      "stock_wins": 121,
+      "card_wins": 124,
+      "acquired_by_two": 231,
+      "discount_cards_saved": 89,
+      "earned_resources": [
+        131,
+        68,
+        42,
+        44,
+        44
+      ],
+      "forecast_resources_per_decision": [
+        0.4070994458771169,
+        0.1915843453853793,
+        0.1307613864689198,
+        0.17133531956437575,
+        0.1579507857087286
+      ],
+      "realized_resources_per_decision": [
+        0.39939024390243905,
+        0.2073170731707317,
+        0.12804878048780488,
+        0.13414634146341464,
+        0.13414634146341464
+      ],
+      "forecast_recovery_by_two": 0.6729002802807013,
+      "observed_recovery_by_two": 0.7042682926829268,
+      "priced_minus_stock_pp": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "priced_minus_safety_pp": [
+        -1.2195121951219512,
+        -6.707317073170732,
+        3.9634146341463414
+      ],
+      "priced_minus_forced_card_pp": [
+        -0.9146341463414633,
+        -7.01219512195122,
+        5.182926829268292
+      ],
+      "forced_card_minus_settle_pp": 0.9146341463414634
+    }
+  },
+  "positions": [
+    {
+      "board": 997781000,
+      "seat": 0,
+      "turn": 38,
+      "site": 28,
+      "field": "peers",
+      "priced": true,
+      "choose_card": true,
+      "safety_card": true,
+      "stock_wins": 7,
+      "card_wins": 5,
+      "acquired_by_two": 8,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.5085227272727272,
+        0.0
+      ],
+      "forecast_recovery": 0.9744318181818182,
+      "price_margin": 0.16761363636363646
+    },
+    {
+      "board": 997781004,
+      "seat": 2,
+      "turn": 52,
+      "site": 39,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 6,
+      "card_wins": 3,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        0,
+        3,
+        5,
+        0,
+        0
+      ],
+      "discount_cards_saved": 8,
+      "forecast_resources": [
+        0.0,
+        0.15029761904761904,
+        0.48809523809523814,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.9747023809523809,
+      "price_margin": -0.3829365079365079
+    },
+    {
+      "board": 997781005,
+      "seat": 2,
+      "turn": 52,
+      "site": 28,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 1,
+      "card_wins": 0,
+      "acquired_by_two": 5,
+      "earned_resources": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 2,
+      "forecast_resources": [
+        0.0,
+        0.8177083333333333,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.42187499999999994,
+      "price_margin": -0.6533564814814814
+    },
+    {
+      "board": 997781006,
+      "seat": 3,
+      "turn": 25,
+      "site": 32,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 5,
+      "card_wins": 4,
+      "acquired_by_two": 3,
+      "earned_resources": [
+        9,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 2,
+      "forecast_resources": [
+        1.4415760869565217,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.6195652173913043,
+      "price_margin": -0.6557971014492754
+    },
+    {
+      "board": 997781007,
+      "seat": 3,
+      "turn": 21,
+      "site": 38,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 0,
+      "card_wins": 0,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.7343750000000001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.6761363636363636,
+      "price_margin": -0.518939393939394
+    },
+    {
+      "board": 997781014,
+      "seat": 3,
+      "turn": 69,
+      "site": 47,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 2,
+      "card_wins": 3,
+      "acquired_by_two": 3,
+      "earned_resources": [
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      "discount_cards_saved": 6,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.8470394736842104,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.6726973684210525,
+      "price_margin": -0.5745614035087719
+    },
+    {
+      "board": 997781016,
+      "seat": 0,
+      "turn": 18,
+      "site": 26,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 1,
+      "card_wins": 1,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 1,
+      "forecast_resources": [
+        0.9037500000000002,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.6062500000000002,
+      "price_margin": -0.5304166666666666
+    },
+    {
+      "board": 997781017,
+      "seat": 0,
+      "turn": 34,
+      "site": 44,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 5,
+      "card_wins": 5,
+      "acquired_by_two": 8,
+      "earned_resources": [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.40773809523809523,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.6711309523809523,
+      "price_margin": -0.476686507936508
+    },
+    {
+      "board": 997781019,
+      "seat": 1,
+      "turn": 19,
+      "site": 5,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 3,
+      "card_wins": 2,
+      "acquired_by_two": 5,
+      "earned_resources": [
+        10,
+        0,
+        0,
+        0,
+        6
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.9562500000000002,
+        0.0,
+        0.0,
+        0.0,
+        0.6062500000000001
+      ],
+      "forecast_recovery": 0.42250000000000004,
+      "price_margin": -0.5033333333333334
+    },
+    {
+      "board": 997781020,
+      "seat": 2,
+      "turn": 36,
+      "site": 37,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 0,
+      "card_wins": 0,
+      "acquired_by_two": 4,
+      "earned_resources": [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.7447916666666665,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.8177083333333333,
+      "price_margin": -0.45789930555555547
+    },
+    {
+      "board": 997781021,
+      "seat": 2,
+      "turn": 40,
+      "site": 46,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 2,
+      "card_wins": 7,
+      "acquired_by_two": 8,
+      "earned_resources": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.9241071428571428,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.9196428571428572,
+      "price_margin": -0.3715277777777779
+    },
+    {
+      "board": 997781023,
+      "seat": 3,
+      "turn": 29,
+      "site": 48,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 0,
+      "card_wins": 1,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 2,
+      "forecast_resources": [
+        0.0,
+        0.24999999999999997,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.9728260869565216,
+      "price_margin": -0.40081521739130443
+    },
+    {
+      "board": 997781024,
+      "seat": 0,
+      "turn": 30,
+      "site": 43,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 3,
+      "card_wins": 2,
+      "acquired_by_two": 5,
+      "earned_resources": [
+        5,
+        0,
+        0,
+        7,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.48958333333333337,
+        0.0,
+        0.0,
+        0.9270833333333333,
+        0.0
+      ],
+      "forecast_recovery": 0.40104166666666663,
+      "price_margin": -0.619212962962963
+    },
+    {
+      "board": 997781026,
+      "seat": 1,
+      "turn": 15,
+      "site": 52,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 4,
+      "card_wins": 6,
+      "acquired_by_two": 1,
+      "earned_resources": [
+        0,
+        4,
+        1,
+        0,
+        0
+      ],
+      "discount_cards_saved": 28,
+      "forecast_resources": [
+        0.0,
+        0.6775,
+        0.19875000000000004,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 1.0,
+      "price_margin": -0.9241666666666666
+    },
+    {
+      "board": 997781027,
+      "seat": 1,
+      "turn": 27,
+      "site": 23,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 8,
+      "card_wins": 6,
+      "acquired_by_two": 3,
+      "earned_resources": [
+        10,
+        0,
+        0,
+        9,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.77875,
+        0.0,
+        0.0,
+        1.165,
+        0.0
+      ],
+      "forecast_recovery": 0.685,
+      "price_margin": -0.7975
+    },
+    {
+      "board": 997781028,
+      "seat": 2,
+      "turn": 20,
+      "site": 1,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 3,
+      "card_wins": 4,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        11,
+        0,
+        0,
+        4,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        1.1793478260869565,
+        0.0,
+        0.0,
+        0.561141304347826,
+        0.0
+      ],
+      "forecast_recovery": 0.7432065217391304,
+      "price_margin": -0.5489130434782609
+    },
+    {
+      "board": 997781030,
+      "seat": 3,
+      "turn": 61,
+      "site": 2,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 0,
+      "card_wins": 0,
+      "acquired_by_two": 4,
+      "earned_resources": [
+        0,
+        12,
+        0,
+        3,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.7986111111111112,
+        0.0,
+        0.5868055555555555,
+        0.0
+      ],
+      "forecast_recovery": 0.4236111111111111,
+      "price_margin": 0.016782407407407218
+    },
+    {
+      "board": 997781035,
+      "seat": 1,
+      "turn": 31,
+      "site": 26,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 8,
+      "card_wins": 5,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        0,
+        5,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.7255434782608696,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.7554347826086956,
+      "price_margin": -0.4094202898550724
+    },
+    {
+      "board": 997781036,
+      "seat": 2,
+      "turn": 24,
+      "site": 52,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 0,
+      "card_wins": 0,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        0,
+        7,
+        1,
+        0,
+        0
+      ],
+      "discount_cards_saved": 2,
+      "forecast_resources": [
+        0.0,
+        0.8333333333333335,
+        0.14583333333333334,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.9739583333333335,
+      "price_margin": -0.42447916666666674
+    },
+    {
+      "board": 997781040,
+      "seat": 0,
+      "turn": 38,
+      "site": 43,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 0,
+      "card_wins": 0,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        8,
+        0,
+        1,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.93125,
+        0.0,
+        0.48125,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.325,
+      "price_margin": -0.6489583333333335
+    },
+    {
+      "board": 997781041,
+      "seat": 0,
+      "turn": 46,
+      "site": 26,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 3,
+      "card_wins": 4,
+      "acquired_by_two": 8,
+      "earned_resources": [
+        0,
+        6,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.9375,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.834375,
+      "price_margin": -0.3526041666666666
+    },
+    {
+      "board": 997781042,
+      "seat": 1,
+      "turn": 35,
+      "site": 39,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 4,
+      "card_wins": 3,
+      "acquired_by_two": 5,
+      "earned_resources": [
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 18,
+      "forecast_resources": [
+        0.0,
+        0.7440476190476188,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 1.0,
+      "price_margin": -0.38888888888888884
+    },
+    {
+      "board": 997781047,
+      "seat": 3,
+      "turn": 69,
+      "site": 44,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 1,
+      "card_wins": 1,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "discount_cards_saved": 2,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.43303571428571425,
+        0.0
+      ],
+      "forecast_recovery": 0.7217261904761905,
+      "price_margin": -0.4265873015873016
+    },
+    {
+      "board": 997781057,
+      "seat": 0,
+      "turn": 62,
+      "site": 11,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 4,
+      "card_wins": 7,
+      "acquired_by_two": 8,
+      "earned_resources": [
+        0,
+        2,
+        1,
+        3,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.4776785714285714,
+        0.30357142857142855,
+        0.5401785714285714,
+        0.0
+      ],
+      "forecast_recovery": 0.8288690476190476,
+      "price_margin": -0.38442460317460314
+    },
+    {
+      "board": 997781059,
+      "seat": 1,
+      "turn": 39,
+      "site": 32,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 1,
+      "card_wins": 3,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        1.1666666666666667,
+        0.0
+      ],
+      "forecast_recovery": 0.6964285714285714,
+      "price_margin": -0.523809523809524
+    },
+    {
+      "board": 997781063,
+      "seat": 3,
+      "turn": 29,
+      "site": 33,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 1,
+      "card_wins": 2,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.59375,
+        0.0
+      ],
+      "forecast_recovery": 0.48863636363636365,
+      "price_margin": -0.7547348484848486
+    },
+    {
+      "board": 997781065,
+      "seat": 0,
+      "turn": 14,
+      "site": 18,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 7,
+      "card_wins": 5,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        8,
+        0,
+        0,
+        0,
+        5
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        1.3528645833333335,
+        0.0,
+        0.0,
+        0.0,
+        0.98828125
+      ],
+      "forecast_recovery": 0.29427083333333337,
+      "price_margin": -0.8051215277777777
+    },
+    {
+      "board": 997781067,
+      "seat": 1,
+      "turn": 31,
+      "site": 6,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 2,
+      "card_wins": 2,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        4,
+        0,
+        0,
+        0,
+        6
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.26339285714285715,
+        0.0,
+        0.0,
+        0.0,
+        1.1994047619047619
+      ],
+      "forecast_recovery": 0.5476190476190477,
+      "price_margin": -0.6026785714285713
+    },
+    {
+      "board": 997781068,
+      "seat": 2,
+      "turn": 32,
+      "site": 40,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 1,
+      "card_wins": 1,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      "discount_cards_saved": 1,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        1.1093750000000002,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.6354166666666666,
+      "price_margin": -0.5607638888888888
+    },
+    {
+      "board": 997781069,
+      "seat": 2,
+      "turn": 32,
+      "site": 29,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 0,
+      "card_wins": 0,
+      "acquired_by_two": 4,
+      "earned_resources": [
+        16,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 8,
+      "forecast_resources": [
+        1.5815217391304346,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.23641304347826086,
+      "price_margin": -0.5679347826086958
+    },
+    {
+      "board": 997781072,
+      "seat": 0,
+      "turn": 14,
+      "site": 17,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 1,
+      "card_wins": 1,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        0,
+        8,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        1.0350000000000001,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.5012500000000001,
+      "price_margin": -0.5795833333333333
+    },
+    {
+      "board": 997781074,
+      "seat": 1,
+      "turn": 47,
+      "site": 50,
+      "field": "peers",
+      "priced": true,
+      "choose_card": true,
+      "safety_card": true,
+      "stock_wins": 0,
+      "card_wins": 1,
+      "acquired_by_two": 3,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.14687499999999998
+      ],
+      "forecast_recovery": 0.7078125,
+      "price_margin": 0.18489583333333326
+    },
+    {
+      "board": 997781075,
+      "seat": 1,
+      "turn": 27,
+      "site": 45,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 7,
+      "card_wins": 8,
+      "acquired_by_two": 4,
+      "earned_resources": [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 1,
+      "forecast_resources": [
+        0.8489583333333333,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.7135416666666666,
+      "price_margin": -0.5538194444444445
+    },
+    {
+      "board": 997781077,
+      "seat": 2,
+      "turn": 24,
+      "site": 24,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 2,
+      "card_wins": 3,
+      "acquired_by_two": 5,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        3,
+        4
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.25625000000000003,
+        1.01625
+      ],
+      "forecast_recovery": 0.6275000000000002,
+      "price_margin": -0.5966666666666667
+    },
+    {
+      "board": 997781078,
+      "seat": 3,
+      "turn": 25,
+      "site": 47,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 1,
+      "card_wins": 2,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        0,
+        5
+      ],
+      "discount_cards_saved": 3,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.6167763157894737
+      ],
+      "forecast_recovery": 0.868421052631579,
+      "price_margin": -0.399671052631579
+    },
+    {
+      "board": 997781079,
+      "seat": 3,
+      "turn": 29,
+      "site": 43,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 6,
+      "card_wins": 5,
+      "acquired_by_two": 3,
+      "earned_resources": [
+        9,
+        0,
+        5,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.8153409090909091,
+        0.0,
+        0.4985795454545454,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.37784090909090906,
+      "price_margin": -0.637784090909091
+    },
+    {
+      "board": 997781080,
+      "seat": 0,
+      "turn": 34,
+      "site": 46,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 5,
+      "card_wins": 5,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        0,
+        0,
+        3,
+        0,
+        1
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.4605978260869565,
+        0.0,
+        0.24999999999999997
+      ],
+      "forecast_recovery": 0.9904891304347826,
+      "price_margin": -0.25543478260869557
+    },
+    {
+      "board": 997781081,
+      "seat": 0,
+      "turn": 30,
+      "site": 26,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 4,
+      "card_wins": 6,
+      "acquired_by_two": 5,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      "discount_cards_saved": 2,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.7948369565217392,
+        0.0
+      ],
+      "forecast_recovery": 0.7418478260869565,
+      "price_margin": -0.6793478260869565
+    },
+    {
+      "board": 997781082,
+      "seat": 1,
+      "turn": 19,
+      "site": 6,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 3,
+      "card_wins": 4,
+      "acquired_by_two": 7,
+      "earned_resources": [
+        6,
+        0,
+        0,
+        0,
+        4
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.49218750000000006,
+        0.0,
+        0.0,
+        0.0,
+        0.6914062500000001
+      ],
+      "forecast_recovery": 0.9453125,
+      "price_margin": -0.4557291666666665
+    },
+    {
+      "board": 997781083,
+      "seat": 1,
+      "turn": 51,
+      "site": 52,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 7,
+      "card_wins": 4,
+      "acquired_by_two": 8,
+      "earned_resources": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.9187500000000001,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.875,
+      "price_margin": -0.3692708333333333
+    },
+    {
+      "board": 997781088,
+      "seat": 0,
+      "turn": 26,
+      "site": 39,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 4,
+      "card_wins": 2,
+      "acquired_by_two": 4,
+      "earned_resources": [
+        5,
+        0,
+        0,
+        0,
+        9
+      ],
+      "discount_cards_saved": 3,
+      "forecast_resources": [
+        0.44886363636363624,
+        0.0,
+        0.0,
+        0.0,
+        0.7926136363636362
+      ],
+      "forecast_recovery": 0.5,
+      "price_margin": -0.6339962121212122
+    },
+    {
+      "board": 997781091,
+      "seat": 1,
+      "turn": 11,
+      "site": 45,
+      "field": "mixed",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": false,
+      "stock_wins": 2,
+      "card_wins": 4,
+      "acquired_by_two": 6,
+      "earned_resources": [
+        0,
+        0,
+        0,
+        0,
+        4
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.31500000000000006
+      ],
+      "forecast_recovery": 0.44625000000000004,
+      "price_margin": -0.5950000000000001
+    },
+    {
+      "board": 997781092,
+      "seat": 2,
+      "turn": 24,
+      "site": 12,
+      "field": "peers",
+      "priced": true,
+      "choose_card": false,
+      "safety_card": true,
+      "stock_wins": 4,
+      "card_wins": 3,
+      "acquired_by_two": 5,
+      "earned_resources": [
+        6,
+        0,
+        12,
+        0,
+        0
+      ],
+      "discount_cards_saved": 0,
+      "forecast_resources": [
+        0.8854166666666667,
+        0.0,
+        0.828125,
+        0.0,
+        0.0
+      ],
+      "forecast_recovery": 0.6354166666666666,
+      "price_margin": -0.5225694444444444
+    }
+  ]
+}

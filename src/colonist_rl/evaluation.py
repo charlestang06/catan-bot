@@ -67,6 +67,7 @@ def evaluate_blocks(
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
+    waiting_cost: bool = False,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -92,6 +93,8 @@ def evaluate_blocks(
     ``planner_trade_timing`` controls when the focal planner may reconsider an offer.
     ``planner_pricing`` can select learned road and development pricing or protected pricing.
     When omitted, the playing preset selects its own prices.
+    With ``waiting_cost=True``, planner outcomes include the first eligible
+    card-versus-settlement price and the action taken.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -114,6 +117,7 @@ def evaluate_blocks(
         bank_settlement=bank_settlement,
         planner_trade_timing=planner_trade_timing,
         planner_pricing=planner_pricing,
+        waiting_cost=waiting_cost,
     )
 
 
@@ -181,6 +185,7 @@ def _evaluate_matches(
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
+    waiting_cost: bool = False,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -207,6 +212,8 @@ def _evaluate_matches(
             "or a supplied graph policy"
         )
     planner_candidate = candidate == "planner"
+    if type(waiting_cost) is not bool or (waiting_cost and not planner_candidate):
+        raise ValueError("waiting_cost must be a boolean and requires the planner when enabled")
     if bank_settlement != "off" and not planner_candidate:
         raise ValueError("bank_settlement requires the planner candidate")
     if planner_candidate and policy is not None:
@@ -267,7 +274,12 @@ def _evaluate_matches(
         from .planner import PlannerPolicy
 
         learned_trades = None if planner_pricing is None else planner_pricing == "learned"
-        planner = PlannerPolicy(bank_settlement=bank_settlement, learned_trades=learned_trades)
+        planner_options = {
+            "bank_settlement": bank_settlement,
+            "learned_trades": learned_trades,
+            "waiting_cost": waiting_cost,
+        }
+        planner = PlannerPolicy(**planner_options)
         planner_identity = planner.identity
         planner_trade_identity = planner.trade_identity
 
@@ -336,7 +348,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = PlannerPolicy(bank_settlement=bank_settlement, learned_trades=learned_trades)
+                actor = PlannerPolicy(**planner_options)
             else:
                 actor = (
                     (
@@ -458,6 +470,7 @@ def _evaluate_matches(
                 "steps": env.version,
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
+                **({"waiting_cost_decision": actor.waiting_cost_decision} if waiting_cost else {}),
                 **(
                     {
                         "focal_offers": driver.focal_offers,

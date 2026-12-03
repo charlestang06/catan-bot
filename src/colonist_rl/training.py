@@ -1271,6 +1271,7 @@ def evaluate(
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
+    waiting_cost: bool = False,
 ):
     """Legacy game-count evaluation; explicit board seeds select complete blocks.
 
@@ -1306,4 +1307,5 @@ def evaluate(
         bank_settlement=bank_settlement,
         planner_trade_timing=planner_trade_timing,
         planner_pricing=planner_pricing,
+        waiting_cost=waiting_cost,
     )

@@ -33,6 +33,11 @@ def parser():
     export = commands.add_parser("export", help="export a simulator player observation as JSON")
     export.add_argument("--seed", type=int, default=0)
     export.add_argument("--output", type=Path, required=True)
+    quote = commands.add_parser(
+        "price-wait", help="price settling an exact site versus buying a card"
+    )
+    quote.add_argument("--observation", type=Path, required=True, help="player observation JSON")
+    quote.add_argument("--site", type=int, required=True, help="settlement vertex in the legal menu")
     train = commands.add_parser(
         "train", help="train PPO, optionally imitating heuristic moves first"
     )
@@ -94,6 +99,10 @@ def parser():
             choices=("protected", "learned"),
             help="choose trade pricing (default v8 also prices roads and development cards)",
         )
+        command.add_argument(
+            "--waiting-cost", action="store_true",
+            help="price a development card against immediately settling its competing site",
+        )
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)
         if name == "evaluate":
@@ -115,6 +124,8 @@ def main(argv=None):
         command_parser.error("--candidate planner cannot be combined with --checkpoint")
     if getattr(args, "bank_settlement", "off") != "off" and args.candidate != "planner":
         command_parser.error("--bank-settlement requires --candidate planner")
+    if getattr(args, "waiting_cost", False) and args.candidate != "planner":
+        command_parser.error("--waiting-cost requires --candidate planner")
     if getattr(args, "planner_trades", False) and (
         args.candidate != "planner"
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
@@ -140,6 +151,41 @@ def main(argv=None):
             wall_seconds=args.wall_seconds,
         )
         print(json.dumps(result, indent=2, allow_nan=False))
+        return 0
+    if args.command == "price-wait":
+        from dataclasses import asdict
+
+        from .adapters.observation_io import view_from_dict
+        from .planner.waiting_cost import price_waiting_cost
+
+        try:
+            record = json.loads(args.observation.read_text())
+            if isinstance(record, dict) and "format" not in record:
+                record = record.get("observation", record.get("before", record))
+                if isinstance(record, dict) and "board" in record and "context" in record:
+                    record = {
+                        "format": "colonist-rl.observation", "version": 1, "observation": record,
+                    }
+            view = view_from_dict(record)
+        except (OSError, ValueError) as error:
+            command_parser.error(f"cannot read player observation: {error}")
+        price = price_waiting_cost(view, args.site)
+        if price is None:
+            if not any(
+                a.kind == "BUILD_SETTLEMENT" and a.target == args.site for a in view.legal_actions
+            ):
+                reason = f"Vertex {args.site} is absent from the legal settlement menu."
+            elif not any(a.kind == "BUY_DEVELOPMENT_CARD" for a in view.legal_actions):
+                reason = "The current menu has no legal development card purchase."
+            else:
+                reason = (
+                    "Pricing requires a standard four-player post-roll decision, "
+                    "a funded hand and consistent public supply."
+                )
+            result = {"status": "unavailable", "target": args.site, "reason": reason}
+            print(json.dumps(result, indent=2))
+            return 1
+        print(json.dumps(asdict(price), indent=2, allow_nan=False))
         return 0
     if args.command in ("capture", "export"):
         from .perception import observation_to_dict, read_capture
@@ -280,6 +326,7 @@ def main(argv=None):
         "bank_settlement": args.bank_settlement,
         "planner_trade_timing": args.planner_trade_timing,
         "planner_pricing": args.planner_pricing,
+        "waiting_cost": args.waiting_cost,
         "opponent_lineup": args.opponent_lineup,
         "deadline": time.monotonic() + args.wall_seconds if args.wall_seconds is not None else None,
     }

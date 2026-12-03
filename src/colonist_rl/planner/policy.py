@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from dataclasses import asdict
+
+from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import Action, Observation, TradeOffer
 from .bank_settlement import MODES, BankSettlement
 from .building_ceiling import BuildingPointCeiling, building_point_ceiling
@@ -11,7 +14,7 @@ from .funding import FundingPolicy
 from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly
 from .multi_plan_policy import recipe_placement
-from .public_turn_planner import PublicTurnPlannerPolicy, TurnPlannerConfig
+from .public_turn_planner import PublicTurnPlannerPolicy, TurnPlannerConfig, _context_supported
 from .road_building_finish import find_road_building_finish
 from .road_opening_plan import plan_setup_road
 from .robber_policy import select_robber_move
@@ -60,6 +63,7 @@ class PlannerPolicy:
         bank_settlement: str = "off",
         road_building_finish: bool | None = None,
         learned_trades: bool | None = None,
+        waiting_cost: bool = False,
     ):
         self._unblock_before_roll = unblock_before_roll
         self._selective_robber = selective_robber
@@ -110,6 +114,11 @@ class PlannerPolicy:
         self._learned_trades = learned_trades
         if type(self).trade_identity in (_LEARNED_PRICING, _PROTECTED_PRICING):
             self.trade_identity = _LEARNED_PRICING if learned_trades else _PROTECTED_PRICING
+        self._waiting_cost = waiting_cost
+        self._priced_purchase: tuple[Observation, Action] | None = None
+        self.waiting_cost_decision: dict | None = None
+        if waiting_cost:
+            self.identity += "+waiting-cost"
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = _PlannerEconomy(config, draft_opening=draft_opening)
         if funding:
@@ -117,6 +126,10 @@ class PlannerPolicy:
         self._finisher = TurnWinPolicy(self._economy)
 
     def act(self, view: Observation) -> Action:
+        if self._priced_purchase is not None:
+            previous, selected = self._priced_purchase
+            if previous.context.version == view.context.version and previous == view:
+                return next(action for action in view.legal_actions if action == selected)
         winner = immediate_win_action(view)
         if winner is not None:
             return winner
@@ -135,6 +148,9 @@ class PlannerPolicy:
                 return route[0]
         if self._city_saving is not None:
             action = self._city_saving.choose(view, action)
+        prior_target = (
+            self.destination_plan.target if self._waiting_cost and self.destination_plan else None
+        )
         if self.destination_plan is not None and action is ordinary:
             funded = (
                 isinstance(self._economy, FundingPolicy)
@@ -144,6 +160,13 @@ class PlannerPolicy:
                 action = self._plan_destination(view, action)
         if self._bank_settlement is not None:
             action = self._bank_settlement.choose(view, action)
+        if (
+            self._waiting_cost
+            and self._priced_purchase is None
+            and action.kind == "BUILD_SETTLEMENT"
+            and self._finisher.certified_action is not action
+        ):
+            return self._price_settlement(view, action, prior_target)
         if self._selective_robber and action.kind == "MOVE_ROBBER":
             return select_robber_move(view, action)
         if not self._unblock_before_roll or view.context.has_rolled or action.kind != "ROLL":
@@ -155,6 +178,44 @@ class PlannerPolicy:
             if any(b.owner == view.player_id and b.vertex in vertices for b in view.buildings):
                 return knight
         return action
+
+    def _price_settlement(self, view: Observation, site: Action, prior_target: int | None) -> Action:
+        """Price the first eligible settlement while keeping its ordinary planning state."""
+        ctx = view.context
+        if ctx.kind != "PLAY_TURN" or not _context_supported(view):
+            return site
+        card = next((a for a in view.legal_actions if a.kind == "BUY_DEVELOPMENT_CARD"), None)
+        if card is None or not 2 <= view.own_victory_points <= 6:
+            return site
+        rivals = [p.victory_points for p in view.players if p.player_id != view.player_id]
+        if any(points > 8 for points in rivals):
+            return site
+        recipes = zip(
+            view.hand, PUBLIC_BUILD_COSTS[site.kind], PUBLIC_BUILD_COSTS[card.kind], strict=True
+        )
+        if all(held >= build + buy for held, build, buy in recipes):
+            return site
+
+        from .waiting_cost import price_waiting_cost
+
+        price = price_waiting_cost(view, site.target)
+        selected = card if price is not None and price.buy_card else site
+        self._priced_purchase = view, selected
+        self.waiting_cost_decision = {
+            "version": ctx.version,
+            "turn": ctx.turn_number,
+            "prior_target": prior_target,
+            "stock": {"kind": site.kind, "target": site.target},
+            "selected": {"kind": selected.kind, "target": selected.target},
+            "funded": (
+                isinstance(self._economy, FundingPolicy) and self._economy.committed_action is site
+            ),
+            "hand": list(view.hand),
+            "own_points": view.own_victory_points,
+            "rival_visible_points": rivals,
+            "price": asdict(price) if price is not None else None,
+        }
+        return selected
 
     def _plan_destination(self, view: Observation, action: Action) -> Action:
         tracker = self.destination_plan

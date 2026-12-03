@@ -1,0 +1,245 @@
+{
+  "freeze_sha256": "32c8111a40691a1edc97b61aa6b7705cb3c42f41a941f0870540a36368dfe9b9",
+  "journal_sha256": "d968bdf5c3e75703d85623b5226cdfa9cd18ed5457aec98251b6642166a6d36e",
+  "stage": "screen",
+  "passed": false,
+  "gates": {
+    "gain_at_least_two_points": false,
+    "nonnegative_in_each_field": true,
+    "at_least_safety": true,
+    "six_card_overrides": true
+  },
+  "panels": {
+    "all": {
+      "boards": 128,
+      "wins": {
+        "stock": 49,
+        "safety": 51,
+        "priced": 51
+      },
+      "eligible": 57,
+      "patterns_safety_priced": {
+        "card/settle": 33,
+        "settle/card": 2,
+        "settle/settle": 18,
+        "card/card": 4
+      },
+      "fates": {
+        "safety": {
+          "blocked_adjacent_focal": 3,
+          "exact_focal": 34
+        },
+        "priced": {
+          "exact_focal": 5,
+          "blocked_adjacent_focal": 1
+        }
+      },
+      "exact_within_two_own_turns": {
+        "safety": 29,
+        "priced": 3
+      },
+      "paired": {
+        "priced_minus_stock": {
+          "delta_pp": 1.5625,
+          "ci95_pp": [
+            0.0,
+            3.90625
+          ],
+          "gained": [
+            997783025,
+            997783063
+          ],
+          "lost": []
+        },
+        "priced_minus_safety": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -3.90625,
+            3.90625
+          ],
+          "gained": [
+            997783007,
+            997783014,
+            997783015,
+            997783066
+          ],
+          "lost": [
+            997783016,
+            997783019,
+            997783060,
+            997783069
+          ]
+        },
+        "safety_minus_stock": {
+          "delta_pp": 1.5625,
+          "ci95_pp": [
+            -3.125,
+            6.25
+          ],
+          "gained": [
+            997783016,
+            997783019,
+            997783025,
+            997783060,
+            997783063,
+            997783069
+          ],
+          "lost": [
+            997783007,
+            997783014,
+            997783015,
+            997783066
+          ]
+        }
+      }
+    },
+    "peers": {
+      "boards": 64,
+      "wins": {
+        "stock": 17,
+        "safety": 17,
+        "priced": 17
+      },
+      "eligible": 26,
+      "patterns_safety_priced": {
+        "card/settle": 13,
+        "settle/card": 2,
+        "settle/settle": 10,
+        "card/card": 1
+      },
+      "fates": {
+        "safety": {
+          "blocked_adjacent_focal": 1,
+          "exact_focal": 13
+        },
+        "priced": {
+          "exact_focal": 3
+        }
+      },
+      "exact_within_two_own_turns": {
+        "safety": 10,
+        "priced": 2
+      },
+      "paired": {
+        "priced_minus_stock": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": []
+        },
+        "priced_minus_safety": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.25,
+            6.25
+          ],
+          "gained": [
+            997783014,
+            997783066
+          ],
+          "lost": [
+            997783016,
+            997783060
+          ]
+        },
+        "safety_minus_stock": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.25,
+            6.25
+          ],
+          "gained": [
+            997783016,
+            997783060
+          ],
+          "lost": [
+            997783014,
+            997783066
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "boards": 64,
+      "wins": {
+        "stock": 32,
+        "safety": 34,
+        "priced": 34
+      },
+      "eligible": 31,
+      "patterns_safety_priced": {
+        "card/settle": 20,
+        "settle/settle": 8,
+        "card/card": 3
+      },
+      "fates": {
+        "safety": {
+          "exact_focal": 21,
+          "blocked_adjacent_focal": 2
+        },
+        "priced": {
+          "exact_focal": 2,
+          "blocked_adjacent_focal": 1
+        }
+      },
+      "exact_within_two_own_turns": {
+        "safety": 19,
+        "priced": 1
+      },
+      "paired": {
+        "priced_minus_stock": {
+          "delta_pp": 3.125,
+          "ci95_pp": [
+            0.0,
+            7.8125
+          ],
+          "gained": [
+            997783025,
+            997783063
+          ],
+          "lost": []
+        },
+        "priced_minus_safety": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -6.25,
+            6.25
+          ],
+          "gained": [
+            997783007,
+            997783015
+          ],
+          "lost": [
+            997783019,
+            997783069
+          ]
+        },
+        "safety_minus_stock": {
+          "delta_pp": 3.125,
+          "ci95_pp": [
+            -3.125,
+            10.9375
+          ],
+          "gained": [
+            997783019,
+            997783025,
+            997783063,
+            997783069
+          ],
+          "lost": [
+            997783007,
+            997783015
+          ]
+        }
+      }
+    }
+  },
+  "examples": {
+    "gain": 997783025,
+    "card": 997783008,
+    "settle": 997783000
+  }
+}
