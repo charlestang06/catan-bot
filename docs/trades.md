@@ -116,19 +116,23 @@ even when the replacement offer reuses its ID. This rejects late responses.
 
 ## Priced planner offers
 
-The named planner proposes finish-protected priced trades by default against
-public opponents. Python callers use `PlannerPolicy.propose(view)` on the
-same instance that chooses their ordinary moves.
+In public games, v8 uses a learned proposer for some road and development-card
+purchases. Python callers use `PlannerPolicy.propose(view)` on the same instance
+that chooses their ordinary moves. To use only protected city and settlement prices, choose `--planner-pricing protected` or
+`PlannerPolicy(learned_trades=False)`.
 
 ```sh
 uv run colonist-rl simulate --candidate planner --games 4 --seed 189201001
 ```
 
-The planner asks for one resource and can offer one or two cards for it. The
-exchange must fund an immediate city or connected settlement and score higher
-than keeping the hand or taking the best legal bank trade. The planner uses
-public information to estimate which partner can pay, whether the offer helps
-that partner build, and whether the next roll could let the partner score.
+The planner first prices immediate cities and connected settlements against
+keeping the hand or making a legal bank trade. It considers the partner's public
+ability to pay, build opportunities and possible scoring threats. If this stage
+passes, its STAC-trained scorer can offer one or two cards for a missing resource
+that unlocks a road or a development card. It compares what each side would
+receive, the proposer's production and the partner's estimated holdings. A
+legal bank trade that already funds the purchase takes priority.
+[Full-game comparison and release checks](experiments/v7-trade-promotion/RESULT.md)
 
 Before sending an offer, the planner checks for a proven win this turn,
 including any winning route it has already started. In one replay it held one
@@ -138,9 +142,9 @@ Offering brick and wheat for ore instead funded a city upgrade but left it
 at nine. The planner withholds the player offer when it can certify the win.
 [Replayed position](experiments/finish-protected-pricing/README.md)
 
-The simulator normally gives the planner one proposal opportunity per turn and reports
-`focal_offers` and `focal_offers_accepted`. Runs with standard pricing carry the
-`+protected-pricing-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
+The simulator gives the planner one proposal opportunity per turn and reports
+`focal_offers` and `focal_offers_accepted`. Default v8 runs carry the
+`+protected-pricing+conditional-logit-road-dev-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
 focal offers, or pass `planner_trades=False` to the evaluation API. Heuristic
 opponents can still propose trades. Native evaluation and explicit
 `no_offers=True` protocols suppress all domestic offers.
@@ -154,14 +158,11 @@ move. Each rule allows at most one additional lookup per turn. The ordinary
 price and same-turn win checks run at each lookup. Python evaluations take the
 same values in `planner_trade_timing`. [Tournament examples and paired games](experiments/v7-improvements/README.md)
 
-Use `--planner-pricing learned` or `planner_pricing="learned"` to try a scorer
-fitted to recorded human trade choices. When the usual point-building price
-has no offer, the scorer can propose an exchange that funds a road or
-development card. It evaluates resource scarcity and which partner can pay.
-Both kinds of offer pass the v8 same-turn win check.
-[Pricing evidence and v8 compatibility](experiments/v7-improvements/pricing/README.md)
+Python evaluations accept `planner_pricing="learned"` or `planner_pricing="protected"`.
+V8 checks both kinds of offer against same-turn wins using Road Building.
+[Fresh v8 comparison](experiments/v8-pricing-at-scale/README.md)
 
-Against the hybrid pool, the default won 170/384 games versus 131/384 with
+Against the earlier hybrid pool, protected pricing won 170/384 games versus 131/384 with
 outgoing offers disabled. The paired gain was 10.16 percentage points
 (95% whole-board interval +4.69 to +15.63). The earlier one-for-one proposer
 won 175/384 on the same boards. [Default decision and evidence](experiments/hybrid-pricing-default/RESULT.md)

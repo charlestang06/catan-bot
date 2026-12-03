@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "PROTOCOL.md": "feb6226099bb6d4de922679b5d1877e16df871fca8313f62e8608065f45bb34e",
+    "games/boards.json": "fb1fdf715f6faba13f8aa9b2aeb5f75372b66d222a4b0221079104eae2688f0a",
+    "games/controls-lock.json": "81e63baf670d6fe5b4ab58ab5bea79309158650666f228bed4cdea016c213833",
+    "games/candidate-lock.json": "5713fd4dd8b0250365b3c2cdb1eb3896217d2b617ac3fa0a1c4728a7f6656044",
+    "games/confirmation/cases.jsonl.gz": "047fd5a0247d2c0070da245dee9ce92e2f9a6fd973b61ee9f71af0a2097462ef",
+    "analysis/confirmation.json": "86f060fb6bdc4808951d6a36a95bb3fbd6f5d5a16b251818dc701848dfd1c426",
+    "analysis/confirmation-verification.json": "c4e8cff240060a8959c56703422dc5bbacd29782346aad9155297155b96b135d"
+  },
+  "conditions": {
+    "learned_minus_default": {
+      "observed_gain_at_least_floor": true,
+      "simultaneous_lower_endpoint_positive": true,
+      "both_hard_lineups_positive": true
+    },
+    "candidate_minus_default": {
+      "observed_gain_at_least_floor": true,
+      "simultaneous_lower_endpoint_positive": true,
+      "both_hard_lineups_positive": true
+    },
+    "candidate_minus_learned": {
+      "observed_gain_at_least_floor": false,
+      "simultaneous_lower_endpoint_positive": false
+    }
+  },
+  "provisional_policy": "learned",
+  "deployment_check_required": true
+}

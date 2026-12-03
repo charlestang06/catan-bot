@@ -47,7 +47,9 @@ def _view():
 
 def test_proposer_asks_for_third_ore_without_feeding_the_leaders_settlement():
     view = _view()
-    offer = GoalTradePlannerPolicy().propose(view)
+    policy = GoalTradePlannerPolicy()
+    assert policy.trade_identity == "goal-directed-one-for-one-v1"
+    offer = policy.propose(view)
 
     assert offer is not None
     assert (offer.recipient, offer.give, offer.receive) == (1, WOOD, ORE)
@@ -148,7 +150,10 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
     assert 0 < result["focal_offers_accepted"] <= result["focal_offers"]
     assert len(offers) == result["focal_offers"]
     assert offers == proposals
-    assert result["candidate_identity"] == "public-planner-v8+protected-pricing-v1"
+    assert (
+        result["candidate_identity"]
+        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1"
+    )
 
 
 def test_proposer_declines_when_the_trade_funds_a_winning_city_and_settlement():

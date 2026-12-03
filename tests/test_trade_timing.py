@@ -78,6 +78,7 @@ def test_timing_requires_a_focal_proposer_and_is_recorded_on_evaluations():
         candidate="planner",
         max_game_steps=24,
         planner_trade_timing="after-abstention",
+        planner_pricing="protected",
     )
     assert metrics["candidate_identity"].endswith("+protected-pricing-v1+after-abstention")
 

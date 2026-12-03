@@ -92,8 +92,7 @@ def parser():
         command.add_argument(
             "--planner-pricing",
             choices=("protected", "learned"),
-            default="protected",
-            help="enable the learned fallback to price roads and development purchases",
+            help="choose trade pricing (default v8 also prices roads and development cards)",
         )
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)
@@ -123,7 +122,7 @@ def main(argv=None):
         command_parser.error("--planner-trades requires --candidate planner and public opponents")
     if (
         getattr(args, "planner_trade_timing", "single") != "single"
-        or getattr(args, "planner_pricing", "protected") == "learned"
+        or getattr(args, "planner_pricing", None) == "learned"
     ) and (
         args.candidate != "planner"
         or args.planner_trades is False

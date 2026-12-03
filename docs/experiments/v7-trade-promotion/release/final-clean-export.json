@@ -1,0 +1,62 @@
+{
+  "revision": "ac59756ea036f64e92c491ae893da4b77fb91305",
+  "phase": "final",
+  "archive_only": true,
+  "original_checkout_source_denied": true,
+  "command_count": 9,
+  "byte_identical_outputs": 8,
+  "checks": [
+    {
+      "command": ".venv/bin/python -c import colonist_rl,sitecustomize; from pathlib import Path; assert Path(colonist_rl.__file__).resolve() == Path('runs/v7-trade-promotion/native/src/colonist_rl/__init__.py')",
+      "byte_identical_outputs": {}
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/adoption/independent.py",
+      "byte_identical_outputs": {
+        "adoption/independent-verification.json": "86e8b18ccbf71e732460cb405856c1c9a4f364e0883b4c880d87cebab0fff13c"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/adoption/run.py verify learned",
+      "byte_identical_outputs": {
+        "adoption/summary.json": "37db4e3f62b04ba2989b29d5b4dd15c0987460946950f2932e650b917af7a852"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/final_verdict.py",
+      "byte_identical_outputs": {
+        "final-verdict.json": "914783c716b40446eb15647bf3c5f0a1430c354a0bf4cebfa232d6dc5b91eaad"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner-evaluation/analysis.py confirmation",
+      "byte_identical_outputs": {
+        "partner-evaluation/confirmation/summary.json": "19a83bdf4f31d6f1db87ecca247bb9cfc8924a6a4ce46b3ebfa63b8e2fc525e6"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner-evaluation/analysis.py pilot",
+      "byte_identical_outputs": {
+        "partner-evaluation/pilot/summary.json": "74a81f0de7b92bed59309d2d692b2c16ff24e0fc41e10a678711c24f936a98c1"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner-evaluation/analysis.py smoke",
+      "byte_identical_outputs": {
+        "partner-evaluation/smoke/summary.json": "8f95d5089b3f6ca26679b858db871bde8460ef8b866c7dbd150bcc814fc05bb7"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner-evaluation/inspect_recipient.py confirmation",
+      "byte_identical_outputs": {
+        "partner-evaluation/confirmation/first-reroute.json": "e52616fd646906c6b9129061b7901bc799ea0abfe1ffa7311973e2184e741dfc"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner-evaluation/inspect_recipient.py smoke",
+      "byte_identical_outputs": {
+        "partner-evaluation/smoke/first-reroute.json": "90545582b44645ae48a4084efe80eddccaead89c6d52de8587d2e80c83ab3320"
+      }
+    }
+  ]
+}

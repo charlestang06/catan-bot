@@ -22,7 +22,7 @@ using public production, trade rates, competing claims and settlement costs.
 It carries the remaining edge IDs and exact vertex across turns, and reprices
 them against legal alternatives. A blocked site can give way to another
 reachable destination. Use `planner.destination_plan.target` and
-`planner.destination_plan.route` to inspect a live v7 plan. The v6 baseline
+`planner.destination_plan.route` to inspect the planner’s current settlement target and remaining edges. The v6 baseline
 is available as `PlannerPolicy(destination_planning=False)`. The planner checks for an immediate win first, then
 searches for a provable winning sequence near ten points. It revalidates the
 remaining sequence after every action. If the next action would be Roll, the
@@ -45,7 +45,9 @@ uv run colonist-rl simulate --candidate planner --games 4
 ```
 
 The simulator uses corrected road topology for this candidate and enables
-finish-protected priced offers by default in public games that allow trading.
+guarded learned trade pricing in public games that allow trading.
+Use `PlannerPolicy(learned_trades=False)` for protected v8 prices or
+`PlannerPolicy(road_building_finish=False, learned_trades=False)` to replay v7 with its original protected prices.
 Use `--no-planner-trades` to suppress the planner's outgoing offers. [Planner trading](trades.md#priced-planner-offers)
 
 When driving the simulator from Python, use `colonist_rl.simulator.corrected_game()`. To

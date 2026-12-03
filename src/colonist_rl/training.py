@@ -1270,7 +1270,7 @@ def evaluate(
     planner_trades: bool | None = None,
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
-    planner_pricing: str = "protected",
+    planner_pricing: str | None = None,
 ):
     """Legacy game-count evaluation; explicit board seeds select complete blocks.
 

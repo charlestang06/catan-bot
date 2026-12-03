@@ -66,7 +66,7 @@ def evaluate_blocks(
     planner_trades: bool | None = None,
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
-    planner_pricing: str = "protected",
+    planner_pricing: str | None = None,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -90,7 +90,8 @@ def evaluate_blocks(
     finish-protected priced offers in public games that allow trading. Pass
     ``planner_trades=False`` to disable only its outgoing offers.
     ``planner_trade_timing`` controls when the focal planner may reconsider an offer.
-    ``planner_pricing="learned"`` also prices trades for a road or a development card.
+    ``planner_pricing`` can select learned road and development pricing or protected pricing.
+    When omitted, the playing preset selects its own prices.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -179,7 +180,7 @@ def _evaluate_matches(
     planner_trades: bool | None = None,
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
-    planner_pricing: str = "protected",
+    planner_pricing: str | None = None,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -249,7 +250,7 @@ def _evaluate_matches(
         raise ValueError(f"unknown planner trade timing {planner_trade_timing!r}")
     if planner_trade_timing != "single" and not planner_trades:
         raise ValueError("a second trade window requires enabled focal planner offers")
-    if planner_pricing not in ("protected", "learned"):
+    if planner_pricing not in (None, "protected", "learned"):
         raise ValueError(f"unknown planner pricing {planner_pricing!r}")
     if planner_pricing == "learned" and not planner_trades:
         raise ValueError("learned pricing requires enabled focal planner offers")
@@ -265,12 +266,10 @@ def _evaluate_matches(
     if planner_candidate:
         from .planner import PlannerPolicy
 
-        planner_type = PlannerPolicy
-        if planner_pricing == "learned":
-            from .planner.learned_trade import LearnedTradePlanner
-
-            planner_type = LearnedTradePlanner
-        planner_identity = planner_type(bank_settlement=bank_settlement).identity
+        learned_trades = None if planner_pricing is None else planner_pricing == "learned"
+        planner = PlannerPolicy(bank_settlement=bank_settlement, learned_trades=learned_trades)
+        planner_identity = planner.identity
+        planner_trade_identity = planner.trade_identity
 
         corrected_topology = True
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
@@ -337,7 +336,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = planner_type(bank_settlement=bank_settlement)
+                actor = PlannerPolicy(bank_settlement=bank_settlement, learned_trades=learned_trades)
             else:
                 actor = (
                     (
@@ -558,7 +557,7 @@ def _evaluate_matches(
         **(
             {
                 "candidate_identity": planner_identity
-                + (f"+{planner_type.trade_identity}" if planner_trades else "")
+                + (f"+{planner_trade_identity}" if planner_trades else "")
                 + (f"+{planner_trade_timing}" if planner_trade_timing != "single" else "")
             }
             if planner_candidate

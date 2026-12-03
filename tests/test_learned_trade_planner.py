@@ -1,4 +1,4 @@
-"""The optional installed proposer must preserve the planner's finish and ordinary price rules."""
+"""Check the default learned proposer, its guard, and the protected-pricing fallback."""
 
 import gzip
 import json
@@ -23,11 +23,17 @@ def test_learned_proposer_can_fund_a_road_from_a_real_league_hand():
             row for row in map(json.loads, stream) if row["id"] == "s2-league5-game1:ordinary:25"
         )
     view = view_from_dict(row["observation"])
-    assert PlannerPolicy().propose(view) is None
-    v8 = LearnedTradePlanner()
+    protected = PlannerPolicy(learned_trades=False)
+    assert protected.propose(view) is None
+    assert protected.trade_identity == "protected-pricing-v1"
+    assert PlannerPolicy(destination_planning=False).propose(view) is None
+    assert PlannerPolicy(bank_settlement="selective").propose(view) is None
+    v8 = PlannerPolicy()
     assert v8.identity == "public-planner-v8"
     offer = v8.propose(view)
-    assert offer == LearnedTradePlanner(road_building_finish=False).propose(view)
+    assert offer == PlannerPolicy(road_building_finish=False).propose(view)
+    assert offer == LearnedTradePlanner().propose(view)
+    assert offer == LearnedTradePlanner(destination_planning=False).propose(view)
     assert (offer.recipient, offer.give, offer.receive) == (1, (0, 0, 1, 0, 0), (0, 1, 0, 0, 0))
     assert validate_trade_offer(offer, view, view.context)
 
@@ -36,7 +42,7 @@ def test_learned_proposer_can_fund_a_road_from_a_real_league_hand():
 def test_learned_proposer_keeps_a_proven_finish_and_an_incumbent_offer(case):
     path = ROOT / "docs/experiments/finish-protected-pricing" / f"{case}-root.json"
     view = view_from_dict(json.loads(path.read_bytes()))
-    incumbent, learned = PlannerPolicy(), LearnedTradePlanner()
+    incumbent, learned = PlannerPolicy(learned_trades=False), PlannerPolicy()
     protected = incumbent.propose(view)
     assert (protected is None) == (case == "winning")
     assert learned.propose(view) == protected

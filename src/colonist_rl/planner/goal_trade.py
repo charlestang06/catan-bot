@@ -160,6 +160,8 @@ def propose_goal_trade(view: Observation) -> TradeOffer | None:
 class GoalTradePlannerPolicy(PlannerPolicy):
     """Full-game planner with goal-directed player-to-player proposals."""
 
+    trade_identity = "goal-directed-one-for-one-v1"
+
     def propose(self, view: Observation) -> TradeOffer | None:
         if immediate_win_action(view) is not None:
             return None

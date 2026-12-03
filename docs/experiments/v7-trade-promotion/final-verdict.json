@@ -1,0 +1,29 @@
+{
+  "selected_price_policy": "learned",
+  "primary": {
+    "learned_minus_default": {
+      "observed_gain_at_least_floor": true,
+      "simultaneous_lower_endpoint_positive": true,
+      "both_hard_lineups_positive": true
+    },
+    "candidate_minus_default": {
+      "observed_gain_at_least_floor": true,
+      "simultaneous_lower_endpoint_positive": true,
+      "both_hard_lineups_positive": true
+    },
+    "candidate_minus_learned": {
+      "observed_gain_at_least_floor": false,
+      "simultaneous_lower_endpoint_positive": false
+    }
+  },
+  "provisional_primary": "learned",
+  "primary_deployment_gate": true,
+  "recipient_reference": "learned",
+  "recipient_confirmation": {
+    "four_points_above_protected": true,
+    "two_points_above_reference": false,
+    "simultaneous_lower_endpoints_positive": false,
+    "improves_on_protected_in_both_lineups": true
+  },
+  "recipient_deployment_gate": null
+}

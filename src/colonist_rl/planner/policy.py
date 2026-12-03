@@ -17,6 +17,9 @@ from .road_opening_plan import plan_setup_road
 from .robber_policy import select_robber_move
 from .turn_win_search import TurnWinPolicy
 
+_PROTECTED_PRICING = "protected-pricing-v1"
+_LEARNED_PRICING = "protected-pricing+conditional-logit-road-dev-v1"
+
 
 class _PlannerEconomy:
     def __init__(self, config: TurnPlannerConfig | None, *, draft_opening: bool):
@@ -42,7 +45,8 @@ class PlannerPolicy:
     """
 
     identity = "public-planner-v8"
-    trade_identity = "protected-pricing-v1"
+    trade_identity = _LEARNED_PRICING
+    _learned_on_older_presets = False
 
     def __init__(
         self,
@@ -55,6 +59,7 @@ class PlannerPolicy:
         destination_planning: bool | None = None,
         bank_settlement: str = "off",
         road_building_finish: bool | None = None,
+        learned_trades: bool | None = None,
     ):
         self._unblock_before_roll = unblock_before_roll
         self._selective_robber = selective_robber
@@ -97,6 +102,14 @@ class PlannerPolicy:
                 if self.identity == "public-planner-v7"
                 else self.identity + "+road-building-finish"
             )
+        if learned_trades is None:
+            learned_trades = (
+                self.identity in ("public-planner-v7", "public-planner-v8")
+                or self._learned_on_older_presets
+            )
+        self._learned_trades = learned_trades
+        if type(self).trade_identity in (_LEARNED_PRICING, _PROTECTED_PRICING):
+            self.trade_identity = _LEARNED_PRICING if learned_trades else _PROTECTED_PRICING
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = _PlannerEconomy(config, draft_opening=draft_opening)
         if funding:
@@ -168,9 +181,14 @@ class PlannerPolicy:
 
     def propose(self, view: Observation) -> TradeOffer | None:
         """Price a domestic offer while preserving a certified same-turn win."""
-        from .priced_trade import protected_priced_trade_decision
+        if self._learned_trades:
+            from .learned_trade import propose_learned_trade
 
-        offer = protected_priced_trade_decision(view, finisher=self._finisher).offer
+            offer = propose_learned_trade(view, self._finisher)
+        else:
+            from .priced_trade import protected_priced_trade_decision
+
+            offer = protected_priced_trade_decision(view, finisher=self._finisher).offer
         if offer is not None and self._road_building_finish and find_road_building_finish(view):
             return None
         return offer

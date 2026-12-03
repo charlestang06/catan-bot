@@ -1,4 +1,4 @@
-"""Opt-in planner with the STAC-trained resource and recipient score for extra offers."""
+"""STAC-trained resource and recipient scoring for guarded road and development offers."""
 
 import numpy as np
 
@@ -21,8 +21,7 @@ from .goal_trade import (
 from .immediate_turn_win import immediate_win_action
 from .policy import PlannerPolicy
 from .priced_trade import _prices, protected_priced_trade_decision
-from .road_building_finish import find_road_building_finish
-from .turn_win_search import search_turn_win
+from .turn_win_search import TurnWinPolicy, search_turn_win
 
 # Frozen conditional-logit coefficients, in the feature order assembled below.
 # The training split and feature names are in trade-scorer-replay/learned-choice.json.
@@ -195,26 +194,24 @@ def _ranked_fallback(view):
     return None
 
 
+def propose_learned_trade(view: Observation, finisher: TurnWinPolicy) -> TradeOffer | None:
+    """Keep protected offers and finishes, then rank trades for a road or development card."""
+    incumbent = protected_priced_trade_decision(view, finisher=finisher)
+    if incumbent.offer is not None or incumbent.blocked_offer is not None:
+        return incumbent.offer
+    offer = _ranked_fallback(view)
+    if offer is None:
+        return None
+    if (
+        immediate_win_action(view) is not None
+        or finisher.pending_proof(view) is not None
+        or search_turn_win(view).proof is not None
+    ):
+        return None
+    return offer
+
+
 class LearnedTradePlanner(PlannerPolicy):
-    """Keep protected prices and rank extra offers that fund roads or development cards."""
+    """Select learned trade pricing explicitly, including with an older ordinary planner."""
 
-    trade_identity = "protected-pricing+conditional-logit-road-dev-v1"
-
-    def propose(self, view: Observation) -> TradeOffer | None:
-        incumbent = protected_priced_trade_decision(view, finisher=self._finisher)
-        if incumbent.blocked_offer is not None:
-            return None
-        offer = incumbent.offer
-        if offer is None:
-            offer = _ranked_fallback(view)
-            if offer is None:
-                return None
-            if (
-                immediate_win_action(view) is not None
-                or self._finisher.pending_proof(view) is not None
-                or search_turn_win(view).proof is not None
-            ):
-                return None
-        if self._road_building_finish and find_road_building_finish(view):
-            return None
-        return offer
+    _learned_on_older_presets = True

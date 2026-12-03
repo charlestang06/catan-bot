@@ -46,11 +46,11 @@ Use `PlannerPolicy(road_building_finish=False)` to play v7 or
 `PlannerPolicy(draft_opening=False)` selects v4.
 [Matched results and release verification](docs/experiments/funding-default/README.md)
 
-The planner can offer one or two cards for a resource that funds a city or
-settlement. It withholds the offer when it can already win that turn.
-To enable learned pricing for offers that fund roads or development cards, run
-`uv run colonist-rl simulate --candidate planner --planner-pricing learned --games 4`.
-[Planner trading](docs/trades.md#priced-planner-offers) · [Performance on 256 fresh boards](docs/experiments/v8-pricing-at-scale/README.md)
+V8 first prices trades that complete cities or settlements. If it passes, its learned
+scorer can price a road or development purchase and choose whom to ask.
+It keeps its hand when it can prove a win this turn. Use `--planner-pricing protected`
+to restrict offers to the earlier city and settlement rule.
+[Planner trading](docs/trades.md#priced-planner-offers) · [V7 full-game results](docs/experiments/v7-trade-promotion/RESULT.md) · [V8 performance on 256 fresh boards](docs/experiments/v8-pricing-at-scale/README.md)
 
 The `train` CLI is available experimental PPO infrastructure; sustained PPO is
 deferred in the research roadmap. It uses a small graph encoder and GRU with

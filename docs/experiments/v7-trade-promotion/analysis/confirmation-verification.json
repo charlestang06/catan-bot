@@ -1,0 +1,84 @@
+{
+  "panel": "confirmation",
+  "boards": 384,
+  "games_per_arm": 1536,
+  "terminal_games": 4608,
+  "physical_layouts": 417,
+  "board_manifest_sha256": "fb1fdf715f6faba13f8aa9b2aeb5f75372b66d222a4b0221079104eae2688f0a",
+  "raw_cases_sha256": "047fd5a0247d2c0070da245dee9ce92e2f9a6fd973b61ee9f71af0a2097462ef",
+  "source_locks": {
+    "default": "81e63baf670d6fe5b4ab58ab5bea79309158650666f228bed4cdea016c213833",
+    "learned": "81e63baf670d6fe5b4ab58ab5bea79309158650666f228bed4cdea016c213833",
+    "candidate": "5713fd4dd8b0250365b3c2cdb1eb3896217d2b617ac3fa0a1c4728a7f6656044"
+  },
+  "recovered": {
+    "learned_minus_default": {
+      "wins": [
+        559,
+        449
+      ],
+      "discordant": [
+        266,
+        156
+      ],
+      "win_rate_difference": 0.07161458333333333,
+      "whole_board": {
+        "ci95": [
+          0.044270833333333336,
+          0.09895833333333333
+        ],
+        "bonferroni_ci": [
+          0.038411458333333336,
+          0.10546875
+        ]
+      }
+    },
+    "candidate_minus_learned": {
+      "wins": [
+        554,
+        559
+      ],
+      "discordant": [
+        51,
+        56
+      ],
+      "win_rate_difference": -0.0032552083333333335,
+      "whole_board": {
+        "ci95": [
+          -0.016276041666666668,
+          0.009765625
+        ],
+        "bonferroni_ci": [
+          -0.01953125,
+          0.013020833333333334
+        ]
+      }
+    },
+    "candidate_minus_default": {
+      "wins": [
+        554,
+        449
+      ],
+      "discordant": [
+        261,
+        156
+      ],
+      "win_rate_difference": 0.068359375,
+      "whole_board": {
+        "ci95": [
+          0.041015625,
+          0.095703125
+        ],
+        "bonferroni_ci": [
+          0.03515625,
+          0.10221354166666667
+        ]
+      }
+    }
+  },
+  "statistical_promotion_rule": {
+    "learned": true,
+    "candidate": false,
+    "selection": "learned"
+  }
+}

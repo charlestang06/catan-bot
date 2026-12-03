@@ -16,7 +16,10 @@ def test_cli_runs_named_planner_candidate(command, capsys):
     assert status == 0
     result = json.loads(capsys.readouterr().out)
     assert result["candidate"] == "planner"
-    assert result["candidate_identity"] == "public-planner-v8+protected-pricing-v1"
+    assert (
+        result["candidate_identity"]
+        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1"
+    )
     assert result["action_mode"] == "deterministic_planner"
     assert result["baseline"] == "heuristic"
     assert result["no_offers"] is False
@@ -55,7 +58,8 @@ def test_named_planner_runs_each_seat_with_a_fresh_actor_and_corrected_topology(
     assert len(actor_seats) == 4
 
 
-def test_learned_pricing_cli_uses_the_fallback_in_a_real_game(capsys, monkeypatch):
+@pytest.mark.parametrize("pricing", [None, "learned", "protected"])
+def test_cli_price_selection_controls_real_fallback_offers(capsys, monkeypatch, pricing):
     from colonist_rl.simulator import FourPlayerGame
 
     sent = []
@@ -70,17 +74,19 @@ def test_learned_pricing_cli_uses_the_fallback_in_a_real_game(capsys, monkeypatc
     monkeypatch.setattr(FourPlayerGame, "offer_trade", record)
     status = main(
         [
-            "simulate", "--candidate", "planner", "--planner-pricing", "learned",
+            "simulate", "--candidate", "planner",
+            *(["--planner-pricing", pricing] if pricing else []),
             "--games", "1", "--seed", "981564000",
         ]
     )
     result = json.loads(capsys.readouterr().out)
     assert status == 0 and result["resolved_games"] == 1
-    assert result["candidate_identity"] == (
-        "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1"
+    suffix = "protected-pricing-v1" if pricing == "protected" else (
+        "protected-pricing+conditional-logit-road-dev-v1"
     )
+    assert result["candidate_identity"] == f"public-planner-v8+{suffix}"
     assert len(sent) == result["focal_offers"]
-    assert any(offer.offer_id.startswith("choice-") for offer in sent)
+    assert any(offer.offer_id.startswith("choice-") for offer in sent) == (pricing != "protected")
 
 
 def test_existing_bank_experiment_routes_its_actor_with_learned_pricing(capsys):
@@ -110,7 +116,10 @@ def test_learned_pricing_requires_enabled_planner_offers():
 def test_python_planner_evaluation_initiates_priced_offers_by_default(evaluate):
     result = evaluate(board_seeds=[189201001], candidate="planner", max_game_steps=160)
     assert result.get("focal_offers", 0) > 0
-    assert result["candidate_identity"] == "public-planner-v8+protected-pricing-v1"
+    assert (
+        result["candidate_identity"]
+        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1"
+    )
 
 
 def test_native_opponent_protocol_keeps_implicit_planner_offers_disabled():

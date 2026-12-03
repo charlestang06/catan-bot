@@ -1,6 +1,6 @@
 # Learned offer pricing on 256 fresh v8 boards
 
-The v8 planner won 88 of 256 games with learned fallback pricing and 82 with its default protected pricing. The six extra wins give a **+2.34 percentage-point** difference. The paired 95% interval runs from **−3.52 to +8.20 points**, leaving uncertainty about the size and direction of the v8 benefit. Both policies played the same focal seat, board and chance sequence against the same three opponents in each pair.
+The v8 planner won 88 of 256 games with learned fallback pricing and 82 with protected city and settlement pricing. Learned pricing is the merged release default. The six extra wins give a **+2.34 percentage-point** difference. The paired 95% interval runs from **−3.52 to +8.20 points**, leaving uncertainty about the size and direction of the v8 benefit. Both policies played the same focal seat, board and chance sequence against the same three opponents in each pair.
 
 | Simulated opponents | Boards | Protected v8 wins | Learned v8 wins | Difference in win rate | Paired 95% interval |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -8,7 +8,9 @@ The v8 planner won 88 of 256 games with learned fallback pricing and 82 with its
 | Three protected v7 planners | 128 | 35 (27.34%) | 37 (28.91%) | +1.56 pp | −6.25 to +9.38 pp |
 | One protected v7 planner, one ore–wheat–sheep specialist, one port specialist | 128 | 47 (36.72%) | 51 (39.84%) | +3.13 pp | −5.47 to +11.72 pp |
 
-Learned pricing gained 33 wins and lost 27 on the matched boards. Both policies won on 55 boards and lost on 141. Their public action or offer sequences differed on 251 boards. Opponents accepted 654 of 1,246 learned fallback offers. Including standard offers, opponents accepted 1,099 of 1,897 proposals from the learned planner and 469 of 659 from the default planner.
+Learned pricing gained 33 wins and lost 27 on the matched boards. Both policies won on 55 boards and lost on 141. Their public action or offer sequences differed on 251 boards. Opponents accepted 654 of 1,246 learned fallback offers. Including standard offers, opponents accepted 1,099 of 1,897 proposals from the learned planner and 469 of 659 from the protected-price planner.
+
+The [protected-price v7 and v8 comparison](version-comparison/README.md) tested the change in move selection alone on the same boards.
 
 The earlier v7 confirmation found a +7.16-point gain (95% interval +4.43 to +9.90) across 384 boards with all four focal seats on each. That estimate falls within the interval from the fresh v8 panel, which uses one focal seat per board. These experiments leave open how much the gain changes between versions. All four seats here were simulated. Tournament-player win rates and reactions to these offers remain unmeasured.
 
@@ -20,9 +22,11 @@ The 95% intervals use 20,000 paired bootstrap samples of whole boards within fie
 
 ## Reproduction
 
-Use the repository revision that contains this evidence, the checked-in dependency lock and a Git checkout that includes the learned scorer at `a691c401`. The gameplay sources are from commit `174dcc2af5d642fbbc61398f3ae5133d83305c3f`. The frozen runtime records Python 3.13.2, NumPy 2.5.4, Catanatron 3.3.0 at `ecf931181b9a65bb4116a2153fb78c16f1438e00` and SHA-256 digests of the experiment and imported game sources. Run the following from the repository root.
+For the original freeze, use evidence commit `30d74e6` in a separate checkout. Its default constructors reproduce the original pricing assignments. The merged player also supports explicit pricing for each arm. The gameplay sources are from commit `174dcc2af5d642fbbc61398f3ae5133d83305c3f`. The frozen runtime records Python 3.13.2, NumPy 2.5.4, Catanatron 3.3.0 at `ecf931181b9a65bb4116a2153fb78c16f1438e00` and SHA-256 digests of the experiment and imported game sources. Run the following from the repository root with Git history available.
 
 ```sh
+git worktree add --detach ../v8-pricing-frozen 30d74e6
+cd ../v8-pricing-frozen
 uv sync --frozen
 export PYTHONPATH=src:.
 .venv/bin/python docs/experiments/v8-pricing-at-scale/run.py score

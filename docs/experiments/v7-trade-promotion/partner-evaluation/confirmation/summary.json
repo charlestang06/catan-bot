@@ -1,0 +1,1160 @@
+{
+  "panel": "confirmation",
+  "boards": 256,
+  "games_per_arm": 1024,
+  "arms": {
+    "default": {
+      "games": 1024,
+      "wins": 309,
+      "proposal_windows": 16599,
+      "sent": 2626,
+      "accepted": 1833,
+      "fallback_sent": 0,
+      "fallback_accepted": 0,
+      "fallback_first_paid": {},
+      "paid_road_followthrough": {},
+      "turns_from_accepted_offer_to_settled_route_target_p25_p50_p75": {},
+      "proposal_ms_p50_p95": [
+        0.301667,
+        11.914154099999998
+      ],
+      "first_paid_build": {
+        "by_kind": {
+          "BUILD_CITY": 206,
+          "BUILD_ROAD": 568,
+          "BUY_DEVELOPMENT_CARD": 250
+        },
+        "never_bought": 0,
+        "global_turn_p25_p50_p75": [
+          8.0,
+          11.0,
+          16.0
+        ]
+      },
+      "all_terminal_turns_p25_p50_p75": [
+        60.0,
+        69.0,
+        78.0
+      ],
+      "first_destination": {
+        "unnamed": 0,
+        "named": 1024,
+        "reached": 439,
+        "reached_including_setup": 469,
+        "acquired_as_second_setup_settlement": 30,
+        "named_unreached_by_paid_build": 585,
+        "named_never_occupied_by_focal": 555,
+        "reached_turn_p25_p50_p75": [
+          23.0,
+          32.0,
+          44.0
+        ],
+        "reached_by_global_turn": {
+          "20": 82,
+          "40": 301,
+          "80": 439
+        }
+      }
+    },
+    "learned": {
+      "games": 1024,
+      "wins": 373,
+      "proposal_windows": 16467,
+      "sent": 7611,
+      "accepted": 4433,
+      "fallback_sent": 4962,
+      "fallback_accepted": 2608,
+      "fallback_first_paid": {
+        "BUILD_CITY": 18,
+        "BUILD_ROAD": 872,
+        "BUILD_SETTLEMENT": 31,
+        "BUY_DEVELOPMENT_CARD": 1209,
+        "NONE": 478
+      },
+      "paid_road_followthrough": {
+        "road_first": 872,
+        "without_preoffer_target": 477,
+        "with_preoffer_target": 395,
+        "first_planned_edge": 276,
+        "first_planned_edge_then_settled_target": 242,
+        "other_road": 119,
+        "other_road_then_settled_target": 51
+      },
+      "turns_from_accepted_offer_to_settled_route_target_p25_p50_p75": {
+        "first_planned_edge": [
+          5.0,
+          12.0,
+          16.0
+        ],
+        "other_road": [
+          8.0,
+          16.0,
+          28.0
+        ]
+      },
+      "proposal_ms_p50_p95": [
+        0.859,
+        11.702208899999984
+      ],
+      "first_paid_build": {
+        "by_kind": {
+          "BUILD_CITY": 134,
+          "BUILD_ROAD": 514,
+          "BUY_DEVELOPMENT_CARD": 376
+        },
+        "never_bought": 0,
+        "global_turn_p25_p50_p75": [
+          7.0,
+          9.0,
+          12.0
+        ]
+      },
+      "all_terminal_turns_p25_p50_p75": [
+        60.0,
+        68.0,
+        78.0
+      ],
+      "first_destination": {
+        "unnamed": 0,
+        "named": 1024,
+        "reached": 447,
+        "reached_including_setup": 477,
+        "acquired_as_second_setup_settlement": 30,
+        "named_unreached_by_paid_build": 577,
+        "named_never_occupied_by_focal": 547,
+        "reached_turn_p25_p50_p75": [
+          21.5,
+          31.0,
+          42.0
+        ],
+        "reached_by_global_turn": {
+          "20": 99,
+          "40": 323,
+          "80": 446
+        }
+      }
+    },
+    "partner": {
+      "games": 1024,
+      "wins": 383,
+      "proposal_windows": 16470,
+      "sent": 7554,
+      "accepted": 5105,
+      "fallback_sent": 4860,
+      "fallback_accepted": 3243,
+      "fallback_first_paid": {
+        "BUILD_CITY": 29,
+        "BUILD_ROAD": 1040,
+        "BUILD_SETTLEMENT": 45,
+        "BUY_DEVELOPMENT_CARD": 1545,
+        "NONE": 584
+      },
+      "paid_road_followthrough": {
+        "road_first": 1040,
+        "with_preoffer_target": 489,
+        "first_planned_edge": 354,
+        "first_planned_edge_then_settled_target": 308,
+        "without_preoffer_target": 551,
+        "other_road": 135,
+        "other_road_then_settled_target": 51
+      },
+      "turns_from_accepted_offer_to_settled_route_target_p25_p50_p75": {
+        "first_planned_edge": [
+          4.0,
+          8.0,
+          16.0
+        ],
+        "other_road": [
+          8.0,
+          12.0,
+          26.0
+        ]
+      },
+      "proposal_ms_p50_p95": [
+        1.0972915,
+        17.13878734999999
+      ],
+      "first_paid_build": {
+        "by_kind": {
+          "BUILD_CITY": 116,
+          "BUILD_ROAD": 500,
+          "BUY_DEVELOPMENT_CARD": 408
+        },
+        "never_bought": 0,
+        "global_turn_p25_p50_p75": [
+          7.0,
+          8.0,
+          11.0
+        ]
+      },
+      "all_terminal_turns_p25_p50_p75": [
+        60.0,
+        68.0,
+        78.0
+      ],
+      "first_destination": {
+        "unnamed": 0,
+        "named": 1024,
+        "reached": 449,
+        "reached_including_setup": 479,
+        "acquired_as_second_setup_settlement": 30,
+        "named_unreached_by_paid_build": 575,
+        "named_never_occupied_by_focal": 545,
+        "reached_turn_p25_p50_p75": [
+          22.0,
+          31.0,
+          43.0
+        ],
+        "reached_by_global_turn": {
+          "20": 100,
+          "40": 316,
+          "80": 448
+        }
+      }
+    }
+  },
+  "cases_sha256": "31107e84f40c1b6b9837099440ca2822b5c414fc64c197feaa43f86250a0c2a6",
+  "locks": {
+    "default": "4351d4e852a5000207a26d76ec40909041a0ffbab77cfa5c70ea999798bb7c8b",
+    "learned": "4351d4e852a5000207a26d76ec40909041a0ffbab77cfa5c70ea999798bb7c8b",
+    "partner": "4351d4e852a5000207a26d76ec40909041a0ffbab77cfa5c70ea999798bb7c8b"
+  },
+  "contrasts": {
+    "partner_minus_default": {
+      "boards": 256,
+      "games_per_arm": 1024,
+      "wins": [
+        383,
+        309
+      ],
+      "left_only": 179,
+      "right_only": 105,
+      "both": 204,
+      "neither": 536,
+      "delta": 0.072265625,
+      "ci95": [
+        0.0380859375,
+        0.10546875
+      ],
+      "simultaneous": [
+        0.033203125,
+        0.1103515625
+      ],
+      "changes": {
+        "different_games": 1011,
+        "identical_games": 13,
+        "first": {
+          "board": 199207000,
+          "seat": 0,
+          "turn": 10,
+          "history": "c5cac1ae666ff6af6355ca4963b117e81e1ba89f6365fd1d7b2b2f8fd848e109",
+          "arms": {
+            "partner": {
+              "turn": 10,
+              "prefix": "c5cac1ae666ff6af6355ca4963b117e81e1ba89f6365fd1d7b2b2f8fd848e109",
+              "sent": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "plan_target": 39,
+              "plan_route": [],
+              "hand": [
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": true,
+              "first_paid": "BUY_DEVELOPMENT_CARD",
+              "first_paid_target": null,
+              "winner": 2,
+              "trace": "6819dabd5f6f11eb9c87dd7b084e5e57cd08d52da682b02edcf101de709e1b66"
+            },
+            "default": {
+              "turn": 10,
+              "prefix": "c5cac1ae666ff6af6355ca4963b117e81e1ba89f6365fd1d7b2b2f8fd848e109",
+              "sent": null,
+              "protected": null,
+              "fallback": null,
+              "plan_target": 39,
+              "plan_route": [],
+              "winner": 2,
+              "trace": "f6a2b8e1becfffc9ffe64332f3a29f1272f67e6b03129b4cd51102f99c876792"
+            }
+          }
+        },
+        "first_accepted": {
+          "board": 199207000,
+          "seat": 0,
+          "turn": 10,
+          "history": "c5cac1ae666ff6af6355ca4963b117e81e1ba89f6365fd1d7b2b2f8fd848e109",
+          "arms": {
+            "partner": {
+              "turn": 10,
+              "prefix": "c5cac1ae666ff6af6355ca4963b117e81e1ba89f6365fd1d7b2b2f8fd848e109",
+              "sent": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              ],
+              "plan_target": 39,
+              "plan_route": [],
+              "hand": [
+                1,
+                0,
+                1,
+                1,
+                0
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": true,
+              "first_paid": "BUY_DEVELOPMENT_CARD",
+              "first_paid_target": null,
+              "winner": 2,
+              "trace": "6819dabd5f6f11eb9c87dd7b084e5e57cd08d52da682b02edcf101de709e1b66"
+            },
+            "default": {
+              "turn": 10,
+              "prefix": "c5cac1ae666ff6af6355ca4963b117e81e1ba89f6365fd1d7b2b2f8fd848e109",
+              "sent": null,
+              "protected": null,
+              "fallback": null,
+              "plan_target": 39,
+              "plan_route": [],
+              "winner": 2,
+              "trace": "f6a2b8e1becfffc9ffe64332f3a29f1272f67e6b03129b4cd51102f99c876792"
+            }
+          }
+        },
+        "first_unconverted": {
+          "board": 199207002,
+          "seat": 0,
+          "turn": 10,
+          "history": "f81c5a48abde368f447eefd13176f452936fa44bc99a61b61bc041e799b6317e",
+          "arms": {
+            "partner": {
+              "turn": 10,
+              "prefix": "f81c5a48abde368f447eefd13176f452936fa44bc99a61b61bc041e799b6317e",
+              "sent": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "plan_target": 6,
+              "plan_route": [],
+              "hand": [
+                2,
+                0,
+                0,
+                2,
+                1
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": true,
+              "winner": 0,
+              "trace": "ee0fc97f2821543c30414ff7d161973a6b5b7af9771fb3c16d71b2332d1845d2"
+            },
+            "default": {
+              "turn": 10,
+              "prefix": "f81c5a48abde368f447eefd13176f452936fa44bc99a61b61bc041e799b6317e",
+              "sent": null,
+              "protected": null,
+              "fallback": null,
+              "plan_target": 6,
+              "plan_route": [],
+              "winner": 2,
+              "trace": "ee25ad7078c1ba6ee7dcffb4efd115dfd40fe0b067c1068bc3142ca05d50d15f"
+            }
+          }
+        },
+        "first_replies": {
+          "partner": {
+            "accepted": 715,
+            "paid_BUY_DEVELOPMENT_CARD": 335,
+            "paid_BUILD_ROAD": 243,
+            "declined": 296,
+            "paid_NONE": 134,
+            "paid_BUILD_CITY": 1,
+            "paid_BUILD_SETTLEMENT": 2
+          },
+          "default": {
+            "passed": 1011
+          }
+        }
+      },
+      "matched_first_reply": {
+        "first_difference_includes_different_price_or_pass": 1011,
+        "identical_trajectories": 13
+      },
+      "by_seat": [
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            99,
+            73
+          ],
+          "left_only": 42,
+          "right_only": 16,
+          "both": 57,
+          "neither": 141,
+          "delta": 0.1015625,
+          "ci95": [
+            0.04296875,
+            0.16015625
+          ],
+          "simultaneous": [
+            0.03515625,
+            0.16796875
+          ]
+        },
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            101,
+            78
+          ],
+          "left_only": 53,
+          "right_only": 30,
+          "both": 48,
+          "neither": 125,
+          "delta": 0.08984375,
+          "ci95": [
+            0.0234375,
+            0.15625
+          ],
+          "simultaneous": [
+            0.01171875,
+            0.16796875
+          ]
+        },
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            99,
+            78
+          ],
+          "left_only": 46,
+          "right_only": 25,
+          "both": 53,
+          "neither": 132,
+          "delta": 0.08203125,
+          "ci95": [
+            0.01953125,
+            0.14453125
+          ],
+          "simultaneous": [
+            0.0078125,
+            0.15234375
+          ]
+        },
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            84,
+            80
+          ],
+          "left_only": 38,
+          "right_only": 34,
+          "both": 46,
+          "neither": 138,
+          "delta": 0.015625,
+          "ci95": [
+            -0.05078125,
+            0.08203125
+          ],
+          "simultaneous": [
+            -0.05859375,
+            0.08984375
+          ]
+        }
+      ],
+      "by_lineup": {
+        "ore_wheat_sheep+port+v7": {
+          "boards": 128,
+          "games_per_arm": 512,
+          "wins": [
+            223,
+            187
+          ],
+          "left_only": 94,
+          "right_only": 58,
+          "both": 129,
+          "neither": 231,
+          "delta": 0.0703125,
+          "ci95": [
+            0.0234375,
+            0.119140625
+          ],
+          "simultaneous": [
+            0.015625,
+            0.125
+          ]
+        },
+        "v7+v7+v7": {
+          "boards": 128,
+          "games_per_arm": 512,
+          "wins": [
+            160,
+            122
+          ],
+          "left_only": 85,
+          "right_only": 47,
+          "both": 75,
+          "neither": 305,
+          "delta": 0.07421875,
+          "ci95": [
+            0.02734375,
+            0.12109375
+          ],
+          "simultaneous": [
+            0.021484375,
+            0.126953125
+          ]
+        }
+      }
+    },
+    "partner_minus_learned": {
+      "boards": 256,
+      "games_per_arm": 1024,
+      "wins": [
+        383,
+        373
+      ],
+      "left_only": 86,
+      "right_only": 76,
+      "both": 297,
+      "neither": 565,
+      "delta": 0.009765625,
+      "ci95": [
+        -0.0146484375,
+        0.0341796875
+      ],
+      "simultaneous": [
+        -0.017578125,
+        0.0380859375
+      ],
+      "changes": {
+        "identical_games": 391,
+        "different_games": 633,
+        "first": {
+          "board": 199207000,
+          "seat": 1,
+          "turn": 7,
+          "history": "b54c7d016641bc086538aa3872f826311e8f44b511af0d3286dec6a2c85f37d5",
+          "arms": {
+            "partner": {
+              "turn": 7,
+              "prefix": "b54c7d016641bc086538aa3872f826311e8f44b511af0d3286dec6a2c85f37d5",
+              "sent": [
+                0,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                0,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "plan_target": 39,
+              "plan_route": [
+                51
+              ],
+              "hand": [
+                0,
+                3,
+                1,
+                1,
+                0
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": true,
+              "first_paid": "BUILD_ROAD",
+              "first_paid_target": 51,
+              "winner": 1,
+              "trace": "604472bc37382e21e3a6df7156c53c1555d8162cdf3288f4277eaedb22e88b4e"
+            },
+            "learned": {
+              "turn": 7,
+              "prefix": "b54c7d016641bc086538aa3872f826311e8f44b511af0d3286dec6a2c85f37d5",
+              "sent": [
+                2,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                2,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "plan_target": 39,
+              "plan_route": [
+                51
+              ],
+              "hand": [
+                0,
+                3,
+                1,
+                1,
+                0
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": false,
+              "winner": 0,
+              "trace": "dc2b09fdc8d8e99f194099876146ae66804f4aa80e7b33eb4621879d1ed79c6c"
+            }
+          }
+        },
+        "first_accepted": {
+          "board": 199207000,
+          "seat": 1,
+          "turn": 7,
+          "history": "b54c7d016641bc086538aa3872f826311e8f44b511af0d3286dec6a2c85f37d5",
+          "arms": {
+            "partner": {
+              "turn": 7,
+              "prefix": "b54c7d016641bc086538aa3872f826311e8f44b511af0d3286dec6a2c85f37d5",
+              "sent": [
+                0,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                0,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "plan_target": 39,
+              "plan_route": [
+                51
+              ],
+              "hand": [
+                0,
+                3,
+                1,
+                1,
+                0
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": true,
+              "first_paid": "BUILD_ROAD",
+              "first_paid_target": 51,
+              "winner": 1,
+              "trace": "604472bc37382e21e3a6df7156c53c1555d8162cdf3288f4277eaedb22e88b4e"
+            },
+            "learned": {
+              "turn": 7,
+              "prefix": "b54c7d016641bc086538aa3872f826311e8f44b511af0d3286dec6a2c85f37d5",
+              "sent": [
+                2,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                2,
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "plan_target": 39,
+              "plan_route": [
+                51
+              ],
+              "hand": [
+                0,
+                3,
+                1,
+                1,
+                0
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": false,
+              "winner": 0,
+              "trace": "dc2b09fdc8d8e99f194099876146ae66804f4aa80e7b33eb4621879d1ed79c6c"
+            }
+          }
+        },
+        "first_unconverted": {
+          "board": 199207002,
+          "seat": 0,
+          "turn": 10,
+          "history": "f81c5a48abde368f447eefd13176f452936fa44bc99a61b61bc041e799b6317e",
+          "arms": {
+            "partner": {
+              "turn": 10,
+              "prefix": "f81c5a48abde368f447eefd13176f452936fa44bc99a61b61bc041e799b6317e",
+              "sent": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                2,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "plan_target": 6,
+              "plan_route": [],
+              "hand": [
+                2,
+                0,
+                0,
+                2,
+                1
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": true,
+              "winner": 0,
+              "trace": "ee0fc97f2821543c30414ff7d161973a6b5b7af9771fb3c16d71b2332d1845d2"
+            },
+            "learned": {
+              "turn": 10,
+              "prefix": "f81c5a48abde368f447eefd13176f452936fa44bc99a61b61bc041e799b6317e",
+              "sent": [
+                1,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "protected": null,
+              "fallback": [
+                1,
+                [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "plan_target": 6,
+              "plan_route": [],
+              "hand": [
+                2,
+                0,
+                0,
+                2,
+                1
+              ],
+              "own_points": 2,
+              "recipient_points": 2,
+              "accepted": false,
+              "winner": 1,
+              "trace": "8c5fa651d63ba0d0e3f973d9717d865b4fa62165cbe33144be9a963adcd1acc0"
+            }
+          }
+        },
+        "first_replies": {
+          "partner": {
+            "accepted": 549,
+            "paid_BUILD_ROAD": 174,
+            "declined": 84,
+            "paid_BUY_DEVELOPMENT_CARD": 265,
+            "paid_NONE": 102,
+            "paid_BUILD_SETTLEMENT": 5,
+            "paid_BUILD_CITY": 3
+          },
+          "learned": {
+            "declined": 549,
+            "accepted": 84,
+            "paid_BUY_DEVELOPMENT_CARD": 41,
+            "paid_NONE": 20,
+            "paid_BUILD_ROAD": 23
+          }
+        }
+      },
+      "matched_first_reply": {
+        "identical_trajectories": 391,
+        "identical_price_different_recipient": 633,
+        "accepted_partner_only": 480,
+        "partner_led_to_same_turn_paid_build": 447,
+        "reference_led_to_same_turn_paid_build": 64,
+        "accepted_neither": 69,
+        "accepted_both": 69,
+        "accepted_reference_only": 15
+      },
+      "by_seat": [
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            99,
+            89
+          ],
+          "left_only": 25,
+          "right_only": 15,
+          "both": 74,
+          "neither": 142,
+          "delta": 0.0390625,
+          "ci95": [
+            -0.0078125,
+            0.0859375
+          ],
+          "simultaneous": [
+            -0.015625,
+            0.09375
+          ]
+        },
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            101,
+            93
+          ],
+          "left_only": 26,
+          "right_only": 18,
+          "both": 75,
+          "neither": 137,
+          "delta": 0.03125,
+          "ci95": [
+            -0.01953125,
+            0.08203125
+          ],
+          "simultaneous": [
+            -0.02734375,
+            0.08984375
+          ]
+        },
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            99,
+            104
+          ],
+          "left_only": 15,
+          "right_only": 20,
+          "both": 84,
+          "neither": 137,
+          "delta": -0.01953125,
+          "ci95": [
+            -0.06640625,
+            0.02734375
+          ],
+          "simultaneous": [
+            -0.0703125,
+            0.03125
+          ]
+        },
+        {
+          "boards": 256,
+          "games_per_arm": 256,
+          "wins": [
+            84,
+            87
+          ],
+          "left_only": 20,
+          "right_only": 23,
+          "both": 64,
+          "neither": 149,
+          "delta": -0.01171875,
+          "ci95": [
+            -0.0625,
+            0.0390625
+          ],
+          "simultaneous": [
+            -0.0703125,
+            0.046875
+          ]
+        }
+      ],
+      "by_lineup": {
+        "ore_wheat_sheep+port+v7": {
+          "boards": 128,
+          "games_per_arm": 512,
+          "wins": [
+            223,
+            219
+          ],
+          "left_only": 45,
+          "right_only": 41,
+          "both": 178,
+          "neither": 248,
+          "delta": 0.0078125,
+          "ci95": [
+            -0.02734375,
+            0.04296875
+          ],
+          "simultaneous": [
+            -0.033203125,
+            0.048828125
+          ]
+        },
+        "v7+v7+v7": {
+          "boards": 128,
+          "games_per_arm": 512,
+          "wins": [
+            160,
+            154
+          ],
+          "left_only": 41,
+          "right_only": 35,
+          "both": 119,
+          "neither": 317,
+          "delta": 0.01171875,
+          "ci95": [
+            -0.021484375,
+            0.044921875
+          ],
+          "simultaneous": [
+            -0.025390625,
+            0.048828125
+          ]
+        }
+      }
+    }
+  },
+  "actual_reroutes": 979,
+  "accepted_reroutes": 828,
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 199207979,
+  "reference": "learned",
+  "eligible": false
+}
