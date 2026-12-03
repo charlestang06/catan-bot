@@ -1,0 +1,10 @@
+{
+  "replay": "https://twosheep.io/replay/-NrqMyIjUkStdkp6r89N",
+  "question": "On this first fully ordered Division 1 replay, what does seat four's grant change if its two settlements and attached roads are played in reverse order?",
+  "contrast": "Force all 16 public replay actions. Reverse only picks 4 and 5, moving each attached road with its settlement. After setup all actors follow the same frozen no-offer hybrid policies, including the immediate-win-guarded focal policy.",
+  "preflight": "Check tile numbers, resources, all ports, the two physical layouts, nonfocal hands and returned grant. Record the retained seat-four grant scorer for both fixed orders without tuning it.",
+  "initialization_seeds": [198783000, 198783001, 198783002],
+  "smoke_domain": 198782,
+  "evaluation_domains": [198783, 198784, 198785, 198786, 198787, 198788, 198789, 198790],
+  "sample": "One public human board. The excluded smoke uses one lineup and tape. Evaluation uses each of three cyclic hybrid lineup assignments on eight common chance tapes per rotation. Conditional simulated wins, win flips, time to first build or development card, and time to first point build capped at 32 rolls. These futures share one board and have no board-generalization interval."
+}

@@ -1,0 +1,34 @@
+{
+  "event": "TwoSheep Season 35 Division 1",
+  "source": "https://twosheep.io/replay/-NrqMyIjUkStdkp6r89N",
+  "map_source": "https://twosheep.io/puzzle/qAzGFH9z28B30a0",
+  "transcription": "Board rows are read from the public replay, top to bottom, left to right. Tile IDs are zero-based indices in that order. Each pick lists every adjacent land tile, including a desert if present.",
+  "rows": [
+    [["SHEEP", 5], ["SHEEP", 10], ["ORE", 8]],
+    [["BRICK", 2], ["WOOD", 9], ["BRICK", 3], ["WOOD", 4]],
+    [["WHEAT", 6], ["WOOD", 4], ["WOOD", 11], ["DESERT", 0], ["ORE", 11]],
+    [["WHEAT", 3], ["WHEAT", 5], ["SHEEP", 6], ["BRICK", 12]],
+    [["WHEAT", 8], ["SHEEP", 10], ["ORE", 9]]
+  ],
+  "ports": [
+    {"resource":null, "vertices":[[-3,-7],[-2,-8]]},
+    {"resource":null, "vertices":[[0,-8],[1,-7]]},
+    {"resource":"WHEAT", "vertices":[[3,-5],[4,-4]]},
+    {"resource":"ORE", "vertices":[[5,-1],[5,1]]},
+    {"resource":null, "vertices":[[3,5],[4,4]]},
+    {"resource":"SHEEP", "vertices":[[0,8],[1,7]]},
+    {"resource":null, "vertices":[[-3,7],[-2,8]]},
+    {"resource":"WOOD", "vertices":[[-4,2],[-4,4]]},
+    {"resource":"BRICK", "vertices":[[-4,-4],[-4,-2]]}
+  ],
+  "picks": [
+    {"number":1, "seat":1, "player":"NoisePond", "adjacent_tiles":[13,16,17], "vertex_xy":[-1,5], "road":"S", "road_doubled_midpoint":[-2,12]},
+    {"number":2, "seat":2, "player":"TheSun", "adjacent_tiles":[2,5,6], "vertex_xy":[2,-4], "road":"NE", "road_doubled_midpoint":[5,-9]},
+    {"number":3, "seat":3, "player":"Penarboy", "adjacent_tiles":[14,17,18], "vertex_xy":[1,5], "road":"NE", "road_doubled_midpoint":[3,9]},
+    {"number":4, "seat":4, "player":"shaun95", "adjacent_tiles":[1,2], "vertex_xy":[1,-7], "road":"NW", "road_doubled_midpoint":[1,-15]},
+    {"number":5, "seat":4, "player":"shaun95", "adjacent_tiles":[9,13,14], "vertex_xy":[0,2], "road":"NE", "road_doubled_midpoint":[1,3]},
+    {"number":6, "seat":3, "player":"Penarboy", "adjacent_tiles":[3,7,8], "vertex_xy":[-3,-1], "road":"S", "road_doubled_midpoint":[-6,0]},
+    {"number":7, "seat":2, "player":"TheSun", "adjacent_tiles":[1,4,5], "vertex_xy":[0,-4], "road":"S", "road_doubled_midpoint":[0,-6]},
+    {"number":8, "seat":1, "player":"NoisePond", "adjacent_tiles":[0,3,4], "vertex_xy":[-2,-4], "road":"NE", "road_doubled_midpoint":[-3,-9]}
+  ]
+}
