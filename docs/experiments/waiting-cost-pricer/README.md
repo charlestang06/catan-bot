@@ -1,6 +1,8 @@
 # What does it cost to delay a settlement?
 
-**Keep waiting-cost pricing opt-in.** On 128 fresh boards the pricer won **51** games, stock v8 won **49**, and the earlier site-recovery rule won **51**. The priced gain over stock was **1.56 percentage points** (paired 95% interval **0.00 to +3.91**). It fell short of the prespecified two-point improvement, so the reserved 384-board confirmation stayed closed. [Complete games, opponent fields and advancement criteria](arena/README.md)
+**Keep waiting-cost pricing opt-in.** In the larger independent evaluation, the pricer and stock v8 won exactly the same **126/384** games. The earlier recovery rule won **119/384**. On seven separately sampled boards where the pricer changed the purchase, buying won 47/112 continuations against 43/112 for settling. The 95% position interval included a loss. [Full-game evaluation, championship and individual positions](extended/README.md)
+
+The original 128-board screen gave the pricer **51** wins, stock v8 **49**, and the earlier site-recovery rule **51**. The priced gain over stock was **1.56 percentage points** (paired 95% interval **0.00 to +3.91**). It fell short of the prespecified two-point improvement. The original study stopped there. The subsequent larger evaluation used the reserved boards at the maintainer’s request. [Original screen and advancement criteria](arena/README.md)
 
 The waiting-cost pricer compares buying an exact settlement now with buying a blind development card and trying to recover that vertex. It can be queried on a saved player observation or enabled in four-player games. In play it examines the first qualifying decision where v8 has chosen a settlement, both purchases are legal, and the hand cannot pay for both. The focal player must have 2–6 points and every rival at most eight visible points. Immediate wins and certified finishes take priority. [Planner integration](../../../src/colonist_rl/planner/policy.py)
 
