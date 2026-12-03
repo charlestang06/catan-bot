@@ -1,0 +1,912 @@
+{
+  "source_sha256": {
+    "docs/experiments/v8-strategic-continuations/forecast/results.json": "d04f7a05d7a8c5452de442ffe4e30878e69e189d8ce46d4f830ee527ac72b5f4",
+    "docs/experiments/v8-strategic-continuations/forecast/capture.py": "92fe58af235a5997931fe466663910b7e870dfb6bab304ddeab71ce8e35cc4f7",
+    "docs/experiments/v8-strategic-continuations/forecast/score.py": "ea8d223bd4fbfcc37f5eb40adf8af923d67343d3f71c818189ec278e566f1070",
+    "docs/experiments/v8-mid-late-priorities/transfer.py": "9bf012903269516129ccb2a9a1669677852e88b0001523fea0fccb2770486483",
+    "docs/experiments/v8-mid-late-priorities/championship/audit.py": "c93d9c4405199fe705440e4f886ce364bef40a17ed14d0440dd2ddbd3d61fa16",
+    "docs/experiments/tournament-replays-2026-12-02/data/champs-s35-d1.jsonl.gz": "f4e15611e78000b63bc552d438c9e0c2aa09aff3c77dc6cb942f19863cc36d9d",
+    "datasets/stac-decisions-v1/split.json": "a985bf8614f078d82cea25eebc519430a6425f9301a07c6a27dc140936b7af15",
+    "datasets/stac-gameplay-v1/games.jsonl.gz": "a0175caf1e6b1cff406f3b633592ceb7c9a63d63b7c0a7284583e93df3a8e77b",
+    "datasets/stac-gameplay-v1/actions.jsonl.gz": "2597b0dcdc456935e68c707e93ab92a10e9a67ef17cb994ac08089cbaba9f581",
+    "datasets/stac-gameplay-v1/public-states.jsonl.gz": "554ccb58408383eae5aff50017765d205fa220f4c21e9356bb51310d27269460",
+    "datasets/stac-decisions-v1/development/manifest.json": "1837aedc3622c29595eeece683b81994d1aa7daf977f834c511414b2a9594714",
+    "datasets/stac-decisions-v1/holdout/manifest.json": "d66ba9cae1dcda4e9ad7fb8446150ac683e72b9f4d569bb7794355a03a995155"
+  },
+  "splits": {
+    "development": {
+      "games": {
+        "s2-league5-game1": {
+          "id": 28,
+          "source_turns": 55,
+          "source_winner": 3,
+          "native_winner": 3,
+          "source_start_seat": 0,
+          "native_stop": "terminal",
+          "public_terminal_points": 10,
+          "terminal_unplayed": 1,
+          "terminal_marker": 213,
+          "native_end_views": 55,
+          "by_native_seat": [
+            14,
+            14,
+            14,
+            13
+          ],
+          "winning_windows_by_seat": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "strict_prefix_views": 1,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s2-league5-game2": {
+          "id": 29,
+          "source_turns": 66,
+          "source_winner": 2,
+          "native_winner": 2,
+          "source_start_seat": 0,
+          "native_stop": "terminal",
+          "public_terminal_points": 10,
+          "terminal_unplayed": 0,
+          "terminal_marker": 279,
+          "native_end_views": 66,
+          "by_native_seat": [
+            17,
+            17,
+            16,
+            16
+          ],
+          "winning_windows_by_seat": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "strict_prefix_views": 7,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s2-league5-game3": {
+          "id": 30,
+          "source_turns": 79,
+          "source_winner": 3,
+          "native_winner": 3,
+          "source_start_seat": 0,
+          "native_stop": "source/native resource hand mismatch",
+          "public_terminal_points": 9,
+          "terminal_unplayed": 1,
+          "terminal_marker": 317,
+          "native_end_views": 57,
+          "by_native_seat": [
+            15,
+            14,
+            14,
+            14
+          ],
+          "winning_windows_by_seat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "strict_prefix_views": 0,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 22,
+          "positive_windows_without_view": 3
+        },
+        "s2-league5-game4": {
+          "id": 31,
+          "source_turns": 79,
+          "source_winner": 1,
+          "native_winner": 3,
+          "source_start_seat": 2,
+          "native_stop": "terminal",
+          "public_terminal_points": 10,
+          "terminal_unplayed": 0,
+          "terminal_marker": 325,
+          "native_end_views": 79,
+          "by_native_seat": [
+            20,
+            20,
+            20,
+            19
+          ],
+          "winning_windows_by_seat": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "strict_prefix_views": 0,
+          "normalized_robber_views": 1,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s2-league5-game5": {
+          "id": 32,
+          "source_turns": 73,
+          "source_winner": 3,
+          "native_winner": 1,
+          "source_start_seat": 2,
+          "native_stop": "source/native resource hand mismatch",
+          "public_terminal_points": 8,
+          "terminal_unplayed": 2,
+          "terminal_marker": 312,
+          "native_end_views": 69,
+          "by_native_seat": [
+            18,
+            17,
+            17,
+            17
+          ],
+          "winning_windows_by_seat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "strict_prefix_views": 1,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 4,
+          "positive_windows_without_view": 3
+        }
+      },
+      "source_end_turns": 352,
+      "scored_end_views": 326,
+      "missing_outcomes_for_scored_views": 0,
+      "rival_win_windows": 9,
+      "distinct_game_wins_represented_by_positive_windows": 3,
+      "strict_prefix_views": 9,
+      "outside_strict_prefix_views": 317,
+      "top_visible_credit": 9.0,
+      "models": {
+        "points_cards": {
+          "game_mean_logloss": 0.06364696745841962,
+          "game_mean_brier_any_rival": 0.01549975147479366,
+          "winning_rival_credit": 9.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 250,
+              "rival_wins": 0,
+              "average_predicted": 0.004007620816987106
+            },
+            "7": {
+              "turns": 32,
+              "rival_wins": 0,
+              "average_predicted": 0.08346306145823715
+            },
+            "8": {
+              "turns": 23,
+              "rival_wins": 0,
+              "average_predicted": 0.13155390014419702
+            },
+            "9_plus": {
+              "turns": 21,
+              "rival_wins": 9,
+              "average_predicted": 0.4136225233726541
+            }
+          },
+          "per_game_losses": {
+            "s2-league5-game1": [
+              0.05182396581594981,
+              0.011320511703318742
+            ],
+            "s2-league5-game2": [
+              0.0979602573281293,
+              0.0246041339402618
+            ],
+            "s2-league5-game3": [
+              0.0039680957240397505,
+              0.00021265189776110697
+            ],
+            "s2-league5-game4": [
+              0.09361250155748448,
+              0.023011079327373878
+            ],
+            "s2-league5-game5": [
+              0.07087001686649481,
+              0.01835038050525277
+            ]
+          }
+        },
+        "resources_order": {
+          "game_mean_logloss": 0.07423807295986092,
+          "game_mean_brier_any_rival": 0.01746680317685857,
+          "winning_rival_credit": 8.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 250,
+              "rival_wins": 0,
+              "average_predicted": 0.00409143762061274
+            },
+            "7": {
+              "turns": 32,
+              "rival_wins": 0,
+              "average_predicted": 0.07205478181457914
+            },
+            "8": {
+              "turns": 23,
+              "rival_wins": 0,
+              "average_predicted": 0.180392333011163
+            },
+            "9_plus": {
+              "turns": 21,
+              "rival_wins": 9,
+              "average_predicted": 0.35077291234565244
+            }
+          },
+          "per_game_losses": {
+            "s2-league5-game1": [
+              0.06529865562940905,
+              0.01830713497004478
+            ],
+            "s2-league5-game2": [
+              0.15531623272027287,
+              0.033016471681938164
+            ],
+            "s2-league5-game3": [
+              0.0036759003315947544,
+              0.00013062880356954997
+            ],
+            "s2-league5-game4": [
+              0.08098883630718369,
+              0.018814499076519813
+            ],
+            "s2-league5-game5": [
+              0.0659107398108442,
+              0.01706528135222054
+            ]
+          }
+        },
+        "routes": {
+          "game_mean_logloss": 0.06273868974685701,
+          "game_mean_brier_any_rival": 0.015828400382169656,
+          "winning_rival_credit": 8.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 250,
+              "rival_wins": 0,
+              "average_predicted": 0.0031816988922181736
+            },
+            "7": {
+              "turns": 32,
+              "rival_wins": 0,
+              "average_predicted": 0.05945166709480745
+            },
+            "8": {
+              "turns": 23,
+              "rival_wins": 0,
+              "average_predicted": 0.1475973062272541
+            },
+            "9_plus": {
+              "turns": 21,
+              "rival_wins": 9,
+              "average_predicted": 0.37689592703581715
+            }
+          },
+          "per_game_losses": {
+            "s2-league5-game1": [
+              0.06489760469104149,
+              0.020522896876121084
+            ],
+            "s2-league5-game2": [
+              0.13135858153990773,
+              0.031146419435921023
+            ],
+            "s2-league5-game3": [
+              0.0027590291018967403,
+              4.4986156730536e-05
+            ],
+            "s2-league5-game4": [
+              0.047732165806641504,
+              0.008949712805114267
+            ],
+            "s2-league5-game5": [
+              0.06694606759479763,
+              0.018477986636961374
+            ]
+          }
+        },
+        "championship": {
+          "game_mean_logloss": 0.058092862608749594,
+          "game_mean_brier_any_rival": 0.015256446751534059,
+          "winning_rival_credit": 9.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 250,
+              "rival_wins": 0,
+              "average_predicted": 0.002271725368373259
+            },
+            "7": {
+              "turns": 32,
+              "rival_wins": 0,
+              "average_predicted": 0.051728787197132114
+            },
+            "8": {
+              "turns": 23,
+              "rival_wins": 0,
+              "average_predicted": 0.08223387075066445
+            },
+            "9_plus": {
+              "turns": 21,
+              "rival_wins": 9,
+              "average_predicted": 0.32343823222526785
+            }
+          },
+          "per_game_losses": {
+            "s2-league5-game1": [
+              0.06626537191113015,
+              0.021364157880453268
+            ],
+            "s2-league5-game2": [
+              0.09037845206779507,
+              0.023821108558100462
+            ],
+            "s2-league5-game3": [
+              0.00248932690157122,
+              8.57452516475874e-05
+            ],
+            "s2-league5-game4": [
+              0.08048203490283064,
+              0.019577880911937996
+            ],
+            "s2-league5-game5": [
+              0.050849127260420894,
+              0.01143334115553097
+            ]
+          }
+        },
+        "dice_geometry": {
+          "game_mean_logloss": 0.04554012625541235,
+          "game_mean_brier_any_rival": 0.016088096594700507,
+          "winning_rival_credit": 9.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 250,
+              "rival_wins": 0,
+              "average_predicted": 0.00020154096552240785
+            },
+            "7": {
+              "turns": 32,
+              "rival_wins": 0,
+              "average_predicted": 0.003789410336629124
+            },
+            "8": {
+              "turns": 23,
+              "rival_wins": 0,
+              "average_predicted": 0.001968030416890329
+            },
+            "9_plus": {
+              "turns": 21,
+              "rival_wins": 9,
+              "average_predicted": 0.5262344574181201
+            }
+          },
+          "per_game_losses": {
+            "s2-league5-game1": [
+              0.03917848031967442,
+              0.014167262680366124
+            ],
+            "s2-league5-game2": [
+              0.06296331147026127,
+              0.021517246643010995
+            ],
+            "s2-league5-game3": [
+              1.0710474735155717e-05,
+              5.474604301634891e-10
+            ],
+            "s2-league5-game4": [
+              0.018292199228370852,
+              0.004843259436074333
+            ],
+            "s2-league5-game5": [
+              0.10725592978402006,
+              0.03991271366659066
+            ]
+          }
+        }
+      }
+    },
+    "holdout": {
+      "games": {
+        "s1-league2-game2": {
+          "id": 7,
+          "source_turns": 44,
+          "source_winner": 0,
+          "native_winner": 0,
+          "source_start_seat": 0,
+          "native_stop": "terminal",
+          "public_terminal_points": 10,
+          "terminal_unplayed": 1,
+          "terminal_marker": 184,
+          "native_end_views": 44,
+          "by_native_seat": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "winning_windows_by_seat": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_prefix_views": 3,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s1-league3-game3": {
+          "id": 10,
+          "source_turns": 83,
+          "source_winner": 0,
+          "native_winner": 3,
+          "source_start_seat": 1,
+          "native_stop": "terminal",
+          "public_terminal_points": 8,
+          "terminal_unplayed": 2,
+          "terminal_marker": 316,
+          "native_end_views": 83,
+          "by_native_seat": [
+            21,
+            21,
+            21,
+            20
+          ],
+          "winning_windows_by_seat": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "strict_prefix_views": 1,
+          "normalized_robber_views": 1,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s2-league1-game1": {
+          "id": 15,
+          "source_turns": 77,
+          "source_winner": 2,
+          "native_winner": 1,
+          "source_start_seat": 1,
+          "native_stop": "terminal",
+          "public_terminal_points": 10,
+          "terminal_unplayed": 0,
+          "terminal_marker": 305,
+          "native_end_views": 77,
+          "by_native_seat": [
+            20,
+            19,
+            19,
+            19
+          ],
+          "winning_windows_by_seat": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "strict_prefix_views": 3,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s2-league3-game1": {
+          "id": 20,
+          "source_turns": 55,
+          "source_winner": 3,
+          "native_winner": 3,
+          "source_start_seat": 0,
+          "native_stop": "recorded action outside native legal menu",
+          "public_terminal_points": 10,
+          "terminal_unplayed": 0,
+          "terminal_marker": 225,
+          "native_end_views": 44,
+          "by_native_seat": [
+            11,
+            11,
+            11,
+            11
+          ],
+          "winning_windows_by_seat": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "strict_prefix_views": 0,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 11,
+          "positive_windows_without_view": 3
+        },
+        "s2-league3-game5": {
+          "id": 24,
+          "source_turns": 47,
+          "source_winner": 1,
+          "native_winner": 3,
+          "source_start_seat": 2,
+          "native_stop": "terminal",
+          "public_terminal_points": 9,
+          "terminal_unplayed": 1,
+          "terminal_marker": 200,
+          "native_end_views": 47,
+          "by_native_seat": [
+            12,
+            12,
+            12,
+            11
+          ],
+          "winning_windows_by_seat": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "strict_prefix_views": 1,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s2-leagueM-game2": {
+          "id": 19,
+          "source_turns": 67,
+          "source_winner": 3,
+          "native_winner": 3,
+          "source_start_seat": 0,
+          "native_stop": "terminal",
+          "public_terminal_points": 9,
+          "terminal_unplayed": 2,
+          "terminal_marker": 260,
+          "native_end_views": 67,
+          "by_native_seat": [
+            17,
+            17,
+            17,
+            16
+          ],
+          "winning_windows_by_seat": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "strict_prefix_views": 3,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        },
+        "s2-leagueM-game3": {
+          "id": 16,
+          "source_turns": 68,
+          "source_winner": 1,
+          "native_winner": 0,
+          "source_start_seat": 1,
+          "native_stop": "terminal",
+          "public_terminal_points": 8,
+          "terminal_unplayed": 3,
+          "terminal_marker": 268,
+          "native_end_views": 68,
+          "by_native_seat": [
+            17,
+            17,
+            17,
+            17
+          ],
+          "winning_windows_by_seat": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "strict_prefix_views": 2,
+          "normalized_robber_views": 0,
+          "source_ends_without_native_view": 0,
+          "positive_windows_without_view": 0
+        }
+      },
+      "source_end_turns": 441,
+      "scored_end_views": 430,
+      "missing_outcomes_for_scored_views": 0,
+      "rival_win_windows": 18,
+      "distinct_game_wins_represented_by_positive_windows": 6,
+      "strict_prefix_views": 13,
+      "outside_strict_prefix_views": 417,
+      "top_visible_credit": 12.5,
+      "models": {
+        "points_cards": {
+          "game_mean_logloss": 0.12370161385834169,
+          "game_mean_brier_any_rival": 0.03290811705133332,
+          "winning_rival_credit": 13.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 381,
+              "rival_wins": 6,
+              "average_predicted": 0.004262141156516727
+            },
+            "7": {
+              "turns": 30,
+              "rival_wins": 5,
+              "average_predicted": 0.09902156845763148
+            },
+            "8": {
+              "turns": 10,
+              "rival_wins": 4,
+              "average_predicted": 0.29875272803180397
+            },
+            "9_plus": {
+              "turns": 9,
+              "rival_wins": 3,
+              "average_predicted": 0.5067486283354882
+            }
+          },
+          "per_game_losses": {
+            "s1-league2-game2": [
+              0.33930699795108143,
+              0.06594719111581587
+            ],
+            "s1-league3-game3": [
+              0.12681427363302877,
+              0.026696191087916942
+            ],
+            "s2-league1-game1": [
+              0.12560710816206475,
+              0.04369056342744181
+            ],
+            "s2-league3-game1": [
+              0.007296001356208597,
+              0.00042029519212653804
+            ],
+            "s2-league3-game5": [
+              0.11408226697947617,
+              0.040414027189095834
+            ],
+            "s2-leagueM-game2": [
+              0.07726191262794418,
+              0.02792410932414258
+            ],
+            "s2-leagueM-game3": [
+              0.075542736298588,
+              0.025264442022793644
+            ]
+          }
+        },
+        "resources_order": {
+          "game_mean_logloss": 0.11570241504274421,
+          "game_mean_brier_any_rival": 0.031438168826207376,
+          "winning_rival_credit": 14.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 381,
+              "rival_wins": 6,
+              "average_predicted": 0.004713441836890211
+            },
+            "7": {
+              "turns": 30,
+              "rival_wins": 5,
+              "average_predicted": 0.11123820120681885
+            },
+            "8": {
+              "turns": 10,
+              "rival_wins": 4,
+              "average_predicted": 0.31051366245214934
+            },
+            "9_plus": {
+              "turns": 9,
+              "rival_wins": 3,
+              "average_predicted": 0.6714510372681608
+            }
+          },
+          "per_game_losses": {
+            "s1-league2-game2": [
+              0.3159951937963463,
+              0.0653090895922162
+            ],
+            "s1-league3-game3": [
+              0.1317184260094886,
+              0.030988449522836685
+            ],
+            "s2-league1-game1": [
+              0.15735057289769622,
+              0.05633554624878424
+            ],
+            "s2-league3-game1": [
+              0.005833636742788833,
+              0.00020489254543493192
+            ],
+            "s2-league3-game5": [
+              0.0844058900137325,
+              0.029487804291534865
+            ],
+            "s2-leagueM-game2": [
+              0.04870380649177078,
+              0.015907365402366133
+            ],
+            "s2-leagueM-game3": [
+              0.06590937934738633,
+              0.021834034180278537
+            ]
+          }
+        },
+        "routes": {
+          "game_mean_logloss": 0.09495599105126308,
+          "game_mean_brier_any_rival": 0.028621185785446906,
+          "winning_rival_credit": 17.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 381,
+              "rival_wins": 6,
+              "average_predicted": 0.005943365437198361
+            },
+            "7": {
+              "turns": 30,
+              "rival_wins": 5,
+              "average_predicted": 0.12335381544781446
+            },
+            "8": {
+              "turns": 10,
+              "rival_wins": 4,
+              "average_predicted": 0.330105411769952
+            },
+            "9_plus": {
+              "turns": 9,
+              "rival_wins": 3,
+              "average_predicted": 0.7844906034574621
+            }
+          },
+          "per_game_losses": {
+            "s1-league2-game2": [
+              0.22873880821897308,
+              0.0631828294998663
+            ],
+            "s1-league3-game3": [
+              0.08556331549700279,
+              0.023441000105205896
+            ],
+            "s2-league1-game1": [
+              0.15710327432893148,
+              0.05430123544188804
+            ],
+            "s2-league3-game1": [
+              0.018849798723013976,
+              0.001975493994741222
+            ],
+            "s2-league3-game5": [
+              0.08239236585360754,
+              0.028861509601513968
+            ],
+            "s2-leagueM-game2": [
+              0.050327979629365416,
+              0.015652050412941126
+            ],
+            "s2-leagueM-game3": [
+              0.04171639510794732,
+              0.0129341814419718
+            ]
+          }
+        },
+        "championship": {
+          "game_mean_logloss": 0.11885828641828614,
+          "game_mean_brier_any_rival": 0.03439957774383917,
+          "winning_rival_credit": 16.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 381,
+              "rival_wins": 6,
+              "average_predicted": 0.0035138996330101157
+            },
+            "7": {
+              "turns": 30,
+              "rival_wins": 5,
+              "average_predicted": 0.04667430250470219
+            },
+            "8": {
+              "turns": 10,
+              "rival_wins": 4,
+              "average_predicted": 0.23215390143583306
+            },
+            "9_plus": {
+              "turns": 9,
+              "rival_wins": 3,
+              "average_predicted": 0.3603580330309317
+            }
+          },
+          "per_game_losses": {
+            "s1-league2-game2": [
+              0.3004944985353445,
+              0.06470358256784145
+            ],
+            "s1-league3-game3": [
+              0.10576937268789569,
+              0.030857702316888294
+            ],
+            "s2-league1-game1": [
+              0.09960584619092096,
+              0.03211672321415712
+            ],
+            "s2-league3-game1": [
+              0.0033928226404937338,
+              7.901350723752486e-05
+            ],
+            "s2-league3-game5": [
+              0.11087861440839658,
+              0.04061240217584764
+            ],
+            "s2-leagueM-game2": [
+              0.102792990285139,
+              0.035509234090765486
+            ],
+            "s2-leagueM-game3": [
+              0.10907386017981245,
+              0.036918386334136716
+            ]
+          }
+        },
+        "dice_geometry": {
+          "game_mean_logloss": 0.18181768818390484,
+          "game_mean_brier_any_rival": 0.040181661212219826,
+          "winning_rival_credit": 15.0,
+          "calibration": {
+            "0_to_6": {
+              "turns": 381,
+              "rival_wins": 6,
+              "average_predicted": 0.00031663122500572764
+            },
+            "7": {
+              "turns": 30,
+              "rival_wins": 5,
+              "average_predicted": 0.00788198720607669
+            },
+            "8": {
+              "turns": 10,
+              "rival_wins": 4,
+              "average_predicted": 0.06851903764174669
+            },
+            "9_plus": {
+              "turns": 9,
+              "rival_wins": 3,
+              "average_predicted": 0.7290272377086149
+            }
+          },
+          "per_game_losses": {
+            "s1-league2-game2": [
+              0.4732815322490851,
+              0.06799151342306571
+            ],
+            "s1-league3-game3": [
+              0.20569206666522452,
+              0.03549340058061598
+            ],
+            "s2-league1-game1": [
+              0.11081365968423663,
+              0.04183789179161091
+            ],
+            "s2-league3-game1": [
+              0.000275708896871927,
+              1.0802013281493137e-06
+            ],
+            "s2-league3-game5": [
+              0.17998685051344235,
+              0.0561477623516842
+            ],
+            "s2-leagueM-game2": [
+              0.15799565794024678,
+              0.042077323927738504
+            ],
+            "s2-leagueM-game3": [
+              0.14467834133822677,
+              0.037722656209495324
+            ]
+          }
+        }
+      }
+    }
+  }
+}
