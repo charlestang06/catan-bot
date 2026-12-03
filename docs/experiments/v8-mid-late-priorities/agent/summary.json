@@ -1,0 +1,2819 @@
+{
+  "archived": {
+    "all": {
+      "boards": 512,
+      "final_focal_vp_in_losses": {
+        "2": 1,
+        "3": 13,
+        "4": 13,
+        "5": 67,
+        "6": 86,
+        "7": 66,
+        "8": 56,
+        "9": 48
+      },
+      "wins": 162
+    },
+    "mixed": {
+      "boards": 256,
+      "final_focal_vp_in_losses": {
+        "3": 1,
+        "4": 7,
+        "5": 29,
+        "6": 36,
+        "7": 30,
+        "8": 27,
+        "9": 26
+      },
+      "wins": 100
+    },
+    "peers": {
+      "boards": 256,
+      "final_focal_vp_in_losses": {
+        "2": 1,
+        "3": 12,
+        "4": 6,
+        "5": 38,
+        "6": 50,
+        "7": 36,
+        "8": 29,
+        "9": 22
+      },
+      "wins": 62
+    }
+  },
+  "replayed": {
+    "all": {
+      "all_endturns_by_max_visible_rival": {
+        "0\u20135": 702,
+        "6": 118,
+        "7": 127,
+        "8": 60,
+        "9": 27
+      },
+      "awards": {
+        "army_gained_during_final_rotation": 5,
+        "army_on_terminal_move": 3,
+        "longest_gained_during_final_rotation": 9,
+        "longest_on_terminal_move": 9
+      },
+      "counts": {
+        "boards": 64,
+        "last_robber_turn_actually_targeted_winner": 5,
+        "last_robber_turn_had_alternative_winner_victim": 6,
+        "last_robber_turn_had_winner_as_legal_victim": 10,
+        "last_turn_had_competing_paid_purchase": 14,
+        "last_turn_had_robber": 10,
+        "losses": 41,
+        "same_hex_alternative_winner_victim": 2,
+        "winner_behind_visible_rival_leader": 12,
+        "winner_below_8_visible_at_least_9_actual": 5,
+        "winner_held_hidden_vp": 28,
+        "winner_sole_visible_rival_leader": 24,
+        "winner_tied_visible_rival_leader": 5,
+        "winner_was_at_least_9_actual": 26
+      },
+      "opponent_wins_before_next_by_max_visible_rival": {
+        "0\u20135": 0,
+        "6": 2,
+        "7": 8,
+        "8": 17,
+        "9": 14
+      },
+      "other_public_leader_examples": [
+        {
+          "board": 999342005,
+          "end": {
+            "own_total": 7,
+            "players": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 5,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 7,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 9,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "referee_actual_vp": [
+              9,
+              7,
+              7,
+              7
+            ],
+            "turn": 68
+          },
+          "purchases": [],
+          "seat": 2,
+          "terminal": {
+            "action": "BUY_DEVELOPMENT_CARD",
+            "actor": 3,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 9,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 3,
+                "knights": 3,
+                "longest": false,
+                "resources": 3,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 9,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 2,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "target": null,
+            "turn": 69,
+            "turn_owner_before": 3
+          },
+          "winner": 3
+        },
+        {
+          "board": 999342007,
+          "end": {
+            "own_total": 6,
+            "players": [
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 13,
+                "road": 3,
+                "vp": 3
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": true,
+                "resources": 9,
+                "road": 6,
+                "vp": 8
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 4,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "referee_actual_vp": [
+              6,
+              8,
+              8,
+              6
+            ],
+            "turn": 73
+          },
+          "purchases": [],
+          "seat": 3,
+          "terminal": {
+            "action": "BUILD_ROAD",
+            "actor": 2,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 3,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 9,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 4,
+                "longest": true,
+                "resources": 5,
+                "road": 7,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 11,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 3,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": true,
+                "resources": 9,
+                "road": 6,
+                "vp": 8
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 4,
+                "longest": false,
+                "resources": 7,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 11,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "target": 24,
+            "turn": 76,
+            "turn_owner_before": 2
+          },
+          "winner": 2
+        }
+      ],
+      "purchase_kind_with_competing_legal_type_on_loss_boards": {
+        "BUILD_CITY": 4,
+        "BUILD_ROAD": 1,
+        "BUILD_SETTLEMENT": 8,
+        "BUY_DEVELOPMENT_CARD": 2
+      },
+      "robber_examples": [
+        {
+          "board": 999342031,
+          "end": {
+            "own_total": 7,
+            "players": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 0,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 4,
+                "knights": 5,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 5,
+                "longest": true,
+                "resources": 5,
+                "road": 7,
+                "vp": 7
+              }
+            ],
+            "referee_actual_vp": [
+              5,
+              8,
+              9,
+              7
+            ],
+            "turn": 105
+          },
+          "purchases": [],
+          "robber": {
+            "legal_victims": [
+              0,
+              2
+            ],
+            "players": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 6,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 0,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 4,
+                "knights": 5,
+                "longest": false,
+                "resources": 3,
+                "road": 4,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 4,
+                "longest": true,
+                "resources": 5,
+                "road": 7,
+                "vp": 7
+              }
+            ],
+            "same_hex_victims": [
+              0,
+              2
+            ],
+            "tile": 1,
+            "turn": 105,
+            "version": 423,
+            "victim": 0
+          },
+          "seat": 3,
+          "terminal": {
+            "action": "BUILD_ROAD",
+            "actor": 2,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 3,
+                "knights": 5,
+                "longest": true,
+                "resources": 5,
+                "road": 8,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 5,
+                "longest": false,
+                "resources": 4,
+                "road": 7,
+                "vp": 5
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 3,
+                "knights": 5,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 5,
+                "longest": true,
+                "resources": 4,
+                "road": 7,
+                "vp": 7
+              }
+            ],
+            "target": 24,
+            "turn": 108,
+            "turn_owner_before": 2
+          },
+          "winner": 2
+        },
+        {
+          "board": 999342043,
+          "end": {
+            "own_total": 6,
+            "players": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 8,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 3,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 8,
+                "road": 9,
+                "vp": 7
+              }
+            ],
+            "referee_actual_vp": [
+              7,
+              6,
+              3,
+              8
+            ],
+            "turn": 67
+          },
+          "purchases": [
+            {
+              "kind": "BUILD_CITY",
+              "options": [
+                "BUILD_CITY",
+                "BUY_DEVELOPMENT_CARD"
+              ],
+              "target": 16,
+              "turn": 67,
+              "version": 256
+            }
+          ],
+          "robber": {
+            "legal_victims": [
+              0,
+              2,
+              3
+            ],
+            "players": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 9,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 8,
+                "road": 9,
+                "vp": 7
+              }
+            ],
+            "same_hex_victims": [
+              0
+            ],
+            "tile": 15,
+            "turn": 67,
+            "version": 258,
+            "victim": 0
+          },
+          "seat": 1,
+          "terminal": {
+            "action": "BUILD_SETTLEMENT",
+            "actor": 3,
+            "players_after": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 0,
+                "road": 9,
+                "vp": 9
+              }
+            ],
+            "players_before": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 4,
+                "road": 9,
+                "vp": 8
+              }
+            ],
+            "target": 2,
+            "turn": 69,
+            "turn_owner_before": 3
+          },
+          "winner": 3
+        },
+        {
+          "board": 999342046,
+          "end": {
+            "own_total": 5,
+            "players": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 8,
+                "road": 10,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "referee_actual_vp": [
+              9,
+              6,
+              9,
+              5
+            ],
+            "turn": 89
+          },
+          "purchases": [],
+          "robber": {
+            "legal_victims": [
+              0,
+              1,
+              2
+            ],
+            "players": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 8,
+                "road": 10,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 5,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "same_hex_victims": [
+              1,
+              2
+            ],
+            "tile": 9,
+            "turn": 89,
+            "version": 392,
+            "victim": 2
+          },
+          "seat": 3,
+          "terminal": {
+            "action": "BUILD_CITY",
+            "actor": 0,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 10,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 6,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 6,
+                "road": 10,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 6,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "target": 14,
+            "turn": 90,
+            "turn_owner_before": 0
+          },
+          "winner": 0
+        }
+      ],
+      "terminal_action": {
+        "BUILD_CITY": 15,
+        "BUILD_ROAD": 9,
+        "BUILD_SETTLEMENT": 9,
+        "BUY_DEVELOPMENT_CARD": 5,
+        "PLAY_KNIGHT_CARD": 3
+      },
+      "winners_held_hidden_vp": {
+        "0": 13,
+        "1": 22,
+        "2": 5,
+        "4": 1
+      },
+      "winners_visible_vp_at_last_focal_end": {
+        "5": 1,
+        "6": 5,
+        "7": 11,
+        "8": 14,
+        "9": 10
+      }
+    },
+    "mixed": {
+      "all_endturns_by_max_visible_rival": {
+        "0\u20135": 370,
+        "6": 53,
+        "7": 83,
+        "8": 27,
+        "9": 12
+      },
+      "awards": {
+        "army_gained_during_final_rotation": 3,
+        "army_on_terminal_move": 1,
+        "longest_gained_during_final_rotation": 4,
+        "longest_on_terminal_move": 4
+      },
+      "counts": {
+        "boards": 32,
+        "last_robber_turn_actually_targeted_winner": 3,
+        "last_robber_turn_had_alternative_winner_victim": 3,
+        "last_robber_turn_had_winner_as_legal_victim": 5,
+        "last_turn_had_competing_paid_purchase": 5,
+        "last_turn_had_robber": 5,
+        "losses": 18,
+        "same_hex_alternative_winner_victim": 2,
+        "winner_behind_visible_rival_leader": 5,
+        "winner_below_8_visible_at_least_9_actual": 4,
+        "winner_held_hidden_vp": 14,
+        "winner_sole_visible_rival_leader": 10,
+        "winner_tied_visible_rival_leader": 3,
+        "winner_was_at_least_9_actual": 11
+      },
+      "opponent_wins_before_next_by_max_visible_rival": {
+        "0\u20135": 0,
+        "6": 1,
+        "7": 5,
+        "8": 6,
+        "9": 6
+      },
+      "other_public_leader_examples": [
+        {
+          "board": 999342005,
+          "end": {
+            "own_total": 7,
+            "players": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 5,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 7,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 9,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "referee_actual_vp": [
+              9,
+              7,
+              7,
+              7
+            ],
+            "turn": 68
+          },
+          "purchases": [],
+          "seat": 2,
+          "terminal": {
+            "action": "BUY_DEVELOPMENT_CARD",
+            "actor": 3,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 9,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 3,
+                "knights": 3,
+                "longest": false,
+                "resources": 3,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 9,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 2,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "target": null,
+            "turn": 69,
+            "turn_owner_before": 3
+          },
+          "winner": 3
+        },
+        {
+          "board": 999342007,
+          "end": {
+            "own_total": 6,
+            "players": [
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 13,
+                "road": 3,
+                "vp": 3
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": true,
+                "resources": 9,
+                "road": 6,
+                "vp": 8
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 4,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "referee_actual_vp": [
+              6,
+              8,
+              8,
+              6
+            ],
+            "turn": 73
+          },
+          "purchases": [],
+          "seat": 3,
+          "terminal": {
+            "action": "BUILD_ROAD",
+            "actor": 2,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 3,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 9,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 4,
+                "longest": true,
+                "resources": 5,
+                "road": 7,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 11,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 3,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": true,
+                "resources": 9,
+                "road": 6,
+                "vp": 8
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 4,
+                "longest": false,
+                "resources": 7,
+                "road": 6,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": false,
+                "resources": 11,
+                "road": 2,
+                "vp": 6
+              }
+            ],
+            "target": 24,
+            "turn": 76,
+            "turn_owner_before": 2
+          },
+          "winner": 2
+        }
+      ],
+      "purchase_kind_with_competing_legal_type_on_loss_boards": {
+        "BUILD_CITY": 1,
+        "BUILD_SETTLEMENT": 2,
+        "BUY_DEVELOPMENT_CARD": 2
+      },
+      "robber_examples": [
+        {
+          "board": 999342031,
+          "end": {
+            "own_total": 7,
+            "players": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 0,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 4,
+                "knights": 5,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 5,
+                "longest": true,
+                "resources": 5,
+                "road": 7,
+                "vp": 7
+              }
+            ],
+            "referee_actual_vp": [
+              5,
+              8,
+              9,
+              7
+            ],
+            "turn": 105
+          },
+          "purchases": [],
+          "robber": {
+            "legal_victims": [
+              0,
+              2
+            ],
+            "players": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 6,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 0,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 4,
+                "knights": 5,
+                "longest": false,
+                "resources": 3,
+                "road": 4,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 4,
+                "longest": true,
+                "resources": 5,
+                "road": 7,
+                "vp": 7
+              }
+            ],
+            "same_hex_victims": [
+              0,
+              2
+            ],
+            "tile": 1,
+            "turn": 105,
+            "version": 423,
+            "victim": 0
+          },
+          "seat": 3,
+          "terminal": {
+            "action": "BUILD_ROAD",
+            "actor": 2,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 3,
+                "knights": 5,
+                "longest": true,
+                "resources": 5,
+                "road": 8,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 5,
+                "longest": false,
+                "resources": 4,
+                "road": 7,
+                "vp": 5
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 4
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 6,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 3,
+                "knights": 5,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 5,
+                "longest": true,
+                "resources": 4,
+                "road": 7,
+                "vp": 7
+              }
+            ],
+            "target": 24,
+            "turn": 108,
+            "turn_owner_before": 2
+          },
+          "winner": 2
+        },
+        {
+          "board": 999342043,
+          "end": {
+            "own_total": 6,
+            "players": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 8,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 3,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 8,
+                "road": 9,
+                "vp": 7
+              }
+            ],
+            "referee_actual_vp": [
+              7,
+              6,
+              3,
+              8
+            ],
+            "turn": 67
+          },
+          "purchases": [
+            {
+              "kind": "BUILD_CITY",
+              "options": [
+                "BUILD_CITY",
+                "BUY_DEVELOPMENT_CARD"
+              ],
+              "target": 16,
+              "turn": 67,
+              "version": 256
+            }
+          ],
+          "robber": {
+            "legal_victims": [
+              0,
+              2,
+              3
+            ],
+            "players": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 9,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 8,
+                "road": 9,
+                "vp": 7
+              }
+            ],
+            "same_hex_victims": [
+              0
+            ],
+            "tile": 15,
+            "turn": 67,
+            "version": 258,
+            "victim": 0
+          },
+          "seat": 1,
+          "terminal": {
+            "action": "BUILD_SETTLEMENT",
+            "actor": 3,
+            "players_after": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 0,
+                "road": 9,
+                "vp": 9
+              }
+            ],
+            "players_before": [
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 3,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 10,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 2
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 4,
+                "road": 9,
+                "vp": 8
+              }
+            ],
+            "target": 2,
+            "turn": 69,
+            "turn_owner_before": 3
+          },
+          "winner": 3
+        },
+        {
+          "board": 999342059,
+          "end": {
+            "own_total": 7,
+            "players": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 2,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 4,
+                "road": 5,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 4,
+                "knights": 5,
+                "longest": false,
+                "resources": 11,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "referee_actual_vp": [
+              5,
+              7,
+              7,
+              9
+            ],
+            "turn": 75
+          },
+          "purchases": [
+            {
+              "kind": "BUY_DEVELOPMENT_CARD",
+              "options": [
+                "BUILD_ROAD",
+                "BUY_DEVELOPMENT_CARD"
+              ],
+              "target": null,
+              "turn": 75,
+              "version": 313
+            }
+          ],
+          "robber": {
+            "legal_victims": [
+              0,
+              2,
+              3
+            ],
+            "players": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 2,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 6,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 4,
+                "road": 5,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 4,
+                "knights": 5,
+                "longest": false,
+                "resources": 5,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "same_hex_victims": [
+              0,
+              3
+            ],
+            "tile": 8,
+            "turn": 75,
+            "version": 309,
+            "victim": 0
+          },
+          "seat": 1,
+          "terminal": {
+            "action": "BUY_DEVELOPMENT_CARD",
+            "actor": 3,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 2,
+                "longest": false,
+                "resources": 5,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 3,
+                "road": 5,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 4,
+                "knights": 6,
+                "longest": false,
+                "resources": 3,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 3,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 2,
+                "longest": false,
+                "resources": 5,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": true,
+                "resources": 3,
+                "road": 5,
+                "vp": 6
+              },
+              {
+                "army": true,
+                "dev": 3,
+                "knights": 6,
+                "longest": false,
+                "resources": 6,
+                "road": 2,
+                "vp": 8
+              }
+            ],
+            "target": null,
+            "turn": 77,
+            "turn_owner_before": 3
+          },
+          "winner": 3
+        }
+      ],
+      "terminal_action": {
+        "BUILD_CITY": 5,
+        "BUILD_ROAD": 4,
+        "BUILD_SETTLEMENT": 3,
+        "BUY_DEVELOPMENT_CARD": 5,
+        "PLAY_KNIGHT_CARD": 1
+      },
+      "winners_held_hidden_vp": {
+        "0": 4,
+        "1": 10,
+        "2": 4
+      },
+      "winners_visible_vp_at_last_focal_end": {
+        "6": 3,
+        "7": 8,
+        "8": 3,
+        "9": 4
+      }
+    },
+    "peers": {
+      "all_endturns_by_max_visible_rival": {
+        "0\u20135": 332,
+        "6": 65,
+        "7": 44,
+        "8": 33,
+        "9": 15
+      },
+      "awards": {
+        "army_gained_during_final_rotation": 2,
+        "army_on_terminal_move": 2,
+        "longest_gained_during_final_rotation": 5,
+        "longest_on_terminal_move": 5
+      },
+      "counts": {
+        "boards": 32,
+        "last_robber_turn_actually_targeted_winner": 2,
+        "last_robber_turn_had_alternative_winner_victim": 3,
+        "last_robber_turn_had_winner_as_legal_victim": 5,
+        "last_turn_had_competing_paid_purchase": 9,
+        "last_turn_had_robber": 5,
+        "losses": 23,
+        "same_hex_alternative_winner_victim": 0,
+        "winner_behind_visible_rival_leader": 7,
+        "winner_below_8_visible_at_least_9_actual": 1,
+        "winner_held_hidden_vp": 14,
+        "winner_sole_visible_rival_leader": 14,
+        "winner_tied_visible_rival_leader": 2,
+        "winner_was_at_least_9_actual": 15
+      },
+      "opponent_wins_before_next_by_max_visible_rival": {
+        "0\u20135": 0,
+        "6": 1,
+        "7": 3,
+        "8": 11,
+        "9": 8
+      },
+      "other_public_leader_examples": [
+        {
+          "board": 999342008,
+          "end": {
+            "own_total": 5,
+            "players": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 4,
+                "road": 8,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": true,
+                "resources": 7,
+                "road": 8,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 0,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 0,
+                "longest": false,
+                "resources": 1,
+                "road": 7,
+                "vp": 5
+              }
+            ],
+            "referee_actual_vp": [
+              5,
+              8,
+              8,
+              7
+            ],
+            "turn": 74
+          },
+          "purchases": [],
+          "seat": 0,
+          "terminal": {
+            "action": "PLAY_KNIGHT_CARD",
+            "actor": 1,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 4,
+                "road": 8,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 3,
+                "longest": true,
+                "resources": 7,
+                "road": 8,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 0,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 0,
+                "longest": false,
+                "resources": 1,
+                "road": 7,
+                "vp": 5
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 0,
+                "longest": false,
+                "resources": 4,
+                "road": 8,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": true,
+                "resources": 7,
+                "road": 8,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 0,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 0,
+                "longest": false,
+                "resources": 1,
+                "road": 7,
+                "vp": 5
+              }
+            ],
+            "target": null,
+            "turn": 75,
+            "turn_owner_before": 1
+          },
+          "winner": 1
+        },
+        {
+          "board": 999342014,
+          "end": {
+            "own_total": 7,
+            "players": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 8,
+                "road": 3,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": false,
+                "resources": 7,
+                "road": 3,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": true,
+                "resources": 3,
+                "road": 5,
+                "vp": 7
+              },
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 3,
+                "road": 4,
+                "vp": 7
+              }
+            ],
+            "referee_actual_vp": [
+              7,
+              8,
+              8,
+              7
+            ],
+            "turn": 61
+          },
+          "purchases": [
+            {
+              "kind": "BUILD_SETTLEMENT",
+              "options": [
+                "BUILD_ROAD",
+                "BUILD_SETTLEMENT"
+              ],
+              "target": 41,
+              "turn": 61,
+              "version": 267
+            }
+          ],
+          "seat": 3,
+          "terminal": {
+            "action": "BUILD_SETTLEMENT",
+            "actor": 1,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 3,
+                "road": 4,
+                "vp": 7
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": true,
+                "resources": 3,
+                "road": 5,
+                "vp": 7
+              },
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 8,
+                "road": 4,
+                "vp": 7
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 3,
+                "knights": 1,
+                "longest": false,
+                "resources": 7,
+                "road": 4,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": true,
+                "resources": 3,
+                "road": 5,
+                "vp": 7
+              },
+              {
+                "army": true,
+                "dev": 0,
+                "knights": 3,
+                "longest": false,
+                "resources": 8,
+                "road": 4,
+                "vp": 7
+              }
+            ],
+            "target": 34,
+            "turn": 63,
+            "turn_owner_before": 1
+          },
+          "winner": 1
+        }
+      ],
+      "purchase_kind_with_competing_legal_type_on_loss_boards": {
+        "BUILD_CITY": 3,
+        "BUILD_ROAD": 1,
+        "BUILD_SETTLEMENT": 6
+      },
+      "robber_examples": [
+        {
+          "board": 999342046,
+          "end": {
+            "own_total": 5,
+            "players": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 8,
+                "road": 10,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 5,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "referee_actual_vp": [
+              9,
+              6,
+              9,
+              5
+            ],
+            "turn": 89
+          },
+          "purchases": [],
+          "robber": {
+            "legal_victims": [
+              0,
+              1,
+              2
+            ],
+            "players": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 8,
+                "road": 10,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 5,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "same_hex_victims": [
+              1,
+              2
+            ],
+            "tile": 9,
+            "turn": 89,
+            "version": 392,
+            "victim": 2
+          },
+          "seat": 3,
+          "terminal": {
+            "action": "BUILD_CITY",
+            "actor": 0,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 1,
+                "road": 10,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 6,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 1,
+                "longest": true,
+                "resources": 6,
+                "road": 10,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 5
+              },
+              {
+                "army": true,
+                "dev": 1,
+                "knights": 6,
+                "longest": false,
+                "resources": 6,
+                "road": 3,
+                "vp": 8
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 3,
+                "longest": false,
+                "resources": 6,
+                "road": 4,
+                "vp": 4
+              }
+            ],
+            "target": 14,
+            "turn": 90,
+            "turn_owner_before": 0
+          },
+          "winner": 0
+        },
+        {
+          "board": 999342052,
+          "end": {
+            "own_total": 3,
+            "players": [
+              {
+                "army": false,
+                "dev": 4,
+                "knights": 0,
+                "longest": false,
+                "resources": 4,
+                "road": 3,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 6,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 2,
+                "longest": false,
+                "resources": 4,
+                "road": 2,
+                "vp": 3
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": true,
+                "resources": 2,
+                "road": 6,
+                "vp": 6
+              }
+            ],
+            "referee_actual_vp": [
+              9,
+              5,
+              3,
+              6
+            ],
+            "turn": 56
+          },
+          "purchases": [],
+          "robber": {
+            "legal_victims": [
+              0,
+              1,
+              3
+            ],
+            "players": [
+              {
+                "army": false,
+                "dev": 4,
+                "knights": 0,
+                "longest": false,
+                "resources": 2,
+                "road": 3,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 4,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 2,
+                "vp": 3
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": true,
+                "resources": 3,
+                "road": 6,
+                "vp": 6
+              }
+            ],
+            "same_hex_victims": [
+              1,
+              3
+            ],
+            "tile": 3,
+            "turn": 56,
+            "version": 228,
+            "victim": 3
+          },
+          "seat": 2,
+          "terminal": {
+            "action": "BUILD_CITY",
+            "actor": 0,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 4,
+                "knights": 0,
+                "longest": false,
+                "resources": 1,
+                "road": 3,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 5,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 2,
+                "vp": 3
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": true,
+                "resources": 3,
+                "road": 6,
+                "vp": 6
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 4,
+                "knights": 0,
+                "longest": false,
+                "resources": 6,
+                "road": 3,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 5,
+                "road": 5,
+                "vp": 5
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 2,
+                "vp": 3
+              },
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 1,
+                "longest": true,
+                "resources": 3,
+                "road": 6,
+                "vp": 6
+              }
+            ],
+            "target": 20,
+            "turn": 58,
+            "turn_owner_before": 0
+          },
+          "winner": 0
+        },
+        {
+          "board": 999342056,
+          "end": {
+            "own_total": 6,
+            "players": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 3,
+                "road": 4,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": true,
+                "resources": 8,
+                "road": 6,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 7,
+                "road": 2,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 0,
+                "longest": false,
+                "resources": 3,
+                "road": 6,
+                "vp": 4
+              }
+            ],
+            "referee_actual_vp": [
+              6,
+              9,
+              7,
+              6
+            ],
+            "turn": 58
+          },
+          "purchases": [],
+          "robber": {
+            "legal_victims": [
+              1,
+              2,
+              3
+            ],
+            "players": [
+              {
+                "army": false,
+                "dev": 0,
+                "knights": 2,
+                "longest": false,
+                "resources": 10,
+                "road": 4,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": true,
+                "resources": 8,
+                "road": 6,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 7,
+                "road": 2,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 0,
+                "longest": false,
+                "resources": 4,
+                "road": 6,
+                "vp": 4
+              }
+            ],
+            "same_hex_victims": [
+              2,
+              3
+            ],
+            "tile": 14,
+            "turn": 58,
+            "version": 255,
+            "victim": 3
+          },
+          "seat": 0,
+          "terminal": {
+            "action": "BUILD_CITY",
+            "actor": 1,
+            "players_after": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": true,
+                "resources": 0,
+                "road": 6,
+                "vp": 10
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 7,
+                "road": 2,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 0,
+                "longest": false,
+                "resources": 3,
+                "road": 6,
+                "vp": 4
+              }
+            ],
+            "players_before": [
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 2,
+                "longest": false,
+                "resources": 2,
+                "road": 4,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": true,
+                "resources": 5,
+                "road": 6,
+                "vp": 9
+              },
+              {
+                "army": false,
+                "dev": 1,
+                "knights": 1,
+                "longest": false,
+                "resources": 7,
+                "road": 2,
+                "vp": 6
+              },
+              {
+                "army": false,
+                "dev": 2,
+                "knights": 0,
+                "longest": false,
+                "resources": 3,
+                "road": 6,
+                "vp": 4
+              }
+            ],
+            "target": 11,
+            "turn": 59,
+            "turn_owner_before": 1
+          },
+          "winner": 1
+        }
+      ],
+      "terminal_action": {
+        "BUILD_CITY": 10,
+        "BUILD_ROAD": 5,
+        "BUILD_SETTLEMENT": 6,
+        "PLAY_KNIGHT_CARD": 2
+      },
+      "winners_held_hidden_vp": {
+        "0": 9,
+        "1": 12,
+        "2": 1,
+        "4": 1
+      },
+      "winners_visible_vp_at_last_focal_end": {
+        "5": 1,
+        "6": 2,
+        "7": 3,
+        "8": 11,
+        "9": 6
+      }
+    }
+  },
+  "journal_sha256": "3ca847c22d180a18989b9cb33731e60f4340dcc43f9c14b6ce06b965c98d08a6"
+}

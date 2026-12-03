@@ -1,0 +1,1565 @@
+{
+  "summary": {
+    "first_qualifying_human_upgrade_per_game_seat": {
+      "all": {
+        "decisions": 15,
+        "games": 9,
+        "game_seats": 15,
+        "chosen_among_max_raw_pips": 13,
+        "raw_pips_tied_at_top": 0,
+        "chosen_among_max_currently_unblocked_pips": 13,
+        "strict_public_prefix": 0
+      },
+      "development": {
+        "decisions": 9,
+        "games": 5,
+        "game_seats": 9,
+        "chosen_among_max_raw_pips": 8,
+        "raw_pips_tied_at_top": 0,
+        "chosen_among_max_currently_unblocked_pips": 8,
+        "strict_public_prefix": 0
+      },
+      "holdout": {
+        "decisions": 6,
+        "games": 4,
+        "game_seats": 6,
+        "chosen_among_max_raw_pips": 5,
+        "raw_pips_tied_at_top": 0,
+        "chosen_among_max_currently_unblocked_pips": 5,
+        "strict_public_prefix": 0
+      }
+    },
+    "all_qualifying_human_upgrades": {
+      "all": {
+        "decisions": 19,
+        "games": 9,
+        "game_seats": 15,
+        "chosen_among_max_raw_pips": 16,
+        "raw_pips_tied_at_top": 2,
+        "chosen_among_max_currently_unblocked_pips": 16,
+        "strict_public_prefix": 0
+      },
+      "development": {
+        "decisions": 12,
+        "games": 5,
+        "game_seats": 9,
+        "chosen_among_max_raw_pips": 10,
+        "raw_pips_tied_at_top": 1,
+        "chosen_among_max_currently_unblocked_pips": 10,
+        "strict_public_prefix": 0
+      },
+      "holdout": {
+        "decisions": 7,
+        "games": 4,
+        "game_seats": 6,
+        "chosen_among_max_raw_pips": 6,
+        "raw_pips_tied_at_top": 1,
+        "chosen_among_max_currently_unblocked_pips": 6,
+        "strict_public_prefix": 0
+      }
+    },
+    "only_players_first_city_owned": {
+      "all": {
+        "decisions": 8,
+        "games": 6,
+        "game_seats": 8,
+        "chosen_among_max_raw_pips": 6,
+        "raw_pips_tied_at_top": 0,
+        "chosen_among_max_currently_unblocked_pips": 6,
+        "strict_public_prefix": 0
+      },
+      "development": {
+        "decisions": 4,
+        "games": 3,
+        "game_seats": 4,
+        "chosen_among_max_raw_pips": 3,
+        "raw_pips_tied_at_top": 0,
+        "chosen_among_max_currently_unblocked_pips": 3,
+        "strict_public_prefix": 0
+      },
+      "holdout": {
+        "decisions": 4,
+        "games": 3,
+        "game_seats": 4,
+        "chosen_among_max_raw_pips": 3,
+        "raw_pips_tied_at_top": 0,
+        "chosen_among_max_currently_unblocked_pips": 3,
+        "strict_public_prefix": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "s2-league5-game1:ordinary:116",
+      "game": "s2-league5-game1",
+      "event_index": 116,
+      "split": "development",
+      "seat": 0,
+      "turn": 34,
+      "own_points": 4,
+      "highest_visible_rival_points": 5,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 13,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 13,
+          "pips": 11,
+          "live_pips": 11,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 49,
+          "pips": 4,
+          "live_pips": 0,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": true
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game1:ordinary:176",
+      "game": "s2-league5-game1",
+      "event_index": 176,
+      "split": "development",
+      "seat": 0,
+      "turn": 50,
+      "own_points": 6,
+      "highest_visible_rival_points": 8,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 40,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 40,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 49,
+          "pips": 4,
+          "live_pips": 4,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": false
+    },
+    {
+      "id": "s2-league5-game2:ordinary:93",
+      "game": "s2-league5-game2",
+      "event_index": 93,
+      "split": "development",
+      "seat": 2,
+      "turn": 28,
+      "own_points": 4,
+      "highest_visible_rival_points": 4,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 32,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 32,
+          "pips": 9,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": true
+            }
+          ]
+        },
+        {
+          "vertex": 44,
+          "pips": 5,
+          "live_pips": 1,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": true
+            },
+            {
+              "resource": "SHEEP",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game2:ordinary:117",
+      "game": "s2-league5-game2",
+      "event_index": 117,
+      "split": "development",
+      "seat": 0,
+      "turn": 34,
+      "own_points": 4,
+      "highest_visible_rival_points": 5,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 21,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 21,
+          "pips": 9,
+          "live_pips": 9,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 7,
+          "pips": 7,
+          "live_pips": 7,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game2:ordinary:207",
+      "game": "s2-league5-game2",
+      "event_index": 207,
+      "split": "development",
+      "seat": 1,
+      "turn": 55,
+      "own_points": 6,
+      "highest_visible_rival_points": 7,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 38,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 22,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "ORE",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 38,
+          "pips": 12,
+          "live_pips": 12,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 48,
+          "pips": 4,
+          "live_pips": 4,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game2:ordinary:211",
+      "game": "s2-league5-game2",
+      "event_index": 211,
+      "split": "development",
+      "seat": 2,
+      "turn": 56,
+      "own_points": 6,
+      "highest_visible_rival_points": 7,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 46,
+      "top_raw_pips": true,
+      "tie_at_top_raw": true,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 44,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 46,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": false
+    },
+    {
+      "id": "s2-league5-game3:ordinary:219",
+      "game": "s2-league5-game3",
+      "event_index": 219,
+      "split": "development",
+      "seat": 0,
+      "turn": 62,
+      "own_points": 5,
+      "highest_visible_rival_points": 8,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 38,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 17,
+          "pips": 3,
+          "live_pips": 3,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 2,
+          "pips": 8,
+          "live_pips": 8,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 12,
+              "pips": 1,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 38,
+          "pips": 12,
+          "live_pips": 12,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 40,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 41,
+          "pips": 8,
+          "live_pips": 7,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": true
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game4:ordinary:235",
+      "game": "s2-league5-game4",
+      "event_index": 235,
+      "split": "development",
+      "seat": 2,
+      "turn": 64,
+      "own_points": 5,
+      "highest_visible_rival_points": 7,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 24,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 22,
+          "pips": 3,
+          "live_pips": 3,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 24,
+          "pips": 12,
+          "live_pips": 12,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 35,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 41,
+          "pips": 8,
+          "live_pips": 8,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 47,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "ORE",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game4:ordinary:265",
+      "game": "s2-league5-game4",
+      "event_index": 265,
+      "split": "development",
+      "seat": 1,
+      "turn": 71,
+      "own_points": 5,
+      "highest_visible_rival_points": 7,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 14,
+      "top_raw_pips": false,
+      "tie_at_top_raw": false,
+      "top_live_pips": false,
+      "sites": [
+        {
+          "vertex": 14,
+          "pips": 7,
+          "live_pips": 7,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 3,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 2,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 12,
+              "pips": 1,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 3,
+              "pips": 2,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 29,
+          "pips": 6,
+          "live_pips": 6,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 38,
+          "pips": 11,
+          "live_pips": 11,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game4:ordinary:270",
+      "game": "s2-league5-game4",
+      "event_index": 270,
+      "split": "development",
+      "seat": 2,
+      "turn": 72,
+      "own_points": 6,
+      "highest_visible_rival_points": 7,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 47,
+      "top_raw_pips": false,
+      "tie_at_top_raw": false,
+      "top_live_pips": false,
+      "sites": [
+        {
+          "vertex": 22,
+          "pips": 3,
+          "live_pips": 3,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 35,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 41,
+          "pips": 8,
+          "live_pips": 8,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 47,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "ORE",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": false
+    },
+    {
+      "id": "s2-league5-game5:ordinary:156",
+      "game": "s2-league5-game5",
+      "event_index": 156,
+      "split": "development",
+      "seat": 0,
+      "turn": 42,
+      "own_points": 4,
+      "highest_visible_rival_points": 4,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 32,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 32,
+          "pips": 9,
+          "live_pips": 9,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 46,
+          "pips": 6,
+          "live_pips": 6,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league5-game5:ordinary:203",
+      "game": "s2-league5-game5",
+      "event_index": 203,
+      "split": "development",
+      "seat": 1,
+      "turn": 55,
+      "own_points": 4,
+      "highest_visible_rival_points": 6,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 20,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 12,
+          "pips": 8,
+          "live_pips": 8,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 19,
+          "pips": 9,
+          "live_pips": 9,
+          "tiles": [
+            {
+              "resource": "ORE",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 3,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 20,
+          "pips": 12,
+          "live_pips": 12,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s1-league2-game2:ordinary:151",
+      "game": "s1-league2-game2",
+      "event_index": 151,
+      "split": "holdout",
+      "seat": 1,
+      "turn": 43,
+      "own_points": 4,
+      "highest_visible_rival_points": 7,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 9,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 16,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 9,
+          "pips": 13,
+          "live_pips": 13,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league1-game1:ordinary:190",
+      "game": "s2-league1-game1",
+      "event_index": 190,
+      "split": "holdout",
+      "seat": 2,
+      "turn": 56,
+      "own_points": 5,
+      "highest_visible_rival_points": 5,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 41,
+      "top_raw_pips": false,
+      "tie_at_top_raw": false,
+      "top_live_pips": false,
+      "sites": [
+        {
+          "vertex": 13,
+          "pips": 11,
+          "live_pips": 11,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 41,
+          "pips": 8,
+          "live_pips": 8,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 50,
+          "pips": 6,
+          "live_pips": 1,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 2,
+              "pips": 1,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": true
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-league1-game1:ordinary:235",
+      "game": "s2-league1-game1",
+      "event_index": 235,
+      "split": "holdout",
+      "seat": 1,
+      "turn": 67,
+      "own_points": 6,
+      "highest_visible_rival_points": 7,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 23,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 23,
+          "pips": 8,
+          "live_pips": 8,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 4,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:111",
+      "game": "s2-leagueM-game2",
+      "event_index": 111,
+      "split": "holdout",
+      "seat": 3,
+      "turn": 33,
+      "own_points": 4,
+      "highest_visible_rival_points": 2,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 38,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 21,
+          "pips": 9,
+          "live_pips": 9,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 34,
+          "pips": 9,
+          "live_pips": 9,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 3,
+              "pips": 2,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 38,
+          "pips": 12,
+          "live_pips": 12,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:203",
+      "game": "s2-leagueM-game2",
+      "event_index": 203,
+      "split": "holdout",
+      "seat": 0,
+      "turn": 58,
+      "own_points": 5,
+      "highest_visible_rival_points": 5,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 9,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 0,
+          "pips": 1,
+          "live_pips": 1,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 12,
+              "pips": 1,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 32,
+          "pips": 9,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "ORE",
+              "number": 10,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": true
+            }
+          ]
+        },
+        {
+          "vertex": 9,
+          "pips": 13,
+          "live_pips": 13,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": false
+            },
+            {
+              "resource": "BRICK",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:222",
+      "game": "s2-leagueM-game2",
+      "event_index": 222,
+      "split": "holdout",
+      "seat": 3,
+      "turn": 65,
+      "own_points": 6,
+      "highest_visible_rival_points": 4,
+      "first_city_owned": false,
+      "strict_public_prefix": false,
+      "chosen_vertex": 21,
+      "top_raw_pips": true,
+      "tie_at_top_raw": true,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 21,
+          "pips": 9,
+          "live_pips": 9,
+          "tiles": [
+            {
+              "resource": "BRICK",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 11,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 34,
+          "pips": 9,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 4,
+              "pips": 3,
+              "blocked_now": false
+            },
+            {
+              "resource": "WOOD",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": true
+            },
+            {
+              "resource": "SHEEP",
+              "number": 3,
+              "pips": 2,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 49,
+          "pips": 4,
+          "live_pips": 4,
+          "tiles": [
+            {
+              "resource": "WHEAT",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": false
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:225",
+      "game": "s2-leagueM-game3",
+      "event_index": 225,
+      "split": "holdout",
+      "seat": 2,
+      "turn": 64,
+      "own_points": 5,
+      "highest_visible_rival_points": 6,
+      "first_city_owned": true,
+      "strict_public_prefix": false,
+      "chosen_vertex": 43,
+      "top_raw_pips": true,
+      "tie_at_top_raw": false,
+      "top_live_pips": true,
+      "sites": [
+        {
+          "vertex": 40,
+          "pips": 5,
+          "live_pips": 5,
+          "tiles": [
+            {
+              "resource": "ORE",
+              "number": 8,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 43,
+          "pips": 11,
+          "live_pips": 11,
+          "tiles": [
+            {
+              "resource": "WOOD",
+              "number": 9,
+              "pips": 4,
+              "blocked_now": false
+            },
+            {
+              "resource": "SHEEP",
+              "number": 3,
+              "pips": 2,
+              "blocked_now": false
+            },
+            {
+              "resource": "WHEAT",
+              "number": 6,
+              "pips": 5,
+              "blocked_now": false
+            }
+          ]
+        },
+        {
+          "vertex": 48,
+          "pips": 4,
+          "live_pips": 4,
+          "tiles": [
+            {
+              "resource": "SHEEP",
+              "number": 5,
+              "pips": 4,
+              "blocked_now": false
+            }
+          ]
+        }
+      ],
+      "first_qualifying_human_upgrade_for_seat": true
+    }
+  ]
+}

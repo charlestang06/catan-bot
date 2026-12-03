@@ -1,0 +1,1040 @@
+{
+  "groups": {
+    "all": {
+      "boards": 32,
+      "eligible_first_discard": 13,
+      "stock_kept_scoring_build": 4,
+      "any_legal_hand_kept_scoring_build": 5,
+      "alternative_only_kept_scoring_build": 1,
+      "distinct_retained_vectors_examined": 212
+    },
+    "peers": {
+      "boards": 16,
+      "eligible_first_discard": 6,
+      "stock_kept_scoring_build": 2,
+      "any_legal_hand_kept_scoring_build": 2,
+      "alternative_only_kept_scoring_build": 0,
+      "distinct_retained_vectors_examined": 63
+    },
+    "mixed": {
+      "boards": 16,
+      "eligible_first_discard": 7,
+      "stock_kept_scoring_build": 2,
+      "any_legal_hand_kept_scoring_build": 3,
+      "alternative_only_kept_scoring_build": 1,
+      "distinct_retained_vectors_examined": 149
+    }
+  },
+  "champs_s35": {
+    "source_games": 105,
+    "player_discard_events": {
+      "first": 52,
+      "all": 415,
+      "middle": 163,
+      "last": 200
+    },
+    "games_with_discard": {
+      "first": 38,
+      "all": 102,
+      "middle": 81,
+      "last": 88
+    }
+  },
+  "boards": [
+    {
+      "board": 999342000,
+      "chance": 9201082209230495346,
+      "seat": 0,
+      "field": "peers",
+      "layout": "d8d9f8df170e906fd2dbe5529f9f55dc04aedabe1dbcfb469ea652be95bec5ad",
+      "stock_trace": "2dd0d87db4e985c3bcef8aef2c5cddf09e0721045e0fee1aa081e1f0949b7e6d",
+      "discard": {
+        "version": 242,
+        "turn": 54,
+        "turn_owner": 0,
+        "own_points": 5,
+        "original_hand": [
+          5,
+          1,
+          0,
+          3,
+          0
+        ],
+        "stock_discards": [
+          "WOOD",
+          "WOOD",
+          "WOOD",
+          "WHEAT"
+        ],
+        "stock_retained": [
+          2,
+          1,
+          0,
+          2,
+          0
+        ],
+        "public_bank_lower_before": [
+          4,
+          8,
+          9,
+          6,
+          9
+        ],
+        "port_rates": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            45
+          ],
+          "BUILD_SETTLEMENT": [
+            25
+          ]
+        },
+        "retained_vector_count": 8,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342001,
+      "chance": 466511330448935495,
+      "seat": 0,
+      "field": "mixed",
+      "layout": "aa2b938bbeba95a3ea1cb2dfd0d799efea355897947ff45cfd5388f4cf555573",
+      "stock_trace": "f47bfbd837c18930938ce3961d98c85c0eb46ad4099d493bc9820e24203f8205",
+      "discard": null
+    },
+    {
+      "board": 999342002,
+      "chance": 5519128051416187106,
+      "seat": 1,
+      "field": "peers",
+      "layout": "36a82b647bc192cf16a4150dbd3b6b125d40935e68749dd1276b9708a6c72ec3",
+      "stock_trace": "74218b4ee546d589338ced856d69c358152ae281d0bc9a4c34f5c2f40ff62049",
+      "discard": null
+    },
+    {
+      "board": 999342003,
+      "chance": 161206499440911563,
+      "seat": 1,
+      "field": "mixed",
+      "layout": "af3bfc20aa8602848403efca56813dbcb30bc88742c78e939cf82c84b7a5fdc0",
+      "stock_trace": "2d8dd8e09ecec87cf08f6570091e735460186610f22eeca2569068347853ea56",
+      "discard": {
+        "version": 240,
+        "turn": 59,
+        "turn_owner": 1,
+        "own_points": 4,
+        "original_hand": [
+          2,
+          2,
+          1,
+          3,
+          2
+        ],
+        "stock_discards": [
+          "WHEAT",
+          "BRICK",
+          "WOOD",
+          "ORE",
+          "WHEAT"
+        ],
+        "stock_retained": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "public_bank_lower_before": [
+          6,
+          6,
+          7,
+          5,
+          6
+        ],
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            11,
+            13
+          ],
+          "BUILD_SETTLEMENT": [
+            35
+          ],
+          "BUILD_ROAD": [
+            12,
+            41,
+            46
+          ]
+        },
+        "retained_vector_count": 44,
+        "funded_vectors": 19,
+        "stock_builds_with_exchange_counts": {
+          "BUILD_SETTLEMENT": 0,
+          "BUILD_ROAD": 0
+        },
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342004,
+      "chance": 3110401588601390002,
+      "seat": 2,
+      "field": "peers",
+      "layout": "6ec99dbfe339b67b44cb294f64278c2e327aa805da0f4d29b70631b105998d44",
+      "stock_trace": "e68eecffbb15f9071dad75fcd9f3e1e4e4156326c9ea3010baaee91a4ddd9afe",
+      "discard": {
+        "version": 159,
+        "turn": 44,
+        "turn_owner": 2,
+        "own_points": 4,
+        "original_hand": [
+          1,
+          3,
+          1,
+          3,
+          0
+        ],
+        "stock_discards": [
+          "BRICK",
+          "WHEAT",
+          "BRICK",
+          "WHEAT"
+        ],
+        "stock_retained": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "public_bank_lower_before": [
+          11,
+          9,
+          11,
+          9,
+          12
+        ],
+        "port_rates": [
+          4,
+          2,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            8,
+            21,
+            26,
+            46
+          ],
+          "BUILD_SETTLEMENT": [
+            28
+          ]
+        },
+        "retained_vector_count": 14,
+        "funded_vectors": 1,
+        "stock_builds_with_exchange_counts": {
+          "BUILD_SETTLEMENT": 0
+        },
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342005,
+      "chance": 4897544357050386150,
+      "seat": 2,
+      "field": "mixed",
+      "layout": "9c55efadb389df1f00b10c207762d9d0135fc1e79e20c3ab3ef940f45bfd0396",
+      "stock_trace": "aefc08c9ea04f30dccef9ae08fa99c7041f17e8b1e402fcf67c72988ae32bc32",
+      "discard": null
+    },
+    {
+      "board": 999342006,
+      "chance": 11945345392409110147,
+      "seat": 3,
+      "field": "peers",
+      "layout": "a697fb49654c06a76bacfc858e2b09902a671d3ecc925e00215b5ddcd1ed60c9",
+      "stock_trace": "86bf1d4e6f4c597cf478236b27c79ea1861aa8cdeb45db222fe989db7f960387",
+      "discard": {
+        "version": 251,
+        "turn": 61,
+        "turn_owner": 3,
+        "own_points": 7,
+        "original_hand": [
+          0,
+          0,
+          7,
+          1,
+          0
+        ],
+        "stock_discards": [
+          "SHEEP",
+          "SHEEP",
+          "SHEEP",
+          "SHEEP"
+        ],
+        "stock_retained": [
+          0,
+          0,
+          3,
+          1,
+          0
+        ],
+        "public_bank_lower_before": [
+          7,
+          7,
+          0,
+          6,
+          7
+        ],
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            1,
+            5,
+            11
+          ]
+        },
+        "retained_vector_count": 2,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342007,
+      "chance": 16383963881715606391,
+      "seat": 3,
+      "field": "mixed",
+      "layout": "cbc09f0f1d143963378b8b05aa5484b2aa487ac0636055bcfb341548cd3f1721",
+      "stock_trace": "6a77658edfb04bb2298cec8c320e1bdd45f2a065020f251184b04e64e834041f",
+      "discard": {
+        "version": 224,
+        "turn": 60,
+        "turn_owner": 2,
+        "own_points": 5,
+        "original_hand": [
+          1,
+          1,
+          2,
+          2,
+          2
+        ],
+        "stock_discards": [
+          "WHEAT",
+          "SHEEP",
+          "ORE",
+          "ORE"
+        ],
+        "stock_retained": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "public_bank_lower_before": [
+          6,
+          6,
+          5,
+          5,
+          5
+        ],
+        "port_rates": [
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            52
+          ],
+          "BUILD_SETTLEMENT": [
+            6
+          ]
+        },
+        "retained_vector_count": 26,
+        "funded_vectors": 1,
+        "stock_builds_with_exchange_counts": {
+          "BUILD_SETTLEMENT": 0
+        },
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342008,
+      "chance": 2533546186872977269,
+      "seat": 0,
+      "field": "peers",
+      "layout": "205c2a2b79819f67fda159bc0f34af6f753e7aa59a44b85ed25beede0e7ea956",
+      "stock_trace": "08d932491189059a0ee9a1b2f8422a2174e0eba4c7e5d9cbb17e5d46a7f663fc",
+      "discard": null
+    },
+    {
+      "board": 999342009,
+      "chance": 6862531798720092776,
+      "seat": 0,
+      "field": "mixed",
+      "layout": "d105aaf2a7e23eb7ec4d7700785ea95643aecb746a903bf1c44f4545ae03e0e4",
+      "stock_trace": "a12c59df009dd8c89c3f076b28b52195de4884a009706aa5580df61abc3424d2",
+      "discard": {
+        "version": 95,
+        "turn": 30,
+        "turn_owner": 0,
+        "own_points": 6,
+        "original_hand": [
+          5,
+          3,
+          1,
+          0,
+          0
+        ],
+        "stock_discards": [
+          "WOOD",
+          "WOOD",
+          "WOOD",
+          "BRICK"
+        ],
+        "stock_retained": [
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        "public_bank_lower_before": [
+          3,
+          5,
+          7,
+          8,
+          8
+        ],
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            0,
+            6,
+            15
+          ],
+          "BUILD_SETTLEMENT": [
+            52,
+            53
+          ]
+        },
+        "retained_vector_count": 8,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342010,
+      "chance": 11066133597454517201,
+      "seat": 1,
+      "field": "peers",
+      "layout": "82775590288a9746b860322b058aba4533393d86a2d5af4f23c7251063cf8f52",
+      "stock_trace": "42b02238b3e993f57e9ba432d7b1a1279f336ebbf688b83f90a900b6e341bc71",
+      "discard": {
+        "version": 149,
+        "turn": 35,
+        "turn_owner": 1,
+        "own_points": 4,
+        "original_hand": [
+          2,
+          1,
+          0,
+          1,
+          4
+        ],
+        "stock_discards": [
+          "ORE",
+          "WOOD",
+          "BRICK",
+          "WOOD"
+        ],
+        "stock_retained": [
+          0,
+          0,
+          0,
+          1,
+          3
+        ],
+        "public_bank_lower_before": [
+          8,
+          9,
+          10,
+          9,
+          6
+        ],
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            2
+          ],
+          "BUILD_SETTLEMENT": [
+            39
+          ]
+        },
+        "retained_vector_count": 12,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342011,
+      "chance": 5840775116317178837,
+      "seat": 1,
+      "field": "mixed",
+      "layout": "c2f6bdacd92cd2e9e029adeeb9b69754f122a7e491c80ce745423a5dd50da051",
+      "stock_trace": "003bfa3700fb41269d870c3385cf23d5fd141ccabe8ecb385c6ad577efd39f00",
+      "discard": null
+    },
+    {
+      "board": 999342012,
+      "chance": 17882969237974626586,
+      "seat": 2,
+      "field": "peers",
+      "layout": "fccb931610bb81ae9436526c0e1cf84566d2f819a1449821a287972cc3881da0",
+      "stock_trace": "b1f6f74c2139384f09c5fd848a9327fa7e4ef2d830d443ca6080b25a6c82d6cd",
+      "discard": null
+    },
+    {
+      "board": 999342013,
+      "chance": 5492393960137562087,
+      "seat": 2,
+      "field": "mixed",
+      "layout": "e6153dcf84404662a15b3fbf88bbe6a239fe3be4e745fc2cb8f3f60174951dc1",
+      "stock_trace": "b8b5638027c497fe78d37d5929d653dbdda1892d3035d67f06d39da8f144973d",
+      "discard": null
+    },
+    {
+      "board": 999342014,
+      "chance": 10905451354943011329,
+      "seat": 3,
+      "field": "peers",
+      "layout": "c990063c59fc5268c8e17802cc99805c95fd5a49d980ce775b6d4f820eb19d01",
+      "stock_trace": "76ca8981ff6dcc161e58cd57fdfda5b8b501c9ca24259cd478360bbf36837c25",
+      "discard": null
+    },
+    {
+      "board": 999342015,
+      "chance": 13202772415677013512,
+      "seat": 3,
+      "field": "mixed",
+      "layout": "d74637c6b8a7c92c647801255600ba282da97f90e54daa02cd0eef84ba7f49cd",
+      "stock_trace": "15f0f210adc228c784c529f01df34cb553312ad1942ece4c678bec25cbba84af",
+      "discard": null
+    },
+    {
+      "board": 999342016,
+      "chance": 17869037948020310374,
+      "seat": 0,
+      "field": "peers",
+      "layout": "26834229988f6b2028857a518d53480adf256af40d1053b7aada4b000e6b0ac7",
+      "stock_trace": "f49d0e2e0f481bf6c21695e037aeb8e8ec8110dbd6109d2a670a75bfbe55bb21",
+      "discard": null
+    },
+    {
+      "board": 999342017,
+      "chance": 8473205252682971831,
+      "seat": 0,
+      "field": "mixed",
+      "layout": "7093f52a7ed794c4dfe5424e803a5429380faf1f44fa90f163f22d85699627c6",
+      "stock_trace": "f49827690c194603719ec9d64e6f2cc7e8277fde02d10fa5c8434213d6fcb4b9",
+      "discard": {
+        "version": 254,
+        "turn": 62,
+        "turn_owner": 0,
+        "own_points": 8,
+        "original_hand": [
+          3,
+          3,
+          1,
+          1,
+          2
+        ],
+        "stock_discards": [
+          "WOOD",
+          "BRICK",
+          "WOOD",
+          "ORE",
+          "BRICK"
+        ],
+        "stock_retained": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "public_bank_lower_before": [
+          6,
+          6,
+          8,
+          8,
+          7
+        ],
+        "port_rates": [
+          4,
+          4,
+          2,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            13,
+            37,
+            39
+          ]
+        },
+        "retained_vector_count": 38,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342018,
+      "chance": 1889542711249343218,
+      "seat": 1,
+      "field": "peers",
+      "layout": "bb7d44f896cb4e383d85ec1cbbfd582272a5698947d9377d9ede45f875462f12",
+      "stock_trace": "4f3eb97fb884746618b27d4a46834aa0c9f6ef12d0dbdf392b0f39d52e7b771b",
+      "discard": null
+    },
+    {
+      "board": 999342019,
+      "chance": 14419697050246948193,
+      "seat": 1,
+      "field": "mixed",
+      "layout": "7d1142664dc69e424b3f003c36130b4f040c23c309559fc6f75c26a2176a37f7",
+      "stock_trace": "e910a2bee839f73be45dc672e9ca8ee6f313da22017b55022d7b33a2b488b465",
+      "discard": null
+    },
+    {
+      "board": 999342020,
+      "chance": 4733489758385482012,
+      "seat": 2,
+      "field": "peers",
+      "layout": "bcae08fc15a02b506e99f94c51e54485210aad902946a2ea55fd4517dffd2f51",
+      "stock_trace": "142c73459b31c5a9db714ff502f2c7369ee68dc453ddfb67a2289aaf3b2a18ca",
+      "discard": null
+    },
+    {
+      "board": 999342021,
+      "chance": 1105037314172808796,
+      "seat": 2,
+      "field": "mixed",
+      "layout": "c3c971c6e6eb8dbf73353394e9de7b6b003a6b1da70a876f80023388f9d0f02b",
+      "stock_trace": "536084ecae269d7ff7b107f68eaf4fbd922e62e7174f33dbd024044c54b04910",
+      "discard": null
+    },
+    {
+      "board": 999342022,
+      "chance": 4592755148554110163,
+      "seat": 3,
+      "field": "peers",
+      "layout": "47fcfb96986d104b4f982a0edad8192bcd54acb496685ef4257aaefdeb3be0dd",
+      "stock_trace": "90bb6fa6963d4f3aa97256ee4259741582f0373e5332690789c7a2cec8889842",
+      "discard": {
+        "version": 248,
+        "turn": 61,
+        "turn_owner": 3,
+        "own_points": 5,
+        "original_hand": [
+          1,
+          4,
+          4,
+          1,
+          0
+        ],
+        "stock_discards": [
+          "SHEEP",
+          "BRICK",
+          "SHEEP",
+          "BRICK",
+          "BRICK"
+        ],
+        "stock_retained": [
+          1,
+          1,
+          2,
+          1,
+          0
+        ],
+        "public_bank_lower_before": [
+          5,
+          2,
+          2,
+          5,
+          6
+        ],
+        "port_rates": [
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            3,
+            5,
+            8,
+            15,
+            26
+          ],
+          "BUILD_ROAD": [
+            7,
+            8
+          ]
+        },
+        "retained_vector_count": 18,
+        "funded_vectors": 9,
+        "stock_builds_with_exchange_counts": {
+          "BUILD_ROAD": 0
+        },
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342023,
+      "chance": 10187375321000298643,
+      "seat": 3,
+      "field": "mixed",
+      "layout": "81c9a76644025dc80b9590df048b4aa9902813d9aa8f3ba465fb86ebdbc7bd71",
+      "stock_trace": "6bed20063e96a3a8e2aef7b85c4ba3c2155da939b58baea3a47c50aa492ceb1e",
+      "discard": {
+        "version": 147,
+        "turn": 41,
+        "turn_owner": 3,
+        "own_points": 5,
+        "original_hand": [
+          2,
+          3,
+          1,
+          2,
+          0
+        ],
+        "stock_discards": [
+          "BRICK",
+          "BRICK",
+          "WOOD",
+          "WHEAT"
+        ],
+        "stock_retained": [
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "public_bank_lower_before": [
+          6,
+          5,
+          7,
+          6,
+          8
+        ],
+        "port_rates": [
+          4,
+          2,
+          4,
+          4,
+          4
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            0,
+            19,
+            48
+          ]
+        },
+        "retained_vector_count": 16,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342024,
+      "chance": 7936383101431789909,
+      "seat": 0,
+      "field": "peers",
+      "layout": "043cd18d6fb444dc9c6b477b1feb8900a0bc99f14407e899af6b971be966d8a6",
+      "stock_trace": "6e1f8edc194f22bcbaca6277bdd4440be5bb43f7ed0f2f1cdf624d50edae4eaf",
+      "discard": null
+    },
+    {
+      "board": 999342025,
+      "chance": 8663587009073415798,
+      "seat": 0,
+      "field": "mixed",
+      "layout": "3b7af4158508e614182b4524421317dc005cbf881db44e59402f35e13d2abaee",
+      "stock_trace": "cd852fba9f0cbe74b6423cdcea72cba24d9c056d4b2044b2e459149c0e0f53ce",
+      "discard": null
+    },
+    {
+      "board": 999342026,
+      "chance": 6632565951001014711,
+      "seat": 1,
+      "field": "peers",
+      "layout": "bc05d26fba778d5ede998c073dddfc0022b1a241a43bdb5a318434c178f3b4f6",
+      "stock_trace": "3fc7a92750028ab9ff9d5ae537f875c1f7b3b87924e8601026a818a0c65455ce",
+      "discard": null
+    },
+    {
+      "board": 999342027,
+      "chance": 8302154578715038779,
+      "seat": 1,
+      "field": "mixed",
+      "layout": "6ef9250f1a2e981df11ffd9add9d36425870ff3d7363ac8bc79d40f7f5b2e5a3",
+      "stock_trace": "9ea387c893901b2395e2d444fc039186602eb9d38ef4ef6cbd313f6574df97a6",
+      "discard": {
+        "version": 180,
+        "turn": 51,
+        "turn_owner": 1,
+        "own_points": 5,
+        "original_hand": [
+          1,
+          1,
+          5,
+          0,
+          1
+        ],
+        "stock_discards": [
+          "SHEEP",
+          "SHEEP",
+          "SHEEP",
+          "SHEEP"
+        ],
+        "stock_retained": [
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "public_bank_lower_before": [
+          4,
+          4,
+          0,
+          5,
+          4
+        ],
+        "port_rates": [
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            18,
+            19,
+            39,
+            45
+          ]
+        },
+        "retained_vector_count": 8,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342028,
+      "chance": 16207356063657349842,
+      "seat": 2,
+      "field": "peers",
+      "layout": "2adf2f5b11a75bdc8901aae234252be259c6dbc6cbdfc71fd78a82fcb90e94f7",
+      "stock_trace": "2ffc1f8b34d5832a9d42a3b8e5ac970e120e113c842a0ea05d3dc872b52e1cd5",
+      "discard": null
+    },
+    {
+      "board": 999342029,
+      "chance": 13687547754548618887,
+      "seat": 2,
+      "field": "mixed",
+      "layout": "8929f39313f0d75b49060ae911d13b1de4098370f56b5543e5219569999d8605",
+      "stock_trace": "52adab7429fdbc19171735200f1f751478eb8c848726a05ffad98bc4ea5d8c27",
+      "discard": null
+    },
+    {
+      "board": 999342030,
+      "chance": 14508210673239646774,
+      "seat": 3,
+      "field": "peers",
+      "layout": "8c9141f40cde3e9004233ec38e0f55cf7f4aa2d2189fb1ff9e526f1290ec803f",
+      "stock_trace": "90ca640448a5c1577d60981f074c394854ac4889501fb3f29b47b0a981e1ea1f",
+      "discard": {
+        "version": 161,
+        "turn": 41,
+        "turn_owner": 3,
+        "own_points": 5,
+        "original_hand": [
+          2,
+          0,
+          2,
+          0,
+          5
+        ],
+        "stock_discards": [
+          "ORE",
+          "ORE",
+          "SHEEP",
+          "WOOD"
+        ],
+        "stock_retained": [
+          1,
+          0,
+          1,
+          0,
+          3
+        ],
+        "public_bank_lower_before": [
+          4,
+          6,
+          4,
+          6,
+          1
+        ],
+        "port_rates": [
+          3,
+          3,
+          2,
+          3,
+          3
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            21,
+            22,
+            45,
+            48,
+            50
+          ]
+        },
+        "retained_vector_count": 9,
+        "funded_vectors": 0,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": null
+      }
+    },
+    {
+      "board": 999342031,
+      "chance": 4304316069972954656,
+      "seat": 3,
+      "field": "mixed",
+      "layout": "ecbc4b4767b650ad8ff6a93f90503c8618b06e3317e93c340429924cfed08e10",
+      "stock_trace": "fe2a65fe221b10febc89362ff5b4dfc267cf8f5d4a4923adc0026e88f32acc6c",
+      "discard": {
+        "version": 254,
+        "turn": 69,
+        "turn_owner": 3,
+        "own_points": 6,
+        "original_hand": [
+          2,
+          0,
+          4,
+          2,
+          0
+        ],
+        "stock_discards": [
+          "SHEEP",
+          "SHEEP",
+          "SHEEP",
+          "WHEAT"
+        ],
+        "stock_retained": [
+          2,
+          0,
+          1,
+          1,
+          0
+        ],
+        "public_bank_lower_before": [
+          5,
+          7,
+          3,
+          5,
+          7
+        ],
+        "port_rates": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "scoring_targets": {
+          "BUILD_CITY": [
+            11,
+            13,
+            18,
+            29
+          ],
+          "BUILD_ROAD": [
+            15,
+            22,
+            44,
+            52
+          ]
+        },
+        "retained_vector_count": 9,
+        "funded_vectors": 1,
+        "stock_builds_with_exchange_counts": {},
+        "alternative": {
+          "hand": [
+            1,
+            0,
+            3,
+            0,
+            0
+          ],
+          "builds_with_exchange_counts": {
+            "BUILD_ROAD": 1
+          }
+        }
+      }
+    }
+  ]
+}
