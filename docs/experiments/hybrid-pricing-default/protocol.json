@@ -1,0 +1,16 @@
+{
+  "study": "Default focal domestic pricing on the production hybrid opponent pool",
+  "base": "f372e39c92ee24956dea1c9aa233284174bbb238",
+  "smoke_boards": [824106999],
+  "panel_board_first": 824106000,
+  "panel_board_count": 96,
+  "seats": [0, 1, 2, 3],
+  "arms": ["off", "goal", "priced"],
+  "table": "hybrid",
+  "chance_domain": 824107,
+  "pairing": "Play every arm independently from setup through a terminal winner on each board and seat. Use the same rotated actual heuristic, ore-wheat-sheep and port policies, initial deck, turn-keyed dice and theft streams. Require identical setup and shared dice prefixes. Keep the opponents' existing proposals and responses enabled in every arm.",
+  "focal": "The same Knight-enabled full planner acts in every arm, including when responding to others. Off suppresses only focal outgoing offers. Goal proposes the legacy one-for-one trades. Priced submits the shipped finish-protected one- or two-card offers. Use the production match driver's usual once-per-turn offer dispatch.",
+  "primary": "Paired full-game focal wins, priced minus off. Promote to the ordinary named planner default if all assignments resolve legally, gain is at least 3 percentage points and the whole-board paired 95% interval excludes zero on the positive side. Preserve explicit suppression and native/no-offers protocols.",
+  "secondary": "Compare priced and goal, and goal and off. Report gained/lost games, scores by seat, recipient acceptance and focal point builds after accepted offers, trace changes, and latency. Report these diagnostics separately. No tuning or optional stopping.",
+  "interval": "Resample the 96 whole boards retaining all four seats across arms, 20000 draws with NumPy default_rng(824107); percentile 2.5 and 97.5 of the paired percentage-point gain. Exclude the smoke board from every inference."
+}
