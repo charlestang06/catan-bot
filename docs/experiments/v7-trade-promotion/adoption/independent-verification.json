@@ -1,0 +1,94 @@
+{
+  "policy": "learned",
+  "complete_boards": 96,
+  "matched_slots": 384,
+  "terminal_games": 768,
+  "raw_cases_sha256": "e435d69831b2939d10e915429dbbb29674f60dafa06d08b731f51f80ef99a77b",
+  "summary_sha256": "37db4e3f62b04ba2989b29d5b4dd15c0987460946950f2932e650b917af7a852",
+  "verification_sources_sha256": {
+    "independent.py": "13f1e15e553e3d9677d3bdda9eaf25443291658ef931743480603ccc1b7bd976",
+    "official_smoke.py": "f71788114dd75b8ddfec78c6559318a65fb13ac59425b55e765923eda7f685a2"
+  },
+  "recovered": {
+    "wins": {
+      "learned": 92,
+      "default": 85
+    },
+    "paired": {
+      "winner_only": 47,
+      "default_only": 40,
+      "both": 45,
+      "neither": 252,
+      "changed": 378
+    },
+    "delta": 0.018229166666666668,
+    "ci95": [
+      -0.028645833333333332,
+      0.06510416666666667
+    ],
+    "deployment_criterion_met": true
+  },
+  "first_changed_offer": {
+    "board": 199204000,
+    "seat": 0,
+    "turn": 14,
+    "trace": "956d934298979be6966e47f26c619fbd8768b9f99dcf0f0a4feb28d3ad0e3ceb",
+    "offer": [
+      1,
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "selected_winner": 2,
+    "default_winner": 3
+  },
+  "ordinary_dispatch_replays": [
+    {
+      "board": 199204000,
+      "seat": 0,
+      "arm": "default",
+      "trace": "444f166e4bad51f66fb7b4f750041378fafece166e23114dd3765146b1a9717d",
+      "winner": 3,
+      "sent": 1,
+      "accepted": 1
+    },
+    {
+      "board": 199204000,
+      "seat": 0,
+      "arm": "learned",
+      "trace": "5236e392dc889ec1b770e907c0ff393ddbbd5e316153746a36443dba63b3a9c8",
+      "winner": 2,
+      "sent": 6,
+      "accepted": 1
+    },
+    {
+      "board": 199204001,
+      "seat": 1,
+      "arm": "default",
+      "trace": "0cc1cc68a57904898a68f0eca634f17f90c789c6a6e39f210b71532f34a6bd08",
+      "winner": 3,
+      "sent": 1,
+      "accepted": 1
+    },
+    {
+      "board": 199204001,
+      "seat": 1,
+      "arm": "learned",
+      "trace": "9fe31c73491243cb544496cfbf869aa03cb9d5f08029448e89d72ebf233e7767",
+      "winner": 3,
+      "sent": 8,
+      "accepted": 4
+    }
+  ]
+}

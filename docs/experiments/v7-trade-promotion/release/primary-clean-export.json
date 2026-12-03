@@ -1,0 +1,198 @@
+{
+  "revision": "95edd49a247f261ebf2a1aa913b07f7b5105b16e",
+  "phase": "primary",
+  "archive_only": true,
+  "original_checkout_source_denied": true,
+  "command_count": 31,
+  "byte_identical_outputs": 34,
+  "checks": [
+    {
+      "command": ".venv/bin/python -c import colonist_rl,sitecustomize; from pathlib import Path; assert Path(colonist_rl.__file__).resolve() == Path('runs/v7-trade-promotion/native/src/colonist_rl/__init__.py')",
+      "byte_identical_outputs": {}
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/adoption/freeze.py",
+      "byte_identical_outputs": {
+        "adoption/boards.json": "61cb0bb1a4583570355b672bafff82e02384bb391f70df760b867abc76cb119e"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/decision_replay.py confirmation candidate_minus_default",
+      "byte_identical_outputs": {
+        "analysis/confirmation-candidate_minus_default-decision.json": "687766d82de4ca973595d232cb92b0a2635e49daf3b952e99a165a5de8ab008c"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/decision_replay.py confirmation candidate_minus_learned",
+      "byte_identical_outputs": {
+        "analysis/confirmation-candidate_minus_learned-decision.json": "8bda0c40f96eb21e678291105d1909b839361d657ba79359384d1593beab0ff4"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/decision_replay.py confirmation candidate_minus_learned --unconverted",
+      "byte_identical_outputs": {
+        "analysis/confirmation-candidate_minus_learned-unconverted.json": "0ecb01cd8f2d7d4ced1fd6044b6a30e6fb34deee4fe477c3203b359720c19f9e"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/decision_replay.py confirmation learned_minus_default",
+      "byte_identical_outputs": {
+        "analysis/confirmation-learned_minus_default-decision.json": "e144598884ec1d7f503d0db687973a837c0a6c338fe5f94a70ebb540f9db20ea"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/paired.py confirmation",
+      "byte_identical_outputs": {
+        "analysis/confirmation.json": "86f060fb6bdc4808951d6a36a95bb3fbd6f5d5a16b251818dc701848dfd1c426"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/paired.py development",
+      "byte_identical_outputs": {
+        "analysis/development.json": "1dc1caeaf98d6b9a7a35d331e77452638560c69a8eceed248f0593d8313291b1"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/paired.py pilot",
+      "byte_identical_outputs": {
+        "analysis/pilot.json": "0598ac6ec2a41ae5929ed18e295203c258723ae39970a4c722bcca2eef3bd967"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/paired.py smoke",
+      "byte_identical_outputs": {
+        "analysis/smoke.json": "069e419832dbb30c7a1a011f845f701f69b763ecf7993b7fd36552b5d6cc5427"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/verify.py confirmation",
+      "byte_identical_outputs": {
+        "analysis/confirmation-verification.json": "c4e8cff240060a8959c56703422dc5bbacd29782346aad9155297155b96b135d"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/verify.py development",
+      "byte_identical_outputs": {
+        "analysis/development-verification.json": "6b0e72ccb1010e0e0552e93271a6ccf4f4f7e0e4bd6606f008fa2af3176d6942"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/verify.py pilot",
+      "byte_identical_outputs": {
+        "analysis/pilot-verification.json": "4588c9bea68d798649b34c5a86aa85ae23385ccdf371481f2047fa498bdddd6e"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/analysis/verify.py smoke",
+      "byte_identical_outputs": {
+        "analysis/smoke-verification.json": "22d83a0c73e16ba87c523fbbb63d04703854bfbfc7cfb4c6e85a2558672d33af"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/candidate/development_mechanism.py",
+      "byte_identical_outputs": {
+        "candidate/development-mechanism.json": "a372e9c83d08479ff64013eccc881bd29aec968f31554835e9bd899e437e3b69"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/candidate/verify.py",
+      "byte_identical_outputs": {
+        "candidate/development-check.json": "7498c3a1c238129404269a20d7eb7b2d35fc1ebcec56ef4260c84b9443621c00"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/games/freeze.py",
+      "byte_identical_outputs": {
+        "games/boards.json": "fb1fdf715f6faba13f8aa9b2aeb5f75372b66d222a4b0221079104eae2688f0a"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/games/official_smoke.py",
+      "byte_identical_outputs": {
+        "games/smoke/official-replays.json": "9cda4405e830809d02e62ab376112ad08bed39611c436cab642bf55f47d1176d"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/human_partner.py",
+      "byte_identical_outputs": {
+        "human-partner.json": "4582ab72b528d6d7b940cd329ea44d3331e6b629eb29df45e723fc7e51c032e1"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/human_replay.py",
+      "byte_identical_outputs": {
+        "human-summary.json": "25cfc3bd0e61b149496be1850c8d5194e3d9f7ff6d3f19264d64a7aa1421c8b4",
+        "human-predictions.jsonl.gz": "faba60460307e6422ff63c1f9d8bbf42f4faae829c8365a98b37f8fcd0b4b344"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner-evaluation/freeze.py",
+      "byte_identical_outputs": {
+        "partner-evaluation/boards.json": "ed380cf5b254a350eb8db1591289fe3e6868cdb67cd2881fc187214d5989b737"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/collect.py fit",
+      "byte_identical_outputs": {
+        "partner/fit.jsonl.gz": "0991fcebc402a5873cb11fd1b2be112e5002b16af219186c01a0b9a3fc66371c"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/collect.py smoke",
+      "byte_identical_outputs": {
+        "partner/smoke.jsonl.gz": "408886c0cbe4c6d2b6ac160c6cfb1e4bf4c6b1ba0bfa9a545d431a2435f453ca"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/collect.py validation",
+      "byte_identical_outputs": {
+        "partner/validation.jsonl.gz": "b8f2c58ec948a251cd8c87dd5715c3818ca3b64d2fa35dce1eb4371d0527689b"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/eligibility.py",
+      "byte_identical_outputs": {
+        "partner/eligibility.json": "a626b11641e242e791504aeccabb1ff0cbfc06890c5023c5a2a815b57a05db5f",
+        "partner/eligibility.jsonl.gz": "bb186916b0bf32a8bf60cbccfa36dcdcebb360d9095bd627e235656590a1e5a4"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/fit.py",
+      "byte_identical_outputs": {
+        "partner/coefficients.json": "f58621a016daa6ba5221a7e214f032d788d308dfe3823825c407ae1407eba133"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/recipe_control.py",
+      "byte_identical_outputs": {
+        "partner/recipe-control.json": "b7209b585f514b163b16c88398a796db694efda9d7bc307caadbd4a48957e1b4"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/score.py",
+      "byte_identical_outputs": {
+        "partner/validation-results.json": "b946b8bfe3c35429456f1c6cd48961b714b2fc712d62b4b04e421a84a16907ca",
+        "partner/fit-results.json": "4442143a26210fd077e6c1ec8d072b7b978056749f05555cd1a104c2eb24c145"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/partner/verify.py",
+      "byte_identical_outputs": {
+        "partner/verification.json": "07cf7a54aa8dd95b79aa7f8b464a0305748220089c6eeceb879fe3da35d1bf79"
+      }
+    },
+    {
+      "command": ".venv/bin/python docs/experiments/v7-trade-promotion/primary_verdict.py",
+      "byte_identical_outputs": {
+        "primary-verdict.json": "dba40d1fc525886fa88786b3fdf7e288495adc29c7809cc88d52585ced77a14e"
+      }
+    },
+    {
+      "command": "Rscript --vanilla plot.R",
+      "byte_identical_outputs": {
+        "analysis/win-differences.pdf": "b7c8fd45ba2ad8deef5d57b2e042b4d187093d47b9e6a4c81a229abfa3fd5b8c",
+        "analysis/win-differences.png": "24c1602c1443f4a6cfb593e251782ba60e5acbbf702afd7f77908ace8070ec7c"
+      }
+    }
+  ]
+}

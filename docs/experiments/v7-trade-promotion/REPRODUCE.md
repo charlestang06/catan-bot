@@ -50,3 +50,20 @@ The [recipient-model guide](partner/README.md) covers the 48 training boards, 16
 The [separate gameplay guide](partner-evaluation/README.md) covers the conditionally triggered 256-board comparison and its independent all-adopters panel. This follow-up has its own physically distinct layout book, hypotheses and promotion rule. Its fit and screen use a different pool of boards from every full-game confirmation. [Partner promotion criteria](partner-evaluation/PROTOCOL.md)
 
 Run `final_verdict.py` after the triggered panels are complete. It checks case hashes, re-applies the registered thresholds to the complete board intervals, and writes the empirical selection into `final-verdict.json`. The public offer alternatives from the simulator and the recorded human replies can also be inspected directly in [the dataset index](../../../datasets/README.md).
+
+## Verify the released package
+
+Use the native source export above to reproduce the experiment. To exercise the deployed default, point Python at the current package source or an extracted release wheel. The commands below replay the final price policy and its protected-pricing rollback from setup through the terminal winner. The frozen cases supply expected exact actions, actual offers and replies, setup, dice and purchases.
+
+```sh
+winner=$(jq -r '.selected_price_policy' "$study/final-verdict.json")
+package_root="$PWD/src"
+export PYTHONPATH="$package_root"
+mkdir -p "$run/release-recheck"
+for panel in smoke confirmation adoption; do
+  .venv/bin/python "$study/release_parity.py" "$winner" "$panel" --source "$package_root" --output "$run/release-recheck/$panel.json"
+done
+.venv/bin/python "$study/release/adapter.py" --source "$package_root" --check-encoder --output "$run/release-recheck/adapter.json"
+```
+
+The adapter check sends archived human and finish-protection requests through a fresh JSettlers Python stdio process. It checks the outgoing price, seat rotation, offer-closed turns, the original protected price and the winning action. The project suite can be repeated with `.venv/bin/python -m pytest -q`. [Primary clean-export check](release/primary-clean-export.json)
