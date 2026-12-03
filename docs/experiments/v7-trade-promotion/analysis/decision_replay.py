@@ -84,17 +84,27 @@ def explain(view, tracker, raw):
     return result
 
 
-def inspect(panel, left, right):
+def inspect(panel, left, right, unconverted=False):
     metrics = json.loads((HERE / f"{panel}.json").read_bytes())
     counts = metrics["comparisons"][f"{left}_minus_{right}"]["first_offers"]
-    chosen = counts.get("first_accepted") or counts.get("first")
+    if unconverted:
+        chosen = counts.get("first_unconverted")
+        policy = "first changed offer accepted for the left arm with no paid build that turn"
+    else:
+        chosen = counts.get("first_accepted") or counts.get("first")
+        policy = (
+            "first acceptance at first different proposal"
+            if counts.get("first_accepted")
+            else "first different proposal"
+        )
     if chosen is None:
-        return {"panel": panel, "left": left, "right": right, "changed_games": 0}
-    policy = (
-        "first acceptance at first different proposal"
-        if counts.get("first_accepted")
-        else "first different proposal"
-    )
+        return {
+            "panel": panel,
+            "left": left,
+            "right": right,
+            "selection": policy,
+            "matching_case": None,
+        }
     board, seat, turn = chosen["board"], chosen["seat"], chosen["turn"]
     slot = next(s for s in run.BOARDS[str(board)]["slots"] if s["seat"] == seat)
     counterparties = {w["sent"][0] for w in chosen["arms"].values() if w["sent"]}
@@ -184,8 +194,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("panel", choices=["smoke", "development", "pilot", "confirmation"])
     ap.add_argument("comparison", choices=[f"{a}_minus_{b}" for a, b in PAIRS])
+    ap.add_argument("--unconverted", action="store_true")
     args = ap.parse_args()
-    result = inspect(args.panel, *args.comparison.split("_minus_"))
-    out = HERE / f"{args.panel}-{args.comparison}-decision.json"
+    result = inspect(args.panel, *args.comparison.split("_minus_"), unconverted=args.unconverted)
+    label = "unconverted" if args.unconverted else "decision"
+    out = HERE / f"{args.panel}-{args.comparison}-{label}.json"
     out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(out.name, result.get("board"), result.get("turn"))

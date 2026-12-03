@@ -1,0 +1,1610 @@
+{
+  "all_changes": {
+    "boards": 13,
+    "candidate": {
+      "accepted": 11,
+      "arrived_before_horizon": 22,
+      "arrived_in_game": 22,
+      "buys_same_turn": {
+        "BUILD_ROAD": 5,
+        "BUY_DEVELOPMENT_CARD": 5,
+        "none": 15
+      },
+      "mean_estimated_if_accepted": 2.9625,
+      "mean_observed_capped": 4.4
+    },
+    "learned": {
+      "accepted": 8,
+      "arrived_before_horizon": 20,
+      "arrived_in_game": 21,
+      "buys_same_turn": {
+        "BUILD_ROAD": 1,
+        "BUY_DEVELOPMENT_CARD": 6,
+        "none": 18
+      },
+      "mean_estimated_if_accepted": 3.74625,
+      "mean_observed_capped": 4.48
+    },
+    "positions": 25
+  },
+  "assignments": 64,
+  "both_accepted": {
+    "boards": 4,
+    "candidate": {
+      "accepted": 4,
+      "arrived_before_horizon": 3,
+      "arrived_in_game": 3,
+      "buys_same_turn": {
+        "BUILD_ROAD": 2,
+        "BUY_DEVELOPMENT_CARD": 2
+      },
+      "mean_estimated_if_accepted": 2.3203125,
+      "mean_observed_capped": 3.75
+    },
+    "learned": {
+      "accepted": 4,
+      "arrived_before_horizon": 3,
+      "arrived_in_game": 3,
+      "buys_same_turn": {
+        "BUILD_ROAD": 1,
+        "BUY_DEVELOPMENT_CARD": 3
+      },
+      "mean_estimated_if_accepted": 3.0703125,
+      "mean_observed_capped": 4.75
+    },
+    "positions": 4
+  },
+  "horizon": 12,
+  "positions": [
+    {
+      "board": 199201000,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 26,
+        "base_logit": 2.4115221307745163,
+        "capped_own_turns": 5,
+        "eta_if_accepted": 5.09375,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "own_turns_to_target": 5,
+        "winner": 3
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 26,
+        "base_logit": 2.4115221307745163,
+        "capped_own_turns": 5,
+        "eta_if_accepted": 5.28125,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "own_turns_to_target": 5,
+        "winner": 0
+      },
+      "prefix": "f815ebb8b6fed1a9f9cbe85052aee75a161126e6c43da6269a853b326fdd6afa",
+      "roads_to_pay": 1,
+      "seat": 0,
+      "target": 43,
+      "turn": 6
+    },
+    {
+      "board": 199201000,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 37,
+        "base_logit": 2.0340810775525577,
+        "capped_own_turns": 6,
+        "eta_if_accepted": 0.0,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          0,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 6,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 13,
+        "base_logit": 2.198588455359558,
+        "capped_own_turns": 0,
+        "eta_if_accepted": 1.9375,
+        "first_paid": null,
+        "offer": [
+          0,
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 0,
+        "winner": 1
+      },
+      "prefix": "146bfd0433368bfebf2144f71cf03b6370828987ace0793df5d2dd3fdd69a68a",
+      "roads_to_pay": 1,
+      "seat": 3,
+      "target": 4,
+      "turn": 13
+    },
+    {
+      "board": 199201001,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 43,
+        "base_logit": 2.288941575607174,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 1.125,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          2,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": 43,
+        "base_logit": 2.301397138139359,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 1.28125,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          2,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 1
+      },
+      "prefix": "5a4d3e2c55cc562d7bdd40c38af851be8c5a240709e4291de19ec73b10d924d5",
+      "roads_to_pay": 0,
+      "seat": 1,
+      "target": 26,
+      "turn": 39
+    },
+    {
+      "board": 199201003,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 18,
+        "base_logit": 2.3778921119376166,
+        "capped_own_turns": 3,
+        "eta_if_accepted": 3.40625,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 3,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": 30,
+        "base_logit": 2.5628572155405664,
+        "capped_own_turns": 6,
+        "eta_if_accepted": 5.625,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          3,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 6,
+        "winner": 1
+      },
+      "prefix": "2f701887b055ad1ac0391beda1808398dcd89f51f333a9108a3cc44e47908d14",
+      "roads_to_pay": 1,
+      "seat": 0,
+      "target": 2,
+      "turn": 6
+    },
+    {
+      "board": 199201003,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 15,
+        "base_logit": 2.3947071213560664,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 4.15625,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 15,
+        "base_logit": 2.501711726746203,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 5.0625,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 1
+      },
+      "prefix": "6a34e231e96f7bfd1aae680c5b3a795898c8e7660fe68a6c08b01af28d6093ba",
+      "roads_to_pay": 1,
+      "seat": 1,
+      "target": 6,
+      "turn": 7
+    },
+    {
+      "board": 199201003,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 20,
+        "base_logit": 2.294256922286019,
+        "capped_own_turns": 3,
+        "eta_if_accepted": 4.34375,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "own_turns_to_target": 3,
+        "winner": 2
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 20,
+        "base_logit": 2.3626785319875903,
+        "capped_own_turns": 3,
+        "eta_if_accepted": 4.78125,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "own_turns_to_target": 3,
+        "winner": 2
+      },
+      "prefix": "ebc5e27331389142ba80d55bc67f95a055e12d109f28656933100ca03554bec0",
+      "roads_to_pay": 1,
+      "seat": 2,
+      "target": 39,
+      "turn": 8
+    },
+    {
+      "board": 199201003,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 53,
+        "base_logit": 2.0578784335271205,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 1.75,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          2,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 3
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": 57,
+        "base_logit": 2.0819953625659235,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 2.21875,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          2,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 3
+      },
+      "prefix": "0cb891a95e9c075c32e78865ef649171190f7c4aed969356e1ab9ed14ae1302e",
+      "roads_to_pay": 1,
+      "seat": 3,
+      "target": 47,
+      "turn": 49
+    },
+    {
+      "board": 199201004,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 38,
+        "base_logit": 2.378200467392438,
+        "capped_own_turns": 3,
+        "eta_if_accepted": 5.40625,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 3,
+        "winner": 2
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 34,
+        "base_logit": 2.3947071213560664,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 6.0625,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 1
+      },
+      "prefix": "90ccb87f9801b1651ef01579d5c04ba4e72271132157ca6c8008fe3e88ca13f2",
+      "roads_to_pay": 1,
+      "seat": 0,
+      "target": 27,
+      "turn": 26
+    },
+    {
+      "board": 199201004,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": null,
+        "base_logit": 2.444238785289178,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 3.875,
+        "first_paid": "BUILD_ROAD",
+        "offer": [
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": null,
+        "winner": 2
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": null,
+        "base_logit": 2.4640211493108843,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 4.21875,
+        "first_paid": "BUILD_ROAD",
+        "offer": [
+          0,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": null,
+        "winner": 2
+      },
+      "prefix": "8ab20a14fe0a580fe1d6996bf6b845c8419adae19e7fb7b5c0f997d5f4ce445f",
+      "roads_to_pay": 0,
+      "seat": 1,
+      "target": 4,
+      "turn": 15
+    },
+    {
+      "board": 199201004,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 41,
+        "base_logit": 2.397135598941066,
+        "capped_own_turns": 8,
+        "eta_if_accepted": 3.8125,
+        "first_paid": "BUILD_ROAD",
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 8,
+        "winner": 0
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 57,
+        "base_logit": 2.397135598941066,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 3.84375,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 12,
+        "winner": 0
+      },
+      "prefix": "bd9c49eaace7dec96b3090ceaffbc9a6dc2ca97ad3e6c7a9b90ebd725d2caec7",
+      "roads_to_pay": 1,
+      "seat": 3,
+      "target": 50,
+      "turn": 9
+    },
+    {
+      "board": 199201005,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 19,
+        "base_logit": 2.339871328753733,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 3.5,
+        "first_paid": null,
+        "offer": [
+          2,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 19,
+        "base_logit": 2.3778921119376166,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 3.84375,
+        "first_paid": null,
+        "offer": [
+          0,
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 1
+      },
+      "prefix": "ea36f557b3e45f2fb503de8cba1bed311c46fd4201a7f133a5e8dcfb68e87e3b",
+      "roads_to_pay": 0,
+      "seat": 1,
+      "target": 39,
+      "turn": 15
+    },
+    {
+      "board": 199201006,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 15,
+        "base_logit": 2.461967159029866,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 1.6875,
+        "first_paid": "BUILD_ROAD",
+        "offer": [
+          2,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 2
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 15,
+        "base_logit": 2.5460422061221166,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 3.71875,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 1
+      },
+      "prefix": "fe2154fb012b1782fead0d376e9e0c678740bcea2d90bf041c73ed7a3a4e3076",
+      "roads_to_pay": 1,
+      "seat": 1,
+      "target": 52,
+      "turn": 7
+    },
+    {
+      "board": 199201006,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 56,
+        "base_logit": 2.4773876114877122,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 1.21875,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 2
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 56,
+        "base_logit": 2.4873545473774126,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 2.46875,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 2
+      },
+      "prefix": "ac6ea7571a3f7f0c512e7e55a975b8af6d707667da07cd5d1cf0e58ae39a9026",
+      "roads_to_pay": 1,
+      "seat": 2,
+      "target": 45,
+      "turn": 48
+    },
+    {
+      "board": 199201007,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": null,
+        "base_logit": 2.405917127635033,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 2.28125,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": null,
+        "winner": 3
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": null,
+        "base_logit": 2.4507571527509,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 2.59375,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": null,
+        "winner": 2
+      },
+      "prefix": "1546ecbabbf74eb8eb098791ce1207cda6a7a8f4fcd5d06cd3883e869e34fe83",
+      "roads_to_pay": 1,
+      "seat": 2,
+      "target": 2,
+      "turn": 20
+    },
+    {
+      "board": 199201007,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 21,
+        "base_logit": 2.3412524523783995,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 4.1875,
+        "first_paid": null,
+        "offer": [
+          0,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 21,
+        "base_logit": 2.363672464936333,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 4.46875,
+        "first_paid": null,
+        "offer": [
+          2,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 1
+      },
+      "prefix": "f15d91aeba40e006a5f0a6198ef0cf22c432a5c25eb61cd7eadb60c55c1fc826",
+      "roads_to_pay": 0,
+      "seat": 3,
+      "target": 2,
+      "turn": 17
+    },
+    {
+      "board": 199201008,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 32,
+        "base_logit": 2.4148181185841184,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 2.15625,
+        "first_paid": null,
+        "offer": [
+          0,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 2
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 32,
+        "base_logit": 2.435836880357181,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 2.25,
+        "first_paid": null,
+        "offer": [
+          0,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 2
+      },
+      "prefix": "853b358646097a74209961c2fddca67cad1c0361c34298a94afb403c84d11365",
+      "roads_to_pay": 0,
+      "seat": 2,
+      "target": 0,
+      "turn": 24
+    },
+    {
+      "board": 199201008,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 29,
+        "base_logit": 2.4252798657532484,
+        "capped_own_turns": 5,
+        "eta_if_accepted": 2.375,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 5,
+        "winner": 3
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 29,
+        "base_logit": 2.5322844711433845,
+        "capped_own_turns": 5,
+        "eta_if_accepted": 2.96875,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 5,
+        "winner": 0
+      },
+      "prefix": "c87e42ad4fc3bc702d8fb120316fa0b099f9453c355414d19f0a13ea49e40767",
+      "roads_to_pay": 1,
+      "seat": 3,
+      "target": 36,
+      "turn": 9
+    },
+    {
+      "board": 199201009,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 45,
+        "base_logit": 2.1867120104611,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 1.875,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 3
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 45,
+        "base_logit": 2.3175893694311998,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 2.40625,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 3
+      },
+      "prefix": "07654dcc7fe2e5c557a3d0f5d7a3500903924f4e2473ad70521f1e5ff3eeca12",
+      "roads_to_pay": 0,
+      "seat": 3,
+      "target": 48,
+      "turn": 37
+    },
+    {
+      "board": 199201011,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 24,
+        "base_logit": 2.163188435531242,
+        "capped_own_turns": 4,
+        "eta_if_accepted": 2.6875,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 4,
+        "winner": 0
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": 16,
+        "base_logit": 2.1808884454454,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 3.03125,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          3,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 2
+      },
+      "prefix": "4a52835155d15cf48aa5dac82826fa6eba64ff5faaefc6d8d490be8062cab138",
+      "roads_to_pay": 1,
+      "seat": 2,
+      "target": 44,
+      "turn": 8
+    },
+    {
+      "board": 199201012,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": null,
+        "base_logit": 2.4742167076045445,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 3.1875,
+        "first_paid": null,
+        "offer": [
+          0,
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": null,
+        "winner": 0
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": 48,
+        "base_logit": 2.530266738999378,
+        "capped_own_turns": 3,
+        "eta_if_accepted": 3.71875,
+        "first_paid": null,
+        "offer": [
+          0,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 3,
+        "winner": 0
+      },
+      "prefix": "48a18aac7f177eaab228e53be9e435f19eb0fc3b9884cdc891d5b67144c85711",
+      "roads_to_pay": 0,
+      "seat": 2,
+      "target": 47,
+      "turn": 36
+    },
+    {
+      "board": 199201012,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 13,
+        "base_logit": 2.458764300093019,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 2.53125,
+        "first_paid": "BUILD_ROAD",
+        "offer": [
+          0,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 3
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": 25,
+        "base_logit": 2.522821478829971,
+        "capped_own_turns": 4,
+        "eta_if_accepted": 4.5625,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 4,
+        "winner": 2
+      },
+      "prefix": "cb81829b5353d9ae9ec00881c170c43d5fee2852aa61411786ddd6b9fef966d2",
+      "roads_to_pay": 1,
+      "seat": 3,
+      "target": 52,
+      "turn": 9
+    },
+    {
+      "board": 199201014,
+      "candidate": {
+        "accepted": true,
+        "arrival_turn": 64,
+        "base_logit": 2.4540830600675303,
+        "capped_own_turns": 10,
+        "eta_if_accepted": 2.6875,
+        "first_paid": "BUILD_ROAD",
+        "offer": [
+          3,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 10,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": null,
+        "base_logit": 2.6185904378745306,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 4.03125,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": null,
+        "winner": 3
+      },
+      "prefix": "b87fbae3afe2d438e677c806e49568d57728b255925df1b88930847bb8cd9486",
+      "roads_to_pay": 1,
+      "seat": 2,
+      "target": 26,
+      "turn": 24
+    },
+    {
+      "board": 199201015,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 31,
+        "base_logit": 2.3794207491574753,
+        "capped_own_turns": 6,
+        "eta_if_accepted": 3.625,
+        "first_paid": null,
+        "offer": [
+          3,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 6,
+        "winner": 1
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": null,
+        "base_logit": 2.486425354547612,
+        "capped_own_turns": 12,
+        "eta_if_accepted": 5.25,
+        "first_paid": null,
+        "offer": [
+          2,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": null,
+        "winner": 2
+      },
+      "prefix": "bba0ad1bc38105fb699683f93b5babaf4f17e8655a1092a47c3d9e77ea81e6ee",
+      "roads_to_pay": 1,
+      "seat": 1,
+      "target": 49,
+      "turn": 7
+    },
+    {
+      "board": 199201015,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 44,
+        "base_logit": 2.374101312848585,
+        "capped_own_turns": 5,
+        "eta_if_accepted": 3.25,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 5,
+        "winner": 3
+      },
+      "learned": {
+        "accepted": false,
+        "arrival_turn": 44,
+        "base_logit": 2.3893876850471756,
+        "capped_own_turns": 5,
+        "eta_if_accepted": 3.5,
+        "first_paid": null,
+        "offer": [
+          1,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 5,
+        "winner": 3
+      },
+      "prefix": "93888bf45141f88786d64e1fe48d2974c431a2971ec12b35ef94b11b7dffbefc",
+      "roads_to_pay": 0,
+      "seat": 2,
+      "target": 49,
+      "turn": 24
+    },
+    {
+      "board": 199201015,
+      "candidate": {
+        "accepted": false,
+        "arrival_turn": 17,
+        "base_logit": 2.3589524622925575,
+        "capped_own_turns": 1,
+        "eta_if_accepted": 3.84375,
+        "first_paid": null,
+        "offer": [
+          2,
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        ],
+        "own_turns_to_target": 1,
+        "winner": 2
+      },
+      "learned": {
+        "accepted": true,
+        "arrival_turn": 21,
+        "base_logit": 2.4297525019491895,
+        "capped_own_turns": 2,
+        "eta_if_accepted": 4.53125,
+        "first_paid": "BUY_DEVELOPMENT_CARD",
+        "offer": [
+          0,
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "own_turns_to_target": 2,
+        "winner": 3
+      },
+      "prefix": "5d8979ad296da056425befcd2222a6e2a8b8f91efa710c155f747732ef877c16",
+      "roads_to_pay": 0,
+      "seat": 3,
+      "target": 32,
+      "turn": 13
+    }
+  ]
+}

@@ -98,7 +98,7 @@ def compact_window(window):
 
 def compare_changes(rows, left, right):
     tally = Counter()
-    first = first_accepted = None
+    first = first_accepted = first_unconverted = None
     responder = {name: Counter() for name in (left, right)}
     for row in rows:
         pair = first_difference(row, left, right)
@@ -129,10 +129,13 @@ def compare_changes(rows, left, right):
             first = record
         if first_accepted is None and any(w.get("accepted") for w in pair):
             first_accepted = record
+        if first_unconverted is None and pair[0].get("accepted") and not pair[0].get("first_paid"):
+            first_unconverted = record
     return dict(
         **tally,
         first=first,
         first_accepted=first_accepted,
+        first_unconverted=first_unconverted,
         first_replies={k: dict(v) for k, v in responder.items()},
     )
 
@@ -187,12 +190,19 @@ def destination_contrast(rows, left, right):
 def offer_statistics(rows, name):
     windows, trades, added, purchases = [], [], [], Counter()
     plans = Counter()
+    route_delay = defaultdict(list)
     reached, targets = [], []
     claimed_in_setup = 0
     total_turns = []
+    first_purchase_turns = []
+    first_purchase_kinds = Counter()
     for r in rows:
         run = r["arms"][name]
         total_turns.append(run["turns"])
+        if run["paid_builds"]:
+            turn, kind, _ = run["paid_builds"][0]
+            first_purchase_turns.append(turn)
+            first_purchase_kinds[kind] += 1
         if run["first_target"] is not None:
             targets.append(run["first_target"])
             setup_settlements = [
@@ -226,13 +236,17 @@ def offer_statistics(rows, name):
                 continue
             plans["with_preoffer_target"] += 1
             connected = bool(route and w["first_paid_target"] == route[0])
-            arrived = any(
-                kind == "BUILD_SETTLEMENT" and site == target and turn >= w["turn"]
+            arrival_turns = [
+                turn
                 for turn, kind, site in run["paid_builds"]
-            )
+                if kind == "BUILD_SETTLEMENT" and site == target and turn >= w["turn"]
+            ]
+            arrived = bool(arrival_turns)
             group = "first_planned_edge" if connected else "other_road"
             plans[group] += 1
             plans[group + "_then_settled_target"] += int(arrived)
+            if arrived:
+                route_delay[group].append(min(arrival_turns) - w["turn"])
     return {
         "games": len(rows),
         "wins": sum(r["arms"][name]["won"] for r in rows),
@@ -243,12 +257,21 @@ def offer_statistics(rows, name):
         "fallback_accepted": sum(added),
         "fallback_first_paid": dict(sorted(purchases.items())),
         "paid_road_followthrough": dict(plans),
+        "turns_from_accepted_offer_to_settled_route_target_p25_p50_p75": {
+            k: percentile(v, [0.25, 0.5, 0.75]) for k, v in sorted(route_delay.items())
+        },
         "proposal_ms_p50_p95": percentile(windows, [0.5, 0.95]),
+        "first_paid_build": {
+            "by_kind": dict(sorted(first_purchase_kinds.items())),
+            "never_bought": len(rows) - len(first_purchase_turns),
+            "global_turn_p25_p50_p75": percentile(first_purchase_turns, [0.25, 0.5, 0.75]),
+        },
         "all_terminal_turns_p25_p50_p75": percentile(total_turns, [0.25, 0.5, 0.75]),
         "first_destination": {
             "unnamed": len(rows) - len(targets),
             "named": len(targets),
             "reached": len(reached),
+            "reached_including_setup": len(reached) + claimed_in_setup,
             "acquired_as_second_setup_settlement": claimed_in_setup,
             "named_unreached_by_paid_build": len(targets) - len(reached),
             "named_never_occupied_by_focal": len(targets) - len(reached) - claimed_in_setup,
