@@ -1,0 +1,245 @@
+{
+  "method": "HexSet paired rollouts versus the same greedy HexN checkpoint",
+  "search": "full",
+  "upstream_commits": {
+    "HexN": "b1562f607c88478685705e4bf0eb48eded8d5d57",
+    "HexSet": "fdea7029cb8484dfb882a385138083b215d8ecaa"
+  },
+  "checkpoint_sha256": "6b70ba0acca4eabbbd9221357432e62321b27a981fcfc83df40034ade9d635b2",
+  "seed": 426121001,
+  "boards": 1,
+  "worlds": 2,
+  "candidates": 2,
+  "horizon_turns": 1,
+  "board_mode": "spiral",
+  "rules": {
+    "winning_points": 15,
+    "discard_limit": 9,
+    "friendly_robber": true,
+    "balanced_dice": true
+  },
+  "turn_cap": 300,
+  "search_wins": 0,
+  "greedy_wins": 0,
+  "unresolved": 2,
+  "games": [
+    {
+      "index": 0,
+      "board": 0,
+      "focal_seat": 0,
+      "winner": null,
+      "victory_points_search_greedy": [
+        13,
+        8
+      ],
+      "turns": 300,
+      "searched_roots_by_phase": {
+        "SETUP_SETTLEMENT": 2,
+        "SETUP_ROAD": 2,
+        "ROBBER": 31,
+        "MAIN": 180,
+        "ROLL": 96,
+        "DISCARD": 5
+      },
+      "opening_searches": [
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "cfa1f3feef4a043cc261151cff7d5d66d59db0558f1c7e24a95a6ef29d6c7110",
+          "candidates": [
+            [
+              "SETUP_SETTLEMENT",
+              37,
+              0
+            ],
+            [
+              "SETUP_SETTLEMENT",
+              7,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.9986,
+            0.9893
+          ],
+          "chosen_column": 0,
+          "playout_moves": 48
+        },
+        {
+          "phase": "SETUP_ROAD",
+          "det_key": "70fc175e4e863c0dc5fca51ee2d8320786f1de1ab78f6009a16598582141d4db",
+          "candidates": [
+            [
+              "SETUP_ROAD",
+              53,
+              0
+            ],
+            [
+              "SETUP_ROAD",
+              50,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.9985,
+            0.9987
+          ],
+          "chosen_column": 1,
+          "playout_moves": 40
+        },
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "6891b6b542d345ed99d3fe8899cee743dc74121bc35e4236cbb1e6b3f12fce41",
+          "candidates": [
+            [
+              "SETUP_SETTLEMENT",
+              7,
+              0
+            ],
+            [
+              "SETUP_SETTLEMENT",
+              35,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.9987,
+            0.9983
+          ],
+          "chosen_column": 0,
+          "playout_moves": 24
+        },
+        {
+          "phase": "SETUP_ROAD",
+          "det_key": "29681349ce5414bf9999abfa5347b9212c7ab16115792d48cdf3e8d786a61d5c",
+          "candidates": [
+            [
+              "SETUP_ROAD",
+              11,
+              0
+            ],
+            [
+              "SETUP_ROAD",
+              10,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.9986,
+            0.9995
+          ],
+          "chosen_column": 1,
+          "playout_moves": 18
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "board": 0,
+      "focal_seat": 1,
+      "winner": null,
+      "victory_points_search_greedy": [
+        14,
+        3
+      ],
+      "turns": 300,
+      "searched_roots_by_phase": {
+        "SETUP_SETTLEMENT": 2,
+        "SETUP_ROAD": 2,
+        "ROBBER": 32,
+        "MAIN": 204,
+        "ROLL": 70,
+        "DISCARD": 26
+      },
+      "opening_searches": [
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "57f016adfe7ff70c4de1afea06c127cdd345dc9a0a95fa5b35278f952e9535cd",
+          "candidates": [
+            [
+              "SETUP_SETTLEMENT",
+              24,
+              0
+            ],
+            [
+              "SETUP_SETTLEMENT",
+              7,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.0019,
+            0.0115
+          ],
+          "chosen_column": 1,
+          "playout_moves": 28
+        },
+        {
+          "phase": "SETUP_ROAD",
+          "det_key": "2b4a3adf425b25e879d118bf7e489688809ae62459ed59387655801230ab330f",
+          "candidates": [
+            [
+              "SETUP_ROAD",
+              11,
+              0
+            ],
+            [
+              "SETUP_ROAD",
+              10,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.0125,
+            0.0523
+          ],
+          "chosen_column": 1,
+          "playout_moves": 24
+        },
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "cafd3973031c97d324a766858ac8c11483e5d3da99f98bd838d00a6889cedb1f",
+          "candidates": [
+            [
+              "SETUP_SETTLEMENT",
+              24,
+              0
+            ],
+            [
+              "SETUP_SETTLEMENT",
+              14,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.2933,
+            0.5012
+          ],
+          "chosen_column": 1,
+          "playout_moves": 20
+        },
+        {
+          "phase": "SETUP_ROAD",
+          "det_key": "f69ea9839b9b3c00ed6f2f166605fe662abfeef5d43b7f7689a4a67708c4f8da",
+          "candidates": [
+            [
+              "SETUP_ROAD",
+              21,
+              0
+            ],
+            [
+              "SETUP_ROAD",
+              19,
+              0
+            ]
+          ],
+          "mean_scores": [
+            0.4496,
+            0.0982
+          ],
+          "chosen_column": 0,
+          "playout_moves": 18
+        }
+      ]
+    }
+  ]
+}

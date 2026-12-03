@@ -1,0 +1,424 @@
+{
+  "dataset": "brsm/hexn-2p-ladder",
+  "revision": "a3a159dbcb702f2ed47daba0136ce35ff3e7fbb8",
+  "ladder": {
+    "games": 100,
+    "wins": 67,
+    "win_pct": 67.0,
+    "wilson95_pct": [
+      57.305,
+      75.437
+    ],
+    "awarded_games": 29,
+    "opponent_resignations": 28,
+    "anonymized_bands": {
+      "rated_games": 99,
+      "performance_rating": 2834,
+      "profile95": [
+        2423,
+        3264
+      ]
+    }
+  },
+  "evaluation_games": 116000,
+  "cells": {
+    "catanrl-ensemble": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2426,
+      "win_pct": 60.65,
+      "board_paired_95_pct": [
+        59.2,
+        62.1
+      ],
+      "turn_cap_games": 0
+    },
+    "catanrl-first-seed": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2364,
+      "win_pct": 59.1,
+      "board_paired_95_pct": [
+        57.643,
+        60.557
+      ],
+      "turn_cap_games": 0
+    },
+    "catanrl-human": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2032,
+      "win_pct": 50.8,
+      "board_paired_95_pct": [
+        49.377,
+        52.223
+      ],
+      "turn_cap_games": 0
+    },
+    "catanrl-second-seed": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2348,
+      "win_pct": 58.7,
+      "board_paired_95_pct": [
+        57.25,
+        60.15
+      ],
+      "turn_cap_games": 0
+    },
+    "catanrl-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3160,
+      "win_pct": 79.0,
+      "board_paired_95_pct": [
+        77.784,
+        80.216
+      ],
+      "turn_cap_games": 0
+    },
+    "catanrl-zero": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2070,
+      "win_pct": 51.75,
+      "board_paired_95_pct": [
+        50.265,
+        53.235
+      ],
+      "turn_cap_games": 0
+    },
+    "control-ensemble-run-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3386,
+      "win_pct": 84.65,
+      "board_paired_95_pct": [
+        83.542,
+        85.758
+      ],
+      "turn_cap_games": 0
+    },
+    "control-single-parent-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3219,
+      "win_pct": 80.475,
+      "board_paired_95_pct": [
+        79.259,
+        81.691
+      ],
+      "turn_cap_games": 0
+    },
+    "fig2-ensemble-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3442,
+      "win_pct": 86.05,
+      "board_paired_95_pct": [
+        84.985,
+        87.115
+      ],
+      "turn_cap_games": 0
+    },
+    "fig2-human-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3166,
+      "win_pct": 79.15,
+      "board_paired_95_pct": [
+        77.923,
+        80.377
+      ],
+      "turn_cap_games": 0
+    },
+    "fig2-second-seed-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3432,
+      "win_pct": 85.8,
+      "board_paired_95_pct": [
+        84.743,
+        86.857
+      ],
+      "turn_cap_games": 0
+    },
+    "fig2-zero-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3178,
+      "win_pct": 79.45,
+      "board_paired_95_pct": [
+        78.181,
+        80.719
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-full-vs-earlier": {
+      "games": 2000,
+      "boards": 1000,
+      "wins": 1410,
+      "win_pct": 70.5,
+      "board_paired_95_pct": [
+        68.564,
+        72.436
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-full-vs-none": {
+      "games": 2000,
+      "boards": 1000,
+      "wins": 1184,
+      "win_pct": 59.2,
+      "board_paired_95_pct": [
+        57.2,
+        61.2
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-none-vs-catanrl": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2422,
+      "win_pct": 60.55,
+      "board_paired_95_pct": [
+        59.092,
+        62.008
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-none-vs-earlier": {
+      "games": 2000,
+      "boards": 1000,
+      "wins": 1306,
+      "win_pct": 65.3,
+      "board_paired_95_pct": [
+        63.373,
+        67.227
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-none-vs-rehex": {
+      "games": 2000,
+      "boards": 1000,
+      "wins": 1723,
+      "win_pct": 86.15,
+      "board_paired_95_pct": [
+        84.656,
+        87.644
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-setup-vs-catanrl": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2600,
+      "win_pct": 65.0,
+      "board_paired_95_pct": [
+        63.581,
+        66.419
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-setup-vs-none": {
+      "games": 2000,
+      "boards": 1000,
+      "wins": 1115,
+      "win_pct": 55.75,
+      "board_paired_95_pct": [
+        53.732,
+        57.768
+      ],
+      "turn_cap_games": 0
+    },
+    "fig3-setup-vs-rehex": {
+      "games": 2000,
+      "boards": 1000,
+      "wins": 1756,
+      "win_pct": 87.8,
+      "board_paired_95_pct": [
+        86.391,
+        89.209
+      ],
+      "turn_cap_games": 0
+    },
+    "h2h-ensemble-vs-zero": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2413,
+      "win_pct": 60.325,
+      "board_paired_95_pct": [
+        58.936,
+        61.714
+      ],
+      "turn_cap_games": 0
+    },
+    "h2h-human-vs-zero": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 1989,
+      "win_pct": 49.725,
+      "board_paired_95_pct": [
+        48.26,
+        51.19
+      ],
+      "turn_cap_games": 1
+    },
+    "heldout-ensemble-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3393,
+      "win_pct": 84.825,
+      "board_paired_95_pct": [
+        83.709,
+        85.941
+      ],
+      "turn_cap_games": 0
+    },
+    "heldout-ensemble-vs-zero": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2333,
+      "win_pct": 58.325,
+      "board_paired_95_pct": [
+        56.937,
+        59.713
+      ],
+      "turn_cap_games": 0
+    },
+    "heldout-human-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3161,
+      "win_pct": 79.025,
+      "board_paired_95_pct": [
+        77.782,
+        80.268
+      ],
+      "turn_cap_games": 0
+    },
+    "heldout-zero-vs-human": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 2005,
+      "win_pct": 50.125,
+      "board_paired_95_pct": [
+        48.682,
+        51.568
+      ],
+      "turn_cap_games": 1
+    },
+    "heldout-zero-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3133,
+      "win_pct": 78.325,
+      "board_paired_95_pct": [
+        77.072,
+        79.578
+      ],
+      "turn_cap_games": 0
+    },
+    "product-zero725-human-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3318,
+      "win_pct": 82.95,
+      "board_paired_95_pct": [
+        81.797,
+        84.103
+      ],
+      "turn_cap_games": 0
+    },
+    "rehex-vs-catanatron": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3793,
+      "win_pct": 94.825,
+      "board_paired_95_pct": [
+        94.119,
+        95.531
+      ],
+      "turn_cap_games": 0
+    },
+    "student-ensemble-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3339,
+      "win_pct": 83.475,
+      "board_paired_95_pct": [
+        82.338,
+        84.612
+      ],
+      "turn_cap_games": 0
+    },
+    "student-single-parent-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3174,
+      "win_pct": 79.35,
+      "board_paired_95_pct": [
+        78.137,
+        80.563
+      ],
+      "turn_cap_games": 0
+    },
+    "zero725-vs-rehex": {
+      "games": 4000,
+      "boards": 2000,
+      "wins": 3149,
+      "win_pct": 78.725,
+      "board_paired_95_pct": [
+        77.448,
+        80.002
+      ],
+      "turn_cap_games": 0
+    }
+  },
+  "comparisons": {
+    "fig3-setup-vs-catanrl minus fig3-none-vs-catanrl": {
+      "games_per_arm": 4000,
+      "boards": 2000,
+      "gained_wins": 677,
+      "lost_wins": 499,
+      "difference_pp": 4.45,
+      "board_paired_95_pp": [
+        2.778,
+        6.122
+      ]
+    },
+    "fig3-setup-vs-rehex minus fig3-none-vs-rehex": {
+      "games_per_arm": 2000,
+      "boards": 1000,
+      "gained_wins": 156,
+      "lost_wins": 123,
+      "difference_pp": 1.65,
+      "board_paired_95_pp": [
+        0.01,
+        3.29
+      ]
+    },
+    "fig3-full-vs-earlier minus fig3-none-vs-earlier": {
+      "games_per_arm": 2000,
+      "boards": 1000,
+      "gained_wins": 395,
+      "lost_wins": 291,
+      "difference_pp": 5.2,
+      "board_paired_95_pp": [
+        2.648,
+        7.752
+      ]
+    },
+    "control-ensemble-run-vs-rehex minus control-single-parent-vs-rehex": {
+      "games_per_arm": 4000,
+      "boards": 2000,
+      "gained_wins": 474,
+      "lost_wins": 307,
+      "difference_pp": 4.175,
+      "board_paired_95_pp": [
+        2.802,
+        5.548
+      ]
+    }
+  }
+}

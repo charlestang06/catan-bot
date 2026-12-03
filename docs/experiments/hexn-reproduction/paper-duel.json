@@ -1,0 +1,483 @@
+{
+  "method": "HexSet paired rollouts versus the same greedy HexN checkpoint",
+  "search": "setup",
+  "upstream_commits": {
+    "HexN": "aee4336bed7b3e6ba108a3c3382bd97718eb6570",
+    "HexSet": "8b9979fd14e18cd1d71ab1116ac0b55802c29878"
+  },
+  "checkpoint_sha256": "1626692beac75d814d67b8d96b57877148d640f5ba170a00e72e296cfbf41263",
+  "seed": 426121000,
+  "boards": 1,
+  "worlds": 64,
+  "candidates": 6,
+  "horizon_turns": 8,
+  "board_mode": "spiral",
+  "rules": {
+    "winning_points": 15,
+    "discard_limit": 9,
+    "friendly_robber": true,
+    "balanced_dice": true
+  },
+  "turn_cap": 300,
+  "search_wins": 0,
+  "greedy_wins": 1,
+  "unresolved": 1,
+  "games": [
+    {
+      "index": 0,
+      "board": 0,
+      "focal_seat": 0,
+      "winner": null,
+      "victory_points_search_greedy": [
+        5,
+        9
+      ],
+      "turns": 300,
+      "searched_roots_by_phase": {
+        "SETUP_SETTLEMENT": 2
+      },
+      "opening_searches": [
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "56062c35ba949c1726fc92b0bcd6dbe1c3b442a9fdb4324bdd1c66d555d520d0",
+          "candidates": [
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  37,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  52,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  24,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  36,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  48,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  68,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  26,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  38,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  36,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  38,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  44,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  63,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "mean_scores": [
+            0.4043,
+            0.5846,
+            0.7372,
+            0.0219,
+            0.0114,
+            0.813
+          ],
+          "chosen_column": 5,
+          "playout_moves": 9221
+        },
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "e1db5fd3015a02a3b53d8e8ed7bc7cd66e0da8a6928db9a61ace504f8ceb4f9f",
+          "candidates": [
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  48,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  68,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  27,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  25,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  17,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  25,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  17,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  23,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  27,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  39,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  48,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  60,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "mean_scores": [
+            0.9301,
+            0.9754,
+            0.9754,
+            0.8996,
+            0.889,
+            0.9887
+          ],
+          "chosen_column": 5,
+          "playout_moves": 6924
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "board": 0,
+      "focal_seat": 1,
+      "winner": "greedy",
+      "victory_points_search_greedy": [
+        2,
+        15
+      ],
+      "turns": 290,
+      "searched_roots_by_phase": {
+        "SETUP_SETTLEMENT": 2
+      },
+      "opening_searches": [
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "f3b0297592682fcbdd87d86fe66c9bc2ff0e905e1d31ec75476246988c2c2a70",
+          "candidates": [
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  24,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  36,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  48,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  68,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  44,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  63,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  26,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  38,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  27,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  25,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  17,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  25,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "mean_scores": [
+            0.6281,
+            0.5916,
+            0.4516,
+            0.018,
+            0.6938,
+            0.6952
+          ],
+          "chosen_column": 5,
+          "playout_moves": 9390
+        },
+        {
+          "phase": "SETUP_SETTLEMENT",
+          "det_key": "a3c6ffc59da7da7420ff41473ad6fdfb46a111771c39e04f21bdea0bed7f0fc2",
+          "candidates": [
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  24,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  36,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  48,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  68,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  44,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  63,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  26,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  38,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  24,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  22,
+                  0
+                ]
+              ]
+            ],
+            [
+              "SETUP",
+              [
+                [
+                  "SETUP_SETTLEMENT",
+                  24,
+                  0
+                ],
+                [
+                  "SETUP_ROAD",
+                  35,
+                  0
+                ]
+              ]
+            ]
+          ],
+          "mean_scores": [
+            0.4235,
+            0.6073,
+            0.5289,
+            0.004,
+            0.4975,
+            0.7676
+          ],
+          "chosen_column": 5,
+          "playout_moves": 8536
+        }
+      ]
+    }
+  ]
+}
