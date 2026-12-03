@@ -1,0 +1,94 @@
+{
+  "tested_main": "4d94d3d3f32f5f38beff0e6eac45f6ba1d6de45a",
+  "optional_commit": "ab93442e3232729e685f21ea6c10d2ecf4ab368d",
+  "default_bank_settlement": "off",
+  "test_modules": [
+    "tests/test_learned_trade_planner.py",
+    "tests/test_finish_protected_priced_trade.py",
+    "tests/test_incoming_trade_risk.py",
+    "tests/test_bank_settlement.py"
+  ],
+  "test_status": "17 passed",
+  "native_control_replays": [
+    {
+      "board": 199106900,
+      "seat": 0,
+      "trace": "b5029734b0a9b5d0c605b1b1270e9c3c43ec2b6cea787ddaefdede20646cea7c",
+      "winner": 1
+    },
+    {
+      "board": 199106900,
+      "seat": 1,
+      "trace": "d8e92e3b479fbe5ca3df8fdc0012a781266dfdeadf60bdbc4d9dce82d01a4b0d",
+      "winner": 0
+    },
+    {
+      "board": 199106900,
+      "seat": 2,
+      "trace": "ca98e3603701c854d79828324d26b14f5de22c53fff1366b1ce85f116864eba3",
+      "winner": 1
+    },
+    {
+      "board": 199106900,
+      "seat": 3,
+      "trace": "1cc70b50550ec8cfedc3496878ae076975efbc2afb664e395661809a0b26d25c",
+      "winner": 2
+    }
+  ],
+  "learned_replays": [
+    {
+      "board": 199106900,
+      "seat": 0,
+      "trace": "15c99fdcf4eaa1e4d978056a33020bb02d61606f06b2d24dd822d0d3812100df",
+      "winner": 0,
+      "windows": 20,
+      "turns": 82
+    },
+    {
+      "board": 199106900,
+      "seat": 1,
+      "trace": "16e07b35c9b5599acf58c7e6c08abe41b82153d88a64fb2e6d05e0f2e267dec7",
+      "winner": 1,
+      "windows": 23,
+      "turns": 95
+    },
+    {
+      "board": 199106900,
+      "seat": 2,
+      "trace": "f01793f4e17657a9d66eb3014c67b2f3113f907fcb38bc5ea28026bfedd0b6dd",
+      "winner": 1,
+      "windows": 15,
+      "turns": 67
+    },
+    {
+      "board": 199106900,
+      "seat": 3,
+      "trace": "b2f2e0b867ce121c5dd8d2d1ee063753521369c7538b3ba250a271a0b4aa825a",
+      "winner": 1,
+      "windows": 13,
+      "turns": 59
+    },
+    {
+      "board": 199107000,
+      "seat": 0,
+      "trace": "b99ce01f77868b4a2f1ccffd4c7c9633c94aa3c798a3941cd06da13afcce782c",
+      "winner": 2,
+      "windows": 17,
+      "turns": 72
+    },
+    {
+      "board": 199107001,
+      "seat": 3,
+      "trace": "15b9b949953d3fded050bfc2227cd16730abfcf174d923852ecb1baa5d6721ba",
+      "winner": 0,
+      "windows": 22,
+      "turns": 94
+    }
+  ],
+  "recorded_views": {
+    "views": 2962,
+    "ordinary_actions": 2823,
+    "fallback": 441,
+    "protected": 250
+  }
+}

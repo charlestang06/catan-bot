@@ -1,0 +1,305 @@
+{
+  "boards": 192,
+  "assignments": 768,
+  "arm_games": 2304,
+  "arms": {
+    "default": {
+      "wins": 218,
+      "windows": 13384,
+      "sent": 1950,
+      "accepted": 1361,
+      "fallback_considered": 0,
+      "fallback_withheld": 0,
+      "latency_ms_p50_p95": [
+        0.26225,
+        8.156641949999988
+      ]
+    },
+    "learned": {
+      "wins": 283,
+      "windows": 13422,
+      "sent": 6386,
+      "accepted": 3680,
+      "fallback_considered": 4481,
+      "fallback_withheld": 0,
+      "latency_ms_p50_p95": [
+        0.692625,
+        12.700624999999995
+      ]
+    },
+    "pass": {
+      "wins": 277,
+      "windows": 13401,
+      "sent": 6189,
+      "accepted": 3581,
+      "fallback_considered": 4466,
+      "fallback_withheld": 188,
+      "latency_ms_p50_p95": [
+        0.832791,
+        14.304
+      ]
+    }
+  },
+  "contrasts": {
+    "learned_minus_default": {
+      "first_wins": 283,
+      "second_wins": 218,
+      "discordant": [
+        142,
+        77
+      ],
+      "both_won": 141,
+      "neither": 408,
+      "delta": 0.08463541666666667,
+      "whole_board_ci95": [
+        0.048177083333333336,
+        0.11979166666666667
+      ],
+      "changes": {
+        "n": 763,
+        "accepted_on_sending_arm": 415,
+        "identical_terminal": 5,
+        "first": {
+          "turn": 14,
+          "prefix": "d8119e36ff80dd38fdb2ee7c0989442f64aa298b0f8d880cfbc686d8af359e93",
+          "sent": [
+            1,
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "hand": [
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "own_points": 2,
+          "recipient_points": 2,
+          "accepted": false,
+          "first_paid": null,
+          "board": 199107000,
+          "seat": 0,
+          "winners": {
+            "learned": 2,
+            "default": 1
+          }
+        }
+      },
+      "seat_delta": [
+        0.06770833333333333,
+        0.11458333333333333,
+        0.036458333333333336,
+        0.11979166666666667
+      ],
+      "pools": {
+        "three_v6": {
+          "first_wins": 132,
+          "second_wins": 99,
+          "delta": 0.0859375,
+          "whole_board_ci95": [
+            0.0390625,
+            0.1328125
+          ]
+        },
+        "mixed": {
+          "first_wins": 151,
+          "second_wins": 119,
+          "delta": 0.08333333333333333,
+          "whole_board_ci95": [
+            0.028645833333333332,
+            0.13541666666666666
+          ]
+        }
+      }
+    },
+    "pass_minus_learned": {
+      "first_wins": 277,
+      "second_wins": 283,
+      "discordant": [
+        9,
+        15
+      ],
+      "both_won": 268,
+      "neither": 476,
+      "delta": -0.0078125,
+      "whole_board_ci95": [
+        -0.01953125,
+        0.00390625
+      ],
+      "changes": {
+        "n": 164,
+        "accepted_on_sending_arm": 91,
+        "identical_terminal": 604,
+        "first": {
+          "turn": 89,
+          "prefix": "ec1d4e9e0abde007e7761250d80483dad2383195305de3b2ad6deb9a136f7cda",
+          "sent": [
+            0,
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "hand": [
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          "own_points": 6,
+          "recipient_points": 8,
+          "accepted": false,
+          "first_paid": null,
+          "board": 199107001,
+          "seat": 3,
+          "winners": {
+            "pass": 0,
+            "learned": 0
+          }
+        },
+        "recipient_win_send_vs_pass": [
+          84,
+          80
+        ],
+        "focal_win_send_vs_pass": [
+          43,
+          37
+        ]
+      },
+      "seat_delta": [
+        -0.026041666666666668,
+        0.005208333333333333,
+        0.0,
+        -0.010416666666666666
+      ],
+      "pools": {
+        "three_v6": {
+          "first_wins": 129,
+          "second_wins": 132,
+          "delta": -0.0078125,
+          "whole_board_ci95": [
+            -0.0234375,
+            0.0078125
+          ]
+        },
+        "mixed": {
+          "first_wins": 148,
+          "second_wins": 151,
+          "delta": -0.0078125,
+          "whole_board_ci95": [
+            -0.0234375,
+            0.0078125
+          ]
+        }
+      }
+    },
+    "pass_minus_default": {
+      "first_wins": 277,
+      "second_wins": 218,
+      "discordant": [
+        142,
+        83
+      ],
+      "both_won": 135,
+      "neither": 408,
+      "delta": 0.07682291666666667,
+      "whole_board_ci95": [
+        0.040364583333333336,
+        0.11328125
+      ],
+      "changes": {
+        "n": 762,
+        "accepted_on_sending_arm": 415,
+        "identical_terminal": 6,
+        "first": {
+          "turn": 14,
+          "prefix": "d8119e36ff80dd38fdb2ee7c0989442f64aa298b0f8d880cfbc686d8af359e93",
+          "sent": [
+            1,
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "hand": [
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          "own_points": 2,
+          "recipient_points": 2,
+          "accepted": false,
+          "first_paid": null,
+          "board": 199107000,
+          "seat": 0,
+          "winners": {
+            "pass": 2,
+            "default": 1
+          }
+        }
+      },
+      "seat_delta": [
+        0.041666666666666664,
+        0.11979166666666667,
+        0.036458333333333336,
+        0.109375
+      ],
+      "pools": {
+        "three_v6": {
+          "first_wins": 129,
+          "second_wins": 99,
+          "delta": 0.078125,
+          "whole_board_ci95": [
+            0.03125,
+            0.12760416666666666
+          ]
+        },
+        "mixed": {
+          "first_wins": 148,
+          "second_wins": 119,
+          "delta": 0.07552083333333333,
+          "whole_board_ci95": [
+            0.018229166666666668,
+            0.13020833333333334
+          ]
+        }
+      }
+    }
+  }
+}
