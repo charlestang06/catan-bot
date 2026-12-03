@@ -1,0 +1,166 @@
+{
+  "focal_boards": [
+    735396000,
+    735396047,
+    735396095
+  ],
+  "focal_seats": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "tables": [
+    "hybrid",
+    "peer"
+  ],
+  "chance_domain": 735396,
+  "schedule_pairs_per_implementation": 24,
+  "native_games_per_implementation": 48,
+  "complete_native_traces_equal": true,
+  "exactly_reproduced_archived_games_per_implementation": 48,
+  "assignments_with_distinct_funding_and_plain_v5_traces": 8,
+  "action_and_offer_events": 13475,
+  "posted_offer_events": 360,
+  "turn_rolls": 3281,
+  "trace_journal_sha256": "4de89adce12988757c798753445ae86a15a49249fa8965dfb0e512318560d779",
+  "parent_funding_journal_sha256": "f64a3b0548a7213a25289fe816e2b1aa2215c1ec0c3c1fdb7b251292966647ad",
+  "frozen": {
+    "role": "frozen",
+    "plan_source": {
+      "src/colonist_rl/planner/__init__.py": "4a59d9097067ca743e70c990dd2f43039e9511254b41c6ffff9245d4870d44c0",
+      "src/colonist_rl/planner/army_award_defense.py": "6fe90355a5e11f826c24b79f4d6a75a33040642c8ad3f7b9f2ebd69866c6473c",
+      "src/colonist_rl/planner/building_ceiling.py": "dfc102fbd1e51496e4571b983b11786e2b03bae46be3c2b073c55eca0413c031",
+      "src/colonist_rl/planner/destination_roads.py": "2a491a55887407ee87e655efe3b370aae022588a3e69823b15948d4458bc0652",
+      "src/colonist_rl/planner/draft_opening.py": "7e0509ed91575875f3db77979f21c37817525a032ff83b3cb8e8efa010e3945f",
+      "src/colonist_rl/planner/goal_trade.py": "0ea50f9287037a37c56b9e8369dfd6700be8ff3043a6be66b22254ee12fc5dbe",
+      "src/colonist_rl/planner/immediate_turn_win.py": "9e7971f9bc707153f6dfa6321e894de79a81049e26db79af39970edc5e779b3b",
+      "src/colonist_rl/planner/joint_strategy.py": "939d6ad654b15e21318233dfa42467b48dc2fb6ff22570f542d00bf98209be94",
+      "src/colonist_rl/planner/monopoly_policy.py": "69363c62bbff16999c891b7676a54cfc5633fdd07d1b1c5833ddb0c69c075855",
+      "src/colonist_rl/planner/multi_plan_policy.py": "f559582dfd78d2798f46f5f9a2b892e1aab1fc94a896eca14ffcb452701f9497",
+      "src/colonist_rl/planner/next_turn_trade.py": "c370f67ea634688a8aa9f9bb61ce670dd10c14553d463c125e16bb2a4aa9a3c9",
+      "src/colonist_rl/planner/opening_portfolios.py": "df6ef20b3cbe2234327aaa6c2969b553c34ac11837005dee316a12bc0cb3fcac",
+      "src/colonist_rl/planner/opening_position_value.py": "5757c166c2c7bfddbf2397b4917d854e6a731ec3b3467ef85cba1cbd31c7b51b",
+      "src/colonist_rl/planner/policy.py": "8d2eb59baa78ca596f75b9dba32b5455f307b0e3b7b2c8dedcf6a10af0b9f9bb",
+      "src/colonist_rl/planner/priced_trade.py": "5fcfb8d2d03938913020ab92a768f4b0ae53244fc89898bbbeb919ee90f0c2bf",
+      "src/colonist_rl/planner/public_turn_planner.py": "1e680cc0fe78696997eb97454b7e0041680b0f8a3d98bc3310dfa6f0ba3c0f04",
+      "src/colonist_rl/planner/race_to_ten.py": "d79349519493994a917448f460938253ab991b2fb51bf937393a306172511b5f",
+      "src/colonist_rl/planner/road_award_defense.py": "a3e75febe50a3cd34b52ef3c9f398a52fe9854d022e9aafb3fefcf728f7eba47",
+      "src/colonist_rl/planner/road_continuation.py": "f5cdbcaf931c3a09b3eb58da2e372f6e616d437f839d55b888c1e90dd102cf3d",
+      "src/colonist_rl/planner/road_continuation_policy.py": "f5d2ec25c6e8548343eb19be7d5bfb0bba1aa801c0d892c3ba18f8172de0a7e3",
+      "src/colonist_rl/planner/robber_policy.py": "460d75b0afc217abd4a4d0d07f579a872df92685c221b2f05a4b4f5f4fafc024",
+      "src/colonist_rl/planner/robber_victim.py": "0c61b1d24f8a6e0dad0a357a59bbdac913edaf3e4aad2160d2fee935cc712dbe",
+      "src/colonist_rl/planner/settlement_race.py": "b0a8ea1d39b948a4d6194894125b160b0ab25eee576a616800ace1cef5fd0780",
+      "src/colonist_rl/planner/turn_win_search.py": "3017b1412885e3428c6eb2538358d1f70f2e7e5a031f55537c49d88262582d34"
+    },
+    "engine": {
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "distribution": "catanatron",
+      "number_placement": "official_spiral",
+      "seed_offset": 1,
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "version": "3.3.0"
+    },
+    "fixture_routes": [
+      [
+        "control",
+        "direct_longest_road"
+      ],
+      [
+        "control",
+        "city_trade_longest_road"
+      ],
+      [
+        "funding",
+        "direct_longest_road"
+      ],
+      [
+        "funding",
+        "city_trade_longest_road"
+      ]
+    ],
+    "policy_identities": {
+      "control": "public-planner-v5",
+      "funding": "public-planner-v5"
+    },
+    "source_root_name": "snapshot",
+    "runner_sha256": "3707049438958755c1088262f9bdefb662790ef447cc9ce35edae493b84aed48",
+    "archived_outcomes_verified": 48,
+    "native_traces_sha256": "4de89adce12988757c798753445ae86a15a49249fa8965dfb0e512318560d779",
+    "revision": "b1e1e6b11e03b36d596f72841b546289beb5b09b",
+    "git_blobs_verified": 207,
+    "frozen_overlays": {
+      "tools/strategy_wave/funding/arm.py": "c10cbfd1df9c6e0662fc911e941c77a189092e704ab3446334b125c37358ecbe",
+      "tools/strategy_wave/promotion/games.py": "e51ef6e849c66fb6b32f109250dbf3a6d6dbd583545281d9e05f5e51ef51af5e",
+      "tools/strategy_wave/v4_funding/study.py": "bdd9feaf798417c9af0658e26023935032a51ec72dd1382b39c1974aa56d1df7"
+    },
+    "frozen_overlay_archive_sha256": "c846039c96fc8b3ec57cabd2d00149e10fc9b643f6530e4d2e0e61d0d38e7866",
+    "funding_source_identity_sha256": "70d17d788e7b4716350c90020991de6fd0865ada051ef8b80b2ee9ff4336dc04"
+  },
+  "integrated": {
+    "role": "integrated",
+    "plan_source": {
+      "src/colonist_rl/planner/__init__.py": "4a59d9097067ca743e70c990dd2f43039e9511254b41c6ffff9245d4870d44c0",
+      "src/colonist_rl/planner/army_award_defense.py": "6fe90355a5e11f826c24b79f4d6a75a33040642c8ad3f7b9f2ebd69866c6473c",
+      "src/colonist_rl/planner/building_ceiling.py": "dfc102fbd1e51496e4571b983b11786e2b03bae46be3c2b073c55eca0413c031",
+      "src/colonist_rl/planner/destination_roads.py": "2a491a55887407ee87e655efe3b370aae022588a3e69823b15948d4458bc0652",
+      "src/colonist_rl/planner/draft_opening.py": "7e0509ed91575875f3db77979f21c37817525a032ff83b3cb8e8efa010e3945f",
+      "src/colonist_rl/planner/funding.py": "c29b05565a6e381b0f92810333941bfde46391b63d7723a297ac1dedffcdf87f",
+      "src/colonist_rl/planner/goal_trade.py": "0ea50f9287037a37c56b9e8369dfd6700be8ff3043a6be66b22254ee12fc5dbe",
+      "src/colonist_rl/planner/immediate_turn_win.py": "9e7971f9bc707153f6dfa6321e894de79a81049e26db79af39970edc5e779b3b",
+      "src/colonist_rl/planner/joint_strategy.py": "939d6ad654b15e21318233dfa42467b48dc2fb6ff22570f542d00bf98209be94",
+      "src/colonist_rl/planner/monopoly_policy.py": "69363c62bbff16999c891b7676a54cfc5633fdd07d1b1c5833ddb0c69c075855",
+      "src/colonist_rl/planner/multi_plan_policy.py": "f559582dfd78d2798f46f5f9a2b892e1aab1fc94a896eca14ffcb452701f9497",
+      "src/colonist_rl/planner/next_turn_trade.py": "c370f67ea634688a8aa9f9bb61ce670dd10c14553d463c125e16bb2a4aa9a3c9",
+      "src/colonist_rl/planner/opening_portfolios.py": "df6ef20b3cbe2234327aaa6c2969b553c34ac11837005dee316a12bc0cb3fcac",
+      "src/colonist_rl/planner/opening_position_value.py": "aaa382dc7f4130c42a1b9b7c8b9a8b8e0848029080cf893bec8bbd05c3c4f756",
+      "src/colonist_rl/planner/policy.py": "0e49768b7fc023a286322b2024428d4d7fb9020c7e5c8b30356203b149f43444",
+      "src/colonist_rl/planner/priced_trade.py": "5fcfb8d2d03938913020ab92a768f4b0ae53244fc89898bbbeb919ee90f0c2bf",
+      "src/colonist_rl/planner/public_turn_planner.py": "1e680cc0fe78696997eb97454b7e0041680b0f8a3d98bc3310dfa6f0ba3c0f04",
+      "src/colonist_rl/planner/race_to_ten.py": "d79349519493994a917448f460938253ab991b2fb51bf937393a306172511b5f",
+      "src/colonist_rl/planner/road_award_defense.py": "a3e75febe50a3cd34b52ef3c9f398a52fe9854d022e9aafb3fefcf728f7eba47",
+      "src/colonist_rl/planner/road_continuation.py": "f5cdbcaf931c3a09b3eb58da2e372f6e616d437f839d55b888c1e90dd102cf3d",
+      "src/colonist_rl/planner/road_continuation_policy.py": "f5d2ec25c6e8548343eb19be7d5bfb0bba1aa801c0d892c3ba18f8172de0a7e3",
+      "src/colonist_rl/planner/robber_policy.py": "460d75b0afc217abd4a4d0d07f579a872df92685c221b2f05a4b4f5f4fafc024",
+      "src/colonist_rl/planner/robber_victim.py": "0c61b1d24f8a6e0dad0a357a59bbdac913edaf3e4aad2160d2fee935cc712dbe",
+      "src/colonist_rl/planner/seat_opening.py": "9b454fa39f6508c51359196077d7fc7fa662d76f2a9aee3faf507f1ee40034ea",
+      "src/colonist_rl/planner/turn_win_search.py": "3017b1412885e3428c6eb2538358d1f70f2e7e5a031f55537c49d88262582d34"
+    },
+    "engine": {
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "distribution": "catanatron",
+      "number_placement": "official_spiral",
+      "seed_offset": 1,
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "version": "3.3.0"
+    },
+    "fixture_routes": [
+      [
+        "control",
+        "direct_longest_road"
+      ],
+      [
+        "control",
+        "city_trade_longest_road"
+      ],
+      [
+        "funding",
+        "direct_longest_road"
+      ],
+      [
+        "funding",
+        "city_trade_longest_road"
+      ]
+    ],
+    "policy_identities": {
+      "control": "public-planner-v5",
+      "funding": "public-planner-v6"
+    },
+    "source_root_name": "colonist-funding-merge-20261203",
+    "runner_sha256": "3707049438958755c1088262f9bdefb662790ef447cc9ce35edae493b84aed48",
+    "archived_outcomes_verified": 48,
+    "native_traces_sha256": "4de89adce12988757c798753445ae86a15a49249fa8965dfb0e512318560d779"
+  }
+}

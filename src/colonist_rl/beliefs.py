@@ -352,10 +352,14 @@ class BeliefLedger:
         )
 
     def transfer(self, source: int, target: int, count: int, resource: str | None = None) -> None:
-        """Transfer known cards or a uniformly random card from the victim per draw."""
+        """Transfer known cards without a draw likelihood, or conceal their identities."""
         self._take(source, target, _count(count), resource)
 
-    def _take(self, source, target, count, resource):
+    def random_draw(self, source: int, target: int, resource: str | None = None) -> None:
+        """Transfer one uniformly sampled card, conditioning on its identity if visible."""
+        self._take(source, target, 1, resource, random_draw=True)
+
+    def _take(self, source, target, count, resource, *, random_draw=False):
         p = self._index(source)
         q = None if target is None else self._index(target)
         if q == p:
@@ -409,7 +413,8 @@ class BeliefLedger:
                         hand = list(updated[q])
                         hand[i] += 1
                         updated[q] = tuple(hand)
-                    weighted[tuple(updated)] += weight * (available / total if r is None else 1)
+                    likelihood = available / total if random_draw or r is None else 1
+                    weighted[tuple(updated)] += weight * likelihood
             if not weighted:
                 states, weights = (), ()
                 break

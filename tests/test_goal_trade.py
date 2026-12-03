@@ -108,10 +108,19 @@ def test_evaluation_rejects_goal_trades_when_all_offers_are_disabled():
 
 @pytest.mark.parametrize("flags", [(), ("--planner-trades",)], ids=["default", "explicit"])
 def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypatch, flags):
+    from colonist_rl.planner import priced_trade
     from colonist_rl.simulator import FourPlayerGame
 
     offers = []
+    proposals = []
     submit = FourPlayerGame.offer_trade
+    decide = priced_trade.protected_priced_trade_decision
+
+    def record_proposal(view, **kwargs):
+        decision = decide(view, **kwargs)
+        if view.player_id == 0 and decision.offer is not None:
+            proposals.append(decision.offer)
+        return decision
 
     def record_offer(game, offer):
         result = submit(game, offer)
@@ -120,6 +129,7 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
         return result
 
     monkeypatch.setattr(FourPlayerGame, "offer_trade", record_offer)
+    monkeypatch.setattr(priced_trade, "protected_priced_trade_decision", record_proposal)
     status = main(
         [
             "simulate",
@@ -136,8 +146,9 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
     assert status == 0
     result = json.loads(capsys.readouterr().out)
     assert 0 < result["focal_offers_accepted"] <= result["focal_offers"]
-    assert any(sum(offer.give) == 2 and sum(offer.receive) == 1 for offer in offers)
-    assert result["candidate_identity"] == "public-planner-v3+protected-pricing-v1"
+    assert len(offers) == result["focal_offers"]
+    assert offers == proposals
+    assert result["candidate_identity"] == "public-planner-v6+protected-pricing-v1"
 
 
 def test_proposer_declines_when_the_trade_funds_a_winning_city_and_settlement():
@@ -180,5 +191,5 @@ def test_simulate_can_disable_focal_planner_offers(capsys):
 
     assert status == 0
     result = json.loads(capsys.readouterr().out)
-    assert result["candidate_identity"] == "public-planner-v3"
+    assert result["candidate_identity"] == "public-planner-v6"
     assert "focal_offers" not in result

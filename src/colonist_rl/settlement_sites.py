@@ -50,3 +50,19 @@ def connectable_road_edges(
 def connected_settlement_site_count(view: Observation) -> int:
     """Unclipped compatibility count, independent of phase, stock and resources."""
     return len(connected_settlement_sites(view.board, view.buildings, view.roads, view.player_id))
+
+
+def settlement_site_distances(
+    view: Observation, player_id: int, excluded: frozenset[int]
+) -> dict[int, int]:
+    """Vacant settlement sites reachable now or by adding one road."""
+    actor = next(p for p in view.players if p.player_id == player_id)
+    if not actor.settlements_left:
+        return {}
+    direct = connected_settlement_sites(view.board, view.buildings, view.roads, player_id)
+    distances = {}
+    if actor.roads_left:
+        edges = connectable_road_edges(view.board, view.buildings, view.roads, player_id)
+        distances.update((v, 1) for e in edges for v in view.board.edges[e] if v not in excluded)
+    distances.update((v, 0) for v in direct)
+    return distances

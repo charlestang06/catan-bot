@@ -4,6 +4,12 @@ Record every experiment decision here when it is made. Include the date, decisio
 
 The backfill records decisions at the time of the source reports. Related studies are grouped where they informed the same decision. Candidate status and intermediate gates are distinct from production adoption.
 
+## December 3, 2026
+
+| Experiment | Decision and evidence |
+| --- | --- |
+| Default four-player planner | Promote v6 at the maintainer's request. Adding funded spending to v5 gained 0.115 capped VP per game (95% interval +0.048 to +0.181) and improved mean place from 2.162 to 2.122. Across 768 paired assignments, v6 won 290 games and v5 won 281. The win-rate interval includes zero. This supersedes the earlier decision to keep funding experimental. The selective robber remains part of v6. [Scores, release decision and verification](funding-default/README.md) |
+
 ## December 2, 2026
 
 | Experiment | Decision and evidence |

@@ -1,0 +1,470 @@
+// SPDX-License-Identifier: GPL-3.0-only
+package colonist.jsettlers;
+
+import colonist.jsettlers.PlannerView.Choice;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.IntPredicate;
+import soc.game.SOCBoard;
+import soc.game.SOCCity;
+import soc.game.SOCDevCardConstants;
+import soc.game.SOCGame;
+import soc.game.SOCPlayer;
+import soc.game.SOCPlayingPiece;
+import soc.game.SOCResourceSet;
+import soc.game.SOCRoad;
+import soc.game.SOCSettlement;
+import soc.game.SOCTradeOffer;
+import soc.message.SOCDevCardAction;
+import soc.message.SOCMessage;
+import soc.robot.RobberStrategy;
+import soc.robot.SOCRobotBrain;
+import soc.robot.SOCRobotNegotiator;
+import soc.util.CappedQueue;
+import soc.util.SOCRobotParameters;
+
+import static colonist.jsettlers.PlannerView.RESOURCES;
+import static colonist.jsettlers.PlannerView.cards;
+
+final class PlannerBrain extends SOCRobotBrain {
+    private PlannerBridge bridge;
+    private PlannerView view;
+    private boolean workerFailed;
+    private boolean plannerRoadBuilding;
+    private final boolean trace = Boolean.getBoolean("catan.trace");
+    private final List<Object[]> developmentEvents = new ArrayList<>();
+    private int sequence;
+    private int offeredTurn = -1;
+    private Integer robberPartner;
+
+    PlannerBrain(PlannerClient client, SOCRobotParameters params, SOCGame game,
+            CappedQueue<SOCMessage> messages) {
+        super(client, params, game, messages);
+    }
+
+    @Override
+    public void run() {
+        try {
+            super.run();
+        } finally {
+            if (bridge != null)
+                bridge.close();
+        }
+    }
+
+    private PlannerView view() {
+        if (view == null)
+            view = new PlannerView(game);
+        return view;
+    }
+
+    private Choice choose(String phase, List<Choice> menu) {
+        return choose(phase, menu, 0, 0, ourPlayerData.getResources(), false, null);
+    }
+
+    private Choice choose(String phase, List<Choice> menu, int discards, int freeRoads,
+            SOCResourceSet hand, boolean propose, SOCTradeOffer offer) {
+        if (workerFailed || menu.isEmpty())
+            return null;
+        try {
+            boolean first = bridge == null;
+            if (first)
+                bridge = new PlannerBridge();
+            int[] answer = bridge.choose(view().request(ourPlayerNumber, ++sequence, first,
+                    phase, discards, freeRoads, menu, propose, offer, hand, developmentEvents));
+            if (answer.length == 12 && answer[0] == -1 && propose) {
+                SOCTradeOffer outgoing = outgoingTrade(answer);
+                if (outgoing == null)
+                    throw new IllegalArgumentException("Python planner returned an invalid trade");
+                sendOffer(outgoing);
+                log("OFFER_TRADE");
+                return null;
+            }
+            if (answer.length != 1 || answer[0] < 0 || answer[0] >= menu.size())
+                throw new IllegalArgumentException("Python planner returned an invalid menu index");
+            Choice choice = menu.get(answer[0]);
+            log(choice.kind);
+            return choice;
+        } catch (Exception error) {
+            workerFailed = true;
+            if (bridge != null) {
+                bridge.close();
+                bridge = null;
+            }
+            System.err.println("Catan Agent " + ourPlayerName + " fell back to JSettlers for "
+                    + game.getName() + ": " + error);
+            return null;
+        }
+    }
+
+    private void log(String action) {
+        if (trace)
+            System.err.println("Catan Agent " + ourPlayerName + " " + action);
+    }
+
+    @Override
+    protected void handleDEVCARDACTION(SOCDevCardAction message) {
+        super.handleDEVCARDACTION(message);
+        if (message.getAction() == SOCDevCardAction.PLAY) {
+            String kind;
+            switch (message.getCardType()) {
+            case SOCDevCardConstants.DISC: kind = "PLAY_YEAR_OF_PLENTY"; break;
+            case SOCDevCardConstants.MONO: kind = "PLAY_MONOPOLY"; break;
+            case SOCDevCardConstants.ROADS: kind = "PLAY_ROAD_BUILDING"; break;
+            default: return; // Knight totals are already in the player snapshots.
+            }
+            developmentEvents.add(new Object[] {++sequence, kind, message.getPlayerNumber()});
+        }
+    }
+
+    private void addTargets(List<Choice> menu, String kind, Iterable<Integer> coordinates,
+            IntPredicate legal) {
+        for (int coord : coordinates)
+            if (legal.test(coord))
+                menu.add(new Choice(kind, coord));
+    }
+
+    private int settlement(int fallback) {
+        List<Choice> menu = new ArrayList<>();
+        addTargets(menu, "BUILD_SETTLEMENT", view().nodes, ourPlayerData::isPotentialSettlement);
+        Choice action = choose("BUILD_INITIAL_SETTLEMENT", menu);
+        return action == null ? fallback : action.target;
+    }
+
+    @Override
+    protected void placeFirstSettlement(int fallback) {
+        super.placeFirstSettlement(settlement(fallback));
+    }
+
+    @Override
+    protected void placeInitSettlement(int fallback) {
+        super.placeInitSettlement(settlement(fallback));
+    }
+
+    @Override
+    protected void planAndPlaceInitRoad() {
+        List<Choice> menu = new ArrayList<>();
+        int node = ourPlayerData.getLastSettlementCoord();
+        addTargets(menu, "BUILD_ROAD", view().edges, edge ->
+                ourPlayerData.isPotentialRoad(edge) && view().board.isEdgeAdjacentToNode(node, edge));
+        Choice action = choose("BUILD_INITIAL_ROAD", menu);
+        if (action == null) {
+            super.planAndPlaceInitRoad();
+            return;
+        }
+        lastStartingPieceCoord = action.target;
+        client.putPiece(game, new SOCRoad(ourPlayerData, action.target, null));
+    }
+
+    @Override
+    protected void rollOrPlayKnightOrExpectDice() {
+        if (workerFailed || !ourTurn || waitingForOurTurn || expectPLAY1 || expectDISCARD
+                || expectPLACING_ROBBER || (expectDICERESULT && counter < 4000)) {
+            super.rollOrPlayKnightOrExpectDice();
+            return;
+        }
+        List<Choice> menu = new ArrayList<>();
+        menu.add(new Choice("ROLL"));
+        if (game.canPlayKnight(ourPlayerNumber) && rejectedPlayDevCardType != SOCDevCardConstants.KNIGHT)
+            menu.add(new Choice("PLAY_KNIGHT_CARD"));
+        Choice action = choose("PLAY_TURN", menu);
+        if (action == null) {
+            super.rollOrPlayKnightOrExpectDice();
+            return;
+        }
+        expectROLL_OR_CARD = false;
+        if (action.kind.equals("PLAY_KNIGHT_CARD")) {
+            expectPLACING_ROBBER = true;
+            playCard(SOCDevCardConstants.KNIGHT);
+        } else {
+            expectDICERESULT = true;
+            counter = 0;
+            client.rollDice(game);
+        }
+    }
+
+    private List<Choice> normalMenu() {
+        List<Choice> menu = new ArrayList<>();
+        menu.add(new Choice("END_TURN"));
+        int pn = ourPlayerNumber;
+        if (failedBuildingAttempts < MAX_DENIED_BUILDING_PER_TURN) {
+            if (game.couldBuildRoad(pn))
+                addTargets(menu, "BUILD_ROAD", view().edges, ourPlayerData::isPotentialRoad);
+            if (game.couldBuildSettlement(pn))
+                addTargets(menu, "BUILD_SETTLEMENT", view().nodes, ourPlayerData::isPotentialSettlement);
+            if (game.couldBuildCity(pn))
+                addTargets(menu, "BUILD_CITY", view().nodes, ourPlayerData::isPotentialCity);
+            if (game.couldBuyDevCard(pn))
+                menu.add(new Choice("BUY_DEVELOPMENT_CARD"));
+        }
+        addCards(menu);
+        if (failedBankTrades < MAX_DENIED_BANK_TRADES_PER_TURN)
+            addMaritimeTrades(menu);
+        return menu;
+    }
+
+    private void addCards(List<Choice> menu) {
+        int pn = ourPlayerNumber;
+        if (game.canPlayKnight(pn) && rejectedPlayDevCardType != SOCDevCardConstants.KNIGHT)
+            menu.add(new Choice("PLAY_KNIGHT_CARD"));
+        if (game.canPlayRoadBuilding(pn) && rejectedPlayDevCardType != SOCDevCardConstants.ROADS
+                && ourPlayerData.hasPotentialRoad())
+            menu.add(new Choice("PLAY_ROAD_BUILDING"));
+        boolean monopoly = game.canPlayMonopoly(pn) && rejectedPlayDevCardType != SOCDevCardConstants.MONO;
+        boolean plenty = game.canPlayDiscovery(pn) && rejectedPlayDevCardType != SOCDevCardConstants.DISC;
+        for (int i = 0; i < RESOURCES.length; i++) {
+            int resource = RESOURCES[i];
+            if (monopoly)
+                menu.add(new Choice("PLAY_MONOPOLY", null, null, resource, null, null, null));
+            if (plenty)
+                for (int j = i; j < RESOURCES.length; j++)
+                    menu.add(new Choice("PLAY_YEAR_OF_PLENTY", null, null, resource, RESOURCES[j], null, null));
+        }
+    }
+
+    private void addMaritimeTrades(List<Choice> menu) {
+        for (int donor : RESOURCES) {
+            int ratio = ourPlayerData.getPortFlag(donor) ? 2
+                    : ourPlayerData.getPortFlag(SOCBoard.MISC_PORT) ? 3 : 4;
+            SOCResourceSet give = cards(donor, ratio);
+            for (int recipient : RESOURCES) {
+                if (recipient == donor)
+                    continue;
+                SOCResourceSet get = cards(recipient, 1);
+                if (game.canMakeBankTrade(give, get))
+                    menu.add(new Choice("MARITIME_TRADE", null, null, null, null, give, get));
+            }
+        }
+    }
+
+    @Override
+    protected void planAndDoActionForPLAY1() {
+        plannerRoadBuilding = false;
+        if (workerFailed) {
+            super.planAndDoActionForPLAY1();
+            return;
+        }
+        boolean propose = robotParameters.getTradeFlag() == 1 && !game.isGameOptionSet("NT")
+                && offeredTurn != game.getTurnCount();
+        Choice action = choose("PLAY_TURN", normalMenu(), 0, 0, ourPlayerData.getResources(), propose, null);
+        if (action == null) {
+            if (!waitingForTradeResponse)
+                super.planAndDoActionForPLAY1();
+            return;
+        }
+        switch (action.kind) {
+        case "END_TURN":
+            resetFieldsAtEndTurn();
+            client.endTurn(game);
+            break;
+        case "BUILD_ROAD":
+            expectPLACING_ROAD = true;
+            requestBuild(new SOCRoad(ourPlayerData, action.target, null));
+            break;
+        case "BUILD_SETTLEMENT":
+            expectPLACING_SETTLEMENT = true;
+            requestBuild(new SOCSettlement(ourPlayerData, action.target, null));
+            break;
+        case "BUILD_CITY":
+            expectPLACING_CITY = true;
+            requestBuild(new SOCCity(ourPlayerData, action.target, null));
+            break;
+        case "BUY_DEVELOPMENT_CARD":
+            waitingForDevCard = true;
+            client.buyDevCard(game);
+            break;
+        case "MARITIME_TRADE":
+            waitingForTradeMsg = true;
+            client.bankTrade(game, action.give, action.receive);
+            break;
+        case "PLAY_KNIGHT_CARD":
+            expectPLACING_ROBBER = true;
+            playCard(SOCDevCardConstants.KNIGHT);
+            break;
+        case "PLAY_ROAD_BUILDING":
+            plannerRoadBuilding = true;
+            expectPLACING_FREE_ROAD1 = true;
+            playCard(SOCDevCardConstants.ROADS);
+            break;
+        case "PLAY_YEAR_OF_PLENTY":
+            SOCResourceSet picks = decisionMaker.getResourceChoices();
+            picks.clear();
+            picks.add(1, action.resource);
+            picks.add(1, action.second);
+            expectWAITING_FOR_DISCOVERY = true;
+            playCard(SOCDevCardConstants.DISC);
+            break;
+        case "PLAY_MONOPOLY":
+            monopolyStrategy.setMonopolyChoice(action.resource);
+            expectWAITING_FOR_MONOPOLY = true;
+            playCard(SOCDevCardConstants.MONO);
+            break;
+        default:
+            throw new IllegalStateException("Unexpected action " + action.kind);
+        }
+    }
+
+    private void requestBuild(SOCPlayingPiece piece) {
+        whatWeWantToBuild = piece;
+        waitingForGameState = true;
+        counter = 0;
+        client.buildRequest(game, piece.getType());
+    }
+
+    private void playCard(int type) {
+        waitingForGameState = true;
+        counter = 0;
+        client.playDevCard(game, type);
+    }
+
+    @Override
+    protected void placeIfExpectPlacing() {
+        int state = game.getGameState();
+        if (plannerRoadBuilding && ourTurn && !waitingForOurTurn && !waitingForGameState
+                && (state == SOCGame.PLACING_FREE_ROAD1 || state == SOCGame.PLACING_FREE_ROAD2)) {
+            placeFreeRoad(state);
+        } else {
+            super.placeIfExpectPlacing();
+        }
+    }
+
+    private void placeFreeRoad(int state) {
+        List<Choice> menu = new ArrayList<>();
+        addTargets(menu, "BUILD_ROAD", view().edges, ourPlayerData::isPotentialRoad);
+        int remaining = state == SOCGame.PLACING_FREE_ROAD1 ? 2 : 1;
+        Choice action = choose("PLAY_TURN", menu, 0, remaining, ourPlayerData.getResources(), false, null);
+        expectPLACING_FREE_ROAD1 = false;
+        expectPLACING_FREE_ROAD2 = false;
+        expectPLAY1 = true;
+        waitingForGameState = true;
+        counter = 0;
+        if (menu.isEmpty()) {
+            plannerRoadBuilding = false;
+            client.cancelBuildRequest(game, SOCPlayingPiece.ROAD);
+        } else {
+            int edge = (action == null ? menu.get(0) : action).target;
+            whatWeWantToBuild = new SOCRoad(ourPlayerData, edge, null);
+            client.putPiece(game, whatWeWantToBuild);
+        }
+    }
+
+    @Override
+    protected void moveRobber() {
+        List<Choice> menu = new ArrayList<>();
+        for (int hex : view().hexes) {
+            if (!game.canMoveRobber(ourPlayerNumber, hex))
+                continue;
+            boolean victim = false;
+            for (int pn = 0; pn < game.maxPlayers; pn++) {
+                if (pn == ourPlayerNumber || game.isSeatVacant(pn))
+                    continue;
+                SOCPlayer player = game.getPlayer(pn);
+                if (player.getResources().getTotal() > 0 && bordersHex(player, hex)) {
+                    menu.add(new Choice("MOVE_ROBBER", hex, pn, null, null, null, null));
+                    victim = true;
+                }
+            }
+            if (!victim)
+                menu.add(new Choice("MOVE_ROBBER", hex));
+        }
+        Choice action = choose("MOVE_ROBBER", menu);
+        robberPartner = action == null ? null : action.partner;
+        if (action == null)
+            super.moveRobber();
+        else
+            client.moveRobber(game, ourPlayerData, action.target);
+    }
+
+    private boolean bordersHex(SOCPlayer player, int hex) {
+        for (SOCPlayingPiece piece : player.getPieces())
+            if ((piece.getType() == SOCPlayingPiece.SETTLEMENT || piece.getType() == SOCPlayingPiece.CITY)
+                    && view().board.getAdjacentHexesToNode(piece.getCoordinates()).contains(hex))
+                return true;
+        return false;
+    }
+
+    @Override
+    protected void setStrategyFields() {
+        super.setStrategyFields();
+        robberStrategy = new RobberStrategy(game, ourPlayerData, this, rand) {
+            @Override
+            public int chooseRobberVictim(boolean[] eligible, boolean canChooseNone) {
+                Integer partner = robberPartner;
+                robberPartner = null;
+                if (partner != null && eligible[partner])
+                    return partner;
+                return super.chooseRobberVictim(eligible, canChooseNone);
+            }
+        };
+    }
+
+    @Override
+    protected void discard(int count) {
+        SOCResourceSet hand = ourPlayerData.getResources().copy();
+        SOCResourceSet discard = new SOCResourceSet();
+        for (int remaining = count; remaining > 0; remaining--) {
+            List<Choice> menu = new ArrayList<>();
+            for (int resource : RESOURCES)
+                if (hand.getAmount(resource) > 0)
+                    menu.add(new Choice("DISCARD_RESOURCE", null, null, resource, null, null, null));
+            Choice action = choose("DISCARD", menu, remaining, 0, hand, false, null);
+            if (action == null) {
+                super.discard(count);
+                return;
+            }
+            hand.subtract(1, action.resource);
+            discard.add(1, action.resource);
+        }
+        client.discard(game, discard);
+    }
+
+    @Override
+    protected int considerOffer(SOCTradeOffer offer) {
+        int from = offer.getFrom();
+        if (!offer.getTo()[ourPlayerNumber] || from != game.getCurrentPlayerNumber()
+                || from == ourPlayerNumber || game.getGameState() != SOCGame.PLAY1)
+            return SOCRobotNegotiator.IGNORE_OFFER;
+        if (game.isGameOptionSet("NT") || offer.getGiveSet().getTotal() == 0
+                || offer.getGetSet().getTotal() == 0
+                || !ourPlayerData.getResources().contains(offer.getGetSet()))
+            return SOCRobotNegotiator.REJECT_OFFER;
+        List<Choice> menu = Arrays.asList(new Choice("REJECT_TRADE"), new Choice("ACCEPT_TRADE"));
+        Choice action = choose("TRADE_RESPONSE", menu, 0, 0, ourPlayerData.getResources(), false, offer);
+        if (action == null)
+            return super.considerOffer(offer);
+        return action.kind.equals("ACCEPT_TRADE")
+                ? SOCRobotNegotiator.ACCEPT_OFFER : SOCRobotNegotiator.REJECT_OFFER;
+    }
+
+    private SOCTradeOffer outgoingTrade(int[] answer) {
+        int recipient = answer[1];
+        if (recipient < 0 || recipient >= game.maxPlayers || recipient == ourPlayerNumber
+                || game.isSeatVacant(recipient))
+            return null;
+        SOCResourceSet give = PlannerView.resourceSet(answer, 2);
+        SOCResourceSet get = PlannerView.resourceSet(answer, 7);
+        for (int resource : RESOURCES)
+            if (give.getAmount(resource) < 0 || get.getAmount(resource) < 0
+                    || (give.getAmount(resource) > 0 && get.getAmount(resource) > 0))
+                return null;
+        if (give.getTotal() == 0 || get.getTotal() == 0 || !ourPlayerData.getResources().contains(give))
+            return null;
+        boolean[] recipients = new boolean[game.maxPlayers];
+        recipients[recipient] = true;
+        return new SOCTradeOffer(game.getName(), ourPlayerNumber, recipients, give, get);
+    }
+
+    private void sendOffer(SOCTradeOffer offer) {
+        offeredTurn = game.getTurnCount();
+        ourPlayerData.setCurrentOffer(offer);
+        Arrays.fill(offerRejections, false);
+        waitingForTradeResponse = true;
+        tradeResponseTimeoutSec = TRADE_RESPONSE_TIMEOUT_SEC_BOTS_ONLY;
+        for (int pn = 0; pn < game.maxPlayers; pn++)
+            if (offer.getTo()[pn] && !game.getPlayer(pn).isRobot())
+                tradeResponseTimeoutSec = TRADE_RESPONSE_TIMEOUT_SEC_HUMANS;
+        counter = 0;
+        client.offerTrade(game, offer);
+    }
+}
