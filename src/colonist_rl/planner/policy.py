@@ -12,6 +12,7 @@ from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly
 from .multi_plan_policy import recipe_placement
 from .public_turn_planner import PublicTurnPlannerPolicy, TurnPlannerConfig
+from .road_building_finish import find_road_building_finish
 from .road_opening_plan import plan_setup_road
 from .robber_policy import select_robber_move
 from .turn_win_search import TurnWinPolicy
@@ -37,11 +38,13 @@ class _PlannerEconomy:
 class PlannerPolicy:
     """Plan openings and expansion destinations alongside scoring routes and certain finishes.
 
-    Use one instance per player per game. Disable destination_planning for v6, funding for v5,
-    draft_opening=False for v4, or selective_robber=False for the v3 preset.
+    Use one instance per player per game. Set road_building_finish=False for v7,
+    destination_planning=False for v6, funding=False for v5, draft_opening=False
+    for v4, or selective_robber=False for the v3 preset. Experimental bank-settlement
+    presets retain their original behavior unless road_building_finish=True.
     """
 
-    identity = "public-planner-v7"
+    identity = "public-planner-v8"
     trade_identity = _LEARNED_PRICING
     _learned_on_older_presets = False
 
@@ -55,6 +58,7 @@ class PlannerPolicy:
         funding: bool | None = None,
         destination_planning: bool | None = None,
         bank_settlement: str = "off",
+        road_building_finish: bool | None = None,
         learned_trades: bool | None = None,
     ):
         self._unblock_before_roll = unblock_before_roll
@@ -89,8 +93,20 @@ class PlannerPolicy:
         if bank_settlement != "off":
             self._bank_settlement = BankSettlement(bank_settlement)
             self.identity += f"+bank-settlement-{bank_settlement}"
+        if road_building_finish is None:
+            road_building_finish = self.identity == "public-planner-v7"
+        self._road_building_finish = road_building_finish
+        if road_building_finish:
+            self.identity = (
+                "public-planner-v8"
+                if self.identity == "public-planner-v7"
+                else self.identity + "+road-building-finish"
+            )
         if learned_trades is None:
-            learned_trades = self.identity == "public-planner-v7" or self._learned_on_older_presets
+            learned_trades = (
+                self.identity in ("public-planner-v7", "public-planner-v8")
+                or self._learned_on_older_presets
+            )
         self._learned_trades = learned_trades
         if type(self).trade_identity in (_LEARNED_PRICING, _PROTECTED_PRICING):
             self.trade_identity = _LEARNED_PRICING if learned_trades else _PROTECTED_PRICING
@@ -113,6 +129,10 @@ class PlannerPolicy:
                 return decision.action
             action = decision.action
         ordinary = action
+        if self._road_building_finish and self._finisher.certified_action is not ordinary:
+            route = find_road_building_finish(view)
+            if route:
+                return route[0]
         if self._city_saving is not None:
             action = self._city_saving.choose(view, action)
         if self.destination_plan is not None and action is ordinary:
@@ -164,8 +184,11 @@ class PlannerPolicy:
         if self._learned_trades:
             from .learned_trade import propose_learned_trade
 
-            return propose_learned_trade(view, self._finisher)
+            offer = propose_learned_trade(view, self._finisher)
+        else:
+            from .priced_trade import protected_priced_trade_decision
 
-        from .priced_trade import protected_priced_trade_decision
-
-        return protected_priced_trade_decision(view, finisher=self._finisher).offer
+            offer = protected_priced_trade_decision(view, finisher=self._finisher).offer
+        if offer is not None and self._road_building_finish and find_road_building_finish(view):
+            return None
+        return offer

@@ -1,0 +1,7 @@
+# Counterfactual legality check
+
+Use 24 new, consecutive board seeds starting at 932741000 with chance domain 932741. Rotate the same three opponent fields and focal seats used in the fresh match panel. Play each original game under released policies through termination.
+
+Sample all four players by a rule fixed before inspecting outcomes. For each actor, known point value from seven through nine, and pre-roll or post-roll phase, take the first ordinary turn menu with the development-card allowance still available. Preserve the actual buildings, rival roads, robbers, points, hands, resources, inventories and dice history. On an independent clone grant a playable old Road Building card from the undealt supply when the actor lacks one, or use their held copy. Skip when no copy is available or the engine supplies no legal card action. The original game continues unchanged.
+
+For every legal card menu, run the public v8 proof. For each positive, execute the full declared route with live-menu checks on one native clone. On another clone let the production policy reselect every move. Both must reach the actor's victory on the starting turn. Record pre/post-roll roots, free-only versus paid finishes, existing v7 alternative wins, different roots, rival Longest Road holders and the number of distinct source boards. Positions from the same game or turn are correlated. This deliberate exposure estimates tactical validity and supplies no estimate of natural card frequency or game win rate.

@@ -116,9 +116,9 @@ even when the replacement offer reuses its ID. This rejects late responses.
 
 ## Priced planner offers
 
-In public games, v7 uses a learned proposer for some road and development-card
+In public games, v8 uses a learned proposer for some road and development-card
 purchases. Python callers use `PlannerPolicy.propose(view)` on the same instance
-that chooses their ordinary moves. To restore v7’s original prices, use
+that chooses their ordinary moves. To use only protected city and settlement prices, choose `--planner-pricing protected` or
 `PlannerPolicy(learned_trades=False)`.
 
 ```sh
@@ -143,11 +143,24 @@ at nine. The planner withholds the player offer when it can certify the win.
 [Replayed position](experiments/finish-protected-pricing/README.md)
 
 The simulator gives the planner one proposal opportunity per turn and reports
-`focal_offers` and `focal_offers_accepted`. Default v7 runs carry the
+`focal_offers` and `focal_offers_accepted`. Default v8 runs carry the
 `+protected-pricing+conditional-logit-road-dev-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
 focal offers, or pass `planner_trades=False` to the evaluation API. Heuristic
 opponents can still propose trades. Native evaluation and explicit
 `no_offers=True` protocols suppress all domestic offers.
+
+For matched experiments, `--planner-trade-timing after-abstention` lets the focal
+planner look again after passing and then paying for a build, trading with the
+bank, or playing Monopoly or Year of Plenty. `after-refusal` lets it approach
+another eligible partner after a rejection. `second-window` enables both
+triggers and can also reassess after a completed trade followed by an economic
+move. Each rule allows at most one additional lookup per turn. The ordinary
+price and same-turn win checks run at each lookup. Python evaluations take the
+same values in `planner_trade_timing`. [Tournament examples and paired games](experiments/v7-improvements/README.md)
+
+Python evaluations accept `planner_pricing="learned"` or `planner_pricing="protected"`.
+V8 checks both kinds of offer against same-turn wins using Road Building.
+[Fresh v8 comparison](experiments/v8-pricing-at-scale/README.md)
 
 Against the earlier hybrid pool, protected pricing won 170/384 games versus 131/384 with
 outgoing offers disabled. The paired gain was 10.16 percentage points

@@ -25,7 +25,7 @@ uv run colonist-rl evaluate --checkpoint checkpoints/latest.pt --games 16 --comp
 uv run pytest -q
 ```
 
-The default four-player planner, `public-planner-v7`, chooses opening roads with
+The default four-player planner, `public-planner-v8`, chooses opening roads with
 a settlement site in mind. It considers the other starting settlement and the
 expansion routes that each road leaves available. During play it compares
 routes to specific legal sites, remembers which edges are still needed,
@@ -34,15 +34,23 @@ destination can guide the next settlement purchase. Certain wins and funded
 scoring sequences take priority.
 [Matched games and destination tracking](docs/experiments/destination-policy-promotion-2026-12-03/RESULT.md)
 
-Use `PlannerPolicy(destination_planning=False)` to play the previous v6.
+At seven to nine points v8 also checks whether Road Building can win this turn.
+It can claim Longest Road before rolling, or use the free roads and an affordable
+purchase after rolling. For a paid road toward a named settlement, an optional
+forecast estimates arrival within two or eleven own turns.
+[Finishing replays](docs/experiments/v7-improvements/finish/README.md) · [Settlement arrival and matched games](docs/experiments/v7-improvements/README.md)
+
+Use `PlannerPolicy(road_building_finish=False)` to play v7 or
+`PlannerPolicy(destination_planning=False)` to play v6.
 `PlannerPolicy(funding=False)` selects v5, and
 `PlannerPolicy(draft_opening=False)` selects v4.
 [Matched results and release verification](docs/experiments/funding-default/README.md)
 
-The v7 planner can offer one or two cards for a resource that completes a city,
-settlement, road, or development-card purchase. Its learned scorer chooses
-additional offers when the protected city and settlement scorer passes.
-It keeps its cards when it has a proven win this turn. [Matched trade experiment](docs/experiments/v7-trade-promotion/RESULT.md) · [Planner trading](docs/trades.md#priced-planner-offers)
+V8 first prices trades that complete cities or settlements. If it passes, its learned
+scorer can price a road or development purchase and choose whom to ask.
+It keeps its hand when it can prove a win this turn. Use `--planner-pricing protected`
+to restrict offers to the earlier city and settlement rule.
+[Planner trading](docs/trades.md#priced-planner-offers) · [V7 full-game results](docs/experiments/v7-trade-promotion/RESULT.md) · [V8 performance on 256 fresh boards](docs/experiments/v8-pricing-at-scale/README.md)
 
 The `train` CLI is available experimental PPO infrastructure; sustained PPO is
 deferred in the research roadmap. It uses a small graph encoder and GRU with

@@ -1,0 +1,89 @@
+{
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "groups": {
+    "peer": {
+      "pairs": 16,
+      "protected": {
+        "wins": 4,
+        "sent": 49,
+        "accepted": 34,
+        "windows": 280,
+        "fallback_sent": 0,
+        "fallback_accepted": 0,
+        "v8_road_finish_veto": 0
+      },
+      "learned": {
+        "wins": 6,
+        "sent": 131,
+        "accepted": 62,
+        "windows": 265,
+        "fallback_sent": 87,
+        "fallback_accepted": 37,
+        "v8_road_finish_veto": 0
+      },
+      "gained": 4,
+      "lost": 2
+    },
+    "mixed": {
+      "pairs": 16,
+      "protected": {
+        "wins": 7,
+        "sent": 38,
+        "accepted": 25,
+        "windows": 290,
+        "fallback_sent": 0,
+        "fallback_accepted": 0,
+        "v8_road_finish_veto": 0
+      },
+      "learned": {
+        "wins": 7,
+        "sent": 127,
+        "accepted": 73,
+        "windows": 280,
+        "fallback_sent": 77,
+        "fallback_accepted": 40,
+        "v8_road_finish_veto": 0
+      },
+      "gained": 4,
+      "lost": 4
+    },
+    "all": {
+      "pairs": 32,
+      "protected": {
+        "wins": 11,
+        "sent": 87,
+        "accepted": 59,
+        "windows": 570,
+        "fallback_sent": 0,
+        "fallback_accepted": 0,
+        "v8_road_finish_veto": 0
+      },
+      "learned": {
+        "wins": 13,
+        "sent": 258,
+        "accepted": 135,
+        "windows": 545,
+        "fallback_sent": 164,
+        "fallback_accepted": 77,
+        "v8_road_finish_veto": 0
+      },
+      "gained": 8,
+      "lost": 6
+    }
+  },
+  "journal_sha256": "1749d3dab7e47c93de98aa93aa4921bc5731b3bebda99196956d8253a7080fb3",
+  "sha256": {
+    "docs/experiments/v7-improvements/pricing/panel.py": "814c330a5a09330eb7a352d1328c83e1eee649ffd3001ffef3bc3f0562c06b47",
+    "docs/experiments/v7-improvements/pricing/PROTOCOL.md": "7af51a14501180840fe94cdebd475d69a93afdb469215372c3c61be0a9a86479",
+    "src/colonist_rl/planner/learned_trade.py": "375550ee19f9bce141c351161efe1d937c0a63466385104d255d80b73bb8c0be",
+    "src/colonist_rl/planner/policy.py": "05765aa8d032205a8c2d0c4bad1d18ef8cb54363bff56aaecc749590976d67b1"
+  }
+}

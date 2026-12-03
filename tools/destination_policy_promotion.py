@@ -158,7 +158,7 @@ def play(key, arm):
     actor = (
         PlannerPolicy(destination_planning=False)
         if arm == "v6"
-        else PlannerPolicy(learned_trades=False)
+        else PlannerPolicy(road_building_finish=False, learned_trades=False)
     )
     expected = "public-planner-v7" if arm == "v7" else "public-planner-v6"
     if actor.identity != expected or actor.trade_identity != "protected-pricing-v1":

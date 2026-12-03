@@ -60,7 +60,7 @@ def test_funding_presets_and_variant_rules(monkeypatch):
         assert policy.act(view) is view.legal_actions[-1]
 
     planner = PlannerPolicy()
-    assert planner.identity == PlannerPolicy.identity == "public-planner-v7"
+    assert planner.identity == PlannerPolicy.identity == "public-planner-v8"
     prior = PlannerPolicy(destination_planning=False)
     assert prior.identity == "public-planner-v6"
     assert prior.destination_plan is None

@@ -1,0 +1,5 @@
+# Verify the deployed pricing defaults
+
+This follow-up was specified after the archived v8 pricing result was known, when release 573b42d9 promoted learned trade pricing to the v7 default. Reuse all 256 assignments, matched chance and protected-price opponent behavior from the original frozen panel. Run the released v7 default once per assignment and compare with the learned v8 arm. Report both directions of changed wins, a paired field-and-seat-stratified bootstrap using the original 20,000 resamples and seed, and changed public action/offer trace counts. The same previously observed boards make this a post hoc version comparison.
+
+Separately, run each assignment with the integrated v8 release using both explicitly selected prices. Require equality of every recorded game with the corresponding archived v8 game, including legal action and offer traces, winners, native terminal points, deck, dice, and focal proposal timing and counters. Record the actual source manifest for each release and the game journal digests.

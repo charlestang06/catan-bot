@@ -116,10 +116,10 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
     offers = []
     proposals = []
     submit = FourPlayerGame.offer_trade
-    decide = PlannerPolicy.propose
+    propose = PlannerPolicy.propose
 
     def record_proposal(policy, view):
-        offer = decide(policy, view)
+        offer = propose(policy, view)
         if view.player_id == 0 and offer is not None:
             proposals.append(offer)
         return offer
@@ -152,7 +152,7 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
     assert offers == proposals
     assert (
         result["candidate_identity"]
-        == "public-planner-v7+protected-pricing+conditional-logit-road-dev-v1"
+        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1"
     )
 
 
@@ -196,5 +196,5 @@ def test_simulate_can_disable_focal_planner_offers(capsys):
 
     assert status == 0
     result = json.loads(capsys.readouterr().out)
-    assert result["candidate_identity"] == "public-planner-v7"
+    assert result["candidate_identity"] == "public-planner-v8"
     assert "focal_offers" not in result

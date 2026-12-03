@@ -1,0 +1,135 @@
+{
+  "archive": "94384e81:docs/experiments/tournament-replays-2026-12-02/data/champs-s35-d1.jsonl.gz",
+  "source_sha256": "e2ce4791ebd62a1995c6adf2a604f6154313bffcd2d47bb452416681e4de11b2",
+  "games": 105,
+  "counts": {
+    "rolled_turns": 6976,
+    "domestic_deals": 1366,
+    "turns_with_completed_domestic": 1089,
+    "first_inside_stock_price": 729,
+    "known_material_before_first_completed_domestic": 88,
+    "possible_material_before_first_completed_domestic": 90,
+    "known_material_and_first_inside_stock_price": 41,
+    "road_then_first_deal_then_point_build_turns": 14,
+    "multiple_known_material_and_first_inside_stock_price": 9
+  },
+  "number_of_known_material_actions_before_first_domestic": {
+    "0": 1001,
+    "1": 65,
+    "2": 19,
+    "5": 1,
+    "3": 3
+  },
+  "last_known_material_action_before_first_domestic": {
+    "bank_or_port": 20,
+    "road": 22,
+    "buy_development_card": 23,
+    "settlement": 10,
+    "city": 9,
+    "monopoly": 4
+  },
+  "first_chronological_road_then_deal_then_point_build_examples": [
+    {
+      "game_id": "-Nrq9cVho-e9C795F0Qz",
+      "roll_number": 66,
+      "owner": 2,
+      "events": [
+        [
+          "build",
+          2,
+          "road"
+        ],
+        [
+          "play_dev",
+          2,
+          "knight"
+        ],
+        [
+          "trade",
+          2,
+          3,
+          [
+            "sheep"
+          ],
+          [
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game_id": "-NrpPa-bIkxIsZkWbC3W",
+      "roll_number": 15,
+      "owner": 3,
+      "events": [
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "trade",
+          3,
+          1,
+          [
+            "wheat"
+          ],
+          [
+            "wood"
+          ]
+        ],
+        [
+          "trade",
+          3,
+          4,
+          [
+            "ore"
+          ],
+          [
+            "sheep"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game_id": "-NrlQhPEIm4IKuAuxHfj",
+      "roll_number": 32,
+      "owner": 4,
+      "events": [
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "trade",
+          4,
+          3,
+          [
+            "wheat",
+            "wheat"
+          ],
+          [
+            "wood",
+            "sheep"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "settlement"
+        ]
+      ]
+    }
+  ]
+}

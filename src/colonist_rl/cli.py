@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from .native_opponents import NATIVE_IDS
+from .planner.trade_timing import TRADE_TIMINGS
 
 
 def _positive(value):
@@ -82,6 +83,17 @@ def parser():
         )
         command.add_argument("--bank-settlement", choices=("off", "selective", "forced"),
                              default="off", help="experimental contested settlement funding")
+        command.add_argument(
+            "--planner-trade-timing",
+            choices=TRADE_TIMINGS,
+            default="single",
+            help="when the focal planner may reconsider a priced domestic offer",
+        )
+        command.add_argument(
+            "--planner-pricing",
+            choices=("protected", "learned"),
+            help="choose trade pricing (default v8 also prices roads and development cards)",
+        )
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)
         if name == "evaluate":
@@ -108,6 +120,15 @@ def main(argv=None):
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
     ):
         command_parser.error("--planner-trades requires --candidate planner and public opponents")
+    if (
+        getattr(args, "planner_trade_timing", "single") != "single"
+        or getattr(args, "planner_pricing", None) == "learned"
+    ) and (
+        args.candidate != "planner"
+        or args.planner_trades is False
+        or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
+    ):
+        command_parser.error("custom pricing or trade timing requires enabled focal planner offers")
     if args.command == "experiment":
         from .experiments import run_experiment
 
@@ -257,6 +278,8 @@ def main(argv=None):
         "candidate": args.candidate,
         "planner_trades": args.planner_trades,
         "bank_settlement": args.bank_settlement,
+        "planner_trade_timing": args.planner_trade_timing,
+        "planner_pricing": args.planner_pricing,
         "opponent_lineup": args.opponent_lineup,
         "deadline": time.monotonic() + args.wall_seconds if args.wall_seconds is not None else None,
     }

@@ -21,9 +21,10 @@ import numpy as np
 import torch
 from torch.distributions import Categorical
 
-from .contracts import Observation
+from .contracts import DecisionContext, Observation
 from .greedy_no_trade import GreedyNoTrade
 from .opponents import HeuristicPolicy, RandomPolicy
+from .planner.trade_timing import TRADE_TIMINGS, TradeRevisit
 from .policy import KINDS, GraphPolicy, policy_architecture, policy_from_architecture
 from .simulator import BACKEND_VERSION, FourPlayerGame
 
@@ -417,7 +418,12 @@ class _MatchDriver:
         *,
         opponent_lineup=None,
         allow_native=False,
+        planner_trade_timing="single",
     ):
+        if planner_trade_timing not in TRADE_TIMINGS:
+            raise ValueError(f"unknown planner trade timing {planner_trade_timing!r}")
+        self.planner_trade_timing = planner_trade_timing
+        self._trade_revisit: TradeRevisit | None = None
         self.env = env
         self.learner = learner
         self.reject_trades = reject_trades
@@ -489,23 +495,45 @@ class _MatchDriver:
         if (
             (actor == self.learner and focal_policy is None)
             or view.context.kind != "PLAY_TURN"
+            or actor != view.context.turn_owner
             or not view.context.has_rolled
             or view.context.free_roads
         ):
             return
         key = (view.context.turn_number, view.context.turn_owner)
-        if key in self.attempted_turns:
-            return
-        self.attempted_turns.add(key)
+        first = key not in self.attempted_turns
+        if first:
+            self.attempted_turns.add(key)
+        else:
+            revisit = self._trade_revisit
+            if (
+                actor != self.learner
+                or revisit is None
+                or revisit.turn != view.context.turn_number
+                or not revisit.ready
+            ):
+                return
+            self._trade_revisit = None
+            view = revisit.proposal_view(view)
+            if not view.context.eligible_partners:
+                return
         policy = focal_policy if actor == self.learner else self.policies[actor]
         if hasattr(policy, "propose") and not _expired(deadline):
             offer = policy.propose(view)
-            if offer is not None and (deadline is None or time.monotonic() < deadline):
+            if _expired(deadline):
+                return
+            if offer is not None:
+                if not first and offer.recipient not in view.context.eligible_partners:
+                    raise ValueError("second proposal must use an eligible partner")
                 self.env.offer_trade(offer)
                 self.offers += 1
                 if actor == self.learner:
                     self.focal_offers += 1
                     self._focal_offer_id = offer.offer_id
+            if first and actor == self.learner and self.planner_trade_timing != "single":
+                self._trade_revisit = TradeRevisit(
+                    self.planner_trade_timing, view.context.turn_number, actor, offer
+                )
 
     def opponent_action(self, *, deadline=None):
         if _expired(deadline):
@@ -534,13 +562,21 @@ class _MatchDriver:
         action = policy.act(view)
         return None if _expired(deadline) else action
 
-    def step(self, action):
+    def step(self, action, *, context: DecisionContext | None = None):
         if self.env.current_player == self.learner and action.kind in (
             "ACCEPT_TRADE",
             "REJECT_TRADE",
         ):
             self.trade_responses += 1
+        revisit = self._trade_revisit
+        if revisit is not None and context is None:
+            context = self.view.context
         result = self.env.step(action)
+        if revisit is not None:
+            if action.kind == "END_TURN" or result.terminated or result.truncated:
+                self._trade_revisit = None
+            else:
+                revisit.after_action(context, action)
         if self._focal_offer_id is not None and action.offer_id == self._focal_offer_id:
             self.focal_offers_accepted += action.kind == "ACCEPT_TRADE"
             self._focal_offer_id = None
@@ -1233,6 +1269,8 @@ def evaluate(
     opponent_lineup=None,
     planner_trades: bool | None = None,
     bank_settlement: str = "off",
+    planner_trade_timing: str = "single",
+    planner_pricing: str | None = None,
 ):
     """Legacy game-count evaluation; explicit board seeds select complete blocks.
 
@@ -1266,4 +1304,6 @@ def evaluate(
         opponent_lineup=opponent_lineup,
         planner_trades=planner_trades,
         bank_settlement=bank_settlement,
+        planner_trade_timing=planner_trade_timing,
+        planner_pricing=planner_pricing,
     )

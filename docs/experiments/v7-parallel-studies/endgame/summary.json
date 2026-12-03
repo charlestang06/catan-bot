@@ -1,0 +1,726 @@
+{
+  "primary": {
+    "pooled": {
+      "assignments": 96,
+      "boards": 12,
+      "control_wins": 35,
+      "candidate_wins": 35,
+      "gained": 0,
+      "lost": 0,
+      "changed_games": 2,
+      "changed_actions": 5,
+      "protected_control_menus": 73,
+      "budget": 4,
+      "exhausted": 12,
+      "proof": 4,
+      "no_certifiable_card": 75,
+      "outside": 0,
+      "eligible_card_menus_7_to_9": 95,
+      "win_change_pp": 0.0,
+      "descriptive_95_board_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "exposed_turns_7_to_9": 60,
+      "exposed_games_7_to_9": 35,
+      "eligible_6vp_knight_turns": 0,
+      "control_exposed_turns_by_card": {
+        "PLAY_YEAR_OF_PLENTY": 9,
+        "PLAY_KNIGHT_CARD": 38,
+        "PLAY_MONOPOLY": 9,
+        "PLAY_ROAD_BUILDING": 8
+      },
+      "distinct_control_proof_turns": 2,
+      "additional_same_turn_wins": 2,
+      "verified_control_proofs": [
+        {
+          "key": [
+            917673001,
+            0,
+            "hybrid"
+          ],
+          "improved_that_turn": true,
+          "execution": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 6
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 7
+            }
+          ],
+          "hand": [
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ordinary": {
+            "kind": "ROLL"
+          },
+          "route": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 6
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 7
+            }
+          ],
+          "turn": 78,
+          "version": 280,
+          "vp": 8
+        },
+        {
+          "key": [
+            917673001,
+            0,
+            "hybrid"
+          ],
+          "improved_that_turn": true,
+          "execution": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 6
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 7
+            }
+          ],
+          "hand": [
+            2,
+            0,
+            0,
+            0,
+            1
+          ],
+          "ordinary": {
+            "kind": "PLAY_ROAD_BUILDING"
+          },
+          "route": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 6
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 7
+            }
+          ],
+          "turn": 78,
+          "version": 281,
+          "vp": 8
+        },
+        {
+          "key": [
+            917673003,
+            3,
+            "peer"
+          ],
+          "improved_that_turn": true,
+          "execution": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 35
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 36
+            }
+          ],
+          "hand": [
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "ordinary": {
+            "kind": "ROLL"
+          },
+          "route": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 35
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 36
+            }
+          ],
+          "turn": 81,
+          "version": 312,
+          "vp": 9
+        },
+        {
+          "key": [
+            917673003,
+            3,
+            "peer"
+          ],
+          "improved_that_turn": true,
+          "execution": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 35
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 36
+            }
+          ],
+          "hand": [
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "ordinary": {
+            "kind": "PLAY_ROAD_BUILDING"
+          },
+          "route": [
+            {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 35
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 36
+            }
+          ],
+          "turn": 81,
+          "version": 313,
+          "vp": 9
+        }
+      ],
+      "timed_nonprotected_card_menus": 95,
+      "latency_ms_p50_p95": {
+        "ordinary": [
+          0.825,
+          38.634
+        ],
+        "search_extra": [
+          0.008,
+          99.903
+        ],
+        "sum": [
+          0.983,
+          104.791
+        ]
+      }
+    },
+    "tables": {
+      "hybrid": {
+        "assignments": 48,
+        "boards": 12,
+        "control_wins": 24,
+        "candidate_wins": 24,
+        "gained": 0,
+        "lost": 0,
+        "changed_games": 1,
+        "changed_actions": 3,
+        "protected_control_menus": 46,
+        "budget": 1,
+        "exhausted": 6,
+        "proof": 2,
+        "no_certifiable_card": 40,
+        "outside": 0,
+        "eligible_card_menus_7_to_9": 49,
+        "win_change_pp": 0.0,
+        "descriptive_95_board_interval_pp": [
+          0.0,
+          0.0
+        ],
+        "exposed_turns_7_to_9": 33,
+        "exposed_games_7_to_9": 20,
+        "eligible_6vp_knight_turns": 0,
+        "control_exposed_turns_by_card": {
+          "PLAY_ROAD_BUILDING": 4,
+          "PLAY_KNIGHT_CARD": 26,
+          "PLAY_YEAR_OF_PLENTY": 5,
+          "PLAY_MONOPOLY": 2
+        },
+        "distinct_control_proof_turns": 1,
+        "additional_same_turn_wins": 1,
+        "verified_control_proofs": [
+          {
+            "key": [
+              917673001,
+              0,
+              "hybrid"
+            ],
+            "improved_that_turn": true,
+            "execution": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 6
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 7
+              }
+            ],
+            "hand": [
+              2,
+              0,
+              0,
+              0,
+              1
+            ],
+            "ordinary": {
+              "kind": "ROLL"
+            },
+            "route": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 6
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 7
+              }
+            ],
+            "turn": 78,
+            "version": 280,
+            "vp": 8
+          },
+          {
+            "key": [
+              917673001,
+              0,
+              "hybrid"
+            ],
+            "improved_that_turn": true,
+            "execution": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 6
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 7
+              }
+            ],
+            "hand": [
+              2,
+              0,
+              0,
+              0,
+              1
+            ],
+            "ordinary": {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            "route": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 6
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 7
+              }
+            ],
+            "turn": 78,
+            "version": 281,
+            "vp": 8
+          }
+        ],
+        "timed_nonprotected_card_menus": 49,
+        "latency_ms_p50_p95": {
+          "ordinary": [
+            0.808,
+            17.568
+          ],
+          "search_extra": [
+            0.008,
+            68.098
+          ],
+          "sum": [
+            0.847,
+            74.984
+          ]
+        }
+      },
+      "peer": {
+        "assignments": 48,
+        "boards": 12,
+        "control_wins": 11,
+        "candidate_wins": 11,
+        "gained": 0,
+        "lost": 0,
+        "changed_games": 1,
+        "changed_actions": 2,
+        "protected_control_menus": 27,
+        "eligible_card_menus_7_to_9": 46,
+        "budget": 3,
+        "exhausted": 6,
+        "proof": 2,
+        "no_certifiable_card": 35,
+        "outside": 0,
+        "win_change_pp": 0.0,
+        "descriptive_95_board_interval_pp": [
+          0.0,
+          0.0
+        ],
+        "exposed_turns_7_to_9": 27,
+        "exposed_games_7_to_9": 15,
+        "eligible_6vp_knight_turns": 0,
+        "control_exposed_turns_by_card": {
+          "PLAY_YEAR_OF_PLENTY": 4,
+          "PLAY_KNIGHT_CARD": 12,
+          "PLAY_MONOPOLY": 7,
+          "PLAY_ROAD_BUILDING": 4
+        },
+        "distinct_control_proof_turns": 1,
+        "additional_same_turn_wins": 1,
+        "verified_control_proofs": [
+          {
+            "key": [
+              917673003,
+              3,
+              "peer"
+            ],
+            "improved_that_turn": true,
+            "execution": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 35
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 36
+              }
+            ],
+            "hand": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "ordinary": {
+              "kind": "ROLL"
+            },
+            "route": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 35
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 36
+              }
+            ],
+            "turn": 81,
+            "version": 312,
+            "vp": 9
+          },
+          {
+            "key": [
+              917673003,
+              3,
+              "peer"
+            ],
+            "improved_that_turn": true,
+            "execution": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 35
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 36
+              }
+            ],
+            "hand": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "ordinary": {
+              "kind": "PLAY_ROAD_BUILDING"
+            },
+            "route": [
+              {
+                "kind": "PLAY_ROAD_BUILDING"
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 35
+              },
+              {
+                "kind": "BUILD_ROAD",
+                "target": 36
+              }
+            ],
+            "turn": 81,
+            "version": 313,
+            "vp": 9
+          }
+        ],
+        "timed_nonprotected_card_menus": 46,
+        "latency_ms_p50_p95": {
+          "ordinary": [
+            0.84,
+            48.718
+          ],
+          "search_extra": [
+            0.009,
+            162.467
+          ],
+          "sum": [
+            2.152,
+            164.926
+          ]
+        }
+      }
+    }
+  },
+  "withheld": {
+    "pooled": {
+      "assignments": 32,
+      "boards": 32,
+      "control_wins": 14,
+      "candidate_wins": 14,
+      "gained": 0,
+      "lost": 0,
+      "changed_games": 0,
+      "changed_actions": 0,
+      "protected_control_menus": 18,
+      "eligible_card_menus_7_to_9": 41,
+      "budget": 1,
+      "exhausted": 7,
+      "proof": 1,
+      "no_certifiable_card": 32,
+      "outside": 0,
+      "win_change_pp": 0.0,
+      "descriptive_95_board_interval_pp": [
+        0.0,
+        0.0
+      ],
+      "exposed_turns_7_to_9": 26,
+      "exposed_games_7_to_9": 12,
+      "eligible_6vp_knight_turns": 0,
+      "control_exposed_turns_by_card": {
+        "PLAY_YEAR_OF_PLENTY": 4,
+        "PLAY_MONOPOLY": 3,
+        "PLAY_KNIGHT_CARD": 18,
+        "PLAY_ROAD_BUILDING": 2
+      },
+      "distinct_control_proof_turns": 1,
+      "additional_same_turn_wins": 0,
+      "verified_control_proofs": [
+        {
+          "key": [
+            925173007,
+            3,
+            "mixed"
+          ],
+          "improved_that_turn": false,
+          "execution": [
+            {
+              "kind": "PLAY_YEAR_OF_PLENTY",
+              "resource": "WHEAT",
+              "second_resource": "WHEAT"
+            },
+            {
+              "kind": "BUILD_CITY",
+              "target": 13
+            }
+          ],
+          "hand": [
+            0,
+            2,
+            2,
+            0,
+            5
+          ],
+          "ordinary": {
+            "kind": "PLAY_YEAR_OF_PLENTY",
+            "resource": "WHEAT",
+            "second_resource": "WHEAT"
+          },
+          "route": [
+            {
+              "kind": "PLAY_YEAR_OF_PLENTY",
+              "resource": "WHEAT",
+              "second_resource": "WHEAT"
+            },
+            {
+              "kind": "BUILD_CITY",
+              "target": 13
+            }
+          ],
+          "turn": 105,
+          "version": 413,
+          "vp": 9
+        }
+      ],
+      "timed_nonprotected_card_menus": 41,
+      "latency_ms_p50_p95": {
+        "ordinary": [
+          1.131,
+          123.097
+        ],
+        "search_extra": [
+          0.012,
+          104.81
+        ],
+        "sum": [
+          2.266,
+          194.347
+        ]
+      }
+    },
+    "tables": {
+      "mixed": {
+        "assignments": 32,
+        "boards": 32,
+        "control_wins": 14,
+        "candidate_wins": 14,
+        "gained": 0,
+        "lost": 0,
+        "changed_games": 0,
+        "changed_actions": 0,
+        "protected_control_menus": 18,
+        "eligible_card_menus_7_to_9": 41,
+        "budget": 1,
+        "exhausted": 7,
+        "proof": 1,
+        "no_certifiable_card": 32,
+        "outside": 0,
+        "win_change_pp": 0.0,
+        "descriptive_95_board_interval_pp": [
+          0.0,
+          0.0
+        ],
+        "exposed_turns_7_to_9": 26,
+        "exposed_games_7_to_9": 12,
+        "eligible_6vp_knight_turns": 0,
+        "control_exposed_turns_by_card": {
+          "PLAY_YEAR_OF_PLENTY": 4,
+          "PLAY_MONOPOLY": 3,
+          "PLAY_KNIGHT_CARD": 18,
+          "PLAY_ROAD_BUILDING": 2
+        },
+        "distinct_control_proof_turns": 1,
+        "additional_same_turn_wins": 0,
+        "verified_control_proofs": [
+          {
+            "key": [
+              925173007,
+              3,
+              "mixed"
+            ],
+            "improved_that_turn": false,
+            "execution": [
+              {
+                "kind": "PLAY_YEAR_OF_PLENTY",
+                "resource": "WHEAT",
+                "second_resource": "WHEAT"
+              },
+              {
+                "kind": "BUILD_CITY",
+                "target": 13
+              }
+            ],
+            "hand": [
+              0,
+              2,
+              2,
+              0,
+              5
+            ],
+            "ordinary": {
+              "kind": "PLAY_YEAR_OF_PLENTY",
+              "resource": "WHEAT",
+              "second_resource": "WHEAT"
+            },
+            "route": [
+              {
+                "kind": "PLAY_YEAR_OF_PLENTY",
+                "resource": "WHEAT",
+                "second_resource": "WHEAT"
+              },
+              {
+                "kind": "BUILD_CITY",
+                "target": 13
+              }
+            ],
+            "turn": 105,
+            "version": 413,
+            "vp": 9
+          }
+        ],
+        "timed_nonprotected_card_menus": 41,
+        "latency_ms_p50_p95": {
+          "ordinary": [
+            1.131,
+            123.097
+          ],
+          "search_extra": [
+            0.012,
+            104.81
+          ],
+          "sum": [
+            2.266,
+            194.347
+          ]
+        }
+      }
+    }
+  }
+}

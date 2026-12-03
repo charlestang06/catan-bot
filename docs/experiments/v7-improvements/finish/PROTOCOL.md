@@ -1,0 +1,7 @@
+# Road Building production comparison
+
+Freeze 96 new boards starting at 932740000. Each contributes one matched pair with focal seat `index % 4` and opponent field `index % 3` cycling through hybrid, three v5 peers, and mixed portfolio opponents. Each field sees every seat eight times. The chance domain is 932740. Run the historical two successes with their original board, seat, field and chance domain 917673 as separate regressions.
+
+The control is the unchanged v7 release. The candidate uses the production v8 policy file and its Road Building solver with the same release engine, public planning dependencies, default opening policy and once-per-turn proposal schedule. Compare complete games from setup with matched development deck, turn-indexed dice and indexed steals. A move must be an original current-menu entry. Check native terminal scores, paired winners, duration, changed decision traces, and all v8 card proofs. The historical regressions must convert the two known turns and identify the exact two edges from the recorded games. Save a SHA-256 digest of each exact public observation used for these tests.
+
+The fresh comparison has no win-rate threshold. Any proof that fails to win within the current turn is a correctness failure. Report game counts and the number of matched winners changed. Report a binomial upper bound on the probability of a changed winner if zero are observed. The earlier replays are regression fixtures and carry no weight in the fresh estimate.

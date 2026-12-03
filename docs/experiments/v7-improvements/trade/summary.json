@@ -1,0 +1,2733 @@
+{
+  "journal_sha256": "c824c3713ba118997f6cb76e7be0159a89c643ce7a55e368407e93be9ba4e6dc",
+  "pooled": {
+    "boards": 256,
+    "arms": {
+      "base": {
+        "totals": {
+          "wins": 112,
+          "capped_vp": 2084,
+          "changed_public_trajectories": 0,
+          "changed_final_scores": 0
+        },
+        "offers": {
+          "first": {
+            "sent": 757,
+            "payable": 699,
+            "accepted": 538,
+            "first_focal_purchase_BUILD_SETTLEMENT": 327,
+            "point_build_same_turn": 538,
+            "recipient_had_next_turn": 520,
+            "recipient_bought_next_turn": 361,
+            "recipient_first_purchase_was_point_build": 84,
+            "first_focal_purchase_BUILD_CITY": 208,
+            "first_focal_purchase_BUILD_ROAD": 3
+          }
+        },
+        "first_accepted_second_examples": {}
+      },
+      "after_abstention": {
+        "totals": {
+          "wins": 112,
+          "capped_vp": 2094,
+          "changed_public_trajectories": 161,
+          "changed_final_scores": 139
+        },
+        "offers": {
+          "first": {
+            "sent": 685,
+            "payable": 633,
+            "accepted": 469,
+            "first_focal_purchase_BUILD_SETTLEMENT": 281,
+            "point_build_same_turn": 469,
+            "recipient_had_next_turn": 457,
+            "recipient_bought_next_turn": 325,
+            "recipient_first_purchase_was_point_build": 75,
+            "first_focal_purchase_BUILD_CITY": 185,
+            "first_focal_purchase_BUILD_ROAD": 3
+          },
+          "after_abstention": {
+            "sent": 234,
+            "payable": 218,
+            "accepted": 154,
+            "first_focal_purchase_BUILD_ROAD": 3,
+            "point_build_same_turn": 152,
+            "recipient_had_next_turn": 152,
+            "recipient_bought_next_turn": 97,
+            "first_focal_purchase_BUILD_SETTLEMENT": 92,
+            "recipient_first_purchase_was_point_build": 23,
+            "first_focal_purchase_BUILD_CITY": 59
+          }
+        },
+        "first_accepted_second_examples": {
+          "gain": {
+            "board": 941360007,
+            "seat": 1,
+            "field": "mixed",
+            "turn": 39,
+            "trigger": "after_abstention",
+            "offer": {
+              "accepted": true,
+              "focal_purchases": [
+                [
+                  "BUILD_SETTLEMENT",
+                  47
+                ]
+              ],
+              "give": [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "goal": null,
+              "id": "priced-1-122",
+              "occasion": "changed_position",
+              "payable": true,
+              "premium_veto": false,
+              "receive": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "recipient": 0,
+              "recipient_first_purchase": [
+                "BUY_DEVELOPMENT_CARD",
+                null
+              ],
+              "recipient_had_turn": true,
+              "turn": 39,
+              "version": 123
+            },
+            "base_scores": [
+              6,
+              9,
+              10,
+              8
+            ],
+            "scores": [
+              5,
+              10,
+              9,
+              8
+            ]
+          },
+          "loss": {
+            "board": 941360014,
+            "seat": 3,
+            "field": "peer",
+            "turn": 85,
+            "trigger": "after_abstention",
+            "offer": {
+              "accepted": true,
+              "focal_purchases": [
+                [
+                  "BUILD_CITY",
+                  2
+                ]
+              ],
+              "give": [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              "goal": null,
+              "id": "priced-3-306",
+              "occasion": "changed_position",
+              "payable": true,
+              "premium_veto": false,
+              "receive": [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              "recipient": 0,
+              "recipient_first_purchase": [
+                "BUILD_CITY",
+                21
+              ],
+              "recipient_had_turn": true,
+              "turn": 85,
+              "version": 307
+            },
+            "base_scores": [
+              7,
+              7,
+              6,
+              10
+            ],
+            "scores": [
+              10,
+              5,
+              3,
+              7
+            ]
+          }
+        }
+      },
+      "after_refusal": {
+        "totals": {
+          "wins": 102,
+          "capped_vp": 2073,
+          "changed_public_trajectories": 98,
+          "changed_final_scores": 81
+        },
+        "offers": {
+          "first": {
+            "sent": 735,
+            "payable": 682,
+            "accepted": 526,
+            "first_focal_purchase_BUILD_SETTLEMENT": 315,
+            "point_build_same_turn": 526,
+            "recipient_had_next_turn": 509,
+            "recipient_bought_next_turn": 362,
+            "recipient_first_purchase_was_point_build": 82,
+            "first_focal_purchase_BUILD_CITY": 208,
+            "first_focal_purchase_BUILD_ROAD": 3
+          },
+          "after_refusal": {
+            "sent": 126,
+            "payable": 73,
+            "accepted": 36,
+            "following_payable_first_refusal": 89,
+            "accepted_following_payable_first_refusal": 30,
+            "following_leader_premium_veto": 8,
+            "first_focal_purchase_BUILD_SETTLEMENT": 17,
+            "point_build_same_turn": 36,
+            "recipient_had_next_turn": 34,
+            "recipient_bought_next_turn": 26,
+            "recipient_first_purchase_was_point_build": 10,
+            "first_focal_purchase_BUILD_CITY": 19,
+            "following_unpayable_first_refusal": 37,
+            "accepted_following_unpayable_first_refusal": 6
+          }
+        },
+        "first_accepted_second_examples": {
+          "loss": {
+            "board": 941360014,
+            "seat": 3,
+            "field": "peer",
+            "turn": 57,
+            "trigger": "after_refusal",
+            "offer": {
+              "accepted": true,
+              "focal_purchases": [
+                [
+                  "BUILD_SETTLEMENT",
+                  44
+                ]
+              ],
+              "give": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "goal": null,
+              "id": "priced-3-198",
+              "occasion": "refusal",
+              "payable": true,
+              "premium_veto": false,
+              "receive": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "recipient": 0,
+              "recipient_first_purchase": [
+                "BUILD_ROAD",
+                6
+              ],
+              "recipient_had_turn": true,
+              "turn": 57,
+              "version": 199
+            },
+            "base_scores": [
+              7,
+              7,
+              6,
+              10
+            ],
+            "scores": [
+              10,
+              5,
+              3,
+              6
+            ]
+          },
+          "gain": {
+            "board": 941360025,
+            "seat": 2,
+            "field": "premium",
+            "turn": 56,
+            "trigger": "after_refusal",
+            "offer": {
+              "accepted": true,
+              "focal_purchases": [
+                [
+                  "BUILD_CITY",
+                  43
+                ],
+                [
+                  "BUILD_ROAD",
+                  22
+                ]
+              ],
+              "give": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "goal": null,
+              "id": "priced-2-182",
+              "occasion": "refusal",
+              "payable": true,
+              "premium_veto": false,
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "recipient": 0,
+              "recipient_first_purchase": [
+                "BUY_DEVELOPMENT_CARD",
+                null
+              ],
+              "recipient_had_turn": true,
+              "turn": 56,
+              "version": 183
+            },
+            "base_scores": [
+              5,
+              11,
+              7,
+              7
+            ],
+            "scores": [
+              4,
+              9,
+              10,
+              7
+            ]
+          }
+        }
+      },
+      "full_second": {
+        "totals": {
+          "wins": 106,
+          "capped_vp": 2091,
+          "changed_public_trajectories": 196,
+          "changed_final_scores": 172
+        },
+        "offers": {
+          "first": {
+            "sent": 661,
+            "payable": 618,
+            "accepted": 462,
+            "first_focal_purchase_BUILD_SETTLEMENT": 274,
+            "point_build_same_turn": 462,
+            "recipient_had_next_turn": 448,
+            "recipient_bought_next_turn": 324,
+            "recipient_first_purchase_was_point_build": 71,
+            "first_focal_purchase_BUILD_CITY": 185,
+            "first_focal_purchase_BUILD_ROAD": 3
+          },
+          "after_abstention": {
+            "sent": 239,
+            "payable": 218,
+            "accepted": 151,
+            "first_focal_purchase_BUILD_ROAD": 3,
+            "point_build_same_turn": 149,
+            "recipient_had_next_turn": 147,
+            "recipient_bought_next_turn": 91,
+            "first_focal_purchase_BUILD_SETTLEMENT": 93,
+            "first_focal_purchase_BUILD_CITY": 55,
+            "recipient_first_purchase_was_point_build": 26
+          },
+          "after_acceptance": {
+            "sent": 5,
+            "payable": 5,
+            "accepted": 3,
+            "first_focal_purchase_BUILD_CITY": 2,
+            "point_build_same_turn": 3,
+            "recipient_had_next_turn": 3,
+            "recipient_bought_next_turn": 3,
+            "recipient_first_purchase_was_point_build": 2,
+            "first_focal_purchase_BUILD_SETTLEMENT": 1
+          },
+          "after_refusal": {
+            "sent": 122,
+            "payable": 77,
+            "accepted": 43,
+            "following_payable_first_refusal": 95,
+            "accepted_following_payable_first_refusal": 37,
+            "following_leader_premium_veto": 10,
+            "first_focal_purchase_BUILD_CITY": 23,
+            "point_build_same_turn": 43,
+            "recipient_had_next_turn": 39,
+            "recipient_bought_next_turn": 26,
+            "recipient_first_purchase_was_point_build": 8,
+            "first_focal_purchase_BUILD_SETTLEMENT": 19,
+            "following_unpayable_first_refusal": 27,
+            "accepted_following_unpayable_first_refusal": 6,
+            "first_focal_purchase_BUILD_ROAD": 1
+          }
+        },
+        "first_accepted_second_examples": {
+          "gain": {
+            "board": 941360007,
+            "seat": 1,
+            "field": "mixed",
+            "turn": 39,
+            "trigger": "after_abstention",
+            "offer": {
+              "accepted": true,
+              "focal_purchases": [
+                [
+                  "BUILD_SETTLEMENT",
+                  47
+                ]
+              ],
+              "give": [
+                0,
+                1,
+                1,
+                0,
+                0
+              ],
+              "goal": null,
+              "id": "priced-1-122",
+              "occasion": "changed_position",
+              "payable": true,
+              "premium_veto": false,
+              "receive": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "recipient": 0,
+              "recipient_first_purchase": [
+                "BUY_DEVELOPMENT_CARD",
+                null
+              ],
+              "recipient_had_turn": true,
+              "turn": 39,
+              "version": 123
+            },
+            "base_scores": [
+              6,
+              9,
+              10,
+              8
+            ],
+            "scores": [
+              5,
+              10,
+              9,
+              8
+            ]
+          },
+          "loss": {
+            "board": 941360014,
+            "seat": 3,
+            "field": "peer",
+            "turn": 57,
+            "trigger": "after_refusal",
+            "offer": {
+              "accepted": true,
+              "focal_purchases": [
+                [
+                  "BUILD_SETTLEMENT",
+                  44
+                ]
+              ],
+              "give": [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "goal": null,
+              "id": "priced-3-198",
+              "occasion": "refusal",
+              "payable": true,
+              "premium_veto": false,
+              "receive": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "recipient": 0,
+              "recipient_first_purchase": [
+                "BUILD_ROAD",
+                6
+              ],
+              "recipient_had_turn": true,
+              "turn": 57,
+              "version": 199
+            },
+            "base_scores": [
+              7,
+              7,
+              6,
+              10
+            ],
+            "scores": [
+              10,
+              5,
+              3,
+              6
+            ]
+          }
+        }
+      }
+    },
+    "effects": {
+      "after_abstention_vs_base": {
+        "gained": 18,
+        "lost": 18,
+        "win_pp": 0.0,
+        "win_95": [
+          -4.6875,
+          4.6875
+        ],
+        "exact_p": 1.0,
+        "capped_vp_delta": 0.0390625,
+        "capped_vp_95": [
+          -0.09375,
+          0.17578125
+        ]
+      },
+      "after_refusal_vs_base": {
+        "gained": 5,
+        "lost": 15,
+        "win_pp": -3.90625,
+        "win_95": [
+          -7.421875,
+          -0.78125
+        ],
+        "exact_p": 0.04138946533203125,
+        "capped_vp_delta": -0.04296875,
+        "capped_vp_95": [
+          -0.15234375,
+          0.0625
+        ]
+      },
+      "full_second_vs_base": {
+        "gained": 17,
+        "lost": 23,
+        "win_pp": -2.34375,
+        "win_95": [
+          -7.03125,
+          2.34375
+        ],
+        "exact_p": 0.42959050784338615,
+        "capped_vp_delta": 0.02734375,
+        "capped_vp_95": [
+          -0.1171875,
+          0.17578125
+        ]
+      },
+      "after_abstention_vs_full_second": {
+        "gained": 12,
+        "lost": 6,
+        "win_pp": 2.34375,
+        "win_95": [
+          -0.78125,
+          5.46875
+        ],
+        "exact_p": 0.237884521484375,
+        "capped_vp_delta": 0.01171875,
+        "capped_vp_95": [
+          -0.0859375,
+          0.10546875
+        ]
+      },
+      "after_refusal_vs_full_second": {
+        "gained": 15,
+        "lost": 19,
+        "win_pp": -1.5625,
+        "win_95": [
+          -5.859375,
+          2.734375
+        ],
+        "exact_p": 0.6075913612730801,
+        "capped_vp_delta": -0.0703125,
+        "capped_vp_95": [
+          -0.203125,
+          0.0546875
+        ]
+      }
+    }
+  },
+  "fields": {
+    "ordinary": {
+      "boards": 64,
+      "arms": {
+        "base": {
+          "totals": {
+            "wins": 31,
+            "capped_vp": 539,
+            "changed_public_trajectories": 0,
+            "changed_final_scores": 0
+          },
+          "offers": {
+            "first": {
+              "sent": 199,
+              "payable": 183,
+              "accepted": 145,
+              "first_focal_purchase_BUILD_SETTLEMENT": 90,
+              "point_build_same_turn": 145,
+              "recipient_had_next_turn": 139,
+              "recipient_bought_next_turn": 94,
+              "recipient_first_purchase_was_point_build": 14,
+              "first_focal_purchase_BUILD_CITY": 53,
+              "first_focal_purchase_BUILD_ROAD": 2
+            }
+          },
+          "first_accepted_second_examples": {}
+        },
+        "after_abstention": {
+          "totals": {
+            "wins": 31,
+            "capped_vp": 541,
+            "changed_public_trajectories": 43,
+            "changed_final_scores": 39
+          },
+          "offers": {
+            "first": {
+              "sent": 169,
+              "payable": 157,
+              "accepted": 126,
+              "first_focal_purchase_BUILD_SETTLEMENT": 75,
+              "point_build_same_turn": 126,
+              "recipient_had_next_turn": 124,
+              "recipient_bought_next_turn": 88,
+              "recipient_first_purchase_was_point_build": 14,
+              "first_focal_purchase_BUILD_CITY": 49,
+              "first_focal_purchase_BUILD_ROAD": 2
+            },
+            "after_abstention": {
+              "sent": 61,
+              "payable": 57,
+              "accepted": 42,
+              "first_focal_purchase_BUILD_ROAD": 1,
+              "point_build_same_turn": 42,
+              "recipient_had_next_turn": 40,
+              "recipient_bought_next_turn": 26,
+              "first_focal_purchase_BUILD_SETTLEMENT": 26,
+              "recipient_first_purchase_was_point_build": 2,
+              "first_focal_purchase_BUILD_CITY": 15
+            }
+          },
+          "first_accepted_second_examples": {
+            "gain": {
+              "board": 941360108,
+              "seat": 3,
+              "field": "ordinary",
+              "turn": 29,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    6
+                  ]
+                ],
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-3-96",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "recipient": 1,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 29,
+                "version": 97
+              },
+              "base_scores": [
+                7,
+                10,
+                8,
+                8
+              ],
+              "scores": [
+                6,
+                7,
+                7,
+                10
+              ]
+            },
+            "loss": {
+              "board": 941360244,
+              "seat": 1,
+              "field": "ordinary",
+              "turn": 43,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    1
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-1-134",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": null,
+                "recipient_had_turn": true,
+                "turn": 43,
+                "version": 135
+              },
+              "base_scores": [
+                5,
+                10,
+                4,
+                3
+              ],
+              "scores": [
+                10,
+                8,
+                4,
+                3
+              ]
+            }
+          }
+        },
+        "after_refusal": {
+          "totals": {
+            "wins": 29,
+            "capped_vp": 534,
+            "changed_public_trajectories": 24,
+            "changed_final_scores": 18
+          },
+          "offers": {
+            "first": {
+              "sent": 183,
+              "payable": 169,
+              "accepted": 134,
+              "first_focal_purchase_BUILD_SETTLEMENT": 83,
+              "point_build_same_turn": 134,
+              "recipient_had_next_turn": 131,
+              "recipient_bought_next_turn": 91,
+              "recipient_first_purchase_was_point_build": 15,
+              "first_focal_purchase_BUILD_CITY": 49,
+              "first_focal_purchase_BUILD_ROAD": 2
+            },
+            "after_refusal": {
+              "sent": 31,
+              "payable": 17,
+              "accepted": 10,
+              "following_payable_first_refusal": 21,
+              "accepted_following_payable_first_refusal": 8,
+              "following_leader_premium_veto": 0,
+              "first_focal_purchase_BUILD_SETTLEMENT": 6,
+              "point_build_same_turn": 10,
+              "recipient_had_next_turn": 9,
+              "recipient_bought_next_turn": 6,
+              "recipient_first_purchase_was_point_build": 2,
+              "following_unpayable_first_refusal": 10,
+              "accepted_following_unpayable_first_refusal": 2,
+              "first_focal_purchase_BUILD_CITY": 4
+            }
+          },
+          "first_accepted_second_examples": {
+            "gain": {
+              "board": 941360108,
+              "seat": 3,
+              "field": "ordinary",
+              "turn": 45,
+              "trigger": "after_refusal",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    47
+                  ],
+                  [
+                    "BUILD_ROAD",
+                    7
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-3-149",
+                "occasion": "refusal",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "recipient": 2,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 45,
+                "version": 150
+              },
+              "base_scores": [
+                7,
+                10,
+                8,
+                8
+              ],
+              "scores": [
+                6,
+                6,
+                5,
+                10
+              ]
+            },
+            "loss": {
+              "board": 941360180,
+              "seat": 1,
+              "field": "ordinary",
+              "turn": 27,
+              "trigger": "after_refusal",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    1
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-1-91",
+                "occasion": "refusal",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "recipient": 2,
+                "recipient_first_purchase": [
+                  "BUILD_CITY",
+                  13
+                ],
+                "recipient_had_turn": true,
+                "turn": 27,
+                "version": 92
+              },
+              "base_scores": [
+                6,
+                10,
+                6,
+                6
+              ],
+              "scores": [
+                5,
+                7,
+                5,
+                10
+              ]
+            }
+          }
+        },
+        "full_second": {
+          "totals": {
+            "wins": 31,
+            "capped_vp": 539,
+            "changed_public_trajectories": 50,
+            "changed_final_scores": 42
+          },
+          "offers": {
+            "first": {
+              "sent": 162,
+              "payable": 154,
+              "accepted": 122,
+              "first_focal_purchase_BUILD_SETTLEMENT": 72,
+              "point_build_same_turn": 122,
+              "recipient_had_next_turn": 119,
+              "recipient_bought_next_turn": 89,
+              "recipient_first_purchase_was_point_build": 16,
+              "first_focal_purchase_BUILD_CITY": 48,
+              "first_focal_purchase_BUILD_ROAD": 2
+            },
+            "after_abstention": {
+              "sent": 63,
+              "payable": 59,
+              "accepted": 44,
+              "first_focal_purchase_BUILD_ROAD": 1,
+              "point_build_same_turn": 44,
+              "recipient_had_next_turn": 43,
+              "recipient_bought_next_turn": 24,
+              "first_focal_purchase_BUILD_SETTLEMENT": 28,
+              "first_focal_purchase_BUILD_CITY": 15,
+              "recipient_first_purchase_was_point_build": 3
+            },
+            "after_refusal": {
+              "sent": 26,
+              "payable": 13,
+              "accepted": 11,
+              "following_payable_first_refusal": 20,
+              "accepted_following_payable_first_refusal": 8,
+              "following_leader_premium_veto": 0,
+              "first_focal_purchase_BUILD_CITY": 7,
+              "point_build_same_turn": 11,
+              "recipient_had_next_turn": 10,
+              "recipient_bought_next_turn": 6,
+              "recipient_first_purchase_was_point_build": 1,
+              "first_focal_purchase_BUILD_SETTLEMENT": 4,
+              "following_unpayable_first_refusal": 6,
+              "accepted_following_unpayable_first_refusal": 3
+            }
+          },
+          "first_accepted_second_examples": {
+            "gain": {
+              "board": 941360108,
+              "seat": 3,
+              "field": "ordinary",
+              "turn": 29,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    6
+                  ]
+                ],
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-3-96",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "recipient": 1,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 29,
+                "version": 97
+              },
+              "base_scores": [
+                7,
+                10,
+                8,
+                8
+              ],
+              "scores": [
+                6,
+                7,
+                7,
+                10
+              ]
+            },
+            "loss": {
+              "board": 941360244,
+              "seat": 1,
+              "field": "ordinary",
+              "turn": 43,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    1
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-1-134",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": null,
+                "recipient_had_turn": true,
+                "turn": 43,
+                "version": 135
+              },
+              "base_scores": [
+                5,
+                10,
+                4,
+                3
+              ],
+              "scores": [
+                10,
+                8,
+                4,
+                3
+              ]
+            }
+          }
+        }
+      },
+      "effects": {
+        "after_abstention_vs_base": {
+          "gained": 4,
+          "lost": 4,
+          "win_pp": 0.0,
+          "win_95": [
+            -7.8125,
+            9.375
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": 0.03125,
+          "capped_vp_95": [
+            -0.171875,
+            0.234375
+          ]
+        },
+        "after_refusal_vs_base": {
+          "gained": 1,
+          "lost": 3,
+          "win_pp": -3.125,
+          "win_95": [
+            -9.375,
+            3.125
+          ],
+          "exact_p": 0.625,
+          "capped_vp_delta": -0.078125,
+          "capped_vp_95": [
+            -0.28125,
+            0.09375
+          ]
+        },
+        "full_second_vs_base": {
+          "gained": 5,
+          "lost": 5,
+          "win_pp": 0.0,
+          "win_95": [
+            -9.375,
+            9.375
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": 0.0,
+          "capped_vp_95": [
+            -0.265625,
+            0.265625
+          ]
+        },
+        "after_abstention_vs_full_second": {
+          "gained": 1,
+          "lost": 1,
+          "win_pp": 0.0,
+          "win_95": [
+            -4.6875,
+            4.6875
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": 0.03125,
+          "capped_vp_95": [
+            -0.125,
+            0.1875
+          ]
+        },
+        "after_refusal_vs_full_second": {
+          "gained": 5,
+          "lost": 7,
+          "win_pp": -3.125,
+          "win_95": [
+            -14.0625,
+            7.8125
+          ],
+          "exact_p": 0.7744140625,
+          "capped_vp_delta": -0.078125,
+          "capped_vp_95": [
+            -0.328125,
+            0.15625
+          ]
+        }
+      }
+    },
+    "premium": {
+      "boards": 64,
+      "arms": {
+        "base": {
+          "totals": {
+            "wins": 31,
+            "capped_vp": 531,
+            "changed_public_trajectories": 0,
+            "changed_final_scores": 0
+          },
+          "offers": {
+            "first": {
+              "sent": 186,
+              "payable": 173,
+              "accepted": 124,
+              "first_focal_purchase_BUILD_CITY": 45,
+              "point_build_same_turn": 124,
+              "recipient_had_next_turn": 121,
+              "recipient_bought_next_turn": 85,
+              "first_focal_purchase_BUILD_SETTLEMENT": 78,
+              "recipient_first_purchase_was_point_build": 23,
+              "first_focal_purchase_BUILD_ROAD": 1
+            }
+          },
+          "first_accepted_second_examples": {}
+        },
+        "after_abstention": {
+          "totals": {
+            "wins": 28,
+            "capped_vp": 532,
+            "changed_public_trajectories": 41,
+            "changed_final_scores": 34
+          },
+          "offers": {
+            "first": {
+              "sent": 183,
+              "payable": 168,
+              "accepted": 112,
+              "first_focal_purchase_BUILD_CITY": 41,
+              "point_build_same_turn": 112,
+              "recipient_had_next_turn": 111,
+              "recipient_bought_next_turn": 81,
+              "first_focal_purchase_BUILD_SETTLEMENT": 70,
+              "recipient_first_purchase_was_point_build": 22,
+              "first_focal_purchase_BUILD_ROAD": 1
+            },
+            "after_abstention": {
+              "sent": 60,
+              "payable": 56,
+              "accepted": 34,
+              "first_focal_purchase_BUILD_SETTLEMENT": 16,
+              "point_build_same_turn": 33,
+              "recipient_had_next_turn": 34,
+              "recipient_bought_next_turn": 24,
+              "recipient_first_purchase_was_point_build": 4,
+              "first_focal_purchase_BUILD_CITY": 17,
+              "first_focal_purchase_BUILD_ROAD": 1
+            }
+          },
+          "first_accepted_second_examples": {
+            "loss": {
+              "board": 941360069,
+              "seat": 1,
+              "field": "premium",
+              "turn": 59,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    12
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-1-210",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "recipient": 3,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 59,
+                "version": 211
+              },
+              "base_scores": [
+                6,
+                10,
+                4,
+                8
+              ],
+              "scores": [
+                6,
+                9,
+                5,
+                10
+              ]
+            },
+            "gain": {
+              "board": 941360205,
+              "seat": 3,
+              "field": "premium",
+              "turn": 61,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    19
+                  ]
+                ],
+                "give": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-3-216",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUILD_ROAD",
+                  28
+                ],
+                "recipient_had_turn": true,
+                "turn": 61,
+                "version": 217
+              },
+              "base_scores": [
+                7,
+                10,
+                8,
+                8
+              ],
+              "scores": [
+                6,
+                9,
+                5,
+                10
+              ]
+            }
+          }
+        },
+        "after_refusal": {
+          "totals": {
+            "wins": 30,
+            "capped_vp": 538,
+            "changed_public_trajectories": 32,
+            "changed_final_scores": 28
+          },
+          "offers": {
+            "first": {
+              "sent": 189,
+              "payable": 177,
+              "accepted": 126,
+              "first_focal_purchase_BUILD_CITY": 50,
+              "point_build_same_turn": 126,
+              "recipient_had_next_turn": 121,
+              "recipient_bought_next_turn": 86,
+              "first_focal_purchase_BUILD_SETTLEMENT": 75,
+              "recipient_first_purchase_was_point_build": 20,
+              "first_focal_purchase_BUILD_ROAD": 1
+            },
+            "after_refusal": {
+              "sent": 40,
+              "payable": 25,
+              "accepted": 13,
+              "following_payable_first_refusal": 34,
+              "accepted_following_payable_first_refusal": 11,
+              "following_leader_premium_veto": 8,
+              "first_focal_purchase_BUILD_CITY": 8,
+              "point_build_same_turn": 13,
+              "recipient_had_next_turn": 12,
+              "recipient_bought_next_turn": 11,
+              "recipient_first_purchase_was_point_build": 5,
+              "first_focal_purchase_BUILD_SETTLEMENT": 5,
+              "following_unpayable_first_refusal": 6,
+              "accepted_following_unpayable_first_refusal": 2
+            }
+          },
+          "first_accepted_second_examples": {
+            "gain": {
+              "board": 941360025,
+              "seat": 2,
+              "field": "premium",
+              "turn": 56,
+              "trigger": "after_refusal",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    43
+                  ],
+                  [
+                    "BUILD_ROAD",
+                    22
+                  ]
+                ],
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-2-182",
+                "occasion": "refusal",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 56,
+                "version": 183
+              },
+              "base_scores": [
+                5,
+                11,
+                7,
+                7
+              ],
+              "scores": [
+                4,
+                9,
+                10,
+                7
+              ]
+            },
+            "loss": {
+              "board": 941360125,
+              "seat": 3,
+              "field": "premium",
+              "turn": 85,
+              "trigger": "after_refusal",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    39
+                  ]
+                ],
+                "give": [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-3-313",
+                "occasion": "refusal",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 85,
+                "version": 314
+              },
+              "base_scores": [
+                8,
+                7,
+                8,
+                10
+              ],
+              "scores": [
+                8,
+                9,
+                10,
+                8
+              ]
+            }
+          }
+        },
+        "full_second": {
+          "totals": {
+            "wins": 29,
+            "capped_vp": 542,
+            "changed_public_trajectories": 52,
+            "changed_final_scores": 46
+          },
+          "offers": {
+            "first": {
+              "sent": 181,
+              "payable": 169,
+              "accepted": 114,
+              "first_focal_purchase_BUILD_CITY": 45,
+              "point_build_same_turn": 114,
+              "recipient_had_next_turn": 112,
+              "recipient_bought_next_turn": 81,
+              "first_focal_purchase_BUILD_SETTLEMENT": 68,
+              "recipient_first_purchase_was_point_build": 19,
+              "first_focal_purchase_BUILD_ROAD": 1
+            },
+            "after_acceptance": {
+              "sent": 2,
+              "payable": 2,
+              "accepted": 2,
+              "first_focal_purchase_BUILD_CITY": 1,
+              "point_build_same_turn": 2,
+              "recipient_had_next_turn": 2,
+              "recipient_bought_next_turn": 2,
+              "recipient_first_purchase_was_point_build": 1,
+              "first_focal_purchase_BUILD_SETTLEMENT": 1
+            },
+            "after_abstention": {
+              "sent": 62,
+              "payable": 56,
+              "accepted": 30,
+              "first_focal_purchase_BUILD_SETTLEMENT": 14,
+              "point_build_same_turn": 29,
+              "recipient_had_next_turn": 29,
+              "recipient_bought_next_turn": 20,
+              "recipient_first_purchase_was_point_build": 5,
+              "first_focal_purchase_BUILD_CITY": 15,
+              "first_focal_purchase_BUILD_ROAD": 1
+            },
+            "after_refusal": {
+              "sent": 39,
+              "payable": 25,
+              "accepted": 12,
+              "following_payable_first_refusal": 35,
+              "accepted_following_payable_first_refusal": 12,
+              "following_leader_premium_veto": 10,
+              "first_focal_purchase_BUILD_CITY": 6,
+              "point_build_same_turn": 12,
+              "recipient_had_next_turn": 10,
+              "recipient_bought_next_turn": 8,
+              "recipient_first_purchase_was_point_build": 2,
+              "first_focal_purchase_BUILD_SETTLEMENT": 5,
+              "first_focal_purchase_BUILD_ROAD": 1,
+              "following_unpayable_first_refusal": 4,
+              "accepted_following_unpayable_first_refusal": 0
+            }
+          },
+          "first_accepted_second_examples": {
+            "loss": {
+              "board": 941360077,
+              "seat": 3,
+              "field": "premium",
+              "turn": 41,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    28
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "goal": null,
+                "id": "priced-3-135",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "recipient": 1,
+                "recipient_first_purchase": null,
+                "recipient_had_turn": true,
+                "turn": 41,
+                "version": 136
+              },
+              "base_scores": [
+                4,
+                4,
+                9,
+                10
+              ],
+              "scores": [
+                6,
+                4,
+                10,
+                6
+              ]
+            },
+            "gain": {
+              "board": 941360205,
+              "seat": 3,
+              "field": "premium",
+              "turn": 61,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    19
+                  ]
+                ],
+                "give": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-3-216",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUILD_ROAD",
+                  28
+                ],
+                "recipient_had_turn": true,
+                "turn": 61,
+                "version": 217
+              },
+              "base_scores": [
+                7,
+                10,
+                8,
+                8
+              ],
+              "scores": [
+                6,
+                9,
+                5,
+                10
+              ]
+            }
+          }
+        }
+      },
+      "effects": {
+        "after_abstention_vs_base": {
+          "gained": 4,
+          "lost": 7,
+          "win_pp": -4.6875,
+          "win_95": [
+            -15.625,
+            4.6875
+          ],
+          "exact_p": 0.548828125,
+          "capped_vp_delta": 0.015625,
+          "capped_vp_95": [
+            -0.3125,
+            0.359375
+          ]
+        },
+        "after_refusal_vs_base": {
+          "gained": 3,
+          "lost": 4,
+          "win_pp": -1.5625,
+          "win_95": [
+            -9.375,
+            6.25
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": 0.109375,
+          "capped_vp_95": [
+            -0.109375,
+            0.34375
+          ]
+        },
+        "full_second_vs_base": {
+          "gained": 4,
+          "lost": 6,
+          "win_pp": -3.125,
+          "win_95": [
+            -12.5,
+            6.25
+          ],
+          "exact_p": 0.75390625,
+          "capped_vp_delta": 0.171875,
+          "capped_vp_95": [
+            -0.15625,
+            0.515625
+          ]
+        },
+        "after_abstention_vs_full_second": {
+          "gained": 3,
+          "lost": 4,
+          "win_pp": -1.5625,
+          "win_95": [
+            -9.375,
+            6.25
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": -0.15625,
+          "capped_vp_95": [
+            -0.390625,
+            0.0625
+          ]
+        },
+        "after_refusal_vs_full_second": {
+          "gained": 5,
+          "lost": 4,
+          "win_pp": 1.5625,
+          "win_95": [
+            -7.8125,
+            10.9375
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": -0.0625,
+          "capped_vp_95": [
+            -0.359375,
+            0.21875
+          ]
+        }
+      }
+    },
+    "peer": {
+      "boards": 64,
+      "arms": {
+        "base": {
+          "totals": {
+            "wins": 19,
+            "capped_vp": 469,
+            "changed_public_trajectories": 0,
+            "changed_final_scores": 0
+          },
+          "offers": {
+            "first": {
+              "sent": 157,
+              "payable": 145,
+              "accepted": 111,
+              "first_focal_purchase_BUILD_SETTLEMENT": 61,
+              "point_build_same_turn": 111,
+              "recipient_had_next_turn": 109,
+              "recipient_bought_next_turn": 77,
+              "recipient_first_purchase_was_point_build": 23,
+              "first_focal_purchase_BUILD_CITY": 50
+            }
+          },
+          "first_accepted_second_examples": {}
+        },
+        "after_abstention": {
+          "totals": {
+            "wins": 19,
+            "capped_vp": 470,
+            "changed_public_trajectories": 31,
+            "changed_final_scores": 29
+          },
+          "offers": {
+            "first": {
+              "sent": 150,
+              "payable": 135,
+              "accepted": 96,
+              "first_focal_purchase_BUILD_SETTLEMENT": 50,
+              "point_build_same_turn": 96,
+              "recipient_had_next_turn": 94,
+              "recipient_bought_next_turn": 66,
+              "recipient_first_purchase_was_point_build": 24,
+              "first_focal_purchase_BUILD_CITY": 46
+            },
+            "after_abstention": {
+              "sent": 43,
+              "payable": 38,
+              "accepted": 27,
+              "first_focal_purchase_BUILD_CITY": 10,
+              "point_build_same_turn": 27,
+              "recipient_had_next_turn": 27,
+              "recipient_bought_next_turn": 17,
+              "recipient_first_purchase_was_point_build": 6,
+              "first_focal_purchase_BUILD_SETTLEMENT": 17
+            }
+          },
+          "first_accepted_second_examples": {
+            "loss": {
+              "board": 941360014,
+              "seat": 3,
+              "field": "peer",
+              "turn": 85,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    2
+                  ]
+                ],
+                "give": [
+                  0,
+                  2,
+                  0,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-3-306",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUILD_CITY",
+                  21
+                ],
+                "recipient_had_turn": true,
+                "turn": 85,
+                "version": 307
+              },
+              "base_scores": [
+                7,
+                7,
+                6,
+                10
+              ],
+              "scores": [
+                10,
+                5,
+                3,
+                7
+              ]
+            },
+            "gain": {
+              "board": 941360042,
+              "seat": 2,
+              "field": "peer",
+              "turn": 12,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    39
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-2-33",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": null,
+                "recipient_had_turn": true,
+                "turn": 12,
+                "version": 34
+              },
+              "base_scores": [
+                5,
+                4,
+                6,
+                10
+              ],
+              "scores": [
+                5,
+                5,
+                10,
+                8
+              ]
+            }
+          }
+        },
+        "after_refusal": {
+          "totals": {
+            "wins": 13,
+            "capped_vp": 459,
+            "changed_public_trajectories": 21,
+            "changed_final_scores": 18
+          },
+          "offers": {
+            "first": {
+              "sent": 150,
+              "payable": 139,
+              "accepted": 107,
+              "first_focal_purchase_BUILD_SETTLEMENT": 57,
+              "point_build_same_turn": 107,
+              "recipient_had_next_turn": 106,
+              "recipient_bought_next_turn": 76,
+              "recipient_first_purchase_was_point_build": 23,
+              "first_focal_purchase_BUILD_CITY": 50
+            },
+            "after_refusal": {
+              "sent": 26,
+              "payable": 15,
+              "accepted": 6,
+              "following_payable_first_refusal": 17,
+              "accepted_following_payable_first_refusal": 6,
+              "following_leader_premium_veto": 0,
+              "first_focal_purchase_BUILD_SETTLEMENT": 2,
+              "point_build_same_turn": 6,
+              "recipient_had_next_turn": 6,
+              "recipient_bought_next_turn": 5,
+              "recipient_first_purchase_was_point_build": 2,
+              "following_unpayable_first_refusal": 9,
+              "accepted_following_unpayable_first_refusal": 0,
+              "first_focal_purchase_BUILD_CITY": 4
+            }
+          },
+          "first_accepted_second_examples": {
+            "loss": {
+              "board": 941360014,
+              "seat": 3,
+              "field": "peer",
+              "turn": 57,
+              "trigger": "after_refusal",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    44
+                  ]
+                ],
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "goal": null,
+                "id": "priced-3-198",
+                "occasion": "refusal",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUILD_ROAD",
+                  6
+                ],
+                "recipient_had_turn": true,
+                "turn": 57,
+                "version": 199
+              },
+              "base_scores": [
+                7,
+                7,
+                6,
+                10
+              ],
+              "scores": [
+                10,
+                5,
+                3,
+                6
+              ]
+            }
+          }
+        },
+        "full_second": {
+          "totals": {
+            "wins": 14,
+            "capped_vp": 462,
+            "changed_public_trajectories": 43,
+            "changed_final_scores": 41
+          },
+          "offers": {
+            "first": {
+              "sent": 139,
+              "payable": 125,
+              "accepted": 87,
+              "first_focal_purchase_BUILD_SETTLEMENT": 45,
+              "point_build_same_turn": 87,
+              "recipient_had_next_turn": 86,
+              "recipient_bought_next_turn": 61,
+              "recipient_first_purchase_was_point_build": 19,
+              "first_focal_purchase_BUILD_CITY": 42
+            },
+            "after_abstention": {
+              "sent": 44,
+              "payable": 39,
+              "accepted": 28,
+              "first_focal_purchase_BUILD_CITY": 9,
+              "point_build_same_turn": 28,
+              "recipient_had_next_turn": 27,
+              "recipient_bought_next_turn": 18,
+              "recipient_first_purchase_was_point_build": 6,
+              "first_focal_purchase_BUILD_SETTLEMENT": 19
+            },
+            "after_refusal": {
+              "sent": 34,
+              "payable": 19,
+              "accepted": 10,
+              "following_payable_first_refusal": 23,
+              "accepted_following_payable_first_refusal": 10,
+              "following_leader_premium_veto": 0,
+              "first_focal_purchase_BUILD_SETTLEMENT": 5,
+              "point_build_same_turn": 10,
+              "recipient_had_next_turn": 10,
+              "recipient_bought_next_turn": 6,
+              "recipient_first_purchase_was_point_build": 3,
+              "first_focal_purchase_BUILD_CITY": 5,
+              "following_unpayable_first_refusal": 11,
+              "accepted_following_unpayable_first_refusal": 0
+            },
+            "after_acceptance": {
+              "sent": 1,
+              "payable": 1,
+              "accepted": 0
+            }
+          },
+          "first_accepted_second_examples": {
+            "loss": {
+              "board": 941360014,
+              "seat": 3,
+              "field": "peer",
+              "turn": 57,
+              "trigger": "after_refusal",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    44
+                  ]
+                ],
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "goal": null,
+                "id": "priced-3-198",
+                "occasion": "refusal",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUILD_ROAD",
+                  6
+                ],
+                "recipient_had_turn": true,
+                "turn": 57,
+                "version": 199
+              },
+              "base_scores": [
+                7,
+                7,
+                6,
+                10
+              ],
+              "scores": [
+                10,
+                5,
+                3,
+                6
+              ]
+            },
+            "gain": {
+              "board": 941360042,
+              "seat": 2,
+              "field": "peer",
+              "turn": 12,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    39
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-2-33",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": null,
+                "recipient_had_turn": true,
+                "turn": 12,
+                "version": 34
+              },
+              "base_scores": [
+                5,
+                4,
+                6,
+                10
+              ],
+              "scores": [
+                5,
+                5,
+                10,
+                8
+              ]
+            }
+          }
+        }
+      },
+      "effects": {
+        "after_abstention_vs_base": {
+          "gained": 3,
+          "lost": 3,
+          "win_pp": 0.0,
+          "win_95": [
+            -7.8125,
+            7.8125
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": 0.015625,
+          "capped_vp_95": [
+            -0.265625,
+            0.296875
+          ]
+        },
+        "after_refusal_vs_base": {
+          "gained": 0,
+          "lost": 6,
+          "win_pp": -9.375,
+          "win_95": [
+            -17.1875,
+            -3.125
+          ],
+          "exact_p": 0.03125,
+          "capped_vp_delta": -0.15625,
+          "capped_vp_95": [
+            -0.421875,
+            0.078125
+          ]
+        },
+        "full_second_vs_base": {
+          "gained": 2,
+          "lost": 7,
+          "win_pp": -7.8125,
+          "win_95": [
+            -17.1875,
+            1.5625
+          ],
+          "exact_p": 0.1796875,
+          "capped_vp_delta": -0.109375,
+          "capped_vp_95": [
+            -0.421875,
+            0.203125
+          ]
+        },
+        "after_abstention_vs_full_second": {
+          "gained": 6,
+          "lost": 1,
+          "win_pp": 7.8125,
+          "win_95": [
+            0.0,
+            15.625
+          ],
+          "exact_p": 0.125,
+          "capped_vp_delta": 0.125,
+          "capped_vp_95": [
+            -0.09375,
+            0.359375
+          ]
+        },
+        "after_refusal_vs_full_second": {
+          "gained": 1,
+          "lost": 2,
+          "win_pp": -1.5625,
+          "win_95": [
+            -7.8125,
+            3.125
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": -0.046875,
+          "capped_vp_95": [
+            -0.296875,
+            0.203125
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "boards": 64,
+      "arms": {
+        "base": {
+          "totals": {
+            "wins": 31,
+            "capped_vp": 545,
+            "changed_public_trajectories": 0,
+            "changed_final_scores": 0
+          },
+          "offers": {
+            "first": {
+              "sent": 215,
+              "payable": 198,
+              "accepted": 158,
+              "first_focal_purchase_BUILD_SETTLEMENT": 98,
+              "point_build_same_turn": 158,
+              "recipient_had_next_turn": 151,
+              "recipient_bought_next_turn": 105,
+              "recipient_first_purchase_was_point_build": 24,
+              "first_focal_purchase_BUILD_CITY": 60
+            }
+          },
+          "first_accepted_second_examples": {}
+        },
+        "after_abstention": {
+          "totals": {
+            "wins": 34,
+            "capped_vp": 551,
+            "changed_public_trajectories": 46,
+            "changed_final_scores": 37
+          },
+          "offers": {
+            "first": {
+              "sent": 183,
+              "payable": 173,
+              "accepted": 135,
+              "first_focal_purchase_BUILD_SETTLEMENT": 86,
+              "point_build_same_turn": 135,
+              "recipient_had_next_turn": 128,
+              "recipient_bought_next_turn": 90,
+              "recipient_first_purchase_was_point_build": 15,
+              "first_focal_purchase_BUILD_CITY": 49
+            },
+            "after_abstention": {
+              "sent": 70,
+              "payable": 67,
+              "accepted": 51,
+              "first_focal_purchase_BUILD_SETTLEMENT": 33,
+              "point_build_same_turn": 50,
+              "recipient_had_next_turn": 51,
+              "recipient_bought_next_turn": 30,
+              "recipient_first_purchase_was_point_build": 11,
+              "first_focal_purchase_BUILD_CITY": 17,
+              "first_focal_purchase_BUILD_ROAD": 1
+            }
+          },
+          "first_accepted_second_examples": {
+            "gain": {
+              "board": 941360007,
+              "seat": 1,
+              "field": "mixed",
+              "turn": 39,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    47
+                  ]
+                ],
+                "give": [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-1-122",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 39,
+                "version": 123
+              },
+              "base_scores": [
+                6,
+                9,
+                10,
+                8
+              ],
+              "scores": [
+                5,
+                10,
+                9,
+                8
+              ]
+            },
+            "loss": {
+              "board": 941360167,
+              "seat": 1,
+              "field": "mixed",
+              "turn": 43,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    45
+                  ]
+                ],
+                "give": [
+                  0,
+                  0,
+                  1,
+                  1,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-1-152",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 43,
+                "version": 153
+              },
+              "base_scores": [
+                8,
+                10,
+                6,
+                8
+              ],
+              "scores": [
+                10,
+                7,
+                5,
+                9
+              ]
+            }
+          }
+        },
+        "after_refusal": {
+          "totals": {
+            "wins": 30,
+            "capped_vp": 542,
+            "changed_public_trajectories": 21,
+            "changed_final_scores": 17
+          },
+          "offers": {
+            "first": {
+              "sent": 213,
+              "payable": 197,
+              "accepted": 159,
+              "first_focal_purchase_BUILD_SETTLEMENT": 100,
+              "point_build_same_turn": 159,
+              "recipient_had_next_turn": 151,
+              "recipient_bought_next_turn": 109,
+              "recipient_first_purchase_was_point_build": 24,
+              "first_focal_purchase_BUILD_CITY": 59
+            },
+            "after_refusal": {
+              "sent": 29,
+              "payable": 16,
+              "accepted": 7,
+              "following_payable_first_refusal": 17,
+              "accepted_following_payable_first_refusal": 5,
+              "following_leader_premium_veto": 0,
+              "following_unpayable_first_refusal": 12,
+              "accepted_following_unpayable_first_refusal": 2,
+              "first_focal_purchase_BUILD_SETTLEMENT": 4,
+              "point_build_same_turn": 7,
+              "recipient_had_next_turn": 7,
+              "recipient_bought_next_turn": 4,
+              "recipient_first_purchase_was_point_build": 1,
+              "first_focal_purchase_BUILD_CITY": 3
+            }
+          },
+          "first_accepted_second_examples": {
+            "loss": {
+              "board": 941360171,
+              "seat": 2,
+              "field": "mixed",
+              "turn": 8,
+              "trigger": "after_refusal",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_CITY",
+                    1
+                  ]
+                ],
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-2-25",
+                "occasion": "refusal",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "recipient": 3,
+                "recipient_first_purchase": [
+                  "BUILD_ROAD",
+                  34
+                ],
+                "recipient_had_turn": true,
+                "turn": 8,
+                "version": 26
+              },
+              "base_scores": [
+                7,
+                6,
+                11,
+                7
+              ],
+              "scores": [
+                10,
+                6,
+                6,
+                6
+              ]
+            }
+          }
+        },
+        "full_second": {
+          "totals": {
+            "wins": 32,
+            "capped_vp": 548,
+            "changed_public_trajectories": 51,
+            "changed_final_scores": 43
+          },
+          "offers": {
+            "first": {
+              "sent": 179,
+              "payable": 170,
+              "accepted": 139,
+              "first_focal_purchase_BUILD_SETTLEMENT": 89,
+              "point_build_same_turn": 139,
+              "recipient_had_next_turn": 131,
+              "recipient_bought_next_turn": 93,
+              "recipient_first_purchase_was_point_build": 17,
+              "first_focal_purchase_BUILD_CITY": 50
+            },
+            "after_abstention": {
+              "sent": 70,
+              "payable": 64,
+              "accepted": 49,
+              "first_focal_purchase_BUILD_SETTLEMENT": 32,
+              "point_build_same_turn": 48,
+              "recipient_had_next_turn": 48,
+              "recipient_bought_next_turn": 29,
+              "recipient_first_purchase_was_point_build": 12,
+              "first_focal_purchase_BUILD_CITY": 16,
+              "first_focal_purchase_BUILD_ROAD": 1
+            },
+            "after_acceptance": {
+              "sent": 2,
+              "payable": 2,
+              "accepted": 1,
+              "first_focal_purchase_BUILD_CITY": 1,
+              "point_build_same_turn": 1,
+              "recipient_had_next_turn": 1,
+              "recipient_bought_next_turn": 1,
+              "recipient_first_purchase_was_point_build": 1
+            },
+            "after_refusal": {
+              "sent": 23,
+              "payable": 20,
+              "accepted": 10,
+              "following_payable_first_refusal": 17,
+              "accepted_following_payable_first_refusal": 7,
+              "following_leader_premium_veto": 0,
+              "first_focal_purchase_BUILD_SETTLEMENT": 5,
+              "point_build_same_turn": 10,
+              "recipient_had_next_turn": 9,
+              "recipient_bought_next_turn": 6,
+              "recipient_first_purchase_was_point_build": 2,
+              "following_unpayable_first_refusal": 6,
+              "accepted_following_unpayable_first_refusal": 3,
+              "first_focal_purchase_BUILD_CITY": 5
+            }
+          },
+          "first_accepted_second_examples": {
+            "gain": {
+              "board": 941360007,
+              "seat": 1,
+              "field": "mixed",
+              "turn": 39,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_SETTLEMENT",
+                    47
+                  ]
+                ],
+                "give": [
+                  0,
+                  1,
+                  1,
+                  0,
+                  0
+                ],
+                "goal": null,
+                "id": "priced-1-122",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": [
+                  "BUY_DEVELOPMENT_CARD",
+                  null
+                ],
+                "recipient_had_turn": true,
+                "turn": 39,
+                "version": 123
+              },
+              "base_scores": [
+                6,
+                9,
+                10,
+                8
+              ],
+              "scores": [
+                5,
+                10,
+                9,
+                8
+              ]
+            },
+            "loss": {
+              "board": 941360027,
+              "seat": 2,
+              "field": "mixed",
+              "turn": 28,
+              "trigger": "after_abstention",
+              "offer": {
+                "accepted": true,
+                "focal_purchases": [
+                  [
+                    "BUILD_ROAD",
+                    0
+                  ]
+                ],
+                "give": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  1
+                ],
+                "goal": null,
+                "id": "priced-2-96",
+                "occasion": "changed_position",
+                "payable": true,
+                "premium_veto": false,
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "recipient": 0,
+                "recipient_first_purchase": null,
+                "recipient_had_turn": true,
+                "turn": 28,
+                "version": 97
+              },
+              "base_scores": [
+                5,
+                8,
+                10,
+                6
+              ],
+              "scores": [
+                5,
+                10,
+                9,
+                5
+              ]
+            }
+          }
+        }
+      },
+      "effects": {
+        "after_abstention_vs_base": {
+          "gained": 7,
+          "lost": 4,
+          "win_pp": 4.6875,
+          "win_95": [
+            -4.6875,
+            15.625
+          ],
+          "exact_p": 0.548828125,
+          "capped_vp_delta": 0.09375,
+          "capped_vp_95": [
+            -0.15625,
+            0.359375
+          ]
+        },
+        "after_refusal_vs_base": {
+          "gained": 1,
+          "lost": 2,
+          "win_pp": -1.5625,
+          "win_95": [
+            -7.8125,
+            3.125
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": -0.046875,
+          "capped_vp_95": [
+            -0.25,
+            0.125
+          ]
+        },
+        "full_second_vs_base": {
+          "gained": 6,
+          "lost": 5,
+          "win_pp": 1.5625,
+          "win_95": [
+            -7.8125,
+            12.5
+          ],
+          "exact_p": 1.0,
+          "capped_vp_delta": 0.046875,
+          "capped_vp_95": [
+            -0.234375,
+            0.328125
+          ]
+        },
+        "after_abstention_vs_full_second": {
+          "gained": 2,
+          "lost": 0,
+          "win_pp": 3.125,
+          "win_95": [
+            0.0,
+            7.8125
+          ],
+          "exact_p": 0.5,
+          "capped_vp_delta": 0.046875,
+          "capped_vp_95": [
+            -0.09375,
+            0.171875
+          ]
+        },
+        "after_refusal_vs_full_second": {
+          "gained": 4,
+          "lost": 6,
+          "win_pp": -3.125,
+          "win_95": [
+            -12.5,
+            6.25
+          ],
+          "exact_p": 0.75390625,
+          "capped_vp_delta": -0.09375,
+          "capped_vp_95": [
+            -0.375,
+            0.15625
+          ]
+        }
+      }
+    }
+  }
+}
