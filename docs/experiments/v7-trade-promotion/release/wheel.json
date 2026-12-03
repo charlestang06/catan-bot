@@ -1,0 +1,152 @@
+{
+  "robot": {
+    "ordinary_position": "s2-league5-game1:ordinary:25",
+    "replies": {
+      "ordinary": [
+        -1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "rotated": [
+        -1,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "closed": [
+        0
+      ],
+      "winning": [
+        4
+      ],
+      "nonwinning": [
+        -1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "winning_move": "MARITIME_TRADE",
+    "trade_identity": "protected-pricing+conditional-logit-road-dev-v1"
+  },
+  "normal": {
+    "candidate_identity": "public-planner-v7+protected-pricing+conditional-logit-road-dev-v1",
+    "finished_games": 1,
+    "resolved_games": 1,
+    "focal_offers": 12,
+    "focal_offers_accepted": 6,
+    "wins": 0
+  },
+  "no_focal_offers": {
+    "candidate_identity": "public-planner-v7",
+    "finished_games": 1,
+    "resolved_games": 1,
+    "wins": 0
+  },
+  "smoke": {
+    "winner": "learned",
+    "panel": "smoke",
+    "trade_identity": "protected-pricing+conditional-logit-road-dev-v1",
+    "checks": [
+      {
+        "board": 199200900,
+        "seat": 0,
+        "policy": "learned",
+        "trace": "7d839e8119f867af88c9d000745ac7b00902122aea03a89b0e41991ea844baf7",
+        "winner": 3,
+        "proposal_windows": 11,
+        "accepted": 3
+      },
+      {
+        "board": 199200900,
+        "seat": 0,
+        "policy": "default",
+        "trace": "fc0eaf4670f0927f5c19c6f75038993a1a857e385c8e4ebcdb94451f4d986688",
+        "winner": 2,
+        "proposal_windows": 17,
+        "accepted": 1
+      },
+      {
+        "board": 199200900,
+        "seat": 1,
+        "policy": "learned",
+        "trace": "4bf4fb44b966caa03d675f109fcbc7f99154d74733ea4cdca7d48e3b800d4d4d",
+        "winner": 3,
+        "proposal_windows": 8,
+        "accepted": 4
+      },
+      {
+        "board": 199200900,
+        "seat": 1,
+        "policy": "default",
+        "trace": "09e4ef78c01521e73166a530d172f622eb7632624286164f7d0fe0056c186af4",
+        "winner": 3,
+        "proposal_windows": 13,
+        "accepted": 2
+      },
+      {
+        "board": 199200900,
+        "seat": 2,
+        "policy": "learned",
+        "trace": "ccfae723c53211d8625e94c585baf7b40f569d33e085077e74f72774888e2c7e",
+        "winner": 3,
+        "proposal_windows": 21,
+        "accepted": 9
+      },
+      {
+        "board": 199200900,
+        "seat": 2,
+        "policy": "default",
+        "trace": "1339499181ae1514b1da0cf1abb29ba2fda87060b2cdcaae6b1d588c0dce3faf",
+        "winner": 3,
+        "proposal_windows": 20,
+        "accepted": 1
+      },
+      {
+        "board": 199200900,
+        "seat": 3,
+        "policy": "learned",
+        "trace": "4861428b52dcd0e83207f12bb86ddd0eb790b72f8f46e89ce7dafb8500783ed9",
+        "winner": 1,
+        "proposal_windows": 21,
+        "accepted": 5
+      },
+      {
+        "board": 199200900,
+        "seat": 3,
+        "policy": "default",
+        "trace": "e01d312efc966ff46c0f59cf15ce6e5ca5e6f9fc67a72b53661ec50145a5e027",
+        "winner": 0,
+        "proposal_windows": 16,
+        "accepted": 1
+      }
+    ]
+  },
+  "matching_python_files": 120,
+  "wheel_sha256": "7d812dc9718ba858e145e3b7ebf53c871a4c03c241f0895bf4a0ac0e2250c79e"
+}

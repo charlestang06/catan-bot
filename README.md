@@ -39,9 +39,10 @@ Use `PlannerPolicy(destination_planning=False)` to play the previous v6.
 `PlannerPolicy(draft_opening=False)` selects v4.
 [Matched results and release verification](docs/experiments/funding-default/README.md)
 
-The planner can offer one or two cards for a resource that funds a city or
-settlement. It withholds the offer when it can already win that turn.
-[Planner trading and matched results](docs/trades.md#priced-planner-offers)
+The v7 planner can offer one or two cards for a resource that completes a city,
+settlement, road, or development-card purchase. Its learned scorer chooses
+additional offers when the protected city and settlement scorer passes.
+It keeps its cards when it has a proven win this turn. [Matched trade experiment](docs/experiments/v7-trade-promotion/RESULT.md) · [Planner trading](docs/trades.md#priced-planner-offers)
 
 The `train` CLI is available experimental PPO infrastructure; sustained PPO is
 deferred in the research roadmap. It uses a small graph encoder and GRU with

@@ -67,3 +67,12 @@ done
 ```
 
 The adapter check sends archived human and finish-protection requests through a fresh JSettlers Python stdio process. It checks the outgoing price, seat rotation, offer-closed turns, the original protected price and the winning action. The project suite can be repeated with `.venv/bin/python -m pytest -q`. [Primary clean-export check](release/primary-clean-export.json)
+
+To verify a wheel against the checked-out release source, run the following from the repository root. The checker executes the installed code from a temporary directory, compares every packaged Python source file with this checkout, and exercises normal and trade-disabled CLI games.
+
+```sh
+uv build --offline --wheel --out-dir "$run/wheel"
+.venv/bin/python "$study/release/wheel.py" "$run/wheel/colonist_rl-0.1.0-py3-none-any.whl" learned --output "$run/release-recheck/wheel.json"
+```
+
+The two source-only audits recorded their exact commands, output hashes and tested revisions. [Primary clean export](release/primary-clean-export.json) · [Recipient and adoption clean export](release/final-clean-export.json)

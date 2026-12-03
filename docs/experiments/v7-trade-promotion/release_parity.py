@@ -1,4 +1,4 @@
-"""Replay frozen full-game results with the prospective deployed default constructor."""
+"""Replay frozen full-game results with the deployed default constructor."""
 
 import argparse
 import gzip
@@ -16,9 +16,6 @@ from colonist_rl.planner.learned_trade import LearnedTradePlanner
 
 
 def protected():
-    # Earlier packaged versions expose learnt pricing as a boolean.
-    if "trade_pricing" in inspect.signature(PlannerPolicy).parameters:
-        return PlannerPolicy(trade_pricing="protected")
     return PlannerPolicy(learned_trades=False)
 
 
@@ -56,7 +53,7 @@ def compare(saved, result, label):
 
 
 def terminal_checks(winner, panel):
-    subgroup = HERE / "partner-evaluation" if winner == "partner" else HERE / "games"
+    subgroup = HERE / "games"
     book = json.loads((subgroup / "boards.json").read_bytes())["boards"]
     rows = read_rows(subgroup / panel / "cases.jsonl.gz")
     keys = sorted(rows)
@@ -82,18 +79,9 @@ def terminal_checks(winner, panel):
 
 
 def check_adoption(winner):
-    if winner == "partner":
-        # These cases are stored by the shared native runner and contain its
-        # full public offer records, including prices and destination plans.
-        sub = HERE / "partner-evaluation"
-        book = json.loads((sub / "boards.json").read_bytes())["boards"]
-        rows = read_rows(sub / "adoption/cases.jsonl.gz")
-    else:
-        sub = HERE / "adoption"
-        book = {
-            str(r["board"]): r for r in json.loads((sub / "boards.json").read_bytes())["boards"]
-        }
-        rows = read_rows(sub / "cases.jsonl.gz")
+    sub = HERE / "adoption"
+    book = {str(r["board"]): r for r in json.loads((sub / "boards.json").read_bytes())["boards"]}
+    rows = read_rows(sub / "cases.jsonl.gz")
     keys = sorted(rows)
     results = []
     for board, seat in (keys[0], keys[5], keys[-1]):
@@ -126,7 +114,7 @@ def check_adoption(winner):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("winner", choices=["learned", "candidate", "partner"])
+    parser.add_argument("winner", choices=["learned"])
     parser.add_argument("panel", choices=["smoke", "pilot", "confirmation", "adoption"])
     parser.add_argument(
         "--source",
@@ -138,6 +126,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     assert Path(inspect.getfile(PlannerPolicy)).resolve().is_relative_to(args.source.resolve())
     assert PlannerPolicy().identity == "public-planner-v7"
+    assert PlannerPolicy().trade_identity == LearnedTradePlanner().trade_identity
     assert protected().trade_identity == "protected-pricing-v1"
     assert LearnedTradePlanner().trade_identity == "protected-pricing+conditional-logit-road-dev-v1"
     rec = (

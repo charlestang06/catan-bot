@@ -29,6 +29,8 @@ The raw public hand/recipe share explained most of the gain. A secondary compari
 
 On validation board 199205048 at turn 34, seat one wanted to give a brick for a wheat. The original scorer chose seat two, whose cloned native policy declined. The model assigned seat two a 1.3% chance of accepting and seat four a 96.1% chance. Seat four accepted the exact same price in its independent native response. The separate full-game comparison follows these interventions through ordinary play and the eventual winner. [Public observation and all alternatives](validation.jsonl.gz)
 
+The independent full-game test retained learned pricing with its original recipient choice. [Decision, matched wins and changed offers](../partner-evaluation/README.md)
+
 ## Reproduce
 
 Set the native runtime as in the [v7 game runner](../games/README.md). Run from the repository root. The fitter refuses a changed coefficient file, and the scorer reads validation only after training has produced the coefficient artifact.
