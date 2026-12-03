@@ -1,0 +1,41 @@
+{
+  "dataset_revision": "a3a159dbcb702f2ed47daba0136ce35ff3e7fbb8",
+  "engine_commit": "fdea7029cb8484dfb882a385138083b215d8ecaa",
+  "ladder": {
+    "games": 100,
+    "legal_actions_replayed": 23193,
+    "hexn_wins": 67,
+    "board_finishes": 71,
+    "awarded_after_final_action": 29,
+    "games_with_masked_cards": 84
+  },
+  "agent_board_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "agent_cells": {
+    "fig3-none-vs-catanrl": {
+      "attempted_games": 16,
+      "verified_games": 16,
+      "actions_in_verified_games": 4429,
+      "failures": []
+    },
+    "fig3-setup-vs-catanrl": {
+      "attempted_games": 16,
+      "verified_games": 15,
+      "actions_in_verified_games": 4282,
+      "failures": [
+        {
+          "index": 8,
+          "error": "step 45: Action(type=<ActionType.MOVE_ROBBER: 9>, a=13, b=0) is not legal for seat 2 in ROBBER"
+        }
+      ]
+    }
+  }
+}

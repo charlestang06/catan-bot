@@ -1,0 +1,101 @@
+{
+  "pins": {
+    "HexN": "b1562f607c88478685705e4bf0eb48eded8d5d57",
+    "HexSet": "fdea7029cb8484dfb882a385138083b215d8ecaa"
+  },
+  "python": "3.13.2",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "machine": "arm64",
+  "device": "cpu",
+  "seed": 20261203,
+  "contract": {
+    "width": 64,
+    "rounds": 3,
+    "heads": "linear",
+    "discard": "mlp",
+    "norm": true,
+    "messages": "pooled",
+    "attention": false,
+    "others": true,
+    "global_seat": false,
+    "points": false,
+    "double_turn": "parts",
+    "contract": "9d",
+    "setup_rounds": 0,
+    "setup_attend": 0,
+    "setup_value": false,
+    "setup_value_rounds": 0,
+    "setup_value_attend": 0
+  },
+  "rules": {
+    "winning_points": 15,
+    "discard_limit": 9,
+    "friendly_robber": true,
+    "balanced_dice": true
+  },
+  "ppo": {
+    "iterations": 2,
+    "games_per_iteration": 8,
+    "minibatch": 256,
+    "micro_batch": 64,
+    "collect_workers": 1,
+    "lanes": 8,
+    "epochs": 4,
+    "learning_rate": 0.0006,
+    "lam": 0.9,
+    "lr_schedule": "constant",
+    "clip": 0.2,
+    "kl_break": 0.02,
+    "entropy": 0.01,
+    "value_coefficient": 0.5,
+    "max_offers": 0,
+    "learner_no_trade": true
+  },
+  "state_tensor_elements": 267008,
+  "board": "spiral",
+  "domestic_trades": 0,
+  "totals": {
+    "games": 16,
+    "turn_limit": 11,
+    "action_limit": 0,
+    "positions": 11647,
+    "wins_by_seat": [
+      2,
+      3
+    ]
+  },
+  "iterations": [
+    {
+      "games": 8,
+      "wins_by_seat": [
+        0,
+        2
+      ],
+      "turn_limit": 6,
+      "action_limit": 0,
+      "game_records_sha256": "550e409583888ffd623f2043e617a0c5f4cbeee93050006b3e3319217c6a30c4",
+      "iteration": 0,
+      "positions": 5881,
+      "decisions": 5123,
+      "epochs_taken": 4,
+      "batch_fingerprint": "bdce469d7dcfeba0"
+    },
+    {
+      "games": 8,
+      "wins_by_seat": [
+        2,
+        1
+      ],
+      "turn_limit": 5,
+      "action_limit": 0,
+      "game_records_sha256": "4eabbe466776289ff5fa226bc4956d2874ed6d56967ff01d5dc594be3c5a65fb",
+      "iteration": 1,
+      "positions": 5766,
+      "decisions": 4979,
+      "epochs_taken": 4,
+      "batch_fingerprint": "c78a9ed6ca657010"
+    }
+  ],
+  "weights_sha256": "e18602dcb80a34f906da0125a861f7e69412d36ef18638591b7ff6bddfa31539"
+}
