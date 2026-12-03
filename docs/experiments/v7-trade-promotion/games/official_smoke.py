@@ -15,13 +15,14 @@ from colonist_rl.simulator import corrected_game
 from colonist_rl.training import _MatchDriver
 
 
-def ordinary_dispatch(row, arm):
+def ordinary_dispatch(row, arm, *, rivals=PlannerPolicy):
     board, seat, chance = row["board"], row["seat"], row["chance"]
     env = corrected_game(cache_observations=True)
     env.reset(board)
     driver = _MatchDriver(env, seat, board, (), opponent_lineup=("heuristic",)*3)
-    assert row["clockwise"] == ["v7"] * 3
-    driver.policies = {p:PlannerPolicy() for p in range(4) if p != seat}
+    if "clockwise" in row:
+        assert row["clockwise"] == ["v7"] * 3
+    driver.policies = {p:rivals() for p in range(4) if p != seat}
     focal = native(arm)
     deck = env.game.state.development_listdeck
     deck.sort()

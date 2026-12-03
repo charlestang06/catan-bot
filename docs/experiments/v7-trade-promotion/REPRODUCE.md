@@ -40,6 +40,7 @@ If a policy qualifies on the primary confirmation, all three rivals use it on th
 .venv/bin/python "$study/adoption/run.py" run POLICY --workers 8
 .venv/bin/python "$study/adoption/run.py" publish POLICY
 .venv/bin/python "$study/adoption/run.py" verify POLICY
+.venv/bin/python "$study/adoption/independent.py"
 ```
 
 ## Recipient selection

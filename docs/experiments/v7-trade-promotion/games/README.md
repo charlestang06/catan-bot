@@ -41,3 +41,14 @@ Each run retains all 16 setup decisions, the two target/remaining-route pairs im
 A supplemental timing pass selected one rotating seat from each of the 16 development boards, balanced within both pools. At each of its 274 proposal windows the three price methods ran on the very same public view and warmed v7 memory. Each method ran once to warm its calculations, then three times in rotating order. The median of those three times entered the distribution. All 16 traces and winners still matched the uninstrumented candidate game. The run shared the eight-core machine with the primary gameplay workers and concurrent development work.
 
 Across all 274 windows, median / p95 milliseconds were 0.17 / 3.84 for protected pricing, 0.45 / 4.01 for learned pricing, and 0.58 / 4.86 for the candidate. On the 91 windows with a guarded learned fallback the corresponding figures were 0.16 / 0.47, 0.55 / 2.13 and 0.87 / 2.54. These measurements use warm inputs and are supplemental to actual proposal wall times in the prospective complete games. Reproduce with `.venv/bin/python "$study/games/common_latency.py"` after collecting development cases. Elapsed time depends on host load. [Timing script](common_latency.py) · [Per-window measurements](development/common-latency.json)
+
+## Terminal archives
+
+| Panel | Boards | Games per policy | Complete policy games | SHA-256 prefix |
+| --- | ---: | ---: | ---: | --- |
+| [Smoke cases](smoke/cases.jsonl.gz) | 1 | 4 | 12 | `c353d9b8e352f9c9` |
+| [Development cases](development/cases.jsonl.gz) | 16 | 64 | 192 | `f3eaeae6466eab9c` |
+| [Pilot cases](pilot/cases.jsonl.gz) | 16 | 64 | 192 | `d046078b6a478657` |
+| [Confirmation cases](confirmation/cases.jsonl.gz) | 384 | 1,536 | 4,608 | `047fd5a0247d2c00` |
+
+The published case archives cover 5,004 terminal policy games. The sole primary confirmation endpoint uses the 384-board block. [Independent whole-board verification](../analysis/confirmation-verification.json)
