@@ -7,3 +7,9 @@ For the four-player transfer, use public-planner-v8 as the focal player in both 
 The four-player runs used the v8 planner and simulator from public revision `524225b9562ed455abbfb55212f58900e4c7f3d9`. The local study checkout `1b6089fc1e83c3ed440fefee145a60e9a025bbeb` had identical source, tools and dependency pins. Catanatron was pinned to `ecf931181b9a65bb4116a2153fb78c16f1438e00` and corrected road topology was enabled. [Baseline planner](../../../src/colonist_rl/planner) · [Engine pin](../../../pyproject.toml)
 
 Report terminal wins per arm, wins gained and lost on matched assignments, changed placements, and a paired interval resampling whole boards. The eight boards and two planning worlds make this a pilot. A positive pilot would call for independent boards, other opponent lineups and a larger search budget before adoption.
+
+## Direct comparison against v8
+
+Freeze the two trained opening policies at the tensor hashes recorded in the SSL/RL pilot. Use eight fresh boards (426133000–426133007), all four focal seats per board, and three stock v8 opponents. In four separate games on each board and seat, the focal player uses stock v8, searched v8, the learned opener trained without SSL, or the learned opener trained with SSL. Only its two settlement choices vary. Stock v8 selects every road and plays every seat after setup. Domestic offers are disabled in every arm. Use seed 20261203 and the same dice, development deck and steal randomness for a given board and seat in both runners. Search uses two independent planning worlds and compares v8's site with one alternative.
+
+Verify that the two independent runners reproduce the same stock openings and winners on all 32 assignments before comparing the challengers. Record each paired change and calculate 95% intervals by resampling whole boards. [Learned-policy runner](../../../tools/seat_graph_match.py) · [Opening-search runner](../../../tools/hexn_openings.py)

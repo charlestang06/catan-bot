@@ -43,6 +43,8 @@ Search changed 21 of 64 focal settlement placements. Each decision compared v8's
 
 We trained a new four-seat graph policy to choose starting settlements using only the acting seat's view. It scores each legal location, predicts who will win, and can learn an auxiliary task of predicting the actor's resources after setup. Two models with identical starting weights each trained on four self-play games after six pretraining games. On two fresh boards rotated through all four seats against three stock v8 opponents, the SSL model won **0/8**, the same model trained without SSL won **0/8**, and the stock v8 focal player won **1/8**. V8 controlled roads and all subsequent turns. Neither learned opening improved on v8 in this pilot. [Architecture and larger comparison plan](ARCHITECTURE.md) · [Held-out results and checkpoint hashes](seat-graph-pilot.json)
 
+Freezing those same checkpoints and playing eight additional boards against three stock v8 rivals gave **9/32** focal wins for stock and **0/32** for each learned opener. Each learned opener lost nine stock wins and gained zero. The paired difference was **−28.13 percentage points**, with a whole-board bootstrap 95% interval from **−43.75 to −12.50**. These checkpoints are weaker than stock v8 at choosing starting settlements in this matchup. [Direct v8 comparison](v8-match.json)
+
 ## Run from the project root
 
 The archive recount requires the `zstd` executable. Training requires the project Python environment and a C++17 compiler. Downloaded data and generated checkpoints live under `runs/hexn-reproduction/`. [Pinned environment](../../../uv.lock)
@@ -61,6 +63,11 @@ PYTHONHASHSEED=0 PYTHONPATH=src .venv/bin/python -m tools.hexn_openings \
   --output "$out/four-player.json"
 PYTHONHASHSEED=0 PYTHONPATH=src .venv/bin/python -m tools.seat_graph_study \
   --checkpoint-dir "$out/seat-graph-pilot" --output "$out/seat-graph-pilot.json"
+PYTHONHASHSEED=0 PYTHONPATH=src .venv/bin/python -m tools.seat_graph_match \
+  --base 426133000 --boards 8 --workers 4 --output "$out/v8-match.json"
+PYTHONHASHSEED=0 PYTHONPATH=src .venv/bin/python -m tools.hexn_openings \
+  --table v8 --first-board 426133000 --boards 8 --worlds 2 --candidates 2 --workers 4 \
+  --output "$out/search-v8-match.json"
 ```
 
 Omitting `--fetch` reuses downloaded inputs offline. For full-game two-player search, pass `--search full` and choose a new journal. Each journal stores every played action and the outcomes for the candidate moves across sampled worlds. The compact report records each seat's score and whether it reached the victory target.

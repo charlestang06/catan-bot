@@ -1,0 +1,716 @@
+{
+  "policy": "public-planner-v8",
+  "protocol": "Three stock v8 opponents. Only the focal seat's two opening settlements vary. Stock v8 chooses all roads and later moves. Domestic offers disabled. Board, focal seat and chance streams matched across arms.",
+  "board_seeds": [
+    426133000,
+    426133001,
+    426133002,
+    426133003,
+    426133004,
+    426133005,
+    426133006,
+    426133007
+  ],
+  "chance_seed": 20261203,
+  "runtime": {
+    "python": "3.13.2",
+    "torch": "2.15.0",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "corrected_road_topology": true
+  },
+  "checkpoints": {
+    "ssl_off": {
+      "model_weights_sha256": "8aa6a45c6d8d3292b97d692a9a9b4617d13cd963d41f68197dfa88cb679893a1",
+      "file_sha256": "099b3a7ae2800de5a3fb610302ff5be7d75ca04742dfcb694fba5e2cd2f702eb"
+    },
+    "ssl_on": {
+      "model_weights_sha256": "2a9386aaebb1efee2f5f71060b21605448008a263c7ca939ec5ae667d29b0b45",
+      "file_sha256": "d939f020423545306bb39e816200abc18ed095eb2f340bc3c9818bae91411c96"
+    }
+  },
+  "summary": {
+    "games_per_arm": 32,
+    "wins": {
+      "stock": 9,
+      "ssl_off": 0,
+      "ssl_on": 0
+    },
+    "comparisons": {
+      "ssl_on_minus_ssl_off": {
+        "gained_wins": 0,
+        "lost_wins": 0,
+        "net_wins_by_board": {
+          "426133000": 0,
+          "426133001": 0,
+          "426133002": 0,
+          "426133003": 0,
+          "426133004": 0,
+          "426133005": 0,
+          "426133006": 0,
+          "426133007": 0
+        },
+        "paired_difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "ssl_on_minus_stock": {
+        "gained_wins": 0,
+        "lost_wins": 9,
+        "net_wins_by_board": {
+          "426133000": 0,
+          "426133001": -3,
+          "426133002": -1,
+          "426133003": -1,
+          "426133004": -2,
+          "426133005": -1,
+          "426133006": 0,
+          "426133007": -1
+        },
+        "paired_difference_pp": -28.125,
+        "board_bootstrap_95_pp": [
+          -43.75,
+          -12.5
+        ]
+      },
+      "ssl_off_minus_stock": {
+        "gained_wins": 0,
+        "lost_wins": 9,
+        "net_wins_by_board": {
+          "426133000": 0,
+          "426133001": -3,
+          "426133002": -1,
+          "426133003": -1,
+          "426133004": -2,
+          "426133005": -1,
+          "426133006": 0,
+          "426133007": -1
+        },
+        "paired_difference_pp": -28.125,
+        "board_bootstrap_95_pp": [
+          -43.75,
+          -12.5
+        ]
+      }
+    }
+  },
+  "assignments": [
+    {
+      "board": 426133000,
+      "focal": 0,
+      "stock_winner": 3,
+      "stock_sites": [
+        15,
+        11
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        13,
+        37
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        45,
+        13
+      ]
+    },
+    {
+      "board": 426133000,
+      "focal": 1,
+      "stock_winner": 2,
+      "stock_sites": [
+        18,
+        3
+      ],
+      "ssl_off_winner": 3,
+      "ssl_off_sites": [
+        13,
+        37
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        45,
+        13
+      ]
+    },
+    {
+      "board": 426133000,
+      "focal": 2,
+      "stock_winner": 0,
+      "stock_sites": [
+        6,
+        5
+      ],
+      "ssl_off_winner": 0,
+      "ssl_off_sites": [
+        13,
+        8
+      ],
+      "ssl_on_winner": 3,
+      "ssl_on_sites": [
+        45,
+        13
+      ]
+    },
+    {
+      "board": 426133000,
+      "focal": 3,
+      "stock_winner": 2,
+      "stock_sites": [
+        20,
+        9
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        13,
+        8
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        45,
+        13
+      ]
+    },
+    {
+      "board": 426133001,
+      "focal": 0,
+      "stock_winner": 0,
+      "stock_sites": [
+        18,
+        19
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        21,
+        14
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        44,
+        14
+      ]
+    },
+    {
+      "board": 426133001,
+      "focal": 1,
+      "stock_winner": 0,
+      "stock_sites": [
+        8,
+        13
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        21,
+        14
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        44,
+        14
+      ]
+    },
+    {
+      "board": 426133001,
+      "focal": 2,
+      "stock_winner": 2,
+      "stock_sites": [
+        0,
+        23
+      ],
+      "ssl_off_winner": 3,
+      "ssl_off_sites": [
+        21,
+        14
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        44,
+        14
+      ]
+    },
+    {
+      "board": 426133001,
+      "focal": 3,
+      "stock_winner": 3,
+      "stock_sites": [
+        29,
+        4
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        21,
+        14
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        44,
+        10
+      ]
+    },
+    {
+      "board": 426133002,
+      "focal": 0,
+      "stock_winner": 3,
+      "stock_sites": [
+        18,
+        12
+      ],
+      "ssl_off_winner": 3,
+      "ssl_off_sites": [
+        13,
+        11
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        39,
+        11
+      ]
+    },
+    {
+      "board": 426133002,
+      "focal": 1,
+      "stock_winner": 0,
+      "stock_sites": [
+        8,
+        49
+      ],
+      "ssl_off_winner": 0,
+      "ssl_off_sites": [
+        13,
+        11
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        39,
+        11
+      ]
+    },
+    {
+      "board": 426133002,
+      "focal": 2,
+      "stock_winner": 0,
+      "stock_sites": [
+        20,
+        23
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        13,
+        11
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        39,
+        11
+      ]
+    },
+    {
+      "board": 426133002,
+      "focal": 3,
+      "stock_winner": 3,
+      "stock_sites": [
+        21,
+        4
+      ],
+      "ssl_off_winner": 0,
+      "ssl_off_sites": [
+        13,
+        11
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        39,
+        11
+      ]
+    },
+    {
+      "board": 426133003,
+      "focal": 0,
+      "stock_winner": 2,
+      "stock_sites": [
+        21,
+        18
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        6,
+        4
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        39,
+        6
+      ]
+    },
+    {
+      "board": 426133003,
+      "focal": 1,
+      "stock_winner": 2,
+      "stock_sites": [
+        10,
+        0
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        6,
+        4
+      ],
+      "ssl_on_winner": 3,
+      "ssl_on_sites": [
+        39,
+        6
+      ]
+    },
+    {
+      "board": 426133003,
+      "focal": 2,
+      "stock_winner": 2,
+      "stock_sites": [
+        22,
+        8
+      ],
+      "ssl_off_winner": 0,
+      "ssl_off_sites": [
+        6,
+        4
+      ],
+      "ssl_on_winner": 3,
+      "ssl_on_sites": [
+        39,
+        6
+      ]
+    },
+    {
+      "board": 426133003,
+      "focal": 3,
+      "stock_winner": 2,
+      "stock_sites": [
+        4,
+        12
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        6,
+        13
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        39,
+        6
+      ]
+    },
+    {
+      "board": 426133004,
+      "focal": 0,
+      "stock_winner": 0,
+      "stock_sites": [
+        8,
+        18
+      ],
+      "ssl_off_winner": 3,
+      "ssl_off_sites": [
+        11,
+        34
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        38,
+        34
+      ]
+    },
+    {
+      "board": 426133004,
+      "focal": 1,
+      "stock_winner": 2,
+      "stock_sites": [
+        5,
+        3
+      ],
+      "ssl_off_winner": 0,
+      "ssl_off_sites": [
+        11,
+        34
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        38,
+        34
+      ]
+    },
+    {
+      "board": 426133004,
+      "focal": 2,
+      "stock_winner": 0,
+      "stock_sites": [
+        21,
+        10
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        11,
+        34
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        38,
+        1
+      ]
+    },
+    {
+      "board": 426133004,
+      "focal": 3,
+      "stock_winner": 3,
+      "stock_sites": [
+        1,
+        22
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        11,
+        1
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        39,
+        37
+      ]
+    },
+    {
+      "board": 426133005,
+      "focal": 0,
+      "stock_winner": 2,
+      "stock_sites": [
+        8,
+        29
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        0,
+        6
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        32,
+        6
+      ]
+    },
+    {
+      "board": 426133005,
+      "focal": 1,
+      "stock_winner": 1,
+      "stock_sites": [
+        18,
+        22
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        0,
+        6
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        32,
+        6
+      ]
+    },
+    {
+      "board": 426133005,
+      "focal": 2,
+      "stock_winner": 0,
+      "stock_sites": [
+        15,
+        21
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        0,
+        6
+      ],
+      "ssl_on_winner": 3,
+      "ssl_on_sites": [
+        32,
+        6
+      ]
+    },
+    {
+      "board": 426133005,
+      "focal": 3,
+      "stock_winner": 2,
+      "stock_sites": [
+        12,
+        5
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        0,
+        6
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        32,
+        6
+      ]
+    },
+    {
+      "board": 426133006,
+      "focal": 0,
+      "stock_winner": 3,
+      "stock_sites": [
+        4,
+        18
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        7,
+        14
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        44,
+        8
+      ]
+    },
+    {
+      "board": 426133006,
+      "focal": 1,
+      "stock_winner": 0,
+      "stock_sites": [
+        21,
+        23
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        7,
+        14
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        44,
+        8
+      ]
+    },
+    {
+      "board": 426133006,
+      "focal": 2,
+      "stock_winner": 3,
+      "stock_sites": [
+        1,
+        49
+      ],
+      "ssl_off_winner": 0,
+      "ssl_off_sites": [
+        7,
+        23
+      ],
+      "ssl_on_winner": 3,
+      "ssl_on_sites": [
+        44,
+        8
+      ]
+    },
+    {
+      "board": 426133006,
+      "focal": 3,
+      "stock_winner": 0,
+      "stock_sites": [
+        20,
+        10
+      ],
+      "ssl_off_winner": 0,
+      "ssl_off_sites": [
+        7,
+        23
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        44,
+        8
+      ]
+    },
+    {
+      "board": 426133007,
+      "focal": 0,
+      "stock_winner": 1,
+      "stock_sites": [
+        4,
+        10
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        9,
+        0
+      ],
+      "ssl_on_winner": 2,
+      "ssl_on_sites": [
+        39,
+        16
+      ]
+    },
+    {
+      "board": 426133007,
+      "focal": 1,
+      "stock_winner": 3,
+      "stock_sites": [
+        22,
+        18
+      ],
+      "ssl_off_winner": 2,
+      "ssl_off_sites": [
+        9,
+        0
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        39,
+        16
+      ]
+    },
+    {
+      "board": 426133007,
+      "focal": 2,
+      "stock_winner": 1,
+      "stock_sites": [
+        19,
+        32
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        9,
+        0
+      ],
+      "ssl_on_winner": 0,
+      "ssl_on_sites": [
+        39,
+        16
+      ]
+    },
+    {
+      "board": 426133007,
+      "focal": 3,
+      "stock_winner": 3,
+      "stock_sites": [
+        13,
+        7
+      ],
+      "ssl_off_winner": 1,
+      "ssl_off_sites": [
+        9,
+        0
+      ],
+      "ssl_on_winner": 1,
+      "ssl_on_sites": [
+        39,
+        16
+      ]
+    }
+  ]
+}
