@@ -1,0 +1,113 @@
+{
+  "boards": 96,
+  "boards_with_roots": 96,
+  "roots": 152,
+  "covered_opportunities": 512,
+  "root_pairs": 608,
+  "total_terminal_continuations": 1216,
+  "common_roll_checks": 22762,
+  "refused_pairs": 300,
+  "refused_different_winner": 2,
+  "strata": {
+    "agree": {
+      "roots": 95,
+      "opportunities": 425
+    },
+    "disagree": {
+      "roots": 57,
+      "opportunities": 87
+    }
+  },
+  "six_fold_out_of_board": {
+    "weighted_rmse": [
+      0.16890751554968872,
+      0.14199721714912725
+    ],
+    "constant_rmse": [
+      0.1690944783771613,
+      0.1408276920994743
+    ],
+    "all": {
+      "roots": 152,
+      "weighted_opportunities": 512,
+      "mean_observed": [
+        -0.00048828125,
+        -0.01806640625
+      ],
+      "mean_predicted": [
+        -0.0018515516022334904,
+        -0.01692855786536456
+      ]
+    },
+    "would_pass": {
+      "roots": 10,
+      "weighted_opportunities": 37,
+      "mean_observed": [
+        0.006756756756756757,
+        -0.006756756756756757
+      ],
+      "mean_predicted": [
+        -0.011227110741243922,
+        0.006952871357457697
+      ]
+    },
+    "would_send": {
+      "roots": 142,
+      "weighted_opportunities": 475,
+      "mean_observed": [
+        -0.0010526315789473684,
+        -0.018947368421052633
+      ],
+      "mean_predicted": [
+        -0.0011212448903526785,
+        -0.01878879551008967
+      ]
+    }
+  },
+  "training_fit": {
+    "weighted_rmse": [
+      0.1643217466216057,
+      0.13711042028224182
+    ],
+    "constant_rmse": [
+      0.16864798959347513,
+      0.13902131231473094
+    ],
+    "all": {
+      "roots": 152,
+      "weighted_opportunities": 512,
+      "mean_observed": [
+        -0.00048828125,
+        -0.01806640625
+      ],
+      "mean_predicted": [
+        -0.0004882812500000038,
+        -0.018066406249999993
+      ]
+    },
+    "would_pass": {
+      "roots": 6,
+      "weighted_opportunities": 27,
+      "mean_observed": [
+        0.009259259259259259,
+        -0.009259259259259259
+      ],
+      "mean_predicted": [
+        -0.01746252407419472,
+        0.004442314988998856
+      ]
+    },
+    "would_send": {
+      "roots": 146,
+      "weighted_opportunities": 485,
+      "mean_observed": [
+        -0.0010309278350515464,
+        -0.018556701030927835
+      ],
+      "mean_predicted": [
+        0.0004566765979448559,
+        -0.019319469081861784
+      ]
+    }
+  }
+}
