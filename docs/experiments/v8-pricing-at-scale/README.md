@@ -10,7 +10,16 @@ The v8 planner won 88 of 256 games with learned fallback pricing and 82 with pro
 
 Learned pricing gained 33 wins and lost 27 on the matched boards. Both policies won on 55 boards and lost on 141. Their public action or offer sequences differed on 251 boards. Opponents accepted 654 of 1,246 learned fallback offers. Including standard offers, opponents accepted 1,099 of 1,897 proposals from the learned planner and 469 of 659 from the protected-price planner.
 
-The [protected-price v7 and v8 comparison](version-comparison/README.md) tested the change in move selection alone on the same boards.
+## Did the v8 moves improve the win rate?
+
+| Pricing held fixed | V7 wins | V8 wins | Games with different winners | Games with different actions or offers |
+| --- | ---: | ---: | ---: | ---: |
+| Learned (release default) | 88/256 | 88/256 | 0 | 0 |
+| Protected | 82/256 | 82/256 | 0 | 1 |
+
+One protected-price game explains the movement difference. At seven points both agents played Road Building. V7 used its first free road on edge 26 and won on turn 79. V8 used edges 67 and 66, claimed Longest Road and settled vertex 50 to win on turn 71. Under learned pricing, every action and offer matched on this panel. The finisher can save a game from going another round, but the panel recorded no change in who won. [Verified protected-price route](version-comparison/README.md) · [Released learned-price players](release/README.md)
+
+## Evidence from larger v7 experiments
 
 The earlier v7 confirmation found a +7.16-point gain (95% interval +4.43 to +9.90) across 384 boards with all four focal seats on each. That estimate falls within the interval from the fresh v8 panel, which uses one focal seat per board. These experiments leave open how much the gain changes between versions. All four seats here were simulated. Tournament-player win rates and reactions to these offers remain unmeasured.
 

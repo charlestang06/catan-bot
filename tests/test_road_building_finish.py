@@ -68,7 +68,8 @@ def test_native_agent_executes_both_free_edges_on_the_observed_winning_turn(
     if field == "peer":
         driver.policies = {p: PlannerPolicy(funding=False) for p in driver.policies}
     tape = ChanceTape(_key(board, 917673, seat), driver, reuse_observations=True)
-    policy = PlannerPolicy()
+    # The recorded path to these late-game hands used protected offer prices.
+    policy = PlannerPolicy(learned_trades=False)
     winning_turn = []
     while driver.view.context.turn_number <= turn:
         driver.maybe_offer(focal_policy=policy)
