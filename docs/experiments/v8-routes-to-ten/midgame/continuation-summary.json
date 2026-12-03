@@ -1,0 +1,55 @@
+{
+  "screen_agreement": {
+    "fast_only": 12,
+    "terminal_only": 8,
+    "both_root": 2,
+    "same_root": 1,
+    "same_root_and_first_action": 1
+  },
+  "terminal_changes": 10,
+  "median_projected_improvement_turns": 1.046875,
+  "forecast_finite_on_both": 10,
+  "alternate_futures_terminal_vs_stock": {
+    "pairs": 8,
+    "base_wins": 2,
+    "wins": 3,
+    "gained": 2,
+    "lost": 1,
+    "clock_better_two": 0
+  },
+  "additional_scoring_purchase": {
+    "archive_original": {
+      "games": 1,
+      "started": 1,
+      "executed_any_named_purchase": 1,
+      "additional_action_changed": 1,
+      "named_purchase_scored": 1,
+      "terminal_wins": 0,
+      "extra_wins": 0,
+      "wins_gained": 0,
+      "wins_lost": 0
+    },
+    "fresh_original": {
+      "games": 4,
+      "started": 2,
+      "executed_any_named_purchase": 0,
+      "additional_action_changed": 0,
+      "named_purchase_scored": 0,
+      "terminal_wins": 3,
+      "extra_wins": 3,
+      "wins_gained": 0,
+      "wins_lost": 0
+    },
+    "fresh_alternate_futures": {
+      "games": 8,
+      "started": 2,
+      "executed_any_named_purchase": 0,
+      "additional_action_changed": 0,
+      "named_purchase_scored": 0,
+      "terminal_wins": 3,
+      "extra_wins": 3,
+      "wins_gained": 0,
+      "wins_lost": 0
+    }
+  }
+}

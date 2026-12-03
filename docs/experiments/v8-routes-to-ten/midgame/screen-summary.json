@@ -1,0 +1,219 @@
+{
+  "freeze_sha256": "8dace524689dc995489e04be604ce58c7d4e83f620edaaf6a1d735571710cd57",
+  "journal_sha256": "bba8fbf07dd70638089bbb964038652e7586ee1eda39492f463673c619dbf82d",
+  "groups": {
+    "all": {
+      "fast_vs_stock": {
+        "boards": 80,
+        "wins": 24,
+        "baseline_wins": 20,
+        "gains": 4,
+        "losses": 0,
+        "delta_pp": 5.0,
+        "ci95_pp": [
+          1.25,
+          10.0
+        ],
+        "trace_changes": 14,
+        "exposed_boards": 43,
+        "roots": 14,
+        "route_families": {
+          "road_award": 14
+        },
+        "exact_delivery": 11,
+        "stock_exact_delivery_on_same_plan": 3,
+        "two_points": 11,
+        "stock_two_points": 9
+      },
+      "terminal_vs_stock": {
+        "boards": 80,
+        "wins": 20,
+        "baseline_wins": 20,
+        "gains": 2,
+        "losses": 2,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -5.0,
+          5.0
+        ],
+        "trace_changes": 10,
+        "exposed_boards": 43,
+        "roots": 10,
+        "route_families": {
+          "road_award": 4,
+          "settle_city": 5,
+          "cities": 1
+        },
+        "exact_delivery": 4,
+        "stock_exact_delivery_on_same_plan": 1,
+        "two_points": 9,
+        "stock_two_points": 8
+      },
+      "terminal_vs_fast": {
+        "boards": 80,
+        "wins": 20,
+        "baseline_wins": 24,
+        "gains": 2,
+        "losses": 6,
+        "delta_pp": -5.0,
+        "ci95_pp": [
+          -12.5,
+          1.25
+        ],
+        "trace_changes": 21,
+        "exposed_boards": 43,
+        "roots": 10,
+        "route_families": {
+          "road_award": 4,
+          "settle_city": 5,
+          "cities": 1
+        },
+        "exact_delivery": 4,
+        "stock_exact_delivery_on_same_plan": 1,
+        "two_points": 9,
+        "stock_two_points": 8
+      }
+    },
+    "peers": {
+      "fast_vs_stock": {
+        "boards": 40,
+        "wins": 10,
+        "baseline_wins": 8,
+        "gains": 2,
+        "losses": 0,
+        "delta_pp": 5.0,
+        "ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "trace_changes": 6,
+        "exposed_boards": 19,
+        "roots": 6,
+        "route_families": {
+          "road_award": 6
+        },
+        "exact_delivery": 4,
+        "stock_exact_delivery_on_same_plan": 1,
+        "two_points": 4,
+        "stock_two_points": 3
+      },
+      "terminal_vs_stock": {
+        "boards": 40,
+        "wins": 8,
+        "baseline_wins": 8,
+        "gains": 0,
+        "losses": 0,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ],
+        "trace_changes": 3,
+        "exposed_boards": 19,
+        "roots": 3,
+        "route_families": {
+          "road_award": 3
+        },
+        "exact_delivery": 2,
+        "stock_exact_delivery_on_same_plan": 1,
+        "two_points": 2,
+        "stock_two_points": 1
+      },
+      "terminal_vs_fast": {
+        "boards": 40,
+        "wins": 8,
+        "baseline_wins": 10,
+        "gains": 0,
+        "losses": 2,
+        "delta_pp": -5.0,
+        "ci95_pp": [
+          -12.5,
+          0.0
+        ],
+        "trace_changes": 7,
+        "exposed_boards": 19,
+        "roots": 3,
+        "route_families": {
+          "road_award": 3
+        },
+        "exact_delivery": 2,
+        "stock_exact_delivery_on_same_plan": 1,
+        "two_points": 2,
+        "stock_two_points": 1
+      }
+    },
+    "mixed": {
+      "fast_vs_stock": {
+        "boards": 40,
+        "wins": 14,
+        "baseline_wins": 12,
+        "gains": 2,
+        "losses": 0,
+        "delta_pp": 5.0,
+        "ci95_pp": [
+          0.0,
+          12.5
+        ],
+        "trace_changes": 8,
+        "exposed_boards": 24,
+        "roots": 8,
+        "route_families": {
+          "road_award": 8
+        },
+        "exact_delivery": 7,
+        "stock_exact_delivery_on_same_plan": 2,
+        "two_points": 7,
+        "stock_two_points": 6
+      },
+      "terminal_vs_stock": {
+        "boards": 40,
+        "wins": 12,
+        "baseline_wins": 12,
+        "gains": 2,
+        "losses": 2,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          -10.0,
+          10.0
+        ],
+        "trace_changes": 7,
+        "exposed_boards": 24,
+        "roots": 7,
+        "route_families": {
+          "settle_city": 5,
+          "road_award": 1,
+          "cities": 1
+        },
+        "exact_delivery": 2,
+        "stock_exact_delivery_on_same_plan": 0,
+        "two_points": 7,
+        "stock_two_points": 7
+      },
+      "terminal_vs_fast": {
+        "boards": 40,
+        "wins": 12,
+        "baseline_wins": 14,
+        "gains": 2,
+        "losses": 4,
+        "delta_pp": -5.0,
+        "ci95_pp": [
+          -17.5,
+          7.5
+        ],
+        "trace_changes": 14,
+        "exposed_boards": 24,
+        "roots": 7,
+        "route_families": {
+          "settle_city": 5,
+          "road_award": 1,
+          "cities": 1
+        },
+        "exact_delivery": 2,
+        "stock_exact_delivery_on_same_plan": 0,
+        "two_points": 7,
+        "stock_two_points": 7
+      }
+    }
+  },
+  "screen_advances": false
+}

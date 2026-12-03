@@ -1,0 +1,794 @@
+{
+  "controlled_native": [
+    {
+      "card": "PLAY_MONOPOLY",
+      "initial_points": 9,
+      "initial_hand": [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      "stock_first": {
+        "kind": "PLAY_MONOPOLY",
+        "target": null,
+        "resource": "BRICK",
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "guaranteed_resource_gain": 4,
+      "realized_actions": [
+        {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "ORE",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_CITY",
+          "target": 2,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "winner": 1,
+      "terminal_points": 10
+    },
+    {
+      "card": "PLAY_KNIGHT_CARD",
+      "initial_points": 7,
+      "initial_hand": [
+        0,
+        0,
+        0,
+        6,
+        2
+      ],
+      "stock_first": {
+        "kind": "PLAY_KNIGHT_CARD",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "guaranteed_resource_gain": 0,
+      "realized_actions": [
+        {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MOVE_ROBBER",
+          "target": 1,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_CITY",
+          "target": 2,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "winner": 1,
+      "terminal_points": 10
+    }
+  ],
+  "legal_menu": {
+    "initial_lower": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "proved_lower": [
+      0,
+      0,
+      1,
+      2,
+      1
+    ],
+    "selected_pair": [
+      "ORE",
+      "SHEEP"
+    ]
+  },
+  "actual_policy_on_controlled_turn": {
+    "PLAY_MONOPOLY": {
+      "stock": {
+        "actions": [
+          {
+            "kind": "PLAY_MONOPOLY",
+            "target": null,
+            "resource": "BRICK",
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "BUILD_ROAD",
+            "target": 6,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ],
+        "won_this_turn": true,
+        "domestic_offers_enabled": false,
+        "proven_path": null
+      },
+      "extended": {
+        "actions": [
+          {
+            "kind": "PLAY_MONOPOLY",
+            "target": null,
+            "resource": "BRICK",
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "BUILD_ROAD",
+            "target": 6,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ],
+        "won_this_turn": true,
+        "domestic_offers_enabled": false,
+        "proven_path": {
+          "version": 318,
+          "turn": 87,
+          "points": 9,
+          "hand": [
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          "stock": {
+            "kind": "PLAY_MONOPOLY",
+            "target": null,
+            "resource": "BRICK",
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          "source": "PLAY_MONOPOLY",
+          "guaranteed_gain": 5,
+          "bank_lower": [
+            15,
+            13,
+            17,
+            7,
+            15
+          ],
+          "path": [
+            {
+              "kind": "PLAY_MONOPOLY",
+              "target": null,
+              "resource": "BRICK",
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            },
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                4,
+                0
+              ],
+              "receive": [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            },
+            {
+              "kind": "BUILD_ROAD",
+              "target": 6,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          ]
+        }
+      }
+    },
+    "PLAY_KNIGHT_CARD": {
+      "stock": {
+        "actions": [
+          {
+            "kind": "PLAY_KNIGHT_CARD",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "MOVE_ROBBER",
+            "target": 4,
+            "resource": null,
+            "second_resource": null,
+            "partner": 2,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "BUILD_CITY",
+            "target": 2,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ],
+        "won_this_turn": true,
+        "domestic_offers_enabled": false,
+        "proven_path": null
+      },
+      "extended": {
+        "actions": [
+          {
+            "kind": "PLAY_KNIGHT_CARD",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "MOVE_ROBBER",
+            "target": 4,
+            "resource": null,
+            "second_resource": null,
+            "partner": 2,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              4,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "offer_id": null
+          },
+          {
+            "kind": "BUILD_CITY",
+            "target": 2,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ],
+        "won_this_turn": true,
+        "domestic_offers_enabled": false,
+        "proven_path": {
+          "version": 318,
+          "turn": 87,
+          "points": 7,
+          "hand": [
+            0,
+            0,
+            0,
+            6,
+            2
+          ],
+          "stock": {
+            "kind": "PLAY_KNIGHT_CARD",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          },
+          "source": "PLAY_KNIGHT_CARD",
+          "guaranteed_gain": 0,
+          "bank_lower": [
+            15,
+            13,
+            17,
+            7,
+            15
+          ],
+          "path": [
+            {
+              "kind": "PLAY_KNIGHT_CARD",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            },
+            {
+              "kind": "MARITIME_TRADE",
+              "target": null,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                4,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                1
+              ],
+              "offer_id": null
+            },
+            {
+              "kind": "BUILD_CITY",
+              "target": 2,
+              "resource": null,
+              "second_resource": null,
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "offer_id": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}

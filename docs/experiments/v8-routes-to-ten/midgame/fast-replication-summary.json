@@ -1,0 +1,60 @@
+{
+  "groups": {
+    "all": {
+      "boards": 96,
+      "stock": 28,
+      "fast": 28,
+      "gained": 1,
+      "lost": 1,
+      "delta_pp": 0.0,
+      "paired_ci95_pp": [
+        -3.125,
+        3.125
+      ],
+      "changed": 23,
+      "routes": {
+        "road_award": 21,
+        "settle_city": 2
+      },
+      "paired_one_sided_p": 0.75
+    },
+    "peers": {
+      "boards": 48,
+      "stock": 10,
+      "fast": 11,
+      "gained": 1,
+      "lost": 0,
+      "delta_pp": 2.0833333333333335,
+      "paired_ci95_pp": [
+        0.0,
+        6.25
+      ],
+      "changed": 7,
+      "routes": {
+        "road_award": 7
+      },
+      "paired_one_sided_p": 0.5
+    },
+    "mixed": {
+      "boards": 48,
+      "stock": 18,
+      "fast": 17,
+      "gained": 0,
+      "lost": 1,
+      "delta_pp": -2.0833333333333335,
+      "paired_ci95_pp": [
+        -6.25,
+        0.0
+      ],
+      "changed": 16,
+      "routes": {
+        "road_award": 14,
+        "settle_city": 2
+      },
+      "paired_one_sided_p": 1.0
+    }
+  },
+  "passed": false,
+  "freeze_sha256": "f51685682e138479b204018cc5b69ba5b035c1af80a064faf4104e44bf3aa6f2",
+  "journal_sha256": "169fbee2716adeaeb7670ff8e211d7c4e0cb02633f8038d7399bf6c970f5f5dd"
+}
