@@ -10,9 +10,11 @@ from math import prod
 
 from .contracts import RESOURCES, ZERO, Action, Building, Observation, Road
 from .settlement_sites import (
-    connectable_road_edges,
     connected_settlement_sites,
     settlement_exclusion,
+)
+from .settlement_sites import (
+    settlement_site_distances as _site_distances,
 )
 
 NONE, DIRECT, BANK = range(3)
@@ -119,19 +121,6 @@ def point_opportunity(view: Observation) -> int:
 
 def _exchange(hand, action: Action) -> tuple[int, ...]:
     return tuple(h - g + r for h, g, r in zip(hand, action.give, action.receive, strict=True))
-
-
-def _site_distances(view: Observation, player_id: int, excluded) -> dict[int, int]:
-    actor = next(p for p in view.players if p.player_id == player_id)
-    if not actor.settlements_left:
-        return {}
-    direct = connected_settlement_sites(view.board, view.buildings, view.roads, player_id)
-    distances = {}
-    if actor.roads_left:
-        edges = connectable_road_edges(view.board, view.buildings, view.roads, player_id)
-        distances.update((v, 1) for e in edges for v in view.board.edges[e] if v not in excluded)
-    distances.update((v, 0) for v in direct)
-    return distances
 
 
 def nominate_contested_site(view: Observation) -> int | None:

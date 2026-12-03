@@ -30,6 +30,12 @@ def test_setup_slate_keeps_incumbent_and_returns_exact_public_menu_objects():
     remaining = [c.recipe_score for c in expanded[4:]]
     assert remaining == sorted(remaining, reverse=True)
 
+    recipe_slate = opening_slate(view, raw, start_from_recipe=True)
+    all_from_recipe = opening_slate(view, raw, start_from_recipe=True, include_remaining=True)
+    assert recipe_slate[0].action is max(slate, key=lambda c: c.recipe_score).action
+    assert all_from_recipe[:4] == recipe_slate
+    assert {id(c.action) for c in all_from_recipe} == {id(a) for a in view.legal_actions}
+
 
 def test_roll_samples_preserve_joint_recipe_income():
     # With one roll, one shared number can pay for a whole road.

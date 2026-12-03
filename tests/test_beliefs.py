@@ -34,6 +34,31 @@ def test_hidden_steal_is_weighted_by_victim_hand_and_jointly_correlated():
     assert all(b.exact for b in ledger.summaries())
 
 
+def test_revealed_random_draw_weights_support_unlike_voluntary_transfer():
+    empty = (0,) * 5
+    known = {0: empty, 1: (0, 0, 0, 0, 1), 2: (1, 0, 0, 0, 1)}
+    random_draw, voluntary = BeliefLedger(known), BeliefLedger(known)
+    for ledger in (random_draw, voluntary):
+        ledger.random_draw(2, 1)
+    random_draw.random_draw(1, 0, "ORE")
+    voluntary.transfer(1, 0, 1, "ORE")
+    assert random_draw.exhaustive
+    assert by_player(random_draw)[1].expected[4] == pytest.approx(2 / 3)
+    assert by_player(voluntary)[1].expected[4] == pytest.approx(1 / 2)
+    for particle in random_draw.particles:
+        assert tuple(map(sum, zip(*particle.values()))) == (1, 0, 0, 0, 2)
+
+
+def test_revealed_draw_rejuvenates_sampled_prior_when_resource_is_absent():
+    ledger = BeliefLedger({0: (1, 0, 0, 0, 1), 1: (0,) * 5, 2: (0,) * 5}, max_particles=1)
+    ledger.random_draw(0, 1)
+    absent = "ORE" if ledger.particles[0][0][0] else "WOOD"
+    ledger.random_draw(0, 2, absent)
+    assert ledger.rejuvenations == 1
+    assert by_player(ledger)[2].exact
+    assert by_player(ledger)[0].expected == (0,) * 5
+
+
 def test_missing_history_and_sample_agreement_never_certify_exact_hands():
     ledger = BeliefLedger(totals={0: 15, 1: 0}, seed=4, max_particles=1)
     beliefs = by_player(ledger)

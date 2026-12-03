@@ -224,6 +224,33 @@ def test_forced_discard_is_player_chosen_and_private_to_discarder(monkeypatch):
     env.assert_resource_conservation()
 
 
+def test_robber_draw_identity_is_conditioned_only_for_thief_and_victim(monkeypatch):
+    from colonist_rl.beliefs import BeliefLedger
+    from colonist_rl.contracts import Action
+
+    env = simulator()()
+    play_to_main(env)
+    env.step(Action("END_TURN"))
+    monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda _rng: (3, 4))
+    view = env.step(Action("ROLL")).observation
+    move = next(a for a in view.legal_actions if a.kind == "MOVE_ROBBER" and a.partner is not None)
+    original = BeliefLedger.random_draw
+    calls = {}
+
+    def record(ledger, source, target, resource=None):
+        assert (source, target) == (move.partner, view.player_id)
+        calls[ledger] = resource
+        return original(ledger, source, target, resource)
+
+    monkeypatch.setattr(BeliefLedger, "random_draw", record)
+    env.step(move)
+    for seat, ledger in enumerate(env._ledgers):
+        steal = env.observe(seat).events[-1]
+        assert steal.kind == "STEAL"
+        assert calls[ledger] == steal.resource
+        assert (steal.resource is not None) == (seat in (view.player_id, move.partner))
+
+
 def test_random_policy_always_returns_a_visible_legal_action():
     cls = simulator()
     from colonist_rl.opponents import RandomPolicy
