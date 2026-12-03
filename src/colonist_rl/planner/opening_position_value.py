@@ -74,9 +74,13 @@ def _pair_quality(pips):
 
 
 def opening_slate(
-    view: Observation, incumbent: Action, *, include_remaining: bool = False
+    view: Observation,
+    incumbent: Action,
+    *,
+    include_remaining: bool = False,
+    start_from_recipe: bool = False,
 ) -> tuple[OpeningCandidate, ...]:
-    """Retain four candidates; optionally append remaining legal sites in recipe order."""
+    """Shortlist four sites, optionally starting from the recipe pick or appending all legal sites."""
     stage = setup_stage(view)
     if stage is None or not any(action is incumbent for action in view.legal_actions):
         raise ValueError("need an original action from a standard settlement setup menu")
@@ -184,6 +188,17 @@ def opening_slate(
         frontier_score = frontier_pips + 2.5 * port_production + 0.4 * len(frontier)
         ranked[action] = (candidate, site_pips, frontier_score)
 
+    slate = _shortlist(ranked, incumbent, include_remaining=include_remaining)
+    if start_from_recipe:
+        recipe = max(slate[:4], key=lambda option: option.recipe_score)
+        if recipe.action is not incumbent:
+            return _shortlist(ranked, recipe.action, include_remaining=include_remaining)
+    return slate
+
+
+def _shortlist(
+    ranked, incumbent: Action, *, include_remaining: bool
+) -> tuple[OpeningCandidate, ...]:
     slate = [ranked[incumbent][0]]
     alternatives = [entry for action, entry in ranked.items() if action is not incumbent]
     orderings = (

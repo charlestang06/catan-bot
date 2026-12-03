@@ -399,7 +399,7 @@ class FourPlayerGame:
                 resource = executed.result
                 for observer, ledger in enumerate(self._ledgers):
                     known = resource if observer in (actor, action.partner) else None
-                    ledger.transfer(action.partner, actor, 1, resource=known)
+                    ledger.random_draw(action.partner, actor, resource=known)
                     self._events[observer].append(
                         VisibleEvent(self.version, "STEAL", actor, action.partner, known, 1)
                     )

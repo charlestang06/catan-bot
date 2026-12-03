@@ -6,16 +6,72 @@ from test_monopoly_policy import _mono, _position
 from test_turn_win_search import _view as finish_view
 
 from colonist_rl.board import BoardSpec
-from colonist_rl.contracts import ZERO, Action, Building, Road
+from colonist_rl.contracts import ZERO, Action, Building, ResourceBelief, Road
 from colonist_rl.planner.public_turn_planner import PublicTurnPlannerPolicy
 from tools.joint_strategy_match import new_match, play_setup
 
 
-def test_planner_uses_recipe_for_both_settlements_on_live_setup():
+def test_funding_follows_a_city_route_using_each_fresh_legal_menu(monkeypatch):
+    from colonist_rl.planner.policy import PlannerPolicy, _PlannerEconomy
+
+    # Hold the incumbent at END_TURN to isolate the deployed funding layer.
+    monkeypatch.setattr(_PlannerEconomy, "act", lambda _, view: view.legal_actions[-1])
+    view = finish_view(points=4, bank=(6, 6, 6, 6, 7))
+    trade, end = view.legal_actions
+    planner = PlannerPolicy()
+    assert PlannerPolicy(funding=False).act(view) is end
+    assert planner.act(view) is trade
+
+    fresh_trade = replace(trade)
+    second = replace(
+        view,
+        context=replace(view.context, version=2),
+        hand=(0, 0, 2, 1, 3),
+        bank=(6, 6, 8, 5, 7),
+        players=(replace(view.players[0], resource_count=6), *view.players[1:]),
+        legal_actions=(fresh_trade, end),
+    )
+    assert planner.act(second) is fresh_trade
+    city = Action("BUILD_CITY", target=0)
+    third = replace(
+        second,
+        context=replace(view.context, version=3),
+        hand=(0, 0, 0, 2, 3),
+        bank=(6, 6, 10, 4, 7),
+        players=(replace(view.players[0], resource_count=5), *view.players[1:]),
+        legal_actions=(city, end),
+    )
+    assert planner.act(third) is city
+
+
+def test_funding_presets_and_variant_rules(monkeypatch):
+    from colonist_rl.planner.policy import PlannerPolicy, _PlannerEconomy
+
+    monkeypatch.setattr(_PlannerEconomy, "act", lambda _, view: view.legal_actions[-1])
+    view = finish_view(points=4, bank=(6, 6, 6, 6, 7))
+    for kwargs, expected in (
+        ({"funding": False}, "public-planner-v5"),
+        ({"draft_opening": False}, "public-planner-v4"),
+        ({"selective_robber": False}, "public-planner-v3"),
+        ({"selective_robber": False, "draft_opening": True}, "public-planner-v3+draft-save"),
+    ):
+        policy = PlannerPolicy(**kwargs)
+        assert policy.identity == expected
+        assert policy.act(view) is view.legal_actions[-1]
+
+    planner = PlannerPolicy()
+    assert planner.identity == PlannerPolicy.identity == "public-planner-v6"
+    assert planner.act(view) is view.legal_actions[0]
+    variant = replace(view, rules=replace(view.rules, victory_points=12))
+    assert planner.act(variant) is variant.legal_actions[-1]
+
+
+def test_previous_opening_remains_selectable_on_live_setup():
     from colonist_rl.planner import PlannerPolicy
 
     driver = new_match(169198001, 0, "mixed")
-    planner = PlannerPolicy()
+    planner = PlannerPolicy(draft_opening=False)
+    assert planner.identity == "public-planner-v4"
 
     def choose(view, _incumbent):
         action = planner.act(view)
@@ -28,12 +84,91 @@ def test_planner_uses_recipe_for_both_settlements_on_live_setup():
     assert all(entry["action"] == entry["incumbent"] for entry in focal[1::2])
 
 
+@pytest.mark.parametrize(
+    ("board", "seat", "expected"),
+    [
+        (712240003, 1, [16, 25, 13, 15]),  # changed first settlement
+        (712240004, 2, [15, 17, 12, 13]),  # changed only the second road
+        (712240061, 3, [10, 12, 14, 16]),  # changed second settlement
+    ],
+)
+def test_default_opening_reproduces_archived_planner_peer_drafts(board, seat, expected):
+    from colonist_rl.planner import PlannerPolicy
+
+    driver = new_match(board, seat, "heuristics")
+    driver.policies = {p: PlannerPolicy(draft_opening=False) for p in driver.policies}
+    planner = PlannerPolicy()
+    _, setup = play_setup(driver, lambda view, _: planner.act(view))
+    assert [entry["action"]["target"] for entry in setup if entry["actor"] == seat] == expected
+
+
+def test_default_saves_a_near_funded_city_only_in_the_early_window(monkeypatch):
+    from colonist_rl.planner import PlannerPolicy
+
+    buy, end = Action("BUY_DEVELOPMENT_CARD"), Action("END_TURN")
+    view = _position((0, 0, 1, 2, 2), (ZERO, ZERO, ZERO))
+    view = replace(view, legal_actions=(buy, end))
+    planner = PlannerPolicy()
+    monkeypatch.setattr(planner._finisher, "act", lambda _: buy)
+    for turn in range(1, 6):
+        position = replace(view, context=replace(view.context, turn_number=turn))
+        assert planner.act(position) is end
+        assert planner.act(position) is end  # two decisions on the same turn
+    assert planner.act(replace(view, context=replace(view.context, turn_number=6))) is buy
+
+    next_game = PlannerPolicy()
+    monkeypatch.setattr(next_game._finisher, "act", lambda _: buy)
+    assert next_game.act(view) is end
+    city, rival = view.buildings
+    assert next_game.act(replace(view, buildings=(replace(city, level=2), rival))) is buy
+
+
 def test_planner_claims_winning_largest_army_before_rolling():
     from colonist_rl.planner import PlannerPolicy
 
     view = knight_view()
     assert PlannerPolicy().act(view) is view.legal_actions[1]
     assert PlannerPolicy(unblock_before_roll=False).act(view) is view.legal_actions[1]
+
+
+def test_planner_default_can_steal_the_card_that_funds_a_city(monkeypatch):
+    from colonist_rl.planner import PlannerPolicy
+
+    board = BoardSpec.from_hexes(((0, 0), (2, 0)), ("WOOD", "DESERT"), (6, 0))
+    baseline, ore_victim = (
+        Action("MOVE_ROBBER", target=0, partner=1),
+        Action("MOVE_ROBBER", target=0, partner=2),
+    )
+    source = knight_view(points=4)
+    view = replace(
+        source,
+        board=board,
+        context=replace(source.context, kind="MOVE_ROBBER", has_rolled=True),
+        hand=(0, 0, 0, 2, 2),
+        players=tuple(
+            replace(p, resource_count=4 if p.player_id == 0 else 1) for p in source.players
+        ),
+        buildings=(
+            Building(board.tile_vertices[1][0], 0),
+            Building(board.tile_vertices[0][0], 1),
+            Building(board.tile_vertices[0][3], 2),
+        ),
+        robber_tile=1,
+        legal_actions=(baseline, ore_victim),
+        beliefs=tuple(
+            ResourceBelief(seat, cards, cards, cards, ZERO, exact=True)
+            for seat, cards in (
+                (1, (1, 0, 0, 0, 0)),
+                (2, (0, 0, 0, 0, 1)),
+            )
+        ),
+    )
+    planner, legacy = PlannerPolicy(), PlannerPolicy(selective_robber=False)
+    for policy in (planner, legacy):
+        monkeypatch.setattr(policy._finisher, "act", lambda _view: baseline)
+
+    assert planner.act(view) is ore_victim
+    assert legacy.act(view) is baseline
 
 
 @pytest.mark.parametrize(
@@ -121,9 +256,10 @@ def test_planner_holds_an_early_low_value_monopoly_and_chooses_a_legal_road():
 
 
 def test_planner_building_ceiling_accounts_for_known_vp_and_setup():
+    from test_public_turn_planner_diagnostics import _view
+
     from colonist_rl.contracts import DEVELOPMENT_CARDS
     from colonist_rl.planner import PlannerPolicy
-    from test_public_turn_planner_diagnostics import _view
 
     end = Action("END_TURN")
     view = _view(ZERO, (end,))
