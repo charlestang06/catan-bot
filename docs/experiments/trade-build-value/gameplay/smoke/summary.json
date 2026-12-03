@@ -1,0 +1,821 @@
+{
+  "panel": "smoke",
+  "boards": 1,
+  "assignments": 4,
+  "arm_games": 20,
+  "arms": {
+    "v5": {
+      "games": 4,
+      "wins": 2,
+      "windows": 85,
+      "prefix_known_windows": null,
+      "sent": 10,
+      "accepted": 5,
+      "fallback_sent": 0,
+      "fallback_accepted": 0,
+      "first_paid_after_accepted_extra": {},
+      "first_paid_newly_funded": 0,
+      "proposal_ms_median_p95": [
+        0.447542,
+        24.635717199999952
+      ],
+      "tracker_ms_total": null,
+      "forecast_transfer": null
+    },
+    "learned": {
+      "games": 4,
+      "wins": 1,
+      "windows": 85,
+      "prefix_known_windows": 85,
+      "sent": 33,
+      "accepted": 20,
+      "fallback_sent": 27,
+      "fallback_accepted": 18,
+      "first_paid_after_accepted_extra": {
+        "BUILD_ROAD": 10,
+        "BUY_DEVELOPMENT_CARD": 6,
+        "none": 2
+      },
+      "first_paid_newly_funded": 16,
+      "proposal_ms_median_p95": [
+        0.973042,
+        30.634191999999988
+      ],
+      "tracker_ms_total": 1.78441,
+      "forecast_transfer": {
+        "labels": {
+          "BUILD_ROAD": 10,
+          "BUY_DEVELOPMENT_CARD": 6,
+          "no_build": 2
+        },
+        "censored_terminal": 0,
+        "forecasts": {
+          "history": {
+            "n": 18,
+            "log_loss": 1.3137151489844578,
+            "brier": 0.7305085766322207,
+            "accuracy": 0.3333333333333333,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 8,
+                "mean_probability": 0.3479897584416821,
+                "accuracy": 0.5
+              },
+              {
+                "lower": 0.4,
+                "count": 8,
+                "mean_probability": 0.47118387557300623,
+                "accuracy": 0.25
+              },
+              {
+                "lower": 0.6,
+                "count": 2,
+                "mean_probability": 0.6258019711534051,
+                "accuracy": 0.0
+              }
+            ]
+          },
+          "terms": {
+            "n": 18,
+            "log_loss": 1.169495656782157,
+            "brier": 0.6049829002526269,
+            "accuracy": 0.8888888888888888,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 18,
+                "mean_probability": 0.32698832658085225,
+                "accuracy": 0.8888888888888888
+              }
+            ]
+          },
+          "prior": {
+            "n": 18,
+            "log_loss": 1.4581402889264492,
+            "brier": 0.7405323318987967,
+            "accuracy": 0.5555555555555556,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 18,
+                "mean_probability": 0.25445026178010466,
+                "accuracy": 0.5555555555555556
+              }
+            ]
+          }
+        },
+        "same_deals_paired_differences": {}
+      }
+    },
+    "full": {
+      "games": 4,
+      "wins": 1,
+      "windows": 72,
+      "prefix_known_windows": 72,
+      "sent": 36,
+      "accepted": 21,
+      "fallback_sent": 28,
+      "fallback_accepted": 18,
+      "first_paid_after_accepted_extra": {
+        "BUY_DEVELOPMENT_CARD": 10,
+        "none": 2,
+        "BUILD_ROAD": 6
+      },
+      "first_paid_newly_funded": 16,
+      "proposal_ms_median_p95": [
+        1.7122705,
+        36.904010450000015
+      ],
+      "tracker_ms_total": 1.264174,
+      "forecast_transfer": {
+        "labels": {
+          "BUY_DEVELOPMENT_CARD": 10,
+          "no_build": 2,
+          "BUILD_ROAD": 6
+        },
+        "censored_terminal": 0,
+        "forecasts": {
+          "history": {
+            "n": 18,
+            "log_loss": 1.3028831540667756,
+            "brier": 0.6951211558561584,
+            "accuracy": 0.4444444444444444,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 10,
+                "mean_probability": 0.34509463746726077,
+                "accuracy": 0.6
+              },
+              {
+                "lower": 0.4,
+                "count": 7,
+                "mean_probability": 0.4606279939891525,
+                "accuracy": 0.2857142857142857
+              },
+              {
+                "lower": 0.6,
+                "count": 1,
+                "mean_probability": 0.6206352153400871,
+                "accuracy": 0.0
+              }
+            ]
+          },
+          "terms": {
+            "n": 18,
+            "log_loss": 1.1796673865842389,
+            "brier": 0.6054361558813911,
+            "accuracy": 0.8888888888888888,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 18,
+                "mean_probability": 0.3238341444607218,
+                "accuracy": 0.8888888888888888
+              }
+            ]
+          },
+          "prior": {
+            "n": 18,
+            "log_loss": 1.4863814952194927,
+            "brier": 0.7540285506306176,
+            "accuracy": 0.3333333333333333,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 18,
+                "mean_probability": 0.25445026178010466,
+                "accuracy": 0.3333333333333333
+              }
+            ]
+          }
+        },
+        "same_deals_paired_differences": {}
+      }
+    },
+    "terms": {
+      "games": 4,
+      "wins": 1,
+      "windows": 70,
+      "prefix_known_windows": 70,
+      "sent": 35,
+      "accepted": 20,
+      "fallback_sent": 27,
+      "fallback_accepted": 17,
+      "first_paid_after_accepted_extra": {
+        "none": 3,
+        "BUY_DEVELOPMENT_CARD": 7,
+        "BUILD_ROAD": 7
+      },
+      "first_paid_newly_funded": 14,
+      "proposal_ms_median_p95": [
+        1.488104,
+        25.033791299999997
+      ],
+      "tracker_ms_total": 2.318919,
+      "forecast_transfer": {
+        "labels": {
+          "no_build": 3,
+          "BUY_DEVELOPMENT_CARD": 7,
+          "BUILD_ROAD": 7
+        },
+        "censored_terminal": 0,
+        "forecasts": {
+          "history": {
+            "n": 17,
+            "log_loss": 1.3384343666467369,
+            "brier": 0.712360753800248,
+            "accuracy": 0.4117647058823529,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 9,
+                "mean_probability": 0.35471937771980777,
+                "accuracy": 0.5555555555555556
+              },
+              {
+                "lower": 0.4,
+                "count": 7,
+                "mean_probability": 0.46110914089394706,
+                "accuracy": 0.2857142857142857
+              },
+              {
+                "lower": 0.6,
+                "count": 1,
+                "mean_probability": 0.6206352153400871,
+                "accuracy": 0.0
+              }
+            ]
+          },
+          "terms": {
+            "n": 17,
+            "log_loss": 1.2280489151145126,
+            "brier": 0.6275584698836558,
+            "accuracy": 0.7647058823529411,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 17,
+                "mean_probability": 0.3231026357118162,
+                "accuracy": 0.7647058823529411
+              }
+            ]
+          },
+          "prior": {
+            "n": 17,
+            "log_loss": 1.4958304689985245,
+            "brier": 0.7567934960503213,
+            "accuracy": 0.4117647058823529,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 17,
+                "mean_probability": 0.25445026178010466,
+                "accuracy": 0.4117647058823529
+              }
+            ]
+          }
+        },
+        "same_deals_paired_differences": {}
+      }
+    },
+    "prior": {
+      "games": 4,
+      "wins": 1,
+      "windows": 72,
+      "prefix_known_windows": 72,
+      "sent": 36,
+      "accepted": 21,
+      "fallback_sent": 28,
+      "fallback_accepted": 18,
+      "first_paid_after_accepted_extra": {
+        "BUY_DEVELOPMENT_CARD": 10,
+        "none": 2,
+        "BUILD_ROAD": 6
+      },
+      "first_paid_newly_funded": 16,
+      "proposal_ms_median_p95": [
+        1.719583,
+        36.11915380000005
+      ],
+      "tracker_ms_total": 1.259749,
+      "forecast_transfer": {
+        "labels": {
+          "BUY_DEVELOPMENT_CARD": 10,
+          "no_build": 2,
+          "BUILD_ROAD": 6
+        },
+        "censored_terminal": 0,
+        "forecasts": {
+          "history": {
+            "n": 18,
+            "log_loss": 1.3028831540667756,
+            "brier": 0.6951211558561584,
+            "accuracy": 0.4444444444444444,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 10,
+                "mean_probability": 0.34509463746726077,
+                "accuracy": 0.6
+              },
+              {
+                "lower": 0.4,
+                "count": 7,
+                "mean_probability": 0.4606279939891525,
+                "accuracy": 0.2857142857142857
+              },
+              {
+                "lower": 0.6,
+                "count": 1,
+                "mean_probability": 0.6206352153400871,
+                "accuracy": 0.0
+              }
+            ]
+          },
+          "terms": {
+            "n": 18,
+            "log_loss": 1.1796673865842389,
+            "brier": 0.6054361558813911,
+            "accuracy": 0.8888888888888888,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 18,
+                "mean_probability": 0.3238341444607218,
+                "accuracy": 0.8888888888888888
+              }
+            ]
+          },
+          "prior": {
+            "n": 18,
+            "log_loss": 1.4863814952194927,
+            "brier": 0.7540285506306176,
+            "accuracy": 0.3333333333333333,
+            "top_probability_bins": [
+              {
+                "lower": 0.2,
+                "count": 18,
+                "mean_probability": 0.25445026178010466,
+                "accuracy": 0.3333333333333333
+              }
+            ]
+          }
+        },
+        "same_deals_paired_differences": {}
+      }
+    }
+  },
+  "contrasts": {
+    "full_minus_learned": {
+      "boards": 1,
+      "assignments": 4,
+      "left_wins": 1,
+      "right_wins": 1,
+      "discordance": {
+        "both": 1,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 3
+      },
+      "delta": 0.0,
+      "whole_board_ci95": null,
+      "whole_board_sd": null,
+      "by_pool": {
+        "all_v5": null,
+        "hybrid": {
+          "boards": 1,
+          "assignments": 4,
+          "left_wins": 1,
+          "right_wins": 1,
+          "discordance": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 3
+          },
+          "delta": 0.0,
+          "whole_board_ci95": null,
+          "whole_board_sd": null
+        }
+      },
+      "by_seat": [
+        {
+          "seat": 0,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 1,
+          "games": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "delta": 0.0
+        },
+        {
+          "seat": 2,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 3,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        }
+      ]
+    },
+    "full_minus_v5": {
+      "boards": 1,
+      "assignments": 4,
+      "left_wins": 1,
+      "right_wins": 2,
+      "discordance": {
+        "both": 1,
+        "left_only": 0,
+        "right_only": 1,
+        "neither": 2
+      },
+      "delta": -0.25,
+      "whole_board_ci95": null,
+      "whole_board_sd": null,
+      "by_pool": {
+        "all_v5": null,
+        "hybrid": {
+          "boards": 1,
+          "assignments": 4,
+          "left_wins": 1,
+          "right_wins": 2,
+          "discordance": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 1,
+            "neither": 2
+          },
+          "delta": -0.25,
+          "whole_board_ci95": null,
+          "whole_board_sd": null
+        }
+      },
+      "by_seat": [
+        {
+          "seat": 0,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 1,
+          "games": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "delta": 0.0
+        },
+        {
+          "seat": 2,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 1,
+          "delta": -1.0
+        },
+        {
+          "seat": 3,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        }
+      ]
+    },
+    "learned_minus_v5": {
+      "boards": 1,
+      "assignments": 4,
+      "left_wins": 1,
+      "right_wins": 2,
+      "discordance": {
+        "both": 1,
+        "left_only": 0,
+        "right_only": 1,
+        "neither": 2
+      },
+      "delta": -0.25,
+      "whole_board_ci95": null,
+      "whole_board_sd": null,
+      "by_pool": {
+        "all_v5": null,
+        "hybrid": {
+          "boards": 1,
+          "assignments": 4,
+          "left_wins": 1,
+          "right_wins": 2,
+          "discordance": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 1,
+            "neither": 2
+          },
+          "delta": -0.25,
+          "whole_board_ci95": null,
+          "whole_board_sd": null
+        }
+      },
+      "by_seat": [
+        {
+          "seat": 0,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 1,
+          "games": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "delta": 0.0
+        },
+        {
+          "seat": 2,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 1,
+          "delta": -1.0
+        },
+        {
+          "seat": 3,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        }
+      ]
+    },
+    "full_minus_terms": {
+      "boards": 1,
+      "assignments": 4,
+      "left_wins": 1,
+      "right_wins": 1,
+      "discordance": {
+        "both": 1,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 3
+      },
+      "delta": 0.0,
+      "whole_board_ci95": null,
+      "whole_board_sd": null,
+      "by_pool": {
+        "all_v5": null,
+        "hybrid": {
+          "boards": 1,
+          "assignments": 4,
+          "left_wins": 1,
+          "right_wins": 1,
+          "discordance": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 3
+          },
+          "delta": 0.0,
+          "whole_board_ci95": null,
+          "whole_board_sd": null
+        }
+      },
+      "by_seat": [
+        {
+          "seat": 0,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 1,
+          "games": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "delta": 0.0
+        },
+        {
+          "seat": 2,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 3,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        }
+      ]
+    },
+    "full_minus_prior": {
+      "boards": 1,
+      "assignments": 4,
+      "left_wins": 1,
+      "right_wins": 1,
+      "discordance": {
+        "both": 1,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 3
+      },
+      "delta": 0.0,
+      "whole_board_ci95": null,
+      "whole_board_sd": null,
+      "by_pool": {
+        "all_v5": null,
+        "hybrid": {
+          "boards": 1,
+          "assignments": 4,
+          "left_wins": 1,
+          "right_wins": 1,
+          "discordance": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 3
+          },
+          "delta": 0.0,
+          "whole_board_ci95": null,
+          "whole_board_sd": null
+        }
+      },
+      "by_seat": [
+        {
+          "seat": 0,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 1,
+          "games": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "delta": 0.0
+        },
+        {
+          "seat": 2,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 3,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        }
+      ]
+    },
+    "terms_minus_prior": {
+      "boards": 1,
+      "assignments": 4,
+      "left_wins": 1,
+      "right_wins": 1,
+      "discordance": {
+        "both": 1,
+        "left_only": 0,
+        "right_only": 0,
+        "neither": 3
+      },
+      "delta": 0.0,
+      "whole_board_ci95": null,
+      "whole_board_sd": null,
+      "by_pool": {
+        "all_v5": null,
+        "hybrid": {
+          "boards": 1,
+          "assignments": 4,
+          "left_wins": 1,
+          "right_wins": 1,
+          "discordance": {
+            "both": 1,
+            "left_only": 0,
+            "right_only": 0,
+            "neither": 3
+          },
+          "delta": 0.0,
+          "whole_board_ci95": null,
+          "whole_board_sd": null
+        }
+      },
+      "by_seat": [
+        {
+          "seat": 0,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 1,
+          "games": 1,
+          "left_wins": 1,
+          "right_wins": 1,
+          "delta": 0.0
+        },
+        {
+          "seat": 2,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        },
+        {
+          "seat": 3,
+          "games": 1,
+          "left_wins": 0,
+          "right_wins": 0,
+          "delta": 0.0
+        }
+      ]
+    }
+  },
+  "first_changed": {
+    "full_minus_learned": {
+      "assignments": 4,
+      "different": 3,
+      "kind": {
+        "resource_terms_and_partner": 1,
+        "resource_terms_only": 2
+      },
+      "at_first_difference": {
+        "full": {
+          "accepted": 2,
+          "subsequent_paid_newly_funded": 2
+        },
+        "learned": {
+          "accepted": 2,
+          "subsequent_paid_newly_funded": 2
+        }
+      }
+    },
+    "full_minus_terms": {
+      "assignments": 4,
+      "different": 2,
+      "kind": {
+        "resource_terms_and_partner": 2
+      },
+      "at_first_difference": {
+        "full": {
+          "accepted": 0,
+          "subsequent_paid_newly_funded": 0
+        },
+        "terms": {
+          "accepted": 1,
+          "subsequent_paid_newly_funded": 0
+        }
+      }
+    },
+    "full_minus_prior": {
+      "assignments": 4,
+      "different": 1,
+      "kind": {
+        "resource_terms_and_partner": 1
+      },
+      "at_first_difference": {
+        "full": {
+          "accepted": 0,
+          "subsequent_paid_newly_funded": 0
+        },
+        "prior": {
+          "accepted": 0,
+          "subsequent_paid_newly_funded": 0
+        }
+      }
+    },
+    "terms_minus_prior": {
+      "assignments": 4,
+      "different": 1,
+      "kind": {
+        "resource_terms_and_partner": 1
+      },
+      "at_first_difference": {
+        "terms": {
+          "accepted": 1,
+          "subsequent_paid_newly_funded": 0
+        },
+        "prior": {
+          "accepted": 0,
+          "subsequent_paid_newly_funded": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "scope": "Exploratory diagnosis after the main human transport scores. Use the same conservative public stock and geometry tests as the frozen trade gate. After applying only the resource transfer, take the best-scoring immediately affordable kind or no spend. Further exchanges, card plays and road construction can open different possibilities later in the turn. No restricted probability is used in the gameplay scorer.",
+  "development": {
+    "n": 46,
+    "records_with_target_in_immediate_set": 36,
+    "target_availability": {
+      "road": {
+        "available": 14,
+        "outside": 2
+      },
+      "settlement": {
+        "available": 7,
+        "outside": 4
+      },
+      "city": {
+        "available": 4,
+        "outside": 4
+      },
+      "buy_dev": {
+        "available": 3,
+        "outside": 0
+      },
+      "no_build": {
+        "available": 8,
+        "outside": 0
+      }
+    },
+    "models": {
+      "prior": {
+        "argmax_purchase_unavailable": 20,
+        "unrestricted_correct": 16,
+        "restricted_correct": 22,
+        "changed": 20,
+        "unavailable_probability_sum": 25.832460732984288,
+        "mean_mass_on_unavailable_purchase": 0.5615752333257454,
+        "restricted_nll_only_where_target_in_set": 0.7494439373122722
+      },
+      "terms": {
+        "argmax_purchase_unavailable": 27,
+        "unrestricted_correct": 13,
+        "restricted_correct": 25,
+        "changed": 27,
+        "unavailable_probability_sum": 25.571255263026938,
+        "mean_mass_on_unavailable_purchase": 0.5558968535440638,
+        "restricted_nll_only_where_target_in_set": 0.6872332451216706
+      },
+      "history": {
+        "argmax_purchase_unavailable": 25,
+        "unrestricted_correct": 18,
+        "restricted_correct": 24,
+        "changed": 25,
+        "unavailable_probability_sum": 25.380831597005685,
+        "mean_mass_on_unavailable_purchase": 0.5517572086305583,
+        "restricted_nll_only_where_target_in_set": 0.7235795966701208
+      }
+    },
+    "future_spends_outside_immediate_set": [
+      [
+        "s2-league5-game1",
+        71,
+        73,
+        "road",
+        [
+          "buy_dev",
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league5-game2",
+        152,
+        154,
+        "settlement",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league5-game3",
+        56,
+        58,
+        "settlement",
+        [
+          "no_build",
+          "road"
+        ]
+      ],
+      [
+        "s2-league5-game3",
+        92,
+        94,
+        "settlement",
+        [
+          "no_build",
+          "road"
+        ]
+      ],
+      [
+        "s2-league5-game3",
+        167,
+        169,
+        "city",
+        [
+          "buy_dev",
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league5-game4",
+        69,
+        71,
+        "city",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league5-game4",
+        111,
+        113,
+        "settlement",
+        [
+          "buy_dev",
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league5-game4",
+        212,
+        215,
+        "road",
+        [
+          "buy_dev",
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league5-game5",
+        111,
+        114,
+        "city",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league5-game5",
+        112,
+        114,
+        "city",
+        [
+          "no_build"
+        ]
+      ]
+    ]
+  },
+  "holdout": {
+    "n": 56,
+    "records_with_target_in_immediate_set": 45,
+    "target_availability": {
+      "road": {
+        "available": 15,
+        "outside": 2
+      },
+      "settlement": {
+        "available": 9,
+        "outside": 4
+      },
+      "city": {
+        "available": 4,
+        "outside": 3
+      },
+      "buy_dev": {
+        "available": 6,
+        "outside": 2
+      },
+      "no_build": {
+        "available": 11,
+        "outside": 0
+      }
+    },
+    "models": {
+      "prior": {
+        "argmax_purchase_unavailable": 27,
+        "unrestricted_correct": 17,
+        "restricted_correct": 28,
+        "changed": 27,
+        "unavailable_probability_sum": 32.73612565445026,
+        "mean_mass_on_unavailable_purchase": 0.5845736724008975,
+        "restricted_nll_only_where_target_in_set": 0.6844522262908427
+      },
+      "terms": {
+        "argmax_purchase_unavailable": 23,
+        "unrestricted_correct": 27,
+        "restricted_correct": 33,
+        "changed": 23,
+        "unavailable_probability_sum": 31.417288120209157,
+        "mean_mass_on_unavailable_purchase": 0.5610230021465921,
+        "restricted_nll_only_where_target_in_set": 0.5524986278211926
+      },
+      "history": {
+        "argmax_purchase_unavailable": 36,
+        "unrestricted_correct": 21,
+        "restricted_correct": 39,
+        "changed": 36,
+        "unavailable_probability_sum": 34.198630890769195,
+        "mean_mass_on_unavailable_purchase": 0.6106898373351642,
+        "restricted_nll_only_where_target_in_set": 0.4405432504620384
+      }
+    },
+    "future_spends_outside_immediate_set": [
+      [
+        "s1-league2-game2",
+        158,
+        160,
+        "road",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league1-game1",
+        223,
+        225,
+        "settlement",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league1-game1",
+        260,
+        262,
+        "buy_dev",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league1-game1",
+        270,
+        272,
+        "road",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league3-game5",
+        61,
+        63,
+        "city",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league3-game5",
+        66,
+        68,
+        "city",
+        [
+          "buy_dev",
+          "no_build",
+          "road"
+        ]
+      ],
+      [
+        "s2-league3-game5",
+        119,
+        121,
+        "settlement",
+        [
+          "no_build",
+          "road"
+        ]
+      ],
+      [
+        "s2-league3-game5",
+        168,
+        172,
+        "settlement",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-league3-game5",
+        169,
+        172,
+        "settlement",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-leagueM-game3",
+        93,
+        95,
+        "buy_dev",
+        [
+          "no_build"
+        ]
+      ],
+      [
+        "s2-leagueM-game3",
+        223,
+        225,
+        "city",
+        [
+          "buy_dev",
+          "no_build"
+        ]
+      ]
+    ]
+  }
+}
