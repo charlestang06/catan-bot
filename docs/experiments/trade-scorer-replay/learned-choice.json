@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "model": "conditional-logit-v1",
+  "features": [
+    "extra_card_paid",
+    "new_point_build",
+    "new_road_or_dev",
+    "best_recipe_progress",
+    "production_given_minus_requested",
+    "recipient_requested_card_availability",
+    "recipient_offered_card_scarcity",
+    "recipient_public_points"
+  ],
+  "weights": [
+    -1.286935796421,
+    1.861719220058,
+    1.031414739924,
+    0.641456027732,
+    0.336300188369,
+    1.129539833742,
+    -0.164507377807,
+    0.099669358897
+  ],
+  "ridge_precision": 2.0,
+  "penalized_train_nll": 55.51435070608498,
+  "development_ids": [
+    "s2-league5-game1",
+    "s2-league5-game2",
+    "s2-league5-game3",
+    "s2-league5-game4",
+    "s2-league5-game5"
+  ],
+  "development_fit_inputs_sha256": "2e795d0cbeee2d8b4977cb356842e36d224241f1a50ff7afea8421cfc61b103e",
+  "implementation_sha256": "c2b3fb221ca8b4b3b3231002b66e23232b76d2e3431f563a3c2b1b7c980e58d0",
+  "fit_input_proposals": 20,
+  "fit_in_domain_proposals": 17,
+  "fit_out_of_domain_proposals": 3,
+  "in_domain_paid_card_counts_by_size": [
+    16,
+    1
+  ],
+  "in_domain_ids": [
+    "s2-league5-game1:proposal:2430",
+    "s2-league5-game2:proposal:1010",
+    "s2-league5-game2:proposal:1574",
+    "s2-league5-game2:proposal:2001",
+    "s2-league5-game2:proposal:2079",
+    "s2-league5-game2:proposal:2574",
+    "s2-league5-game2:proposal:3339",
+    "s2-league5-game2:proposal:759",
+    "s2-league5-game3:proposal:1386",
+    "s2-league5-game3:proposal:506",
+    "s2-league5-game3:proposal:754",
+    "s2-league5-game3:proposal:912",
+    "s2-league5-game4:proposal:1400",
+    "s2-league5-game4:proposal:2867",
+    "s2-league5-game5:proposal:1221",
+    "s2-league5-game5:proposal:1947",
+    "s2-league5-game5:proposal:707"
+  ]
+}

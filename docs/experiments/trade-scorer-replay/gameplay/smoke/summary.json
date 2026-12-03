@@ -1,0 +1,108 @@
+{
+  "baseline": {
+    "games": 4,
+    "boards": 1,
+    "wins": 1,
+    "discordance": {
+      "neither": 3,
+      "both": 1
+    },
+    "delta": 0.0,
+    "whole_board_ci95": [
+      0.0,
+      0.0
+    ],
+    "changed_games": 0,
+    "offer_windows": 75,
+    "offers": 10,
+    "accepted": 6,
+    "extra": 0,
+    "extra_accepted": 0,
+    "next_spend_after_accepted_extra": {},
+    "spent_on_newly_funded_kind": 0,
+    "proposal_ms_median_p95": [
+      0.111458,
+      1.803412299999997
+    ],
+    "by_pool": {
+      "planner": {
+        "games": 4,
+        "wins": 1,
+        "baseline_wins": 1
+      }
+    }
+  },
+  "road": {
+    "games": 4,
+    "boards": 1,
+    "wins": 1,
+    "discordance": {
+      "neither": 3,
+      "both": 1
+    },
+    "delta": 0.0,
+    "whole_board_ci95": [
+      0.0,
+      0.0
+    ],
+    "changed_games": 4,
+    "offer_windows": 77,
+    "offers": 17,
+    "accepted": 7,
+    "extra": 5,
+    "extra_accepted": 4,
+    "next_spend_after_accepted_extra": {
+      "BUILD_ROAD": 4
+    },
+    "spent_on_newly_funded_kind": 4,
+    "proposal_ms_median_p95": [
+      0.210792,
+      1.9682168000000002
+    ],
+    "by_pool": {
+      "planner": {
+        "games": 4,
+        "wins": 1,
+        "baseline_wins": 1
+      }
+    }
+  },
+  "learned": {
+    "games": 4,
+    "boards": 1,
+    "wins": 2,
+    "discordance": {
+      "neither": 2,
+      "candidate_only": 1,
+      "both": 1
+    },
+    "delta": 0.25,
+    "whole_board_ci95": [
+      0.25,
+      0.25
+    ],
+    "changed_games": 4,
+    "offer_windows": 71,
+    "offers": 34,
+    "accepted": 19,
+    "extra": 25,
+    "extra_accepted": 13,
+    "next_spend_after_accepted_extra": {
+      "BUILD_ROAD": 4,
+      "BUY_DEVELOPMENT_CARD": 8,
+      "none": 1
+    },
+    "spent_on_newly_funded_kind": 12,
+    "proposal_ms_median_p95": [
+      0.366333,
+      1.1357080000000002
+    ],
+    "by_pool": {
+      "planner": {
+        "games": 4,
+        "wins": 2,
+        "baseline_wins": 1
+      }
+    }
+  }
+}

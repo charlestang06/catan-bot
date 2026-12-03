@@ -1,0 +1,901 @@
+{
+  "split": "development",
+  "fitting": "leave-one-development-game-out",
+  "weights_sha256": "a6a062015d846a0984eaa7b061167a48e22c7ad2ea474dbe253cec7cf8637e9c",
+  "source_decision_sha256": "25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1",
+  "source_label_sha256": "748632204aa49a5655e422a4f514a388ba65bf6f34ae93581733fac6ec55968d",
+  "all_direct": {
+    "n": 20,
+    "games": 5,
+    "in_domain": 17,
+    "scores": {
+      "conditional_logit": {
+        "top1_exact_count": 3,
+        "top1_terms_count": 10,
+        "top1_partner_count": 8,
+        "out_of_domain_counted_as_exact_miss": 3,
+        "tie_adjusted_top1_fraction_all": 0.15,
+        "tie_adjusted_top3_fraction_all": 0.575,
+        "mean_reciprocal_rank_in_domain": 0.4161408014349191,
+        "nll_nats_in_domain": 3.048821374120562
+      },
+      "development_size_prior": {
+        "top1_exact_count": 1,
+        "top1_terms_count": 3,
+        "top1_partner_count": 8,
+        "out_of_domain_counted_as_exact_miss": 3,
+        "tie_adjusted_top1_fraction_all": 0.02201388888888889,
+        "tie_adjusted_top3_fraction_all": 0.06604166666666667,
+        "mean_reciprocal_rank_in_domain": 0.10824867506331198,
+        "nll_nats_in_domain": 3.9402073455484525
+      },
+      "uniform_legal": {
+        "top1_exact_count": 1,
+        "top1_terms_count": 3,
+        "top1_partner_count": 8,
+        "out_of_domain_counted_as_exact_miss": 3,
+        "tie_adjusted_top1_fraction_all": 0.0104974843405365,
+        "tie_adjusted_top3_fraction_all": 0.031492453021609496,
+        "mean_reciprocal_rank_in_domain": 0.06074576514637107,
+        "nll_nats_in_domain": 4.458268986343953
+      }
+    }
+  },
+  "first_deployment_window": {
+    "n": 17,
+    "games": 5,
+    "in_domain": 15,
+    "scores": {
+      "conditional_logit": {
+        "top1_exact_count": 3,
+        "top1_terms_count": 8,
+        "top1_partner_count": 8,
+        "out_of_domain_counted_as_exact_miss": 2,
+        "tie_adjusted_top1_fraction_all": 0.17647058823529413,
+        "tie_adjusted_top3_fraction_all": 0.5588235294117647,
+        "mean_reciprocal_rank_in_domain": 0.4105151305151305,
+        "nll_nats_in_domain": 3.1886636943559576
+      },
+      "development_size_prior": {
+        "top1_exact_count": 1,
+        "top1_terms_count": 3,
+        "top1_partner_count": 7,
+        "out_of_domain_counted_as_exact_miss": 2,
+        "tie_adjusted_top1_fraction_all": 0.022630718954248365,
+        "tie_adjusted_top3_fraction_all": 0.06789215686274509,
+        "mean_reciprocal_rank_in_domain": 0.1072205013799216,
+        "nll_nats_in_domain": 3.970373541207628
+      },
+      "uniform_legal": {
+        "top1_exact_count": 1,
+        "top1_terms_count": 3,
+        "top1_partner_count": 7,
+        "out_of_domain_counted_as_exact_miss": 2,
+        "tie_adjusted_top1_fraction_all": 0.01078135412612137,
+        "tie_adjusted_top3_fraction_all": 0.03234406237836412,
+        "mean_reciprocal_rank_in_domain": 0.06013167937823735,
+        "nll_nats_in_domain": 4.477039769384972
+      }
+    }
+  },
+  "paired_whole_layout_differences": {
+    "development_size_prior": {
+      "nll": {
+        "learned_minus_reference": -0.8913859714278906,
+        "whole_board_95pct": [
+          -1.3359077459777502,
+          -0.7215086985325401
+        ],
+        "eligible_layouts": 5
+      },
+      "expected_tied_top1": {
+        "learned_minus_reference": 0.1279861111111111,
+        "whole_board_95pct": [
+          0.02833333333333333,
+          0.2619047619047619
+        ],
+        "eligible_layouts": 5
+      }
+    },
+    "uniform_legal": {
+      "nll": {
+        "learned_minus_reference": -1.4094476122233908,
+        "whole_board_95pct": [
+          -1.9813309964684653,
+          -1.203569593895164
+        ],
+        "eligible_layouts": 5
+      },
+      "expected_tied_top1": {
+        "learned_minus_reference": 0.1395025156594635,
+        "whole_board_95pct": [
+          0.039653611790595934,
+          0.2744937055281883
+        ],
+        "eligible_layouts": 5
+      }
+    }
+  },
+  "decisions": [
+    {
+      "id": "s2-league5-game1:proposal:2430",
+      "game_id": "s2-league5-game1",
+      "deployment_window": false,
+      "legal_candidate_count": 75,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 1.756253153750453,
+          "mrr": 0.41666666666666663
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.7013019741124933,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.013333333333333334,
+          "expected_tied_top3": 0.04,
+          "nll": 4.31748811353631,
+          "mrr": 0.06535140840737395
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game1:proposal:624",
+      "game_id": "s2-league5-game1",
+      "deployment_window": true,
+      "legal_candidate_count": 75,
+      "human_in_domain": false,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:1010",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 174,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": 5.487389399390821,
+          "mrr": 0.009009009009009009
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": 7.221105098182496,
+          "mrr": 0.00929185405207558
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.005747126436781609,
+          "expected_tied_top3": 0.017241379310344827,
+          "nll": 5.159055299214529,
+          "mrr": 0.03298357341889859
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:1574",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 138,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 3.2495497221797858,
+          "mrr": 0.5
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.020833333333333332,
+          "expected_tied_top3": 0.0625,
+          "nll": 3.958212387897521,
+          "mrr": 0.0928916078138358
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.007246376811594203,
+          "expected_tied_top3": 0.021739130434782608,
+          "nll": 4.927253685157205,
+          "mrr": 0.03991368233808771
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:2001",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 75,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 3.4380908661526406,
+          "mrr": 0.3333333333333333
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.6705303154457396,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.013333333333333334,
+          "expected_tied_top3": 0.04,
+          "nll": 4.31748811353631,
+          "mrr": 0.06535140840737395
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:2079",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 75,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 2.4585103622300237,
+          "mrr": 0.5
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.6705303154457396,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.013333333333333334,
+          "expected_tied_top3": 0.04,
+          "nll": 4.31748811353631,
+          "mrr": 0.06535140840737395
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:2574",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 126,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": true,
+          "terms": true,
+          "partner": true,
+          "expected_tied_top1": 1.0,
+          "expected_tied_top3": 1.0,
+          "nll": 3.0199049758365635,
+          "mrr": 1.0
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.020833333333333332,
+          "expected_tied_top3": 0.0625,
+          "nll": 3.9582123878975204,
+          "mrr": 0.0928916078138358
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.007936507936507936,
+          "expected_tied_top3": 0.023809523809523808,
+          "nll": 4.836281906951478,
+          "mrr": 0.042995718863818574
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:3339",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 63,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": 3.7839289366870177,
+          "mrr": 0.08012820512820512
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.670530315445739,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.015873015873015872,
+          "expected_tied_top3": 0.047619047619047616,
+          "nll": 4.143134726391533,
+          "mrr": 0.0750518397413614
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:607",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 45,
+      "human_in_domain": false,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game2:proposal:759",
+      "game_id": "s2-league5-game2",
+      "deployment_window": true,
+      "legal_candidate_count": 174,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": 3.448685502574619,
+          "mrr": 0.2
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.016666666666666666,
+          "expected_tied_top3": 0.05,
+          "nll": 4.1813559392117305,
+          "mrr": 0.07799784021586229
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.005747126436781609,
+          "expected_tied_top3": 0.017241379310344827,
+          "nll": 5.159055299214529,
+          "mrr": 0.03298357341889859
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game3:proposal:1386",
+      "game_id": "s2-league5-game3",
+      "deployment_window": true,
+      "legal_candidate_count": 114,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": 4.311845078883398,
+          "mrr": 0.07692307692307693
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.020833333333333332,
+          "expected_tied_top3": 0.0625,
+          "nll": 4.014301854548564,
+          "mrr": 0.0928916078138358
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.008771929824561403,
+          "expected_tied_top3": 0.02631578947368421,
+          "nll": 4.736198448394496,
+          "mrr": 0.04664731285989688
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game3:proposal:506",
+      "game_id": "s2-league5-game3",
+      "deployment_window": true,
+      "legal_candidate_count": 63,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.5,
+          "nll": 2.855379468549179,
+          "mrr": 0.29166666666666663
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.7266197820967837,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.015873015873015872,
+          "expected_tied_top3": 0.047619047619047616,
+          "nll": 4.143134726391533,
+          "mrr": 0.0750518397413614
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game3:proposal:754",
+      "game_id": "s2-league5-game3",
+      "deployment_window": true,
+      "legal_candidate_count": 57,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 2.836230265894096,
+          "mrr": 0.3333333333333333
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.041666666666666664,
+          "expected_tied_top3": 0.125,
+          "nll": 3.3211546739886186,
+          "mrr": 0.15733159073972947
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.017543859649122806,
+          "expected_tied_top3": 0.05263157894736842,
+          "nll": 4.04305126783455,
+          "mrr": 0.081210758147936
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game3:proposal:912",
+      "game_id": "s2-league5-game3",
+      "deployment_window": false,
+      "legal_candidate_count": 75,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 2.2437547909597417,
+          "mrr": 0.5
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.7266197820967832,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.013333333333333334,
+          "expected_tied_top3": 0.04,
+          "nll": 4.31748811353631,
+          "mrr": 0.06535140840737395
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game4:proposal:1400",
+      "game_id": "s2-league5-game4",
+      "deployment_window": true,
+      "legal_candidate_count": 75,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": true,
+          "terms": true,
+          "partner": true,
+          "expected_tied_top1": 1.0,
+          "expected_tied_top3": 1.0,
+          "nll": 1.9997204251163718,
+          "mrr": 1.0
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.708682081410116,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.013333333333333334,
+          "expected_tied_top3": 0.04,
+          "nll": 4.31748811353631,
+          "mrr": 0.06535140840737395
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game4:proposal:2867",
+      "game_id": "s2-league5-game4",
+      "deployment_window": true,
+      "legal_candidate_count": 87,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 2.5071808756209393,
+          "mrr": 0.3333333333333333
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.708682081410116,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.011494252873563218,
+          "expected_tied_top3": 0.034482758620689655,
+          "nll": 4.465908118654584,
+          "mrr": 0.05803287241744354
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game4:proposal:3237",
+      "game_id": "s2-league5-game4",
+      "deployment_window": false,
+      "legal_candidate_count": 45,
+      "human_in_domain": false,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": null,
+          "mrr": null
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game5:proposal:1221",
+      "game_id": "s2-league5-game5",
+      "deployment_window": true,
+      "legal_candidate_count": 45,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": true,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 1.0,
+          "nll": 2.4687760766458235,
+          "mrr": 0.3333333333333333
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": true,
+          "terms": true,
+          "partner": true,
+          "expected_tied_top1": 0.041666666666666664,
+          "expected_tied_top3": 0.125,
+          "nll": 3.311585222972468,
+          "mrr": 0.15733159073972947
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": true,
+          "terms": true,
+          "partner": true,
+          "expected_tied_top1": 0.022222222222222223,
+          "expected_tied_top3": 0.06666666666666667,
+          "nll": 3.8066624897703196,
+          "mrr": 0.09766551367891826
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game5:proposal:1947",
+      "game_id": "s2-league5-game5",
+      "deployment_window": true,
+      "legal_candidate_count": 87,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": true,
+          "terms": true,
+          "partner": true,
+          "expected_tied_top1": 1.0,
+          "expected_tied_top3": 1.0,
+          "nll": 2.9479555331466143,
+          "mrr": 1.0
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.7170503310806327,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.011494252873563218,
+          "expected_tied_top3": 0.034482758620689655,
+          "nll": 4.465908118654584,
+          "mrr": 0.05803287241744354
+        }
+      }
+    },
+    {
+      "id": "s2-league5-game5:proposal:707",
+      "game_id": "s2-league5-game5",
+      "deployment_window": true,
+      "legal_candidate_count": 75,
+      "human_in_domain": true,
+      "models": {
+        "conditional_logit": {
+          "dispatch": true,
+          "exact": false,
+          "terms": false,
+          "partner": false,
+          "expected_tied_top1": 0.0,
+          "expected_tied_top3": 0.0,
+          "nll": 3.0168079264314667,
+          "mrr": 0.16666666666666666
+        },
+        "development_size_prior": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.027777777777777776,
+          "expected_tied_top3": 0.08333333333333333,
+          "nll": 3.7170503310806327,
+          "mrr": 0.11595997768873996
+        },
+        "uniform_legal": {
+          "dispatch": true,
+          "exact": false,
+          "terms": true,
+          "partner": false,
+          "expected_tied_top1": 0.013333333333333334,
+          "expected_tied_top3": 0.04,
+          "nll": 4.31748811353631,
+          "mrr": 0.06535140840737395
+        }
+      }
+    }
+  ]
+}

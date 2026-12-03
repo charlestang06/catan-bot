@@ -1,0 +1,274 @@
+{
+  "verified": true,
+  "verified_source": {
+    "road_trade.py": "1c4724504b2cc83f0dbd0b918949efa897cea4618bebc722902331fbb35b83ae",
+    "learned_trade.py": "c2b3fb221ca8b4b3b3231002b66e23232b76d2e3431f563a3c2b1b7c980e58d0",
+    "learned-choice.json": "a6a062015d846a0984eaa7b061167a48e22c7ad2ea474dbe253cec7cf8637e9c",
+    "runner": "459a5ed4cc5ab54e6f3f7dad5e52d330ddb2b126e5641598ec816d76d536b20a",
+    "boards": "ea64ddba28ed2ed90bb22890ba877612bb3bfff05384aed41ee410c862d47591"
+  },
+  "verified_frozen_planner_archive_sha256": "9576433c7dd66c5122f2b3743b17f2ed6acef60e51b0c140a4f9ddb707bfa7bc",
+  "verified_engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "protocol_sha256": "a7c819e248a7bae00405ed5e1180b8d8598df529ac0ecccdcc7f04ae963e6d64",
+  "verified_panel_results": {
+    "smoke": {
+      "boards": 1,
+      "assignments": 4,
+      "arm_games": 12,
+      "verified_cases_sha256": "1ba3e3868eb56240a8b4ddab85c28b2cb60c7cd2a5db30c354b1fded925c5f7a",
+      "verified_summary_sha256": "10655355a13e7f9b77bfd67d8f9aa66d67b5ac98f136af42855b292e0086e36c",
+      "verified_summary_fields_per_arm": 16,
+      "summaries_equal": true,
+      "wins": {
+        "baseline": 1,
+        "road": 1,
+        "learned": 2
+      },
+      "paired_win_difference_ci95": {
+        "baseline": [
+          0.0,
+          0.0
+        ],
+        "road": [
+          0.0,
+          0.0
+        ],
+        "learned": [
+          0.25,
+          0.25
+        ]
+      }
+    },
+    "screen": {
+      "boards": 16,
+      "assignments": 64,
+      "arm_games": 192,
+      "verified_cases_sha256": "63e5ec5ad025d456d6df5df6e829201a165f1373aff168f5c16210277b5a9b4b",
+      "verified_summary_sha256": "e66783d30aa7ba7ce7b144b3413c8875d1c64a4a1a0f3de42e5170e3e2828037",
+      "verified_summary_fields_per_arm": 16,
+      "summaries_equal": true,
+      "wins": {
+        "baseline": 20,
+        "road": 18,
+        "learned": 22
+      },
+      "paired_win_difference_ci95": {
+        "baseline": [
+          0.0,
+          0.0
+        ],
+        "road": [
+          -0.140625,
+          0.078125
+        ],
+        "learned": [
+          -0.0625,
+          0.125
+        ]
+      }
+    },
+    "confirmation": {
+      "boards": 48,
+      "assignments": 192,
+      "arm_games": 576,
+      "verified_cases_sha256": "4901c6e2dbd4fc6d8f291f3444a2e250debb243f9519281c181c3d05315c9123",
+      "verified_summary_sha256": "b19f0768a4c966b15868a9270dc0f57ab674100a93d9ec054adcfd42f2372f2a",
+      "verified_summary_fields_per_arm": 16,
+      "summaries_equal": true,
+      "wins": {
+        "baseline": 74,
+        "road": 77,
+        "learned": 80
+      },
+      "paired_win_difference_ci95": {
+        "baseline": [
+          0.0,
+          0.0
+        ],
+        "road": [
+          -0.041666666666666664,
+          0.07291666666666667
+        ],
+        "learned": [
+          -0.036458333333333336,
+          0.09908854166665529
+        ]
+      }
+    }
+  },
+  "bootstrap_draws": 20000,
+  "whole_board_bootstrap_seed": 198955099,
+  "rerun_design": "All four seats on the excluded smoke board and the lowest-numbered confirmation board.",
+  "comparison": "Canonical JSON of every case field, replacing only per-actor decision latencies with the length of each list. Includes all action digests, setup moves, winners, trade terms and outcomes, and changed predecision observations.",
+  "full_game_reruns": 24,
+  "replayed_assignments": [
+    {
+      "board": 198953909,
+      "seat": 0,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "ad9d0c1427aa0bf89c9d454dde42527ec860198a526a12dfaeb8c3b5d3edac08",
+      "stored_case_sha256_after_same_normalization": "ad9d0c1427aa0bf89c9d454dde42527ec860198a526a12dfaeb8c3b5d3edac08",
+      "wins": {
+        "learned": false,
+        "baseline": false,
+        "road": false
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    },
+    {
+      "board": 198953909,
+      "seat": 1,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "d76eedb8f6410d861fefd64e155790362821cd8c4f68ec9298ea9d7700fadf58",
+      "stored_case_sha256_after_same_normalization": "d76eedb8f6410d861fefd64e155790362821cd8c4f68ec9298ea9d7700fadf58",
+      "wins": {
+        "baseline": false,
+        "road": false,
+        "learned": true
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    },
+    {
+      "board": 198953909,
+      "seat": 2,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "d48d44fb1389f40ce6de948d6fdd8e780dbefe7c6ed102bff6d90fba874f70f0",
+      "stored_case_sha256_after_same_normalization": "d48d44fb1389f40ce6de948d6fdd8e780dbefe7c6ed102bff6d90fba874f70f0",
+      "wins": {
+        "road": true,
+        "learned": true,
+        "baseline": true
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    },
+    {
+      "board": 198953909,
+      "seat": 3,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "802cc6a4be50578a71036d12c0d2cde356ea8a2b50df05aea376fe32bc778fa4",
+      "stored_case_sha256_after_same_normalization": "802cc6a4be50578a71036d12c0d2cde356ea8a2b50df05aea376fe32bc778fa4",
+      "wins": {
+        "learned": false,
+        "baseline": false,
+        "road": false
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    },
+    {
+      "board": 198954000,
+      "seat": 0,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "06751ffb995399634b2cfef65b076de5af539b98825b3e845c522dfa3934ba06",
+      "stored_case_sha256_after_same_normalization": "06751ffb995399634b2cfef65b076de5af539b98825b3e845c522dfa3934ba06",
+      "wins": {
+        "baseline": true,
+        "road": true,
+        "learned": true
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    },
+    {
+      "board": 198954000,
+      "seat": 1,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "7f499d0a86df4cd285ebffa09fb03938eeaf4ebe75c9c66225ae444a4e325efb",
+      "stored_case_sha256_after_same_normalization": "7f499d0a86df4cd285ebffa09fb03938eeaf4ebe75c9c66225ae444a4e325efb",
+      "wins": {
+        "road": true,
+        "learned": true,
+        "baseline": false
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    },
+    {
+      "board": 198954000,
+      "seat": 2,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "d05d0f5ccd718e6ccf85036572d525e17cfd5ca52f2ff611001aec948a28751a",
+      "stored_case_sha256_after_same_normalization": "d05d0f5ccd718e6ccf85036572d525e17cfd5ca52f2ff611001aec948a28751a",
+      "wins": {
+        "learned": false,
+        "baseline": true,
+        "road": true
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    },
+    {
+      "board": 198954000,
+      "seat": 3,
+      "replayed_arms": [
+        "baseline",
+        "road",
+        "learned"
+      ],
+      "canonical_case_sha256": "73099e0bc56fdcde42ec9fd9b45b5a0ad6a75e9583cc61926ded58c190018cba",
+      "stored_case_sha256_after_same_normalization": "73099e0bc56fdcde42ec9fd9b45b5a0ad6a75e9583cc61926ded58c190018cba",
+      "wins": {
+        "baseline": true,
+        "road": true,
+        "learned": false
+      },
+      "changed_observations": [
+        "learned",
+        "road"
+      ]
+    }
+  ]
+}
