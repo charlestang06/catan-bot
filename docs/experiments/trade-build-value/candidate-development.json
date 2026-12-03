@@ -1,0 +1,305 @@
+{
+  "development_games": [
+    "s2-league5-game1",
+    "s2-league5-game2",
+    "s2-league5-game3",
+    "s2-league5-game4",
+    "s2-league5-game5"
+  ],
+  "state_counts": {
+    "first_windows": 329,
+    "nonempty_fallback_menus": 102,
+    "complete_history_among_nonempty": 102,
+    "history_different_from_learned": 23,
+    "protected_proposals": 54,
+    "history_different_from_terms": 4,
+    "history_different_from_prior": 6
+  },
+  "number_of_distinct_safe_prices_per_nonempty_fallback": {
+    "1": 19,
+    "2": 13,
+    "3": 15,
+    "4": 21,
+    "5": 6,
+    "6": 3,
+    "7": 9,
+    "8": 4,
+    "9": 3,
+    "11": 7,
+    "12": 2
+  },
+  "first_changed_rank_per_reference": {
+    "learned": {
+      "id": "s2-league5-game1:ordinary:25",
+      "seat": 0,
+      "hand": [
+        1,
+        0,
+        2,
+        1,
+        0
+      ],
+      "prefix": [
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "safe_menu": 13,
+      "history_top": {
+        "offer": {
+          "recipient": 1,
+          "give": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "score": 2.620008286166018,
+        "learned_logit": 2.4678158579580227,
+        "payoff": 0.08174832518689569,
+        "probabilities": [
+          0.21656064667369238,
+          0.19861397598303038,
+          0.18838472554536584,
+          0.20783472505142972,
+          0.1886059267464816
+        ],
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.3933333333333333,
+          0.0
+        ]
+      },
+      "comparator_top": {
+        "offer": {
+          "recipient": 1,
+          "give": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "score": 2.482437605278414,
+        "learned_logit": 2.482437605278414,
+        "payoff": 0.0,
+        "probabilities": [],
+        "values": []
+      }
+    },
+    "terms": {
+      "id": "s2-league5-game2:ordinary:146",
+      "seat": 3,
+      "hand": [
+        0,
+        3,
+        0,
+        1,
+        1
+      ],
+      "prefix": [
+        9,
+        6,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "safe_menu": 20,
+      "history_top": {
+        "offer": {
+          "recipient": 0,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "score": 2.470769724235046,
+        "learned_logit": 2.3531548181936603,
+        "payoff": 0.06317542665629317,
+        "probabilities": [
+          0.21991383022124691,
+          0.6114946909509119,
+          0.08516546992049581,
+          0.042662713127508384,
+          0.04076329577983687
+        ],
+        "values": [
+          0.18085648148148148,
+          0.02999999999999997,
+          0.02999999999999997,
+          0.02999999999999997,
+          0.02999999999999997
+        ]
+      },
+      "comparator_top": {
+        "offer": {
+          "recipient": 2,
+          "give": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "score": 2.5251475811009176,
+        "learned_logit": 2.2601005512181667,
+        "payoff": 0.1423668118302468,
+        "probabilities": [
+          0.1793579097288227,
+          0.2536496760472926,
+          0.12274760526096104,
+          0.28567833516164437,
+          0.15856647380127922
+        ],
+        "values": [
+          0.02999999999999997,
+          0.02999999999999997,
+          0.02999999999999997,
+          0.42333333333333334,
+          0.02999999999999997
+        ]
+      }
+    },
+    "prior": {
+      "id": "s2-league5-game2:ordinary:181",
+      "seat": 3,
+      "hand": [
+        0,
+        1,
+        0,
+        1,
+        1
+      ],
+      "prefix": [
+        11,
+        8,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "safe_menu": 6,
+      "history_top": {
+        "offer": {
+          "recipient": 0,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "score": 2.318576143168623,
+        "learned_logit": 2.2825230496400515,
+        "payoff": 0.019365483871111557,
+        "probabilities": [
+          0.15151335295772075,
+          0.7503185415177541,
+          0.05247042048206325,
+          0.02382639102478442,
+          0.021871294017677338
+        ],
+        "values": [
+          -0.12418981481481481,
+          0.04500000000000001,
+          0.04500000000000001,
+          0.04500000000000001,
+          0.04500000000000001
+        ]
+      },
+      "comparator_top": {
+        "offer": {
+          "recipient": 0,
+          "give": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "score": 2.421643272542676,
+        "learned_logit": 2.2700674871078665,
+        "payoff": 0.0814171029668412,
+        "probabilities": [
+          0.2544502617801047,
+          0.22198952879581152,
+          0.13298429319371727,
+          0.22408376963350785,
+          0.16649214659685863
+        ],
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.3633333333333334,
+          0.0
+        ]
+      }
+    }
+  },
+  "scope": "Fallback rankings after incumbent abstention, before the final own-win veto. The five historic development games supply deterministic sanity checks only.",
+  "candidate_sha256": "e63e0dc69d345160da274c0ab27ef78f04d132e22c693d229d42008c2d8a30a1"
+}

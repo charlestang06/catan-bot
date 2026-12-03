@@ -1,0 +1,19 @@
+{
+  "question": "Does a model of the active player's next spend after a completed human exchange improve a guarded AI pricing decision?",
+  "training_and_scope": "Keep the published Season 35 parameters and STAC price weights fixed. Model development may use the original five STAC development games for implementation and action diagnostics. No fit, weight selection or gate changes from the seven STAC evaluation games, new pilot or confirmation. Full-game primary contrasts and release rule are in gameplay/protocol.json. The frozen v5 research reference is the release benchmark for this study. GitHub main at 628fe868 has the v3 ordinary planner.",
+  "human_transport": {
+    "source": "All previously versioned native decisions in the seven-game STAC evaluation split. The human next-spend forecast was trained only on Season 35. These STAC games were already used for other models' evaluations. Use the five development games as an implementation and separate descriptive check.",
+    "denominator": "All verified completed domestic exchanges with the actor's terms and an explicit subsequent end of the same turn. Require an uninterrupted run of source action indices up to the first build or end so an unknown earlier spend cannot be skipped. Road includes free roads. Identify all domestic exchanges in a multi-deal turn; additionally score the first eligible exchange per board and turn as a sensitivity check.",
+    "predictors": ["frozen championship class frequencies", "frozen terms-only", "frozen terms and public prefix"],
+    "observations": "Feed each player's tracker their own ordinary pre-action views in chronological order. Forecast the recorded active player's next build, development purchase or end without a spend. Record exact-history and fallback coverage, pooled log loss (nats), multiclass Brier, top-one agreement, confusion, probability calibration and paired whole-game bootstrap contrasts. Labels remain separate from model input. Do not convert a missing turn end, skipped source action, rejected offer or hypothetical trade into a supervised outcome.",
+    "bootstrap": {"seed": 198964697, "resamples": 20000}
+  },
+  "single_offer_intervention": {
+    "source": "32 separate simulator layouts 198967000 through 198967031. On board index i take seats floor(i/2) modulo four and its next clockwise seat. Even boards have all three v5 rivals, odd boards one v5 plus the OWS and port specialists. Use the gameplay experiment's rotation, response policies and opportunity rules.",
+    "root": "From a common learned-scorer trajectory, take the first position where the forecast scorer and learned scorer actually propose different offers. Keep every qualifying root and report coverage over all 64 board-seat assignments. No selection on acceptance, game wins, stage or score margin.",
+    "intervention": "Clone the exact game, hands, turn and warmed policies. At this single eligible window play the learned offer, the history-weighted offer or no offer. Recipients choose their legal response. After that window all three branches use the identical learned pricing policy and standard v5 play. Four future chance tapes per root re-shuffle only the remaining development deck, share dice by turn and steal randomness by turn/occurrence. All policies only see their own actor views. Count complete focal wins; report whole-board intervals over qualifying boards and the first inspected root by seed/seat order. This small conditional experiment is diagnostic.",
+    "chance_namespace": 198967697,
+    "bootstrap_seed": 198967702
+  },
+  "reporting": "Inspect at least one differing trade with give and receive baskets, chosen partner, newly fundable actions, follow-through and opportunity cost. Report total wall-clock proposal latency and public tracker overhead if available, and distinguish simulated response behavior from human acceptance."
+}
