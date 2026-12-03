@@ -1,0 +1,53 @@
+{
+  "revision": "a0d4876ab3f3726471fede7e0c9ad35c43d40b92",
+  "frozen_planner": "a691c401256c738205284ade398be7f0abc2c775",
+  "archive_only": true,
+  "original_checkout_source_denied": true,
+  "primary_games": 4608,
+  "deployment_games": 768,
+  "matched_deployment_replays": 4,
+  "checks": [
+    {
+      "script": "analysis/paired.py",
+      "args": [
+        "confirmation"
+      ],
+      "byte_identical_outputs": {
+        "analysis/confirmation.json": "86f060fb6bdc4808951d6a36a95bb3fbd6f5d5a16b251818dc701848dfd1c426"
+      }
+    },
+    {
+      "script": "analysis/verify.py",
+      "args": [
+        "confirmation"
+      ],
+      "byte_identical_outputs": {
+        "analysis/confirmation-verification.json": "c4e8cff240060a8959c56703422dc5bbacd29782346aad9155297155b96b135d"
+      }
+    },
+    {
+      "script": "primary_verdict.py",
+      "args": [],
+      "byte_identical_outputs": {
+        "primary-verdict.json": "dba40d1fc525886fa88786b3fdf7e288495adc29c7809cc88d52585ced77a14e"
+      }
+    },
+    {
+      "script": "adoption/run.py",
+      "args": [
+        "verify",
+        "learned"
+      ],
+      "byte_identical_outputs": {}
+    },
+    {
+      "script": "adoption/independent.py",
+      "args": [],
+      "byte_identical_outputs": {
+        "adoption/independent-verification.json": "86e8b18ccbf71e732460cb405856c1c9a4f364e0883b4c880d87cebab0fff13c"
+      }
+    }
+  ],
+  "deployment_raw_sha256": "e435d69831b2939d10e915429dbbb29674f60dafa06d08b731f51f80ef99a77b",
+  "deployment_receipt_sha256": "86e8b18ccbf71e732460cb405856c1c9a4f364e0883b4c880d87cebab0fff13c"
+}
