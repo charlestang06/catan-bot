@@ -73,8 +73,10 @@ def _pair_quality(pips):
     return pips.sum() + rates @ (1.0, 1.0, 1.7, 2.0) + 1.2 * np.count_nonzero(pips)
 
 
-def opening_slate(view: Observation, incumbent: Action) -> tuple[OpeningCandidate, ...]:
-    """Retain the incumbent and three distinct exact legal public alternatives."""
+def opening_slate(
+    view: Observation, incumbent: Action, *, include_remaining: bool = False
+) -> tuple[OpeningCandidate, ...]:
+    """Retain four candidates; optionally append remaining legal sites in recipe order."""
     stage = setup_stage(view)
     if stage is None or not any(action is incumbent for action in view.legal_actions):
         raise ValueError("need an original action from a standard settlement setup menu")
@@ -194,6 +196,9 @@ def opening_slate(view: Observation, incumbent: Action) -> tuple[OpeningCandidat
             candidate = max(alternatives, key=ordering)
             slate.append(candidate[0])
             alternatives.remove(candidate)
+    if include_remaining:
+        alternatives.sort(key=lambda entry: entry[0].recipe_score, reverse=True)
+        slate.extend(entry[0] for entry in alternatives)
     return tuple(slate)
 
 

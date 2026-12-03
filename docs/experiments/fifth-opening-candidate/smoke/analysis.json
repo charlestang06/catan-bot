@@ -1,0 +1,1583 @@
+{
+  "role": "smoke",
+  "boards": 2,
+  "assignments": 8,
+  "wins": {
+    "recipe": 2,
+    "slate4": 2,
+    "recipe5": 1,
+    "fallback5": 1
+  },
+  "selected_fallback_extra": 1,
+  "selected_recipe_extra": 1,
+  "distinct_nominees": 6,
+  "paired": {
+    "fallback5_vs_slate4": {
+      "mean": -0.125,
+      "boards": 2,
+      "bootstrap_95": null,
+      "assignments": 8,
+      "won_by_arm_alone": 0,
+      "won_by_comparator_alone": 1,
+      "changed_nominal_first": 1,
+      "changed_ordered_first": 1,
+      "changed_unordered_pair": 1,
+      "changed_complete_setup": 1,
+      "wins_on_changed_setups": [
+        0,
+        1
+      ]
+    },
+    "fallback5_vs_recipe5": {
+      "mean": 0.0,
+      "boards": 2,
+      "bootstrap_95": null,
+      "assignments": 8,
+      "won_by_arm_alone": 0,
+      "won_by_comparator_alone": 0,
+      "changed_nominal_first": 0,
+      "changed_ordered_first": 0,
+      "changed_unordered_pair": 0,
+      "changed_complete_setup": 0,
+      "wins_on_changed_setups": [
+        0,
+        0
+      ]
+    },
+    "recipe5_vs_slate4": {
+      "mean": -0.125,
+      "boards": 2,
+      "bootstrap_95": null,
+      "assignments": 8,
+      "won_by_arm_alone": 0,
+      "won_by_comparator_alone": 1,
+      "changed_nominal_first": 1,
+      "changed_ordered_first": 1,
+      "changed_unordered_pair": 1,
+      "changed_complete_setup": 1,
+      "wins_on_changed_setups": [
+        0,
+        1
+      ]
+    },
+    "slate4_vs_recipe": {
+      "mean": 0.0,
+      "boards": 2,
+      "bootstrap_95": null,
+      "assignments": 8,
+      "won_by_arm_alone": 0,
+      "won_by_comparator_alone": 0,
+      "changed_nominal_first": 0,
+      "changed_ordered_first": 0,
+      "changed_unordered_pair": 0,
+      "changed_complete_setup": 0,
+      "wins_on_changed_setups": [
+        0,
+        0
+      ]
+    },
+    "fallback5_vs_recipe": {
+      "mean": -0.125,
+      "boards": 2,
+      "bootstrap_95": null,
+      "assignments": 8,
+      "won_by_arm_alone": 0,
+      "won_by_comparator_alone": 1,
+      "changed_nominal_first": 1,
+      "changed_ordered_first": 1,
+      "changed_unordered_pair": 1,
+      "changed_complete_setup": 1,
+      "wins_on_changed_setups": [
+        0,
+        1
+      ]
+    }
+  },
+  "played": {
+    "arm_outcomes": 32,
+    "assignments": 8,
+    "games_executed": 17,
+    "unique_continuations": 9
+  },
+  "arm_metrics": {
+    "recipe": {
+      "wins": 2,
+      "predicted_road_matches_live": 8,
+      "selected_extra": null,
+      "seat4_reordered": 1,
+      "own_named_target": {
+        "assignments": 8,
+        "target_named": 8,
+        "port_named": 3,
+        "open_after_setup": 6,
+        "reachable_with_one_more_road": 6,
+        "harbor_at_setup": 0,
+        "harbor_acquired_post_setup": 2,
+        "harbor_owned_anytime": 2,
+        "eligible_discount_games": 1,
+        "unique_discount_games": 1,
+        "unique_discount_by_roll_32": 0
+      },
+      "timing": {
+        "first_spend_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 8,
+            "32": 8,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 3.5,
+            "64": 3.5
+          }
+        },
+        "first_point_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 4,
+            "32": 5,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 20.875,
+            "64": 28
+          }
+        },
+        "second_point_roll": {
+          "observed": 5,
+          "by_roll": {
+            "16": 0,
+            "32": 1,
+            "64": 3
+          },
+          "capped_mean_by_roll": {
+            "32": 31.375,
+            "64": 54.25
+          }
+        }
+      },
+      "decision_ms": {
+        "median": 79.1982079972513,
+        "p95": 91.77567898877896,
+        "n": 8
+      }
+    },
+    "slate4": {
+      "wins": 2,
+      "predicted_road_matches_live": 8,
+      "selected_extra": null,
+      "seat4_reordered": 1,
+      "own_named_target": {
+        "assignments": 8,
+        "target_named": 8,
+        "port_named": 3,
+        "open_after_setup": 6,
+        "reachable_with_one_more_road": 6,
+        "harbor_at_setup": 0,
+        "harbor_acquired_post_setup": 2,
+        "harbor_owned_anytime": 2,
+        "eligible_discount_games": 1,
+        "unique_discount_games": 1,
+        "unique_discount_by_roll_32": 0
+      },
+      "timing": {
+        "first_spend_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 8,
+            "32": 8,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 3.5,
+            "64": 3.5
+          }
+        },
+        "first_point_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 4,
+            "32": 5,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 20.875,
+            "64": 28
+          }
+        },
+        "second_point_roll": {
+          "observed": 5,
+          "by_roll": {
+            "16": 0,
+            "32": 1,
+            "64": 3
+          },
+          "capped_mean_by_roll": {
+            "32": 31.375,
+            "64": 54.25
+          }
+        }
+      },
+      "decision_ms": {
+        "median": 103.91487658489496,
+        "p95": 132.7278274926357,
+        "n": 8
+      }
+    },
+    "recipe5": {
+      "wins": 1,
+      "predicted_road_matches_live": 8,
+      "selected_extra": 1,
+      "seat4_reordered": 1,
+      "own_named_target": {
+        "assignments": 8,
+        "target_named": 8,
+        "port_named": 4,
+        "open_after_setup": 7,
+        "reachable_with_one_more_road": 7,
+        "harbor_at_setup": 0,
+        "harbor_acquired_post_setup": 3,
+        "harbor_owned_anytime": 3,
+        "eligible_discount_games": 1,
+        "unique_discount_games": 1,
+        "unique_discount_by_roll_32": 0
+      },
+      "timing": {
+        "first_spend_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 8,
+            "32": 8,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 3.5,
+            "64": 3.5
+          }
+        },
+        "first_point_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 4,
+            "32": 5,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 20.875,
+            "64": 28
+          }
+        },
+        "second_point_roll": {
+          "observed": 5,
+          "by_roll": {
+            "16": 0,
+            "32": 1,
+            "64": 3
+          },
+          "capped_mean_by_roll": {
+            "32": 31.375,
+            "64": 54.75
+          }
+        }
+      },
+      "decision_ms": {
+        "median": 107.03698016004637,
+        "p95": 139.49886095360853,
+        "n": 8
+      }
+    },
+    "fallback5": {
+      "wins": 1,
+      "predicted_road_matches_live": 8,
+      "selected_extra": 1,
+      "seat4_reordered": 1,
+      "own_named_target": {
+        "assignments": 8,
+        "target_named": 8,
+        "port_named": 4,
+        "open_after_setup": 7,
+        "reachable_with_one_more_road": 7,
+        "harbor_at_setup": 0,
+        "harbor_acquired_post_setup": 3,
+        "harbor_owned_anytime": 3,
+        "eligible_discount_games": 1,
+        "unique_discount_games": 1,
+        "unique_discount_by_roll_32": 0
+      },
+      "timing": {
+        "first_spend_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 8,
+            "32": 8,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 3.5,
+            "64": 3.5
+          }
+        },
+        "first_point_roll": {
+          "observed": 8,
+          "by_roll": {
+            "16": 4,
+            "32": 5,
+            "64": 8
+          },
+          "capped_mean_by_roll": {
+            "32": 20.875,
+            "64": 28
+          }
+        },
+        "second_point_roll": {
+          "observed": 5,
+          "by_roll": {
+            "16": 0,
+            "32": 1,
+            "64": 3
+          },
+          "capped_mean_by_roll": {
+            "32": 31.375,
+            "64": 54.75
+          }
+        }
+      },
+      "decision_ms": {
+        "median": 301.9617098616436,
+        "p95": 394.888929114677,
+        "n": 8
+      }
+    }
+  },
+  "targets_on_selected_fallback_port": {
+    "recipe": {
+      "assignments": 1,
+      "target_named": 1,
+      "port_named": 1,
+      "open_after_setup": 1,
+      "reachable_with_one_more_road": 0,
+      "harbor_at_setup": 0,
+      "harbor_acquired_post_setup": 1,
+      "harbor_owned_anytime": 1,
+      "eligible_discount_games": 1,
+      "unique_discount_games": 1,
+      "unique_discount_by_roll_32": 0
+    },
+    "slate4": {
+      "assignments": 1,
+      "target_named": 1,
+      "port_named": 1,
+      "open_after_setup": 1,
+      "reachable_with_one_more_road": 0,
+      "harbor_at_setup": 0,
+      "harbor_acquired_post_setup": 1,
+      "harbor_owned_anytime": 1,
+      "eligible_discount_games": 1,
+      "unique_discount_games": 1,
+      "unique_discount_by_roll_32": 0
+    },
+    "recipe5": {
+      "assignments": 1,
+      "target_named": 1,
+      "port_named": 1,
+      "open_after_setup": 1,
+      "reachable_with_one_more_road": 1,
+      "harbor_at_setup": 0,
+      "harbor_acquired_post_setup": 1,
+      "harbor_owned_anytime": 1,
+      "eligible_discount_games": 0,
+      "unique_discount_games": 0,
+      "unique_discount_by_roll_32": 0
+    },
+    "fallback5": {
+      "assignments": 1,
+      "target_named": 1,
+      "port_named": 1,
+      "open_after_setup": 1,
+      "reachable_with_one_more_road": 1,
+      "harbor_at_setup": 0,
+      "harbor_acquired_post_setup": 1,
+      "harbor_owned_anytime": 1,
+      "eligible_discount_games": 0,
+      "unique_discount_games": 0,
+      "unique_discount_by_roll_32": 0
+    }
+  },
+  "public_score_coverage": {
+    "assignments": 8,
+    "some_unoffered_site_beats_four": 1,
+    "both_nominees_miss_all_improvements": 0,
+    "recipe_extra": {
+      "beat_four": 1,
+      "attained_full_best_when_four_beaten": 1,
+      "named_port": 2
+    },
+    "fallback_extra": {
+      "beat_four": 1,
+      "attained_full_best_when_four_beaten": 1,
+      "named_port": 3
+    }
+  },
+  "by_seat": {
+    "1": {
+      "boards": 2,
+      "assignments": 2,
+      "wins": {
+        "recipe": 1,
+        "slate4": 1,
+        "recipe5": 1,
+        "fallback5": 1
+      },
+      "selected_fallback_extra": 0,
+      "selected_recipe_extra": 0,
+      "distinct_nominees": 2,
+      "paired": {
+        "fallback5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe5": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "recipe5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "slate4_vs_recipe": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "2": {
+      "boards": 2,
+      "assignments": 2,
+      "wins": {
+        "recipe": 0,
+        "slate4": 0,
+        "recipe5": 0,
+        "fallback5": 0
+      },
+      "selected_fallback_extra": 0,
+      "selected_recipe_extra": 0,
+      "distinct_nominees": 2,
+      "paired": {
+        "fallback5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe5": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "recipe5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "slate4_vs_recipe": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "3": {
+      "boards": 2,
+      "assignments": 2,
+      "wins": {
+        "recipe": 1,
+        "slate4": 1,
+        "recipe5": 0,
+        "fallback5": 0
+      },
+      "selected_fallback_extra": 1,
+      "selected_recipe_extra": 1,
+      "distinct_nominees": 0,
+      "paired": {
+        "fallback5_vs_slate4": {
+          "mean": -0.5,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 1,
+          "changed_nominal_first": 1,
+          "changed_ordered_first": 1,
+          "changed_unordered_pair": 1,
+          "changed_complete_setup": 1,
+          "wins_on_changed_setups": [
+            0,
+            1
+          ]
+        },
+        "fallback5_vs_recipe5": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "recipe5_vs_slate4": {
+          "mean": -0.5,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 1,
+          "changed_nominal_first": 1,
+          "changed_ordered_first": 1,
+          "changed_unordered_pair": 1,
+          "changed_complete_setup": 1,
+          "wins_on_changed_setups": [
+            0,
+            1
+          ]
+        },
+        "slate4_vs_recipe": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe": {
+          "mean": -0.5,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 1,
+          "changed_nominal_first": 1,
+          "changed_ordered_first": 1,
+          "changed_unordered_pair": 1,
+          "changed_complete_setup": 1,
+          "wins_on_changed_setups": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "4": {
+      "boards": 2,
+      "assignments": 2,
+      "wins": {
+        "recipe": 0,
+        "slate4": 0,
+        "recipe5": 0,
+        "fallback5": 0
+      },
+      "selected_fallback_extra": 0,
+      "selected_recipe_extra": 0,
+      "distinct_nominees": 2,
+      "paired": {
+        "fallback5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe5": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "recipe5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "slate4_vs_recipe": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe": {
+          "mean": 0.0,
+          "boards": 2,
+          "bootstrap_95": null,
+          "assignments": 2,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "paired_rolling_tempo": {
+    "fallback5_vs_slate4": {
+      "first_spend_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "first_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "second_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      }
+    },
+    "fallback5_vs_recipe5": {
+      "first_spend_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "first_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "second_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      }
+    },
+    "recipe5_vs_slate4": {
+      "first_spend_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "first_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "second_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      }
+    },
+    "slate4_vs_recipe": {
+      "first_spend_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "first_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "second_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      }
+    },
+    "fallback5_vs_recipe": {
+      "first_spend_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "first_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      },
+      "second_point_roll": {
+        "mean": 0.0,
+        "boards": 2,
+        "bootstrap_95": null
+      }
+    }
+  },
+  "selection_wall_ms": {
+    "median": 302.1876664715819,
+    "p95": 395.10165617684834,
+    "n": 8
+  },
+  "seat4_order_ms_by_arm": {
+    "recipe": {
+      "median": 17.32974947663024,
+      "p95": 22.91979938163422,
+      "n": 2
+    },
+    "slate4": {
+      "median": 17.32974947663024,
+      "p95": 22.91979938163422,
+      "n": 2
+    },
+    "recipe5": {
+      "median": 17.32974947663024,
+      "p95": 22.91979938163422,
+      "n": 2
+    },
+    "fallback5": {
+      "median": 17.32974947663024,
+      "p95": 22.91979938163422,
+      "n": 2
+    }
+  },
+  "cases": {
+    "first_change": {
+      "board": 198806998,
+      "seat": 3,
+      "slate": [
+        15,
+        20,
+        4,
+        39
+      ],
+      "ordinary_extra": 10,
+      "targeted_extra": 10,
+      "arms": {
+        "recipe": {
+          "first": 4,
+          "pair": [
+            4,
+            1
+          ],
+          "first_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "WHEAT",
+              6
+            ],
+            [
+              "WOOD",
+              5
+            ]
+          ],
+          "second_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "ORE",
+              10
+            ],
+            [
+              "SHEEP",
+              9
+            ]
+          ],
+          "recipe_score": 24.137500000000003,
+          "fallback_score_bonus": 1.43359375,
+          "winner": 3,
+          "focal_vp": 10,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": null,
+            "one_road_reachable": false,
+            "open_after_setup": false,
+            "owned_at_setup": false,
+            "port": null,
+            "settled_roll": null,
+            "target": 14
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        },
+        "slate4": {
+          "first": 4,
+          "pair": [
+            4,
+            1
+          ],
+          "first_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "WHEAT",
+              6
+            ],
+            [
+              "WOOD",
+              5
+            ]
+          ],
+          "second_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "ORE",
+              10
+            ],
+            [
+              "SHEEP",
+              9
+            ]
+          ],
+          "recipe_score": 24.137500000000003,
+          "fallback_score_bonus": 1.43359375,
+          "winner": 3,
+          "focal_vp": 10,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": null,
+            "one_road_reachable": false,
+            "open_after_setup": false,
+            "owned_at_setup": false,
+            "port": null,
+            "settled_roll": null,
+            "target": 14
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        },
+        "recipe5": {
+          "first": 10,
+          "pair": [
+            10,
+            22
+          ],
+          "first_faces": [
+            [
+              "WOOD",
+              3
+            ],
+            [
+              "WHEAT",
+              8
+            ],
+            [
+              "ORE",
+              4
+            ]
+          ],
+          "second_faces": [
+            [
+              "SHEEP",
+              9
+            ],
+            [
+              "BRICK",
+              6
+            ],
+            [
+              "WOOD",
+              2
+            ]
+          ],
+          "recipe_score": 23.333333333333332,
+          "fallback_score_bonus": 3.2291015625,
+          "winner": 1,
+          "focal_vp": 8,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": 71,
+            "one_road_reachable": true,
+            "open_after_setup": true,
+            "owned_at_setup": false,
+            "port": {
+              "ratio": 3,
+              "resource": null,
+              "vertices": [
+                32,
+                33
+              ]
+            },
+            "settled_roll": 71,
+            "target": 32
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        },
+        "fallback5": {
+          "first": 10,
+          "pair": [
+            10,
+            22
+          ],
+          "first_faces": [
+            [
+              "WOOD",
+              3
+            ],
+            [
+              "WHEAT",
+              8
+            ],
+            [
+              "ORE",
+              4
+            ]
+          ],
+          "second_faces": [
+            [
+              "SHEEP",
+              9
+            ],
+            [
+              "BRICK",
+              6
+            ],
+            [
+              "WOOD",
+              2
+            ]
+          ],
+          "recipe_score": 23.333333333333332,
+          "fallback_score_bonus": 3.2291015625,
+          "winner": 1,
+          "focal_vp": 8,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": 71,
+            "one_road_reachable": true,
+            "open_after_setup": true,
+            "owned_at_setup": false,
+            "port": {
+              "ratio": 3,
+              "resource": null,
+              "vertices": [
+                32,
+                33
+              ]
+            },
+            "settled_roll": 71,
+            "target": 32
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        }
+      }
+    },
+    "first_loss": {
+      "board": 198806998,
+      "seat": 3,
+      "slate": [
+        15,
+        20,
+        4,
+        39
+      ],
+      "ordinary_extra": 10,
+      "targeted_extra": 10,
+      "arms": {
+        "recipe": {
+          "first": 4,
+          "pair": [
+            4,
+            1
+          ],
+          "first_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "WHEAT",
+              6
+            ],
+            [
+              "WOOD",
+              5
+            ]
+          ],
+          "second_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "ORE",
+              10
+            ],
+            [
+              "SHEEP",
+              9
+            ]
+          ],
+          "recipe_score": 24.137500000000003,
+          "fallback_score_bonus": 1.43359375,
+          "winner": 3,
+          "focal_vp": 10,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": null,
+            "one_road_reachable": false,
+            "open_after_setup": false,
+            "owned_at_setup": false,
+            "port": null,
+            "settled_roll": null,
+            "target": 14
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        },
+        "slate4": {
+          "first": 4,
+          "pair": [
+            4,
+            1
+          ],
+          "first_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "WHEAT",
+              6
+            ],
+            [
+              "WOOD",
+              5
+            ]
+          ],
+          "second_faces": [
+            [
+              "BRICK",
+              11
+            ],
+            [
+              "ORE",
+              10
+            ],
+            [
+              "SHEEP",
+              9
+            ]
+          ],
+          "recipe_score": 24.137500000000003,
+          "fallback_score_bonus": 1.43359375,
+          "winner": 3,
+          "focal_vp": 10,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": null,
+            "one_road_reachable": false,
+            "open_after_setup": false,
+            "owned_at_setup": false,
+            "port": null,
+            "settled_roll": null,
+            "target": 14
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        },
+        "recipe5": {
+          "first": 10,
+          "pair": [
+            10,
+            22
+          ],
+          "first_faces": [
+            [
+              "WOOD",
+              3
+            ],
+            [
+              "WHEAT",
+              8
+            ],
+            [
+              "ORE",
+              4
+            ]
+          ],
+          "second_faces": [
+            [
+              "SHEEP",
+              9
+            ],
+            [
+              "BRICK",
+              6
+            ],
+            [
+              "WOOD",
+              2
+            ]
+          ],
+          "recipe_score": 23.333333333333332,
+          "fallback_score_bonus": 3.2291015625,
+          "winner": 1,
+          "focal_vp": 8,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": 71,
+            "one_road_reachable": true,
+            "open_after_setup": true,
+            "owned_at_setup": false,
+            "port": {
+              "ratio": 3,
+              "resource": null,
+              "vertices": [
+                32,
+                33
+              ]
+            },
+            "settled_roll": 71,
+            "target": 32
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        },
+        "fallback5": {
+          "first": 10,
+          "pair": [
+            10,
+            22
+          ],
+          "first_faces": [
+            [
+              "WOOD",
+              3
+            ],
+            [
+              "WHEAT",
+              8
+            ],
+            [
+              "ORE",
+              4
+            ]
+          ],
+          "second_faces": [
+            [
+              "SHEEP",
+              9
+            ],
+            [
+              "BRICK",
+              6
+            ],
+            [
+              "WOOD",
+              2
+            ]
+          ],
+          "recipe_score": 23.333333333333332,
+          "fallback_score_bonus": 3.2291015625,
+          "winner": 1,
+          "focal_vp": 8,
+          "target": {
+            "attributable_trade_roll": null,
+            "eligible_trade_roll": null,
+            "harbor_settled_roll": 71,
+            "one_road_reachable": true,
+            "open_after_setup": true,
+            "owned_at_setup": false,
+            "port": {
+              "ratio": 3,
+              "resource": null,
+              "vertices": [
+                32,
+                33
+              ]
+            },
+            "settled_roll": 71,
+            "target": 32
+          },
+          "spend_roll": 3,
+          "point_roll": 11
+        }
+      }
+    }
+  },
+  "by_supply": {
+    "tournament_supply": {
+      "boards": 1,
+      "assignments": 4,
+      "wins": {
+        "recipe": 1,
+        "slate4": 1,
+        "recipe5": 1,
+        "fallback5": 1
+      },
+      "selected_fallback_extra": 0,
+      "selected_recipe_extra": 0,
+      "distinct_nominees": 3,
+      "paired": {
+        "fallback5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe5": {
+          "mean": 0.0,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "recipe5_vs_slate4": {
+          "mean": 0.0,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "slate4_vs_recipe": {
+          "mean": 0.0,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe": {
+          "mean": 0.0,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "outside_band": {
+      "boards": 1,
+      "assignments": 4,
+      "wins": {
+        "recipe": 1,
+        "slate4": 1,
+        "recipe5": 0,
+        "fallback5": 0
+      },
+      "selected_fallback_extra": 1,
+      "selected_recipe_extra": 1,
+      "distinct_nominees": 3,
+      "paired": {
+        "fallback5_vs_slate4": {
+          "mean": -0.25,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 1,
+          "changed_nominal_first": 1,
+          "changed_ordered_first": 1,
+          "changed_unordered_pair": 1,
+          "changed_complete_setup": 1,
+          "wins_on_changed_setups": [
+            0,
+            1
+          ]
+        },
+        "fallback5_vs_recipe5": {
+          "mean": 0.0,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "recipe5_vs_slate4": {
+          "mean": -0.25,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 1,
+          "changed_nominal_first": 1,
+          "changed_ordered_first": 1,
+          "changed_unordered_pair": 1,
+          "changed_complete_setup": 1,
+          "wins_on_changed_setups": [
+            0,
+            1
+          ]
+        },
+        "slate4_vs_recipe": {
+          "mean": 0.0,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 0,
+          "changed_nominal_first": 0,
+          "changed_ordered_first": 0,
+          "changed_unordered_pair": 0,
+          "changed_complete_setup": 0,
+          "wins_on_changed_setups": [
+            0,
+            0
+          ]
+        },
+        "fallback5_vs_recipe": {
+          "mean": -0.25,
+          "boards": 1,
+          "bootstrap_95": null,
+          "assignments": 4,
+          "won_by_arm_alone": 0,
+          "won_by_comparator_alone": 1,
+          "changed_nominal_first": 1,
+          "changed_ordered_first": 1,
+          "changed_unordered_pair": 1,
+          "changed_complete_setup": 1,
+          "wins_on_changed_setups": [
+            0,
+            1
+          ]
+        }
+      }
+    }
+  }
+}
