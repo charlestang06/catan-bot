@@ -22,10 +22,6 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def counts(series):
-    return dict(sorted(Counter(series).items()))
-
-
 def percentile(values, fractions):
     return np.quantile(values, fractions).tolist() if len(values) else None
 

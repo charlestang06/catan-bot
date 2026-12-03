@@ -18,3 +18,7 @@ Use Python 3.11 or later to retrieve the two original publisher files when rebui
 ```sh
 python3 datasets/fetch_stac_sources.py
 ```
+
+## Simulated trade alternatives
+
+The v7 recipient study records what happens when each eligible recipient is offered the **same price at the same decision**. It includes 231 offers on 48 fitting boards and 76 offers on 16 held-out boards, with 596 labeled recipient choices in total. Each record contains the proposer's observation, the original recipient, the public features, and the reply from a separately restored opponent and referee. The human logs above only record replies to offers that were sent. [Data format, split, and reconstruction](../docs/experiments/v7-trade-promotion/partner/README.md)

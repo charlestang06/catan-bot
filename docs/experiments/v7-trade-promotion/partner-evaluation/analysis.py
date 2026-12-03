@@ -7,10 +7,10 @@ import sys
 from collections import Counter
 
 import numpy as np
-from run import DATA, HERE, STUDY, digest, expected_arms, game, lock, reference, release, seats
+from run import DATA, HERE, STUDY, digest, expected_arms, game, lock, reference, screen, seats
 
 sys.path.insert(0, str(STUDY / "analysis"))
-from paired import compare_changes, offer_statistics
+from paired import compare_changes, first_difference, offer_statistics
 from verify import check_run
 
 SEED = 199207979
@@ -43,6 +43,30 @@ def paired(rows, left, right, adoption=False):
     }
 
 
+def first_recipients(rows, reference_arm):
+    """Compare genuine replies when the two arms diverge solely on the recipient."""
+    counts = Counter()
+    for row in rows:
+        different = first_difference(row, "partner", reference_arm)
+        if different is None:
+            counts["identical_trajectories"] += 1
+            continue
+        d, r = different
+        if not d["sent"] or not r["sent"] or d["sent"][1:] != r["sent"][1:]:
+            counts["first_difference_includes_different_price_or_pass"] += 1
+            continue
+        assert d["sent"][0] != r["sent"][0]
+        counts["identical_price_different_recipient"] += 1
+        da, ra = d["accepted"], r["accepted"]
+        group = (
+            "both" if da and ra else "partner_only" if da else "reference_only" if ra else "neither"
+        )
+        counts["accepted_" + group] += 1
+        for name, window in (("partner", d), ("reference", r)):
+            counts[name + "_led_to_same_turn_paid_build"] += bool(window.get("first_paid"))
+    return dict(counts)
+
+
 def verify_records(panel, rows):
     which = expected_arms(panel)
     expected = {(b, s["seat"]): s for b, s in seats(panel)}
@@ -73,8 +97,16 @@ def summarize(panel):
     path = HERE / panel / "cases.jsonl.gz"
     with gzip.open(path, "rt") as f:
         rows = sorted(map(json.loads, f), key=lambda r: (r["board"], r["seat"]))
-    for arm in expected_arms(panel):
-        release(panel, arm)
+    screen()
+    # Publication verified predecessor worker checkpoints. An independent audit
+    # can read the committed predecessor summaries and archives on a clean clone.
+    previous = {"pilot": "smoke", "confirmation": "pilot", "adoption": "confirmation"}.get(panel)
+    if previous:
+        prior = json.loads((HERE / previous / "summary.json").read_bytes())
+        assert prior["cases_sha256"] == digest(HERE / previous / "cases.jsonl.gz")
+        assert prior["reference"] == reference()
+        if panel == "adoption":
+            assert prior["eligible"]
     verify_records(panel, rows)
     arms = expected_arms(panel)
     win = {name: offer_statistics(rows, name) for name in arms}
@@ -84,6 +116,7 @@ def summarize(panel):
             continue
         stats = paired(rows, "partner", baseline, adoption=panel == "adoption")
         stats["changes"] = compare_changes(rows, "partner", baseline)
+        stats["matched_first_reply"] = first_recipients(rows, baseline)
         stats["by_seat"] = [
             paired(
                 [r for r in rows if r["seat"] == s],

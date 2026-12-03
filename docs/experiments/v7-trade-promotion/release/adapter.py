@@ -67,9 +67,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--check-encoder",
+        action="store_true",
+        help="Also verify the packets using the archived encoder and local source views",
+    )
     args = parser.parse_args()
     assert Path(inspect.getfile(PlannerPolicy)).resolve().is_relative_to(args.source.resolve())
-    packets = make_packets()
+    with gzip.open(HERE / "robot-requests.json.gz", "rt") as stream:
+        records = json.load(stream)
+    packets = {name: row["packet"] for name, row in records.items()}
+    if args.check_encoder:
+        assert packets == json.loads(json.dumps(make_packets()))
     replies = {name: response(packet) for name, packet in packets.items()}
     sent, rotated = replies["ordinary"], replies["rotated"]
     assert (
@@ -79,7 +88,10 @@ if __name__ == "__main__":
     assert packets["closed"][-3][replies["closed"][0]][0] == "END_TURN"
     assert replies["winning"][0] >= 0
     winning_move = packets["winning"][-3][replies["winning"][0]][0]
+    for name in ("closed", "winning", "nonwinning"):
+        assert replies[name] == records[name]["protected"]
     assert replies["nonwinning"][0] == -1
+    assert all(records[name]["protected"] == [0] for name in ("ordinary", "rotated"))
     args.output.write_text(
         json.dumps(
             dict(
