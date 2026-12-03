@@ -63,6 +63,7 @@ def evaluate_blocks(
     no_offers=False,
     corrected_topology=False,
     planner_trades: bool | None = None,
+    bank_settlement: str = "off",
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -104,6 +105,7 @@ def evaluate_blocks(
         no_offers=no_offers,
         corrected_topology=corrected_topology,
         planner_trades=planner_trades,
+        bank_settlement=bank_settlement,
     )
 
 
@@ -168,6 +170,7 @@ def _evaluate_matches(
     no_offers=False,
     corrected_topology=False,
     planner_trades: bool | None = None,
+    bank_settlement: str = "off",
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -194,6 +197,8 @@ def _evaluate_matches(
             "or a supplied graph policy"
         )
     planner_candidate = candidate == "planner"
+    if bank_settlement != "off" and not planner_candidate:
+        raise ValueError("bank_settlement requires the planner candidate")
     if planner_candidate and policy is not None:
         raise ValueError("planner candidate cannot be combined with a policy")
     if (
@@ -242,6 +247,8 @@ def _evaluate_matches(
         )
     if planner_candidate:
         from .planner import PlannerPolicy
+
+        planner_identity = PlannerPolicy(bank_settlement=bank_settlement).identity
 
         corrected_topology = True
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
@@ -307,7 +314,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = PlannerPolicy()
+                actor = PlannerPolicy(bank_settlement=bank_settlement)
             else:
                 actor = (
                     (
@@ -523,7 +530,7 @@ def _evaluate_matches(
         **({"candidate_identity": GreedyNoTrade().identity} if greedy_candidate else {}),
         **(
             {
-                "candidate_identity": PlannerPolicy.identity
+                "candidate_identity": planner_identity
                 + (f"+{PlannerPolicy.trade_identity}" if planner_trades else "")
             }
             if planner_candidate

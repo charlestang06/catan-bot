@@ -80,6 +80,8 @@ def parser():
             default=None,
             help="priced domestic offers (on by default for the planner with public opponents)",
         )
+        command.add_argument("--bank-settlement", choices=("off", "selective", "forced"),
+                             default="off", help="experimental contested settlement funding")
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)
         if name == "evaluate":
@@ -99,6 +101,8 @@ def main(argv=None):
     args = command_parser.parse_args(argv)
     if args.command == "evaluate" and args.candidate == "planner" and args.checkpoint:
         command_parser.error("--candidate planner cannot be combined with --checkpoint")
+    if getattr(args, "bank_settlement", "off") != "off" and args.candidate != "planner":
+        command_parser.error("--bank-settlement requires --candidate planner")
     if getattr(args, "planner_trades", False) and (
         args.candidate != "planner"
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
@@ -252,6 +256,7 @@ def main(argv=None):
         "max_game_steps": args.max_game_steps,
         "candidate": args.candidate,
         "planner_trades": args.planner_trades,
+        "bank_settlement": args.bank_settlement,
         "opponent_lineup": args.opponent_lineup,
         "deadline": time.monotonic() + args.wall_seconds if args.wall_seconds is not None else None,
     }
