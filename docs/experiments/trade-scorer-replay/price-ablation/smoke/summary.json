@@ -1,0 +1,88 @@
+{
+  "board_manifest_sha256": "bd6166e95cd3067e7db297a6cc43c5d7ab498c8a2363f4a9c392a38e6fbb5604",
+  "assignments": 4,
+  "boards": 1,
+  "discordance": {
+    "neither": 1,
+    "size_prior_only": 2,
+    "both": 1
+  },
+  "learned_minus_prior": -0.5,
+  "whole_board_ci95": null,
+  "board_net_wins": [
+    -2
+  ],
+  "first_change_games": 4,
+  "first_change_type": {
+    "price_only": 3,
+    "partner_only": 1
+  },
+  "common_rolls_checked": 245,
+  "common_windows_checked": 14,
+  "arms": {
+    "learned": {
+      "wins": 1,
+      "windows": 82,
+      "offers": 47,
+      "accepted": 27,
+      "fallback_offers": 35,
+      "fallback_accepted": 20,
+      "fallback_price_size": {
+        "1": 35
+      },
+      "next_spend_after_accepted_fallback": {
+        "BUILD_ROAD": 10,
+        "BUY_DEVELOPMENT_CARD": 9,
+        "none": 1
+      },
+      "spent_on_newly_funded_kind": 16,
+      "fallback_views_audited": 70,
+      "proposal_ms_median_p95": [
+        0.9329795,
+        13.218368750000012
+      ],
+      "wins_by_opponent": {
+        "planner": 0,
+        "heuristic": 1
+      },
+      "wins_by_seat": [
+        0,
+        0,
+        0,
+        1
+      ]
+    },
+    "size_prior": {
+      "wins": 3,
+      "windows": 71,
+      "offers": 40,
+      "accepted": 27,
+      "fallback_offers": 27,
+      "fallback_accepted": 17,
+      "fallback_price_size": {
+        "1": 27
+      },
+      "next_spend_after_accepted_fallback": {
+        "BUILD_ROAD": 10,
+        "none": 1,
+        "BUY_DEVELOPMENT_CARD": 6
+      },
+      "spent_on_newly_funded_kind": 15,
+      "fallback_views_audited": 58,
+      "proposal_ms_median_p95": [
+        1.039417,
+        11.322187
+      ],
+      "wins_by_opponent": {
+        "planner": 0,
+        "heuristic": 3
+      },
+      "wins_by_seat": [
+        0,
+        1,
+        1,
+        1
+      ]
+    }
+  }
+}

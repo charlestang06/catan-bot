@@ -1,0 +1,143 @@
+{
+  "slate4_vs_recipe": {
+    "fresh": {
+      "boards": 32,
+      "assignments": 128,
+      "wins": [
+        51,
+        44
+      ],
+      "paired_gain": 9,
+      "paired_loss": 2,
+      "delta": 0.0546875,
+      "ci95": [
+        0.0078125,
+        0.1015625
+      ]
+    },
+    "balanced-fresh": {
+      "boards": 32,
+      "assignments": 128,
+      "wins": [
+        47,
+        43
+      ],
+      "paired_gain": 9,
+      "paired_loss": 5,
+      "delta": 0.03125,
+      "ci95": [
+        -0.03125,
+        0.1015625
+      ]
+    },
+    "pooled_random_boards": {
+      "boards": 64,
+      "assignments": 256,
+      "wins": [
+        98,
+        87
+      ],
+      "paired_gain": 18,
+      "paired_loss": 7,
+      "delta": 0.04296875,
+      "ci95": [
+        0.00390625,
+        0.0859375
+      ]
+    }
+  },
+  "recipe5_vs_slate4": {
+    "fresh": {
+      "boards": 32,
+      "assignments": 128,
+      "wins": [
+        51,
+        51
+      ],
+      "paired_gain": 2,
+      "paired_loss": 2,
+      "delta": 0.0,
+      "ci95": [
+        -0.0234375,
+        0.0234375
+      ]
+    },
+    "balanced-fresh": {
+      "boards": 32,
+      "assignments": 128,
+      "wins": [
+        43,
+        47
+      ],
+      "paired_gain": 0,
+      "paired_loss": 4,
+      "delta": -0.03125,
+      "ci95": [
+        -0.0703125,
+        0.0
+      ]
+    },
+    "pooled_random_boards": {
+      "boards": 64,
+      "assignments": 256,
+      "wins": [
+        94,
+        98
+      ],
+      "paired_gain": 2,
+      "paired_loss": 6,
+      "delta": -0.015625,
+      "ci95": [
+        -0.0390625,
+        0.00390625
+      ]
+    }
+  },
+  "recipe5_vs_recipe": {
+    "fresh": {
+      "boards": 32,
+      "assignments": 128,
+      "wins": [
+        51,
+        44
+      ],
+      "paired_gain": 11,
+      "paired_loss": 4,
+      "delta": 0.0546875,
+      "ci95": [
+        0.0,
+        0.109375
+      ]
+    },
+    "balanced-fresh": {
+      "boards": 32,
+      "assignments": 128,
+      "wins": [
+        43,
+        43
+      ],
+      "paired_gain": 8,
+      "paired_loss": 8,
+      "delta": 0.0,
+      "ci95": [
+        -0.0625,
+        0.0703125
+      ]
+    },
+    "pooled_random_boards": {
+      "boards": 64,
+      "assignments": 256,
+      "wins": [
+        94,
+        87
+      ],
+      "paired_gain": 19,
+      "paired_loss": 12,
+      "delta": 0.02734375,
+      "ci95": [
+        -0.015625,
+        0.0703125
+      ]
+    }
+  }
+}

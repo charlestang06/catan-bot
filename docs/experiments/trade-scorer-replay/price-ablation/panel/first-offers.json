@@ -1,0 +1,86 @@
+{
+  "assignments": 128,
+  "verified_first_divergences": 122,
+  "first_change_acceptance": {
+    "neither": 25,
+    "size_prior_only": 36,
+    "learned_only": 12,
+    "both": 49
+  },
+  "first_change_outcomes": {
+    "learned": {
+      "accepted": 61,
+      "newly_funded_spend": 52
+    },
+    "size_prior": {
+      "accepted": 85,
+      "newly_funded_spend": 64
+    }
+  },
+  "first_changed_example": {
+    "board": 198958000,
+    "zero_based_seat": 0,
+    "turn": 10,
+    "hand": {
+      "WOOD": 0,
+      "BRICK": 1,
+      "SHEEP": 3,
+      "WHEAT": 2,
+      "ORE": 0
+    },
+    "eligible_by_size": {
+      "1": 3,
+      "2": 4
+    },
+    "arms": {
+      "learned": {
+        "recipient": 3,
+        "give": {
+          "WHEAT": 1
+        },
+        "receive": {
+          "ORE": 1
+        },
+        "accepted": false,
+        "first_spend": null,
+        "newly_legal": [],
+        "focal_won": true,
+        "logit": 2.3778921119376166,
+        "features": {
+          "extra_card_paid": 0.0,
+          "new_point_build": 0.0,
+          "new_road_or_dev": 1.0,
+          "best_recipe_progress": 0.33333333333333337,
+          "production_given_minus_requested": -0.04999999999999999,
+          "recipient_requested_card_availability": 1.0,
+          "recipient_offered_card_scarcity": 0.0,
+          "recipient_public_points": 0.2
+        }
+      },
+      "size_prior": {
+        "recipient": 3,
+        "give": {
+          "BRICK": 1
+        },
+        "receive": {
+          "ORE": 1
+        },
+        "accepted": false,
+        "first_spend": null,
+        "newly_legal": [],
+        "focal_won": false,
+        "logit": 2.1797547152937167,
+        "features": {
+          "extra_card_paid": 0.0,
+          "new_point_build": 0.0,
+          "new_road_or_dev": 1.0,
+          "best_recipe_progress": 0.33333333333333337,
+          "production_given_minus_requested": -0.15,
+          "recipient_requested_card_availability": 1.0,
+          "recipient_offered_card_scarcity": 1.0,
+          "recipient_public_points": 0.2
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "baseline": {
+    "games": 64,
+    "boards": 16,
+    "wins": 20,
+    "discordance": {
+      "neither": 44,
+      "both": 20
+    },
+    "delta": 0.0,
+    "whole_board_ci95": [
+      0.0,
+      0.0
+    ],
+    "changed_games": 0,
+    "offer_windows": 1134,
+    "offers": 172,
+    "accepted": 117,
+    "extra": 0,
+    "extra_accepted": 0,
+    "next_spend_after_accepted_extra": {},
+    "spent_on_newly_funded_kind": 0,
+    "proposal_ms_median_p95": [
+      0.141521,
+      1.9738773999999983
+    ],
+    "by_pool": {
+      "planner": {
+        "games": 32,
+        "wins": 13,
+        "baseline_wins": 13
+      },
+      "heuristic": {
+        "games": 32,
+        "wins": 7,
+        "baseline_wins": 7
+      }
+    }
+  },
+  "road": {
+    "games": 64,
+    "boards": 16,
+    "wins": 18,
+    "discordance": {
+      "neither": 36,
+      "both": 10,
+      "candidate_only": 8,
+      "baseline_only": 10
+    },
+    "delta": -0.03125,
+    "whole_board_ci95": [
+      -0.140625,
+      0.078125
+    ],
+    "changed_games": 49,
+    "offer_windows": 1143,
+    "offers": 270,
+    "accepted": 177,
+    "extra": 96,
+    "extra_accepted": 60,
+    "next_spend_after_accepted_extra": {
+      "BUILD_ROAD": 48,
+      "BUY_DEVELOPMENT_CARD": 11,
+      "none": 1
+    },
+    "spent_on_newly_funded_kind": 48,
+    "proposal_ms_median_p95": [
+      0.249,
+      2.169936899999999
+    ],
+    "by_pool": {
+      "planner": {
+        "games": 32,
+        "wins": 10,
+        "baseline_wins": 13
+      },
+      "heuristic": {
+        "games": 32,
+        "wins": 8,
+        "baseline_wins": 7
+      }
+    }
+  },
+  "learned": {
+    "games": 64,
+    "boards": 16,
+    "wins": 22,
+    "discordance": {
+      "neither": 36,
+      "baseline_only": 6,
+      "both": 14,
+      "candidate_only": 8
+    },
+    "delta": 0.03125,
+    "whole_board_ci95": [
+      -0.0625,
+      0.125
+    ],
+    "changed_games": 64,
+    "offer_windows": 1174,
+    "offers": 575,
+    "accepted": 346,
+    "extra": 410,
+    "extra_accepted": 232,
+    "next_spend_after_accepted_extra": {
+      "BUILD_ROAD": 118,
+      "none": 12,
+      "BUY_DEVELOPMENT_CARD": 97,
+      "BUILD_SETTLEMENT": 3,
+      "BUILD_CITY": 2
+    },
+    "spent_on_newly_funded_kind": 203,
+    "proposal_ms_median_p95": [
+      0.386792,
+      1.8158483499999991
+    ],
+    "by_pool": {
+      "planner": {
+        "games": 32,
+        "wins": 13,
+        "baseline_wins": 13
+      },
+      "heuristic": {
+        "games": 32,
+        "wins": 9,
+        "baseline_wins": 7
+      }
+    }
+  }
+}

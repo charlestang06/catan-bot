@@ -1,0 +1,29 @@
+{
+  "schema": "stac-decisions-v1",
+  "created_for": "2026-12-03 trade scorer experiment",
+  "split_unit": "entire physical game / complete board",
+  "split_selection": "Use the complete previously audited list of 13 named four-seat league matches with matching SQL and raw setup drafts, without looking at candidate actions or scores. Prior aggregates and board/draft validity were previously audited. Assignment below fixed before any new scorer evaluation. Skill of league participants varied. Opponent/player identities may recur across games.",
+  "source_sql_sha256": "9ff72a0e695ef5dfe846d85faec8023dd5a1dff4f4db189180eefb08ca56419d",
+  "source_zip_sha256": "80b620d2cb937bc0948013093955dc2a67f854e23deac0914feaf79b11157312",
+  "baseline_snapshot_sha256": "9576433c7dd66c5122f2b3743b17f2ed6acef60e51b0c140a4f9ddb707bfa7bc",
+  "development": [
+    "s2-league5-game1",
+    "s2-league5-game2",
+    "s2-league5-game3",
+    "s2-league5-game4",
+    "s2-league5-game5"
+  ],
+  "development_fixture_only": [
+    "s1-league1-game3"
+  ],
+  "holdout": [
+    "s1-league2-game2",
+    "s1-league3-game3",
+    "s2-league1-game1",
+    "s2-league3-game1",
+    "s2-league3-game5",
+    "s2-leagueM-game2",
+    "s2-leagueM-game3"
+  ],
+  "evaluation": "For trade proposal, compare top-1 full terms+recipient and terms only on verified, directed human machine offers at native-compatible states. Separately compare dispatch and terms on executed deals at first normal deployment window. For recipient score, use voluntary explicitly linked machine accept/reject only, show both classes and always-accept/reject and card-count baselines. Keep individual games together for paired game re-sampling and report effective game counts. For ordinary planner labels, exclude forced from the discretionary panel, and distinguish stochastic outcomes. Omit unresolved state rather than impute. No model or threshold fitting to holdout. Source-only/eligibility counts are operational validation and are not used to select models."
+}

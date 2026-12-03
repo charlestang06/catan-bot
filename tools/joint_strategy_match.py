@@ -123,7 +123,7 @@ class ChanceTape:
         return result
 
 
-def finish_game(driver, actor, tape):
+def finish_game(driver, actor, tape, *, on_focal=None):
     """Continue the exact setup or midgame snapshot until the simulator has a winner."""
     result = None
     trace = hashlib.sha256()
@@ -133,6 +133,8 @@ def finish_game(driver, actor, tape):
         view = driver.view
         if view.player_id == driver.learner:
             action = _action(view, actor.act(view))
+            if on_focal is not None:
+                on_focal(view, action)
             focal_actions[action.kind] += 1
             if first_city is None and action.kind == "BUILD_CITY":
                 first_city = view.context.turn_number

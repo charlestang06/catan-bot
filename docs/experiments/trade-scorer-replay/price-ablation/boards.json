@@ -1,0 +1,1421 @@
+{
+  "sources": {
+    "protocol.json": "b9a1ec71a7d8663b259339e60ba65561303807a69e78865ba60bf47edb3760f9",
+    "ranking.py": "1442669ced78025f30a3881e19e74052af8f1c8829e24567d3cecc52678f14b0",
+    "freeze.py": "e0e597b4cac4b1ac4371df2b8f7ebe955e4d5d70b5c31359812a114dd4837432",
+    "run.py": "66075eb79dc819d1c345d65fdc7e70551577206778655f1ee9221f3cc37dcdb2",
+    "../learned_trade.py": "c2b3fb221ca8b4b3b3231002b66e23232b76d2e3431f563a3c2b1b7c980e58d0",
+    "../learned-choice.json": "a6a062015d846a0984eaa7b061167a48e22c7ad2ea474dbe253cec7cf8637e9c",
+    "../gameplay.py": "459a5ed4cc5ab54e6f3f7dad5e52d330ddb2b126e5641598ec816d76d536b20a",
+    "../evaluate_choice.py": "b074877d48f64e0db66fd5e668b1873ee41b479657030b4fc661741db7e1b5b4",
+    "../train_choice.py": "b0969ac8583b763d9dd0898cb88d5d101760f850d5e191655f1d06388f28626f",
+    "../../second-tournament-replay/continuations.py": "9d5c2a70ee49a0350e2422e5b662d4ef2987088cea80c00d08a9a9dcda033825",
+    "../model-lock.json": "b8283812d6d1fb0c4aec635232e222d23b6ee5744c6336ae7c99a9108fbd2557"
+  },
+  "baseline": {
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "policy_manifest_sha256": "d30695e0de17f428541d4b92aae829b4125f6081bad46bd6464654d90e22735e",
+    "continuation_protocol_sha256": "0f01ce900a44d3e50f4bc2253d742d954e7a9b45909f45135fb009dbd63dad48"
+  },
+  "development_size_masses": {
+    "1": 17,
+    "2": 2
+  },
+  "development_manifest": "1837aedc3622c29595eeece683b81994d1aa7daf977f834c511414b2a9594714",
+  "boards": {
+    "198958900": {
+      "panel": "smoke",
+      "layout": "abaed9c1061fa375c884b62a1072446c45e9fa512e1873636d60c89174ba1374",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 9773496281930663467,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 448302783073853073,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 3505000919995906510,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 7448874435299975362,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        }
+      ]
+    },
+    "198958000": {
+      "panel": "panel",
+      "layout": "403660f2f73d9cd65b58d12d0e029814212aa737df36bce5a6181c3ab11d6899",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 10703273939189829084,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 13158303820932899029,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 12306931369228514024,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 2655433817771466723,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        }
+      ]
+    },
+    "198958001": {
+      "panel": "panel",
+      "layout": "2d1223f7e332fbe09709353e8fc163a6bad85b8ad9e4fcee63a0969d0fb2e15e",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 11553302565364646906,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 16367779097544973594,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 7092690669811186816,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 18235944312368248212,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958002": {
+      "panel": "panel",
+      "layout": "93aa4df1a4f7686abe4b0ccc41e5194d78bc20bf989deae004e1f6c5e996ff95",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 8711253072101487378,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 10558249776707246362,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 5237902907829892008,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 9489254461038714993,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958003": {
+      "panel": "panel",
+      "layout": "673841476dfd0c2e874dc81669f9e56539deb55bcf29aab4df472c53bb45da04",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 15703368178913105358,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 13768328682032594951,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 1642929267738773948,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 11046014845093640083,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        }
+      ]
+    },
+    "198958004": {
+      "panel": "panel",
+      "layout": "bb9863c481e1ebea7e1553176123f1d1a0396d51a6cfd50f53855c943f556287",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 17256186822136854774,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 6093031717116254789,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 17288875706093266715,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 11563726945167004255,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958005": {
+      "panel": "panel",
+      "layout": "5ac951e26d1b9b100186f6619f97e5b31d883fdac41049cb3ca97eef74e9a87b",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 3076098392927229383,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 10280447186468681318,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 1466764517349607328,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 544400987295731367,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958006": {
+      "panel": "panel",
+      "layout": "5e3f9f07f80ce497e5a6f841d0a7e2d7107ebd6400cf5e89abc59097db33ba36",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 1112112335017972720,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 17366650999372631406,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 8183692279531831586,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 12658892242812533048,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        }
+      ]
+    },
+    "198958007": {
+      "panel": "panel",
+      "layout": "085d80533cfdce9d7730b3afcb6b2bf4dbbd386da8b67d1972c4c3d0dafe3ef1",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 12990504432070264470,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 5579962129773472100,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 7214531500555006366,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 6031641145611879599,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958008": {
+      "panel": "panel",
+      "layout": "2b6d7585b26e0abfc9da1feb548067f31d94dd5a6f2cbfcaee14138d45e82103",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 16549594694275364492,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 14251893193965480177,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 14698603422020739327,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 1449812129830716855,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958009": {
+      "panel": "panel",
+      "layout": "2c0f3ad13c9d00e9b4107a1a0f2a5f6d39564b556fde69d9b75978ab009cf3d9",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 5650213165761109458,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 10878916444215163108,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 13999406259391873218,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 14661190144274187483,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        }
+      ]
+    },
+    "198958010": {
+      "panel": "panel",
+      "layout": "2c3267fd56010b53fd342727b4cf153935fad507036e8ab3063e595a1c00c324",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 4001811234874414004,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 5792921863298873640,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 4180369890973537160,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 3330732616063585074,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958011": {
+      "panel": "panel",
+      "layout": "551f0f258f491f8340e7614365e1182070d9bc58bac94a8bb6774cbdee97ec3e",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 12876549418151519031,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 17475415406478183820,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 7527055347604560344,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 16892931792156487805,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958012": {
+      "panel": "panel",
+      "layout": "0aedb5e472846c1a2c721e09e9e2549b99dc33d9ae7e3a1bd073387d7db28e16",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 17284027294606080517,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 10048913039108392475,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 6491229859899800752,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 342552507158171993,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        }
+      ]
+    },
+    "198958013": {
+      "panel": "panel",
+      "layout": "bf31c3c2bd53b5a3a7217f8e36602e2b53294189f882b336a70f417ab01031a1",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 405828611688664444,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 3258120090429581973,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 12590569573527000803,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 1828037539908070768,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958014": {
+      "panel": "panel",
+      "layout": "136c74b691329f8dd35c233cdfe957b26fbc6360e37c8a85bc66d4d0858e6071",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 15877093552213539845,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 1046859922386398515,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 6255723257394191068,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 9552441308031673765,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958015": {
+      "panel": "panel",
+      "layout": "7f36d4689927a2fe20c0d57f0dbb370e06bc415f0f03fde4b996b3666702b1d2",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 16686303309482006333,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 14199966035975321229,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 1459707772111385913,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 13025672725841786331,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        }
+      ]
+    },
+    "198958016": {
+      "panel": "panel",
+      "layout": "c31a4d4fabb6c4c91708eefeb4063dff643f66b9fae2f1921180dbe51e1d69ae",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 10271832452351672837,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 10958342777124806706,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 15108932426377361053,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 7668917199505738653,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958017": {
+      "panel": "panel",
+      "layout": "0e685f25d7cbce66d81ccef57b5c02c9432478e74bf20c617eee06aa3bd09cf8",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 7940149253328683014,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 12561973385064237746,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 412655576593757187,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 1701598999221113855,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958018": {
+      "panel": "panel",
+      "layout": "6dab9defa5bddbf1f1595ded185dea2f15fca7783ed8e13f0b727d62b62bd162",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 2073874775834496829,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 3986915819055070371,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 16418755028582227105,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 10360591181229842010,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        }
+      ]
+    },
+    "198958019": {
+      "panel": "panel",
+      "layout": "07071868ddb23c24232b2fee033795528a41bd6ecac6b95a5168222dd0167af5",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 3622705934376855129,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 5258325453732362735,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 24747215687558436,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 315436452756386357,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958020": {
+      "panel": "panel",
+      "layout": "2be151fe3414ca8bbc68190675da62a7cc42783f3f19d77bc7e8aaaf29684315",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 1555569754976802611,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 2773889425423815744,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 16020669261572643293,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 9457563346851976397,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958021": {
+      "panel": "panel",
+      "layout": "b4f2396b1ef22e0c7470f4ef9c3e7b2c7c5a91b3dd29732a1235580cf0ecc6df",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 14380782458949518762,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 10515299421599223085,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 440611699938873195,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 16524874782191012046,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        }
+      ]
+    },
+    "198958022": {
+      "panel": "panel",
+      "layout": "69221df5bd79212af349866f4cc8cf3fbced7a8c601d76dcec20ff2fb870b908",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 12467881940654421068,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 6093103853154975205,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 6805882023313527853,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 4743041682509710950,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958023": {
+      "panel": "panel",
+      "layout": "acb994af5227e2880e745296d1316f093f604123294da373abb6c1827a8a0964",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 16695825660906593868,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 1138823351055081385,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 4004299051887048335,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 1729991466334854193,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958024": {
+      "panel": "panel",
+      "layout": "675bc3047d07338a63b17b516e5c84810a2a08f35f06ed2b7b4e64d7bb59c559",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 7338608202526175337,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 6393895551696745337,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 14983598113457121786,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 6600081122095931766,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        }
+      ]
+    },
+    "198958025": {
+      "panel": "panel",
+      "layout": "68563eaedd883ca534843325cb63c23249088670c3037e531891978648292a2c",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 7165190813424751676,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 11574910053073307095,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 2106658750271418957,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 945805650197813263,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958026": {
+      "panel": "panel",
+      "layout": "9349bb3dcf4774b6ff0638f209534915f5d5adbcab02fb8f3d7bb035bb39c2a7",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 3954373568582973192,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 12331382231871462676,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 9983273948450773056,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 2498248830844088554,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958027": {
+      "panel": "panel",
+      "layout": "5c24efff9aa22c559d4d95f0ea3e64dc6c1b83381dc4c6a5f51ca59a174f0940",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 10931488000949946956,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 2983862684380142106,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 9469895596392333127,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 9477486939947316771,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        }
+      ]
+    },
+    "198958028": {
+      "panel": "panel",
+      "layout": "adb2eee6e829434cf53c32d26a16ac7a392238071692502dc91d126c19e52b7c",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 9521290501872400266,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 5379417675239395666,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 10464035016087037165,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 12643259018845195527,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    },
+    "198958029": {
+      "panel": "panel",
+      "layout": "52dce587f09da9b8df158b6cc1599c381e03d366c3b1ef49cbf06b3e0f2c74e7",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 959013360636745267,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 12901223284657525491,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 12517590191187499958,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 16194089740491374389,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        }
+      ]
+    },
+    "198958030": {
+      "panel": "panel",
+      "layout": "e89e6c8728e203399dca20decea972ac1856120faf906630dec84197a490416d",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 14451652034100950609,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 1122918674985838697,
+          "clockwise": [
+            "port",
+            "heuristic",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 12895501476774408699,
+          "clockwise": [
+            "heuristic",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 17000947678038949750,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "heuristic"
+          ]
+        }
+      ]
+    },
+    "198958031": {
+      "panel": "panel",
+      "layout": "7215de5c129142c444c7bf1deb152ffef0da71b6d636f2265a45a905258770c3",
+      "slots": [
+        {
+          "seat": 0,
+          "chance": 6257692384831169715,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        },
+        {
+          "seat": 1,
+          "chance": 11383503887293496349,
+          "clockwise": [
+            "planner",
+            "ore_wheat_sheep",
+            "port"
+          ]
+        },
+        {
+          "seat": 2,
+          "chance": 8249422750558659222,
+          "clockwise": [
+            "ore_wheat_sheep",
+            "port",
+            "planner"
+          ]
+        },
+        {
+          "seat": 3,
+          "chance": 3561834174510030898,
+          "clockwise": [
+            "port",
+            "planner",
+            "ore_wheat_sheep"
+          ]
+        }
+      ]
+    }
+  }
+}

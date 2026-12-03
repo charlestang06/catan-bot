@@ -23,6 +23,13 @@ def test_setup_slate_keeps_incumbent_and_returns_exact_public_menu_objects():
     assert all(len(c.features) == len(FEATURE_NAMES) for c in slate)
     assert opening_slate(replace(view, bank=(0,) * 5, beliefs=()), raw) == slate
 
+    expanded = opening_slate(view, raw, include_remaining=True)
+    assert expanded[:4] == slate
+    assert len(expanded) == len(view.legal_actions)
+    assert {id(c.action) for c in expanded} == {id(a) for a in view.legal_actions}
+    remaining = [c.recipe_score for c in expanded[4:]]
+    assert remaining == sorted(remaining, reverse=True)
+
 
 def test_roll_samples_preserve_joint_recipe_income():
     # With one roll, one shared number can pay for a whole road.

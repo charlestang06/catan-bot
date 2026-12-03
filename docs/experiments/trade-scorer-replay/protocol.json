@@ -1,0 +1,23 @@
+{
+  "name": "Trade pricing, road expansion and learned price choice",
+  "current_policy": "public-planner-v5 / protected-pricing-v1, frozen source archive 9576433c7dd66c5122f2b3743b17f2ed6acef60e51b0c140a4f9ddb707bfa7bc",
+  "engine": "Corrected Catanatron ecf931181b9a65bb4116a2153fb78c16f1438e00",
+  "human_split_sha256": "a985bf8614f078d82cea25eebc519430a6425f9301a07c6a27dc140936b7af15",
+  "design": "Use League 5 as development only. Evaluate all seven other eligible competitive four-seat games excluding the previously used development fixture, with entire boards held out. Season 35 and December tournament video clips are previously seen diagnostics only. Do not train or adjust thresholds on heldout actions or full-game wins.",
+  "arms": ["baseline", "road", "learned"],
+  "baseline": "Frozen v5 full-game planner with its default autonomous priced proposals and ordinary accept/reject policy.",
+  "road": "Preserve incumbent offers; allow a single fallback proposal paying for a road opening a reachable productive settlement junction. Preserve own same-turn win guard; use native seat-visible observations and candidate terms only.",
+  "learned": "Keep incumbent proposals; fallback to a legal road or development funding price ranked by regularized conditional logit fitted on the development human directed offers. Restrict to affordable priced domain, apply guarded outside option, and rival/own win safeguards. Evaluate conditional top offer separately from deployed fallbacks.",
+  "gameplay": {
+    "smoke_boards": [198953909],
+    "screen": {"first_board":198953000, "boards":16},
+    "confirmation": {"first_board":198954000, "boards":48},
+    "seats":[0,1,2,3], "chance_namespace":198955000,
+    "opponents": "Even seeds use the prior hard pool heuristic / ore_wheat_sheep / port. Odd seeds replace heuristic with frozen protected v5 for a planner opponent. Rotate the three clockwise roles by (board+seat) modulo 3. Specialist proposers use the frozen prior one-card goal proposer; their responses use the seeded public HeuristicPolicy as in the previous study. The planner rival runs its own protected offers, play and response policies.",
+    "coupling": "One public layout per immutable seed, all arms share same seat, lineup, dev deck shuffle, dice indexed by turn, theft randomness indexed by turn and steal occurrence, separate heuristic RNG by decision slot. One optional proposal at the first normal post-roll menu each turn. Resolve via legal recipient response policy, play through a terminal winner. Setup, response, roads and main planner identical across arms unless trajectories diverge. Check exact setup and common-turn dice in every matched case.",
+    "outcomes": "Whole-game focal wins, wins on discordant pairs, paired win effect by resampling entire boards with all four seats (20000 draws). Capture proposal latency and negotiation rate, funded/accepted extras and the ensuing real paid action within that turn. Save one exact public decision per candidate first difference. All arms complete both panels after smoke independently of screen results.",
+    "promotion": "Require more wins than incumbent on screen and confirmation, the board-resampled confirmation 2.5th percentile of each candidate's paired win change strictly above zero (two candidate one-sided familywise 5% rule), and no invalid actions, pairing failures or lost win guard. If both qualify prefer higher confirmation wins, tie to road. Otherwise retain incumbent and publish experimental scorers. Latency and per-pool effects are diagnostic."
+  },
+  "spending_model": "Fit an L2-regularized conditional multinomial action-kind model on development ordinary discretionary rolled own-turn decisions. Include all legal ordinary kinds and end-turn. A given kind appears once irrespective of the number of legal target locations. Use player-visible hand, own/enemy public points, piece/development counts, and availability of ordinary actions. Compare with development marginal frequencies, heuristic and frozen v5 kind choices on the seven heldout games. Report accuracy, macro recall, game-cluster interval and log loss where probabilities exist. This diagnostic does not select targets or change gameplay.",
+  "reporting": "Code and learned parameters freeze prior to unblinding. Report exact human labels and native-menu coverage; unchosen prices are alternatives for choice modeling and silence is not a rejection. Report observational model fit separately from stochastic gameplay and source distributions."
+}

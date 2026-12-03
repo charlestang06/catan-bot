@@ -1,0 +1,13 @@
+{
+  "protocol": "stac-league5-trade-v1",
+  "games": ["s2-league5-game1", "s2-league5-game2", "s2-league5-game3", "s2-league5-game4", "s2-league5-game5"],
+  "selection": "All named, completed four-seat League 5 season 2 competition games present in the published ZIP. Cohort membership and complete draft status were audited previously. Exclude the explicitly named practicegame s2-league5-game0. No match results, responses or policy scores inspected for selection.",
+  "policy_source_sha256": "9576433c7dd66c5122f2b3743b17f2ed6acef60e51b0c140a4f9ddb707bfa7bc",
+  "zip_sha256": "80b620d2cb937bc0948013093955dc2a67f854e23deac0914feaf79b11157312",
+  "sql_sha256": "9ff72a0e695ef5dfe846d85faec8023dd5a1dff4f4db189180eefb08ca56419d",
+  "population": "Machine-recorded explicit offers and explicit accepts/rejects, all matching logs in ID order. Keep only unique actor-to-offer links, isolate broadcasts/counters whose terms or turn ownership cannot be resolved. Deduplicate wire echoes; no inference from missing response or cleared-offer alone.",
+  "source_state": "Reconstruct strictly from preceding public messages or join the immediately preceding SQL state by the public board, turn and sequence. Verify JSettlers coordinates, terrain, dice, harbor encoding and setup against cross-source records. Own current resource/dev inventory may be read from the actor perspective at this pre-state. Opponents' private hands/devs, SQL future-derived columns, later trades, and end scores are excluded from policy inputs. Fail closed on unsupported or ambiguous before-state/menu; report any narrower explicitly attributed sensitivity separately.",
+  "analyses": ["At a verified normal rolled owner state, compare fresh v5 protected-pricing proposal partner and ordered baskets with an actual owner-issued offer targeted to one seat; broadcasts can be measured for terms only or reported as excluded. Compare prior goal proposer and uniform publicly affordable offers. Report abstentions and unsupported structures.", "For each uniquely linked voluntary machine response, score frozen PlannerPolicy.act on the actual offered terms with recipient's own before-hand, public board and an exact two-action accept/reject menu. Report actual accept and reject totals separately, confusion counts, accuracy, balanced accuracy when both classes occur, call latency, always-accept/reject and card-count preference. Exclude forced rejects from human preference metric.", "This is observational choice agreement in a research league. No win noninferiority claim. Keep independent from elite TwoSheep summaries, use whole games for uncertainty, and disclose missing evidence or menu limitations."],
+  "bootstrap_seed": 198724921,
+  "bootstrap_replicates": 2000
+}

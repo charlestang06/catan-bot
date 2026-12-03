@@ -1,0 +1,14 @@
+{
+  "endpoint": "Difference in full-game focal win probability, frozen learned rank minus development size prior, under exactly the same guarded road/development fallback. Diagnostic only. Play all 32 preassigned boards independently of results.",
+  "smoke": 198958900,
+  "first_board": 198958000,
+  "n_boards": 32,
+  "seats": [0, 1, 2, 3],
+  "chance_namespace": 198955000,
+  "coupling": "Use the parent gameplay.game routine for each complete game, with the two compared factories and the signed board manifest substituted. Preserve the protected v5 incumbent, first economic offer window, legal rival responses, turn-win guard, ordinary planner and paired dice/deck/theft/policy RNG. Rotate arm timing order with parity of board+seat. Even boards face heuristic/ore_wheat_sheep/port, odd boards face planner/ore_wheat_sheep/port, rotated clockwise by (board+seat) mod 3.",
+  "ranking": "Use the identical ordered menu in both arms: frozen expansion fallback window/recipe gain/bank exclusions, every price/partner passing the public ability and opponent-finish check. Both use the unchanged LearnedFallbackPolicy.propose final guard. Learned maximizes the frozen conditional-logit score. Size prior uses the evaluate_choice.py add-one size counts on the five existing development games, divided by the number of safe price/partner alternatives of that size. Choose the first maximum in frozen design() order for both. No fitting, price or threshold adjustment on gameplay.",
+  "audit": "After each game, compare every measured learned fallback output against the original frozen implementation. On every prior fallback input compare its dispatch or abstention to the original. Require equal setup, dice on all common turns and matching action/offer-history digests until the first different proposal. A changed game must first diverge by two distinct extra fallback offers sent from exactly equal actor-visible observations. Otherwise require equal complete traces and terminal winners. Save the first changed decision per assignment and use the first changed board/seat by seed order for the report example.",
+  "uncertainty": "Percentile interval from 20000 paired whole-board bootstrap draws, resampling all four seat assignments together, with RNG seed 198958099.",
+  "bootstrap_seed": 198958099,
+  "bootstrap_draws": 20000
+}

@@ -1,0 +1,12 @@
+{
+  "question": "On two observed competitive boards, does using the recorded first road change port use or wins after forcing the human first settlement?",
+  "roots": ["brazil-caio-25", "brazil-caio-42", "d1-noisepond"],
+  "focal_seat": {"brazil-caio-25": 2, "brazil-caio-42": 2, "d1-noisepond": 1},
+  "arms": ["raw", "human"],
+  "setup_policy": "Both arms force the focal first settlement. Brazil also fixes the applicable observed Caio settlement and road. The sole intervention is the focal first road. All later opponents act freely in the hybrid pool. The focal player uses live recipe for the return and raw for its road. Guarded MultiPlanPolicy handles midgame.",
+  "table": "hybrid", "seeds": [198799000,198799001,198799002],
+  "smoke_domain": 19879990, "evaluation_domains": [19879991,19879992,19879993,19879994],
+  "design": "Three excluded single-tape smoke pairs, then 3 roots x 3 cyclic lineup rotations x 4 paired chance tapes = 36 paired continuations. Shared streams across Brazilian prefix alternatives. They remain sensitivity cases on one board.",
+  "outcomes": "Focal wins, paired gains and losses, first post-setup settlement/city by public roll 32, capped wait at 32, missed before game end, normal raw road latency. For each road record exact legal single-extension port contacts. Track which focal player owns at draft end and settles later, and when. Primary port-use marker is a trade at the applicable discounted ratio attributable to the published road's harbor set: own at least one target harbor and no other owned harbor that can supply that rate. Also record eligible trades regardless of alternative harbors; actions carry no harbor-specific identifier. Compare the same set of published-road harbors in both arms. Separately analyze actual chosen-road destinations.",
+  "inference": "Two selected maps, one per tournament and one ambiguous Brazilian prefix. Analyze counts separately by root. Full-game traces checked against same matched dice/development/steal keys. These 36 tape pairs supply conditional outcome counts, not 36 independent boards."
+}

@@ -1,0 +1,66 @@
+{
+  "case_id": "brazil-nationals-2024-final",
+  "scope": "One retrospectively reconstructed final, selected because its winner published an annotated account. Treat this as one case for generating hypotheses.",
+  "source": {
+    "author": "Felipe Maranha",
+    "title": "I Did It Again: The Journey to My Second Catan National Title",
+    "article": "https://catanvanguard.substack.com/p/i-did-it-again-the-journey-to-my",
+    "figure": "https://substack-post-media.s3.amazonaws.com/public/images/11218c9b-f5fb-4eb2-a466-89486442fe5f_626x625.png",
+    "figure_sha256": "f5e71ba52fd878860d5546a762935070d7cff32fe37e8b5094ee8d514a2b933d",
+    "evidence": {
+      "narrative": "The final's settlement-order paragraph identifies each seat and Felipe's 9/4/10 first pick. He names 8/5 and 6/10/11 as his hoped-for return picks and reports that he missed both.",
+      "figure": "The completed setup illustration immediately following the discussion of the players' opening plans supplies the tile faces, tokens, harbors, roads and colored buildings. It is the author's reconstruction.",
+      "inference": "The red settlement other than 9/4/10 was Felipe's second placement. Each colored road touches only one same-color settlement, so each pairs unambiguously with a settlement."
+    }
+  },
+  "geometry": {
+    "tile_order": "Top row to bottom row, left to right, matching BoardSpec.standard axial coordinate order",
+    "vertex_xy": "Center (2*q+r, 3*r) with clockwise corner offsets (0,-2), (1,-1), (1,1), (0,2), (-1,1), (-1,-1). Up is negative y.",
+    "port_endpoints": "Vertices where the two piers meet land"
+  },
+  "rows": [
+    [["ORE",6],["WHEAT",11],["DESERT",0]],
+    [["SHEEP",4],["SHEEP",3],["BRICK",2],["WHEAT",9]],
+    [["BRICK",8],["WOOD",12],["ORE",6],["WOOD",10],["SHEEP",4]],
+    [["WHEAT",3],["WOOD",10],["BRICK",11],["WHEAT",9]],
+    [["SHEEP",5],["ORE",8],["WOOD",5]]
+  ],
+  "ports": [
+    {"resource":null, "vertices":[[-3,-7],[-2,-8]]},
+    {"resource":"SHEEP", "vertices":[[0,-8],[1,-7]]},
+    {"resource":null, "vertices":[[3,-5],[4,-4]]},
+    {"resource":null, "vertices":[[5,-1],[5,1]]},
+    {"resource":"BRICK", "vertices":[[3,5],[4,4]]},
+    {"resource":"WOOD", "vertices":[[0,8],[1,7]]},
+    {"resource":null, "vertices":[[-3,7],[-2,8]]},
+    {"resource":"WHEAT", "vertices":[[-4,2],[-4,4]]},
+    {"resource":"ORE", "vertices":[[-4,-4],[-4,-2]]}
+  ],
+  "players": [
+    {"seat":1,"name":"Caio","color":"orange","ordered":false,
+     "sites":[{"vertex":[-3,1],"road_to":[-3,-1]},{"vertex":[-1,5],"road_to":[-1,7]}]},
+    {"seat":2,"name":"Felipe Maranha","color":"red","ordered":true,
+     "sites":[{"vertex":[3,-1],"road_to":[4,-2]},{"vertex":[0,-2],"road_to":[0,-4]}]},
+    {"seat":3,"name":"Thiago Kato","color":"blue","ordered":false,
+     "sites":[{"vertex":[0,2],"road_to":[-1,1]},{"vertex":[2,4],"road_to":[3,5]}]},
+    {"seat":4,"name":"Marco","color":"white","ordered":false,
+     "sites":[{"vertex":[-1,-5],"road_to":[-1,-7]},{"vertex":[1,7],"road_to":[1,5]}]}
+  ],
+  "wanted_returns": [[8,5],[6,10,11]],
+  "observed_follow_on": {
+    "intermediate_figure": "https://substack-post-media.s3.amazonaws.com/public/images/b84b16fc-412c-4221-a09a-e3333d5f2236_639x623.png",
+    "intermediate_sha256": "a12934224fe9b1b1156a73c4cb4a909d2a3cb480a8e938dc75234b51ea38e9e8",
+    "final_figure": "https://substack-post-media.s3.amazonaws.com/public/images/e67c9b8c-5314-4c7e-8531-5e8836e024fd_832x646.png",
+    "final_sha256": "3c2df29a4121c085460841a18b550a415beaa798730d127902e2bdffd74afb2f",
+    "seat": 2,
+    "extension_road_xy": [[4,-2],[4,-4]],
+    "eventual_settlement_xy": [4,-4],
+    "observation": "The next published diagram shows a second red road to the 9 wheat's 3:1 harbor. The final diagram shows a red settlement at that endpoint. The timestamps and intervening roll counts are unknown."
+  },
+  "uncertainties": {
+    "sequence": "The written account does not distinguish the first and second settlements of Caio, Thiago or Marco. For the two Felipe settlement decisions, only Caio's unknown first site affects the settlement menu.",
+    "integration": "Use both alternative Caio prefixes as sensitivity checks for a single board. Assign no implicit mixture weight. Chronological claims for the other three players need a contemporaneous action record or explicit confirmation.",
+    "rules": "The geometry and menus use standard four-player base-game setup. The source supplies a tournament board and describes ordinary snake placement. It does not supply a detailed rules profile for the full game.",
+    "assignments": "The number sets for Felipe's desired returns come from the article. Their vertex IDs in the audit are conditional on interpreting each as its exact set of non-desert numbers."
+  }
+}

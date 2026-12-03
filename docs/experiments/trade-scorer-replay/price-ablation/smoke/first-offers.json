@@ -1,0 +1,87 @@
+{
+  "assignments": 4,
+  "verified_first_divergences": 4,
+  "first_change_acceptance": {
+    "both": 4
+  },
+  "first_change_outcomes": {
+    "learned": {
+      "accepted": 4,
+      "newly_funded_spend": 3
+    },
+    "size_prior": {
+      "accepted": 4,
+      "newly_funded_spend": 3
+    }
+  },
+  "first_changed_example": {
+    "board": 198958900,
+    "zero_based_seat": 0,
+    "turn": 10,
+    "hand": {
+      "WOOD": 2,
+      "BRICK": 0,
+      "SHEEP": 0,
+      "WHEAT": 0,
+      "ORE": 2
+    },
+    "eligible_by_size": {
+      "1": 2,
+      "2": 2
+    },
+    "arms": {
+      "learned": {
+        "recipient": 2,
+        "give": {
+          "ORE": 1
+        },
+        "receive": {
+          "BRICK": 1
+        },
+        "accepted": true,
+        "first_spend": "BUILD_ROAD",
+        "newly_legal": [
+          "BUILD_ROAD"
+        ],
+        "focal_won": false,
+        "logit": 2.3371090815044,
+        "features": {
+          "extra_card_paid": 0.0,
+          "new_point_build": 0.0,
+          "new_road_or_dev": 1.0,
+          "best_recipe_progress": 0.5,
+          "production_given_minus_requested": 0.0,
+          "recipient_requested_card_availability": 1.0,
+          "recipient_offered_card_scarcity": 1.0,
+          "recipient_public_points": 0.2
+        }
+      },
+      "size_prior": {
+        "recipient": 2,
+        "give": {
+          "WOOD": 1
+        },
+        "receive": {
+          "BRICK": 1
+        },
+        "accepted": true,
+        "first_spend": "BUILD_ROAD",
+        "newly_legal": [
+          "BUILD_ROAD"
+        ],
+        "focal_won": false,
+        "logit": 2.317326717482694,
+        "features": {
+          "extra_card_paid": 0.0,
+          "new_point_build": 0.0,
+          "new_road_or_dev": 1.0,
+          "best_recipe_progress": 0.5,
+          "production_given_minus_requested": -0.05882352941176472,
+          "recipient_requested_card_availability": 1.0,
+          "recipient_offered_card_scarcity": 1.0,
+          "recipient_public_points": 0.2
+        }
+      }
+    }
+  }
+}

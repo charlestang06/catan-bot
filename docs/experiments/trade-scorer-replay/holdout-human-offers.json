@@ -1,0 +1,1033 @@
+{
+  "split": "holdout",
+  "replay_games": [
+    "s1-league2-game2",
+    "s1-league3-game3",
+    "s2-league1-game1",
+    "s2-league3-game1",
+    "s2-league3-game5",
+    "s2-leagueM-game2",
+    "s2-leagueM-game3"
+  ],
+  "model_sha256": {
+    "road_trade.py": "1c4724504b2cc83f0dbd0b918949efa897cea4618bebc722902331fbb35b83ae",
+    "learned_trade.py": "c2b3fb221ca8b4b3b3231002b66e23232b76d2e3431f563a3c2b1b7c980e58d0",
+    "learned-choice.json": "a6a062015d846a0984eaa7b061167a48e22c7ad2ea474dbe253cec7cf8637e9c"
+  },
+  "data_sha256": {
+    "decisions.jsonl.gz": "3c1812d71cd5547c6d830ebc70d35e5a43892d3cdf05482dc629a7162e217c2b",
+    "labels.jsonl.gz": "14bb91343363997de9040a6ff40cdfddef3d298a0a40f4ddc77da2bfd44f4df8"
+  },
+  "offers": {
+    "rows": 18,
+    "positives": 18,
+    "games_with_positives": 7,
+    "uniform_expected_exact_matches": 0.2300137414707065,
+    "models": {
+      "baseline": {
+        "exact": 1,
+        "terms": 2,
+        "partner": 2,
+        "dispatched": 8,
+        "all_dispatched": 8,
+        "dispatched_before_other_action": 0,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 1
+          },
+          "s1-league3-game3": {
+            "rows": 6,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 3
+          },
+          "s2-league1-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 0
+          },
+          "s2-league3-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game5": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 1,
+            "all_dispatched": 1
+          },
+          "s2-leagueM-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 1
+          },
+          "s2-leagueM-game3": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 0
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        }
+      },
+      "road": {
+        "exact": 3,
+        "terms": 4,
+        "partner": 6,
+        "dispatched": 12,
+        "all_dispatched": 12,
+        "dispatched_before_other_action": 0,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s1-league3-game3": {
+            "rows": 6,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 3
+          },
+          "s2-league1-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 2
+          },
+          "s2-league3-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game5": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 2,
+            "all_dispatched": 2
+          },
+          "s2-leagueM-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 1
+          },
+          "s2-leagueM-game3": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 0
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.1111111111111111,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.2857142857142857
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.1111111111111111,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.2857142857142857
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        }
+      },
+      "learned": {
+        "exact": 3,
+        "terms": 5,
+        "partner": 9,
+        "dispatched": 16,
+        "all_dispatched": 16,
+        "dispatched_before_other_action": 0,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 2
+          },
+          "s1-league3-game3": {
+            "rows": 6,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 5
+          },
+          "s2-league1-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game5": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 2,
+            "all_dispatched": 2
+          },
+          "s2-leagueM-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 2
+          },
+          "s2-leagueM-game3": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 1
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.1111111111111111,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.2857142857142857
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.16666666666666666,
+          "whole_board_bootstrap_95": [
+            0.03333333333333333,
+            0.35714285714285715
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 3
+        }
+      }
+    }
+  },
+  "offers_in_deployment_window": {
+    "rows": 16,
+    "positives": 16,
+    "games_with_positives": 7,
+    "uniform_expected_exact_matches": 0.19445818591515093,
+    "models": {
+      "baseline": {
+        "exact": 1,
+        "terms": 2,
+        "partner": 2,
+        "dispatched": 8,
+        "all_dispatched": 8,
+        "dispatched_before_other_action": 0,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 1
+          },
+          "s1-league3-game3": {
+            "rows": 5,
+            "positives": 5,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 3
+          },
+          "s2-league1-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 0
+          },
+          "s2-league3-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game5": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 1,
+            "all_dispatched": 1
+          },
+          "s2-leagueM-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 1
+          },
+          "s2-leagueM-game3": {
+            "rows": 1,
+            "positives": 1,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 0
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        }
+      },
+      "road": {
+        "exact": 3,
+        "terms": 4,
+        "partner": 6,
+        "dispatched": 12,
+        "all_dispatched": 12,
+        "dispatched_before_other_action": 0,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s1-league3-game3": {
+            "rows": 5,
+            "positives": 5,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 3
+          },
+          "s2-league1-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 2
+          },
+          "s2-league3-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game5": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 2,
+            "all_dispatched": 2
+          },
+          "s2-leagueM-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 1
+          },
+          "s2-leagueM-game3": {
+            "rows": 1,
+            "positives": 1,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 0
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.125,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.3076923076923077
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.125,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.3076923076923077
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        }
+      },
+      "learned": {
+        "exact": 2,
+        "terms": 4,
+        "partner": 7,
+        "dispatched": 14,
+        "all_dispatched": 14,
+        "dispatched_before_other_action": 0,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 2
+          },
+          "s1-league3-game3": {
+            "rows": 5,
+            "positives": 5,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 4
+          },
+          "s2-league1-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game1": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 2
+          },
+          "s2-league3-game5": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 0,
+            "terms": 2,
+            "all_dispatched": 2
+          },
+          "s2-leagueM-game2": {
+            "rows": 2,
+            "positives": 2,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 2
+          },
+          "s2-leagueM-game3": {
+            "rows": 1,
+            "positives": 1,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 0
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.0625,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.21428571428571427
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 1
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.125,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.3076923076923077
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        }
+      }
+    }
+  },
+  "native_all": {
+    "rows": 900,
+    "positives": 56,
+    "games_with_positives": 7,
+    "uniform_expected_exact_matches": 0.8207604790611275,
+    "models": {
+      "baseline": {
+        "exact": 1,
+        "terms": 2,
+        "partner": 10,
+        "dispatched": 17,
+        "all_dispatched": 138,
+        "dispatched_before_other_action": 121,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 103,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 14
+          },
+          "s1-league3-game3": {
+            "rows": 163,
+            "positives": 14,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 45
+          },
+          "s2-league1-game1": {
+            "rows": 160,
+            "positives": 10,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 17
+          },
+          "s2-league3-game1": {
+            "rows": 88,
+            "positives": 3,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 10
+          },
+          "s2-league3-game5": {
+            "rows": 114,
+            "positives": 11,
+            "exact": 0,
+            "terms": 1,
+            "all_dispatched": 14
+          },
+          "s2-leagueM-game2": {
+            "rows": 128,
+            "positives": 5,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 17
+          },
+          "s2-leagueM-game3": {
+            "rows": 144,
+            "positives": 7,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 21
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        }
+      },
+      "road": {
+        "exact": 3,
+        "terms": 4,
+        "partner": 16,
+        "dispatched": 25,
+        "all_dispatched": 227,
+        "dispatched_before_other_action": 202,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 103,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 26
+          },
+          "s1-league3-game3": {
+            "rows": 163,
+            "positives": 14,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 61
+          },
+          "s2-league1-game1": {
+            "rows": 160,
+            "positives": 10,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 36
+          },
+          "s2-league3-game1": {
+            "rows": 88,
+            "positives": 3,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 18
+          },
+          "s2-league3-game5": {
+            "rows": 114,
+            "positives": 11,
+            "exact": 1,
+            "terms": 2,
+            "all_dispatched": 27
+          },
+          "s2-leagueM-game2": {
+            "rows": 128,
+            "positives": 5,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 25
+          },
+          "s2-leagueM-game3": {
+            "rows": 144,
+            "positives": 7,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 34
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.03571428571428571,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.07272727272727272
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.03571428571428571,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.07272727272727272
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        }
+      },
+      "learned": {
+        "exact": 4,
+        "terms": 7,
+        "partner": 20,
+        "dispatched": 33,
+        "all_dispatched": 366,
+        "dispatched_before_other_action": 333,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 103,
+            "positives": 6,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 41
+          },
+          "s1-league3-game3": {
+            "rows": 163,
+            "positives": 14,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 97
+          },
+          "s2-league1-game1": {
+            "rows": 160,
+            "positives": 10,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 59
+          },
+          "s2-league3-game1": {
+            "rows": 88,
+            "positives": 3,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 28
+          },
+          "s2-league3-game5": {
+            "rows": 114,
+            "positives": 11,
+            "exact": 0,
+            "terms": 3,
+            "all_dispatched": 37
+          },
+          "s2-leagueM-game2": {
+            "rows": 128,
+            "positives": 5,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 50
+          },
+          "s2-leagueM-game3": {
+            "rows": 144,
+            "positives": 7,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 54
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.05357142857142857,
+          "whole_board_bootstrap_95": [
+            0.015378787878787884,
+            0.10416666666666667
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 3
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.08928571428571429,
+          "whole_board_bootstrap_95": [
+            0.03278688524590164,
+            0.14285714285714285
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 4
+        }
+      }
+    }
+  },
+  "native_first_window": {
+    "rows": 436,
+    "positives": 49,
+    "games_with_positives": 7,
+    "uniform_expected_exact_matches": 0.6895988628995113,
+    "models": {
+      "baseline": {
+        "exact": 1,
+        "terms": 2,
+        "partner": 9,
+        "dispatched": 16,
+        "all_dispatched": 95,
+        "dispatched_before_other_action": 79,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 45,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 9
+          },
+          "s1-league3-game3": {
+            "rows": 84,
+            "positives": 12,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 28
+          },
+          "s2-league1-game1": {
+            "rows": 78,
+            "positives": 9,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 11
+          },
+          "s2-league3-game1": {
+            "rows": 44,
+            "positives": 3,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 9
+          },
+          "s2-league3-game5": {
+            "rows": 48,
+            "positives": 8,
+            "exact": 0,
+            "terms": 1,
+            "all_dispatched": 10
+          },
+          "s2-leagueM-game2": {
+            "rows": 68,
+            "positives": 5,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 14
+          },
+          "s2-leagueM-game3": {
+            "rows": 69,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 14
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.0,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 0
+        }
+      },
+      "road": {
+        "exact": 3,
+        "terms": 4,
+        "partner": 14,
+        "dispatched": 22,
+        "all_dispatched": 147,
+        "dispatched_before_other_action": 125,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 45,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 15
+          },
+          "s1-league3-game3": {
+            "rows": 84,
+            "positives": 12,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 39
+          },
+          "s2-league1-game1": {
+            "rows": 78,
+            "positives": 9,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 26
+          },
+          "s2-league3-game1": {
+            "rows": 44,
+            "positives": 3,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 13
+          },
+          "s2-league3-game5": {
+            "rows": 48,
+            "positives": 8,
+            "exact": 1,
+            "terms": 2,
+            "all_dispatched": 15
+          },
+          "s2-leagueM-game2": {
+            "rows": 68,
+            "positives": 5,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 18
+          },
+          "s2-leagueM-game3": {
+            "rows": 69,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 21
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.04081632653061224,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.08695652173913043
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.04081632653061224,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.08695652173913043
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        }
+      },
+      "learned": {
+        "exact": 2,
+        "terms": 4,
+        "partner": 16,
+        "dispatched": 27,
+        "all_dispatched": 207,
+        "dispatched_before_other_action": 180,
+        "by_game": {
+          "s1-league2-game2": {
+            "rows": 45,
+            "positives": 6,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 22
+          },
+          "s1-league3-game3": {
+            "rows": 84,
+            "positives": 12,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 52
+          },
+          "s2-league1-game1": {
+            "rows": 78,
+            "positives": 9,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 38
+          },
+          "s2-league3-game1": {
+            "rows": 44,
+            "positives": 3,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 18
+          },
+          "s2-league3-game5": {
+            "rows": 48,
+            "positives": 8,
+            "exact": 0,
+            "terms": 2,
+            "all_dispatched": 16
+          },
+          "s2-leagueM-game2": {
+            "rows": 68,
+            "positives": 5,
+            "exact": 1,
+            "terms": 1,
+            "all_dispatched": 32
+          },
+          "s2-leagueM-game3": {
+            "rows": 69,
+            "positives": 6,
+            "exact": 0,
+            "terms": 0,
+            "all_dispatched": 29
+          }
+        },
+        "exact_rate_minus_baseline": {
+          "difference": 0.02040816326530612,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.06818181818181818
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 1
+        },
+        "terms_rate_minus_baseline": {
+          "difference": 0.04081632653061224,
+          "whole_board_bootstrap_95": [
+            0.0,
+            0.09615384615384616
+          ],
+          "informative_boards": 7,
+          "discordant_boards": 2
+        }
+      }
+    }
+  },
+  "explicit_replies": {
+    "rows": 56,
+    "games_with_replies": 7,
+    "human_accept": 54,
+    "human_reject": 2,
+    "baseline": {
+      "TP": 45,
+      "TN": 0,
+      "FP": 2,
+      "FN": 9
+    },
+    "road": {
+      "TP": 45,
+      "TN": 0,
+      "FP": 2,
+      "FN": 9
+    },
+    "learned": {
+      "TP": 45,
+      "TN": 0,
+      "FP": 2,
+      "FN": 9
+    },
+    "card_count": {
+      "TP": 53,
+      "TN": 0,
+      "FP": 2,
+      "FN": 1
+    },
+    "always_accept": {
+      "TP": 54,
+      "TN": 0,
+      "FP": 2,
+      "FN": 0
+    },
+    "always_reject": {
+      "TP": 0,
+      "TN": 2,
+      "FP": 0,
+      "FN": 54
+    }
+  },
+  "latency_ms_on_all_postroll_snapshots": {
+    "baseline": {
+      "median": 0.18627100000000002,
+      "p95": 2.46231105
+    },
+    "road": {
+      "median": 0.2379165,
+      "p95": 2.8385848
+    },
+    "learned": {
+      "median": 0.3928335,
+      "p95": 2.3881148999999997
+    }
+  }
+}

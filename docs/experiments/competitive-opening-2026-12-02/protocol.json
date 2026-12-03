@@ -1,0 +1,14 @@
+{
+  "question": "When seats three and four are about to place, can seat three deny seat four a strong wheat/ore pair at low opportunity cost to itself?",
+  "baseline": "fef08958819fc768dfc9627eb16af14ee7eea03b",
+  "hybrid_pool_source": "50ee89dd5f5f89e4fa4ce72a6ffddd2e2e7cdf9d",
+  "seat_index": 2,
+  "table": "hybrid",
+  "smoke": [198724000, 198724001],
+  "fresh_first": 198760000,
+  "fresh_last": 198760191,
+  "domains": [198760, 198761, 198762],
+  "treatment": "At the first settlement compare the incumbent four-site slate. Within two recipe score points of the recipe winner, minimize fourth seat's best remaining distance-legal pair's min(ore pips / 3, wheat pips / 2). Require a reduction of at least one third of a city recipe per 36 rolls, and prefer the recipe choice on ties. Estimate from visible geometry. All later economic, settlement and road decisions use the common incumbent policies.",
+  "endpoints": "Count interventions across 192 unselected boards. Primary is the paired win difference per eligible board across three shared independent chance tapes; the all-board effect uses exactly zero for identical interventions. Mechanism: compare seat four's realized city-resource flow on the two completed drafts, its first city by roll 32, and focal point-build pace.",
+  "stop": "Run all 192 frozen boards; play both arms on three tapes for every changed first pick. On agreements the two policies make identical decisions forever, so omit duplicate play and assign zero difference. Fully play both arms on an excluded smoke, including agreement. Resample whole boards keeping all three tapes together; report conditional and overall intervals."
+}

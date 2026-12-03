@@ -1,0 +1,158 @@
+{
+  "boards": 32,
+  "metrics": {
+    "joint_pair": {
+      "city": {
+        "by_16": 5,
+        "by_32": 9,
+        "capped_mean_rolls": 28.625,
+        "ever": 24
+      },
+      "decision_ms_median_p95": [
+        647.42,
+        827.712
+      ],
+      "grant_changed": 22,
+      "mean_vp": 7.4375,
+      "new_sites": 21,
+      "opponent_setup_changed": 20,
+      "order_or_sites_changed": 29,
+      "point_build": {
+        "by_16": 11,
+        "by_32": 19,
+        "capped_mean_rolls": 23.625,
+        "ever": 30
+      },
+      "purchase_or_build": {
+        "by_16": 32,
+        "by_32": 32,
+        "capped_mean_rolls": 5.625,
+        "ever": 32
+      },
+      "settlement": {
+        "by_16": 6,
+        "by_32": 12,
+        "capped_mean_rolls": 26.625,
+        "ever": 28
+      },
+      "wins": 11
+    },
+    "order_only": {
+      "city": {
+        "by_16": 4,
+        "by_32": 6,
+        "capped_mean_rolls": 29.375,
+        "ever": 24
+      },
+      "decision_ms_median_p95": [
+        12.661,
+        34.983
+      ],
+      "grant_changed": 22,
+      "mean_vp": 7.8125,
+      "new_sites": 0,
+      "opponent_setup_changed": 0,
+      "order_or_sites_changed": 22,
+      "point_build": {
+        "by_16": 12,
+        "by_32": 24,
+        "capped_mean_rolls": 21.625,
+        "ever": 31
+      },
+      "purchase_or_build": {
+        "by_16": 32,
+        "by_32": 32,
+        "capped_mean_rolls": 4.75,
+        "ever": 32
+      },
+      "settlement": {
+        "by_16": 8,
+        "by_32": 19,
+        "capped_mean_rolls": 24.25,
+        "ever": 31
+      },
+      "wins": 12
+    },
+    "recipe": {
+      "city": {
+        "by_16": 4,
+        "by_32": 6,
+        "capped_mean_rolls": 28.875,
+        "ever": 23
+      },
+      "decision_ms_median_p95": [
+        72.048,
+        174.584
+      ],
+      "grant_changed": 0,
+      "mean_vp": 7.84375,
+      "new_sites": 0,
+      "opponent_setup_changed": 0,
+      "order_or_sites_changed": 0,
+      "point_build": {
+        "by_16": 8,
+        "by_32": 23,
+        "capped_mean_rolls": 23.5,
+        "ever": 31
+      },
+      "purchase_or_build": {
+        "by_16": 32,
+        "by_32": 32,
+        "capped_mean_rolls": 5.625,
+        "ever": 32
+      },
+      "settlement": {
+        "by_16": 4,
+        "by_32": 17,
+        "capped_mean_rolls": 26.625,
+        "ever": 29
+      },
+      "wins": 12
+    }
+  },
+  "observation_horizon_rolls": 32,
+  "paired": {
+    "joint_pair_vs_order_only": {
+      "capped_point_build_board_95": [
+        -1.125,
+        5.125
+      ],
+      "capped_point_build_mean_roll_delta": 2,
+      "win_board_95": [
+        -0.21875,
+        0.15625
+      ],
+      "win_difference": -0.03125,
+      "wins_gained": 4,
+      "wins_lost": 5
+    },
+    "joint_pair_vs_recipe": {
+      "capped_point_build_board_95": [
+        -2.5,
+        2.625
+      ],
+      "capped_point_build_mean_roll_delta": 0.125,
+      "win_board_95": [
+        -0.21875,
+        0.15625
+      ],
+      "win_difference": -0.03125,
+      "wins_gained": 4,
+      "wins_lost": 5
+    },
+    "order_only_vs_recipe": {
+      "capped_point_build_board_95": [
+        -4.25,
+        0.375
+      ],
+      "capped_point_build_mean_roll_delta": -1.875,
+      "win_board_95": [
+        -0.15625,
+        0.15625
+      ],
+      "win_difference": 0,
+      "wins_gained": 3,
+      "wins_lost": 3
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "jobs": [
+    [
+      198783000,
+      198783
+    ],
+    [
+      198783000,
+      198784
+    ],
+    [
+      198783000,
+      198785
+    ],
+    [
+      198783000,
+      198786
+    ],
+    [
+      198783000,
+      198787
+    ],
+    [
+      198783000,
+      198788
+    ],
+    [
+      198783000,
+      198789
+    ],
+    [
+      198783000,
+      198790
+    ],
+    [
+      198783001,
+      198783
+    ],
+    [
+      198783001,
+      198784
+    ],
+    [
+      198783001,
+      198785
+    ],
+    [
+      198783001,
+      198786
+    ],
+    [
+      198783001,
+      198787
+    ],
+    [
+      198783001,
+      198788
+    ],
+    [
+      198783001,
+      198789
+    ],
+    [
+      198783001,
+      198790
+    ],
+    [
+      198783002,
+      198783
+    ],
+    [
+      198783002,
+      198784
+    ],
+    [
+      198783002,
+      198785
+    ],
+    [
+      198783002,
+      198786
+    ],
+    [
+      198783002,
+      198787
+    ],
+    [
+      198783002,
+      198788
+    ],
+    [
+      198783002,
+      198789
+    ],
+    [
+      198783002,
+      198790
+    ]
+  ],
+  "sha256": {
+    "d1-order/study_order.py": "e2ec4704e3868fa8636083ee4d7609766da5eb886744127ed659abac3519760a",
+    "d1-order/protocol.json": "59f53561541ab4bf36d1b43b12cd6cef39b3d9ffa0e5c3f9c126cf75e84223ac",
+    "d1/replay.json": "cce4f803ede54112b710ab1ed79758e9d88aac269202189bcd1e379b1c5258d8",
+    "d1/result.json": "800ac91378c01f6586e54d4540cc9d55963ec5012bdfcf0eee7605bf7bfc9f28",
+    "replay-fork/replay.py": "9fd669e083b9f38b782306cb056341adecd775f2799cd695fcca7b3dfb924dd7",
+    "retained/seat4_rank.py": "fdbcfbbe8a5d443b0be4c0d369015e8d19401029af1a094870b8c957e1d787ad",
+    "study.py": "2806dca7928e59c754495e58cb910d62cb9b412c6f9f41dcf75fb6711d18b3b0",
+    "hybrid/tools/joint_strategy_match.py": "e9bb5da8e1ebdaad563f0877e9fc102246167d290fdce175788a1209c64e63b6",
+    "hybrid/tools/opening_opponent_pool.py": "c45c0f39bb3930460b57fb675b7593cd81248b43d2ac2758b7c57c6373bfd54e"
+  },
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "replay": "https://twosheep.io/replay/-NrqMyIjUkStdkp6r89N",
+  "question": "On this first fully ordered Division 1 replay, what does seat four's grant change if its two settlements and attached roads are played in reverse order?",
+  "contrast": "Force all 16 public replay actions. Reverse only picks 4 and 5, moving each attached road with its settlement. After setup all actors follow the same frozen no-offer hybrid policies, including the immediate-win-guarded focal policy.",
+  "preflight": "Check tile numbers, resources, all ports, the two physical layouts, nonfocal hands and returned grant. Record the retained seat-four grant scorer for both fixed orders without tuning it.",
+  "initialization_seeds": [
+    198783000,
+    198783001,
+    198783002
+  ],
+  "smoke_domain": 198782,
+  "evaluation_domains": [
+    198783,
+    198784,
+    198785,
+    198786,
+    198787,
+    198788,
+    198789,
+    198790
+  ],
+  "sample": "One public human board. The excluded smoke uses one lineup and tape. Evaluation uses each of three cyclic hybrid lineup assignments on eight common chance tapes per rotation. Conditional simulated wins, win flips, time to first build or development card, and time to first point build capped at 32 rolls. These futures share one board and have no board-generalization interval."
+}

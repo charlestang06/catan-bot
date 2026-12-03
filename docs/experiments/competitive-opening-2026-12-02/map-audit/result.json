@@ -1,0 +1,1443 @@
+{
+  "source": "https://www.catanstudio.com/wp-content/uploads/2022/08/Maps_USA_2021.pdf",
+  "input_sha256": "324fa8e6eb62d0fc1a10e0717a835b7cc3b450788f8a30622443833d5eb24ab2",
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "seed_start_inclusive": 198762000,
+  "seed_end_inclusive": 198762127,
+  "simulator_board_count": 128,
+  "tournament_boards": [
+    {
+      "round": "Preliminary 1",
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 11,
+        "SHEEP": 10,
+        "WHEAT": 13,
+        "ORE": 12
+      }
+    },
+    {
+      "round": "Preliminary 2",
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 10,
+        "SHEEP": 11,
+        "WHEAT": 14,
+        "ORE": 10
+      }
+    },
+    {
+      "round": "Preliminary 3",
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 9,
+        "SHEEP": 14,
+        "WHEAT": 12,
+        "ORE": 11
+      }
+    },
+    {
+      "round": "Semifinals",
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 10,
+        "SHEEP": 12,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    },
+    {
+      "round": "Finals",
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 10,
+        "SHEEP": 15,
+        "WHEAT": 12,
+        "ORE": 9
+      }
+    }
+  ],
+  "tournament_summary": {
+    "WOOD": {
+      "min": 12,
+      "mean": 12.6,
+      "median": 12,
+      "max": 14
+    },
+    "BRICK": {
+      "min": 9,
+      "mean": 10,
+      "median": 10,
+      "max": 11
+    },
+    "SHEEP": {
+      "min": 10,
+      "mean": 12.4,
+      "median": 12,
+      "max": 15
+    },
+    "WHEAT": {
+      "min": 12,
+      "mean": 12.6,
+      "median": 12,
+      "max": 14
+    },
+    "ORE": {
+      "min": 9,
+      "mean": 10.4,
+      "median": 10,
+      "max": 12
+    }
+  },
+  "simulator_summary": {
+    "WOOD": {
+      "min": 7,
+      "mean": 13.0546875,
+      "median": 13.0,
+      "max": 19
+    },
+    "BRICK": {
+      "min": 4,
+      "mean": 9.46875,
+      "median": 10.0,
+      "max": 15
+    },
+    "SHEEP": {
+      "min": 7,
+      "mean": 13.015625,
+      "median": 13.0,
+      "max": 19
+    },
+    "WHEAT": {
+      "min": 7,
+      "mean": 12.921875,
+      "median": 13.0,
+      "max": 18
+    },
+    "ORE": {
+      "min": 5,
+      "mean": 9.5390625,
+      "median": 9.5,
+      "max": 15
+    }
+  },
+  "simulator_range_coverage": {
+    "WHEAT": {
+      "tournament_range_inclusive": [
+        12,
+        14
+      ],
+      "sim_below": 35,
+      "sim_within": 56,
+      "sim_above": 37
+    },
+    "ORE": {
+      "tournament_range_inclusive": [
+        9,
+        12
+      ],
+      "sim_below": 38,
+      "sim_within": 81,
+      "sim_above": 9
+    }
+  },
+  "sim_within_wheat_and_ore_ranges": 38,
+  "same_size_comparison": {
+    "subset_size": 5,
+    "max_wheat_span": 2,
+    "max_ore_span": 3,
+    "subsets_equally_narrow_on_both": 2800814,
+    "all_simulator_subsets": 264566400,
+    "fraction": 0.010586431232386274
+  },
+  "simulator_boards": [
+    {
+      "seed": 198762000,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 10,
+        "SHEEP": 14,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762001,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 5,
+        "SHEEP": 11,
+        "WHEAT": 14,
+        "ORE": 13
+      }
+    },
+    {
+      "seed": 198762002,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 6,
+        "SHEEP": 16,
+        "WHEAT": 11,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762003,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 13,
+        "SHEEP": 15,
+        "WHEAT": 9,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762004,
+      "pips": {
+        "WOOD": 17,
+        "BRICK": 11,
+        "SHEEP": 9,
+        "WHEAT": 13,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762005,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 8,
+        "SHEEP": 13,
+        "WHEAT": 17,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762006,
+      "pips": {
+        "WOOD": 9,
+        "BRICK": 14,
+        "SHEEP": 13,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762007,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 12,
+        "SHEEP": 11,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762008,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 6,
+        "SHEEP": 14,
+        "WHEAT": 17,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762009,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 8,
+        "SHEEP": 13,
+        "WHEAT": 15,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762010,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 9,
+        "SHEEP": 12,
+        "WHEAT": 13,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762011,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 9,
+        "SHEEP": 13,
+        "WHEAT": 12,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762012,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 10,
+        "SHEEP": 13,
+        "WHEAT": 11,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762013,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 10,
+        "SHEEP": 15,
+        "WHEAT": 11,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762014,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 11,
+        "SHEEP": 9,
+        "WHEAT": 14,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762015,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 11,
+        "SHEEP": 15,
+        "WHEAT": 8,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762016,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 11,
+        "SHEEP": 14,
+        "WHEAT": 8,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762017,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 10,
+        "SHEEP": 14,
+        "WHEAT": 14,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762018,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 9,
+        "SHEEP": 12,
+        "WHEAT": 15,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762019,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 9,
+        "SHEEP": 16,
+        "WHEAT": 11,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762020,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 12,
+        "SHEEP": 19,
+        "WHEAT": 12,
+        "ORE": 5
+      }
+    },
+    {
+      "seed": 198762021,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 8,
+        "SHEEP": 11,
+        "WHEAT": 18,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762022,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 4,
+        "SHEEP": 14,
+        "WHEAT": 14,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762023,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 12,
+        "SHEEP": 13,
+        "WHEAT": 11,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762024,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 10,
+        "SHEEP": 12,
+        "WHEAT": 13,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762025,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 10,
+        "SHEEP": 12,
+        "WHEAT": 13,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762026,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 6,
+        "SHEEP": 11,
+        "WHEAT": 17,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762027,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 10,
+        "SHEEP": 16,
+        "WHEAT": 12,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762028,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 14,
+        "SHEEP": 11,
+        "WHEAT": 7,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762029,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 10,
+        "SHEEP": 15,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762030,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 7,
+        "SHEEP": 11,
+        "WHEAT": 14,
+        "ORE": 13
+      }
+    },
+    {
+      "seed": 198762031,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 13,
+        "SHEEP": 9,
+        "WHEAT": 14,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762032,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 9,
+        "SHEEP": 9,
+        "WHEAT": 17,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762033,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 11,
+        "SHEEP": 15,
+        "WHEAT": 12,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762034,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 13,
+        "SHEEP": 13,
+        "WHEAT": 10,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762035,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 11,
+        "SHEEP": 14,
+        "WHEAT": 10,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762036,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 12,
+        "SHEEP": 11,
+        "WHEAT": 13,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762037,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 9,
+        "SHEEP": 14,
+        "WHEAT": 16,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762038,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 7,
+        "SHEEP": 14,
+        "WHEAT": 14,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762039,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 8,
+        "SHEEP": 10,
+        "WHEAT": 16,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762040,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 10,
+        "SHEEP": 12,
+        "WHEAT": 16,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762041,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 10,
+        "SHEEP": 13,
+        "WHEAT": 16,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762042,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 11,
+        "SHEEP": 10,
+        "WHEAT": 13,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762043,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 9,
+        "SHEEP": 14,
+        "WHEAT": 9,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762044,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 15,
+        "SHEEP": 11,
+        "WHEAT": 9,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762045,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 5,
+        "SHEEP": 16,
+        "WHEAT": 13,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762046,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 9,
+        "SHEEP": 12,
+        "WHEAT": 15,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762047,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 9,
+        "SHEEP": 15,
+        "WHEAT": 12,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762048,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 10,
+        "SHEEP": 15,
+        "WHEAT": 12,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762049,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 8,
+        "SHEEP": 13,
+        "WHEAT": 12,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762050,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 11,
+        "SHEEP": 13,
+        "WHEAT": 13,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762051,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 11,
+        "SHEEP": 15,
+        "WHEAT": 11,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762052,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 9,
+        "SHEEP": 12,
+        "WHEAT": 15,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762053,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 6,
+        "SHEEP": 16,
+        "WHEAT": 13,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762054,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 11,
+        "SHEEP": 10,
+        "WHEAT": 16,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762055,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 10,
+        "SHEEP": 11,
+        "WHEAT": 17,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762056,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 15,
+        "SHEEP": 7,
+        "WHEAT": 16,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762057,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 6,
+        "SHEEP": 18,
+        "WHEAT": 16,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762058,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 11,
+        "SHEEP": 14,
+        "WHEAT": 11,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762059,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 5,
+        "SHEEP": 15,
+        "WHEAT": 11,
+        "ORE": 14
+      }
+    },
+    {
+      "seed": 198762060,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 10,
+        "SHEEP": 9,
+        "WHEAT": 12,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762061,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 10,
+        "SHEEP": 15,
+        "WHEAT": 12,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762062,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 8,
+        "SHEEP": 17,
+        "WHEAT": 8,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762063,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 9,
+        "SHEEP": 12,
+        "WHEAT": 12,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762064,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 10,
+        "SHEEP": 14,
+        "WHEAT": 9,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762065,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 8,
+        "SHEEP": 13,
+        "WHEAT": 15,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762066,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 13,
+        "SHEEP": 12,
+        "WHEAT": 14,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762067,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 11,
+        "SHEEP": 13,
+        "WHEAT": 10,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762068,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 12,
+        "SHEEP": 13,
+        "WHEAT": 15,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762069,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 8,
+        "SHEEP": 10,
+        "WHEAT": 12,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762070,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 9,
+        "SHEEP": 13,
+        "WHEAT": 11,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762071,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 12,
+        "SHEEP": 11,
+        "WHEAT": 15,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762072,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 9,
+        "SHEEP": 10,
+        "WHEAT": 13,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762073,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 8,
+        "SHEEP": 14,
+        "WHEAT": 17,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762074,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 12,
+        "SHEEP": 11,
+        "WHEAT": 13,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762075,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 8,
+        "SHEEP": 12,
+        "WHEAT": 10,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762076,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 9,
+        "SHEEP": 17,
+        "WHEAT": 13,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762077,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 8,
+        "SHEEP": 13,
+        "WHEAT": 11,
+        "ORE": 14
+      }
+    },
+    {
+      "seed": 198762078,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 10,
+        "SHEEP": 11,
+        "WHEAT": 11,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762079,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 9,
+        "SHEEP": 17,
+        "WHEAT": 12,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762080,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 5,
+        "SHEEP": 16,
+        "WHEAT": 15,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762081,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 7,
+        "SHEEP": 19,
+        "WHEAT": 11,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762082,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 5,
+        "SHEEP": 15,
+        "WHEAT": 13,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762083,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 12,
+        "SHEEP": 17,
+        "WHEAT": 9,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762084,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 5,
+        "SHEEP": 16,
+        "WHEAT": 15,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762085,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 13,
+        "SHEEP": 12,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762086,
+      "pips": {
+        "WOOD": 9,
+        "BRICK": 11,
+        "SHEEP": 15,
+        "WHEAT": 11,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762087,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 9,
+        "SHEEP": 16,
+        "WHEAT": 12,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762088,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 10,
+        "SHEEP": 12,
+        "WHEAT": 14,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762089,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 14,
+        "SHEEP": 10,
+        "WHEAT": 17,
+        "ORE": 5
+      }
+    },
+    {
+      "seed": 198762090,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 8,
+        "SHEEP": 15,
+        "WHEAT": 11,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762091,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 8,
+        "SHEEP": 12,
+        "WHEAT": 11,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762092,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 7,
+        "SHEEP": 11,
+        "WHEAT": 18,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762093,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 7,
+        "SHEEP": 11,
+        "WHEAT": 18,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762094,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 7,
+        "SHEEP": 17,
+        "WHEAT": 12,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762095,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 11,
+        "SHEEP": 12,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762096,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 8,
+        "SHEEP": 14,
+        "WHEAT": 16,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762097,
+      "pips": {
+        "WOOD": 16,
+        "BRICK": 8,
+        "SHEEP": 13,
+        "WHEAT": 11,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762098,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 12,
+        "SHEEP": 15,
+        "WHEAT": 7,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762099,
+      "pips": {
+        "WOOD": 8,
+        "BRICK": 10,
+        "SHEEP": 15,
+        "WHEAT": 15,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762100,
+      "pips": {
+        "WOOD": 7,
+        "BRICK": 10,
+        "SHEEP": 16,
+        "WHEAT": 14,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762101,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 11,
+        "SHEEP": 14,
+        "WHEAT": 12,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762102,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 7,
+        "SHEEP": 13,
+        "WHEAT": 12,
+        "ORE": 13
+      }
+    },
+    {
+      "seed": 198762103,
+      "pips": {
+        "WOOD": 17,
+        "BRICK": 7,
+        "SHEEP": 12,
+        "WHEAT": 15,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762104,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 9,
+        "SHEEP": 12,
+        "WHEAT": 15,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762105,
+      "pips": {
+        "WOOD": 19,
+        "BRICK": 11,
+        "SHEEP": 14,
+        "WHEAT": 8,
+        "ORE": 6
+      }
+    },
+    {
+      "seed": 198762106,
+      "pips": {
+        "WOOD": 17,
+        "BRICK": 10,
+        "SHEEP": 12,
+        "WHEAT": 12,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762107,
+      "pips": {
+        "WOOD": 9,
+        "BRICK": 12,
+        "SHEEP": 13,
+        "WHEAT": 14,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762108,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 5,
+        "SHEEP": 16,
+        "WHEAT": 15,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762109,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 9,
+        "SHEEP": 11,
+        "WHEAT": 15,
+        "ORE": 8
+      }
+    },
+    {
+      "seed": 198762110,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 8,
+        "SHEEP": 14,
+        "WHEAT": 11,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762111,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 8,
+        "SHEEP": 10,
+        "WHEAT": 10,
+        "ORE": 15
+      }
+    },
+    {
+      "seed": 198762112,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 11,
+        "SHEEP": 12,
+        "WHEAT": 13,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762113,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 11,
+        "SHEEP": 11,
+        "WHEAT": 15,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762114,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 9,
+        "SHEEP": 16,
+        "WHEAT": 11,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762115,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 10,
+        "SHEEP": 16,
+        "WHEAT": 12,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762116,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 12,
+        "SHEEP": 9,
+        "WHEAT": 12,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762117,
+      "pips": {
+        "WOOD": 14,
+        "BRICK": 6,
+        "SHEEP": 12,
+        "WHEAT": 14,
+        "ORE": 12
+      }
+    },
+    {
+      "seed": 198762118,
+      "pips": {
+        "WOOD": 17,
+        "BRICK": 9,
+        "SHEEP": 12,
+        "WHEAT": 11,
+        "ORE": 9
+      }
+    },
+    {
+      "seed": 198762119,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 10,
+        "SHEEP": 14,
+        "WHEAT": 17,
+        "ORE": 5
+      }
+    },
+    {
+      "seed": 198762120,
+      "pips": {
+        "WOOD": 15,
+        "BRICK": 5,
+        "SHEEP": 12,
+        "WHEAT": 13,
+        "ORE": 13
+      }
+    },
+    {
+      "seed": 198762121,
+      "pips": {
+        "WOOD": 10,
+        "BRICK": 12,
+        "SHEEP": 10,
+        "WHEAT": 15,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762122,
+      "pips": {
+        "WOOD": 13,
+        "BRICK": 9,
+        "SHEEP": 9,
+        "WHEAT": 14,
+        "ORE": 13
+      }
+    },
+    {
+      "seed": 198762123,
+      "pips": {
+        "WOOD": 8,
+        "BRICK": 13,
+        "SHEEP": 11,
+        "WHEAT": 13,
+        "ORE": 13
+      }
+    },
+    {
+      "seed": 198762124,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 10,
+        "SHEEP": 11,
+        "WHEAT": 15,
+        "ORE": 10
+      }
+    },
+    {
+      "seed": 198762125,
+      "pips": {
+        "WOOD": 17,
+        "BRICK": 11,
+        "SHEEP": 10,
+        "WHEAT": 13,
+        "ORE": 7
+      }
+    },
+    {
+      "seed": 198762126,
+      "pips": {
+        "WOOD": 11,
+        "BRICK": 8,
+        "SHEEP": 12,
+        "WHEAT": 16,
+        "ORE": 11
+      }
+    },
+    {
+      "seed": 198762127,
+      "pips": {
+        "WOOD": 12,
+        "BRICK": 10,
+        "SHEEP": 14,
+        "WHEAT": 12,
+        "ORE": 10
+      }
+    }
+  ]
+}

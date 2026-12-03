@@ -1,0 +1,372 @@
+{
+  "all_discretionary": {
+    "class_counts": {
+      "BUILD_CITY": 36,
+      "BUILD_ROAD": 89,
+      "BUILD_SETTLEMENT": 46,
+      "BUY_DEVELOPMENT_CARD": 47,
+      "END_TURN": 121,
+      "MARITIME_TRADE": 81,
+      "PLAY_KNIGHT_CARD": 12,
+      "PLAY_MONOPOLY": 5,
+      "PLAY_ROAD_BUILDING": 1,
+      "PLAY_YEAR_OF_PLENTY": 2
+    },
+    "methods": {
+      "conditional_logit": {
+        "accuracy": 0.7795454545454545,
+        "accuracy_95": [
+          0.7545871559633027,
+          0.8135135135135135
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 36,
+          "BUILD_ROAD": 86,
+          "BUILD_SETTLEMENT": 46,
+          "BUY_DEVELOPMENT_CARD": 41,
+          "END_TURN": 75,
+          "MARITIME_TRADE": 52,
+          "PLAY_KNIGHT_CARD": 0,
+          "PLAY_MONOPOLY": 5,
+          "PLAY_ROAD_BUILDING": 0,
+          "PLAY_YEAR_OF_PLENTY": 2
+        },
+        "macro_recall": 0.7100442579749153,
+        "model_minus_reference_accuracy_95": [
+          0.0,
+          0.0
+        ],
+        "n_correct": 343,
+        "nats_log_loss": 0.5466088587023443
+      },
+      "development_marginal": {
+        "accuracy": 0.275,
+        "accuracy_95": [
+          0.2168141592920354,
+          0.3192019950124688
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 0,
+          "BUILD_ROAD": 0,
+          "BUILD_SETTLEMENT": 0,
+          "BUY_DEVELOPMENT_CARD": 0,
+          "END_TURN": 121,
+          "MARITIME_TRADE": 0,
+          "PLAY_KNIGHT_CARD": 0,
+          "PLAY_MONOPOLY": 0,
+          "PLAY_ROAD_BUILDING": 0,
+          "PLAY_YEAR_OF_PLENTY": 0
+        },
+        "macro_recall": 0.1,
+        "model_minus_reference_accuracy_95": [
+          0.4444444444444445,
+          0.5678160919540229
+        ],
+        "n_correct": 121,
+        "nats_log_loss": 1.1510797187261428
+      },
+      "heuristic": {
+        "accuracy": 0.6204545454545455,
+        "accuracy_95": [
+          0.5721649484536082,
+          0.6681818181818182
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 36,
+          "BUILD_ROAD": 67,
+          "BUILD_SETTLEMENT": 46,
+          "BUY_DEVELOPMENT_CARD": 39,
+          "END_TURN": 24,
+          "MARITIME_TRADE": 43,
+          "PLAY_KNIGHT_CARD": 11,
+          "PLAY_MONOPOLY": 4,
+          "PLAY_ROAD_BUILDING": 1,
+          "PLAY_YEAR_OF_PLENTY": 2
+        },
+        "macro_recall": 0.8028474194442146,
+        "model_minus_reference_accuracy_95": [
+          0.11460674157303374,
+          0.2139175257731959
+        ],
+        "n_correct": 273,
+        "nats_log_loss": null
+      },
+      "warmed_planner_v5": {
+        "accuracy": 0.6204545454545455,
+        "accuracy_95": [
+          0.5670103092783505,
+          0.6704545454545454
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 36,
+          "BUILD_ROAD": 66,
+          "BUILD_SETTLEMENT": 43,
+          "BUY_DEVELOPMENT_CARD": 38,
+          "END_TURN": 27,
+          "MARITIME_TRADE": 45,
+          "PLAY_KNIGHT_CARD": 11,
+          "PLAY_MONOPOLY": 4,
+          "PLAY_ROAD_BUILDING": 1,
+          "PLAY_YEAR_OF_PLENTY": 2
+        },
+        "macro_recall": 0.7980228998791381,
+        "model_minus_reference_accuracy_95": [
+          0.10677618069815198,
+          0.2190721649484536
+        ],
+        "n_correct": 273,
+        "nats_log_loss": null
+      }
+    },
+    "n": 440,
+    "nonempty_games": 5,
+    "per_game": {
+      "s2-league5-game1": {
+        "correct": {
+          "conditional_logit": 53,
+          "development_marginal": 17,
+          "heuristic": 38,
+          "warmed_planner_v5": 37
+        },
+        "n": 62
+      },
+      "s2-league5-game2": {
+        "correct": {
+          "conditional_logit": 71,
+          "development_marginal": 16,
+          "heuristic": 62,
+          "warmed_planner_v5": 64
+        },
+        "n": 92
+      },
+      "s2-league5-game3": {
+        "correct": {
+          "conditional_logit": 55,
+          "development_marginal": 26,
+          "heuristic": 39,
+          "warmed_planner_v5": 39
+        },
+        "n": 75
+      },
+      "s2-league5-game4": {
+        "correct": {
+          "conditional_logit": 89,
+          "development_marginal": 33,
+          "heuristic": 68,
+          "warmed_planner_v5": 68
+        },
+        "n": 114
+      },
+      "s2-league5-game5": {
+        "correct": {
+          "conditional_logit": 75,
+          "development_marginal": 29,
+          "heuristic": 66,
+          "warmed_planner_v5": 65
+        },
+        "n": 97
+      }
+    }
+  },
+  "examples": {
+    "model_matched_planner_missed": {
+      "actor": 3,
+      "hand": [
+        1,
+        0,
+        1,
+        0,
+        5
+      ],
+      "heuristic": "MARITIME_TRADE",
+      "human": "END_TURN",
+      "id": "s2-league5-game1:ordinary:34",
+      "model": "END_TURN",
+      "planner": "MARITIME_TRADE",
+      "probabilities": {
+        "END_TURN": 0.6472,
+        "MARITIME_TRADE": 0.3528
+      },
+      "public_vp": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "turn": 9
+    },
+    "planner_matched_model_missed": {
+      "actor": 0,
+      "hand": [
+        0,
+        0,
+        6,
+        1,
+        2
+      ],
+      "heuristic": "BUY_DEVELOPMENT_CARD",
+      "human": "BUY_DEVELOPMENT_CARD",
+      "id": "s2-league5-game1:ordinary:74",
+      "model": "MARITIME_TRADE",
+      "planner": "BUY_DEVELOPMENT_CARD",
+      "probabilities": {
+        "BUY_DEVELOPMENT_CARD": 0.3514,
+        "END_TURN": 0.1397,
+        "MARITIME_TRADE": 0.5089
+      },
+      "public_vp": [
+        3,
+        2,
+        3,
+        4
+      ],
+      "turn": 22
+    }
+  },
+  "game_count": 5,
+  "input_file_sha256": {
+    "decisions.jsonl.gz": "25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1",
+    "labels.jsonl.gz": "748632204aa49a5655e422a4f514a388ba65bf6f34ae93581733fac6ec55968d"
+  },
+  "model_sha256": "9cdfcc7ea91fe544916793a59be44c044fc834bc5e1ae6fee66788ac14a71239",
+  "paid_observed": {
+    "class_counts": {
+      "BUILD_CITY": 36,
+      "BUILD_ROAD": 89,
+      "BUILD_SETTLEMENT": 46,
+      "BUY_DEVELOPMENT_CARD": 47
+    },
+    "methods": {
+      "conditional_logit": {
+        "accuracy": 0.9587155963302753,
+        "accuracy_95": [
+          0.9377593360995851,
+          0.9732620320855615
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 36,
+          "BUILD_ROAD": 86,
+          "BUILD_SETTLEMENT": 46,
+          "BUY_DEVELOPMENT_CARD": 41
+        },
+        "macro_recall": 0.9596581400908439,
+        "model_minus_reference_accuracy_95": [
+          0.0,
+          0.0
+        ],
+        "n_correct": 209,
+        "nats_log_loss": 0.3067475926667123
+      },
+      "development_marginal": {
+        "accuracy": 0.0,
+        "accuracy_95": [
+          0.0,
+          0.0
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 0,
+          "BUILD_ROAD": 0,
+          "BUILD_SETTLEMENT": 0,
+          "BUY_DEVELOPMENT_CARD": 0
+        },
+        "macro_recall": 0.0,
+        "model_minus_reference_accuracy_95": [
+          0.9377593360995851,
+          0.9732620320855615
+        ],
+        "n_correct": 0,
+        "nats_log_loss": 1.4229330987500064
+      },
+      "heuristic": {
+        "accuracy": 0.8623853211009175,
+        "accuracy_95": [
+          0.8310502283105022,
+          0.9004739336492891
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 36,
+          "BUILD_ROAD": 67,
+          "BUILD_SETTLEMENT": 46,
+          "BUY_DEVELOPMENT_CARD": 39
+        },
+        "macro_recall": 0.8956490557016494,
+        "model_minus_reference_accuracy_95": [
+          0.055299539170506895,
+          0.1363792029887918
+        ],
+        "n_correct": 188,
+        "nats_log_loss": null
+      },
+      "warmed_planner_v5": {
+        "accuracy": 0.8394495412844036,
+        "accuracy_95": [
+          0.8,
+          0.8815165876777251
+        ],
+        "correct_by_kind": {
+          "BUILD_CITY": 36,
+          "BUILD_ROAD": 66,
+          "BUILD_SETTLEMENT": 43,
+          "BUY_DEVELOPMENT_CARD": 38
+        },
+        "macro_recall": 0.8712165701753475,
+        "model_minus_reference_accuracy_95": [
+          0.06607929515418498,
+          0.16894977168949765
+        ],
+        "n_correct": 183,
+        "nats_log_loss": null
+      }
+    },
+    "n": 218,
+    "nonempty_games": 5,
+    "per_game": {
+      "s2-league5-game1": {
+        "correct": {
+          "conditional_logit": 32,
+          "development_marginal": 0,
+          "heuristic": 28,
+          "warmed_planner_v5": 27
+        },
+        "n": 33
+      },
+      "s2-league5-game2": {
+        "correct": {
+          "conditional_logit": 46,
+          "development_marginal": 0,
+          "heuristic": 44,
+          "warmed_planner_v5": 44
+        },
+        "n": 50
+      },
+      "s2-league5-game3": {
+        "correct": {
+          "conditional_logit": 34,
+          "development_marginal": 0,
+          "heuristic": 29,
+          "warmed_planner_v5": 28
+        },
+        "n": 35
+      },
+      "s2-league5-game4": {
+        "correct": {
+          "conditional_logit": 56,
+          "development_marginal": 0,
+          "heuristic": 48,
+          "warmed_planner_v5": 46
+        },
+        "n": 58
+      },
+      "s2-league5-game5": {
+        "correct": {
+          "conditional_logit": 41,
+          "development_marginal": 0,
+          "heuristic": 39,
+          "warmed_planner_v5": 38
+        },
+        "n": 42
+      }
+    }
+  },
+  "split": "development"
+}
