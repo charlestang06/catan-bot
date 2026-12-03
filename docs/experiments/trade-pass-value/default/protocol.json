@@ -1,0 +1,14 @@
+{
+  "question": "Does adding the frozen learned road/development fallback to the published v6 planner help it on fresh full-game boards? Within that package, does passing on selected learned offers add wins?",
+  "default_commit": "06916b52874562dca96bb05420096add932fba4a",
+  "default_identity": "public-planner-v6",
+  "panels": {"smoke": [199106900,1], "pilot": [199106000,16], "confirmation": [199107000,64]},
+  "chance_namespace": 199106799,
+  "seats": [0,1,2,3],
+  "arms": ["default","learned","pass"],
+  "controls": "The native v6 PlannerPolicy() supplies ordinary moves, incoming responses and existing proposals on every arm. The learned arm adds the previously frozen STAC learned fallback. The pass arm may withhold that selected fallback offer using the learned v5 development estimator. Preserve existing v6 sends, same-turn finish proofs and exact legal choices.",
+  "lineups": "Even boards have three public-planner-v6 rivals. Odd boards rotate one v6, one ore-wheat-sheep draft specialist and one port specialist. Specialist trade proposals and replies use the archived goal rule and decision-seeded heuristic. Opponent ordinary decisions and proposals are held fixed for every arm.",
+  "coupling": "Pair board and seat, clockwise opponent lineup, initial development deck, turn-number-indexed dice, and ordinal-indexed theft innovations. Use v6's exact native tie randomness, policy histories and method entry points. Observation versions and rejection events can change ordinary policy choices after a rejected trade. This panel estimates the deployment effect including that behavior.",
+  "analysis": "Compare every terminal win with paired whole-board percentile intervals from 20000 bootstrap resamples using seed 199106897. All four seats per board stay together. Report wins, discordance, subgroup results, latency, changes, legal checks and a first changed proposal. Register the separate pilot and report confirmation regardless of the pilot. No tuning or board substitution on these panels.",
+  "criteria": "Evidence for a default change requires positive pilot point effect and a two-sided confirmation 95% lower endpoint above zero relative to pristine v6. For the additional pass gate also require a positive pilot and a positive lower endpoint versus learned here, plus the archive study's primary gate. This bridge alone does not publish a default change."
+}
