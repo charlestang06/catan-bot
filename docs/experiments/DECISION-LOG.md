@@ -8,6 +8,7 @@ The backfill records decisions at the time of the source reports. Related studie
 
 | Experiment | Decision and evidence |
 | --- | --- |
+| Contested settlement bank trades | Keep v6 funding as the default. Retain selective bank/port and forced 4:1 commitments as opt-in experiments. Across 64 fresh matched boards (192 games), each arm won the same 39 and had mean place 1.516 and second-place credit 27.34%. Forced gained one total capped VP (+0.016 per game, paired 95% interval −0.047 to +0.094). Selective matched v6 capped VP on every board. [Standings and score journal](catanbench-bank-standings-2026-12-03/RESULT.md) |
 | Default four-player planner | Promote v6 at the maintainer's request. Adding funded spending to v5 gained 0.115 capped VP per game (95% interval +0.048 to +0.181) and improved mean place from 2.162 to 2.122. Across 768 paired assignments, v6 won 290 games and v5 won 281. The win-rate interval includes zero. This supersedes the earlier decision to keep funding experimental. The selective robber remains part of v6. [Scores, release decision and verification](funding-default/README.md) |
 
 ## December 2, 2026

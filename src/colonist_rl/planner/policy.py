@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from ..contracts import Action, Observation, TradeOffer
+from .bank_settlement import MODES, BankSettlement
 from .building_ceiling import BuildingPointCeiling, building_point_ceiling
 from .draft_opening import EarlyCitySaving, draft_placement
 from .funding import FundingPolicy
@@ -46,6 +47,7 @@ class PlannerPolicy:
         selective_robber: bool = True,
         draft_opening: bool | None = None,
         funding: bool | None = None,
+        bank_settlement: str = "off",
     ):
         self._unblock_before_roll = unblock_before_roll
         self._selective_robber = selective_robber
@@ -61,6 +63,12 @@ class PlannerPolicy:
             self.identity = "public-planner-v5"
         if funding and self.identity != "public-planner-v6":
             self.identity += "+funding"
+        if bank_settlement not in MODES:
+            raise ValueError(f"unknown bank settlement mode: {bank_settlement}")
+        self._bank_settlement = None
+        if bank_settlement != "off":
+            self._bank_settlement = BankSettlement(bank_settlement)
+            self.identity += f"+bank-settlement-{bank_settlement}"
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = _PlannerEconomy(config, draft_opening=draft_opening)
         if funding:
@@ -72,9 +80,17 @@ class PlannerPolicy:
         if winner is not None:
             return winner
 
-        action = self._finisher.act(view)
+        if self._bank_settlement is None:
+            action = self._finisher.act(view)
+        else:
+            decision = self._finisher.decide(view)
+            if decision.route:
+                return decision.action
+            action = decision.action
         if self._city_saving is not None:
             action = self._city_saving.choose(view, action)
+        if self._bank_settlement is not None:
+            action = self._bank_settlement.choose(view, action)
         if self._selective_robber and action.kind == "MOVE_ROBBER":
             return select_robber_move(view, action)
         if not self._unblock_before_roll or view.context.has_rolled or action.kind != "ROLL":

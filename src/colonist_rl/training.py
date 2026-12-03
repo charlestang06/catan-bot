@@ -1232,6 +1232,7 @@ def evaluate(
     on_game_end=None,
     opponent_lineup=None,
     planner_trades: bool | None = None,
+    bank_settlement: str = "off",
 ):
     """Legacy game-count evaluation; explicit board seeds select complete blocks.
 
@@ -1264,4 +1265,5 @@ def evaluate(
         on_game_end=on_game_end,
         opponent_lineup=opponent_lineup,
         planner_trades=planner_trades,
+        bank_settlement=bank_settlement,
     )
