@@ -2,6 +2,19 @@
 
 We verified HexN's published two-player results, trained fresh networks with the author's PPO code and ran paired-rollout search on the resulting checkpoints. We also tested opening search on this project's four-player v8 planner and built a separate four-player policy with an action-conditioned resource forecast. [Research paper](https://hexn.brsm.dev/papers/StMarie2026-TwoPlayerCatan.pdf) · [Archived games](https://doi.org/10.57967/hf/11587) · [Four-player architecture and training plan](ARCHITECTURE.md)
 
+## Against three stock v8 opponents
+
+Keep stock v8 for starting settlements. We tested four opening policies on the same eight fresh boards, rotating the focal player through all four seats. Each policy chose only its two starting settlements. V8 chose every road and every later move, and domestic offers were disabled. The two evaluation runners agreed on all 32 stock winners and all 64 stock settlement placements. [Comparison protocol](PROTOCOL.md)
+
+| Focal opening policy | Wins | Wins gained / lost vs stock | Win-rate difference, paired 95% interval |
+| --- | ---: | ---: | --- |
+| Stock v8 | 9/32 (28.1%) | — | Reference |
+| V8 with paired opening search | 9/32 (28.1%) | 2 / 2 | 0.0 percentage points [−15.6, +12.5] |
+| Learned opener with SSL | 0/32 | 0 / 9 | −28.1 percentage points [−43.8, −12.5] |
+| Learned opener without SSL | 0/32 | 0 / 9 | −28.1 percentage points [−43.8, −12.5] |
+
+Search changed 12 of 64 settlement choices and used 256 additional games to evaluate candidates. It tied stock on this panel. Both frozen neural checkpoints underperformed stock. Intervals resample entire boards. [Search decisions and outcomes](search-v8-match.json) · [Learned-policy decisions and outcomes](v8-match.json)
+
 ## Published results
 
 | Comparison | Reproduced result | Evidence |
@@ -42,8 +55,6 @@ Search changed 21 of 64 focal settlement placements. Each decision compared v8's
 ## Four-player SSL/RL prototype
 
 We trained a new four-seat graph policy to choose starting settlements using only the acting seat's view. It scores each legal location, predicts who will win, and can learn an auxiliary task of predicting the actor's resources after setup. Two models with identical starting weights each trained on four self-play games after six pretraining games. On two fresh boards rotated through all four seats against three stock v8 opponents, the SSL model won **0/8**, the same model trained without SSL won **0/8**, and the stock v8 focal player won **1/8**. V8 controlled roads and all subsequent turns. Neither learned opening improved on v8 in this pilot. [Architecture and larger comparison plan](ARCHITECTURE.md) · [Held-out results and checkpoint hashes](seat-graph-pilot.json)
-
-Freezing those same checkpoints and playing eight additional boards against three stock v8 rivals gave **9/32** focal wins for stock and **0/32** for each learned opener. Each learned opener lost nine stock wins and gained zero. The paired difference was **−28.13 percentage points**, with a whole-board bootstrap 95% interval from **−43.75 to −12.50**. These checkpoints are weaker than stock v8 at choosing starting settlements in this matchup. [Direct v8 comparison](v8-match.json)
 
 ## Run from the project root
 
