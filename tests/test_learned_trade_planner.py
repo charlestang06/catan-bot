@@ -1,0 +1,38 @@
+"""The optional installed proposer must preserve v6's finish and ordinary price rules."""
+
+import gzip
+import json
+from pathlib import Path
+
+import pytest
+
+from colonist_rl.adapters.observation_io import view_from_dict
+from colonist_rl.planner import PlannerPolicy
+from colonist_rl.planner.learned_trade import LearnedTradePlanner
+from colonist_rl.trades import validate_trade_offer
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_learned_proposer_can_fund_a_road_from_a_real_league_hand():
+    path = ROOT / "datasets/stac-decisions-v1/development/decisions.jsonl.gz"
+    with gzip.open(path, "rt") as stream:
+        row = next(
+            row for row in map(json.loads, stream) if row["id"] == "s2-league5-game1:ordinary:25"
+        )
+    view = view_from_dict(row["observation"])
+    assert PlannerPolicy().propose(view) is None
+    offer = LearnedTradePlanner().propose(view)
+    assert (offer.recipient, offer.give, offer.receive) == (1, (0, 0, 1, 0, 0), (0, 1, 0, 0, 0))
+    assert validate_trade_offer(offer, view, view.context)
+
+
+@pytest.mark.parametrize("case", ["winning", "nonwinning"])
+def test_learned_proposer_keeps_a_proven_finish_and_an_incumbent_offer(case):
+    path = ROOT / "docs/experiments/finish-protected-pricing" / f"{case}-root.json"
+    view = view_from_dict(json.loads(path.read_bytes()))
+    incumbent, learned = PlannerPolicy(), LearnedTradePlanner()
+    protected = incumbent.propose(view)
+    assert (protected is None) == (case == "winning")
+    assert learned.propose(view) == protected
+    assert learned.act(view) == incumbent.act(view)
