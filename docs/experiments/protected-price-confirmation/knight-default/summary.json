@@ -1,0 +1,1630 @@
+{
+  "hard-incentive": {
+    "goal": {
+      "games": 32,
+      "wins": 15,
+      "offers": 64,
+      "accepted": 50,
+      "accepted_two_card_offers": 0,
+      "accepted_with_proposer_point_build": 50,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 0,
+      "proposal_ms": {
+        "n": 602,
+        "median": 0.09887496707960963,
+        "p95": 1.0873493156395853
+      },
+      "action_ms": {
+        "n": 2376,
+        "median": 0.380749988835305,
+        "p95": 18.199635989731178
+      }
+    },
+    "priced": {
+      "games": 32,
+      "wins": 15,
+      "offers": 105,
+      "accepted": 75,
+      "accepted_two_card_offers": 32,
+      "accepted_with_proposer_point_build": 75,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 30,
+      "proposal_ms": {
+        "n": 618,
+        "median": 0.1972919562831521,
+        "p95": 4.372795618837699
+      },
+      "action_ms": {
+        "n": 2443,
+        "median": 0.3735420759767294,
+        "p95": 20.505328534636647
+      }
+    },
+    "protected": {
+      "games": 32,
+      "wins": 15,
+      "offers": 103,
+      "accepted": 74,
+      "accepted_two_card_offers": 31,
+      "accepted_with_proposer_point_build": 74,
+      "vetoes": 2,
+      "games_with_veto": 2,
+      "won_on_veto_turn": 2,
+      "shared_paths": 30,
+      "proposal_ms": {
+        "n": 618,
+        "median": 0.20154198864474893,
+        "p95": 4.024690150981769
+      },
+      "action_ms": {
+        "n": 2444,
+        "median": 0.3762295236811042,
+        "p95": 20.763296337099746
+      }
+    },
+    "protected_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 13,
+        "10": 4,
+        "11": 11,
+        "01": 4
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        -15.625,
+        15.625
+      ],
+      "board_win_deltas": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        -3.5714285714285716,
+        3.5714285714285716
+      ],
+      "different_offers": 28,
+      "first_economic_difference": {
+        "exchange": 21,
+        "action": 5,
+        "identical": 6
+      }
+    },
+    "protected_vs_priced": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 17,
+        "11": 15
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        0.0,
+        0.0
+      ],
+      "board_win_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        0.0
+      ],
+      "different_offers": 2,
+      "first_economic_difference": {
+        "identical": 31,
+        "exchange": 1
+      }
+    },
+    "priced_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 13,
+        "10": 4,
+        "11": 11,
+        "01": 4
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        -15.625,
+        15.625
+      ],
+      "board_win_deltas": [
+        1,
+        -1,
+        -1,
+        1,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        -3.5714285714285716,
+        3.5714285714285716
+      ],
+      "different_offers": 28,
+      "first_economic_difference": {
+        "exchange": 21,
+        "action": 5,
+        "identical": 6
+      }
+    }
+  },
+  "hard-guarded": {
+    "goal": {
+      "games": 32,
+      "wins": 9,
+      "offers": 49,
+      "accepted": 45,
+      "accepted_two_card_offers": 0,
+      "accepted_with_proposer_point_build": 45,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 0,
+      "proposal_ms": {
+        "n": 608,
+        "median": 0.10079145431518555,
+        "p95": 1.1084437661338598
+      },
+      "action_ms": {
+        "n": 2470,
+        "median": 0.3808329929597676,
+        "p95": 16.595352214062586
+      }
+    },
+    "priced": {
+      "games": 32,
+      "wins": 12,
+      "offers": 80,
+      "accepted": 60,
+      "accepted_two_card_offers": 21,
+      "accepted_with_proposer_point_build": 60,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 29,
+      "proposal_ms": {
+        "n": 590,
+        "median": 0.20177045371383429,
+        "p95": 2.614081429783255
+      },
+      "action_ms": {
+        "n": 2388,
+        "median": 0.38420798955485225,
+        "p95": 18.243941629771143
+      }
+    },
+    "protected": {
+      "games": 32,
+      "wins": 12,
+      "offers": 77,
+      "accepted": 60,
+      "accepted_two_card_offers": 21,
+      "accepted_with_proposer_point_build": 60,
+      "vetoes": 3,
+      "games_with_veto": 3,
+      "won_on_veto_turn": 3,
+      "shared_paths": 29,
+      "proposal_ms": {
+        "n": 590,
+        "median": 0.19610399613156915,
+        "p95": 2.66731227748096
+      },
+      "action_ms": {
+        "n": 2388,
+        "median": 0.38693705573678017,
+        "p95": 18.32046036142856
+      }
+    },
+    "protected_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "10": 5,
+        "11": 7,
+        "00": 18,
+        "01": 2
+      },
+      "win_rate_delta_pp": 9.375,
+      "board_95pct_pp": [
+        -6.25,
+        25.0
+      ],
+      "board_win_deltas": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -1
+      ],
+      "leave_one_board_out_pp": [
+        3.5714285714285716,
+        14.285714285714286
+      ],
+      "different_offers": 29,
+      "first_economic_difference": {
+        "exchange": 24,
+        "action": 4,
+        "identical": 4
+      }
+    },
+    "protected_vs_priced": {
+      "pairs": 32,
+      "paired_wins": {
+        "11": 12,
+        "00": 20
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        0.0,
+        0.0
+      ],
+      "board_win_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        0.0
+      ],
+      "different_offers": 3,
+      "first_economic_difference": {
+        "identical": 32
+      }
+    },
+    "priced_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "10": 5,
+        "11": 7,
+        "00": 18,
+        "01": 2
+      },
+      "win_rate_delta_pp": 9.375,
+      "board_95pct_pp": [
+        -6.25,
+        25.0
+      ],
+      "board_win_deltas": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        -1
+      ],
+      "leave_one_board_out_pp": [
+        3.5714285714285716,
+        14.285714285714286
+      ],
+      "different_offers": 29,
+      "first_economic_difference": {
+        "exchange": 24,
+        "action": 4,
+        "identical": 4
+      }
+    }
+  },
+  "peer-incentive": {
+    "goal": {
+      "games": 32,
+      "wins": 6,
+      "offers": 50,
+      "accepted": 37,
+      "accepted_two_card_offers": 0,
+      "accepted_with_proposer_point_build": 37,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 0,
+      "proposal_ms": {
+        "n": 620,
+        "median": 0.09322952246293426,
+        "p95": 1.2514023517724127
+      },
+      "action_ms": {
+        "n": 2515,
+        "median": 0.40570797864347696,
+        "p95": 20.146637654397637
+      }
+    },
+    "priced": {
+      "games": 32,
+      "wins": 6,
+      "offers": 96,
+      "accepted": 50,
+      "accepted_two_card_offers": 25,
+      "accepted_with_proposer_point_build": 49,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 30,
+      "proposal_ms": {
+        "n": 622,
+        "median": 0.20214600954204798,
+        "p95": 3.9034979010466486
+      },
+      "action_ms": {
+        "n": 2555,
+        "median": 0.4072909941896796,
+        "p95": 17.48146233148873
+      }
+    },
+    "protected": {
+      "games": 32,
+      "wins": 6,
+      "offers": 94,
+      "accepted": 48,
+      "accepted_two_card_offers": 24,
+      "accepted_with_proposer_point_build": 48,
+      "vetoes": 2,
+      "games_with_veto": 2,
+      "won_on_veto_turn": 2,
+      "shared_paths": 30,
+      "proposal_ms": {
+        "n": 622,
+        "median": 0.1922704977914691,
+        "p95": 3.680364543106407
+      },
+      "action_ms": {
+        "n": 2556,
+        "median": 0.4053959855809808,
+        "p95": 18.115458195097744
+      }
+    },
+    "protected_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 24,
+        "01": 2,
+        "11": 4,
+        "10": 2
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        -12.5,
+        12.5
+      ],
+      "board_win_deltas": [
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "leave_one_board_out_pp": [
+        -3.5714285714285716,
+        3.5714285714285716
+      ],
+      "different_offers": 30,
+      "first_economic_difference": {
+        "action": 10,
+        "exchange": 17,
+        "identical": 5
+      }
+    },
+    "protected_vs_priced": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 26,
+        "11": 6
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        0.0,
+        0.0
+      ],
+      "board_win_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        0.0
+      ],
+      "different_offers": 2,
+      "first_economic_difference": {
+        "identical": 30,
+        "exchange": 2
+      }
+    },
+    "priced_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 24,
+        "01": 2,
+        "11": 4,
+        "10": 2
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        -12.5,
+        12.5
+      ],
+      "board_win_deltas": [
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "leave_one_board_out_pp": [
+        -3.5714285714285716,
+        3.5714285714285716
+      ],
+      "different_offers": 30,
+      "first_economic_difference": {
+        "action": 10,
+        "exchange": 17,
+        "identical": 5
+      }
+    }
+  },
+  "peer-guarded": {
+    "goal": {
+      "games": 32,
+      "wins": 10,
+      "offers": 50,
+      "accepted": 37,
+      "accepted_two_card_offers": 0,
+      "accepted_with_proposer_point_build": 37,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 0,
+      "proposal_ms": {
+        "n": 582,
+        "median": 0.0849585048854351,
+        "p95": 1.3384417456109077
+      },
+      "action_ms": {
+        "n": 2351,
+        "median": 0.401125056669116,
+        "p95": 22.60356250917539
+      }
+    },
+    "priced": {
+      "games": 32,
+      "wins": 8,
+      "offers": 90,
+      "accepted": 56,
+      "accepted_two_card_offers": 27,
+      "accepted_with_proposer_point_build": 56,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 32,
+      "proposal_ms": {
+        "n": 567,
+        "median": 0.19225000869482756,
+        "p95": 2.516458905301988
+      },
+      "action_ms": {
+        "n": 2262,
+        "median": 0.38229150231927633,
+        "p95": 18.193995743058622
+      }
+    },
+    "protected": {
+      "games": 32,
+      "wins": 8,
+      "offers": 90,
+      "accepted": 56,
+      "accepted_two_card_offers": 27,
+      "accepted_with_proposer_point_build": 56,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 32,
+      "proposal_ms": {
+        "n": 567,
+        "median": 0.19983400125056505,
+        "p95": 2.89731229422614
+      },
+      "action_ms": {
+        "n": 2262,
+        "median": 0.38229150231927633,
+        "p95": 18.193995743058622
+      }
+    },
+    "protected_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 20,
+        "01": 4,
+        "11": 6,
+        "10": 2
+      },
+      "win_rate_delta_pp": -6.25,
+      "board_95pct_pp": [
+        -15.625,
+        0.0
+      ],
+      "board_win_deltas": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        -7.142857142857143,
+        -3.5714285714285716
+      ],
+      "different_offers": 27,
+      "first_economic_difference": {
+        "exchange": 17,
+        "action": 10,
+        "identical": 5
+      }
+    },
+    "protected_vs_priced": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 24,
+        "11": 8
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        0.0,
+        0.0
+      ],
+      "board_win_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        0.0
+      ],
+      "different_offers": 0,
+      "first_economic_difference": {
+        "identical": 32
+      }
+    },
+    "priced_vs_goal": {
+      "pairs": 32,
+      "paired_wins": {
+        "00": 20,
+        "01": 4,
+        "11": 6,
+        "10": 2
+      },
+      "win_rate_delta_pp": -6.25,
+      "board_95pct_pp": [
+        -15.625,
+        0.0
+      ],
+      "board_win_deltas": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -1,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        -7.142857142857143,
+        -3.5714285714285716
+      ],
+      "different_offers": 27,
+      "first_economic_difference": {
+        "exchange": 17,
+        "action": 10,
+        "identical": 5
+      }
+    }
+  },
+  "guarded": {
+    "goal": {
+      "games": 64,
+      "wins": 19,
+      "offers": 99,
+      "accepted": 82,
+      "accepted_two_card_offers": 0,
+      "accepted_with_proposer_point_build": 82,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 0,
+      "proposal_ms": {
+        "n": 1190,
+        "median": 0.09331246837973595,
+        "p95": 1.2298769084736705
+      },
+      "action_ms": {
+        "n": 4821,
+        "median": 0.39054197259247303,
+        "p95": 19.40437499433756
+      }
+    },
+    "priced": {
+      "games": 64,
+      "wins": 20,
+      "offers": 170,
+      "accepted": 116,
+      "accepted_two_card_offers": 48,
+      "accepted_with_proposer_point_build": 116,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 61,
+      "proposal_ms": {
+        "n": 1157,
+        "median": 0.19933399744331837,
+        "p95": 2.6057836366817355
+      },
+      "action_ms": {
+        "n": 4650,
+        "median": 0.3830620553344488,
+        "p95": 18.20463746553287
+      }
+    },
+    "protected": {
+      "games": 64,
+      "wins": 20,
+      "offers": 167,
+      "accepted": 116,
+      "accepted_two_card_offers": 48,
+      "accepted_with_proposer_point_build": 116,
+      "vetoes": 3,
+      "games_with_veto": 3,
+      "won_on_veto_turn": 3,
+      "shared_paths": 61,
+      "proposal_ms": {
+        "n": 1157,
+        "median": 0.19883399363607168,
+        "p95": 2.7680577943101525
+      },
+      "action_ms": {
+        "n": 4650,
+        "median": 0.38377102464437485,
+        "p95": 18.225683155469596
+      }
+    },
+    "protected_vs_goal": {
+      "pairs": 64,
+      "paired_wins": {
+        "10": 7,
+        "00": 38,
+        "11": 13,
+        "01": 6
+      },
+      "win_rate_delta_pp": 1.5625,
+      "board_95pct_pp": [
+        -3.125,
+        6.25
+      ],
+      "board_win_deltas": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        3.5714285714285716
+      ],
+      "different_offers": 56,
+      "first_economic_difference": {
+        "exchange": 41,
+        "action": 14,
+        "identical": 9
+      }
+    },
+    "protected_vs_priced": {
+      "pairs": 64,
+      "paired_wins": {
+        "11": 20,
+        "00": 44
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        0.0,
+        0.0
+      ],
+      "board_win_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        0.0
+      ],
+      "different_offers": 3,
+      "first_economic_difference": {
+        "identical": 64
+      }
+    },
+    "priced_vs_goal": {
+      "pairs": 64,
+      "paired_wins": {
+        "10": 7,
+        "00": 38,
+        "11": 13,
+        "01": 6
+      },
+      "win_rate_delta_pp": 1.5625,
+      "board_95pct_pp": [
+        -3.125,
+        6.25
+      ],
+      "board_win_deltas": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -1
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        3.5714285714285716
+      ],
+      "different_offers": 56,
+      "first_economic_difference": {
+        "exchange": 41,
+        "action": 14,
+        "identical": 9
+      }
+    }
+  },
+  "pooled": {
+    "goal": {
+      "games": 128,
+      "wins": 40,
+      "offers": 213,
+      "accepted": 169,
+      "accepted_two_card_offers": 0,
+      "accepted_with_proposer_point_build": 169,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 0,
+      "proposal_ms": {
+        "n": 2412,
+        "median": 0.09385397424921393,
+        "p95": 1.191742141963914
+      },
+      "action_ms": {
+        "n": 9712,
+        "median": 0.39335398469120264,
+        "p95": 19.39898943528533
+      }
+    },
+    "priced": {
+      "games": 128,
+      "wins": 41,
+      "offers": 371,
+      "accepted": 241,
+      "accepted_two_card_offers": 105,
+      "accepted_with_proposer_point_build": 240,
+      "vetoes": 0,
+      "games_with_veto": 0,
+      "won_on_veto_turn": 0,
+      "shared_paths": 121,
+      "proposal_ms": {
+        "n": 2397,
+        "median": 0.19925006199628115,
+        "p95": 3.29450867138803
+      },
+      "action_ms": {
+        "n": 9648,
+        "median": 0.3900625160895288,
+        "p95": 19.01471654418856
+      }
+    },
+    "protected": {
+      "games": 128,
+      "wins": 41,
+      "offers": 364,
+      "accepted": 238,
+      "accepted_two_card_offers": 103,
+      "accepted_with_proposer_point_build": 238,
+      "vetoes": 7,
+      "games_with_veto": 7,
+      "won_on_veto_turn": 7,
+      "shared_paths": 121,
+      "proposal_ms": {
+        "n": 2397,
+        "median": 0.19883399363607168,
+        "p95": 3.421974810771644
+      },
+      "action_ms": {
+        "n": 9650,
+        "median": 0.3900625160895288,
+        "p95": 19.05660886550322
+      }
+    },
+    "protected_vs_goal": {
+      "pairs": 128,
+      "paired_wins": {
+        "00": 75,
+        "10": 13,
+        "11": 28,
+        "01": 12
+      },
+      "win_rate_delta_pp": 0.78125,
+      "board_95pct_pp": [
+        -4.6875,
+        6.25
+      ],
+      "board_win_deltas": [
+        1,
+        -1,
+        -2,
+        1,
+        -1,
+        2,
+        1,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        -0.8928571428571429,
+        2.6785714285714284
+      ],
+      "different_offers": 114,
+      "first_economic_difference": {
+        "exchange": 79,
+        "action": 29,
+        "identical": 20
+      }
+    },
+    "protected_vs_priced": {
+      "pairs": 128,
+      "paired_wins": {
+        "00": 87,
+        "11": 41
+      },
+      "win_rate_delta_pp": 0.0,
+      "board_95pct_pp": [
+        0.0,
+        0.0
+      ],
+      "board_win_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        0.0,
+        0.0
+      ],
+      "different_offers": 7,
+      "first_economic_difference": {
+        "identical": 125,
+        "exchange": 3
+      }
+    },
+    "priced_vs_goal": {
+      "pairs": 128,
+      "paired_wins": {
+        "00": 75,
+        "10": 13,
+        "11": 28,
+        "01": 12
+      },
+      "win_rate_delta_pp": 0.78125,
+      "board_95pct_pp": [
+        -4.6875,
+        6.25
+      ],
+      "board_win_deltas": [
+        1,
+        -1,
+        -2,
+        1,
+        -1,
+        2,
+        1,
+        0
+      ],
+      "leave_one_board_out_pp": [
+        -0.8928571428571429,
+        2.6785714285714284
+      ],
+      "different_offers": 114,
+      "first_economic_difference": {
+        "exchange": 79,
+        "action": 29,
+        "identical": 20
+      }
+    }
+  },
+  "changed_proposal_roots": [
+    {
+      "board": 735928401,
+      "seat": 3,
+      "lineup": "hard-guarded",
+      "turn": 73,
+      "version": 293,
+      "old_offer": {
+        "offer_id": "priced-3-293",
+        "proposer": 3,
+        "recipient": 0,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "route": [
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 52,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "old_offer_accepted": false,
+      "protected_winner": 3,
+      "old_winner": 3,
+      "protected_winning_turn": 73,
+      "executed_proof_actions": true
+    },
+    {
+      "board": 735928402,
+      "seat": 0,
+      "lineup": "peer-incentive",
+      "turn": 82,
+      "version": 321,
+      "old_offer": {
+        "offer_id": "priced-0-321",
+        "proposer": 0,
+        "recipient": 3,
+        "give": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "route": [
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_CITY",
+          "target": 49,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "receive": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 19,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "old_offer_accepted": true,
+      "protected_winner": 0,
+      "old_winner": 0,
+      "protected_winning_turn": 82,
+      "executed_proof_actions": true
+    },
+    {
+      "board": 735928404,
+      "seat": 1,
+      "lineup": "peer-incentive",
+      "turn": 103,
+      "version": 440,
+      "old_offer": {
+        "offer_id": "priced-1-440",
+        "proposer": 1,
+        "recipient": 2,
+        "give": [
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "route": [
+        {
+          "kind": "BUILD_ROAD",
+          "target": 19,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 5,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "old_offer_accepted": true,
+      "protected_winner": 1,
+      "old_winner": 1,
+      "protected_winning_turn": 103,
+      "executed_proof_actions": true
+    },
+    {
+      "board": 735928404,
+      "seat": 2,
+      "lineup": "hard-incentive",
+      "turn": 112,
+      "version": 424,
+      "old_offer": {
+        "offer_id": "priced-2-424",
+        "proposer": 2,
+        "recipient": 0,
+        "give": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "route": [
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_CITY",
+          "target": 8,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "old_offer_accepted": false,
+      "protected_winner": 2,
+      "old_winner": 2,
+      "protected_winning_turn": 112,
+      "executed_proof_actions": false
+    },
+    {
+      "board": 735928405,
+      "seat": 0,
+      "lineup": "hard-incentive",
+      "turn": 74,
+      "version": 300,
+      "old_offer": {
+        "offer_id": "priced-0-300",
+        "proposer": 0,
+        "recipient": 3,
+        "give": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "route": [
+        {
+          "kind": "BUILD_ROAD",
+          "target": 45,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 35,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "old_offer_accepted": true,
+      "protected_winner": 0,
+      "old_winner": 0,
+      "protected_winning_turn": 74,
+      "executed_proof_actions": true
+    },
+    {
+      "board": 735928405,
+      "seat": 2,
+      "lineup": "hard-guarded",
+      "turn": 76,
+      "version": 288,
+      "old_offer": {
+        "offer_id": "priced-2-288",
+        "proposer": 2,
+        "recipient": 1,
+        "give": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "route": [
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_CITY",
+          "target": 14,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "old_offer_accepted": false,
+      "protected_winner": 2,
+      "old_winner": 2,
+      "protected_winning_turn": 76,
+      "executed_proof_actions": true
+    },
+    {
+      "board": 735928406,
+      "seat": 2,
+      "lineup": "hard-guarded",
+      "turn": 56,
+      "version": 205,
+      "old_offer": {
+        "offer_id": "priced-2-205",
+        "proposer": 2,
+        "recipient": 0,
+        "give": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "route": [
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 6,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 7,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "old_offer_accepted": false,
+      "protected_winner": 2,
+      "old_winner": 2,
+      "protected_winning_turn": 56,
+      "executed_proof_actions": true
+    }
+  ]
+}

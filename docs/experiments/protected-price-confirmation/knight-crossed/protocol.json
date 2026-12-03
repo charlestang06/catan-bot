@@ -1,0 +1,61 @@
+{
+  "study": "Matched effect of Knight unblocking on finish-protected domestic trade pricing",
+  "base": "643c42c99ee2bc2885aa296d0c74854dfbee14af",
+  "control_base": "db56f6faf9366b70df95e69bb009c2faa91183e5",
+  "original_study": "de45b37618d32e241959b3c993fa0b39ce83a488",
+  "chance_domain": 198726,
+  "panel": [
+    462837510,
+    462837511,
+    462837512,
+    462837513,
+    462837514,
+    462837515,
+    462837516,
+    462837517,
+    462837518,
+    462837519,
+    462837520,
+    462837521,
+    462837522,
+    462837523,
+    462837524,
+    462837525,
+    462837526,
+    462837527,
+    462837528,
+    462837529,
+    462837530,
+    462837531,
+    462837532,
+    462837533
+  ],
+  "seats": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "arms": [
+    "goal",
+    "priced",
+    "protected"
+  ],
+  "lineups": [
+    "hard-incentive",
+    "hard-guarded",
+    "peer-incentive",
+    "peer-guarded"
+  ],
+  "design": "Reuse de45b376 original chance domain, board/seat keyed dice, robber randomness, development deck order, clockwise lineup rotation, common spending and setup policy, one proposal per rolled turn, heuristic background offers and both recipient rules. Change only the focal proposer. Require unique complete triples, identical common dice prefixes, terminal winners and exact legal choices.",
+  "implementation": "Binding is this base plus frozen experiment source, archived priced/goal logic and the narrow pre-offer finish guard. The protected proposer returns the old offer or withholds it when the ordinary planner has a certified public winning route. Identical priced/protected paths may share one simulation only after checking proposal identity at every attempted root. A diverged pair must run both full histories. Record shared trajectories and count them once per assigned arm, never as independent replicates.",
+  "split": "Repeat every primary assignment on the Knight-enabled revision. These boards have known primary outcomes. This is a crossed comparison of two revisions on the same boards and does not add independent boards to the primary estimate.",
+  "sampling": "Complete all 384 matched triples (1152 terminal assignments) with no outcome-dependent stopping or expansion. Analyze separately from the eight fresh-board sensitivity.",
+  "estimands": "On the Knight-enabled base, estimate protected minus goal and protected minus old-priced per cell and pooled. For the across-base comparison at each identical board/seat/cell, subtract (protected win minus goal win) on the original base from (protected win minus goal win) on the Knight-enabled base. Report these paired interactions as percentage points by cell and pooled. A positive interaction means enabling pre-roll Knight unblocking increased the relative protected-pricing gain.",
+  "uncertainty": "For each estimate, resample the same 24 whole boards 20,000 times with replacement using seed 20261202, retaining all seats, lineups, arms and both revisions in a draw. Use sorted bootstrap entries 499 and 19500 (zero based), matching the primary protocol. Report won/lost flips and withheld priced proposals.",
+  "qualification": "This sensitivity cannot override the original promotion gate and remains separate from the eight fresh-board Knight sensitivity. Compare conditional effects on these fixed panels; no promotion decision will be based solely on the across-base interaction.",
+  "primary_protocol_sha256": "2ba7440a81921034aeea60ade6254ce9847592b5acf19235033748d67fabb657",
+  "primary_journal_sha256": "0c483da00356532b329c5ec5642c0a7a95ecf5082caf7b00ba32d1024216878b",
+  "overlay_sha256": "9d3d14e5376bf0ce942c4203bb031b7d86e407ca8de3d8ef7e9fd467ab860b06",
+  "runner_sha256": "f627062b9676249f56bba0983f3ca7d4e7a72538e8499095951fa2d1af11e264"
+}

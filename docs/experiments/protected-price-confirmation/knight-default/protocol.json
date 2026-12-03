@@ -1,0 +1,40 @@
+{
+  "study": "Secondary compatibility sensitivity of finish-protected offer pricing on the Knight-enabled default",
+  "base": "643c42c99ee2bc2885aa296d0c74854dfbee14af",
+  "original_study": "de45b37618d32e241959b3c993fa0b39ce83a488",
+  "chance_domain": 198726,
+  "panel": [
+    735928401,
+    735928402,
+    735928403,
+    735928404,
+    735928405,
+    735928406,
+    735928407,
+    735928408
+  ],
+  "seats": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "arms": [
+    "goal",
+    "priced",
+    "protected"
+  ],
+  "lineups": [
+    "hard-incentive",
+    "hard-guarded",
+    "peer-incentive",
+    "peer-guarded"
+  ],
+  "design": "Reuse de45b376 original chance domain, board/seat keyed dice, robber randomness, development deck order, clockwise lineup rotation, common spending and setup policy, one proposal per rolled turn, heuristic background offers and both recipient rules. Change only the focal proposer. Require unique complete triples, identical common dice prefixes, terminal winners and exact legal choices.",
+  "implementation": "Binding is this base plus frozen experiment source, archived priced/goal logic and the narrow pre-offer finish guard. The protected proposer returns the old offer or withholds it when the ordinary planner has a certified public winning route. Identical priced/protected paths may share one simulation only after checking proposal identity at every attempted root. A diverged pair must run both full histories. Record shared trajectories and count them once per assigned arm, never as independent replicates.",
+  "sampling": "Eight fresh fixed boards and all 128 seat/lineup blocks, 384 assigned terminal outcomes. No early stopping or expansion. Whole-board percentile paired bootstrap, 20,000 resamples with seed 20261202; each draw retains every seat and lineup. Primary comparison is protected minus goal, with old priced as a safety control.",
+  "qualification": "Secondary sensitivity only. Report separately from the primary 24-board preregistered gate; never pool panels or use this panel to override that gate.",
+  "primary_protocol_sha256": "2ba7440a81921034aeea60ade6254ce9847592b5acf19235033748d67fabb657",
+  "overlay_sha256": "9d3d14e5376bf0ce942c4203bb031b7d86e407ca8de3d8ef7e9fd467ab860b06",
+  "runner_sha256": "f627062b9676249f56bba0983f3ca7d4e7a72538e8499095951fa2d1af11e264"
+}

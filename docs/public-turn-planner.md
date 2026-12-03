@@ -20,7 +20,10 @@ chooses both initial settlements. Ordinary road placement, port-aware trade
 and build search, and public development-card and trade-response choices use
 the existing policy. The planner checks for an immediate win first, then
 searches for a provable winning sequence near ten points. It revalidates the
-remaining sequence after every action. When the ordinary planner would play
+remaining sequence after every action. If the next action would be Roll, the
+planner plays a legal Knight first when the robber blocks a productive tile
+next to one of its settlements or cities. Set `unblock_before_roll=False` to
+use the previous timing. When the ordinary planner would play
 Monopoly, the policy compares build access and rival win threats across
 resources. It can save an early card with little payoff. Set `monopoly=False`
 to use the original card choice.
@@ -37,7 +40,7 @@ uv run colonist-rl simulate --candidate planner --games 4
 ```
 
 The simulator uses corrected road topology for this candidate. Use
-`--planner-trades` to enable [goal-directed player trades](trades.md#goal-directed-planner-offers)
+`--planner-trades` to enable [finish-protected priced offers](trades.md#priced-planner-offers)
 in games with public opponents. When driving the simulator from Python, use `colonist_rl.simulator.corrected_game()`. To
 try the other study strategies, enable `robber_victim`,
 `destination_roads`, or `road_defense` when constructing the policy. The two

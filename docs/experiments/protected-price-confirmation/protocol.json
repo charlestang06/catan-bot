@@ -1,0 +1,26 @@
+{
+  "study": "finish-protected domestic offer pricing",
+  "base": "db56f6faf9366b70df95e69bb009c2faa91183e5",
+  "original_study": "de45b37618d32e241959b3c993fa0b39ce83a488",
+  "chance_domain": 198726,
+  "smoke": [462837599],
+  "panel": [462837510, 462837511, 462837512, 462837513, 462837514, 462837515, 462837516, 462837517, 462837518, 462837519, 462837520, 462837521, 462837522, 462837523, 462837524, 462837525, 462837526, 462837527, 462837528, 462837529, 462837530, 462837531, 462837532, 462837533],
+  "seats": [0, 1, 2, 3],
+  "smoke_seats": [0],
+  "arms": ["goal", "priced", "protected"],
+  "lineups": ["hard-incentive", "hard-guarded", "peer-incentive", "peer-guarded"],
+  "design": "Reuse de45b376 original chance domain, board/seat keyed dice, robber randomness, development deck order, clockwise lineup rotation, common spending and setup policy, one proposal per rolled turn, heuristic background offers and both recipient rules. Change only the focal proposer. Require unique complete triples, identical common dice prefixes, terminal winners and exact legal choices.",
+  "sampling": "One excluded smoke board, then all 24 fixed boards. No optional stopping or sample expansion after seeing outcomes. Whole-board cluster percentile bootstrap uses 20,000 draws with seed 20261202. All four seats and crossed cells remain together in pooled resamples.",
+  "implementation": "Binding is this base plus frozen experiment source, archived priced/goal logic and the narrow pre-offer finish guard. The protected proposer returns the old offer or withholds it when the ordinary planner has a certified public winning route. Identical priced/protected paths may share one simulation only after checking proposal identity at every attempted root. A diverged pair must run both full histories. Record shared trajectories and count them once per assigned arm, never as independent replicates.",
+  "outcomes": "Primary: paired protected-minus-goal full-game focal wins. Secondary: protected-minus-old-priced and old-priced-minus-goal; gained and lost pairs, decision and offer latency, accepted offers, number of guard vetoes and wins following them. Matched arm comparisons use the 24 independent board clusters. Report cell results and pooled guarded response.",
+  "gate": {
+    "min_protected_vs_goal_pooled_pp": 3,
+    "protected_vs_goal_pooled_95pct_lower_strictly_above_pp": 0,
+    "min_protected_vs_goal_each_cell_pp": -5,
+    "min_protected_vs_goal_pooled_guarded_pp": 0,
+    "min_protected_vs_old_priced_pooled_pp": 0,
+    "complete_legally_resolved_panel": true,
+    "archived_finish_witness_protected": true
+  },
+  "qualification": "The old no-focal-offer arm is replaced with old priced for a direct safety-patch comparison. No new inference about enabling offers. A missed gate retains goal-directed offers as the incumbent. No change to the default proposer as part of the experiment."
+}

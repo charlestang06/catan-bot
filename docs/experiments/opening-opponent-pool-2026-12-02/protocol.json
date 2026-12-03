@@ -1,0 +1,51 @@
+{
+  "engine_base": "643c42c99ee2bc2885aa296d0c74854dfbee14af",
+  "smoke": [
+    198742999
+  ],
+  "audit": [
+    198743000,
+    198743001,
+    198743002,
+    198743003,
+    198743004,
+    198743005,
+    198743006,
+    198743007
+  ],
+  "panel": [
+    198744000,
+    198744001,
+    198744002,
+    198744003,
+    198744004,
+    198744005,
+    198744006,
+    198744007
+  ],
+  "chance_domain": 198744,
+  "seats": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "lineups": {
+    "specialists": [
+      "ore_wheat_sheep",
+      "wood_brick",
+      "port"
+    ],
+    "hybrid": [
+      "heuristic",
+      "ore_wheat_sheep",
+      "port"
+    ]
+  },
+  "qualification": "Require all games resolved and matched roll prefixes. Each pair of specialist profiles must disagree on at least 25% of non-forced settlement menus and 10% of non-forced road menus. Separately compare specialist wins with raw in matched seats against the original mixed lineup. Report paired whole-board intervals and do not infer strength equivalence from overlapping intervals.",
+  "trade": "No domestic offers in any arm. Legal maritime exchange remains available.",
+  "minimum_disagreement": {
+    "BUILD_INITIAL_SETTLEMENT": 0.25,
+    "BUILD_INITIAL_ROAD": 0.1
+  }
+}
