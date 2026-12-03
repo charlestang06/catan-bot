@@ -1,0 +1,133 @@
+{
+  "completed_four_seat_league_with_agreeing_drafts": {
+    "count": 13,
+    "games": [
+      "s1-league1-game3",
+      "s1-league2-game2",
+      "s1-league3-game3",
+      "s2-league1-game1",
+      "s2-league3-game1",
+      "s2-league3-game5",
+      "s2-league5-game1",
+      "s2-league5-game2",
+      "s2-league5-game3",
+      "s2-league5-game4",
+      "s2-league5-game5",
+      "s2-leagueM-game2",
+      "s2-leagueM-game3"
+    ],
+    "settlement_choices": 104
+  },
+  "overlap": {
+    "draft_exceptions": [
+      {
+        "identical_draft": false,
+        "ordered_sql_pieces": 12,
+        "ordered_wire_pieces": 13,
+        "raw_id": "s2-league4-game3",
+        "sql_id": 26,
+        "valid_wire_snake": false
+      }
+    ],
+    "identical_sql_and_raw_full_draft": 44,
+    "sql_only_games": 15,
+    "unique_layout_and_pips_one_to_one": 45,
+    "unmatched_layout_messages": 1
+  },
+  "raw": {
+    "by_seats": {
+      "2": 4,
+      "3": 22,
+      "4": 19
+    },
+    "clean_snake_by_seats": {
+      "2": 4,
+      "3": 21,
+      "4": 19
+    },
+    "cohort_by_seats": {
+      "league": {
+        "2": 3,
+        "3": 17,
+        "4": 13
+      },
+      "pilot": {
+        "3": 4,
+        "4": 3
+      },
+      "practice": {
+        "2": 1,
+        "3": 1,
+        "4": 3
+      }
+    },
+    "games": 45,
+    "gold_annotations": {
+      "documents": 299,
+      "speaker_type_and_label": {
+        "NonplayerTurn": {
+          "Accept": 880,
+          "Offer": 1158,
+          "Refusal": 60
+        },
+        "Turn": {
+          "Accept": 735,
+          "Counteroffer": 736,
+          "Offer": 1784,
+          "Refusal": 1725
+        }
+      }
+    },
+    "sitdown_messages_by_robot_flag": {
+      "false": 329
+    },
+    "with_event_type": {
+      "SOCAcceptOffer": 42,
+      "SOCBoardLayout": 45,
+      "SOCChoosePlayer": 40,
+      "SOCClearOffer": 45,
+      "SOCDevCard": 45,
+      "SOCDiceResult": 45,
+      "SOCDiscard": 42,
+      "SOCGameStats": 44,
+      "SOCMakeOffer": 42,
+      "SOCMoveRobber": 45,
+      "SOCPutPiece": 45,
+      "SOCRejectOffer": 23
+    }
+  },
+  "sources": {
+    "situated_zip": {
+      "bytes": 13487868,
+      "sha256": "80b620d2cb937bc0948013093955dc2a67f854e23deac0914feaf79b11157312",
+      "url": "https://www.irit.fr/STAC/stac-situated-2018-05-04.zip"
+    },
+    "sql_dump": {
+      "bytes": 22178251,
+      "sha256": "9ff72a0e695ef5dfe846d85faec8023dd5a1dff4f4db189180eefb08ca56419d",
+      "url": "https://raw.githubusercontent.com/sorinMD/StacSettlers/8185c5e8fb3d8feee5557e83d398423d92d9cc38/database/human.sql"
+    }
+  },
+  "sql": {
+    "action_rows": 14496,
+    "actions_with_both_state_ids": 14370,
+    "by_seats": {
+      "2": 10,
+      "3": 25,
+      "4": 25
+    },
+    "complete_ordered_drafts": 60,
+    "extended_state_rows": 14435,
+    "four_seat_settlement_choices": 200,
+    "games": 60,
+    "leagues": 11,
+    "observed_state_rows": 14430,
+    "player_rows": 33,
+    "score_at_least_10_by_seats": {
+      "2": 9,
+      "3": 25,
+      "4": 22
+    },
+    "simulation_game_rows": 0
+  }
+}

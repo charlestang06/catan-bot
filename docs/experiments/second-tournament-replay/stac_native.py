@@ -107,7 +107,7 @@ def check(condition, message):
         raise PrefixEnd(message)
 
 
-def evaluate(game_id, record, root_dir, capture=None, visit=None):
+def evaluate(game_id, record, root_dir, capture=None, visit=None, *, declared_monopolies=None):
     from stac_board import decode_board
     from continuations import layout_hash
     (hexes,numbers), states, actions, wire_draft, wire_rolls=record
@@ -337,7 +337,18 @@ def evaluate(game_id, record, root_dir, capture=None, visit=None):
                     a=choices[0]
                 else:
                     cards=[r for r,n in zip(RESOURCES,delta(actor)) if n>0]
-                    check(len(cards)==1,'monopoly without identifiable transfer')
+                    declaration=(declared_monopolies or {}).get(idx)
+                    declared=declaration[0] if declaration is not None else None
+                    if declaration is not None:
+                        check(declaration[1]==sum(max(0,n) for n in delta(actor)),
+                              'wire/SQL Monopoly payout mismatch')
+                    if not cards and declared is not None:
+                        check(declared in RESOURCES and not any(any(delta(i)) for i in range(4)),
+                              'unexpected transfer on a zero-card Monopoly')
+                        cards=[declared]
+                        normalized['wire_confirmed_zero_card_monopoly']+=1
+                    check(len(cards)==1 and (declared is None or cards[0]==declared),
+                          'monopoly without identifiable transfer')
                     a=Action('PLAY_MONOPOLY',resource=cards[0])
                 t.score(idx,a,'normal' if v.context.has_rolled else 'before_roll','public_card_play')
                 env.step(a)

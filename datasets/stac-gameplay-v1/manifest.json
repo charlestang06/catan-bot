@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "actions": 14496,
+    "actions_with_both_source_endpoints": 14370,
+    "boards": 60,
+    "crosswalk_exact_setup": 44,
+    "games": 60,
+    "games_by_seat_count": {
+      "2": 10,
+      "3": 25,
+      "4": 25
+    },
+    "resource_totals_withheld": 0,
+    "states": 14430,
+    "states_with_development_counts_withheld": 271,
+    "wire_counts": {
+      "SOCAcceptOffer": 728,
+      "SOCClearOffer": 4729,
+      "SOCMakeOffer": 882,
+      "SOCRejectOffer": 122
+    },
+    "wire_games": 45,
+    "wire_makes_with_confirmed_echo_signature": 441,
+    "wire_trade_messages_with_prior_sql_anchor": 6075
+  },
+  "files": {
+    "actions.jsonl.gz": {
+      "bytes": 126741,
+      "rows": 14496,
+      "sha256": "2597b0dcdc456935e68c707e93ab92a10e9a67ef17cb994ac08089cbaba9f581",
+      "uncompressed_sha256": "1ad60e020226d1d50c7d886a1997808783ff05c39d931787b8b617ea1dc9b111"
+    },
+    "games.jsonl.gz": {
+      "bytes": 9382,
+      "rows": 60,
+      "sha256": "a0175caf1e6b1cff406f3b633592ceb7c9a63d63b7c0a7284583e93df3a8e77b",
+      "uncompressed_sha256": "7489d55e0e713ce6ac92396f08fe56450420046fc1372769e4a0b596b252e20b"
+    },
+    "public-states.jsonl.gz": {
+      "bytes": 168391,
+      "rows": 14430,
+      "sha256": "554ccb58408383eae5aff50017765d205fa220f4c21e9356bb51310d27269460",
+      "uncompressed_sha256": "35da6410d23c19ea67d89d22ef70a79aa77ddd0539b43f5ab2f5016fbdba1be6"
+    },
+    "topology.json": {
+      "sha256": "53c440a67d2eb0872ad0c053c5c05a02969e428ddd61e1a475c13a82172cba25"
+    },
+    "wire-trades.jsonl.gz": {
+      "bytes": 42580,
+      "rows": 6461,
+      "sha256": "0c491c8fb2b17890f2e79317b8b5bed13779bba333061e0aedb8ca149161e257",
+      "uncompressed_sha256": "c17dd615b3bb47912b307e7972f984bbbac3e400eeaded0bee5373781a225496"
+    }
+  },
+  "sources": {
+    "game_database": {
+      "bytes": 22178251,
+      "sha256": "9ff72a0e695ef5dfe846d85faec8023dd5a1dff4f4db189180eefb08ca56419d",
+      "url": "https://raw.githubusercontent.com/sorinMD/StacSettlers/8185c5e8fb3d8feee5557e83d398423d92d9cc38/database/human.sql"
+    },
+    "situated_corpus": {
+      "bytes": 13487868,
+      "sha256": "80b620d2cb937bc0948013093955dc2a67f854e23deac0914feaf79b11157312",
+      "url": "https://www.irit.fr/STAC/stac-situated-2018-05-04.zip"
+    }
+  },
+  "version": 1
+}

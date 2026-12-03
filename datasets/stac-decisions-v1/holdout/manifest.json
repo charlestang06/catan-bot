@@ -1,0 +1,261 @@
+{
+  "split": "holdout",
+  "games": [
+    {
+      "game_id": "s1-league2-game2",
+      "board_sha256": "472f3645a1aaa4e0039a3d88682dad016d5b73bd91f8469ddfb2a6f3573eca18",
+      "split": "holdout",
+      "source_starting_seat": 0,
+      "source_action_count": 184,
+      "last_verified_state": 183,
+      "normalizations": {
+        "unordered_discard_groups": 1,
+        "atomic_compound_bank_exchanges": 1
+      },
+      "native_stop_event": 183,
+      "native_stop_reason": "terminal",
+      "wire_coverage": {
+        "turns": 51,
+        "fully_joined_turns": 51,
+        "unique_machine_offers": 7,
+        "offer_server_echo": 7,
+        "explicit_unique_accepts": 6,
+        "response_server_echo": 7,
+        "explicit_unique_rejects": 1
+      },
+      "rows": {
+        "ordinary": 173,
+        "proposal": 2,
+        "response": 7
+      },
+      "labelled_native_actions": 165,
+      "executions": 6,
+      "eligible_postroll_decisions": 103,
+      "wire_voluntary_refusals": 1,
+      "excluded_wire_labels": {
+        "offers/maritime_or_compound_menu_may_differ": 4,
+        "offers/playable_old_dev_card_may_extend_menu": 1
+      }
+    },
+    {
+      "game_id": "s1-league3-game3",
+      "board_sha256": "e0afb904f1c566b33c0cd5bb68fd7f99184117a67f1cf36c72cc3a823007fad2",
+      "split": "holdout",
+      "source_starting_seat": 1,
+      "source_action_count": 316,
+      "last_verified_state": 315,
+      "normalizations": {
+        "wire_confirmed_zero_card_monopoly": 1,
+        "unordered_discard_groups": 3,
+        "wire_recovered_victimless_robber_before_end": 1
+      },
+      "native_stop_event": 315,
+      "native_stop_reason": "terminal",
+      "wire_coverage": {
+        "turns": 90,
+        "fully_joined_turns": 90,
+        "unique_machine_offers": 18,
+        "offer_server_echo": 18,
+        "explicit_unique_accepts": 14,
+        "response_server_echo": 15,
+        "explicit_unique_rejects": 1
+      },
+      "rows": {
+        "ordinary": 298,
+        "proposal": 6,
+        "response": 14
+      },
+      "labelled_native_actions": 281,
+      "executions": 14,
+      "eligible_postroll_decisions": 163,
+      "wire_voluntary_refusals": 1,
+      "excluded_wire_labels": {
+        "offers/maritime_or_compound_menu_may_differ": 8,
+        "offers/no_independent_current_actor_hand": 1,
+        "offers/playable_old_dev_card_may_extend_menu": 2,
+        "offers/public_wire_and_SQL_hand_counts_disagree_or_unverified": 1,
+        "responses/public_wire_and_SQL_hand_counts_disagree_or_unverified": 1
+      }
+    },
+    {
+      "game_id": "s2-league1-game1",
+      "board_sha256": "492239392621d68dd551c516303127cb0ab2d679bc5c3e0fd45fb0fb90514f51",
+      "split": "holdout",
+      "source_starting_seat": 1,
+      "source_action_count": 305,
+      "last_verified_state": 304,
+      "normalizations": {
+        "unordered_discard_groups": 2,
+        "wire_confirmed_zero_card_monopoly": 1
+      },
+      "native_stop_event": 304,
+      "native_stop_reason": "terminal",
+      "wire_coverage": {
+        "turns": 84,
+        "fully_joined_turns": 84,
+        "unique_machine_offers": 10,
+        "offer_server_echo": 10,
+        "explicit_unique_accepts": 10,
+        "response_server_echo": 10
+      },
+      "rows": {
+        "ordinary": 281,
+        "proposal": 2,
+        "response": 10
+      },
+      "labelled_native_actions": 269,
+      "executions": 10,
+      "eligible_postroll_decisions": 160,
+      "wire_voluntary_refusals": 0,
+      "excluded_wire_labels": {
+        "offers/maritime_or_compound_menu_may_differ": 5,
+        "offers/playable_old_dev_card_may_extend_menu": 3
+      }
+    },
+    {
+      "game_id": "s2-league3-game1",
+      "board_sha256": "af3e8a8e9278085b638047c79b623b87173f2ad2e3c65a775cfb18ff9c17a3f8",
+      "split": "holdout",
+      "source_starting_seat": 0,
+      "source_action_count": 225,
+      "last_verified_state": 182,
+      "normalizations": {},
+      "native_stop_event": 183,
+      "native_stop_reason": "recorded action outside native legal menu",
+      "wire_coverage": {
+        "turns": 62,
+        "fully_joined_turns": 62,
+        "unique_machine_offers": 9,
+        "offer_server_echo": 9,
+        "explicit_unique_rejects": 2,
+        "response_server_echo": 9,
+        "explicit_unique_accepts": 7
+      },
+      "rows": {
+        "ordinary": 165,
+        "proposal": 2,
+        "response": 3
+      },
+      "labelled_native_actions": 161,
+      "executions": 3,
+      "eligible_postroll_decisions": 88,
+      "wire_voluntary_refusals": 0,
+      "excluded_wire_labels": {
+        "offers/maritime_or_compound_menu_may_differ": 2,
+        "offers/playable_old_dev_card_may_extend_menu": 3,
+        "proposal/outside_native_prefix": 2,
+        "response/outside_native_prefix": 4,
+        "responses/forced_or_unaffordable_response": 2
+      }
+    },
+    {
+      "game_id": "s2-league3-game5",
+      "board_sha256": "0418d9a846e9bda94b11129ed85d9b5b7ac7c6e0a8172efed880b824d40ab26a",
+      "split": "holdout",
+      "source_starting_seat": 2,
+      "source_action_count": 200,
+      "last_verified_state": 199,
+      "normalizations": {
+        "atomic_compound_bank_exchanges": 1
+      },
+      "native_stop_event": 199,
+      "native_stop_reason": "terminal",
+      "wire_coverage": {
+        "turns": 54,
+        "fully_joined_turns": 54,
+        "unique_machine_offers": 11,
+        "offer_server_echo": 11,
+        "explicit_unique_accepts": 11,
+        "response_server_echo": 11
+      },
+      "rows": {
+        "ordinary": 187,
+        "proposal": 2,
+        "response": 10
+      },
+      "labelled_native_actions": 175,
+      "executions": 11,
+      "eligible_postroll_decisions": 114,
+      "wire_voluntary_refusals": 0,
+      "excluded_wire_labels": {
+        "offers/maritime_or_compound_menu_may_differ": 8,
+        "offers/public_wire_and_SQL_hand_counts_disagree_or_unverified": 1,
+        "responses/public_wire_and_SQL_hand_counts_disagree_or_unverified": 1
+      }
+    },
+    {
+      "game_id": "s2-leagueM-game2",
+      "board_sha256": "957d71980d8dc3636541fe5acee7be922b9c93d438dec0196faffd1bf210738f",
+      "split": "holdout",
+      "source_starting_seat": 0,
+      "source_action_count": 260,
+      "last_verified_state": 259,
+      "normalizations": {
+        "unordered_discard_groups": 4,
+        "atomic_compound_bank_exchanges": 1
+      },
+      "native_stop_event": 259,
+      "native_stop_reason": "terminal",
+      "wire_coverage": {
+        "turns": 74,
+        "fully_joined_turns": 74,
+        "unique_machine_offers": 5,
+        "offer_server_echo": 5,
+        "explicit_unique_accepts": 5,
+        "response_server_echo": 5
+      },
+      "rows": {
+        "ordinary": 236,
+        "proposal": 2,
+        "response": 5
+      },
+      "labelled_native_actions": 226,
+      "executions": 5,
+      "eligible_postroll_decisions": 128,
+      "wire_voluntary_refusals": 0,
+      "excluded_wire_labels": {
+        "offers/maritime_or_compound_menu_may_differ": 1,
+        "offers/playable_old_dev_card_may_extend_menu": 2
+      }
+    },
+    {
+      "game_id": "s2-leagueM-game3",
+      "board_sha256": "5d5e5ec8d0b4223798133bf7ef07f60a3547b13b3c7b7afa79d43155c1046cdb",
+      "split": "holdout",
+      "source_starting_seat": 1,
+      "source_action_count": 268,
+      "last_verified_state": 267,
+      "normalizations": {
+        "unordered_discard_groups": 4
+      },
+      "native_stop_event": 267,
+      "native_stop_reason": "terminal",
+      "wire_coverage": {
+        "turns": 75,
+        "fully_joined_turns": 75,
+        "unique_machine_offers": 7,
+        "offer_server_echo": 7,
+        "explicit_unique_accepts": 7,
+        "response_server_echo": 7
+      },
+      "rows": {
+        "ordinary": 251,
+        "proposal": 2,
+        "response": 7
+      },
+      "labelled_native_actions": 240,
+      "executions": 7,
+      "eligible_postroll_decisions": 144,
+      "wire_voluntary_refusals": 0,
+      "excluded_wire_labels": {
+        "offers/maritime_or_compound_menu_may_differ": 4,
+        "offers/playable_old_dev_card_may_extend_menu": 1
+      }
+    }
+  ],
+  "rows": 1665,
+  "file_sha256": {
+    "decisions.jsonl.gz": "3c1812d71cd5547c6d830ebc70d35e5a43892d3cdf05482dc629a7162e217c2b",
+    "labels.jsonl.gz": "14bb91343363997de9040a6ff40cdfddef3d298a0a40f4ddc77da2bfd44f4df8"
+  }
+}

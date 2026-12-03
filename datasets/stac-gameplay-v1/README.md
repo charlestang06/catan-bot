@@ -1,0 +1,38 @@
+# Public STAC gameplay trajectories
+
+This descriptive export covers the 60 human games in the published STAC database. Forty-five have an independently matching raw log with the same complete terrain, port and dice layout. The SQL games include 10 two-seat, 25 three-seat and 25 four-seat boards. Some were practice or pilot games. A separate [decision corpus](../stac-decisions-v1/) contains actor-relative observations, verified legal menus and explicit offer labels for the smaller model benchmark. The two datasets overlap. [STAC situated corpus](https://www.irit.fr/STAC/corpus.html) · [Publisher’s human gameplay database](https://github.com/sorinMD/StacSettlers/tree/8185c5e8fb3d8feee5557e83d398423d92d9cc38/database)
+
+| File | Records | Contents |
+| --- | ---: | --- |
+| [games.jsonl.gz](games.jsonl.gz) | 60 | SQL game ID, occupied source seats, native numeric board vectors, readable terrain/ports, crosswalk and quality counts |
+| [topology.json](topology.json) | 1 standard geometry | Source node, edge and hex coordinates and incidence |
+| [public-states.jsonl.gz](public-states.jsonl.gz) | 14,430 | Recorded state ID, phase, turn information, public rolls, robber, deck stock, board pieces and public seat summaries |
+| [actions.jsonl.gz](actions.jsonl.gz) | 14,496 | Publisher action index/type and source IDs for before/after states. Both endpoints exist for 14,370 actions |
+| [wire-trades.jsonl.gz](wire-trades.jsonl.gz) | 6,461 | Source negotiation messages, wire line numbers and explicit seat/resource fields |
+| [manifest.json](manifest.json) | 1 | Upstream releases, input hashes, counts, and hashes of each export |
+
+## Reading a position
+
+Join state and action files on the pair `(game_id, state_id)` using `before_state_id` for features. `after_state_id` is the outcome side of the transition. The endpoint-presence flags identify missing states. SQL raw-type values follow the publisher's `GameActionRow`. Trade type 1.0 includes both domestic and maritime trades. Some source rows combine multiple physical steps, repeat a roll during discard resolution or represent administrative turn boundaries. This corpus supplies source transitions with no simulator legality certification. Outcome labels and later rows belong outside model features at the earlier decision. [Publisher’s action definitions](https://github.com/sorinMD/StacSettlers/blob/8185c5e8fb3d8feee5557e83d398423d92d9cc38/src/soc/server/database/stac/GameActionRow.java)
+
+All seats are zero-based local positions within each game. `wire_archive_id` is the published game slug where one of the 45 raw boards matches. The map uses the publisher's hexadecimal graph coordinates represented as JSON integers. `land` lists [source hex, resource, roll], while `ports` lists [first source node, second source node, resource or null for generic, ratio]. `topology.json` lists node positions [source node, lattice x, lattice y], roads [source edge, node A, node B], and land faces [source hex, axial q, axial r, six clockwise source nodes]. `hex_layout` and `number_layout` are the original 37-element SQL arrays. All boards were checked against the same valid 54-node, 72-edge incidence. [Publisher’s board geometry](https://github.com/sorinMD/StacSettlers/blob/8185c5e8fb3d8feee5557e83d398423d92d9cc38/src/soc/game/SOCBoard.java)
+
+In a state, `pieces` contains [piece kind, source edge or node, source seat]. Piece kinds 0, 1 and 2 are road, settlement and city. `players` contains [seat, public victory points, total resource cards, total unplayed development cards, played knights, largest army flag, longest road flag, roads left, settlements left, cities left]. The public score was cross-checked against board buildings and both awards in every exported state. Resource totals sum the source's resource columns across types. No card allocation is exported. The development-card count removes duplicate masked entries recorded alongside typed entries. This count is set to null for **all** seats in the 271 snapshots where the resulting counts, public played cards and remaining deck fail conservation. Other fields retain their source values. The donor implementation has different bank rules from Catanatron. Game-wide deck and board checks do not establish actor-visible legal menus at every intermediate negotiation. [Publisher’s state columns](https://github.com/sorinMD/StacSettlers/blob/8185c5e8fb3d8feee5557e83d398423d92d9cc38/src/soc/server/database/stac/ObsGameStateRow.java)
+
+## Wire records and provenance
+
+The archive preserves 882 make-offer messages, 728 explicit accept messages, 122 explicit reject messages, and 4,729 clears. These are message counts, including broadcasts and repeats. Each row's `wire_line` is the 1-based line of the corresponding original `.soclog`. Offer baskets are ordered [wood, brick, sheep, wheat, ore] and the proposing seat's perspective defines give/receive. `recipients` lists every addressed seat. A verified source echo signature links 441 repeated make messages to their earlier wire line in `confirmed_offer_echo_of`. Replies are preserved at original granularity. Accept messages identify both parties; a reject identifies the responding seat only. A clear with seat −1 clears all. An echo, clear, silence or unmatched response provides no additional human preference label. [Strict deduplicated decisions](../stac-decisions-v1/)
+
+For 6,075 wire rows, `prior_sql_anchor` is the most recent **earlier** SQL anchor in that source turn, after matching its turn actor and ordered action markers across the raw log and database. It can precede the wire message by multiple events. Validate intervening state updates before using it as an exact decision observation. Remaining anchors are null. The full ordered opening agrees for 44 of 45 linked raw games. SQL game 26 (`s2-league4-game3`) had a differing raw setup sequence. SQL game 37 (`pilot04`) had an additional, unmatched raw layout. Their flags remain in `games.jsonl.gz`. Raw logs are used for linking and extracting negotiation records only. Text, player names, persistent participant IDs, private hand compositions and future aggregate columns are omitted.
+
+## Reproduction and attribution
+
+Run from the repository root with the usual project environment. Retrieve the exact situated ZIP and the pinned database using the published hashes and URLs in [manifest.json](manifest.json). The previous [source guide](../../docs/experiments/second-tournament-replay/REPRODUCE.md) downloads both and documents the simulator-tuned decision audit. The descriptive exporter requires access only to these local input files, Python and the repository's board types.
+
+```sh
+experiment=docs/experiments/tournament-replays-2026-12-02/data
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PWD/src" .venv/bin/python datasets/stac-gameplay-v1/export.py --source-dir "$experiment" --out runs/stac-gameplay-rebuilt
+diff datasets/stac-gameplay-v1/manifest.json runs/stac-gameplay-rebuilt/manifest.json
+```
+
+This subset adapts the STAC situated human game logs and the STAC Settlers human gameplay database. The situated corpus is released under Creative Commons Attribution–NonCommercial–ShareAlike 4.0. The StacSettlers repository publishes its code and SQL under a repository GPL-3.0 license and the examined SQL dump has no separate data-license statement. Retain attribution and upstream use terms with derivatives. [Corpus authors and release](https://www.irit.fr/STAC/corpus.html) · [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) · [Database repository license](https://github.com/sorinMD/StacSettlers/blob/8185c5e8fb3d8feee5557e83d398423d92d9cc38/LICENSE.txt)
