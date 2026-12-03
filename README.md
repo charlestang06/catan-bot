@@ -9,6 +9,7 @@ those same decisions in Colonist.
 - [Research roadmap](docs/agent-research-roadmap.md) and [working player](docs/working-player-card.md)
 - [Experiment quickstart](docs/experiment-quickstart.md) and [planner experiment results](docs/experiments/catan-follow-up-wave-2026-12-02/RESULT.md)
 - [Human replay datasets](datasets/README.md) and [trade and spending model results](docs/experiments/trade-scorer-replay/RESULT.md)
+- [Which build to fund with a trade](docs/experiments/trade-build-value/RESULT.md)
 - [Adapter boundaries](docs/adapters.md) and [Colonist controls](docs/colonist-controls.md)
 
 ## Run

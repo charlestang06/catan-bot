@@ -1,0 +1,88 @@
+{
+  "considered": 64,
+  "qualifying_roots": 39,
+  "qualifying_boards": 28,
+  "by_pool": {
+    "three_v5": [
+      21,
+      32
+    ],
+    "mixed": [
+      18,
+      32
+    ]
+  },
+  "arms": {
+    "learned": {
+      "games": 156,
+      "wins": 52,
+      "accepts": 60,
+      "first_paid": {
+        "none": 93,
+        "BUILD_ROAD": 44,
+        "BUY_DEVELOPMENT_CARD": 19
+      }
+    },
+    "full": {
+      "games": 156,
+      "wins": 56,
+      "accepts": 92,
+      "first_paid": {
+        "BUILD_ROAD": 36,
+        "none": 61,
+        "BUY_DEVELOPMENT_CARD": 59
+      }
+    },
+    "abstain": {
+      "games": 156,
+      "wins": 65,
+      "accepts": null,
+      "first_paid": {
+        "none": 136,
+        "BUY_DEVELOPMENT_CARD": 7,
+        "BUILD_ROAD": 13
+      }
+    }
+  },
+  "contrasts": {
+    "full_minus_learned": {
+      "difference": 0.02564102564102564,
+      "whole_board_ci95": [
+        -0.03289473684210526,
+        0.08783783783783784
+      ],
+      "wins_by_pair": {
+        "neither": 89,
+        "full": 15,
+        "both": 41,
+        "learned": 11
+      }
+    },
+    "full_minus_abstain": {
+      "difference": -0.057692307692307696,
+      "whole_board_ci95": [
+        -0.125,
+        0.00625
+      ],
+      "wins_by_pair": {
+        "neither": 80,
+        "abstain": 20,
+        "both": 45,
+        "full": 11
+      }
+    },
+    "learned_minus_abstain": {
+      "difference": -0.08333333333333333,
+      "whole_board_ci95": [
+        -0.17142857142857143,
+        0.006097560975609756
+      ],
+      "wins_by_pair": {
+        "neither": 79,
+        "abstain": 25,
+        "both": 40,
+        "learned": 12
+      }
+    }
+  }
+}

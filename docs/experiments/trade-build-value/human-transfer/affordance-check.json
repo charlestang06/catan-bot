@@ -1,5 +1,5 @@
 {
-  "scope": "Exploratory diagnosis after the main human transport scores. Use the same conservative public stock and geometry tests as the frozen trade gate. After applying only the resource transfer, take the best-scoring immediately affordable kind or no spend. Further exchanges, card plays and road construction can open different possibilities later in the turn. No restricted probability is used in the gameplay scorer.",
+  "scope": "Exploratory diagnosis after the main human transport scores. Use the same conservative public stock and geometry tests as the frozen trade gate. After applying only the resource transfer, take the best-scoring immediately affordable kind or no spend. Further exchanges, card plays and road construction can open different possibilities later in the turn. The separate 64-board simulator follow-up tests restricted probabilities. The original 525-board scorer uses unrestricted probabilities.",
   "development": {
     "n": 46,
     "records_with_target_in_immediate_set": 36,
@@ -151,7 +151,92 @@
           "no_build"
         ]
       ]
-    ]
+    ],
+    "correct_by_game": {
+      "s2-league5-game1": {
+        "trades": 5,
+        "unrestricted_prior": 1,
+        "restricted_prior": 2,
+        "unrestricted_terms": 1,
+        "restricted_terms": 2,
+        "unrestricted_history": 2,
+        "restricted_history": 3
+      },
+      "s2-league5-game2": {
+        "trades": 10,
+        "unrestricted_prior": 3,
+        "restricted_prior": 5,
+        "unrestricted_terms": 1,
+        "restricted_terms": 5,
+        "unrestricted_history": 2,
+        "restricted_history": 6
+      },
+      "s2-league5-game3": {
+        "trades": 10,
+        "unrestricted_prior": 3,
+        "restricted_prior": 4,
+        "unrestricted_terms": 5,
+        "restricted_terms": 6,
+        "unrestricted_history": 4,
+        "restricted_history": 3
+      },
+      "s2-league5-game4": {
+        "trades": 14,
+        "unrestricted_prior": 7,
+        "restricted_prior": 7,
+        "unrestricted_terms": 3,
+        "restricted_terms": 8,
+        "unrestricted_history": 6,
+        "restricted_history": 8
+      },
+      "s2-league5-game5": {
+        "trades": 7,
+        "unrestricted_prior": 2,
+        "restricted_prior": 4,
+        "unrestricted_terms": 3,
+        "restricted_terms": 4,
+        "unrestricted_history": 4,
+        "restricted_history": 4
+      }
+    },
+    "exploratory_paired_accuracy": {
+      "restricted_history_minus_unrestricted_history": {
+        "accuracy_difference": 0.13043478260869565,
+        "whole_game_ci95": [
+          -0.02564102564102564,
+          0.3
+        ],
+        "games_ahead_tied_behind": [
+          3,
+          1,
+          1
+        ]
+      },
+      "restricted_history_minus_restricted_terms": {
+        "accuracy_difference": -0.021739130434782608,
+        "whole_game_ci95": [
+          -0.1702127659574468,
+          0.10810810810810811
+        ],
+        "games_ahead_tied_behind": [
+          2,
+          2,
+          1
+        ]
+      },
+      "restricted_terms_minus_unrestricted_terms": {
+        "accuracy_difference": 0.2608695652173913,
+        "whole_game_ci95": [
+          0.1282051282051282,
+          0.3584905660377358
+        ],
+        "games_ahead_tied_behind": [
+          5,
+          0,
+          0
+        ]
+      }
+    }
   },
   "holdout": {
     "n": 56,
@@ -311,6 +396,109 @@
           "no_build"
         ]
       ]
-    ]
+    ],
+    "correct_by_game": {
+      "s1-league2-game2": {
+        "trades": 6,
+        "unrestricted_prior": 2,
+        "restricted_prior": 3,
+        "unrestricted_terms": 4,
+        "restricted_terms": 4,
+        "unrestricted_history": 2,
+        "restricted_history": 5
+      },
+      "s1-league3-game3": {
+        "trades": 14,
+        "unrestricted_prior": 4,
+        "restricted_prior": 13,
+        "unrestricted_terms": 10,
+        "restricted_terms": 14,
+        "unrestricted_history": 5,
+        "restricted_history": 14
+      },
+      "s2-league1-game1": {
+        "trades": 10,
+        "unrestricted_prior": 5,
+        "restricted_prior": 4,
+        "unrestricted_terms": 5,
+        "restricted_terms": 5,
+        "unrestricted_history": 5,
+        "restricted_history": 6
+      },
+      "s2-league3-game1": {
+        "trades": 3,
+        "unrestricted_prior": 0,
+        "restricted_prior": 0,
+        "unrestricted_terms": 0,
+        "restricted_terms": 1,
+        "unrestricted_history": 1,
+        "restricted_history": 2
+      },
+      "s2-league3-game5": {
+        "trades": 11,
+        "unrestricted_prior": 3,
+        "restricted_prior": 5,
+        "unrestricted_terms": 4,
+        "restricted_terms": 5,
+        "unrestricted_history": 5,
+        "restricted_history": 6
+      },
+      "s2-leagueM-game2": {
+        "trades": 5,
+        "unrestricted_prior": 1,
+        "restricted_prior": 1,
+        "unrestricted_terms": 1,
+        "restricted_terms": 1,
+        "unrestricted_history": 2,
+        "restricted_history": 3
+      },
+      "s2-leagueM-game3": {
+        "trades": 7,
+        "unrestricted_prior": 2,
+        "restricted_prior": 2,
+        "unrestricted_terms": 3,
+        "restricted_terms": 3,
+        "unrestricted_history": 1,
+        "restricted_history": 3
+      }
+    },
+    "exploratory_paired_accuracy": {
+      "restricted_history_minus_unrestricted_history": {
+        "accuracy_difference": 0.32142857142857145,
+        "whole_game_ci95": [
+          0.14285714285714285,
+          0.509090909090909
+        ],
+        "games_ahead_tied_behind": [
+          7,
+          0,
+          0
+        ]
+      },
+      "restricted_history_minus_restricted_terms": {
+        "accuracy_difference": 0.10714285714285714,
+        "whole_game_ci95": [
+          0.0410958904109589,
+          0.21739130434782608
+        ],
+        "games_ahead_tied_behind": [
+          5,
+          2,
+          0
+        ]
+      },
+      "restricted_terms_minus_unrestricted_terms": {
+        "accuracy_difference": 0.10714285714285714,
+        "whole_game_ci95": [
+          0.017241379310344827,
+          0.2073170731707317
+        ],
+        "games_ahead_tied_behind": [
+          3,
+          4,
+          0
+        ]
+      }
+    }
   }
 }

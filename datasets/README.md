@@ -11,6 +11,8 @@ The versioned files below can be read directly from a fresh checkout. Pick a dat
 
 The 12 STAC decision games are included in the 60-game archive. Only two of the 56 held-out reply labels are refusals. Use the whole-game split for historical comparisons and reserve fresh games for future model selection. The [trade scorer and spending study](../docs/experiments/trade-scorer-replay/RESULT.md) reports which models were already evaluated on this split.
 
+For cross-league evaluation, the [post-trade build labels and predictions](../docs/experiments/trade-build-value/human-transfer/README.md) join 46 development and 56 held-out completed STAC exchanges to the first observed build or turn end. For counterfactual trade analysis, the [matched gameplay study](../docs/experiments/trade-build-value/RESULT.md) includes simulated outcomes for alternative offers and a separate sample of identical positions where the focal player could pass.
+
 The STAC files omit player names and free-form dialogue. Each dataset card documents projection, upstream attribution, source hashes and deterministic rebuild commands. The situated corpus is credited to the STAC project under CC BY-NC-SA 4.0. The separate SQL source comes from the pinned StacSettlers repository. [Corpus paper](https://aclanthology.org/L16-1432/) · [Included STAC license](stac-decisions-v1/STAC-LICENSE.txt) · [SQL source](https://github.com/sorinMD/StacSettlers/tree/8185c5e8fb3d8feee5557e83d398423d92d9cc38/database)
 
 Use Python 3.11 or later to retrieve the two original publisher files when rebuilding the extracts. The downloader validates their size and SHA-256 before installing them in the ignored archive directory. Reading the committed datasets requires no downloads.

@@ -1,0 +1,219 @@
+{
+  "selection": "First root and tape in frozen order where the full offer was declined and a different seat won versus pass.",
+  "refused_roots": 16,
+  "refused_futures": 64,
+  "different_winning_seat": 19,
+  "different_focal_win": 14,
+  "board": 198967000,
+  "seat": 1,
+  "root_turn": 19,
+  "root_sha256": "ee3351efece2d5f927608e3547af8f66405678d5e0957c9d60b4e6fdb8147503",
+  "tape": 17231219877986637033,
+  "common_future_rolls": 48,
+  "offer": {
+    "recipient": 2,
+    "give": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    "receive": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  "immediately_after_rejection_vs_pass": {
+    "observation_fields_that_differ": [
+      "context",
+      "events"
+    ],
+    "context_fields_that_differ": [
+      "version"
+    ],
+    "versions": {
+      "full": 64,
+      "pass": 62
+    },
+    "legal_menus_equal": true,
+    "added_event": {
+      "sequence": 64,
+      "kind": "REJECT_TRADE",
+      "actor": 2,
+      "recipient": null,
+      "resource": null,
+      "count": 0,
+      "give": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "receive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "first_different_suffix_choice": {
+    "identical_suffix_choices_before_divergence": 17,
+    "full_choice": [
+      23,
+      1,
+      "action",
+      {
+        "kind": "MARITIME_TRADE",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "offer_id": null
+      }
+    ],
+    "pass_choice": [
+      23,
+      1,
+      "action",
+      {
+        "kind": "MARITIME_TRADE",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "offer_id": null
+      }
+    ],
+    "views": {
+      "observation_fields_that_differ": [
+        "context",
+        "events"
+      ],
+      "context_fields_that_differ": [
+        "version"
+      ],
+      "versions": {
+        "full": 81,
+        "pass": 79
+      },
+      "legal_menus_equal": true
+    },
+    "v5_heuristic_fallback": {
+      "full": {
+        "observation_seed_sha256": "4c7875fe1102e99d89d45e1163d060291863a96ca5fb0688faf330583793f3e7",
+        "choice": [
+          23,
+          1,
+          "action",
+          {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "offer_id": null
+          }
+        ]
+      },
+      "pass": {
+        "observation_seed_sha256": "122ad5fd88451b8eeda23f7aa0caaf789f320987f31e0dba4c2a93ebb21ff52b",
+        "choice": [
+          23,
+          1,
+          "action",
+          {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              4,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      }
+    }
+  },
+  "authenticated_terminal_results": {
+    "full": {
+      "accepted": false,
+      "end_turn": 74,
+      "first_paid": null,
+      "newly_legal": [],
+      "trace": "9aaea65195ad1574d3c5c8cb44dcaba1ccbb1b0e03b0f71887ed97b4bd22a5a1",
+      "winner": 0,
+      "won": false
+    },
+    "abstain": {
+      "accepted": null,
+      "end_turn": 67,
+      "first_paid": null,
+      "newly_legal": null,
+      "trace": "1e85ef155fde3355c9e03ebd39c2e5fad661c8a83b38a35f2737e922b811222e",
+      "winner": 1,
+      "won": true
+    }
+  }
+}

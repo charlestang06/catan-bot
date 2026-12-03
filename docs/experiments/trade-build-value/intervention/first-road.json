@@ -1,0 +1,482 @@
+{
+  "board": 198967000,
+  "seat": 0,
+  "turn": 26,
+  "root_sha256": "e679ddd32c4b94e6a7a4129e3d42685fa64cbf09fd21a5b3d5413bf6c52436a9",
+  "offer": {
+    "give": [
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "receive": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "recipient": 2
+  },
+  "tapes": [
+    {
+      "seed": 4178015520370101892,
+      "terminal_trace": "9a07fc3218d91c38a87635a0c1f4143818f941b6768a2bbe8bfa8242e6c19fc6",
+      "future_own_end_turns": [
+        30,
+        34
+      ],
+      "site_changes": [
+        {
+          "turn": 26,
+          "actor": 0,
+          "kind": "BUILD_ROAD",
+          "target": 34,
+          "after": {
+            "24": "open_connected"
+          }
+        },
+        {
+          "turn": 30,
+          "actor": 0,
+          "kind": "BUILD_SETTLEMENT",
+          "target": 24,
+          "after": {
+            "24": {
+              "owner": 0,
+              "level": 1
+            }
+          }
+        }
+      ],
+      "focal_actions": [
+        {
+          "turn": 26,
+          "kind": "BUILD_ROAD",
+          "target": 34
+        },
+        {
+          "turn": 26,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 30,
+          "kind": "BUILD_SETTLEMENT",
+          "target": 24
+        },
+        {
+          "turn": 30,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 34,
+          "kind": "END_TURN",
+          "target": null
+        }
+      ],
+      "road": {
+        "turn": 26,
+        "edge": 34,
+        "endpoints": [
+          7,
+          24
+        ],
+        "before_connected": [],
+        "after_connected": [
+          24
+        ],
+        "new_sites": [
+          {
+            "vertex": 24,
+            "touching_tiles": [
+              {
+                "resource": "WOOD",
+                "number": 5,
+                "robber": false
+              },
+              {
+                "resource": "WOOD",
+                "number": 2,
+                "robber": false
+              }
+            ],
+            "unblocked_pips_by_resource": {
+              "WOOD": 5,
+              "BRICK": 0,
+              "SHEEP": 0,
+              "WHEAT": 0,
+              "ORE": 0
+            },
+            "ports": [],
+            "bank_rates_already_owned": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "after_hand": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "immediate_native_settlement_targets": []
+      },
+      "through_turn": 34,
+      "early_terminal": false,
+      "final_site_status": {
+        "24": {
+          "owner": 0,
+          "level": 1
+        }
+      }
+    },
+    {
+      "seed": 7203311900523142379,
+      "terminal_trace": "8bde3b7821cbf1238221615e633f8d10891c5c8c099a883cd1a560a463043087",
+      "future_own_end_turns": [
+        30,
+        34
+      ],
+      "site_changes": [
+        {
+          "turn": 26,
+          "actor": 0,
+          "kind": "BUILD_ROAD",
+          "target": 34,
+          "after": {
+            "24": "open_connected"
+          }
+        },
+        {
+          "turn": 34,
+          "actor": 0,
+          "kind": "BUILD_SETTLEMENT",
+          "target": 24,
+          "after": {
+            "24": {
+              "owner": 0,
+              "level": 1
+            }
+          }
+        }
+      ],
+      "focal_actions": [
+        {
+          "turn": 26,
+          "kind": "BUILD_ROAD",
+          "target": 34
+        },
+        {
+          "turn": 26,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 30,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 34,
+          "kind": "BUILD_SETTLEMENT",
+          "target": 24
+        },
+        {
+          "turn": 34,
+          "kind": "END_TURN",
+          "target": null
+        }
+      ],
+      "road": {
+        "turn": 26,
+        "edge": 34,
+        "endpoints": [
+          7,
+          24
+        ],
+        "before_connected": [],
+        "after_connected": [
+          24
+        ],
+        "new_sites": [
+          {
+            "vertex": 24,
+            "touching_tiles": [
+              {
+                "resource": "WOOD",
+                "number": 5,
+                "robber": false
+              },
+              {
+                "resource": "WOOD",
+                "number": 2,
+                "robber": false
+              }
+            ],
+            "unblocked_pips_by_resource": {
+              "WOOD": 5,
+              "BRICK": 0,
+              "SHEEP": 0,
+              "WHEAT": 0,
+              "ORE": 0
+            },
+            "ports": [],
+            "bank_rates_already_owned": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "after_hand": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "immediate_native_settlement_targets": []
+      },
+      "through_turn": 34,
+      "early_terminal": false,
+      "final_site_status": {
+        "24": {
+          "owner": 0,
+          "level": 1
+        }
+      }
+    },
+    {
+      "seed": 6100843405011945051,
+      "terminal_trace": "ad055a0b4fbd61c2fa7a043996c7fec5334022b4cab3c907482e52c1dd155700",
+      "future_own_end_turns": [
+        30,
+        34
+      ],
+      "site_changes": [
+        {
+          "turn": 26,
+          "actor": 0,
+          "kind": "BUILD_ROAD",
+          "target": 34,
+          "after": {
+            "24": "open_connected"
+          }
+        }
+      ],
+      "focal_actions": [
+        {
+          "turn": 26,
+          "kind": "BUILD_ROAD",
+          "target": 34
+        },
+        {
+          "turn": 26,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 30,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 34,
+          "kind": "BUILD_ROAD",
+          "target": 30
+        },
+        {
+          "turn": 34,
+          "kind": "END_TURN",
+          "target": null
+        }
+      ],
+      "road": {
+        "turn": 26,
+        "edge": 34,
+        "endpoints": [
+          7,
+          24
+        ],
+        "before_connected": [],
+        "after_connected": [
+          24
+        ],
+        "new_sites": [
+          {
+            "vertex": 24,
+            "touching_tiles": [
+              {
+                "resource": "WOOD",
+                "number": 5,
+                "robber": false
+              },
+              {
+                "resource": "WOOD",
+                "number": 2,
+                "robber": false
+              }
+            ],
+            "unblocked_pips_by_resource": {
+              "WOOD": 5,
+              "BRICK": 0,
+              "SHEEP": 0,
+              "WHEAT": 0,
+              "ORE": 0
+            },
+            "ports": [],
+            "bank_rates_already_owned": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "after_hand": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "immediate_native_settlement_targets": []
+      },
+      "through_turn": 34,
+      "early_terminal": false,
+      "final_site_status": {
+        "24": "open_connected"
+      }
+    },
+    {
+      "seed": 12729435503551119054,
+      "terminal_trace": "a87dee47beb2c3ded8ad28ebb2461eb19b5a70a92095a443c538b8db87fec2b9",
+      "future_own_end_turns": [
+        30,
+        34
+      ],
+      "site_changes": [
+        {
+          "turn": 26,
+          "actor": 0,
+          "kind": "BUILD_ROAD",
+          "target": 34,
+          "after": {
+            "24": "open_connected"
+          }
+        },
+        {
+          "turn": 30,
+          "actor": 0,
+          "kind": "BUILD_SETTLEMENT",
+          "target": 24,
+          "after": {
+            "24": {
+              "owner": 0,
+              "level": 1
+            }
+          }
+        }
+      ],
+      "focal_actions": [
+        {
+          "turn": 26,
+          "kind": "BUILD_ROAD",
+          "target": 34
+        },
+        {
+          "turn": 26,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 30,
+          "kind": "BUILD_SETTLEMENT",
+          "target": 24
+        },
+        {
+          "turn": 30,
+          "kind": "END_TURN",
+          "target": null
+        },
+        {
+          "turn": 34,
+          "kind": "END_TURN",
+          "target": null
+        }
+      ],
+      "road": {
+        "turn": 26,
+        "edge": 34,
+        "endpoints": [
+          7,
+          24
+        ],
+        "before_connected": [],
+        "after_connected": [
+          24
+        ],
+        "new_sites": [
+          {
+            "vertex": 24,
+            "touching_tiles": [
+              {
+                "resource": "WOOD",
+                "number": 5,
+                "robber": false
+              },
+              {
+                "resource": "WOOD",
+                "number": 2,
+                "robber": false
+              }
+            ],
+            "unblocked_pips_by_resource": {
+              "WOOD": 5,
+              "BRICK": 0,
+              "SHEEP": 0,
+              "WHEAT": 0,
+              "ORE": 0
+            },
+            "ports": [],
+            "bank_rates_already_owned": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          }
+        ],
+        "after_hand": [
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "immediate_native_settlement_targets": []
+      },
+      "through_turn": 34,
+      "early_terminal": false,
+      "final_site_status": {
+        "24": {
+          "owner": 0,
+          "level": 1
+        }
+      }
+    }
+  ]
+}

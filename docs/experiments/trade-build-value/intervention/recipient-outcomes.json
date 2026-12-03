@@ -1,0 +1,150 @@
+{
+  "full": {
+    "all": {
+      "boards": 28,
+      "roots": 39,
+      "futures": 156,
+      "same_winner": 105,
+      "focal_wins": {
+        "send": 56,
+        "passed": 65,
+        "send_minus_pass": -0.057692307692307696,
+        "board_ci95": [
+          -0.12209302325581395,
+          0.00625
+        ]
+      },
+      "intended_recipient_wins": {
+        "send": 42,
+        "passed": 31,
+        "send_minus_pass": 0.07051282051282051,
+        "board_ci95": [
+          0.005555555555555556,
+          0.13953488372093023
+        ]
+      }
+    },
+    "accepted": {
+      "boards": 19,
+      "roots": 23,
+      "futures": 92,
+      "same_winner": 60,
+      "focal_wins": {
+        "send": 30,
+        "passed": 35,
+        "send_minus_pass": -0.05434782608695652,
+        "board_ci95": [
+          -0.13636363636363635,
+          0.021739130434782608
+        ]
+      },
+      "intended_recipient_wins": {
+        "send": 36,
+        "passed": 25,
+        "send_minus_pass": 0.11956521739130435,
+        "board_ci95": [
+          0.03,
+          0.2125
+        ]
+      }
+    },
+    "declined": {
+      "boards": 14,
+      "roots": 16,
+      "futures": 64,
+      "same_winner": 45,
+      "focal_wins": {
+        "send": 26,
+        "passed": 30,
+        "send_minus_pass": -0.0625,
+        "board_ci95": [
+          -0.17857142857142858,
+          0.029411764705882353
+        ]
+      },
+      "intended_recipient_wins": {
+        "send": 6,
+        "passed": 6,
+        "send_minus_pass": 0.0,
+        "board_ci95": [
+          -0.078125,
+          0.1
+        ]
+      }
+    }
+  },
+  "learned": {
+    "all": {
+      "boards": 28,
+      "roots": 39,
+      "futures": 156,
+      "same_winner": 104,
+      "focal_wins": {
+        "send": 52,
+        "passed": 65,
+        "send_minus_pass": -0.08333333333333333,
+        "board_ci95": [
+          -0.17307692307692307,
+          0.00625
+        ]
+      },
+      "intended_recipient_wins": {
+        "send": 37,
+        "passed": 36,
+        "send_minus_pass": 0.00641025641025641,
+        "board_ci95": [
+          -0.05,
+          0.06395348837209303
+        ]
+      }
+    },
+    "accepted": {
+      "boards": 13,
+      "roots": 15,
+      "futures": 60,
+      "same_winner": 32,
+      "focal_wins": {
+        "send": 22,
+        "passed": 28,
+        "send_minus_pass": -0.1,
+        "board_ci95": [
+          -0.2857142857142857,
+          0.10714285714285714
+        ]
+      },
+      "intended_recipient_wins": {
+        "send": 16,
+        "passed": 12,
+        "send_minus_pass": 0.06666666666666667,
+        "board_ci95": [
+          -0.038461538461538464,
+          0.16071428571428573
+        ]
+      }
+    },
+    "declined": {
+      "boards": 21,
+      "roots": 24,
+      "futures": 96,
+      "same_winner": 72,
+      "focal_wins": {
+        "send": 30,
+        "passed": 37,
+        "send_minus_pass": -0.07291666666666667,
+        "board_ci95": [
+          -0.14,
+          -0.010416666666666666
+        ]
+      },
+      "intended_recipient_wins": {
+        "send": 21,
+        "passed": 24,
+        "send_minus_pass": -0.03125,
+        "board_ci95": [
+          -0.09375,
+          0.022727272727272728
+        ]
+      }
+    }
+  }
+}

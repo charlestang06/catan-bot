@@ -1,0 +1,441 @@
+{
+  "arm_results": {
+    "full": {
+      "games": 2100,
+      "wins": 806
+    },
+    "learned": {
+      "games": 2100,
+      "wins": 797
+    },
+    "prior": {
+      "games": 512,
+      "wins": 211
+    },
+    "terms": {
+      "games": 512,
+      "wins": 209
+    },
+    "v5": {
+      "games": 2100,
+      "wins": 625
+    }
+  },
+  "assignments": 2100,
+  "attribution_panel": {
+    "assignments": 512,
+    "boards": 128,
+    "vs_learned": {
+      "full": {
+        "assignments": 512,
+        "boards": 128,
+        "delta": 0.017578125,
+        "discordance": {
+          "both": 172,
+          "left_only": 34,
+          "neither": 281,
+          "right_only": 25
+        },
+        "left_wins": 206,
+        "right_wins": 197,
+        "whole_board_ci95": [
+          -0.01171875,
+          0.04692382812499574
+        ],
+        "whole_board_sd": 0.17236084696055723
+      },
+      "prior": {
+        "assignments": 512,
+        "boards": 128,
+        "delta": 0.02734375,
+        "discordance": {
+          "both": 172,
+          "left_only": 39,
+          "neither": 276,
+          "right_only": 25
+        },
+        "left_wins": 211,
+        "right_wins": 197,
+        "whole_board_ci95": [
+          -0.00390625,
+          0.060546875
+        ],
+        "whole_board_sd": 0.18622433501762303
+      },
+      "terms": {
+        "assignments": 512,
+        "boards": 128,
+        "delta": 0.0234375,
+        "discordance": {
+          "both": 170,
+          "left_only": 39,
+          "neither": 276,
+          "right_only": 27
+        },
+        "left_wins": 209,
+        "right_wins": 197,
+        "whole_board_ci95": [
+          -0.0078125,
+          0.056640625
+        ],
+        "whole_board_sd": 0.1841064289082658
+      }
+    },
+    "wins": {
+      "full": 206,
+      "learned": 197,
+      "prior": 211,
+      "terms": 209,
+      "v5": 159
+    }
+  },
+  "boards": 525,
+  "case_checks": {
+    "fixed_forecast_offer_rows": 29464,
+    "recomputed_ranked_menus": 17,
+    "verified_first_changes": 1561
+  },
+  "cases_sha256": "10e8c9d778fae2dffe9597aa108df6177ad528ff96f4b9c7cdf3128b39b330b9",
+  "contrasts": {
+    "full_minus_learned": {
+      "assignments": 2100,
+      "boards": 525,
+      "by_seat_and_pool_n_left_right": {
+        "mixed": [
+          1048,
+          466,
+          456
+        ],
+        "seat_0": [
+          525,
+          218,
+          213
+        ],
+        "seat_1": [
+          525,
+          188,
+          191
+        ],
+        "seat_2": [
+          525,
+          195,
+          198
+        ],
+        "seat_3": [
+          525,
+          205,
+          195
+        ],
+        "three_planners": [
+          1052,
+          340,
+          341
+        ]
+      },
+      "delta": 0.004285714285714286,
+      "left_wins": 806,
+      "outcomes": {
+        "both": 678,
+        "left_only": 128,
+        "neither": 1175,
+        "right_only": 119
+      },
+      "right_wins": 797,
+      "whole_board_ci95": [
+        -0.010476190476190476,
+        0.01904761904761905
+      ],
+      "whole_board_sd": 0.1722818187789659
+    },
+    "full_minus_prior": {
+      "assignments": 512,
+      "boards": 128,
+      "by_seat_and_pool_n_left_right": {
+        "mixed": [
+          256,
+          113,
+          120
+        ],
+        "seat_0": [
+          128,
+          60,
+          60
+        ],
+        "seat_1": [
+          128,
+          51,
+          54
+        ],
+        "seat_2": [
+          128,
+          44,
+          45
+        ],
+        "seat_3": [
+          128,
+          51,
+          52
+        ],
+        "three_planners": [
+          256,
+          93,
+          91
+        ]
+      },
+      "delta": -0.009765625,
+      "left_wins": 206,
+      "outcomes": {
+        "both": 199,
+        "left_only": 7,
+        "neither": 294,
+        "right_only": 12
+      },
+      "right_wins": 211,
+      "whole_board_ci95": [
+        -0.029296875,
+        0.0078125
+      ],
+      "whole_board_sd": 0.11048543456039805
+    },
+    "full_minus_terms": {
+      "assignments": 512,
+      "boards": 128,
+      "by_seat_and_pool_n_left_right": {
+        "mixed": [
+          256,
+          113,
+          118
+        ],
+        "seat_0": [
+          128,
+          60,
+          60
+        ],
+        "seat_1": [
+          128,
+          51,
+          54
+        ],
+        "seat_2": [
+          128,
+          44,
+          43
+        ],
+        "seat_3": [
+          128,
+          51,
+          52
+        ],
+        "three_planners": [
+          256,
+          93,
+          91
+        ]
+      },
+      "delta": -0.005859375,
+      "left_wins": 206,
+      "outcomes": {
+        "both": 200,
+        "left_only": 6,
+        "neither": 297,
+        "right_only": 9
+      },
+      "right_wins": 209,
+      "whole_board_ci95": [
+        -0.021484375,
+        0.009765625
+      ],
+      "whole_board_sd": 0.09127726509934304
+    },
+    "full_minus_v5": {
+      "assignments": 2100,
+      "boards": 525,
+      "by_seat_and_pool_n_left_right": {
+        "mixed": [
+          1048,
+          466,
+          350
+        ],
+        "seat_0": [
+          525,
+          218,
+          149
+        ],
+        "seat_1": [
+          525,
+          188,
+          167
+        ],
+        "seat_2": [
+          525,
+          195,
+          165
+        ],
+        "seat_3": [
+          525,
+          205,
+          144
+        ],
+        "three_planners": [
+          1052,
+          340,
+          275
+        ]
+      },
+      "delta": 0.08619047619047619,
+      "left_wins": 806,
+      "outcomes": {
+        "both": 408,
+        "left_only": 398,
+        "neither": 1077,
+        "right_only": 217
+      },
+      "right_wins": 625,
+      "whole_board_ci95": [
+        0.06333333333333334,
+        0.10904761904761905
+      ],
+      "whole_board_sd": 0.2711911136784013
+    },
+    "learned_minus_v5": {
+      "assignments": 2100,
+      "boards": 525,
+      "by_seat_and_pool_n_left_right": {
+        "mixed": [
+          1048,
+          456,
+          350
+        ],
+        "seat_0": [
+          525,
+          213,
+          149
+        ],
+        "seat_1": [
+          525,
+          191,
+          167
+        ],
+        "seat_2": [
+          525,
+          198,
+          165
+        ],
+        "seat_3": [
+          525,
+          195,
+          144
+        ],
+        "three_planners": [
+          1052,
+          341,
+          275
+        ]
+      },
+      "delta": 0.08190476190476191,
+      "left_wins": 797,
+      "outcomes": {
+        "both": 401,
+        "left_only": 396,
+        "neither": 1079,
+        "right_only": 224
+      },
+      "right_wins": 625,
+      "whole_board_ci95": [
+        0.05904761904761905,
+        0.10476190476190476
+      ],
+      "whole_board_sd": 0.2692160489063224
+    },
+    "terms_minus_prior": {
+      "assignments": 512,
+      "boards": 128,
+      "by_seat_and_pool_n_left_right": {
+        "mixed": [
+          256,
+          118,
+          120
+        ],
+        "seat_0": [
+          128,
+          60,
+          60
+        ],
+        "seat_1": [
+          128,
+          54,
+          54
+        ],
+        "seat_2": [
+          128,
+          43,
+          45
+        ],
+        "seat_3": [
+          128,
+          52,
+          52
+        ],
+        "three_planners": [
+          256,
+          91,
+          91
+        ]
+      },
+      "delta": -0.00390625,
+      "left_wins": 209,
+      "outcomes": {
+        "both": 201,
+        "left_only": 8,
+        "neither": 293,
+        "right_only": 10
+      },
+      "right_wins": 211,
+      "whole_board_ci95": [
+        -0.01953125,
+        0.01171875
+      ],
+      "whole_board_sd": 0.09403663530522324
+    }
+  },
+  "inference_lock_sha256": "24de5d78030eb8b95c360d42f78f3b903a61c26e43055bb50937b2c7f0b16778",
+  "replayed": [
+    {
+      "board": 198966000,
+      "extra_baseline_check": "original learned proposer and ordinary-game runner reproduced terminal trace",
+      "fresh_terminal_games": 6,
+      "lineup": [
+        "planner",
+        "planner",
+        "planner"
+      ],
+      "seat": 0,
+      "standalone_arm_sha256": {
+        "full": "a1b91ef9c61261845772e7ec58e565d8013d92196fc1af4f458554aab3e02ce9",
+        "learned": "c349afc548c02d86b38877dc583719aff02b6d8483a221183b12d454a313e7b8",
+        "prior": "01262cb7fa0dd7ebd87dccba0e66689d3b68a5f08f76c0ab226a709bd4015c8b",
+        "terms": "a1b91ef9c61261845772e7ec58e565d8013d92196fc1af4f458554aab3e02ce9",
+        "v5": "5a099e6b496f9b53c9035df2311b8dc2fb590ccad34fcd7fd00ee41f97ef34c9"
+      }
+    },
+    {
+      "board": 198966001,
+      "extra_baseline_check": "original learned proposer and ordinary-game runner reproduced terminal trace",
+      "fresh_terminal_games": 6,
+      "lineup": [
+        "ore_wheat_sheep",
+        "port",
+        "planner"
+      ],
+      "seat": 3,
+      "standalone_arm_sha256": {
+        "full": "ff9db2eebe9783ecd85bdd5b3c771504c06eaa3410093b4c33209ea6e95e1a8f",
+        "learned": "ff9db2eebe9783ecd85bdd5b3c771504c06eaa3410093b4c33209ea6e95e1a8f",
+        "prior": "ff9db2eebe9783ecd85bdd5b3c771504c06eaa3410093b4c33209ea6e95e1a8f",
+        "terms": "ff9db2eebe9783ecd85bdd5b3c771504c06eaa3410093b4c33209ea6e95e1a8f",
+        "v5": "6eec682bb874cfe366e38960a51baa44e2ab36a8bc00ecb4c3b59118e37ce70f"
+      }
+    }
+  ],
+  "summary_sha256": "b613a92b05895183feee50ddef1375f76838f5da2ca41ef06fee57ed84972219"
+}

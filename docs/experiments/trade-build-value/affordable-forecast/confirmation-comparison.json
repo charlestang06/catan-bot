@@ -1,0 +1,286 @@
+{
+  "boards": 64,
+  "assignments": 256,
+  "wins": {
+    "conditioned": 103,
+    "full": 104,
+    "learned": 102,
+    "v5": 81,
+    "terms": 103,
+    "prior": 107
+  },
+  "conditioned_minus": {
+    "full": {
+      "conditioned_only": 10,
+      "reference_only": 11,
+      "win_difference": -0.00390625,
+      "board_ci95": [
+        -0.0390625,
+        0.03125
+      ]
+    },
+    "learned": {
+      "conditioned_only": 15,
+      "reference_only": 14,
+      "win_difference": 0.00390625,
+      "board_ci95": [
+        -0.0390625,
+        0.04296875
+      ]
+    },
+    "v5": {
+      "conditioned_only": 46,
+      "reference_only": 24,
+      "win_difference": 0.0859375,
+      "board_ci95": [
+        0.01953125,
+        0.15234375
+      ]
+    },
+    "terms": {
+      "conditioned_only": 10,
+      "reference_only": 10,
+      "win_difference": 0.0,
+      "board_ci95": [
+        -0.03125,
+        0.03125
+      ]
+    },
+    "prior": {
+      "conditioned_only": 8,
+      "reference_only": 12,
+      "win_difference": -0.015625,
+      "board_ci95": [
+        -0.05078125,
+        0.01953125
+      ]
+    }
+  },
+  "first_differing_games": 109,
+  "first_change_acceptance": {
+    "conditioned": 65,
+    "original": 50
+  },
+  "example": {
+    "board": 198966000,
+    "seat": 0,
+    "turn": 10,
+    "decision": {
+      "choices": {
+        "conditioned": {
+          "delta_by_kind": [
+            0.030000000000000027,
+            0.030000000000000027,
+            0.030000000000000027,
+            0.45333333333333337,
+            0.030000000000000027
+          ],
+          "immediately_payable": [
+            "BUY_DEVELOPMENT_CARD"
+          ],
+          "p": [
+            0.1901243170671616,
+            0.3070180551360309,
+            0.2304347787413287,
+            0.13969554324338015,
+            0.13272730581209866
+          ],
+          "p_conditioned": [
+            0.0,
+            0.0,
+            0.0,
+            0.5127893777182075,
+            0.48721062228179246
+          ],
+          "payoff": 0.08913777997303096,
+          "payoff_conditioned": 0.24708083656737456,
+          "score": 2.5912293839623413,
+          "score_conditioned": 2.885275008098739,
+          "terms": [
+            1,
+            [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "original": {
+          "delta_by_kind": [
+            0.030000000000000027,
+            0.030000000000000027,
+            0.030000000000000027,
+            0.42333333333333334,
+            0.030000000000000027
+          ],
+          "immediately_payable": [
+            "BUY_DEVELOPMENT_CARD"
+          ],
+          "p": [
+            0.1888336330382524,
+            0.2945066898381533,
+            0.14301878859350547,
+            0.18915932656816628,
+            0.18448156196192247
+          ],
+          "p_conditioned": [
+            0.0,
+            0.0,
+            0.0,
+            0.5062597065121087,
+            0.4937402934878912
+          ],
+          "payoff": 0.10440266845014542,
+          "payoff_conditioned": 0.22912881789476278,
+          "score": 2.619648320232227,
+          "score_conditioned": 2.8518533898970975,
+          "terms": [
+            3,
+            [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "hand": [
+        3,
+        0,
+        2,
+        0,
+        2
+      ],
+      "safe_offers": 14
+    },
+    "conditioned": {
+      "accepted": true,
+      "extra": true,
+      "first_observed_build": "BUY_DEVELOPMENT_CARD",
+      "first_spend": "BUY_DEVELOPMENT_CARD",
+      "first_spend_target": null,
+      "give": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "newly_legal": [
+        "BUY_DEVELOPMENT_CARD"
+      ],
+      "paid_before": [],
+      "predictions": {
+        "history": [
+          0.1901243170671616,
+          0.3070180551360309,
+          0.2304347787413287,
+          0.13969554324338015,
+          0.13272730581209866
+        ],
+        "prior": [
+          0.2544502617801047,
+          0.22198952879581152,
+          0.13298429319371727,
+          0.22408376963350785,
+          0.16649214659685863
+        ],
+        "terms": [
+          0.1848883603945612,
+          0.24649174352814932,
+          0.20893701006337617,
+          0.23882128465247188,
+          0.12086160136144145
+        ]
+      },
+      "prefix_known": true,
+      "receive": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "recipient": 1,
+      "trace_before": "469817692eb837df46eef50b00a04085bc36efb947e2cdef6504ece708b22b54",
+      "turn": 10
+    },
+    "original": {
+      "accepted": false,
+      "extra": true,
+      "first_observed_build": null,
+      "first_spend": null,
+      "first_spend_target": null,
+      "give": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "newly_legal": [],
+      "paid_before": [],
+      "predictions": {
+        "history": [
+          0.1888336330382524,
+          0.2945066898381533,
+          0.14301878859350547,
+          0.18915932656816628,
+          0.18448156196192247
+        ],
+        "prior": [
+          0.2544502617801047,
+          0.22198952879581152,
+          0.13298429319371727,
+          0.22408376963350785,
+          0.16649214659685863
+        ],
+        "terms": [
+          0.18457051317589468,
+          0.24135509406290936,
+          0.14168144617212358,
+          0.2914247131568414,
+          0.14096823343223108
+        ]
+      },
+      "prefix_known": true,
+      "receive": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "recipient": 3,
+      "trace_before": "469817692eb837df46eef50b00a04085bc36efb947e2cdef6504ece708b22b54",
+      "turn": 10
+    },
+    "conditioned_win": false,
+    "original_win": false
+  },
+  "offers": 2112,
+  "accepted": 1191,
+  "windows": 4381,
+  "proposal_latency_ms_p50_p95": [
+    1.250917,
+    19.812708
+  ]
+}
