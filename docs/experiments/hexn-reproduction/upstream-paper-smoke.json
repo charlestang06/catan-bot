@@ -1,0 +1,95 @@
+{
+  "pins": {
+    "HexN": "aee4336bed7b3e6ba108a3c3382bd97718eb6570",
+    "HexSet": "8b9979fd14e18cd1d71ab1116ac0b55802c29878"
+  },
+  "python": "3.13.2",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "machine": "arm64",
+  "device": "cpu",
+  "seed": 20261203,
+  "contract": {
+    "width": 64,
+    "rounds": 3,
+    "heads": "linear",
+    "discard": "mlp",
+    "norm": true,
+    "messages": "pooled",
+    "attention": false,
+    "others": true,
+    "global_seat": false,
+    "points": false,
+    "double_turn": "parts",
+    "contract": "9d"
+  },
+  "rules": {
+    "winning_points": 15,
+    "discard_limit": 9,
+    "friendly_robber": true,
+    "balanced_dice": true
+  },
+  "ppo": {
+    "iterations": 2,
+    "games_per_iteration": 8,
+    "minibatch": 256,
+    "micro_batch": 64,
+    "collect_workers": 1,
+    "lanes": 8,
+    "epochs": 4,
+    "learning_rate": 0.0006,
+    "lam": 0.9,
+    "lr_schedule": "constant",
+    "clip": 0.2,
+    "kl_break": 0.02,
+    "entropy": 0.01,
+    "value_coefficient": 0.5,
+    "max_offers": 0
+  },
+  "state_tensor_elements": 267008,
+  "board": "spiral",
+  "domestic_trades": 0,
+  "totals": {
+    "games": 16,
+    "turn_limit": 11,
+    "action_limit": 0,
+    "positions": 11732,
+    "wins_by_seat": [
+      2,
+      3
+    ]
+  },
+  "iterations": [
+    {
+      "games": 8,
+      "wins_by_seat": [
+        0,
+        2
+      ],
+      "turn_limit": 6,
+      "action_limit": 0,
+      "game_records_sha256": "e859129f0a49e95d343f8fc7eef0645183d550502e668130cbfe63c43cd86580",
+      "iteration": 0,
+      "positions": 5839,
+      "decisions": 5106,
+      "epochs_taken": 4,
+      "batch_fingerprint": "120e2e93374b9fc9"
+    },
+    {
+      "games": 8,
+      "wins_by_seat": [
+        2,
+        1
+      ],
+      "turn_limit": 5,
+      "action_limit": 0,
+      "game_records_sha256": "67c8547a8386acf4eb31510f0da827757ba73a4eaa2ed4548707672df0bfdb68",
+      "iteration": 1,
+      "positions": 5893,
+      "decisions": 5087,
+      "epochs_taken": 4,
+      "batch_fingerprint": "9221d833cbe110eb"
+    }
+  ],
+  "weights_sha256": "5690515c118b642972c84f358a6f31f923d01569e984f8a6f28e32729ff5a023"
+}

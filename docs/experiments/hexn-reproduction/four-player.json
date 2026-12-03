@@ -1,0 +1,7720 @@
+{
+  "method": "four-player paired terminal rollouts at both focal settlement placements",
+  "policy": "public-planner-v8",
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "corrected_topology": true,
+  "settings": {
+    "worlds": 2,
+    "candidates": 2,
+    "table": "heuristics",
+    "seed": 20261203
+  },
+  "domestic_offers": false,
+  "summary": {
+    "boards": 8,
+    "games_per_arm": 32,
+    "baseline_wins": 13,
+    "search_wins": 16,
+    "gained": 7,
+    "lost": 4,
+    "board_net_wins": [
+      {
+        "board": 426120000,
+        "delta": -1
+      },
+      {
+        "board": 426120001,
+        "delta": 0
+      },
+      {
+        "board": 426120002,
+        "delta": 1
+      },
+      {
+        "board": 426120003,
+        "delta": 0
+      },
+      {
+        "board": 426120004,
+        "delta": 1
+      },
+      {
+        "board": 426120005,
+        "delta": -2
+      },
+      {
+        "board": 426120006,
+        "delta": 3
+      },
+      {
+        "board": 426120007,
+        "delta": 1
+      }
+    ],
+    "paired_win_rate_difference": 0.09375,
+    "board_bootstrap_95_interval": [
+      -0.15625,
+      0.34375
+    ],
+    "terminal_search_rollouts": 256,
+    "changed_placements": 21
+  },
+  "assignments": [
+    {
+      "board": 426120000,
+      "seat": 0,
+      "evaluation_seed": 10871862682939024969,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            11
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            3
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            5
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 9,
+        "steps": 411,
+        "trace_sha256": "d444986d97292ac49ac4778c3e57103a87bfd81c261ea9800e7d2504770d0390"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            11
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            3
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            5
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 9,
+        "steps": 411,
+        "trace_sha256": "d444986d97292ac49ac4778c3e57103a87bfd81c261ea9800e7d2504770d0390"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            11,
+            18
+          ],
+          "focal_wins": [
+            2,
+            1
+          ],
+          "selected_site": 11,
+          "worlds": [
+            {
+              "world_seed": 1820960200234215486,
+              "winners": [
+                0,
+                0
+              ]
+            },
+            {
+              "world_seed": 13978401033679951567,
+              "winners": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            5,
+            29
+          ],
+          "focal_wins": [
+            2,
+            0
+          ],
+          "selected_site": 5,
+          "worlds": [
+            {
+              "world_seed": 7922934315170385118,
+              "winners": [
+                0,
+                3
+              ]
+            },
+            {
+              "world_seed": 1390773397754299180,
+              "winners": [
+                0,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120000,
+      "seat": 1,
+      "evaluation_seed": 5971410201859533692,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            52
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            2
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            5
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 5,
+        "steps": 251,
+        "trace_sha256": "bae28aed25232dc04577cf477da2468d368f304d4ddde0de2d7e37eb67b15eb8"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            52
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            2
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            5
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 5,
+        "steps": 251,
+        "trace_sha256": "bae28aed25232dc04577cf477da2468d368f304d4ddde0de2d7e37eb67b15eb8"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            18,
+            21
+          ],
+          "focal_wins": [
+            2,
+            0
+          ],
+          "selected_site": 18,
+          "worlds": [
+            {
+              "world_seed": 10979540234469160471,
+              "winners": [
+                1,
+                0
+              ]
+            },
+            {
+              "world_seed": 12309047121217268561,
+              "winners": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            2,
+            5
+          ],
+          "focal_wins": [
+            2,
+            0
+          ],
+          "selected_site": 2,
+          "worlds": [
+            {
+              "world_seed": 1130434948685688814,
+              "winners": [
+                1,
+                3
+              ]
+            },
+            {
+              "world_seed": 6179455277295409577,
+              "winners": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120000,
+      "seat": 2,
+      "evaluation_seed": 1238540746453098842,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            9
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            5
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            7
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            42
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 10,
+        "steps": 211,
+        "trace_sha256": "690c8b4dcf3a67bdda4279a225de78bdfe955aa9a8e89b438511c16e30c3c47a"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            33
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            5
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            2
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            1
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 9,
+        "steps": 388,
+        "trace_sha256": "749a99484be068923040e417d713cc0874b3cb4f2445e4da3f864c60eb78ad97"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            9,
+            8
+          ],
+          "focal_wins": [
+            1,
+            2
+          ],
+          "selected_site": 8,
+          "worlds": [
+            {
+              "world_seed": 16853576215765959236,
+              "winners": [
+                1,
+                2
+              ]
+            },
+            {
+              "world_seed": 63467913988241429,
+              "winners": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            5,
+            10
+          ],
+          "focal_wins": [
+            1,
+            0
+          ],
+          "selected_site": 5,
+          "worlds": [
+            {
+              "world_seed": 4494906034632337288,
+              "winners": [
+                0,
+                1
+              ]
+            },
+            {
+              "world_seed": 821212974984636595,
+              "winners": [
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120000,
+      "seat": 3,
+      "evaluation_seed": 16153263821106634018,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            2
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            19
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 10,
+        "steps": 255,
+        "trace_sha256": "7b817510f7fbc3cebbad043afdd0dbc36f7d4b02376031313b8da76776bbb728"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            2
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            19
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 10,
+        "steps": 255,
+        "trace_sha256": "7b817510f7fbc3cebbad043afdd0dbc36f7d4b02376031313b8da76776bbb728"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            10,
+            21
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 10,
+          "worlds": [
+            {
+              "world_seed": 10531770169923646454,
+              "winners": [
+                2,
+                1
+              ]
+            },
+            {
+              "world_seed": 5429611496313766137,
+              "winners": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            19,
+            21
+          ],
+          "focal_wins": [
+            1,
+            0
+          ],
+          "selected_site": 19,
+          "worlds": [
+            {
+              "world_seed": 10702235009179079248,
+              "winners": [
+                3,
+                1
+              ]
+            },
+            {
+              "world_seed": 9789031644348851955,
+              "winners": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120001,
+      "seat": 0,
+      "evaluation_seed": 14031362718743742900,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            21
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 6,
+        "steps": 385,
+        "trace_sha256": "5a0eb60de53b43c7bd6d847a2ca1788f317e6b3e476bfc66806735fd7d163902"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            21
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 6,
+        "steps": 385,
+        "trace_sha256": "5a0eb60de53b43c7bd6d847a2ca1788f317e6b3e476bfc66806735fd7d163902"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            4,
+            15
+          ],
+          "focal_wins": [
+            1,
+            0
+          ],
+          "selected_site": 4,
+          "worlds": [
+            {
+              "world_seed": 14229167141206824658,
+              "winners": [
+                0,
+                1
+              ]
+            },
+            {
+              "world_seed": 10198939337532219971,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            17,
+            40
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 17,
+          "worlds": [
+            {
+              "world_seed": 7556064598659158763,
+              "winners": [
+                1,
+                3
+              ]
+            },
+            {
+              "world_seed": 5751117796540555712,
+              "winners": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120001,
+      "seat": 1,
+      "evaluation_seed": 15903452953117935777,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            16
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 279,
+        "trace_sha256": "cbb038eb1992a9eb3cdd3d72655822d11e801216daa023d953543a2eedfe3b8f"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            2
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            16
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 310,
+        "trace_sha256": "7abb4f102b92042f5cc77e392eff70b4fc385c46d741f3435f456df4b591d4ff"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            4,
+            15
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 15,
+          "worlds": [
+            {
+              "world_seed": 12873976236407671550,
+              "winners": [
+                3,
+                0
+              ]
+            },
+            {
+              "world_seed": 7443557384370030373,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            5,
+            18
+          ],
+          "focal_wins": [
+            1,
+            1
+          ],
+          "selected_site": 5,
+          "worlds": [
+            {
+              "world_seed": 3766914209810471996,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 14290033810744189521,
+              "winners": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120001,
+      "seat": 2,
+      "evaluation_seed": 9055987554924349084,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            13
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 10,
+        "steps": 254,
+        "trace_sha256": "093c6c0ab027c03e821f4010a2b257cd0425463360ae1a032ac0204eb99d40a6"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            21
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 10,
+        "steps": 277,
+        "trace_sha256": "fa0df4b0283eb7d3e0b1e40e3ea7644d27a9ddf4ff4664f63661934779a79302"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            10,
+            16
+          ],
+          "focal_wins": [
+            1,
+            1
+          ],
+          "selected_site": 10,
+          "worlds": [
+            {
+              "world_seed": 4221413790525588274,
+              "winners": [
+                2,
+                2
+              ]
+            },
+            {
+              "world_seed": 6358493986158123948,
+              "winners": [
+                0,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            14,
+            16
+          ],
+          "focal_wins": [
+            0,
+            2
+          ],
+          "selected_site": 16,
+          "worlds": [
+            {
+              "world_seed": 4118767611170856500,
+              "winners": [
+                1,
+                2
+              ]
+            },
+            {
+              "world_seed": 16793119166313644306,
+              "winners": [
+                0,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120001,
+      "seat": 3,
+      "evaluation_seed": 18347809115225316110,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            13
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 10,
+        "steps": 276,
+        "trace_sha256": "eed3966286e21fb503123e434a1ac7b90396c5832f824b53937d6bdb89e01881"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            13
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 10,
+        "steps": 276,
+        "trace_sha256": "eed3966286e21fb503123e434a1ac7b90396c5832f824b53937d6bdb89e01881"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            10,
+            16
+          ],
+          "focal_wins": [
+            2,
+            1
+          ],
+          "selected_site": 10,
+          "worlds": [
+            {
+              "world_seed": 3175466231524993895,
+              "winners": [
+                3,
+                3
+              ]
+            },
+            {
+              "world_seed": 13586051508685202128,
+              "winners": [
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            14,
+            16
+          ],
+          "focal_wins": [
+            2,
+            1
+          ],
+          "selected_site": 14,
+          "worlds": [
+            {
+              "world_seed": 17464412009617785101,
+              "winners": [
+                3,
+                2
+              ]
+            },
+            {
+              "world_seed": 6005585434508749086,
+              "winners": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120002,
+      "seat": 0,
+      "evaluation_seed": 7021669821259889291,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            33
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            28
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 4,
+        "steps": 344,
+        "trace_sha256": "007d2595d9d15f9b1e23fe342627326172c9833834ad3b8fd3f48a8c18c63038"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            33
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            16
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 10,
+        "steps": 477,
+        "trace_sha256": "08f5291cd7a289403d3dea525ae587cfbef393ad6901c35bd91d21486128bf51"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            8,
+            4
+          ],
+          "focal_wins": [
+            1,
+            1
+          ],
+          "selected_site": 8,
+          "worlds": [
+            {
+              "world_seed": 2734580513914736211,
+              "winners": [
+                0,
+                0
+              ]
+            },
+            {
+              "world_seed": 16858967278533941095,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            6,
+            14
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 14,
+          "worlds": [
+            {
+              "world_seed": 44494900298149063,
+              "winners": [
+                3,
+                0
+              ]
+            },
+            {
+              "world_seed": 15825679895523823307,
+              "winners": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120002,
+      "seat": 1,
+      "evaluation_seed": 3115828918471801802,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            16
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 7,
+        "steps": 218,
+        "trace_sha256": "4de51184b1d5877f85eec6c6239a8b61113ab55663d2fbd18271c2fe57f1502b"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            56
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            28
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            0
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 7,
+        "steps": 209,
+        "trace_sha256": "bfd2c456d37264c0330900993137ee7a38feacf1e0cc89e9fbe37d0f4efed89a"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            4,
+            21
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 21,
+          "worlds": [
+            {
+              "world_seed": 13604837339183492252,
+              "winners": [
+                3,
+                3
+              ]
+            },
+            {
+              "world_seed": 8520366172889805598,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            6,
+            1
+          ],
+          "focal_wins": [
+            1,
+            1
+          ],
+          "selected_site": 6,
+          "worlds": [
+            {
+              "world_seed": 9281128365237636384,
+              "winners": [
+                1,
+                0
+              ]
+            },
+            {
+              "world_seed": 3278162762561620377,
+              "winners": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120002,
+      "seat": 2,
+      "evaluation_seed": 13764987480343320387,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            24
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            16
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 8,
+        "steps": 347,
+        "trace_sha256": "87db305f3c689858255c1285455c252e8bc3d1219bc7a4edcc9f9c40e172820d"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            0
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 6,
+        "steps": 233,
+        "trace_sha256": "8ce4c9a060885b6e4292e2c48ba82d85312ac9cd6770a6b3c06fb148fdb0ec65"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            4,
+            18
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 18,
+          "worlds": [
+            {
+              "world_seed": 15114064316683758388,
+              "winners": [
+                1,
+                3
+              ]
+            },
+            {
+              "world_seed": 75938321564743544,
+              "winners": [
+                1,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            12,
+            22
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 12,
+          "worlds": [
+            {
+              "world_seed": 1005685240313818403,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 11774509208265338902,
+              "winners": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120002,
+      "seat": 3,
+      "evaluation_seed": 3418571178247658753,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            10
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            64
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            16
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 4,
+        "steps": 208,
+        "trace_sha256": "052beccd0c094a1e85136185afc8ede278924bc03baeffdcca808d43d3b6d953"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            4
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            10
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            64
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            16
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 4,
+        "steps": 208,
+        "trace_sha256": "052beccd0c094a1e85136185afc8ede278924bc03baeffdcca808d43d3b6d953"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            1,
+            22
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 1,
+          "worlds": [
+            {
+              "world_seed": 568007802591603141,
+              "winners": [
+                0,
+                1
+              ]
+            },
+            {
+              "world_seed": 16957049678999067273,
+              "winners": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            18,
+            22
+          ],
+          "focal_wins": [
+            1,
+            0
+          ],
+          "selected_site": 18,
+          "worlds": [
+            {
+              "world_seed": 5100851058194057073,
+              "winners": [
+                1,
+                2
+              ]
+            },
+            {
+              "world_seed": 8920414705608204311,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120003,
+      "seat": 0,
+      "evaluation_seed": 13707904967489098871,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            60
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            57
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            24
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            71
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 7,
+        "steps": 430,
+        "trace_sha256": "b4d133818c8de281f313e2d96aad6b97d2636fed7c26f84f7fe677567a478991"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            60
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            57
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            24
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            71
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 7,
+        "steps": 430,
+        "trace_sha256": "b4d133818c8de281f313e2d96aad6b97d2636fed7c26f84f7fe677567a478991"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            19,
+            21
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 19,
+          "worlds": [
+            {
+              "world_seed": 18118547153875360845,
+              "winners": [
+                2,
+                2
+              ]
+            },
+            {
+              "world_seed": 11177871979429222687,
+              "winners": [
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            24,
+            43
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 24,
+          "worlds": [
+            {
+              "world_seed": 2371805383759021475,
+              "winners": [
+                2,
+                2
+              ]
+            },
+            {
+              "world_seed": 16065140447150072230,
+              "winners": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120003,
+      "seat": 1,
+      "evaluation_seed": 4896144787777746006,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            60
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            57
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            43
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            56
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 362,
+        "trace_sha256": "219235313ef55334b9d786653303b01802823918d604ea0940cbd2343295cf70"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            60
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            57
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            43
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            56
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 362,
+        "trace_sha256": "219235313ef55334b9d786653303b01802823918d604ea0940cbd2343295cf70"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            19,
+            21
+          ],
+          "focal_wins": [
+            2,
+            1
+          ],
+          "selected_site": 19,
+          "worlds": [
+            {
+              "world_seed": 3094667396004208138,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 7450070218165367624,
+              "winners": [
+                1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            40,
+            43
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 40,
+          "worlds": [
+            {
+              "world_seed": 7050539436770093449,
+              "winners": [
+                2,
+                2
+              ]
+            },
+            {
+              "world_seed": 13487879519397475372,
+              "winners": [
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120003,
+      "seat": 2,
+      "evaluation_seed": 15613135066928902721,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            17
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 7,
+        "steps": 283,
+        "trace_sha256": "bd3b52d8e9c040046632fb565d64286133980254ff06d2c41d4cf33ee7a1d538"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            17
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 7,
+        "steps": 283,
+        "trace_sha256": "bd3b52d8e9c040046632fb565d64286133980254ff06d2c41d4cf33ee7a1d538"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            1,
+            12
+          ],
+          "focal_wins": [
+            2,
+            1
+          ],
+          "selected_site": 1,
+          "worlds": [
+            {
+              "world_seed": 10387325766285395454,
+              "winners": [
+                2,
+                1
+              ]
+            },
+            {
+              "world_seed": 2648704566375994545,
+              "winners": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            22,
+            20
+          ],
+          "focal_wins": [
+            2,
+            1
+          ],
+          "selected_site": 22,
+          "worlds": [
+            {
+              "world_seed": 10776760138537817244,
+              "winners": [
+                2,
+                2
+              ]
+            },
+            {
+              "world_seed": 6515516252019109691,
+              "winners": [
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120003,
+      "seat": 3,
+      "evaluation_seed": 16163960770749542666,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            13
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            52
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            17
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 9,
+        "steps": 518,
+        "trace_sha256": "e2d2ea8db7f9eba939067dd5d471cb98b4cf83bdf3fe0278f4408c81f8e1d320"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            52
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            14
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            17
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 7,
+        "steps": 396,
+        "trace_sha256": "98206fab65e560c97a782263536d1f5f82f3e19cb69b060168eee4e07bd70ea9"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            12,
+            22
+          ],
+          "focal_wins": [
+            0,
+            2
+          ],
+          "selected_site": 22,
+          "worlds": [
+            {
+              "world_seed": 17220071815170966078,
+              "winners": [
+                1,
+                3
+              ]
+            },
+            {
+              "world_seed": 11358976836718273657,
+              "winners": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            40,
+            12
+          ],
+          "focal_wins": [
+            2,
+            0
+          ],
+          "selected_site": 40,
+          "worlds": [
+            {
+              "world_seed": 5559330800944718405,
+              "winners": [
+                3,
+                1
+              ]
+            },
+            {
+              "world_seed": 2853741122010847241,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120004,
+      "seat": 0,
+      "evaluation_seed": 3304300473892578978,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            24
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            23
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            27
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 3,
+        "steps": 212,
+        "trace_sha256": "e14fadbff98e445bba2de8a9d9afe337b533a85b6efd4028abc67de92f508a7c"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            24
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            12
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            13
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 10,
+        "steps": 417,
+        "trace_sha256": "7507057344aaa493858a0b258b105d34b6aa234b641487b1df51c60f820fcbb1"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            15,
+            18
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 18,
+          "worlds": [
+            {
+              "world_seed": 3222381869037715843,
+              "winners": [
+                1,
+                3
+              ]
+            },
+            {
+              "world_seed": 2322158896319333220,
+              "winners": [
+                3,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            10,
+            12
+          ],
+          "focal_wins": [
+            1,
+            2
+          ],
+          "selected_site": 12,
+          "worlds": [
+            {
+              "world_seed": 14558243397812770107,
+              "winners": [
+                1,
+                0
+              ]
+            },
+            {
+              "world_seed": 17500533215784998779,
+              "winners": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120004,
+      "seat": 1,
+      "evaluation_seed": 11390538436166526391,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            1
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 9,
+        "steps": 396,
+        "trace_sha256": "30879925624ba5216cdea8af757d7f0c1d9ed053b0181eca744ef43dea20c056"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            52
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            24
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            12
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 230,
+        "trace_sha256": "977b23e4b493bf983d586bbba625482a70244d922bda6167e2a53c5503a72729"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            5,
+            18
+          ],
+          "focal_wins": [
+            1,
+            2
+          ],
+          "selected_site": 18,
+          "worlds": [
+            {
+              "world_seed": 1772144906238016241,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 3431629944522960552,
+              "winners": [
+                2,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            1,
+            10
+          ],
+          "focal_wins": [
+            2,
+            2
+          ],
+          "selected_site": 1,
+          "worlds": [
+            {
+              "world_seed": 15174866254642362913,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 4155065641669960319,
+              "winners": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120004,
+      "seat": 2,
+      "evaluation_seed": 7709167222279190854,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            5
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            1
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 10,
+        "steps": 332,
+        "trace_sha256": "ff84467d210854f11df474d74a0eb9ffa5efc555bae705699c768ed7621d3fcf"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            5
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            1
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 10,
+        "steps": 332,
+        "trace_sha256": "ff84467d210854f11df474d74a0eb9ffa5efc555bae705699c768ed7621d3fcf"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            5,
+            20
+          ],
+          "focal_wins": [
+            2,
+            2
+          ],
+          "selected_site": 5,
+          "worlds": [
+            {
+              "world_seed": 7630974473587949773,
+              "winners": [
+                2,
+                2
+              ]
+            },
+            {
+              "world_seed": 9278357611625757554,
+              "winners": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            10,
+            21
+          ],
+          "focal_wins": [
+            2,
+            0
+          ],
+          "selected_site": 10,
+          "worlds": [
+            {
+              "world_seed": 7261932400258806152,
+              "winners": [
+                2,
+                0
+              ]
+            },
+            {
+              "world_seed": 1033109904596837902,
+              "winners": [
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120004,
+      "seat": 3,
+      "evaluation_seed": 7139631228104543575,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            24
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            1
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 10,
+        "steps": 296,
+        "trace_sha256": "c52f2f034a42f272e3405cf453db49c9b242296c9dd55239ee50d349551d9731"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            24
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            12
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 7,
+        "steps": 373,
+        "trace_sha256": "fe24140ca436bf375a838a117785d3315dcbf09108b6dc0561ea45813c949c03"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            5,
+            8
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 5,
+          "worlds": [
+            {
+              "world_seed": 2411308675508502162,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 16911820783354192248,
+              "winners": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            10,
+            8
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 8,
+          "worlds": [
+            {
+              "world_seed": 7918616461027200668,
+              "winners": [
+                0,
+                1
+              ]
+            },
+            {
+              "world_seed": 9744203849099810757,
+              "winners": [
+                0,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120005,
+      "seat": 0,
+      "evaluation_seed": 2548029319711882785,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            29
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            37
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 10,
+        "steps": 429,
+        "trace_sha256": "b7c59ef334c18d74faeffbdbd3a3ae1c7e665a684566319eafb1312d32dc3f47"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            37
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 8,
+        "steps": 457,
+        "trace_sha256": "efdf3c4e366b46a7e96cb03cfbcf8d9ce69ef3dab17728903714e3c9afd1a573"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            15,
+            8
+          ],
+          "focal_wins": [
+            1,
+            1
+          ],
+          "selected_site": 15,
+          "worlds": [
+            {
+              "world_seed": 6976396513283214237,
+              "winners": [
+                1,
+                0
+              ]
+            },
+            {
+              "world_seed": 17556118374375614899,
+              "winners": [
+                0,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            29,
+            10
+          ],
+          "focal_wins": [
+            1,
+            2
+          ],
+          "selected_site": 10,
+          "worlds": [
+            {
+              "world_seed": 16781711783645206504,
+              "winners": [
+                3,
+                0
+              ]
+            },
+            {
+              "world_seed": 4486216608029794149,
+              "winners": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120005,
+      "seat": 1,
+      "evaluation_seed": 16450433849331186489,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            29
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            37
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 322,
+        "trace_sha256": "56da771efb749a66a3929905e329d1b4f7141a074ba3806c95eb98103a7bc146"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            29
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            37
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            14
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 322,
+        "trace_sha256": "56da771efb749a66a3929905e329d1b4f7141a074ba3806c95eb98103a7bc146"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            21,
+            8
+          ],
+          "focal_wins": [
+            2,
+            2
+          ],
+          "selected_site": 21,
+          "worlds": [
+            {
+              "world_seed": 18238235232414146603,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 2577921932793251660,
+              "winners": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            29,
+            10
+          ],
+          "focal_wins": [
+            2,
+            0
+          ],
+          "selected_site": 29,
+          "worlds": [
+            {
+              "world_seed": 7926727822320524008,
+              "winners": [
+                1,
+                3
+              ]
+            },
+            {
+              "world_seed": 14590597077641613225,
+              "winners": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120005,
+      "seat": 2,
+      "evaluation_seed": 3476297378818948364,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            3
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            12
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 8,
+        "steps": 452,
+        "trace_sha256": "f319f1a0185fb9cac4453d16c4af183ba1e575d960d305f5faaa97269c8bc20e"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            33
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            12
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 9,
+        "steps": 422,
+        "trace_sha256": "98ab54ca0e0af759871a65efa14c343adb41bbb3f7d96c0dee676c91e63f33cd"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            22,
+            8
+          ],
+          "focal_wins": [
+            0,
+            2
+          ],
+          "selected_site": 8,
+          "worlds": [
+            {
+              "world_seed": 17407435965444769870,
+              "winners": [
+                1,
+                2
+              ]
+            },
+            {
+              "world_seed": 18276641530201151675,
+              "winners": [
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            5,
+            10
+          ],
+          "focal_wins": [
+            2,
+            0
+          ],
+          "selected_site": 5,
+          "worlds": [
+            {
+              "world_seed": 10898456945732485797,
+              "winners": [
+                2,
+                3
+              ]
+            },
+            {
+              "world_seed": 168072546176568179,
+              "winners": [
+                2,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120005,
+      "seat": 3,
+      "evaluation_seed": 12244891330272182552,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            2
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            19
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            6
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            12
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 10,
+        "steps": 357,
+        "trace_sha256": "ecbdba38e25396b1a99b279022d1bc6c14b5d4c1024937b162e3841ab5f6729c"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            18
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            23
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            24
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            4
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 5,
+        "steps": 533,
+        "trace_sha256": "591ac4c5d2a6f93039b681142172f28148eb6dba9cd1bfb5fc5af52ed0c25533"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            22,
+            23
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 23,
+          "worlds": [
+            {
+              "world_seed": 5466540680091522764,
+              "winners": [
+                0,
+                2
+              ]
+            },
+            {
+              "world_seed": 11622897972941552159,
+              "winners": [
+                0,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            2,
+            10
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 10,
+          "worlds": [
+            {
+              "world_seed": 12362215227208887873,
+              "winners": [
+                2,
+                3
+              ]
+            },
+            {
+              "world_seed": 13955484714348206549,
+              "winners": [
+                2,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120006,
+      "seat": 0,
+      "evaluation_seed": 3348484000900839979,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            57
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 10,
+        "steps": 234,
+        "trace_sha256": "162f0e9bbfccf82f8c3deb606d8763d2f2aecc2ea73963b1027565ac6aa13720"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            40
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            57
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 10,
+        "steps": 234,
+        "trace_sha256": "162f0e9bbfccf82f8c3deb606d8763d2f2aecc2ea73963b1027565ac6aa13720"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            20,
+            15
+          ],
+          "focal_wins": [
+            1,
+            1
+          ],
+          "selected_site": 20,
+          "worlds": [
+            {
+              "world_seed": 11873624205645815497,
+              "winners": [
+                0,
+                0
+              ]
+            },
+            {
+              "world_seed": 18391169506767402016,
+              "winners": [
+                2,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            40,
+            13
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 40,
+          "worlds": [
+            {
+              "world_seed": 10567462828532446907,
+              "winners": [
+                2,
+                2
+              ]
+            },
+            {
+              "world_seed": 17520024224336874273,
+              "winners": [
+                3,
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120006,
+      "seat": 1,
+      "evaluation_seed": 9807806161873037592,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            56
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            39
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            51
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            22
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 6,
+        "steps": 351,
+        "trace_sha256": "5333f869acc558083cabd1635e657e2d2a8ba41313a9ec3fed1fe3d54ddab3f5"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            56
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            4
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 492,
+        "trace_sha256": "5a04c28a7f5d61395595590ad0d1e7b56e6a8bf3d292403d2d247299cfbb8c81"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            21,
+            15
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 21,
+          "worlds": [
+            {
+              "world_seed": 15369045321924712069,
+              "winners": [
+                0,
+                2
+              ]
+            },
+            {
+              "world_seed": 12401452132592446056,
+              "winners": [
+                3,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            39,
+            18
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 18,
+          "worlds": [
+            {
+              "world_seed": 15999946925890557290,
+              "winners": [
+                0,
+                2
+              ]
+            },
+            {
+              "world_seed": 875395946180054176,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120006,
+      "seat": 2,
+      "evaluation_seed": 7751330267612705505,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            56
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            39
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            51
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            22
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 8,
+        "steps": 330,
+        "trace_sha256": "8c85f7b629d6d530eba576fd219049cc49c50cf145e2e7df2a77cfc2411308d8"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            46
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            65
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 10,
+        "steps": 236,
+        "trace_sha256": "8ece0950e4dc86db0173ce46e39fcfcaed8da9747f1ba08226f48197b04d7edf"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            21,
+            16
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 16,
+          "worlds": [
+            {
+              "world_seed": 17387448389101902406,
+              "winners": [
+                3,
+                3
+              ]
+            },
+            {
+              "world_seed": 7032934369783938713,
+              "winners": [
+                0,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            1,
+            3
+          ],
+          "focal_wins": [
+            1,
+            0
+          ],
+          "selected_site": 1,
+          "worlds": [
+            {
+              "world_seed": 3897088506914530533,
+              "winners": [
+                2,
+                1
+              ]
+            },
+            {
+              "world_seed": 15859357245277407975,
+              "winners": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120006,
+      "seat": 3,
+      "evaluation_seed": 2196849760879587381,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            39
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            51
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            22
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 3,
+        "steps": 227,
+        "trace_sha256": "5e0a6c9d349b4a1f7427532afab6670256d42773dec14d23509c755d51be8734"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            20
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            15
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            20
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            22
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            29
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            37
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            1
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            3
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            46
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            65
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 10,
+        "steps": 264,
+        "trace_sha256": "ad5e10a48e689af6e54c00be3c433ec97de73f8f8c2a0a522766e1274befabbb"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            21,
+            16
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 16,
+          "worlds": [
+            {
+              "world_seed": 6915111771494253192,
+              "winners": [
+                0,
+                0
+              ]
+            },
+            {
+              "world_seed": 13855115818176100785,
+              "winners": [
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            29,
+            10
+          ],
+          "focal_wins": [
+            1,
+            1
+          ],
+          "selected_site": 29,
+          "worlds": [
+            {
+              "world_seed": 13285617327188003004,
+              "winners": [
+                0,
+                3
+              ]
+            },
+            {
+              "world_seed": 3067096785928041538,
+              "winners": [
+                3,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120007,
+      "seat": 0,
+      "evaluation_seed": 507664128336672874,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            52
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            28
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 11,
+        "steps": 244,
+        "trace_sha256": "03b74879b166241725be04349d4d4df63186aa2d7311a6126a0fb78a3eedacac"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            18
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            52
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            21
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            26
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            5
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            4
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            28
+          ]
+        ],
+        "winner": 0,
+        "focal_vp": 11,
+        "steps": 244,
+        "trace_sha256": "03b74879b166241725be04349d4d4df63186aa2d7311a6126a0fb78a3eedacac"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            18,
+            16
+          ],
+          "focal_wins": [
+            2,
+            2
+          ],
+          "selected_site": 18,
+          "worlds": [
+            {
+              "world_seed": 18106750296914537891,
+              "winners": [
+                0,
+                0
+              ]
+            },
+            {
+              "world_seed": 6766801127840028114,
+              "winners": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            6,
+            15
+          ],
+          "focal_wins": [
+            2,
+            1
+          ],
+          "selected_site": 6,
+          "worlds": [
+            {
+              "world_seed": 9546040474276570236,
+              "winners": [
+                0,
+                3
+              ]
+            },
+            {
+              "world_seed": 4140831391581707674,
+              "winners": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120007,
+      "seat": 1,
+      "evaluation_seed": 505053184144683697,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            33
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            40
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 8,
+        "steps": 302,
+        "trace_sha256": "04e5c374d6e57ab4bc6cb1e06eb19b9ba3232dc8268cd980e8e048ef8c1e411b"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            60
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            6
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            41
+          ]
+        ],
+        "winner": 1,
+        "focal_vp": 10,
+        "steps": 336,
+        "trace_sha256": "9cd31eb6f7c8dfd8cc4a05ce38bb7dcc2808b0f965bf340d50d301f4e18bdfc4"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            8,
+            19
+          ],
+          "focal_wins": [
+            1,
+            2
+          ],
+          "selected_site": 19,
+          "worlds": [
+            {
+              "world_seed": 14316745481699065217,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 6520960266858404522,
+              "winners": [
+                3,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            6,
+            32
+          ],
+          "focal_wins": [
+            2,
+            2
+          ],
+          "selected_site": 6,
+          "worlds": [
+            {
+              "world_seed": 861721756270629832,
+              "winners": [
+                1,
+                1
+              ]
+            },
+            {
+              "world_seed": 18325709465488237612,
+              "winners": [
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120007,
+      "seat": 2,
+      "evaluation_seed": 14355359046071817126,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            33
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            40
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 6,
+        "steps": 393,
+        "trace_sha256": "b2df46e4d6ca8984f68f622611c498a43f3dbbfc7694714e8ef7bbeb7928004c"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            33
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            12
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            43
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            58
+          ]
+        ],
+        "winner": 3,
+        "focal_vp": 7,
+        "steps": 351,
+        "trace_sha256": "e86aa68cada8c0f826cf1bbdb1383a28cc3f71927d4ab35d1e77ae03e06befc3"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            8,
+            10
+          ],
+          "focal_wins": [
+            0,
+            0
+          ],
+          "selected_site": 8,
+          "worlds": [
+            {
+              "world_seed": 1180811026463524904,
+              "winners": [
+                3,
+                1
+              ]
+            },
+            {
+              "world_seed": 16815566518771213238,
+              "winners": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            13,
+            22
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 22,
+          "worlds": [
+            {
+              "world_seed": 13224448003680876060,
+              "winners": [
+                1,
+                2
+              ]
+            },
+            {
+              "world_seed": 12254467144890492011,
+              "winners": [
+                3,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "board": 426120007,
+      "seat": 3,
+      "evaluation_seed": 10372602849453347779,
+      "baseline": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            13
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            27
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            40
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 7,
+        "steps": 344,
+        "trace_sha256": "c2ce62a8bd890939a6bc5b63724ef623eb2f27290db87b5815f468019bb3321c"
+      },
+      "search": {
+        "setup": [
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            16
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            25
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            19
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            8
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            7
+          ],
+          [
+            3,
+            "BUILD_SETTLEMENT",
+            22
+          ],
+          [
+            3,
+            "BUILD_ROAD",
+            29
+          ],
+          [
+            2,
+            "BUILD_SETTLEMENT",
+            17
+          ],
+          [
+            2,
+            "BUILD_ROAD",
+            21
+          ],
+          [
+            1,
+            "BUILD_SETTLEMENT",
+            32
+          ],
+          [
+            1,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            0,
+            "BUILD_SETTLEMENT",
+            43
+          ],
+          [
+            0,
+            "BUILD_ROAD",
+            58
+          ]
+        ],
+        "winner": 2,
+        "focal_vp": 7,
+        "steps": 310,
+        "trace_sha256": "783a8318faafdc67807523aea1da89ddf1db5a122fc4ad9b30075a209b735ae4"
+      },
+      "decisions": [
+        {
+          "stage": 1,
+          "candidate_sites": [
+            8,
+            22
+          ],
+          "focal_wins": [
+            1,
+            0
+          ],
+          "selected_site": 8,
+          "worlds": [
+            {
+              "world_seed": 2154354224894357088,
+              "winners": [
+                3,
+                1
+              ]
+            },
+            {
+              "world_seed": 18133079072376822024,
+              "winners": [
+                1,
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "stage": 2,
+          "candidate_sites": [
+            13,
+            22
+          ],
+          "focal_wins": [
+            0,
+            1
+          ],
+          "selected_site": 22,
+          "worlds": [
+            {
+              "world_seed": 13950486289008385669,
+              "winners": [
+                1,
+                2
+              ]
+            },
+            {
+              "world_seed": 15206446820500000521,
+              "winners": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

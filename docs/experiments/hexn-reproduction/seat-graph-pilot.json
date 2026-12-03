@@ -1,0 +1,311 @@
+{
+  "architecture": "SeatGraphPolicy",
+  "continuation": "All setup roads and all subsequent moves by public-planner-v8 in every seat; domestic offers disabled.",
+  "controlled_decisions": "two initial settlement placements",
+  "forecast_baselines": {
+    "heldout_binary_labels": 160,
+    "resource_brier_current_hand_persistence": 0.5625,
+    "resource_brier_train_frequency": 0.26555989583333334,
+    "train_branch_resource_frequencies": [
+      0.46875,
+      0.5104166666666666,
+      0.5208333333333334,
+      0.6145833333333334,
+      0.375
+    ]
+  },
+  "heldout_focal_wins": {
+    "ssl_off": 0,
+    "ssl_on": 0,
+    "stock": 1
+  },
+  "heldout_games": [
+    {
+      "board": 426132010,
+      "focal": 0,
+      "ssl_off_sites": [
+        23,
+        12
+      ],
+      "ssl_off_winner": 3,
+      "ssl_on_sites": [
+        49,
+        20
+      ],
+      "ssl_on_winner": 2,
+      "stock_winner": 1
+    },
+    {
+      "board": 426132010,
+      "focal": 1,
+      "ssl_off_sites": [
+        23,
+        1
+      ],
+      "ssl_off_winner": 0,
+      "ssl_on_sites": [
+        49,
+        20
+      ],
+      "ssl_on_winner": 0,
+      "stock_winner": 0
+    },
+    {
+      "board": 426132010,
+      "focal": 2,
+      "ssl_off_sites": [
+        23,
+        1
+      ],
+      "ssl_off_winner": 0,
+      "ssl_on_sites": [
+        49,
+        20
+      ],
+      "ssl_on_winner": 1,
+      "stock_winner": 1
+    },
+    {
+      "board": 426132010,
+      "focal": 3,
+      "ssl_off_sites": [
+        23,
+        1
+      ],
+      "ssl_off_winner": 2,
+      "ssl_on_sites": [
+        49,
+        20
+      ],
+      "ssl_on_winner": 2,
+      "stock_winner": 2
+    },
+    {
+      "board": 426132011,
+      "focal": 0,
+      "ssl_off_sites": [
+        14,
+        1
+      ],
+      "ssl_off_winner": 1,
+      "ssl_on_sites": [
+        49,
+        1
+      ],
+      "ssl_on_winner": 1,
+      "stock_winner": 0
+    },
+    {
+      "board": 426132011,
+      "focal": 1,
+      "ssl_off_sites": [
+        14,
+        1
+      ],
+      "ssl_off_winner": 3,
+      "ssl_on_sites": [
+        49,
+        1
+      ],
+      "ssl_on_winner": 3,
+      "stock_winner": 3
+    },
+    {
+      "board": 426132011,
+      "focal": 2,
+      "ssl_off_sites": [
+        14,
+        1
+      ],
+      "ssl_off_winner": 0,
+      "ssl_on_sites": [
+        48,
+        1
+      ],
+      "ssl_on_winner": 0,
+      "stock_winner": 0
+    },
+    {
+      "board": 426132011,
+      "focal": 3,
+      "ssl_off_sites": [
+        14,
+        17
+      ],
+      "ssl_off_winner": 2,
+      "ssl_on_sites": [
+        48,
+        1
+      ],
+      "ssl_on_winner": 0,
+      "stock_winner": 0
+    }
+  ],
+  "heldout_games_per_arm": 8,
+  "heldout_predictions": {
+    "ssl_off": {
+      "chosen_action_winner_log_loss": 1.4036636352539062,
+      "correct_directions": 19,
+      "features_whose_presence_changed_across_candidates": 32,
+      "mean_prob_gap_in_observed_direction": 0.0012836093083024025,
+      "paired_roots": 16,
+      "possible_candidate_resource_contrasts": 80,
+      "resource_brier": 0.26233781035989523,
+      "tied_directions": 0,
+      "winner_log_loss": 1.405262053012848
+    },
+    "ssl_on": {
+      "chosen_action_winner_log_loss": 1.4057474434375763,
+      "correct_directions": 20,
+      "features_whose_presence_changed_across_candidates": 32,
+      "mean_prob_gap_in_observed_direction": 0.0033134520053863525,
+      "paired_roots": 16,
+      "possible_candidate_resource_contrasts": 80,
+      "resource_brier": 0.2627995600923896,
+      "tied_directions": 0,
+      "winner_log_loss": 1.4064313471317291
+    }
+  },
+  "initial_weights_sha256": "8e68fa76b6329f43f0ee5e967f701b3fc3f23ff1d0aa3542d7ba865820ade9fe",
+  "learning_rate": 0.001,
+  "matched_results": {
+    "ssl_off_minus_stock": {
+      "gained_wins": 0,
+      "lost_wins": 1,
+      "net_wins_by_board": {
+        "426132010": 0,
+        "426132011": -1
+      }
+    },
+    "ssl_on_minus_ssl_off": {
+      "gained_wins": 0,
+      "lost_wins": 0,
+      "net_wins_by_board": {
+        "426132010": 0,
+        "426132011": 0
+      }
+    },
+    "ssl_on_minus_stock": {
+      "gained_wins": 0,
+      "lost_wins": 1,
+      "net_wins_by_board": {
+        "426132010": 0,
+        "426132011": -1
+      }
+    }
+  },
+  "parameter_count": 28199,
+  "pretrain_branch_labels": 96,
+  "pretrain_epochs": 3,
+  "pretrain_factual_placements": 48,
+  "pretrain_terminal_games": 6,
+  "rl_games_per_update": 2,
+  "rl_method": "Undiscounted complete-game REINFORCE, all four seats sampled during setup, terminal seat winner reward, detached pre-action critic baseline.",
+  "runtime": {
+    "corrected_road_topology": true,
+    "engine": {
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "distribution": "catanatron",
+      "number_placement": "official_spiral",
+      "seed_offset": 1,
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "version": "3.3.0"
+    },
+    "python": "3.13.2",
+    "torch": "2.15.0"
+  },
+  "seed": 20261203,
+  "splits": {
+    "holdout": [
+      426132010,
+      426132011
+    ],
+    "pretrain": [
+      426132000,
+      426132001,
+      426132002,
+      426132003,
+      426132004,
+      426132005
+    ],
+    "rl": [
+      426132006,
+      426132007,
+      426132008,
+      426132009
+    ]
+  },
+  "ssl_target": "Presence of WOOD, BRICK, SHEEP, WHEAT, ORE at the first ordinary own post-roll decision, with v8 continuing after each of two paired candidate placements.",
+  "training": {
+    "ssl_off": {
+      "checkpoint": "runs/hexn-reproduction/seat-graph-pilot/ssl_off.pt",
+      "checkpoint_sha256": "099b3a7ae2800de5a3fb610302ff5be7d75ca04742dfcb694fba5e2cd2f702eb",
+      "model_weights_sha256": "8aa6a45c6d8d3292b97d692a9a9b4617d13cd963d41f68197dfa88cb679893a1",
+      "pretrain_mean_loss_by_epoch": [
+        2.81721301873525,
+        2.7729762395222983,
+        2.7647614081700644
+      ],
+      "reinforce_updates": [
+        {
+          "actor_head_grad_norm": 0.012925210408866405,
+          "policy_loss": 0.032001592218875885,
+          "sampled_legal_actions": 16,
+          "seat_win_rewards": 4,
+          "value_loss": 2.7775840759277344,
+          "winners": [
+            0,
+            3
+          ]
+        },
+        {
+          "actor_head_grad_norm": 0.024816548451781273,
+          "policy_loss": 0.030847951769828796,
+          "sampled_legal_actions": 16,
+          "seat_win_rewards": 4,
+          "value_loss": 2.7673566341400146,
+          "winners": [
+            2,
+            2
+          ]
+        }
+      ]
+    },
+    "ssl_on": {
+      "checkpoint": "runs/hexn-reproduction/seat-graph-pilot/ssl_on.pt",
+      "checkpoint_sha256": "d939f020423545306bb39e816200abc18ed095eb2f340bc3c9818bae91411c96",
+      "model_weights_sha256": "2a9386aaebb1efee2f5f71060b21605448008a263c7ca939ec5ae667d29b0b45",
+      "pretrain_mean_loss_by_epoch": [
+        3.5073618491490683,
+        3.4564351240793862,
+        3.4466827313105264
+      ],
+      "reinforce_updates": [
+        {
+          "actor_head_grad_norm": 0.013028365559875965,
+          "policy_loss": 0.022097423672676086,
+          "sampled_legal_actions": 16,
+          "seat_win_rewards": 4,
+          "value_loss": 2.7765300273895264,
+          "winners": [
+            0,
+            3
+          ]
+        },
+        {
+          "actor_head_grad_norm": 0.017865333706140518,
+          "policy_loss": 0.011637218296527863,
+          "sampled_legal_actions": 16,
+          "seat_win_rewards": 4,
+          "value_loss": 2.7748024463653564,
+          "winners": [
+            0,
+            3
+          ]
+        }
+      ]
+    }
+  },
+  "width": 32
+}
