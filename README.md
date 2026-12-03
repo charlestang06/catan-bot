@@ -37,6 +37,12 @@ so the network also accepts six-player/30-tile representation fixtures. The
 simulator currently rejects six-player games explicitly; larger-board rules
 and full six-player training are a subsequent milestone.
 
+### Play through JSettlers2
+
+Run `./integrations/jsettlers/play.sh` and choose **Practice** to play the classic
+board offline against Catan Agent opponents. See the
+[JSettlers2 setup guide](integrations/jsettlers/README.md).
+
 ## Gameplay validation
 
 ```sh

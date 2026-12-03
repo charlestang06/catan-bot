@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root=$(cd "$(dirname "$0")/../.." && pwd)
+cd "$root"
+runtime="$root/runs/jsettlers"
+version=2.6.10
+filename="jsettlers-$version-full.jar"
+sha256=88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844
+jar=${JSETTLERS_JAR:-"$runtime/$filename"}
+python=${CATAN_PYTHON:-"$root/.venv/bin/python"}
+
+if ! command -v javac >/dev/null || ! command -v java >/dev/null; then
+    echo 'Install a JDK (11 or newer) and put java and javac on PATH.' >&2
+    exit 1
+fi
+if [[ ! -x "$python" ]]; then
+    if [[ -n "${CATAN_PYTHON:-}" ]]; then
+        echo "Python is not executable: $python" >&2
+        exit 1
+    fi
+    uv sync --locked
+fi
+
+mkdir -p "$runtime/build"
+verify_jar() {
+    local actual
+    actual=$(shasum -a 256 < "$1")
+    if [[ "${actual%% *}" != "$sha256" ]]; then
+        echo "Expected the official JSettlers2 $version full JAR: $1" >&2
+        exit 1
+    fi
+}
+if [[ ! -f "$jar" && -z "${JSETTLERS_JAR:-}" ]]; then
+    download=$(mktemp "$runtime/.jsettlers-download.XXXXXX")
+    trap 'rm -f "$download"' EXIT
+    curl -fL "https://github.com/jdmonin/JSettlers2/releases/download/release-$version/$filename" \
+        -o "$download"
+    verify_jar "$download"
+    mv "$download" "$jar"
+    trap - EXIT
+else
+    if [[ ! -f "$jar" ]]; then
+        echo "JSettlers JAR does not exist: $jar" >&2
+        exit 1
+    fi
+    verify_jar "$jar"
+fi
+
+javac --release 8 -encoding UTF-8 -cp "$jar" -d "$runtime/build" \
+    integrations/jsettlers/java/colonist/jsettlers/*.java \
+    integrations/jsettlers/java/soc/client/PlannerPractice.java
+
+export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
+exec java -Dcatan.python="$python" -Dcatan.trace="${CATAN_TRACE:-false}" \
+    -cp "$runtime/build:$jar" soc.client.PlannerPractice

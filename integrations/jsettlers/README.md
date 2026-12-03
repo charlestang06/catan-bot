@@ -1,0 +1,33 @@
+# Catan Agent for JSettlers2
+
+Launch the desktop client from the repository root.
+
+```sh
+./integrations/jsettlers/play.sh
+```
+
+In the JSettlers window, choose **Practice Game (against robots)**, keep the classic
+board, and click **Create Game**. Sit in a seat and click **Start Game**. The
+Practice server fills the open seats with Catan Agent players, shown as
+`extrabot 1`, `extrabot 2`, and `extrabot 3`. Lock empty seats before starting if
+you want fewer opponents.
+
+The launcher uses a JDK (11 or newer) and the project's Python environment. On
+the first run, it downloads and verifies the official JSettlers2 2.6.10 full JAR
+and builds the adapter in `runs/jsettlers`. It runs `uv sync --locked` if
+`.venv/bin/python` is missing. Set `JSETTLERS_JAR` to use an existing official
+2.6.10 full JAR. [JSettlers2 release](https://github.com/jdmonin/JSettlers2/releases/tag/release-2.6.10)
+
+Practice runs offline inside the desktop app. Each seated agent runs a
+persistent Python `PlannerPolicy` using the view of a JSettlers robot client.
+The adapter supplies board geometry, the agent's own cards, public player state
+and known resource counts, and a menu of moves for the current phase. JSettlers
+applies the moves and resolves dice, builds, robber choices, development cards,
+and trades. Agents can offer one directed player trade per turn and respond to
+offers from the player whose turn it is. JSettlers uses an unlimited bank. The
+planner uses its standard resource-supply assumptions for lookahead, while
+JSettlers determines the live trade menu.
+
+Use `CATAN_TRACE=true ./integrations/jsettlers/play.sh` to log the agent's action
+types. If a Python worker fails or stops responding, that seat uses the built-in
+JSettlers strategy for the rest of the game and logs the reason to the terminal.

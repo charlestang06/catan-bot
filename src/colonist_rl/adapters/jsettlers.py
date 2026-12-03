@@ -1,0 +1,194 @@
+"""Stdio worker for the JSettlers2 desktop Practice robot."""
+
+from __future__ import annotations
+
+import json
+import sys
+from dataclasses import replace
+
+from ..board import BoardSpec, Port, RulesConfig
+from ..contracts import (
+    RESOURCES,
+    ZERO,
+    Action,
+    Building,
+    DecisionContext,
+    Observation,
+    PublicPlayer,
+    ResourceBelief,
+    Road,
+    TradeOffer,
+    VisibleEvent,
+)
+from ..planner.policy import PlannerPolicy
+from ..trades import validate_trade_offer
+
+# The five producing terrain types share their numeric resource and port codes.
+_RESOURCES = {1: "BRICK", 2: "ORE", 3: "SHEEP", 4: "WHEAT", 5: "WOOD"}
+
+
+class _ClassicBoard:
+    def __init__(self, tiles, ports):
+        self.tiles = {}
+        self.nodes = {}
+        self.edges = {}
+        coords, terrain, tokens = [], [], []
+        for i, (hex_id, resource, token, _, _) in enumerate(tiles):
+            # A classic move east adds 0x22, and a move southeast adds 0x20.
+            q = ((hex_id & 0xF) - 7) // 2
+            r = ((hex_id >> 4) - 7) // 2 - q
+            coords.append((q, r))
+            terrain.append("DESERT" if resource == 6 else _RESOURCES[resource])
+            tokens.append(token)
+            self.tiles[hex_id] = i
+        board = BoardSpec.from_hexes(coords, terrain, tokens)
+        for i, (_, _, _, corners, sides) in enumerate(tiles):
+            for native, vertex in zip(corners, board.tile_vertices[i], strict=True):
+                if self.nodes.setdefault(native, vertex) != vertex:
+                    raise ValueError("JSettlers node geometry disagrees with the classic layout")
+            for native, edge in zip(sides, board.tile_edges[i], strict=True):
+                if self.edges.setdefault(native, edge) != edge:
+                    raise ValueError("JSettlers edge geometry disagrees with the classic layout")
+        if (len(self.tiles), len(self.nodes), len(self.edges), len(ports)) != (19, 54, 72, 9):
+            raise ValueError("expected a classic 19-hex JSettlers board")
+        self.spec = replace(
+            board,
+            ports=tuple(
+                Port(
+                    board.edges[self.edges[edge]],
+                    _RESOURCES[resource] if resource else None,
+                    2 if resource else 3,
+                )
+                for edge, resource in ports
+            ),
+        )
+
+    def action(self, record, seats, offer):
+        kind, target, partner, resource, second, give, receive = record
+        if target is not None:
+            mapping = {
+                "BUILD_ROAD": self.edges,
+                "MOVE_ROBBER": self.tiles,
+                "BUILD_CITY": self.nodes,
+                "BUILD_SETTLEMENT": self.nodes,
+            }
+            target = mapping[kind][target]
+        return Action(
+            kind,
+            target=target,
+            partner=seats[partner] if partner is not None else None,
+            resource=_RESOURCES[resource] if resource is not None else None,
+            second_resource=_RESOURCES[second] if second is not None else None,
+            give=give if give is not None else ZERO,
+            receive=receive if receive is not None else ZERO,
+            offer_id=offer.offer_id if offer is not None else None,
+        )
+
+
+def _belief(player, cards, resource_count):
+    # JSettlers tracks publicly known cards plus an unknown count. A hidden
+    # loss can reset all its known counts. Treat the remaining unknown cards
+    # as exchangeable, with bounds independent of the estimated means.
+    unknown = resource_count - sum(cards)
+    if unknown < 0 or any(card < 0 for card in cards):
+        raise ValueError("invalid public resource counts")
+    return ResourceBelief(
+        player,
+        tuple(card + unknown / len(RESOURCES) for card in cards),
+        tuple(cards),
+        tuple(card + unknown for card in cards),
+        (unknown * 0.16,) * len(RESOURCES),
+        exact=unknown == 0,
+    )
+
+
+class _Session:
+    def __init__(self):
+        self.policy = PlannerPolicy()
+        self.board = None
+
+    def choose(self, request):
+        (
+            board,
+            seat,
+            first,
+            victory,
+            phase,
+            version,
+            turn_number,
+            turn,
+            rolled,
+            played,
+            discard,
+            free,
+            trade,
+            players,
+            hand,
+            dev,
+            buildings,
+            roads,
+            robber,
+            menu,
+            propose,
+            events,
+        ) = request
+        if board is not None:
+            self.board = _ClassicBoard(*board)
+        if self.board is None:
+            raise ValueError("JSettlers did not send the board")
+
+        # The opening policy expects seat 0 to take the first placement.
+        native = sorted((player[0] for player in players), key=lambda pn: (pn - first) % 4)
+        seats = {pn: index for index, pn in enumerate(native)}
+        actor, owner = seats[seat], seats[turn]
+        offer = None
+        if trade is not None:
+            proposer, give, receive = trade
+            offer = TradeOffer(f"jsettlers-{version}", seats[proposer], actor, give, receive)
+        actions = tuple(self.board.action(record, seats, offer) for record in menu)
+        view = Observation(
+            actor,
+            self.board.spec,
+            replace(RulesConfig.standard(len(seats)), victory_points=victory),
+            DecisionContext(
+                phase,
+                actor,
+                owner,
+                version,
+                turn_number,
+                rolled,
+                played,
+                offer,
+                tuple(p for p in range(len(seats)) if p != actor),
+                discard,
+                free,
+            ),
+            tuple(
+                PublicPlayer(seats[pn], *public)
+                for pn, *public, _ in sorted(players, key=lambda p: seats[p[0]])
+            ),
+            tuple(hand),
+            tuple(dev),
+            tuple(
+                Building(self.board.nodes[node], seats[pn], level) for node, pn, level in buildings
+            ),
+            tuple(Road(self.board.edges[edge], seats[pn]) for edge, pn in roads),
+            self.board.tiles[robber],
+            actions,
+            tuple(_belief(seats[pn], cards, count) for pn, _, count, *_, cards in players),
+            tuple(VisibleEvent(n, kind, seats[pn]) for n, kind, pn in events if pn in seats),
+        )
+        outgoing = self.policy.propose(view) if propose else None
+        if outgoing is not None and validate_trade_offer(outgoing, view, view.context):
+            return (-1, native[outgoing.recipient], *outgoing.give, *outgoing.receive)
+        return (actions.index(self.policy.act(view)),)
+
+
+def main():
+    session = _Session()
+    for line in sys.stdin:
+        print(*session.choose(json.loads(line)), flush=True)
+
+
+if __name__ == "__main__":
+    main()
