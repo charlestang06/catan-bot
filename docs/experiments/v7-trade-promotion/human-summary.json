@@ -1,0 +1,40 @@
+{
+  "games": 7,
+  "counts": {
+    "unexecuted_plan_resets": 137,
+    "first_windows": 436,
+    "first_window_reprices": 2,
+    "observed_directed_offers": 18
+  },
+  "policies": {
+    "first_windows": {
+      "default": {
+        "sent": 95
+      },
+      "learned": {
+        "sent": 207
+      },
+      "candidate": {
+        "sent": 207
+      }
+    },
+    "observed_directed_offers": {
+      "default": {
+        "sent": 8,
+        "terms": 2,
+        "exact_partner_and_terms": 1
+      },
+      "learned": {
+        "sent": 16,
+        "terms": 5,
+        "exact_partner_and_terms": 3
+      },
+      "candidate": {
+        "sent": 16,
+        "terms": 5,
+        "exact_partner_and_terms": 3
+      }
+    }
+  },
+  "scope": "Observed public human states with hypothetical planner destinations cleared after a divergent human action. Human records do not reveal counterfactual acceptance or wins."
+}
