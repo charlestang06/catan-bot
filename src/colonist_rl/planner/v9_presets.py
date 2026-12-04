@@ -24,6 +24,7 @@ _V10_MOVES = {
     "v10-opening-economy": ("v10", "EconomyOpeningPolicy"),
 }
 _STRENGTH_MOVES = {
+    "v10-funded-opening": ("v10_funded_opening", "FundedOpeningPlanner"),
     "v10-finish-economy": ("v10_finish_economy", "FinishEconomyPlanner"),
     "v10-public-rollouts": ("v10_rollout_player", "RolloutPlayer"),
     "v10-stratified": ("v10_stratified_search", "StratifiedSearchPlanner"),
@@ -46,6 +47,7 @@ _STRENGTH_MOVES = {
     "v10-recipe-production": ("v10_strength", "RecipeEconomy"),
 }
 _STRENGTH_MARKETS = {
+    "v10-funded-market": "v10-funded-opening",
     "v10-rebid": "v9-discard-value",
     "v10-fast-seller": "v9-discard-value",
     "v10-stratified-market": "v10-stratified",
@@ -116,7 +118,7 @@ def v9_market_type(name):
         from ..v10_market_strategy import CompetitiveAdaptiveMarket
 
         return CompetitiveAdaptiveMarket
-    if name in {"v10-stratified-market", "v10-fast-market", "v10-fast-finish", "v10-fast-rollouts", "v10-fast-table-army"}:
+    if name in {"v10-funded-market", "v10-stratified-market", "v10-fast-market", "v10-fast-finish", "v10-fast-rollouts", "v10-fast-table-army"}:
         from ..v10_fast_market import FastAdaptiveMarket
 
         return FastAdaptiveMarket
