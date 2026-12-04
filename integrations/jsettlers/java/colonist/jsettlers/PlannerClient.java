@@ -60,8 +60,8 @@ public final class PlannerClient extends SOCRobotClient {
         case "v10-hand-forecast": return "V10 pilot opponents with hand forecasts";
         case "v10-joint-hand-forecast": return "V10 opponents with joint trade scoring";
         case "v10-ladder-forecast": return "V10 price ladder with hand forecasts";
-        case "v10":
-        case "v10-ladder": return "V10 price ladder opponents";
+        case "v10": return "V10 individualized price ladder opponents";
+        case "v10-ladder": return "V10 plain price ladder opponents";
         case "v10-pilot":
         case "v10-stock-hands": return "V10 opponents with sampled hands";
         case "v9-dynamic":

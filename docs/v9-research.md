@@ -80,9 +80,9 @@ include the tournament-trained human proxy `human-tournament-v2`. Dynamic V9
 game rows record the turn, site and rival reach for each post-setup focal
 settlement in `settlement_claims`. [Study](experiments/v9-learned-contests/README.md)
 
-Select `v10` or `v10-ladder` for the qualified sequential price ladder. Use `v9-discard-value` for the pinned benchmark. Each selector also works in an opponent seat. [V10 qualification and frozen games](experiments/v10-strength/QUALIFICATION.md)
+Select `v10` for the default individualized ladder and `v10-ladder` for the qualified plain ladder shipped in `v10.0.0`. Use `v9-discard-value` for the pinned benchmark. Each selector also works in an opponent seat. [V10 qualification and frozen games](experiments/v10-strength/QUALIFICATION.md)
 
-Select `v10-ladder-forecast` to supply the ladder’s direct and premium offers with marginal seller forecasts. Across 72 matched development assignments, the plain ladder won 34 and the forecast ladder won 32. The predeclared rule retained the plain ladder as the release default. [Forecast-ladder comparison](experiments/v10-pr34-compare/REPORT.md)
+Select `v10-ladder-forecast` to supply the ladder’s direct and premium offers with marginal seller forecasts. Across 72 matched development assignments, the plain ladder won 34 and the forecast ladder won 32. The predeclared rule retained the plain ladder as the `v10.0.0` release default. [Forecast-ladder comparison](experiments/v10-pr34-compare/REPORT.md)
 
 The archived V10 pilot plays through this same evaluator. Select `v10-pilot` or `v10-stock-hands` for its three interventions, `v10-race` or `v10-race-solo` for late purchases, `v10-trade` or `v10-trade-cheap` for trading, and `v10-opening` or `v10-opening-economy` for second settlements. Each uses the pinned V9 base. Quote timing measures focal outgoing evaluations, including decisions to make no offer. A purchase after a settled deal counts at most once per focal proposer turn. [Matched manifests, data and results](experiments/v10/README.md)
 

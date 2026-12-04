@@ -223,3 +223,22 @@ def test_incoming_trade_routes_the_original_menu_with_actor_relative_terms(worke
         [kind, None, None, None, None, None, None] for kind in ("REJECT_TRADE", "ACCEPT_TRADE")
     ]
     assert worker.choose(data) == (1,)
+
+def test_v10_learns_from_native_receipts_across_turns_and_resets_for_new_game():
+    worker = DesktopMarketPolicy(_Session("v10"), v9_market_type("v10"))
+    ore_pair = (0, 0, 0, 0, 2)
+    bricks = (0, 2, 0, 0, 0)
+    first = packet(41, board=True, hand=ore_pair)
+    first[13] = [
+        [i, 3, sum(cards), 0 if i == 3 else 7, 0, 0, 3, 0, 0, False, False, cards]
+        for i, cards in enumerate((bricks, bricks, EMPTY, ore_pair))
+    ]
+    assert worker.choose(first) == (-2, 3, *ORE, *bricks)
+    receipts = [[41, 14, 0, 0], [41, 14, 0, 0]]
+    worker.choose(packet(42, turn=18, receipts=receipts, propose=False))
+    assert worker.market._offset(2) == pytest.approx(-0.32)
+    assert worker.market._offset(3) == 0
+    worker.choose(packet(45, turn=18, propose=False))
+    assert worker.market._offset(2) == pytest.approx(-0.32)
+    worker.choose(packet(51, board=True, propose=False))
+    assert worker.market._offset(2) == 0

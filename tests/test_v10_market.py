@@ -3,10 +3,11 @@ from dataclasses import replace
 import pytest
 from test_dynamic_trade_policy import EMPTY, ORE, TWO_ORE, WOOD, city_position
 
-from colonist_rl.contracts import Building, TradeOffer
+from colonist_rl.contracts import Action, Building, TradeOffer
 from colonist_rl.dynamic_market import Quote, QuoteRequest, TurnHistory
 from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
-from colonist_rl.v10_market import ExchangeLadder
+from colonist_rl.dynamic_play import Negotiation
+from colonist_rl.v10_market import ExchangeLadder, OpponentLadder
 
 TWO_BRICK = (0, 2, 0, 0, 0)
 
@@ -104,3 +105,45 @@ def test_partner_selection_enforces_audience_willingness_and_current_version():
     assert policy.choose_partner(view, quote, (3,)) is None
     assert policy.choose_partner(view, replace(quote, version=quote.version - 1), (2,)) is None
     assert policy.choose_partner(view, replace(quote, proposer=1), (2,)) is None
+
+def test_individualized_ladder_learns_only_from_rejection_and_settlement():
+    view = market_position(TWO_ORE, TWO_BRICK, TWO_BRICK)
+    plain = ExchangeLadder(Stock())
+    policy = OpponentLadder(Stock())
+    history = TurnHistory(3)
+    initial = policy.propose_quote(view, history)
+    assert initial == plain.propose_quote(view, history)
+
+    quote = Quote("q", view.context.version, view.context.turn_number, 0, (1, 2, 3), ORE, TWO_BRICK)
+
+    class ReplyMarket:
+        active = quote
+
+        def respond(self, quote, seat, action):
+            return None
+
+        def willing(self, quote):
+            return [1, 3]
+
+        def select(self, quote, proposer, partner):
+            assert partner == 1
+            self.active = None
+            return object()
+
+    negotiation = Negotiation.__new__(Negotiation)
+    negotiation.market = ReplyMarket()
+    negotiation.quote = quote
+    negotiation.policy = policy
+    negotiation.owner_view = view
+    negotiation._order = [3, 2, 1]
+    negotiation.replies = []
+    negotiation.paid = None
+    negotiation.respond(Action("ACCEPT_TRADE"))
+    assert policy._offset(3) == 0
+    negotiation.respond(Action("REJECT_TRADE"))
+    negotiation.respond(Action("ACCEPT_TRADE"))
+    assert policy._offset(1) > 0 > policy._offset(2)
+    assert policy._offset(3) == 0
+    later = replace(view, context=replace(view.context, turn_number=quote.turn + 4))
+    assert policy.propose_quote(later, history).audience[0] == 1
+    assert policy.propose_quote(later, TurnHistory(1)) == plain.propose_quote(later, TurnHistory(1))
