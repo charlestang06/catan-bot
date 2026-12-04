@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength rebid: matched win-rate test in the mixed field",
+  "boards": [
+    1987555760,
+    1895636572,
+    1377435378,
+    1942678310,
+    1949652212,
+    1892290885
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "rebid": "v10-rebid"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
