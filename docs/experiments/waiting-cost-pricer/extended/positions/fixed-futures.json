@@ -1,0 +1,54 @@
+{
+  "replicates": 20000,
+  "seed": 997786904,
+  "paired_journal_sha256": "aadc8e46a10732daaf1c514c3ea84a62f6fe333868fa521eff0cc14512001d33",
+  "screen_journal_sha256": "b7658f01425fec2a2f5f81485290f1c59eba5465a0fa4ced5d57b84b63191354",
+  "field_control_population": {
+    "peers": 76,
+    "mixed": 94
+  },
+  "estimates": {
+    "override": {
+      "delta_pp": 3.571428571428571,
+      "fixed_position_ci95_pp": [
+        -6.25,
+        13.392857142857142
+      ]
+    },
+    "peers": {
+      "delta_pp": 1.0416666666666665,
+      "fixed_position_ci95_pp": [
+        -5.208333333333334,
+        7.291666666666667
+      ]
+    },
+    "mixed": {
+      "delta_pp": -4.166666666666666,
+      "fixed_position_ci95_pp": [
+        -12.5,
+        4.166666666666666
+      ]
+    },
+    "controls": {
+      "delta_pp": -1.5625,
+      "fixed_position_ci95_pp": [
+        -6.770833333333333,
+        3.6458333333333335
+      ]
+    },
+    "weighted_controls": {
+      "delta_pp": -1.8382352941176467,
+      "fixed_position_ci95_pp": [
+        -7.2671568627450975,
+        3.480392156862745
+      ]
+    },
+    "override_minus_weighted_controls": {
+      "delta_pp": 5.409663865546218,
+      "fixed_position_ci95_pp": [
+        -6.106442577030813,
+        16.752582282913156
+      ]
+    }
+  }
+}

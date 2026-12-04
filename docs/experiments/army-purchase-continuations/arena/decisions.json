@@ -1,0 +1,3818 @@
+{
+  "journal_sha256": "6f1da69f5f7ba84a7bb2bc5ea50313a42eaaacbacbbb9e88f3fd858622485a8e",
+  "boards": 128,
+  "eligible": 49,
+  "evaluated": 8,
+  "forecast_reasons": {
+    "outside_previous_army_trigger": 41,
+    "retain_previous_in_tie_band": 5,
+    "native_win_margin": 3
+  },
+  "priced_army_continuation_choices": {
+    "settle/settle/settle": 46,
+    "card/settle/settle": 2,
+    "card/card/settle": 1
+  },
+  "cases": [
+    {
+      "board": 998731026,
+      "field": "peers",
+      "seat": 1,
+      "turn": 43,
+      "target": 34,
+      "own_vp": 4,
+      "rival_visible_points": [
+        3,
+        3,
+        3
+      ],
+      "hand": [
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "public_knights": [
+        1,
+        3,
+        0,
+        1
+      ],
+      "initial_holder": 1,
+      "prices": {
+        "stock_settlement": 34,
+        "released_margin": -0.41927083333333326,
+        "army_margin": -0.4089583333333332,
+        "continuation_margin": -0.04999999999999993,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 0.6666666666666666,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 2.333333333333333,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.6666666666666666,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.6666666666666666,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.6666666666666666,
+                  0.3333333333333333,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 2.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.5,
+                  0.0,
+                  0.5
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.5,
+                "award_changes": 0.0,
+                "city": 0.5,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 4.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.5,
+                  0.5,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.45,
+            "MONOPOLY": 0.1,
+            "ROAD_BUILDING": 0.1,
+            "VICTORY_POINT": 0.25,
+            "YEAR_OF_PLENTY": 0.1
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 3,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 2,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.75,
+              "award_changes": 0.0,
+              "city": 0.0,
+              "claimed": 0.0,
+              "claimed_unheld_army": 0.0,
+              "first_city_own_turn_capped_5": 5.0,
+              "first_new_army_own_turn_capped_5": 5.0,
+              "first_site_own_turn_capped_5": 2.25,
+              "focal_finished": 0.0,
+              "held_at_end": 1.0,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 0.75,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 0.75,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.525,
+                0.25,
+                0.225
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.775,
+              "award_changes": 0.0,
+              "city": 0.125,
+              "claimed": 0.0,
+              "claimed_unheld_army": 0.0,
+              "first_city_own_turn_capped_5": 4.75,
+              "first_new_army_own_turn_capped_5": 5.0,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.0,
+              "held_at_end": 1.0,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 1.0,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 1.0,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.125,
+                0.575,
+                0.1,
+                0.2
+              ]
+            }
+          },
+          "margin": -0.04999999999999993,
+          "reason": "retain_previous_in_tie_band",
+          "target": 34,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 9,
+          "end_turn": 84,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": true,
+          "next_city": 55,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 43
+          },
+          "acquired_target_turn": 43
+        },
+        "priced": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 9,
+          "end_turn": 84,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": true,
+          "next_city": 55,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 43
+          },
+          "acquired_target_turn": 43
+        },
+        "army": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 9,
+          "end_turn": 84,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": true,
+          "next_city": 55,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 43
+          },
+          "acquired_target_turn": 43
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 9,
+          "end_turn": 84,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": true,
+          "next_city": 55,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 43
+          },
+          "acquired_target_turn": 43
+        }
+      }
+    },
+    {
+      "board": 998731038,
+      "field": "peers",
+      "seat": 3,
+      "turn": 45,
+      "target": 53,
+      "own_vp": 6,
+      "rival_visible_points": [
+        3,
+        4,
+        4
+      ],
+      "hand": [
+        1,
+        3,
+        3,
+        1,
+        1
+      ],
+      "public_knights": [
+        2,
+        1,
+        2,
+        1
+      ],
+      "initial_holder": null,
+      "prices": {
+        "stock_settlement": 53,
+        "released_margin": -0.43619791666666674,
+        "army_margin": -0.36692708333333357,
+        "continuation_margin": 0.0625,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 1.0,
+                "first_site_own_turn_capped_5": 2.333333333333333,
+                "focal_finished": 0.6666666666666666,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.6666666666666666,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.6666666666666666,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.6666666666666666,
+                "award_changes": 1.3333333333333333,
+                "city": 0.3333333333333333,
+                "claimed": 0.6666666666666666,
+                "claimed_unheld_army": 0.3333333333333333,
+                "first_city_own_turn_capped_5": 4.666666666666666,
+                "first_new_army_own_turn_capped_5": 3.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 1.0,
+                "held_at_end": 0.6666666666666666,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.3333333333333333,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 1.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 4.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 3.5,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 3.0,
+                "focal_finished": 0.5,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.5,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.5,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.5,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 4.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.5,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.5,
+                  0.5
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.4375,
+            "MONOPOLY": 0.125,
+            "ROAD_BUILDING": 0.0625,
+            "VICTORY_POINT": 0.25,
+            "YEAR_OF_PLENTY": 0.125
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 3,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 2,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.4375,
+              "award_changes": 1.0,
+              "city": 0.5,
+              "claimed": 0.4375,
+              "claimed_unheld_army": 0.4375,
+              "first_city_own_turn_capped_5": 3.875,
+              "first_new_army_own_turn_capped_5": 3.25,
+              "first_site_own_turn_capped_5": 2.770833333333333,
+              "focal_finished": 0.5416666666666666,
+              "held_at_end": 0.4375,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 0.6041666666666666,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 0.6041666666666666,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0625,
+                0.0,
+                0.125,
+                0.8125
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.29166666666666663,
+              "award_changes": 1.1458333333333333,
+              "city": 0.5208333333333333,
+              "claimed": 0.29166666666666663,
+              "claimed_unheld_army": 0.14583333333333331,
+              "first_city_own_turn_capped_5": 3.8541666666666665,
+              "first_new_army_own_turn_capped_5": 4.125,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.5625,
+              "held_at_end": 0.29166666666666663,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 1.0,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 1.0,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.14583333333333331,
+              "win_by_seat": [
+                0.0,
+                0.0,
+                0.25,
+                0.75
+              ]
+            }
+          },
+          "margin": 0.0625,
+          "reason": "retain_previous_in_tie_band",
+          "target": 53,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 3,
+          "focal_points": 10,
+          "end_turn": 61,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": 53,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 45
+          },
+          "acquired_target_turn": 45
+        },
+        "priced": {
+          "buys": false,
+          "winner": 3,
+          "focal_points": 10,
+          "end_turn": 61,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": 53,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 45
+          },
+          "acquired_target_turn": 45
+        },
+        "army": {
+          "buys": false,
+          "winner": 3,
+          "focal_points": 10,
+          "end_turn": 61,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": 53,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 45
+          },
+          "acquired_target_turn": 45
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 3,
+          "focal_points": 10,
+          "end_turn": 61,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": 53,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 45
+          },
+          "acquired_target_turn": 45
+        }
+      }
+    },
+    {
+      "board": 998731063,
+      "field": "mixed",
+      "seat": 3,
+      "turn": 57,
+      "target": 40,
+      "own_vp": 3,
+      "rival_visible_points": [
+        2,
+        2,
+        5
+      ],
+      "hand": [
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "public_knights": [
+        0,
+        0,
+        2,
+        1
+      ],
+      "initial_holder": null,
+      "prices": {
+        "stock_settlement": 40,
+        "released_margin": -0.13244047619047628,
+        "army_margin": -0.27331349206349187,
+        "continuation_margin": 0.09523809523809523,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 0.6666666666666666,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 1.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.3333333333333333,
+                "award_changes": 1.0,
+                "city": 0.3333333333333333,
+                "claimed": 0.3333333333333333,
+                "claimed_unheld_army": 0.3333333333333333,
+                "first_city_own_turn_capped_5": 4.333333333333333,
+                "first_new_army_own_turn_capped_5": 4.333333333333333,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.3333333333333333,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.3333333333333333,
+                  0.0,
+                  0.6666666666666666,
+                  0.0
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 4.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 4.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 15.0,
+                "rival_finished": 1.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.5,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.5,
+                "city": 0.5,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 4.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.5,
+                  0.0,
+                  0.5,
+                  0.0
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 2.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.47619047619047616,
+            "MONOPOLY": 0.09523809523809523,
+            "ROAD_BUILDING": 0.09523809523809523,
+            "VICTORY_POINT": 0.23809523809523808,
+            "YEAR_OF_PLENTY": 0.09523809523809523
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 3,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 2,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.4126984126984127,
+              "award_changes": 0.7857142857142857,
+              "city": 0.19047619047619047,
+              "claimed": 0.47619047619047616,
+              "claimed_unheld_army": 0.47619047619047616,
+              "first_city_own_turn_capped_5": 4.333333333333333,
+              "first_new_army_own_turn_capped_5": 3.095238095238095,
+              "first_site_own_turn_capped_5": 4.523809523809524,
+              "focal_finished": 0.0,
+              "held_at_end": 0.47619047619047616,
+              "leading_rival_finished": 0.09523809523809523,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 0.19047619047619047,
+              "rival_finish_table_turn_capped_17": 16.80952380952381,
+              "rival_finished": 0.09523809523809523,
+              "site": 0.19047619047619047,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.0,
+                0.9047619047619047,
+                0.09523809523809523
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.25396825396825395,
+              "award_changes": 0.8809523809523809,
+              "city": 0.373015873015873,
+              "claimed": 0.25396825396825395,
+              "claimed_unheld_army": 0.25396825396825395,
+              "first_city_own_turn_capped_5": 4.063492063492063,
+              "first_new_army_own_turn_capped_5": 4.587301587301587,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.0,
+              "held_at_end": 0.25396825396825395,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 1.0,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 1.0,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.373015873015873,
+                0.0,
+                0.626984126984127,
+                0.0
+              ]
+            }
+          },
+          "margin": 0.09523809523809523,
+          "reason": "retain_previous_in_tie_band",
+          "target": 40,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 8,
+          "end_turn": 100,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              76,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 85,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 57
+          },
+          "acquired_target_turn": 57
+        },
+        "priced": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 8,
+          "end_turn": 100,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              76,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 85,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 57
+          },
+          "acquired_target_turn": 57
+        },
+        "army": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 8,
+          "end_turn": 100,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              76,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 85,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 57
+          },
+          "acquired_target_turn": 57
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 8,
+          "end_turn": 100,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              76,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 85,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 57
+          },
+          "acquired_target_turn": 57
+        }
+      }
+    },
+    {
+      "board": 998731064,
+      "field": "peers",
+      "seat": 0,
+      "turn": 34,
+      "target": 39,
+      "own_vp": 2,
+      "rival_visible_points": [
+        2,
+        4,
+        3
+      ],
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "public_knights": [
+        2,
+        2,
+        0,
+        0
+      ],
+      "initial_holder": null,
+      "prices": {
+        "stock_settlement": 39,
+        "released_margin": 0.08388157894736836,
+        "army_margin": -0.11677631578947345,
+        "continuation_margin": -0.13157894736842107,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 0.25,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 1.0,
+                "first_site_own_turn_capped_5": 3.25,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.75,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.75,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.5,
+                  0.25,
+                  0.25
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.5,
+                "award_changes": 0.75,
+                "city": 0.0,
+                "claimed": 0.25,
+                "claimed_unheld_army": 0.25,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 4.75,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.25,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.25,
+                  0.5,
+                  0.25,
+                  0.0
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 2.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 4.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 2.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 2.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.5263157894736843,
+            "MONOPOLY": 0.10526315789473685,
+            "ROAD_BUILDING": 0.052631578947368425,
+            "VICTORY_POINT": 0.2631578947368421,
+            "YEAR_OF_PLENTY": 0.052631578947368425
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 4,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 1,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.13157894736842107,
+              "award_changes": 1.0,
+              "city": 0.10526315789473685,
+              "claimed": 0.5263157894736843,
+              "claimed_unheld_army": 0.5263157894736843,
+              "first_city_own_turn_capped_5": 4.684210526315789,
+              "first_new_army_own_turn_capped_5": 2.8947368421052633,
+              "first_site_own_turn_capped_5": 2.6578947368421053,
+              "focal_finished": 0.0,
+              "held_at_end": 0.5263157894736843,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 0.868421052631579,
+              "rival_finish_table_turn_capped_17": 17.000000000000004,
+              "rival_finished": 0.0,
+              "site": 0.868421052631579,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.6842105263157895,
+                0.1842105263157895,
+                0.13157894736842107
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.31578947368421056,
+              "award_changes": 0.868421052631579,
+              "city": 0.10526315789473685,
+              "claimed": 0.13157894736842107,
+              "claimed_unheld_army": 0.13157894736842107,
+              "first_city_own_turn_capped_5": 4.7894736842105265,
+              "first_new_army_own_turn_capped_5": 4.86842105263158,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.0,
+              "held_at_end": 0.13157894736842107,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 1.0,
+              "rival_finish_table_turn_capped_17": 17.000000000000004,
+              "rival_finished": 0.0,
+              "site": 1.0,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.13157894736842107,
+                0.6842105263157895,
+                0.13157894736842107,
+                0.052631578947368425
+              ]
+            }
+          },
+          "margin": -0.13157894736842107,
+          "reason": "native_win_margin",
+          "target": 39,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 7,
+          "end_turn": 91,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              43,
+              1,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 70,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 34
+          },
+          "acquired_target_turn": 34
+        },
+        "priced": {
+          "buys": true,
+          "winner": 3,
+          "focal_points": 8,
+          "end_turn": 101,
+          "card": "KNIGHT",
+          "post_choice_army_transfers": [
+            [
+              38,
+              0,
+              3
+            ]
+          ],
+          "holds_army_at_finish": true,
+          "next_city": null,
+          "settlement_fate": {
+            "actor": 0,
+            "elapsed_table_turns": 28,
+            "status": "exact_focal",
+            "turn": 62,
+            "vertex": 39
+          },
+          "acquired_target_turn": 62
+        },
+        "army": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 7,
+          "end_turn": 91,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              43,
+              1,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 70,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 34
+          },
+          "acquired_target_turn": 34
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 7,
+          "end_turn": 91,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              43,
+              1,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 70,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 34
+          },
+          "acquired_target_turn": 34
+        }
+      }
+    },
+    {
+      "board": 998731112,
+      "field": "peers",
+      "seat": 0,
+      "turn": 42,
+      "target": 39,
+      "own_vp": 3,
+      "rival_visible_points": [
+        4,
+        4,
+        3
+      ],
+      "hand": [
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "public_knights": [
+        2,
+        0,
+        1,
+        1
+      ],
+      "initial_holder": null,
+      "prices": {
+        "stock_settlement": 39,
+        "released_margin": -0.03645833333333348,
+        "army_margin": -0.11875000000000013,
+        "continuation_margin": -0.125,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.25,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 4.25,
+                "first_new_army_own_turn_capped_5": 1.0,
+                "first_site_own_turn_capped_5": 3.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.75,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.75,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.25,
+                  0.75,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.5,
+                "award_changes": 0.75,
+                "city": 0.5,
+                "claimed": 0.5,
+                "claimed_unheld_army": 0.5,
+                "first_city_own_turn_capped_5": 3.5,
+                "first_new_army_own_turn_capped_5": 3.75,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.5,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.25,
+                  0.25,
+                  0.5,
+                  0.0
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 2.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 4.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 4.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 2.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 2.0,
+                "first_new_army_own_turn_capped_5": 4.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.5,
+            "MONOPOLY": 0.1,
+            "ROAD_BUILDING": 0.1,
+            "VICTORY_POINT": 0.2,
+            "YEAR_OF_PLENTY": 0.1
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 4,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 1,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.6,
+              "award_changes": 0.7,
+              "city": 0.42500000000000004,
+              "claimed": 0.6,
+              "claimed_unheld_army": 0.6,
+              "first_city_own_turn_capped_5": 3.9250000000000003,
+              "first_new_army_own_turn_capped_5": 2.7,
+              "first_site_own_turn_capped_5": 3.3000000000000003,
+              "focal_finished": 0.0,
+              "held_at_end": 0.6,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 0.775,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 0.775,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.1,
+                0.125,
+                0.375,
+                0.4
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.35,
+              "award_changes": 0.475,
+              "city": 0.55,
+              "claimed": 0.35,
+              "claimed_unheld_army": 0.35,
+              "first_city_own_turn_capped_5": 3.5500000000000003,
+              "first_new_army_own_turn_capped_5": 4.275,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.0,
+              "held_at_end": 0.35,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 1.0,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 1.0,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.225,
+                0.225,
+                0.45,
+                0.1
+              ]
+            }
+          },
+          "margin": -0.125,
+          "reason": "native_win_margin",
+          "target": 39,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 8,
+          "end_turn": 87,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              65,
+              3,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 50,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 42
+          },
+          "acquired_target_turn": 42
+        },
+        "priced": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 8,
+          "end_turn": 87,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              65,
+              3,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 50,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 42
+          },
+          "acquired_target_turn": 42
+        },
+        "army": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 8,
+          "end_turn": 87,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              65,
+              3,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 50,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 42
+          },
+          "acquired_target_turn": 42
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 8,
+          "end_turn": 87,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              65,
+              3,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": 50,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 42
+          },
+          "acquired_target_turn": 42
+        }
+      }
+    },
+    {
+      "board": 998731113,
+      "field": "mixed",
+      "seat": 0,
+      "turn": 62,
+      "target": 47,
+      "own_vp": 4,
+      "rival_visible_points": [
+        8,
+        7,
+        5
+      ],
+      "hand": [
+        2,
+        3,
+        1,
+        6,
+        1
+      ],
+      "public_knights": [
+        2,
+        1,
+        3,
+        1
+      ],
+      "initial_holder": 2,
+      "prices": {
+        "stock_settlement": 47,
+        "released_margin": 0.0,
+        "army_margin": 0.0,
+        "continuation_margin": 0.11764705882352938,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.6666666666666666,
+                "claimed": 1.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 2.6666666666666665,
+                "first_new_army_own_turn_capped_5": 1.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.3333333333333333,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.6666666666666666,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 11.666666666666666,
+                "rival_finished": 0.6666666666666666,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 1.0,
+                "win_by_seat": [
+                  0.3333333333333333,
+                  0.6666666666666666,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 1.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 7.666666666666666,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 1.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 14.0,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 1.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 9.0,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 1.0,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 1.0,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 2.5,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.5,
+                "rival_finish_table_turn_capped_17": 5.0,
+                "rival_finished": 1.0,
+                "site": 0.5,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 1.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 5.0,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 1.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 5.0,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 1.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 1.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 1.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 5.0,
+                "rival_finished": 1.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.35294117647058815,
+            "MONOPOLY": 0.1176470588235294,
+            "ROAD_BUILDING": 0.1176470588235294,
+            "VICTORY_POINT": 0.29411764705882354,
+            "YEAR_OF_PLENTY": 0.1176470588235294
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 3,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 2,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.35294117647058815,
+              "award_changes": 0.35294117647058815,
+              "city": 0.47058823529411753,
+              "claimed": 0.35294117647058815,
+              "claimed_unheld_army": 0.0,
+              "first_city_own_turn_capped_5": 3.4705882352941173,
+              "first_new_army_own_turn_capped_5": 3.5882352941176467,
+              "first_site_own_turn_capped_5": 2.4999999999999996,
+              "focal_finished": 0.11764705882352938,
+              "held_at_end": 0.35294117647058815,
+              "leading_rival_finished": 0.7647058823529411,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.2352941176470588,
+              "next_settlement_at_target": 0.49999999999999994,
+              "rival_finish_table_turn_capped_17": 7.941176470588234,
+              "rival_finished": 0.8823529411764705,
+              "site": 0.49999999999999994,
+              "third_party_finished": 0.1176470588235294,
+              "took_army_from_rival": 0.35294117647058815,
+              "win_by_seat": [
+                0.11764705882352938,
+                0.7647058823529411,
+                0.1176470588235294,
+                0.0
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.0,
+              "award_changes": 0.0,
+              "city": 0.7647058823529411,
+              "claimed": 0.0,
+              "claimed_unheld_army": 0.0,
+              "first_city_own_turn_capped_5": 1.941176470588235,
+              "first_new_army_own_turn_capped_5": 4.999999999999999,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.0,
+              "held_at_end": 0.0,
+              "leading_rival_finished": 0.9999999999999999,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.7647058823529411,
+              "next_settlement_at_target": 0.9999999999999999,
+              "rival_finish_table_turn_capped_17": 5.941176470588235,
+              "rival_finished": 0.9999999999999999,
+              "site": 0.9999999999999999,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.9999999999999999,
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "margin": 0.11764705882352938,
+          "reason": "retain_previous_in_tie_band",
+          "target": 47,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 5,
+          "end_turn": 63,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": null,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 62
+          },
+          "acquired_target_turn": 62
+        },
+        "priced": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 5,
+          "end_turn": 63,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": null,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 62
+          },
+          "acquired_target_turn": 62
+        },
+        "army": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 5,
+          "end_turn": 63,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": null,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 62
+          },
+          "acquired_target_turn": 62
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 5,
+          "end_turn": 63,
+          "card": null,
+          "post_choice_army_transfers": [],
+          "holds_army_at_finish": false,
+          "next_city": null,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 62
+          },
+          "acquired_target_turn": 62
+        }
+      }
+    },
+    {
+      "board": 998731116,
+      "field": "peers",
+      "seat": 2,
+      "turn": 40,
+      "target": 48,
+      "own_vp": 3,
+      "rival_visible_points": [
+        2,
+        4,
+        6
+      ],
+      "hand": [
+        1,
+        1,
+        4,
+        1,
+        1
+      ],
+      "public_knights": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "initial_holder": null,
+      "prices": {
+        "stock_settlement": 48,
+        "released_margin": 0.09692028985507228,
+        "army_margin": 0.015398550724637472,
+        "continuation_margin": 0.08695652173913049,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.25,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 4.5,
+                "first_new_army_own_turn_capped_5": 1.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.5,
+                  0.5
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.25,
+                "award_changes": 0.25,
+                "city": 0.75,
+                "claimed": 0.25,
+                "claimed_unheld_army": 0.25,
+                "first_city_own_turn_capped_5": 2.75,
+                "first_new_army_own_turn_capped_5": 4.25,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.25,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.5,
+                  0.5
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 4.0,
+                "first_new_army_own_turn_capped_5": 4.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 1.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 3.0,
+                "first_new_army_own_turn_capped_5": 3.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 4.0,
+                "first_site_own_turn_capped_5": 4.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 2.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 1.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 1.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 2.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.5217391304347827,
+            "MONOPOLY": 0.08695652173913043,
+            "ROAD_BUILDING": 0.08695652173913043,
+            "VICTORY_POINT": 0.21739130434782608,
+            "YEAR_OF_PLENTY": 0.08695652173913043
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 4,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 1,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.7391304347826088,
+              "award_changes": 0.8260869565217392,
+              "city": 0.30434782608695654,
+              "claimed": 0.8260869565217392,
+              "claimed_unheld_army": 0.8260869565217392,
+              "first_city_own_turn_capped_5": 4.391304347826088,
+              "first_new_army_own_turn_capped_5": 2.608695652173913,
+              "first_site_own_turn_capped_5": 2.0,
+              "focal_finished": 0.0,
+              "held_at_end": 0.8260869565217392,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 0.6956521739130436,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 0.9130434782608696,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.0,
+                0.5652173913043479,
+                0.4347826086956522
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.6086956521739131,
+              "award_changes": 0.2173913043478261,
+              "city": 0.5652173913043479,
+              "claimed": 0.2173913043478261,
+              "claimed_unheld_army": 0.2173913043478261,
+              "first_city_own_turn_capped_5": 3.391304347826087,
+              "first_new_army_own_turn_capped_5": 4.434782608695652,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.0,
+              "held_at_end": 0.2173913043478261,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 1.0,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 1.0,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.0,
+                0.4782608695652174,
+                0.5217391304347827
+              ]
+            }
+          },
+          "margin": 0.08695652173913049,
+          "reason": "retain_previous_in_tie_band",
+          "target": 48,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 10,
+          "end_turn": 104,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              60,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": true,
+          "next_city": 44,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 40
+          },
+          "acquired_target_turn": 40
+        },
+        "priced": {
+          "buys": true,
+          "winner": 2,
+          "focal_points": 10,
+          "end_turn": 80,
+          "card": "VICTORY_POINT",
+          "post_choice_army_transfers": [
+            [
+              52,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": true,
+          "next_city": 68,
+          "settlement_fate": {
+            "actor": 2,
+            "elapsed_table_turns": 4,
+            "status": "exact_focal",
+            "turn": 44,
+            "vertex": 48
+          },
+          "acquired_target_turn": 44
+        },
+        "army": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 10,
+          "end_turn": 104,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              60,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": true,
+          "next_city": 44,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 40
+          },
+          "acquired_target_turn": 40
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 2,
+          "focal_points": 10,
+          "end_turn": 104,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              60,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": true,
+          "next_city": 44,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 40
+          },
+          "acquired_target_turn": 40
+        }
+      }
+    },
+    {
+      "board": 998731123,
+      "field": "mixed",
+      "seat": 1,
+      "turn": 51,
+      "target": 12,
+      "own_vp": 3,
+      "rival_visible_points": [
+        2,
+        2,
+        4
+      ],
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "public_knights": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "initial_holder": null,
+      "prices": {
+        "stock_settlement": 12,
+        "released_margin": 0.18475877192982448,
+        "army_margin": 0.3575657894736841,
+        "continuation_margin": -0.14035087719298245,
+        "public_continuation": {
+          "buy_card": false,
+          "by_face": {
+            "KNIGHT": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 1.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.3333333333333333,
+                  0.0,
+                  0.6666666666666666
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 1.0,
+                "claimed_unheld_army": 1.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 2.333333333333333,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 1.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.6666666666666666,
+                  0.0,
+                  0.3333333333333333
+                ]
+              }
+            },
+            "MONOPOLY": {
+              "card": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "ROAD_BUILDING": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "VICTORY_POINT": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.5,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 4.5,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.5,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.5,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 0.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              }
+            },
+            "YEAR_OF_PLENTY": {
+              "card": {
+                "army_at_finish": 0.0,
+                "award_changes": 1.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 5.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 0.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 0.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "settlement": {
+                "army_at_finish": 1.0,
+                "award_changes": 0.0,
+                "city": 0.0,
+                "claimed": 0.0,
+                "claimed_unheld_army": 0.0,
+                "first_city_own_turn_capped_5": 5.0,
+                "first_new_army_own_turn_capped_5": 5.0,
+                "first_site_own_turn_capped_5": 0.0,
+                "focal_finished": 0.0,
+                "held_at_end": 0.0,
+                "leading_rival_finished": 0.0,
+                "lost_army": 0.0,
+                "next_city_at_target": 0.0,
+                "next_settlement_at_target": 1.0,
+                "rival_finish_table_turn_capped_17": 17.0,
+                "rival_finished": 0.0,
+                "site": 1.0,
+                "third_party_finished": 0.0,
+                "took_army_from_rival": 0.0,
+                "win_by_seat": [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "draw_probabilities": {
+            "KNIGHT": 0.4210526315789474,
+            "MONOPOLY": 0.10526315789473685,
+            "ROAD_BUILDING": 0.10526315789473685,
+            "VICTORY_POINT": 0.2631578947368421,
+            "YEAR_OF_PLENTY": 0.10526315789473685
+          },
+          "evaluated": true,
+          "face_counts": {
+            "KNIGHT": 3,
+            "MONOPOLY": 1,
+            "ROAD_BUILDING": 1,
+            "VICTORY_POINT": 2,
+            "YEAR_OF_PLENTY": 1
+          },
+          "lines": {
+            "card": {
+              "army_at_finish": 0.5263157894736843,
+              "award_changes": 0.6578947368421053,
+              "city": 0.0,
+              "claimed": 0.4210526315789474,
+              "claimed_unheld_army": 0.4210526315789474,
+              "first_city_own_turn_capped_5": 5.0,
+              "first_new_army_own_turn_capped_5": 3.3157894736842106,
+              "first_site_own_turn_capped_5": 4.86842105263158,
+              "focal_finished": 0.0,
+              "held_at_end": 0.4210526315789474,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 0.13157894736842105,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 0.13157894736842105,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.24561403508771928,
+                0.0,
+                0.7543859649122807
+              ]
+            },
+            "settlement": {
+              "army_at_finish": 0.5263157894736843,
+              "award_changes": 0.4210526315789474,
+              "city": 0.0,
+              "claimed": 0.4210526315789474,
+              "claimed_unheld_army": 0.4210526315789474,
+              "first_city_own_turn_capped_5": 5.0,
+              "first_new_army_own_turn_capped_5": 3.8771929824561404,
+              "first_site_own_turn_capped_5": 0.0,
+              "focal_finished": 0.0,
+              "held_at_end": 0.4210526315789474,
+              "leading_rival_finished": 0.0,
+              "lost_army": 0.0,
+              "next_city_at_target": 0.0,
+              "next_settlement_at_target": 1.0,
+              "rival_finish_table_turn_capped_17": 17.0,
+              "rival_finished": 0.0,
+              "site": 1.0,
+              "third_party_finished": 0.0,
+              "took_army_from_rival": 0.0,
+              "win_by_seat": [
+                0.0,
+                0.38596491228070173,
+                0.0,
+                0.6140350877192983
+              ]
+            }
+          },
+          "margin": -0.14035087719298245,
+          "reason": "native_win_margin",
+          "target": 12,
+          "worlds": 8
+        }
+      },
+      "outcomes": {
+        "stock": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 10,
+          "end_turn": 79,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              75,
+              1,
+              3
+            ]
+          ],
+          "holds_army_at_finish": true,
+          "next_city": 79,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 51
+          },
+          "acquired_target_turn": 51
+        },
+        "priced": {
+          "buys": true,
+          "winner": 3,
+          "focal_points": 6,
+          "end_turn": 85,
+          "card": "ROAD_BUILDING",
+          "post_choice_army_transfers": [
+            [
+              76,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": null,
+          "settlement_fate": {
+            "actor": 1,
+            "elapsed_table_turns": 20,
+            "status": "blocked_adjacent_focal",
+            "turn": 71,
+            "vertex": 13
+          },
+          "acquired_target_turn": null
+        },
+        "army": {
+          "buys": true,
+          "winner": 3,
+          "focal_points": 6,
+          "end_turn": 85,
+          "card": "ROAD_BUILDING",
+          "post_choice_army_transfers": [
+            [
+              76,
+              2,
+              3
+            ]
+          ],
+          "holds_army_at_finish": false,
+          "next_city": null,
+          "settlement_fate": {
+            "actor": 1,
+            "elapsed_table_turns": 20,
+            "status": "blocked_adjacent_focal",
+            "turn": 71,
+            "vertex": 13
+          },
+          "acquired_target_turn": null
+        },
+        "continuation": {
+          "buys": false,
+          "winner": 1,
+          "focal_points": 10,
+          "end_turn": 79,
+          "card": null,
+          "post_choice_army_transfers": [
+            [
+              75,
+              1,
+              3
+            ]
+          ],
+          "holds_army_at_finish": true,
+          "next_city": 79,
+          "settlement_fate": {
+            "elapsed_table_turns": 0,
+            "status": "exact_focal",
+            "turn": 51
+          },
+          "acquired_target_turn": 51
+        }
+      }
+    }
+  ]
+}

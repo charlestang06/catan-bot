@@ -1,0 +1,576 @@
+{
+  "layouts": {
+    "registered_layouts_at_baseline": 4493,
+    "registered_new_layouts_including_reserves": 1056,
+    "primary_screen_boards": 352,
+    "additional_independent_boards": {
+      "funded_development_draw": 32,
+      "original_plenty_frequency": 128,
+      "fastest_two_point_replication": 96
+    },
+    "per_stage": {
+      "finish/fresh": 96,
+      "finish/holdout": 96,
+      "defense/screen": 64,
+      "defense/confirmation": 96,
+      "midgame/screen": 80,
+      "midgame/confirmation": 96,
+      "discard/screen": 64,
+      "discard/confirm": 96,
+      "deadline/screen": 48,
+      "deadline/holdout": 64
+    }
+  },
+  "comparisons": {
+    "finish/previous": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 32,
+        "challenger_wins": 32,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 22,
+        "challenger_wins": 22,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "finish/extended": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 32,
+        "challenger_wins": 32,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 22,
+        "challenger_wins": 22,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "defense/ports": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 21,
+        "challenger_wins": 20,
+        "changed_traces": 6,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -1.5625,
+        "interval95_pp": [
+          -4.6875,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 7,
+        "challenger_wins": 6,
+        "changed_traces": 3,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -3.125,
+        "interval95_pp": [
+          -9.375,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 14,
+        "challenger_wins": 14,
+        "changed_traces": 3,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "defense/cards": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 21,
+        "challenger_wins": 20,
+        "changed_traces": 7,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -1.5625,
+        "interval95_pp": [
+          -4.6875,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 7,
+        "challenger_wins": 6,
+        "changed_traces": 3,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -3.125,
+        "interval95_pp": [
+          -9.375,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 14,
+        "challenger_wins": 14,
+        "changed_traces": 4,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "midgame/fast": {
+      "all": {
+        "boards": 80,
+        "stock_wins": 20,
+        "challenger_wins": 24,
+        "changed_traces": 14,
+        "gained": 4,
+        "lost": 0,
+        "delta_pp": 5.0,
+        "interval95_pp": [
+          1.25,
+          10.0
+        ],
+        "paired_one_sided_p": 0.0625
+      },
+      "peers": {
+        "boards": 40,
+        "stock_wins": 8,
+        "challenger_wins": 10,
+        "changed_traces": 6,
+        "gained": 2,
+        "lost": 0,
+        "delta_pp": 5.0,
+        "interval95_pp": [
+          0.0,
+          12.5
+        ],
+        "paired_one_sided_p": 0.25
+      },
+      "mixed": {
+        "boards": 40,
+        "stock_wins": 12,
+        "challenger_wins": 14,
+        "changed_traces": 8,
+        "gained": 2,
+        "lost": 0,
+        "delta_pp": 5.0,
+        "interval95_pp": [
+          0.0,
+          12.5
+        ],
+        "paired_one_sided_p": 0.25
+      }
+    },
+    "midgame/terminal": {
+      "all": {
+        "boards": 80,
+        "stock_wins": 20,
+        "challenger_wins": 20,
+        "changed_traces": 10,
+        "gained": 2,
+        "lost": 2,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          -5.0,
+          5.0
+        ],
+        "paired_one_sided_p": 0.6875
+      },
+      "peers": {
+        "boards": 40,
+        "stock_wins": 8,
+        "challenger_wins": 8,
+        "changed_traces": 3,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 40,
+        "stock_wins": 12,
+        "challenger_wins": 12,
+        "changed_traces": 7,
+        "gained": 2,
+        "lost": 2,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          -10.0,
+          10.0
+        ],
+        "paired_one_sided_p": 0.6875
+      }
+    },
+    "discard/adaptive": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 21,
+        "challenger_wins": 21,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 11,
+        "challenger_wins": 11,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "deadline/terminal": {
+      "all": {
+        "boards": 48,
+        "stock_wins": 21,
+        "challenger_wins": 21,
+        "changed_traces": 5,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 24,
+        "stock_wins": 11,
+        "challenger_wins": 11,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 24,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 3,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "deadline/deadline": {
+      "all": {
+        "boards": 48,
+        "stock_wins": 21,
+        "challenger_wins": 21,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 24,
+        "stock_wins": 11,
+        "challenger_wins": 11,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 24,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    }
+  },
+  "journals": {
+    "finish": "66c3a7d57a92ccf26b4f5f16e443dd7ede0f813dbdec2bed361b3530b3ac1bce",
+    "defense": "f3f7a45d222cf77085befd523b6b4b20441a4d9e3dcd66967539a7eee4140d01",
+    "midgame": "bba8fbf07dd70638089bbb964038652e7586ee1eda39492f463673c619dbf82d",
+    "discard": "e7e7d00916c8ba38511f7a9ba98a27f09d3b6e15354ff6187ea03d97011f63e2",
+    "deadline": "ca3ecad8f90ca16a391079d36a649b9f61e05a245365b0a4e9e25ffb197c8758",
+    "funded_development_draw": "93a8fa2ceaa31dd8d069fe39b72d34e05dd695c0c529afdce8eff96d135dbe0b",
+    "original_plenty_frequency": "38c0b61fb016fef60ec4973c6f1d1514dc6b38e744ff5d3450a88753cb485f00",
+    "fastest_two_point_replication": "169fbee2716adeaeb7670ff8e211d7c4e0cb02633f8038d7399bf6c970f5f5dd"
+  },
+  "follow_up": {
+    "funded_development_draw": {
+      "all": {
+        "boards": 32,
+        "stock_wins": 6,
+        "challenger_wins": 6,
+        "changed_traces": 4,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 16,
+        "stock_wins": 3,
+        "challenger_wins": 3,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 16,
+        "stock_wins": 3,
+        "challenger_wins": 3,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "original_plenty_frequency": {
+      "all": {
+        "boards": 128,
+        "stock_wins": 36,
+        "challenger_wins": 36,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 64,
+        "stock_wins": 14,
+        "challenger_wins": 14,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 64,
+        "stock_wins": 22,
+        "challenger_wins": 22,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "fastest_two_point_replication": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 28,
+        "challenger_wins": 28,
+        "changed_traces": 23,
+        "gained": 1,
+        "lost": 1,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          -3.125,
+          3.125
+        ],
+        "paired_one_sided_p": 0.75
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 10,
+        "challenger_wins": 11,
+        "changed_traces": 7,
+        "gained": 1,
+        "lost": 0,
+        "delta_pp": 2.0833333333333335,
+        "interval95_pp": [
+          0.0,
+          6.25
+        ],
+        "paired_one_sided_p": 0.5
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 18,
+        "challenger_wins": 17,
+        "changed_traces": 16,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -2.0833333333333335,
+        "interval95_pp": [
+          -6.25,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    }
+  },
+  "release_on_fresh_boards": {
+    "peers": {
+      "boards": 304,
+      "stock_wins": 74
+    },
+    "mixed": {
+      "boards": 304,
+      "stock_wins": 111
+    }
+  }
+}

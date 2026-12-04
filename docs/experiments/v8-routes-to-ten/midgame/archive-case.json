@@ -1,0 +1,490 @@
+{
+  "board": 811220013,
+  "field": "mixed",
+  "seat": 2,
+  "chance": 14681984196825176055,
+  "layout": "80e0283ab1fa43ffcc86c3230d9a95dec449c2749619aa16db7c335ced62685b",
+  "stock": {
+    "turn": 80,
+    "points": [
+      9,
+      4,
+      10,
+      6
+    ],
+    "winner": 2,
+    "trace": "07723906cc458f544ceca03ed9b01b5cfc649ca68f00bd2ef336c9c74ade74bc",
+    "root": null,
+    "stats": {}
+  },
+  "fast": {
+    "turn": 70,
+    "points": [
+      10,
+      4,
+      9,
+      6
+    ],
+    "winner": 0,
+    "trace": "1957a7fdce47dabcebc4d3364201efb5dd53250c3325657571c75eb31d03ae40",
+    "root": {
+      "turn": 40,
+      "version": 140,
+      "own": 5,
+      "peak": 3,
+      "hand": [
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "stock": [
+        "BUILD_ROAD",
+        69
+      ],
+      "selected": [
+        "BUILD_ROAD",
+        28
+      ],
+      "route": "road_award",
+      "stock_route": "settle_city",
+      "before": 4.203125,
+      "after": 2.4296875,
+      "steps": [
+        [
+          "BUILD_ROAD",
+          28
+        ],
+        [
+          "BUILD_ROAD",
+          6
+        ]
+      ],
+      "family_prices": {
+        "road_award": 2.4296875,
+        "settle_city": 4.203125
+      }
+    },
+    "stats": {
+      "opportunities": 2,
+      "fired": 1,
+      "followed": 1,
+      "follow_override": 1
+    },
+    "delivery": {
+      "exact_route": 44,
+      "two_points": 44,
+      "scoring_or_building": [
+        [
+          40,
+          "BUILD_ROAD",
+          28,
+          5
+        ],
+        [
+          44,
+          "BUILD_ROAD",
+          6,
+          7
+        ],
+        [
+          44,
+          "BUILD_ROAD",
+          69,
+          7
+        ],
+        [
+          48,
+          "BUILD_ROAD",
+          66,
+          7
+        ],
+        [
+          48,
+          "BUILD_ROAD",
+          13,
+          7
+        ]
+      ]
+    },
+    "stock_delivery_same_target": {
+      "exact_route": null,
+      "two_points": 52,
+      "scoring_or_building": [
+        [
+          40,
+          "BUILD_ROAD",
+          69,
+          5
+        ],
+        [
+          44,
+          "BUILD_SETTLEMENT",
+          50,
+          6
+        ],
+        [
+          44,
+          "BUILD_ROAD",
+          13,
+          6
+        ],
+        [
+          48,
+          "BUILD_ROAD",
+          15,
+          6
+        ],
+        [
+          52,
+          "BUILD_ROAD",
+          9,
+          8
+        ]
+      ]
+    }
+  },
+  "terminal": {
+    "turn": 66,
+    "points": [
+      10,
+      4,
+      8,
+      5
+    ],
+    "winner": 0,
+    "trace": "2cd0cd84a96814fabe4bf1ac1735ba555d149d065a14162b68ecf252eee40339",
+    "root": {
+      "version": 128,
+      "turn": 36,
+      "own": 4,
+      "peak": 3,
+      "stock": [
+        "BUILD_SETTLEMENT",
+        48
+      ],
+      "stock_route": "settle_city",
+      "stock_steps": [
+        [
+          "BUILD_SETTLEMENT",
+          48
+        ],
+        [
+          "BUILD_CITY",
+          48
+        ]
+      ],
+      "selected": [
+        "BUILD_ROAD",
+        28
+      ],
+      "route": "road_award",
+      "steps": [
+        [
+          "BUILD_ROAD",
+          28
+        ],
+        [
+          "BUILD_ROAD",
+          65
+        ]
+      ],
+      "before": 7.625,
+      "after": 6.5078125,
+      "stock_projection": {
+        "funded": true,
+        "two_time": 3,
+        "estimated_finish": 8.0,
+        "tail": 5.0,
+        "income": 3.666666666666667,
+        "ratios": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "points": 6,
+        "continuation": [
+          [
+            "BUILD_ROAD",
+            28
+          ],
+          [
+            "BUILD_ROAD",
+            10
+          ],
+          [
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            "BUILD_ROAD",
+            69
+          ],
+          [
+            "BUILD_SETTLEMENT",
+            50
+          ]
+        ]
+      },
+      "selected_projection": {
+        "funded": true,
+        "two_time": 2,
+        "estimated_finish": 6.0,
+        "tail": 4.0,
+        "income": 3.2222222222222223,
+        "ratios": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "points": 6,
+        "continuation": [
+          [
+            "BUILD_SETTLEMENT",
+            46
+          ],
+          [
+            "BUILD_CITY",
+            22
+          ],
+          [
+            "BUILD_ROAD",
+            10
+          ],
+          [
+            "BUILD_SETTLEMENT",
+            1
+          ],
+          [
+            "BUILD_ROAD",
+            69
+          ],
+          [
+            "BUILD_SETTLEMENT",
+            50
+          ]
+        ]
+      },
+      "fastest": [
+        "BUILD_SETTLEMENT",
+        48
+      ],
+      "fastest_route": "settle_city",
+      "fastest_changes": false
+    },
+    "stats": {
+      "opportunities": 1,
+      "fired": 1,
+      "saved": 1,
+      "followed": 1,
+      "follow_override": 1
+    },
+    "opportunities": [
+      {
+        "version": 128,
+        "turn": 36,
+        "own": 4,
+        "peak": 3,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          48
+        ],
+        "stock_route": "settle_city",
+        "stock_steps": [
+          [
+            "BUILD_SETTLEMENT",
+            48
+          ],
+          [
+            "BUILD_CITY",
+            48
+          ]
+        ],
+        "selected": [
+          "BUILD_ROAD",
+          28
+        ],
+        "route": "road_award",
+        "steps": [
+          [
+            "BUILD_ROAD",
+            28
+          ],
+          [
+            "BUILD_ROAD",
+            65
+          ]
+        ],
+        "before": 7.625,
+        "after": 6.5078125,
+        "stock_projection": {
+          "funded": true,
+          "two_time": 3,
+          "estimated_finish": 8.0,
+          "tail": 5.0,
+          "income": 3.666666666666667,
+          "ratios": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "points": 6,
+          "continuation": [
+            [
+              "BUILD_ROAD",
+              28
+            ],
+            [
+              "BUILD_ROAD",
+              10
+            ],
+            [
+              "BUILD_SETTLEMENT",
+              1
+            ],
+            [
+              "BUILD_ROAD",
+              69
+            ],
+            [
+              "BUILD_SETTLEMENT",
+              50
+            ]
+          ]
+        },
+        "selected_projection": {
+          "funded": true,
+          "two_time": 2,
+          "estimated_finish": 6.0,
+          "tail": 4.0,
+          "income": 3.2222222222222223,
+          "ratios": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "points": 6,
+          "continuation": [
+            [
+              "BUILD_SETTLEMENT",
+              46
+            ],
+            [
+              "BUILD_CITY",
+              22
+            ],
+            [
+              "BUILD_ROAD",
+              10
+            ],
+            [
+              "BUILD_SETTLEMENT",
+              1
+            ],
+            [
+              "BUILD_ROAD",
+              69
+            ],
+            [
+              "BUILD_SETTLEMENT",
+              50
+            ]
+          ]
+        },
+        "fastest": [
+          "BUILD_SETTLEMENT",
+          48
+        ],
+        "fastest_route": "settle_city",
+        "fastest_changes": false
+      }
+    ],
+    "delivery": {
+      "exact_route": 40,
+      "two_points": 40,
+      "scoring_or_building": [
+        [
+          36,
+          "BUILD_ROAD",
+          28,
+          4
+        ],
+        [
+          40,
+          "BUILD_ROAD",
+          65,
+          6
+        ],
+        [
+          44,
+          "BUILD_ROAD",
+          69,
+          6
+        ],
+        [
+          44,
+          "BUILD_SETTLEMENT",
+          48,
+          7
+        ],
+        [
+          48,
+          "BUILD_ROAD",
+          59,
+          7
+        ],
+        [
+          48,
+          "BUILD_ROAD",
+          62,
+          7
+        ]
+      ]
+    },
+    "stock_delivery_same_target": {
+      "exact_route": null,
+      "two_points": 44,
+      "scoring_or_building": [
+        [
+          36,
+          "BUILD_SETTLEMENT",
+          48,
+          5
+        ],
+        [
+          40,
+          "BUILD_ROAD",
+          69,
+          5
+        ],
+        [
+          44,
+          "BUILD_SETTLEMENT",
+          50,
+          6
+        ],
+        [
+          44,
+          "BUILD_ROAD",
+          13,
+          6
+        ],
+        [
+          48,
+          "BUILD_ROAD",
+          15,
+          6
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,695 @@
+{
+  "identity": {
+    "protocol": "a2d12fb6d1094776b8cad912062056ace14e1afd78b9b5e25dfdbd09c23dbfde",
+    "runner": "0403249523b42b9cef99b9f279cbaf3b0c78e2969dcc9619e3bc9ad6b4634c5f",
+    "historical_policy": "c60d509a9ab59c2826956b88883bb918ac4cab53cbf3534703a9f93cb1bb4894",
+    "base_sources": {
+      "baseline": "1b6089fc",
+      "sources": {
+        "v8-routes-to-ten/midgame/route_value.py": "78f02ab0c5830a021fa90b706307adad928c44d10439c081004c64c2f21d7e77",
+        "v8-routes-to-ten/midgame/study.py": "778e9881a23e857ec97d6ce4744e2418c6c0b07d9f4edd2debd6a77b401ba406",
+        "v8-routes-to-ten/midgame/PROTOCOL.md": "89a553264cda3343aa4358435494520ffa7c32d03da6efa8813ede4da686f53a",
+        "v8-strategic-continuations/midgame/candidate.py": "c60d509a9ab59c2826956b88883bb918ac4cab53cbf3534703a9f93cb1bb4894",
+        "v8-strategic-continuations/panel.py": "36bbdab1b9b4a417a24f0268017ac1e7ad0df530ff201636bdc8ffb87710d6eb",
+        "v8-expansion-choice/arena.py": "3112b269ac42e103d36ab6cd5c5dda4cdec336e4629af7c19130a740ce1728e6",
+        "v7-improvements/pricing/panel.py": "814c330a5a09330eb7a352d1328c83e1eee649ffd3001ffef3bc3f0562c06b47"
+      },
+      "game_sources": "61ad0db1c2e693fd416414a778a506c68a626c63d3ad7f84481bcba172c667b8"
+    }
+  },
+  "historical_and_current_registered_layouts_checked": 5293,
+  "schedule": [
+    {
+      "board": 811262000,
+      "field": "peers",
+      "seat": 0,
+      "chance": 17188448843735097668,
+      "layout": "ac4ade47bd1d85aae8ffd5d76d2a078ab096e8c25566c0cffbde767880c97770"
+    },
+    {
+      "board": 811262001,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 3888370145695601917,
+      "layout": "739788167f840b2838441ac4e1169396a66acb748490471ceab4e869d3ab4b0e"
+    },
+    {
+      "board": 811262002,
+      "field": "peers",
+      "seat": 1,
+      "chance": 3640946705907749113,
+      "layout": "091c631572f075293846e249cce39bbd129545bd3ca8e2f574902476a09a29e3"
+    },
+    {
+      "board": 811262003,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 6820854753640160135,
+      "layout": "37dfb96382dcb9f5b95030538e8c32b8ea4abb11065d9a607c5e20ebb9a72675"
+    },
+    {
+      "board": 811262004,
+      "field": "peers",
+      "seat": 2,
+      "chance": 14969236364091117903,
+      "layout": "598f378ca095187332917d16e9a164fcf2be4a2ec30bb25bce5c8b6765b7a383"
+    },
+    {
+      "board": 811262005,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 5617384244123435928,
+      "layout": "7c6e28b0cf64766304ac91d923a1776a5d212e56dcde35e7d8ea3af7e21465f7"
+    },
+    {
+      "board": 811262006,
+      "field": "peers",
+      "seat": 3,
+      "chance": 18173262002469216121,
+      "layout": "2806e764d01d3419b5021760d3f73024f653f3ee16445f9bea42cc731c636dbb"
+    },
+    {
+      "board": 811262007,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 6753562898095999633,
+      "layout": "007b767b21711259e86e8b41273cc0c22be9a8b6948bd994c922f8452a248a1b"
+    },
+    {
+      "board": 811262008,
+      "field": "peers",
+      "seat": 0,
+      "chance": 4486953504983998246,
+      "layout": "a30f9c7ab6d022ef06837470d3796e282beb9efb1c175ad18b253b3b08890ee4"
+    },
+    {
+      "board": 811262009,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 4627938274202648178,
+      "layout": "bfd175d4eb7b2019bebfe6d920cb5c1ba3d5ba657cd51a65aa89de7976a26be7"
+    },
+    {
+      "board": 811262010,
+      "field": "peers",
+      "seat": 1,
+      "chance": 7467076387775231736,
+      "layout": "a5a8de638a4d998b058ea01cbec9c589208367957c4bbae78ce61878d896c77c"
+    },
+    {
+      "board": 811262011,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 1693812785896931625,
+      "layout": "70d9937be5bd14fde6c566120725d9beac7213a30f366dc5aa6c06c21e368f8b"
+    },
+    {
+      "board": 811262012,
+      "field": "peers",
+      "seat": 2,
+      "chance": 17879673116722094282,
+      "layout": "7d5c31be0ae04aab475b6a7c3789eda61adaddbff5b7780d67ede6921d3de32a"
+    },
+    {
+      "board": 811262013,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 2183757135087647644,
+      "layout": "a76047f649b9d3eb9183f6ed4619bdd5885c860047896f9965a47530f52ad4ea"
+    },
+    {
+      "board": 811262014,
+      "field": "peers",
+      "seat": 3,
+      "chance": 10981432046965537001,
+      "layout": "23ce4eb8e8619c4167f0e566418ef92334ab48db249a0dcd788250ad8d29af6f"
+    },
+    {
+      "board": 811262015,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 6962676499094806979,
+      "layout": "3fb268fe13f1b21bf63faf6b73fd74d26542a9b33fb9d3dce90c26d0f9f3f7fa"
+    },
+    {
+      "board": 811262016,
+      "field": "peers",
+      "seat": 0,
+      "chance": 1207954652867951555,
+      "layout": "dfc1462a04bb212b239d706d11f0884d123f5826c51d5dc07bc226199aafaea5"
+    },
+    {
+      "board": 811262017,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 932620286221291009,
+      "layout": "d9069361e1b50077acab110e2d8ac80bcd3cc12f568ce915f701469c10a3b197"
+    },
+    {
+      "board": 811262018,
+      "field": "peers",
+      "seat": 1,
+      "chance": 8199677947251842211,
+      "layout": "e9b504df9296b4b9958fbdb65565176d5b9ae79d31ac34ec41240dcc445ab106"
+    },
+    {
+      "board": 811262019,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 4422805027413372132,
+      "layout": "87ed6c256f5a188a1c63d638a6f21f45adc6c35590784e69486ca1701294f3a9"
+    },
+    {
+      "board": 811262020,
+      "field": "peers",
+      "seat": 2,
+      "chance": 12474360756724693703,
+      "layout": "ccdf01a51c1c07f81cd174fdeaf99bf665fa086b45882a45fdda501ed338c31b"
+    },
+    {
+      "board": 811262021,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 8798885462369809846,
+      "layout": "e411e5f343e2a8427c4b5620e24fb68a7ea51de2d5172c4317beb44e23dd8239"
+    },
+    {
+      "board": 811262022,
+      "field": "peers",
+      "seat": 3,
+      "chance": 131699737663092248,
+      "layout": "e1ee79f9f6ba7a60782e6293baf1afb8b0b9b78f48b017c19179779dbd387e89"
+    },
+    {
+      "board": 811262023,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 4635822292986942334,
+      "layout": "5f2655a5fec9c16af76bd86c1d57a150f3275562fd3c474fb7f7fd2ce355c6d6"
+    },
+    {
+      "board": 811262024,
+      "field": "peers",
+      "seat": 0,
+      "chance": 14394235781602829295,
+      "layout": "7cec3386f3fb42a7abbb2a282774eb5b24585cd5e22f73b382cb83fec2cb223f"
+    },
+    {
+      "board": 811262025,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 6783584154160745499,
+      "layout": "6cc46475593003c45caf6926d18554ea7a6f1cb2e43968805d5273373ff7683d"
+    },
+    {
+      "board": 811262026,
+      "field": "peers",
+      "seat": 1,
+      "chance": 2023035317189626194,
+      "layout": "2292c251dd3fea1a058469a2fd573c5f05318833fdb8f40911ae2d1a0288b1db"
+    },
+    {
+      "board": 811262027,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 1891999664472082189,
+      "layout": "71b6c7e09fb4d3a6b747558d08907f180a51959f29e43a14633369435214b131"
+    },
+    {
+      "board": 811262028,
+      "field": "peers",
+      "seat": 2,
+      "chance": 8109877545863907093,
+      "layout": "3d253510dfc390620393a8130d8f8646372001510faf5350991f522782501d1a"
+    },
+    {
+      "board": 811262029,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 5236067507408460096,
+      "layout": "52f022364217cdd09b01d13ec65553264d47ee01573a7bde3f8f65a94ff577c6"
+    },
+    {
+      "board": 811262030,
+      "field": "peers",
+      "seat": 3,
+      "chance": 5716484708635038086,
+      "layout": "1b91e942952dfbbf932e35695a507afb8702d61b10e92ab648d2e6e46ce98ce5"
+    },
+    {
+      "board": 811262031,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 11111882514892614365,
+      "layout": "5d88ca74fc81c452d62c5d28f6f86fa342e11c55cc1fcea90e649c231353fc6e"
+    },
+    {
+      "board": 811262032,
+      "field": "peers",
+      "seat": 0,
+      "chance": 15175696349277231788,
+      "layout": "f3029ada0477e11ab820554e671cf18e46421eca37f64bbdc14912e204e16812"
+    },
+    {
+      "board": 811262033,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 4393915929270403538,
+      "layout": "573a496606edb4967774f15f6e0969b6290d7822dc184da206a7ec13550a006c"
+    },
+    {
+      "board": 811262034,
+      "field": "peers",
+      "seat": 1,
+      "chance": 1769325323408382195,
+      "layout": "1dfa423031709be4bdf71e51ef59f0e53b8b1972adc9164bcd6108d83790de60"
+    },
+    {
+      "board": 811262035,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 13381793632800104725,
+      "layout": "897f7690f6d449dc27bcb7650bca6bdfb6cd57356af224c6ef2dd4a1dd373190"
+    },
+    {
+      "board": 811262036,
+      "field": "peers",
+      "seat": 2,
+      "chance": 1873930253854063221,
+      "layout": "dcdaab83fc371553f0739cade7e3e78ac4b82db22863ddb5c8f19010cf186fdb"
+    },
+    {
+      "board": 811262037,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 16653526206684108973,
+      "layout": "33594b4293b5ed010cfded0daf58cb825144192759a0a691b283a71f710729c0"
+    },
+    {
+      "board": 811262038,
+      "field": "peers",
+      "seat": 3,
+      "chance": 11008289331699984306,
+      "layout": "fd7c3c0e3ea9da23803ad2cc2a54dacdc26e44d2b5d0b1579e4634541606c8b9"
+    },
+    {
+      "board": 811262039,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 6963722660249177904,
+      "layout": "4245b8bf5a9d89991f523fa31b310b02a392fa2bb2be292d1b31ca9648ffcd7c"
+    },
+    {
+      "board": 811262040,
+      "field": "peers",
+      "seat": 0,
+      "chance": 18427783004779876120,
+      "layout": "7a270660d5549021ba29416c1f3644adb8c8a4cbaa4dd2a9df7c026c90300170"
+    },
+    {
+      "board": 811262041,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 5616328865926132748,
+      "layout": "b51ea09a34702715e3ac5f4025e1251bb6586dd3fd9b6fc5106ade92c3c0e2f1"
+    },
+    {
+      "board": 811262042,
+      "field": "peers",
+      "seat": 1,
+      "chance": 18420305103120151802,
+      "layout": "85b2d63f09887b3e05ca58c83730e663f15e32f586c1f674b8bd5617dc43b4c6"
+    },
+    {
+      "board": 811262043,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 14098638273480352932,
+      "layout": "7798a0d53dd78d44bcb02a6d10b148b12cd538e7d9e144cbd19f72eed795bd04"
+    },
+    {
+      "board": 811262044,
+      "field": "peers",
+      "seat": 2,
+      "chance": 12006723723700294664,
+      "layout": "2f9cbae33c7211fb7f9ac90c8243700ba7c566618f749e4757d8abd015dd0fb7"
+    },
+    {
+      "board": 811262045,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 11550703976576332071,
+      "layout": "01f8c27efac8b6096e0eba5b6cd7aacfda603d88ac8beb35dcb1d1328db83a82"
+    },
+    {
+      "board": 811262046,
+      "field": "peers",
+      "seat": 3,
+      "chance": 18127392538843284244,
+      "layout": "194cdb19b8836604cecb96f3656733b8344084a074d1032facc229436adef9e7"
+    },
+    {
+      "board": 811262047,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 5327397320190799943,
+      "layout": "f6b7815d5fadce22705c6d8afe763c84c0177aa99f86cd36370765f40f565ed4"
+    },
+    {
+      "board": 811262048,
+      "field": "peers",
+      "seat": 0,
+      "chance": 16181400331679523810,
+      "layout": "2d9c28ff19f5561a9d3e4862a6fc2009df25584189eec1587332be21d206f36c"
+    },
+    {
+      "board": 811262049,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 16005884455585437972,
+      "layout": "93085579124914152b6e042316d20a8596cb8cad29158635d35f725540e7b44f"
+    },
+    {
+      "board": 811262050,
+      "field": "peers",
+      "seat": 1,
+      "chance": 11579705568666701104,
+      "layout": "346bc38238b50aadee4c6a3088d70210a21f48206f36aaacddeb21ccdcbc657a"
+    },
+    {
+      "board": 811262051,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 13586286297476552094,
+      "layout": "baa12702749e18f07a658cddeae0dc631403f7877ac38529ee720050174578f5"
+    },
+    {
+      "board": 811262052,
+      "field": "peers",
+      "seat": 2,
+      "chance": 8626143767897414774,
+      "layout": "79c7eb8e1ba11d6f74a68c836c7bd5625e8834fbda1bac438dbff186965f761d"
+    },
+    {
+      "board": 811262053,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 14420799842762559793,
+      "layout": "db2be1cd4ceef6f0d401e90a24bedcd12edbddd21a14cbc1710a937b3f62f54a"
+    },
+    {
+      "board": 811262054,
+      "field": "peers",
+      "seat": 3,
+      "chance": 829954052781148936,
+      "layout": "b2aa14a08eff6dcdeae36415b170e5cb2aadcb5bcd79e6f207243bc3adee978b"
+    },
+    {
+      "board": 811262055,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 999492085154867452,
+      "layout": "5dd86352e98b601a26de4629807e579d57138d85a133f51e419781a0cb0a71bf"
+    },
+    {
+      "board": 811262056,
+      "field": "peers",
+      "seat": 0,
+      "chance": 1024408736425430143,
+      "layout": "2f3039ad14e5fe0a1294cfa5a6c9ebd060d358bea32d0736b47f5e077b5929fd"
+    },
+    {
+      "board": 811262057,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 11810046508008056216,
+      "layout": "16d650c844c3b62fb9d7d819906c8fd92a5f783af13dfb85592001851db29dd5"
+    },
+    {
+      "board": 811262058,
+      "field": "peers",
+      "seat": 1,
+      "chance": 17236161829731478989,
+      "layout": "e9854b8fc8ed6e3a403ae08b512905f6cfb31361136db806d810606ac1940e8d"
+    },
+    {
+      "board": 811262059,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 14173575947945815355,
+      "layout": "51944ed1c40a49df62a46da92772b90e96cceb9253bdff859d45221babdefdc6"
+    },
+    {
+      "board": 811262060,
+      "field": "peers",
+      "seat": 2,
+      "chance": 1506610115663565235,
+      "layout": "6465045ee06437a9cd3d154717ed4ffe0b08f9647be41367217148023223ea60"
+    },
+    {
+      "board": 811262061,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 12935693743272857653,
+      "layout": "3ffaf01c559a3f527f943f2e7f0ee90900c84691e418773129d6144d9ddd8db6"
+    },
+    {
+      "board": 811262062,
+      "field": "peers",
+      "seat": 3,
+      "chance": 184503252248697375,
+      "layout": "685bd6bd3c8e8aef4a69d56d5080d4656f8e7a94a9cc5f84029ec63d1f2ba397"
+    },
+    {
+      "board": 811262063,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 3649270173981081139,
+      "layout": "4f7bdc46f059e073e583894df05bf970c76480b6afe627d5234972c619304bcb"
+    },
+    {
+      "board": 811262064,
+      "field": "peers",
+      "seat": 0,
+      "chance": 5507288487758322751,
+      "layout": "ff5be4e8c79563c7e5f9da8e77185458e520004a73c251efc8ac81e02f5c7aef"
+    },
+    {
+      "board": 811262065,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 14648862084109062593,
+      "layout": "08bcf6f869aba9ec4113ac4b94aa0d65a50e8c660e79e41ba9fc621ae6afbb62"
+    },
+    {
+      "board": 811262066,
+      "field": "peers",
+      "seat": 1,
+      "chance": 12037847691828520423,
+      "layout": "ac2dd16607cc7b73382f7e34530ea9acbbc7caef502b6c420eb9c34f2bb437c4"
+    },
+    {
+      "board": 811262067,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 18037153653370549092,
+      "layout": "4f5e5a5c962a050ef8444baadd783d18247bfaa00ef741bdec5d6d8314fb6e34"
+    },
+    {
+      "board": 811262068,
+      "field": "peers",
+      "seat": 2,
+      "chance": 16691545508897240,
+      "layout": "c74bcb2135f3635ed89995e8c0690bd5ccb6f0cb3e8eb7b62fef0fb25e9c5fa0"
+    },
+    {
+      "board": 811262069,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 1119852969908003480,
+      "layout": "f832494e7fd65cf77bed743e57d69c5cfa2d7ab669dfe3a661d28f461f9cb2c2"
+    },
+    {
+      "board": 811262070,
+      "field": "peers",
+      "seat": 3,
+      "chance": 4673825511620101670,
+      "layout": "7bc47a7a4bdffba50100f7b4dcb17c9f07639c324df50ddd757b29ede9e17513"
+    },
+    {
+      "board": 811262071,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 8427122442563620065,
+      "layout": "084465983acf1182073f205b71cab5c542dc0b4346ed36c625b0eeeb0a6dd9a5"
+    },
+    {
+      "board": 811262072,
+      "field": "peers",
+      "seat": 0,
+      "chance": 14776658763496568774,
+      "layout": "c5ac3831cf0b341911b8b85114c76f0dae6c8b8e2c4409e6648d7b446b646b13"
+    },
+    {
+      "board": 811262073,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 4537504464265035869,
+      "layout": "558667bb28ebd33c1b76faede5722e8875c205a2ebf12ce525486c49ce236966"
+    },
+    {
+      "board": 811262074,
+      "field": "peers",
+      "seat": 1,
+      "chance": 12463594122868883305,
+      "layout": "770b1c2cfa641f50903df164e25d516afd8b673eb2087b0eb331062e6fbaa546"
+    },
+    {
+      "board": 811262075,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 672671325043941233,
+      "layout": "2c2c4d0f44089f5cb04392cb47c03b69d443195f72c16e5956c5e409bd40acfa"
+    },
+    {
+      "board": 811262076,
+      "field": "peers",
+      "seat": 2,
+      "chance": 6273699613275214610,
+      "layout": "cc5d986ae50f4a8964ad86662c291de53885ae71ce93b807eb4bd5e5376acc9c"
+    },
+    {
+      "board": 811262077,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 10087432979012676242,
+      "layout": "f61279b64a4d986a8512f245181b1974eec57601f428a3b1a96cf6bed53e047f"
+    },
+    {
+      "board": 811262078,
+      "field": "peers",
+      "seat": 3,
+      "chance": 3975257965099714682,
+      "layout": "30a243cfe25fabb382e3b02059572e94e30f059de14d4cdbaef7c581045ceabd"
+    },
+    {
+      "board": 811262079,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 3710202069581875507,
+      "layout": "e24b2f110658422a42653f01b522ef8df45f89a50f39cf5902663ae567ec0d20"
+    },
+    {
+      "board": 811262080,
+      "field": "peers",
+      "seat": 0,
+      "chance": 16846145249748110595,
+      "layout": "bcf73ba4ee0ea849068518f9491e00f40f42aca070d59ca39287247a9064025c"
+    },
+    {
+      "board": 811262081,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 3022080192883898814,
+      "layout": "c4fb6a6bd022dceeeea4ad6a8732abbee8363e4a53c145366da2e2c7610a6099"
+    },
+    {
+      "board": 811262082,
+      "field": "peers",
+      "seat": 1,
+      "chance": 6964105362044419962,
+      "layout": "cf6ce31579f729673863755f4798837281486606dd8b1631cf45472dbdd7a047"
+    },
+    {
+      "board": 811262083,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 9520332680732767541,
+      "layout": "b92959e1c1d6b5769466e55c899c6a23902fcd3607f2f6c2896e9a7f6fba6753"
+    },
+    {
+      "board": 811262084,
+      "field": "peers",
+      "seat": 2,
+      "chance": 16473467493655699962,
+      "layout": "2c4b181a19a94814acf298b2855c43409aab1a1835755751e99e540071a3803c"
+    },
+    {
+      "board": 811262085,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 13900409032471373349,
+      "layout": "fa1aee9148baa3fd3ed0dce1a7f656d5232522e4e8b5119832f34bf9d7ddd397"
+    },
+    {
+      "board": 811262086,
+      "field": "peers",
+      "seat": 3,
+      "chance": 14792179149007078979,
+      "layout": "e124f6e6c68e1fc95ad6ae956ff367dbb5fe5c34527f52ed035f753091c1e87f"
+    },
+    {
+      "board": 811262087,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 10410260643115073008,
+      "layout": "557d83289d04edf044493eef0e7f5df723411a93509ef116a722d3d2e9c5642b"
+    },
+    {
+      "board": 811262088,
+      "field": "peers",
+      "seat": 0,
+      "chance": 12304895086742504087,
+      "layout": "8d2de3b21333ded529bdcd66c4295b769c1cbb1e8244900967ed8d85834d6cdc"
+    },
+    {
+      "board": 811262089,
+      "field": "mixed",
+      "seat": 0,
+      "chance": 1011771636331869050,
+      "layout": "5a1cd71f2f9f0c434e02e00707c239927a3c505fa8c6b5bbecff5f93df6a58e9"
+    },
+    {
+      "board": 811262090,
+      "field": "peers",
+      "seat": 1,
+      "chance": 5814632993831604507,
+      "layout": "99d88c30d9ee617d91ec55695ef0027a77a6229db4d41fa6d45b7447c0705c77"
+    },
+    {
+      "board": 811262091,
+      "field": "mixed",
+      "seat": 1,
+      "chance": 18079028592707030989,
+      "layout": "0a1d062d0b1d903b1d5d8af80c42c591ec1e8386ccb1550d9e8d878da67f1f05"
+    },
+    {
+      "board": 811262092,
+      "field": "peers",
+      "seat": 2,
+      "chance": 694019456236992224,
+      "layout": "b431c1f065eee35647647e2f388d8d772f396a26fc8cd40b9636c43875bd48c0"
+    },
+    {
+      "board": 811262093,
+      "field": "mixed",
+      "seat": 2,
+      "chance": 11096683533241511412,
+      "layout": "08d0459b37c0c4bcc446f3af0c35f4e9048e8432b330733f3f08f65178ebb85f"
+    },
+    {
+      "board": 811262094,
+      "field": "peers",
+      "seat": 3,
+      "chance": 3335492176069005277,
+      "layout": "03e4c40cd332cbab0a9ead21cf753df1219cb61c78f6be3d2ccbdb04bcb2efc6"
+    },
+    {
+      "board": 811262095,
+      "field": "mixed",
+      "seat": 3,
+      "chance": 16339235891901512999,
+      "layout": "5f8a1f191e7ba88bcfa8388a02c7d2e08a5bae2d2164f8d99ac0744f05e43ae3"
+    }
+  ]
+}

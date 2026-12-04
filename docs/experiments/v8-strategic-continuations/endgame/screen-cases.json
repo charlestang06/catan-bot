@@ -1,0 +1,1451 @@
+{
+  "robber": {
+    "counts": {
+      "decisions": 8,
+      "robber": 8,
+      "robber_same_modeled_winner_shares": 0,
+      "robber_both_zero_modeled_wins": 0,
+      "robber_own_or_defense_share_improved": 8,
+      "changed_hex": 8,
+      "changed_victim": 7,
+      "stock_rival_won_before_next": 3,
+      "selected_rival_won_before_next": 3,
+      "bought_next_turn": 1,
+      "gave_up_next_turn": 1,
+      "any_winner_flips": 2,
+      "focal_win_flips": 1
+    },
+    "cases": [
+      {
+        "board": 811210025,
+        "field": "mixed",
+        "seat": 0,
+        "turn": 50,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 3
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 5
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          -0.167,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            52
+          ],
+          [
+            2,
+            52
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      },
+      {
+        "board": 811210028,
+        "field": "peers",
+        "seat": 2,
+        "turn": 52,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 3
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 16
+        },
+        "projected_win_change_by_seat": [
+          -0.25,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            0,
+            58
+          ],
+          [
+            0,
+            58
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      },
+      {
+        "board": 811210030,
+        "field": "peers",
+        "seat": 3,
+        "turn": 61,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 1,
+          "target": 17
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 2,
+          "target": 5
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          -0.042,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            64
+          ],
+          [
+            2,
+            68
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      },
+      {
+        "board": 811210045,
+        "field": "mixed",
+        "seat": 2,
+        "turn": 56,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 1,
+          "target": 8
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 0
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.125,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            60
+          ],
+          [
+            2,
+            64
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      },
+      {
+        "board": 811210072,
+        "field": "peers",
+        "seat": 0,
+        "turn": 70,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 2,
+          "target": 5
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 15
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          -0.083
+        ],
+        "outcomes": [
+          [
+            1,
+            83
+          ],
+          [
+            2,
+            84
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      },
+      {
+        "board": 811210076,
+        "field": "peers",
+        "seat": 2,
+        "turn": 48,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 6
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 1,
+          "target": 1
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          -0.125,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            1,
+            55
+          ],
+          [
+            1,
+            59
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      },
+      {
+        "board": 811210084,
+        "field": "peers",
+        "seat": 2,
+        "turn": 68,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 3
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 16
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.083,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            72
+          ],
+          [
+            3,
+            69
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      },
+      {
+        "board": 811210090,
+        "field": "peers",
+        "seat": 1,
+        "turn": 59,
+        "origin": "robber",
+        "stock": {
+          "kind": "MOVE_ROBBER",
+          "partner": 2,
+          "target": 15
+        },
+        "selected": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 1
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          -0.042,
+          -0.042
+        ],
+        "outcomes": [
+          [
+            2,
+            60
+          ],
+          [
+            2,
+            60
+          ]
+        ],
+        "responses": [
+          null,
+          null
+        ]
+      }
+    ]
+  },
+  "trade": {
+    "counts": {
+      "decisions": 29,
+      "incoming": 26,
+      "incoming_same_modeled_winner_shares": 24,
+      "incoming_both_zero_modeled_wins": 23,
+      "incoming_own_or_defense_share_improved": 2,
+      "stock_rival_won_before_next": 1,
+      "selected_rival_won_before_next": 0,
+      "bought_next_turn": 1,
+      "gave_up_next_turn": 0,
+      "outgoing": 3,
+      "outgoing_same_modeled_winner_shares": 0,
+      "outgoing_both_zero_modeled_wins": 0,
+      "outgoing_own_or_defense_share_improved": 3,
+      "focal_win_flips": 1,
+      "any_winner_flips": 3
+    },
+    "cases": [
+      {
+        "board": 811210000,
+        "field": "peers",
+        "seat": 0,
+        "turn": 36,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            3,
+            57
+          ],
+          [
+            3,
+            57
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210011,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 71,
+        "origin": "outgoing",
+        "stock": {
+          "give": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "partner": 2,
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "selected": null,
+        "projected_win_change_by_seat": [
+          0.0,
+          0.042,
+          0.0,
+          -0.042
+        ],
+        "outcomes": [
+          [
+            3,
+            77
+          ],
+          [
+            3,
+            77
+          ]
+        ],
+        "responses": [
+          "REJECT_TRADE",
+          "no_offer"
+        ]
+      },
+      {
+        "board": 811210012,
+        "field": "peers",
+        "seat": 2,
+        "turn": 51,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            3,
+            57
+          ],
+          [
+            3,
+            57
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210019,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 48,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            1,
+            71
+          ],
+          [
+            2,
+            68
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210027,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 79,
+        "origin": "outgoing",
+        "stock": {
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "partner": 2,
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "selected": null,
+        "projected_win_change_by_seat": [
+          0.0,
+          0.083,
+          0.0,
+          -0.042
+        ],
+        "outcomes": [
+          [
+            1,
+            83
+          ],
+          [
+            1,
+            83
+          ]
+        ],
+        "responses": [
+          "REJECT_TRADE",
+          "no_offer"
+        ]
+      },
+      {
+        "board": 811210034,
+        "field": "peers",
+        "seat": 1,
+        "turn": 64,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            0,
+            70
+          ],
+          [
+            0,
+            70
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210038,
+        "field": "peers",
+        "seat": 3,
+        "turn": 55,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            3,
+            61
+          ],
+          [
+            3,
+            61
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210041,
+        "field": "mixed",
+        "seat": 0,
+        "turn": 47,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            0,
+            66
+          ],
+          [
+            0,
+            70
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210042,
+        "field": "peers",
+        "seat": 1,
+        "turn": 74,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            3,
+            77
+          ],
+          [
+            3,
+            77
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210048,
+        "field": "peers",
+        "seat": 0,
+        "turn": 55,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            72
+          ],
+          [
+            2,
+            72
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210049,
+        "field": "mixed",
+        "seat": 0,
+        "turn": 65,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            1,
+            71
+          ],
+          [
+            1,
+            107
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210053,
+        "field": "mixed",
+        "seat": 2,
+        "turn": 62,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            64
+          ],
+          [
+            2,
+            68
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210054,
+        "field": "peers",
+        "seat": 3,
+        "turn": 88,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          -0.375,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            88
+          ],
+          [
+            2,
+            92
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210055,
+        "field": "mixed",
+        "seat": 3,
+        "turn": 63,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            3,
+            69
+          ],
+          [
+            3,
+            69
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210056,
+        "field": "peers",
+        "seat": 0,
+        "turn": 68,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            76
+          ],
+          [
+            2,
+            72
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210057,
+        "field": "mixed",
+        "seat": 0,
+        "turn": 41,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            0,
+            62
+          ],
+          [
+            0,
+            58
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210059,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 50,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            1,
+            51
+          ],
+          [
+            1,
+            51
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210060,
+        "field": "peers",
+        "seat": 2,
+        "turn": 64,
+        "origin": "outgoing",
+        "stock": {
+          "give": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "partner": 0,
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "selected": {
+          "give": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "partner": 3,
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "projected_win_change_by_seat": [
+          -0.25,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            68
+          ],
+          [
+            2,
+            68
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "ACCEPT_TRADE"
+        ]
+      },
+      {
+        "board": 811210062,
+        "field": "peers",
+        "seat": 3,
+        "turn": 59,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            80
+          ],
+          [
+            2,
+            88
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210067,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 64,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.042,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            1,
+            95
+          ],
+          [
+            1,
+            95
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210068,
+        "field": "peers",
+        "seat": 2,
+        "turn": 61,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            0,
+            70
+          ],
+          [
+            0,
+            70
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210069,
+        "field": "mixed",
+        "seat": 2,
+        "turn": 57,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            3,
+            65
+          ],
+          [
+            3,
+            61
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210070,
+        "field": "peers",
+        "seat": 3,
+        "turn": 39,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            56
+          ],
+          [
+            2,
+            60
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210072,
+        "field": "peers",
+        "seat": 0,
+        "turn": 56,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            1,
+            83
+          ],
+          [
+            3,
+            61
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210083,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 58,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            76
+          ],
+          [
+            2,
+            68
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210084,
+        "field": "peers",
+        "seat": 2,
+        "turn": 62,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            2,
+            72
+          ],
+          [
+            2,
+            72
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210087,
+        "field": "mixed",
+        "seat": 3,
+        "turn": 76,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            0,
+            106
+          ],
+          [
+            0,
+            98
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210088,
+        "field": "peers",
+        "seat": 0,
+        "turn": 33,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            3,
+            65
+          ],
+          [
+            1,
+            75
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      },
+      {
+        "board": 811210092,
+        "field": "peers",
+        "seat": 2,
+        "turn": 46,
+        "origin": "incoming",
+        "stock": {
+          "kind": "ACCEPT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "selected": {
+          "kind": "REJECT_TRADE",
+          "partner": null,
+          "target": null
+        },
+        "projected_win_change_by_seat": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "outcomes": [
+          [
+            1,
+            51
+          ],
+          [
+            1,
+            51
+          ]
+        ],
+        "responses": [
+          "ACCEPT_TRADE",
+          "REJECT_TRADE"
+        ]
+      }
+    ]
+  }
+}

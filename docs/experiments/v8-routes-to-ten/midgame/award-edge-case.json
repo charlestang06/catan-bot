@@ -1,0 +1,184 @@
+{
+  "board": 811260029,
+  "chance": 6148810785704123845,
+  "field": "mixed",
+  "layout": "3714344cc903824c67e67eb9574247527d092f38180f66c2141de2cad5ec0aba",
+  "seat": 2,
+  "deck_sha256": "f053b3b6b34e4e6746e882cf4df378fc08ded61990d250b25b0d4e018d5aec4a",
+  "root_version": 125,
+  "branches": {
+    "stock": {
+      "trace": "5d977e41b1d4f34f81ea6d9e56035994d371e88db8a2f3df61ff02d25a0c6a4c",
+      "turn": 63,
+      "winner": 1,
+      "points": [
+        4,
+        10,
+        6,
+        4
+      ],
+      "focal_settlements": [
+        {
+          "turn": 2,
+          "vertex": 22,
+          "version": 4
+        },
+        {
+          "turn": 4,
+          "vertex": 2,
+          "version": 10
+        },
+        {
+          "turn": 20,
+          "vertex": 52,
+          "version": 71
+        },
+        {
+          "turn": 40,
+          "vertex": 24,
+          "version": 145
+        }
+      ],
+      "focal_purchases_and_card_plays_from_award": [
+        {
+          "version": 125,
+          "turn": 36,
+          "action": "BUILD_ROAD",
+          "target": 34,
+          "points_after": 6
+        },
+        {
+          "version": 145,
+          "turn": 40,
+          "action": "BUILD_SETTLEMENT",
+          "target": 24,
+          "points_after": 7
+        },
+        {
+          "version": 210,
+          "turn": 56,
+          "action": "BUILD_CITY",
+          "target": 22,
+          "points_after": 8
+        },
+        {
+          "version": 211,
+          "turn": 56,
+          "action": "BUILD_ROAD",
+          "target": 2,
+          "points_after": 8
+        }
+      ]
+    },
+    "terminal": {
+      "trace": "75257a91013a25b6b828bb253e7628f84a840bf5c917d4511c21b98729ee9a76",
+      "turn": 72,
+      "winner": 2,
+      "points": [
+        6,
+        8,
+        10,
+        7
+      ],
+      "focal_settlements": [
+        {
+          "turn": 2,
+          "vertex": 22,
+          "version": 4
+        },
+        {
+          "turn": 4,
+          "vertex": 2,
+          "version": 10
+        },
+        {
+          "turn": 20,
+          "vertex": 52,
+          "version": 71
+        },
+        {
+          "turn": 56,
+          "vertex": 24,
+          "version": 203
+        },
+        {
+          "turn": 60,
+          "vertex": 26,
+          "version": 233
+        }
+      ],
+      "focal_purchases_and_card_plays_from_award": [
+        {
+          "version": 125,
+          "turn": 36,
+          "action": "BUILD_ROAD",
+          "target": 30,
+          "points_after": 6
+        },
+        {
+          "version": 203,
+          "turn": 56,
+          "action": "BUILD_SETTLEMENT",
+          "target": 24,
+          "points_after": 7
+        },
+        {
+          "version": 204,
+          "turn": 56,
+          "action": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "points_after": 7
+        },
+        {
+          "version": 205,
+          "turn": 56,
+          "action": "BUILD_ROAD",
+          "target": 31,
+          "points_after": 7
+        },
+        {
+          "version": 228,
+          "turn": 60,
+          "action": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "points_after": 7
+        },
+        {
+          "version": 233,
+          "turn": 60,
+          "action": "BUILD_SETTLEMENT",
+          "target": 26,
+          "points_after": 8
+        },
+        {
+          "version": 267,
+          "turn": 68,
+          "action": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "points_after": 8
+        },
+        {
+          "version": 269,
+          "turn": 68,
+          "action": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "points_after": 8
+        },
+        {
+          "version": 283,
+          "turn": 72,
+          "action": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "points_after": 10
+        }
+      ],
+      "enforced_steps": [
+        [
+          "BUILD_ROAD",
+          30
+        ]
+      ],
+      "followthrough_calls": 0
+    }
+  }
+}
