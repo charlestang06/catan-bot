@@ -1,19 +1,24 @@
-"""Replay the dynamic V9 parent through the production evaluator in every focal seat."""
+"""Replay the pre-promotion dynamic V9 control through the production evaluator."""
 
 import argparse
 import hashlib
 import json
 import os
+import sys
 from dataclasses import asdict
 from pathlib import Path
 from unittest.mock import patch
 
 import torch
 
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
+
 from colonist_rl.evaluation import evaluate_blocks
 from colonist_rl.v9_matches import V9MatchDriver
 
-HERE = Path(__file__).resolve().parent
+CONTROL = "v9-dynamic-control"
 GAMES = (
     (497620433, ("v9", "v9", "v9")),
     (948302101, ("v9", "heuristic", "greedy_no_trade")),
@@ -25,7 +30,7 @@ def digest(records):
     return hashlib.sha256(data).hexdigest()
 
 
-def replay(seed, opponents):
+def replay(seed, opponents, *, candidate=CONTROL, observe=None):
     games = []
     actions = []
     step = V9MatchDriver.step
@@ -41,7 +46,10 @@ def replay(seed, opponents):
                 asdict(offer) if offer is not None else None,
             )
         )
+        market_count = len(driver.market.history)
         result = step(driver, action, **kwargs)
+        if observe is not None:
+            observe(driver, view, action, result, market_count)
         if result.terminated:
             events = [asdict(event) for event in driver.market.history]
             games.append(
@@ -63,10 +71,17 @@ def replay(seed, opponents):
 
     with patch.object(V9MatchDriver, "step", record):
         result = evaluate_blocks(
-            board_seeds=[seed], candidate="v9", baseline="v9", opponent_lineup=opponents
+            board_seeds=[seed],
+            candidate=candidate,
+            baseline=CONTROL,
+            opponent_lineup=tuple(CONTROL if name == "v9" else name for name in opponents),
         )
     if result["truncations"] or [g["focal_seat"] for g in games] != list(range(4)):
         raise ValueError("expected four terminal games in focal seat order")
+    if observe is not None:
+        for game in games:
+            game["candidate_identity"] = result["candidate_identity"]
+            game["opponent_identities"] = result["opponent_lineup_identities"]
     return games
 
 
@@ -82,7 +97,7 @@ if __name__ == "__main__":
     if args.check:
         expected = json.loads((HERE / "parent-traces.json").read_text())
         if records != expected:
-            raise SystemExit("the production run differs from the dynamic V9 parent")
-        print(f"Verified {len(records)} terminal games and all action and market hashes")
+            raise SystemExit("the historical control differs from the pre-promotion dynamic V9")
+        print(f"Verified {len(records)} historical control games and all action and market hashes")
     else:
         print(json.dumps(records, indent=2))

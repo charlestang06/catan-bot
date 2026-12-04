@@ -4,7 +4,7 @@ Use this index to find a study. Each row uses its own opponents and boards. For 
 
 | Area | Finding | Evidence |
 | --- | --- | --- |
-| V9 planner speed and variants | The directed player used 13.2% less decision CPU on 28 matched boards with identical game traces. On separate 336-board tests, robber won 181 games to the directed control's 173 and neural spending won 166 to 171. On 56 fresh seat assignments, combining them tied robber alone at 31 wins. | [Planner release results](v9-planner-release/README.md) |
+| V9 planner speed and variants | The directed player used 13.2% less decision CPU on 28 matched boards with identical game traces. On separate 336-board tests, robber won 181 games to the directed control's 173 and neural spending won 166 to 171. With directed trading, combining them tied robber alone at 31 wins on 56 fresh seat assignments. The default V9 pairs the combined planner with dynamic trading. | [Planner release results](v9-planner-release/README.md) |
 | Dynamic V9 trading | On 512 matched boards, the dynamic trader won 186 times versus 160 for released V9 (+5.08 percentage points, paired 95% interval +0.39 to +9.77). It closed multiple deals on 744 turns. Another 768 games isolated three trading features. | [Trading results](dynamic-market-arena/README.md) |
 | Funding scoring builds | Funding improved mean capped VP by 0.115 over v5 across 768 paired assignments; the win-rate interval included zero. The maintainer promoted it to the default. | [Funding](funding-default/README.md) |
 | Destination planning | V7 reached its first-road target in 54/128 games versus 22/128 for v6. Both won 50/128; the maintainer made destination planning the default. | [Destination promotion](destination-policy-promotion-2026-12-03/RESULT.md) |

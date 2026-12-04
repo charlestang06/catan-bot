@@ -16,9 +16,9 @@ For an offline match against three dynamic V9 opponents, run `./integrations/jse
 
 ## Current planner
 
-The default player in four-player simulation, evaluation and desktop Practice is **V9 with dynamic trading**. It can negotiate with several opponents, trade again after a deal or a build, and spend the cards it acquires during the same turn. In `simulate` and `evaluate`, use `--candidate v8` to select the earlier planner. [Trading results](docs/experiments/dynamic-market-arena/README.md)
+The default **V9** forecasts robber placement and victim choices, uses a neural model to value purchases and incoming trades, and negotiates with multiple opponents. It can trade again after a deal or build in the same turn. Run `uv run colonist-rl simulate --games 1` for a simulator game or `./integrations/jsettlers/play.sh` for desktop Practice. [Planner and trading comparisons](docs/experiments/v9-planner-release/README.md)
 
-Use `--candidate v9-directed` to play the V9 that faced V8 in the 576-board study. It can offer one trade to one player per turn. The same trading rules apply to `v9-robber` for robber placement and victim choice, `v9-neural-value` for spending and incoming trades, and **`v9-robber-neural-value`** for both. Each can occupy the focal seat or any opponent seat. To play the combined bot in desktop Practice, run `./integrations/jsettlers/play.sh --v9-robber-neural-value`. [Match commands, timing and strength comparisons](docs/experiments/v9-planner-release/README.md)
+`--candidate v9-dynamic-control` selects the previous dynamic V9. For one offer to one player per turn, select `v9-directed` (the V8 study control), `v9-robber`, `v9-neural-value`, or `v9-robber-neural-value`. The last option uses the same robber and economic decisions as the default with that single-offer budget. Each can occupy the focal seat or an opponent seat. [Match commands and results](docs/experiments/v9-planner-release/README.md)
 
 The V8 planner experiments remain available with `--candidate planner`. In fourth seat, reversing the two setup placements raised road-funded starts from 21 to 127 in 256 matched games. Both versions won 74. Use `--no-fourth-seat-road-grant` with that candidate for the previous ordering.
 
@@ -26,7 +26,7 @@ Optional experiments include `--rival-purchases` for predicting the next rival p
 
 ## V9 architecture
 
-V9 observes the board and its own cards, then chooses how to act. A graph neural network ranks opening settlement sites, an economic model values purchases and incoming trades, and a limited simulation compares spending decisions. On its own turn a negotiation policy also compares trading toward a purchase with holding cards or using a port. Proven winning sequences take priority. [Playing policy](src/colonist_rl/planner/v9.py) · [Negotiation policy](src/colonist_rl/dynamic_trade_policy.py)
+V9 observes the board and its own cards. A graph neural network ranks opening settlement sites, a robber forecast compares tile and victim combinations over 36 sampled futures, and a neural economic model values purchases and incoming trades. A limited simulation compares spending decisions. On its own turn the negotiation policy compares trading toward a purchase with holding cards or using a port. Proven winning sequences take priority. [Playing policy](src/colonist_rl/planner/v9_robber_neural_value.py) · [Negotiation policy](src/colonist_rl/dynamic_trade_policy.py)
 
 ```mermaid
 flowchart TD
@@ -37,6 +37,8 @@ flowchart TD
 
     ROUTE -->|Opening settlement| OPEN["Graph neural network<br/>Rank legal settlement sites"]
     OPEN --> ACTION["Execute one legal action"]
+    ROUTE -->|Move robber| ROBBER["Compare legal tiles and victims<br/>across 36 sampled futures"]
+    ROBBER --> ACTION
 
     ROUTE -->|Incoming trade| TRADE["Learned economic comparison<br/>Our benefit versus proposer benefit<br/>Veto trades that enable a proven win"]
     TRADE --> ACTION
@@ -67,7 +69,7 @@ For spending decisions that reach simulation, the path is **observe → propose 
 
 The default player can submit up to three offers, ask for or pay up to two cards at a time, and invite one, two, or all three opponents. Each accepted offer exchanges cards with exactly one partner. The player sees its new hand and can trade with someone else before it builds.
 
-On 512 matched four-player boards, dynamic trading won **186 games (36.33%)** versus **160 (31.25%)** for released V9. The gain was **5.08 percentage points** (paired 95% interval **+0.39 to +9.77**). It completed multiple trades on 744 turns. The biggest win gain came against tournament-trained opponents. Against three released V9 opponents it won 44 of 128 versus 43. A further 768 games compared repeat offers, wider invitations and two-card requests. [Full results and win-rate figure](docs/experiments/dynamic-market-arena/README.md)
+With the previous V9 planner, dynamic trading won **186 games (36.33%)** on 512 matched four-player boards versus **160 (31.25%)** with single offers. The gain was **5.08 percentage points** (paired 95% interval **+0.39 to +9.77**). It completed multiple trades on 744 turns. The biggest win gain came against tournament-trained opponents. Against three released V9 opponents it won 44 of 128 versus 43. A further 768 games compared repeat offers, wider invitations and two-card requests. [Full results and win-rate figure](docs/experiments/dynamic-market-arena/README.md)
 
 ```mermaid
 flowchart TD

@@ -1,7 +1,7 @@
 {
-  "wheel_sha256": "3346a3deb16fb69f456233d22312e77c821d50e2b5c506addd75ca1b0756c332",
+  "wheel_sha256": "ac2e20a962fb8f7352edd946b95df32691440535273cd3d9097d7c6be268a8da",
   "verified_package_files": 160,
-  "package_contents_sha256": "f3bca33f51c62f3a6a87f7813b3a294deef4a157992190f165b83ca2638abd9f",
+  "package_contents_sha256": "286df6a00acb109777a28af8c865f99ca27de97139ee32d20820beebad485528",
   "assets_sha256": {
     "v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
     "v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
@@ -10,9 +10,9 @@
   "policy_sources_sha256": {
     "v9_learned.py": "7d12a4655f2c928de61d49cc8abcf3009a610d4a6cc2b88631b5a0d1df83b69a",
     "v9_neural_value.py": "927b89a4416c4ac84a0b5b203a106c1a09af79be53de6325b3c510499ad5cbd9",
-    "v9_presets.py": "e94e74407734850bb9f70cd0ac538387a0f5e73c60858649de1a157b11132f25",
+    "v9_presets.py": "a2e5b72a67e81a4e413c1d6527fad2ed84be0f9c2739625b7316718594f7878f",
     "v9_robber.py": "444e6bca71deac2efdbf58d3ae133d033d6b4c4029bf8399afcc3277e8f80797",
-    "v9_robber_neural_value.py": "071cce0aeb8aef821119b669fb210c0ac59d9d8701b1930b75a3efb63a4fee95",
+    "v9_robber_neural_value.py": "17ba991e1d681f5f856dbfb901b2ea8e48c96060d70556746b77d83549cb04fc",
     "v9_trade.py": "2ca0d97227cfa0dd888670a15cc87243b0267eef9696ae4fe52e639a85fa87e2"
   },
   "package_verification": "Every colonist_rl file matched in source, wheel and installation. The content digest uses each sorted package filename, a null byte and its binary SHA-256 digest.",
@@ -38,7 +38,7 @@
       "truncated": false,
       "focal_offers": 13,
       "focal_offers_accepted": 7,
-      "verified_wheel_imports": 79
+      "verified_wheel_imports": 82
     },
     {
       "candidate": "v9-robber",
@@ -50,7 +50,7 @@
       "truncated": false,
       "focal_offers": 9,
       "focal_offers_accepted": 5,
-      "verified_wheel_imports": 80
+      "verified_wheel_imports": 82
     },
     {
       "candidate": "v9-neural-value",
@@ -62,7 +62,7 @@
       "truncated": false,
       "focal_offers": 9,
       "focal_offers_accepted": 7,
-      "verified_wheel_imports": 80
+      "verified_wheel_imports": 82
     },
     {
       "candidate": "v9-robber-neural-value",
@@ -76,5 +76,62 @@
       "focal_offers_accepted": 6,
       "verified_wheel_imports": 82
     }
-  ]
+  ],
+  "dynamic_self_play": {
+    "command": "colonist-rl simulate [--candidate <candidate>] --games 1 --seed 103041",
+    "opponents": "Three copies of the same policy, selected by the default baseline.",
+    "games": [
+      {
+        "candidate": "v9",
+        "candidate_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "winner_seat": 1,
+        "focal_victory_points": 9,
+        "steps": 377,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 29,
+        "focal_offers_accepted": 11,
+        "verified_wheel_imports": 82,
+        "baseline": "v9",
+        "baseline_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "multi_recipient_offers": 13,
+        "followup_offers": 14,
+        "candidate_argument": null
+      },
+      {
+        "candidate": "v9",
+        "candidate_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "winner_seat": 1,
+        "focal_victory_points": 9,
+        "steps": 377,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 29,
+        "focal_offers_accepted": 11,
+        "verified_wheel_imports": 82,
+        "baseline": "v9",
+        "baseline_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "multi_recipient_offers": 13,
+        "followup_offers": 14,
+        "candidate_argument": "v9"
+      },
+      {
+        "candidate": "v9-dynamic-control",
+        "candidate_identity": "public-planner-v9+purchase-market-v1",
+        "winner_seat": 0,
+        "focal_victory_points": 10,
+        "steps": 372,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 33,
+        "focal_offers_accepted": 7,
+        "verified_wheel_imports": 82,
+        "baseline": "v9-dynamic-control",
+        "baseline_identity": "public-planner-v9+purchase-market-v1",
+        "multi_recipient_offers": 13,
+        "followup_offers": 17,
+        "candidate_argument": "v9-dynamic-control"
+      }
+    ]
+  }
 }
