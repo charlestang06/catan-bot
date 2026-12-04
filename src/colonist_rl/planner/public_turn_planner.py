@@ -11,6 +11,7 @@ import json
 from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field, fields, replace
+from functools import lru_cache
 from hashlib import sha256
 from time import perf_counter_ns
 
@@ -235,6 +236,7 @@ class _Shape:
     cities: tuple[int, ...]
     production: float
     access: float
+    port_ratios: ResourceVector
 
 
 class _Geometry:
@@ -263,8 +265,9 @@ class _Geometry:
             state.settlements_left,
             state.cities_left,
         )
-        if key in self.cache:
-            shape, visits = self.cache[key]
+        cached = self.cache.get(key)
+        if cached is not None:
+            shape, visits = cached
             self.work.charge(visits)
             return shape
         start = self.work.geometry_visits
@@ -314,7 +317,8 @@ class _Geometry:
                 if vertex not in blocked:
                     values.append(self.yields[vertex] / 2**distance)
             access = sum(sorted(values, reverse=True)[:3])
-        shape = _Shape(sites, edges, cities, production, access)
+        ratios = _port_ratios(self.view, state.buildings)
+        shape = _Shape(sites, edges, cities, production, access, ratios)
         self.cache[key] = (shape, self.work.geometry_visits - start)
         return shape
 
@@ -355,16 +359,19 @@ def _initial_projection(view: Observation) -> ProjectedTurn:
     )
 
 
+def _port_ratios(view: Observation, buildings: tuple[Building, ...]) -> ResourceVector:
+    owned = {b.vertex for b in buildings if b.owner == view.player_id}
+    rates = [4] * len(RESOURCES)
+    for port in view.board.ports:
+        if not owned.isdisjoint(port.vertices):
+            for i, resource in enumerate(RESOURCES):
+                if port.resource in (None, resource):
+                    rates[i] = min(rates[i], port.ratio)
+    return tuple(rates)
+
+
 def _ratio(view: Observation, state: ProjectedTurn, resource: int) -> int:
-    owned = {b.vertex for b in state.buildings if b.owner == view.player_id}
-    return min(
-        [4]
-        + [
-            port.ratio
-            for port in view.board.ports
-            if owned.intersection(port.vertices) and port.resource in (None, RESOURCES[resource])
-        ]
-    )
+    return _port_ratios(view, state.buildings)[resource]
 
 
 def _transition(
@@ -377,11 +384,7 @@ def _transition(
         if len(outgoing) != 1 or len(incoming) != 1 or outgoing == incoming:
             return None
         i, j = outgoing[0], incoming[0]
-        if (
-            step.target is not None
-            or step.give[i] != _ratio(view, state, i)
-            or step.receive[j] != 1
-        ):
+        if step.target is not None or step.give[i] != shape.port_ratios[i] or step.receive[j] != 1:
             return None
         give, receive = step.give, step.receive
     elif kind in ("BUILD_CITY", "BUILD_SETTLEMENT", "BUILD_ROAD"):
@@ -557,17 +560,22 @@ def _candidates(view: Observation, state: ProjectedTurn, shape: _Shape):
         if stock:
             for target in targets:
                 yield PlannedStep(kind, target)
-    maritime = [
-        PlannedStep(
-            "MARITIME_TRADE",
-            give=tuple(_ratio(view, state, i) if k == i else 0 for k in range(5)),
-            receive=tuple(int(k == j) for k in range(5)),
-        )
+    yield from _maritime_steps(shape.port_ratios)
+
+
+@lru_cache(maxsize=64)
+def _maritime_steps(ratios: ResourceVector) -> tuple[PlannedStep, ...]:
+    # These immutable hypothetical intentions depend only on the five prices.
+    # The root menu and the stock and bank checks still apply to each new state.
+    unit = tuple(tuple(int(k == i) for k in range(5)) for i in range(5))
+    give = tuple(tuple(ratios[i] * n for n in unit[i]) for i in range(5))
+    trades = (
+        PlannedStep("MARITIME_TRADE", give=give[i], receive=unit[j])
         for i in range(5)
         for j in range(5)
         if i != j
-    ]
-    yield from sorted(maritime, key=_step_key)
+    )
+    return tuple(sorted(trades, key=_step_key))
 
 
 def _future_certainly_invalid(state: ProjectedTurn, step: PlannedStep) -> bool:

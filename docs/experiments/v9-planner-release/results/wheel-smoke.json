@@ -1,0 +1,67 @@
+{
+  "wheel_sha256": "6665ef4bf82a69e3747234dffb84d15cf922bbf776ec9ac470ffdba7c0d95d6b",
+  "verified_package_files": 159,
+  "package_contents_sha256": "b4beca551b320c16de498094a5ae99a7434712326a39489a7b81c29923ca96bb",
+  "assets_sha256": {
+    "v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
+    "v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
+    "v9_opening_weights.pt": "42d8fe183cde39aa8aae8cc42fbe2bf612b8dc9b9501b36cda167d3f6fbced46"
+  },
+  "policy_sources_sha256": {
+    "v9_learned.py": "7d12a4655f2c928de61d49cc8abcf3009a610d4a6cc2b88631b5a0d1df83b69a",
+    "v9_neural_value.py": "927b89a4416c4ac84a0b5b203a106c1a09af79be53de6325b3c510499ad5cbd9",
+    "v9_presets.py": "3a0f6eedbd476e06024aeb00af7fcb746589b61ae9fee022842807197082f240",
+    "v9_robber.py": "adf1909c43a7c32532a66c9d96b31988c775dd3007820a5d09394d990e6589f8",
+    "v9_trade.py": "603d3184629c7f7ad7ea63913381e881737154d457f1f78813d4e0eb40e819af"
+  },
+  "package_verification": "Every colonist_rl file matched in source, wheel and installation. The content digest uses each sorted package filename, a null byte and its binary SHA-256 digest.",
+  "command": "colonist-rl simulate --candidate <candidate> --baseline heuristic --games 1 --seed 103041",
+  "engine": "Catanatron",
+  "board_seed": 103041,
+  "focal_seat": 0,
+  "target_victory_points": 10,
+  "opponents": [
+    "heuristic",
+    "heuristic",
+    "heuristic"
+  ],
+  "python_hash_seed": 0,
+  "games": [
+    {
+      "candidate": "v9-directed",
+      "candidate_identity": "public-planner-v9+v9-one-roll-race-market",
+      "winner_seat": 0,
+      "focal_victory_points": 10,
+      "steps": 292,
+      "terminal": true,
+      "truncated": false,
+      "focal_offers": 13,
+      "focal_offers_accepted": 7,
+      "verified_wheel_imports": 79
+    },
+    {
+      "candidate": "v9-robber",
+      "candidate_identity": "public-planner-v9+robber-forecast+v9-one-roll-race-market",
+      "winner_seat": 0,
+      "focal_victory_points": 10,
+      "steps": 192,
+      "terminal": true,
+      "truncated": false,
+      "focal_offers": 9,
+      "focal_offers_accepted": 5,
+      "verified_wheel_imports": 80
+    },
+    {
+      "candidate": "v9-neural-value",
+      "candidate_identity": "v9-neural-economic-value+v9-one-roll-race-market",
+      "winner_seat": 3,
+      "focal_victory_points": 6,
+      "steps": 256,
+      "terminal": true,
+      "truncated": false,
+      "focal_offers": 9,
+      "focal_offers_accepted": 7,
+      "verified_wheel_imports": 80
+    }
+  ]
+}

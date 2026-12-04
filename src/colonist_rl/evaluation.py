@@ -18,6 +18,7 @@ from .greedy_no_trade import GreedyNoTrade
 from .native_opponents import NATIVE_IDS, NativeOpponentRunner
 from .opponents import HeuristicPolicy, RandomPolicy
 from .planner.trade_timing import TRADE_TIMINGS
+from .planner.v9_presets import V9_PRESETS, v9_policy_type
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
 
@@ -92,6 +93,8 @@ def evaluate_blocks(
     The named ``candidate="planner"`` uses corrected topology and defaults to
     finish-protected priced offers in public games that allow trading. Pass
     ``planner_trades=False`` to disable only its outgoing offers.
+    The directed V9 presets share the V9 deck, dice and steal streams. Use
+    ``v9-directed`` as the comparison player for the robber and neural-value policies.
     ``planner_trade_timing`` controls when the focal planner may reconsider an offer.
     ``planner_pricing`` can select learned road and development pricing or protected pricing.
     When omitted, the playing preset selects its own prices.
@@ -213,23 +216,25 @@ def _evaluate_matches(
         or on_candidate_step is not None
     ):
         raise ValueError("native focal selection is evaluation-only without a policy/step callback")
-    if candidate not in ("heuristic", "random", "graph", "greedy_no_trade", "planner", "v9") or (
-        candidate == "graph" and policy is None
-    ):
+    candidates = ("heuristic", "random", "graph", "greedy_no_trade", "planner", "v9", *V9_PRESETS)
+    if candidate not in candidates or (candidate == "graph" and policy is None):
         raise ValueError(
             "candidate must be heuristic, random, greedy_no_trade, planner, v9, "
-            "or a supplied graph policy"
+            f"{', '.join(V9_PRESETS)}, or a supplied graph policy"
         )
-    planner_candidate = candidate == "planner"
-    if type(rival_purchases) is not bool or (rival_purchases and not planner_candidate):
+    directed_v9 = candidate in V9_PRESETS
+    planner_candidate = candidate == "planner" or directed_v9
+    if type(rival_purchases) is not bool or (rival_purchases and candidate != "planner"):
         raise ValueError("rival_purchases must be boolean and requires the planner when enabled")
-    if type(waiting_cost) is not bool or (waiting_cost and not planner_candidate):
+    if type(waiting_cost) is not bool or (waiting_cost and candidate != "planner"):
         raise ValueError("waiting_cost must be a boolean and requires the planner when enabled")
-    if (fourth_seat_road_grant is not None and type(fourth_seat_road_grant) is not bool) or (
-        fourth_seat_road_grant and not planner_candidate
+    if fourth_seat_road_grant is not None and (
+        type(fourth_seat_road_grant) is not bool
+        or directed_v9
+        or (fourth_seat_road_grant and candidate != "planner")
     ):
         raise ValueError("fourth_seat_road_grant must be boolean and requires the planner")
-    if bank_settlement != "off" and not planner_candidate:
+    if bank_settlement != "off" and candidate != "planner":
         raise ValueError("bank_settlement requires the planner candidate")
     v9_candidate = candidate == "v9"
     if (planner_candidate or v9_candidate) and policy is not None:
@@ -240,7 +245,8 @@ def _evaluate_matches(
         and not isinstance(policy, GreedyNoTrade)
     ):
         raise ValueError("greedy_no_trade candidate requires no policy or a GreedyNoTrade actor")
-    if baseline not in ("v9", "heuristic", "random", "mixed", "greedy_no_trade") + NATIVE_IDS:
+    baselines = ("v9", *V9_PRESETS, "heuristic", "random", "mixed", "greedy_no_trade") + NATIVE_IDS
+    if baseline not in baselines:
         raise ValueError("a known opponent baseline is required")
     if type(max_game_steps) is not int or max_game_steps < 1:
         raise ValueError("max_game_steps must be a positive integer")
@@ -260,7 +266,8 @@ def _evaluate_matches(
     has_native = _native_focal_identity is not None or any(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
-    v9_table = v9_candidate or "v9" in (opponent_lineup or (baseline,))
+    opponents = opponent_lineup or (baseline,)
+    v9_table = v9_candidate or directed_v9 or any(name in ("v9", *V9_PRESETS) for name in opponents)
     game_driver = _MatchDriver
     if v9_table:
         from .dynamic_play import V9_IDENTITY, dynamic_v9_player
@@ -277,7 +284,9 @@ def _evaluate_matches(
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
-    if v9_candidate and (planner_pricing is not None or planner_trade_timing != "single"):
+    if (v9_candidate or directed_v9) and (
+        planner_pricing is not None or planner_trade_timing != "single"
+    ):
         raise ValueError("V8 pricing and trade timing require the planner candidate")
     if planner_trade_timing not in TRADE_TIMINGS:
         raise ValueError(f"unknown planner trade timing {planner_trade_timing!r}")
@@ -297,28 +306,37 @@ def _evaluate_matches(
             "greedy_no_trade with historical policies requires an explicit opponent_lineup"
         )
     if planner_candidate:
-        from .planner import PlannerPolicy
-
-        if rival_purchases:
-            from .planner import RivalResponsePlanner
-
-            planner_type = RivalResponsePlanner
+        if directed_v9:
+            planner_type = v9_policy_type(candidate)
+            planner_options = {}
         else:
-            planner_type = PlannerPolicy
-        learned_trades = None if planner_pricing is None else planner_pricing == "learned"
-        planner_options = {
-            "bank_settlement": bank_settlement,
-            "learned_trades": learned_trades,
-            "waiting_cost": waiting_cost,
-        }
+            from .planner import PlannerPolicy, RivalResponsePlanner
 
-        planner_options["fourth_seat_road_grant"] = fourth_seat_road_grant
+            planner_type = RivalResponsePlanner if rival_purchases else PlannerPolicy
+            planner_options = {
+                "bank_settlement": bank_settlement,
+                "learned_trades": None if planner_pricing is None else planner_pricing == "learned",
+                "waiting_cost": waiting_cost,
+                "fourth_seat_road_grant": fourth_seat_road_grant,
+            }
+
         planner = planner_type(**planner_options)
-        report_grant = planner._grant_opening is not None
+        report_grant = candidate == "planner" and planner._grant_opening is not None
         planner_identity = planner.identity
         planner_trade_identity = planner.trade_identity
 
         corrected_topology = True
+    opponent_identities = {}
+    for name in set(opponents):
+        if name in V9_PRESETS:
+            opponent = v9_policy_type(name)()
+            opponent_identities[name] = opponent.identity + "+" + opponent.trade_identity
+        elif name == "v9":
+            opponent_identities[name] = V9_IDENTITY
+        elif name == "greedy_no_trade":
+            opponent_identities[name] = GreedyNoTrade().identity
+        elif name in NATIVE_IDS:
+            opponent_identities[name] = name
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
     identity = (
         "native_reference"
@@ -619,7 +637,6 @@ def _evaluate_matches(
             if v9_candidate
             else {}
         ),
-        **({"baseline_identity": V9_IDENTITY} if baseline == "v9" and opponent_lineup is None else {}),
         **(
             {
                 "focal_role": "native_reference",
@@ -649,30 +666,17 @@ def _evaluate_matches(
             else {}
         ),
         **(
-            {"baseline_identity": GreedyNoTrade().identity}
-            if baseline == "greedy_no_trade" and opponent_lineup is None
-            else {}
-        ),
-        **(
-            {"baseline_identity": baseline}
-            if baseline in NATIVE_IDS and opponent_lineup is None
+            {"baseline_identity": opponent_identities[baseline]}
+            if opponent_lineup is None and baseline in opponent_identities
             else {}
         ),
         **(
             {
                 "opponent_lineup_identities": [
-                    GreedyNoTrade().identity
-                    if name == "greedy_no_trade"
-                    else V9_IDENTITY
-                    if name == "v9"
-                    else name
-                    if name in NATIVE_IDS
-                    else None
-                    for name in opponent_lineup
+                    opponent_identities.get(name) for name in opponent_lineup
                 ]
             }
-            if opponent_lineup is not None
-            and any(name in ("v9", "greedy_no_trade") or name in NATIVE_IDS for name in opponent_lineup)
+            if opponent_lineup is not None and opponent_identities
             else {}
         ),
         **(

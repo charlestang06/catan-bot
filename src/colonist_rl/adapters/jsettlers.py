@@ -25,6 +25,7 @@ from ..contracts import (
 from ..incoming_trade_risk import protect_against_winning_trade
 from ..planner.hidden_vp import estimate_hidden_vp
 from ..planner.policy import PlannerPolicy
+from ..planner.v9_presets import V9_PRESETS, v9_policy_type
 from ..trades import validate_trade_offer
 
 # The five producing terrain types share their numeric resource and port codes.
@@ -110,16 +111,17 @@ class _Session:
     def __init__(self, opponent=None):
         if opponent is None:
             opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9-dynamic")
+        # The dynamic worker wraps the directed V9 planner in main().
+        if opponent in ("v9", "v9-dynamic"):
+            opponent = "v9-directed"
         if opponent == "human-trained":
             from ..planner.human_opponent import HumanTournamentPolicy
 
             self.policy = HumanTournamentPolicy()
         elif opponent == "v8":
             self.policy = PlannerPolicy()
-        elif opponent in ("v9", "v9-dynamic"):
-            from ..planner.v9 import V9Policy
-
-            self.policy = V9Policy()
+        elif opponent in V9_PRESETS:
+            self.policy = v9_policy_type(opponent)()
         else:
             raise ValueError(f"Unknown Practice opponent {opponent!r}")
         self.board = None

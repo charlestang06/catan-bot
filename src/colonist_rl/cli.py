@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .native_opponents import NATIVE_IDS
 from .planner.trade_timing import TRADE_TIMINGS
+from .planner.v9_presets import V9_PRESETS
 
 
 def _positive(value):
@@ -62,18 +63,22 @@ def parser():
         command.add_argument("--seed", type=int, default=100000)
         command.add_argument(
             "--baseline",
-            choices=("v9", "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            choices=("v9", *V9_PRESETS, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
             help="opponent policy (default: v9 for the v9 candidate, heuristic otherwise)",
         )
         command.add_argument(
             "--candidate",
-            choices=("v9", "v8", "planner", "heuristic", "random", "greedy_no_trade"),
-            help="focal player (default: dynamic V9; v8 and planner select the earlier planner)",
+            choices=("v9", *V9_PRESETS, "v8", "planner", "heuristic", "random", "greedy_no_trade"),
+            help=(
+                "defaults to dynamic V9. v9-directed uses the released directed market. "
+                "v9-robber and v9-neural-value select experimental players. "
+                "v8 and planner select the earlier planner"
+            ),
         )
         command.add_argument(
             "--opponent-lineup",
             nargs=3,
-            choices=("v9", "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            choices=("v9", *V9_PRESETS, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
         )
         command.add_argument(
             "--wall-seconds",
@@ -135,7 +140,11 @@ def main(argv=None):
             args.candidate = "planner"
         if args.baseline is None:
             args.baseline = "v9" if args.candidate == "v9" else "heuristic"
-    if args.command == "evaluate" and args.candidate in ("planner", "v9") and args.checkpoint:
+    if (
+        args.command == "evaluate"
+        and args.candidate in ("planner", "v9", *V9_PRESETS)
+        and args.checkpoint
+    ):
         command_parser.error(f"--candidate {args.candidate} cannot be combined with --checkpoint")
     if getattr(args, "rival_purchases", False) and args.candidate != "planner":
         command_parser.error("--rival-purchases requires --candidate planner")
@@ -143,13 +152,14 @@ def main(argv=None):
         command_parser.error("--bank-settlement requires --candidate planner")
     if getattr(args, "waiting_cost", False) and args.candidate != "planner":
         command_parser.error("--waiting-cost requires --candidate planner")
-    if getattr(args, "fourth_seat_road_grant", False) and args.candidate != "planner":
+    grant = getattr(args, "fourth_seat_road_grant", None)
+    if grant is not None and (args.candidate in V9_PRESETS or (grant and args.candidate != "planner")):
         command_parser.error("--fourth-seat-road-grant requires --candidate planner")
     if getattr(args, "planner_trades", False) and (
-        args.candidate not in ("planner", "v9")
+        args.candidate not in ("planner", "v9", *V9_PRESETS)
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
     ):
-        command_parser.error("--planner-trades requires --candidate planner or v9 and public opponents")
+        command_parser.error("--planner-trades requires a planner candidate and public opponents")
     if (
         getattr(args, "planner_trade_timing", "single") != "single"
         or getattr(args, "planner_pricing", None) == "learned"
@@ -160,7 +170,7 @@ def main(argv=None):
     ):
         command_parser.error("custom pricing or trade timing requires enabled focal planner offers")
     if (
-        getattr(args, "candidate", None) == "v9"
+        getattr(args, "candidate", None) in ("v9", *V9_PRESETS)
         and getattr(args, "planner_pricing", None) is not None
     ):
         command_parser.error("--planner-pricing requires --candidate planner")

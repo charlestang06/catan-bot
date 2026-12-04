@@ -42,7 +42,8 @@ final class PlannerBrain extends SOCRobotBrain {
     private int offeredTurn = -1;
     private int offersThisTurn;
     private final boolean dynamicTrading = "v9-dynamic".equals(PlannerClient.opponentName());
-    final MarketReplies tradeReplies = new MarketReplies();
+    private final boolean recordsTradeReplies = PlannerClient.opponentName().startsWith("v9");
+    final MarketReplies tradeReplies = new MarketReplies(!dynamicTrading);
     private Integer robberPartner;
 
     PlannerBrain(PlannerClient client, SOCRobotParameters params, SOCGame game,
@@ -80,7 +81,7 @@ final class PlannerBrain extends SOCRobotBrain {
                 bridge = new PlannerBridge();
             Object[] request = view().request(ourPlayerNumber, ++sequence, first,
                     phase, discards, freeRoads, menu, propose, offer, hand, developmentEvents);
-            if (dynamicTrading) {
+            if (recordsTradeReplies) {
                 request = Arrays.copyOf(request, request.length + 1);
                 request[request.length - 1] = tradeReplies.take();
             }
@@ -562,7 +563,7 @@ final class PlannerBrain extends SOCRobotBrain {
             if (offer.getTo()[pn] && !game.getPlayer(pn).isRobot())
                 tradeResponseTimeoutSec = TRADE_RESPONSE_TIMEOUT_SEC_HUMANS;
         counter = 0;
-        if (dynamicTrading)
+        if (recordsTradeReplies)
             tradeReplies.submit(offer, sequence, offeredTurn);
         client.offerTrade(game, offer);
     }

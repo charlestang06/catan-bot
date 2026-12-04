@@ -23,6 +23,7 @@ import soc.message.SOCAcceptOffer;
 import soc.message.SOCMakeOffer;
 import soc.message.SOCMessage;
 import soc.message.SOCPutPiece;
+import soc.message.SOCRejectOffer;
 import soc.server.SOCServer;
 import soc.util.CappedQueue;
 
@@ -366,8 +367,7 @@ public final class PracticePlannerTest {
             throw new AssertionError("expected the real Practice worker to roll");
     }
 
-    /** Drive two native transfers through the real Python V9 worker and its normal play menu. */
-    private static void dynamicCity() throws Exception {
+    private static SOCGame marketGame(int firstPlayer) throws Exception {
         SOCGame game = new SOCGame("shop for a city");
         Field random = SOCBoard.class.getDeclaredField("rand");
         random.setAccessible(true);
@@ -375,7 +375,7 @@ public final class PracticePlannerTest {
         game.getBoard().makeNewBoard(null);
         for (int seat = 0; seat < 4; seat++)
             game.addPlayer(seat == 0 ? "focal" : "other" + seat, seat);
-        game.setFirstPlayer(2); // Native and policy seat numbers differ.
+        game.setFirstPlayer(firstPlayer); // Native and policy seat numbers differ.
         game.setCurrentPlayerNumber(0);
         game.setGameState(SOCGame.ROLL_OR_CARD);
         game.updateAtTurn();
@@ -383,6 +383,48 @@ public final class PracticePlannerTest {
         game.setCurrentDice(6);
         game.setNumDevCards(25);
         game.putPiece(new SOCSettlement(game.getPlayer(0), 0x67, null));
+        return game;
+    }
+
+    private static SOCRobotBrain marketBrain(SOCGame game, Loopback client, PlannerClient planner) {
+        CappedQueue<SOCMessage> incoming = new CappedQueue<>();
+        SOCRobotBrain brain = planner.createBrain(SOCServer.ROBOT_PARAMS_DEFAULT, game, incoming);
+        planner.robotBrains.put(game.getName(), brain);
+        planner.brainQs.put(game.getName(), incoming);
+        brain.client = client;
+        brain.setOurPlayerData();
+        return brain;
+    }
+
+    /** Forward even a duplicated refusal to the proposing worker just once. */
+    private static void directedReply() throws Exception {
+        SOCGame game = marketGame(3);
+        game.putPiece(new SOCSettlement(game.getPlayer(1), 0x89, null));
+        SOCResourceSet focal = game.getPlayer(0).getResources();
+        focal.add(3, SOCResourceConstants.ORE);
+        focal.add(1, SOCResourceConstants.WHEAT);
+        focal.add(2, SOCResourceConstants.WOOD);
+        game.getPlayer(1).getResources().add(2, SOCResourceConstants.WHEAT);
+        Loopback client = new Loopback();
+        PlannerClient planner = new PlannerClient(LOCAL, "focal", "");
+        SOCRobotBrain brain = marketBrain(game, client, planner);
+        brain.planAndDoActionForPLAY1();
+        SOCTradeOffer offer = client.sent;
+        if (offer == null || !offer.getTo()[1] || !game.canMakeTrade(0, 1))
+            throw new AssertionError("expected a funded directed offer to native seat 1");
+        planner.treat(new SOCMakeOffer(game.getName(), offer));
+        planner.treat(new SOCRejectOffer(game.getName(), 1));
+        planner.treat(new SOCRejectOffer(game.getName(), 1));
+        brain.handleTradeResponse(1, false);
+        client.sent = null;
+        brain.planAndDoActionForPLAY1();
+        if (client.sent != null)
+            throw new AssertionError("directed V9 may submit only one offer per turn");
+    }
+
+    /** Drive two native transfers through the real Python V9 worker and its normal play menu. */
+    private static void dynamicCity() throws Exception {
+        SOCGame game = marketGame(2);
         SOCResourceSet focal = game.getPlayer(0).getResources();
         focal.add(2, SOCResourceConstants.WHEAT);
         focal.add(2, SOCResourceConstants.WOOD);
@@ -391,12 +433,7 @@ public final class PracticePlannerTest {
             game.getPlayer(seat).getResources().add(1, SOCResourceConstants.ORE);
         Loopback client = new Loopback();
         PlannerClient planner = new PlannerClient(LOCAL, "focal", "");
-        CappedQueue<SOCMessage> incoming = new CappedQueue<>();
-        SOCRobotBrain brain = planner.createBrain(SOCServer.ROBOT_PARAMS_DEFAULT, game, incoming);
-        planner.robotBrains.put(game.getName(), brain);
-        planner.brainQs.put(game.getName(), incoming);
-        brain.client = client;
-        brain.setOurPlayerData();
+        SOCRobotBrain brain = marketBrain(game, client, planner);
         for (int seat = 1; seat <= 2; seat++) {
             client.sent = null;
             brain.planAndDoActionForPLAY1();
@@ -428,6 +465,7 @@ public final class PracticePlannerTest {
         case "failed-worker-trades": failedWorkerTrades(); break;
         case "development-history": developmentHistory(); break;
         case "dynamic-city": dynamicCity(); break;
+        case "directed-reply": directedReply(); break;
         default: throw new IllegalArgumentException(args[0]);
         }
     }

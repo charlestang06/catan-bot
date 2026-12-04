@@ -1,0 +1,46 @@
+# V9 planner options
+
+| Player | Trading | Decisions |
+| --- | --- | --- |
+| `v9` (default) | Dynamic invitations and follow-up offers | Released opening and spending planner |
+| `v9-directed` | One offer to one player per own turn | The control used in the V8 and challenger comparisons |
+| `v9-robber` | Same as `v9-directed` | Compares legal tile and victim pairs in 36 sampled futures, accounting for theft, blocked production and the purchases each player can fund |
+| `v9-neural-value` | Same offer budget as `v9-directed` | Uses a trained 24-unit neural correction to value spending and incoming offers |
+
+The simulator and evaluator accept these names as `--candidate`, `--baseline`, and entries in `--opponent-lineup`. For a same-seat comparison, use the same seed, number of games and opponents in both runs. All V9 tables use the same seeded deck and turn-indexed dice and steals. With `--games 4`, the focal player takes each seat once on the same board. JSettlers Practice accepts the corresponding flags and displays the selected opponent in the window.
+
+```sh
+uv run colonist-rl simulate --candidate v9-neural-value --baseline v9-directed --games 1
+uv run colonist-rl evaluate --candidate v9-directed --baseline v9-directed --games 4 --seed 917420000
+uv run colonist-rl evaluate --candidate v9-robber --baseline v9-directed --games 4 --seed 917420000
+./integrations/jsettlers/play.sh --v9-robber
+```
+
+## Why these settings ship
+
+Directed V9 won 294 of 576 four-player assignments versus V8's 227 (+11.6 percentage points, paired 95% interval +7.1 to +16.1). It completed 8.14 trades per game versus 3.84 and bought 5.38 development cards versus 3.53. On a separate 56-board panel, it claimed Largest Army in 27 games versus five for V8. Dynamic V9 then won 186 games to directed V9's 160 in a separate 512-board trading study. Each result measures play against the opponents in that study. Rated human win rates remain unmeasured. [V8 comparison](results/directed-v9-vs-v8.json) · [Award outcomes](results/awards.json) · [Dynamic trading comparison](../dynamic-market-arena/README.md)
+
+| Challenger | Boards | Challenger wins | Directed V9 wins | Difference in percentage points, paired 95% interval |
+| --- | ---: | ---: | ---: | --- |
+| Robber planner | 336 | 181 | 173 | +2.4 (−2.4 to +7.1) |
+| Neural economic model | 336 | 166 | 171 | −1.5 (−5.7 to +3.0) |
+
+Each finalist faced seven equally weighted opponent fields with twelve assignments per focal seat per field. Each pair shared its board, deck, seat, opponents and dice on overlapping turns. The finalists used separate confirmation boards. Neither cleared the registered improvement criteria. On four 2025 Worlds layouts played by bots, released V9 won eight of sixteen seat assignments, the robber variant seven and the neural economic variant four. [Robber results](results/confirm-robber.json) · [Robber game records](results/confirm-robber-games.jsonl.gz) · [Economic results](results/confirm-value.json) · [Economic game records](results/confirm-value-games.jsonl.gz)
+
+All four V9 modes use the released neural opening-settlement model. A learned opening-road selector tied directed V9 at 49 wins on 112 boards, a learned discard policy won 48 to 49, and a second-settlement selector tied at 31 wins on 48 separate boards. Predicting when a Knight would move the robber again improved the forecast of blocked production, but the simpler robber planner and that variant both won the same 16 of 24 games. These results informed which modes to expose. [Other model comparisons](results/other-models.json)
+
+## Planner performance
+
+V9 reuses a same-turn winning-line search while it evaluates the exact same observation. The result expires when the observation changes. Projected ports and legal road connections also take less work. Both directed and dynamic V9 use these routines. On 28 boards across seven opponent fields, the optimized directed player used **13.2% less decision CPU** (paired 95% interval 8.1% to 17.6%). Full-game CPU fell 11.3%. All 8,874 native moves and 1,024 offers matched the previous implementation, as did the winners and scores. Outgoing proposals alone took 12.9% more CPU. [Timing results](results/timing.json) · [Game and timing records](results/timing-games.jsonl.gz)
+
+## Release checks
+
+All four desktop modes finished native four-player games with their selected workers. The directed modes match each explicit trade reply to its original proposer, recipient, quote version and turn. Before accepting an incoming offer, the player verifies that its hand can pay and that the acceptance belongs to the current offer. The installed wheel finished a simulator game with each directed policy. [Native game and worker receipts](results/native-smoke.json) · [Wheel contents, model fingerprints and CLI games](results/wheel-smoke.json)
+
+The integrated robber and neural players reproduced the full action histories of 14 confirmation games, one per opponent field for each player. The integrated directed control matched both raw and guarded choices on 2,225 decision prompts from 42 archived human games. [Per-field game traces and human replay digest](results/integration-parity.json)
+
+The dynamic default reproduced the parent’s eight games across all four focal seats against dynamic and mixed opponents. All 2,923 actions, 632 posted dynamic quotes, 168 settled dynamic trades, terminal scores and winners matched. The regression checks hashes of the ordered actions and market events, including recipients, replies and settlements. Run it from the repository root. [Eight reference games](parent-traces.json)
+
+```sh
+PYTHONHASHSEED=917406 uv run python docs/experiments/v9-planner-release/check_default.py --check
+```

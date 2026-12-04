@@ -1,0 +1,102 @@
+{
+  "engine": "JSettlers2 2.6.10",
+  "jar_sha256": "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844",
+  "board": "classic four-player",
+  "target_vp": 10,
+  "focal_human_games": 0,
+  "raw_digest_algorithm": "SHA-256 of original uncompressed file bytes",
+  "regression_command": "python -m pytest -q tests/test_jsettlers_practice.py -k 'launcher_selects_the_policy_for_each_practice_opponent or directed_v9_learns_a_native_recipient_reply_once or dynamic_practice_trades_with_two_sellers_then_builds'",
+  "games": {
+    "v9-dynamic": {
+      "opponent": "v9-dynamic",
+      "policy_class": "DesktopMarketPolicy",
+      "policy_identity": "public-planner-v9+purchase-market-v1",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 2,
+      "final_scores_by_native_seat": [
+        4,
+        6,
+        10,
+        4
+      ],
+      "final_turn": 50,
+      "offers": 90,
+      "multi_recipient_offers": 56,
+      "settled_offers": 18,
+      "explicit_recipient_refusals": 141,
+      "offers_without_an_explicit_reply": 0,
+      "public_journal_sha256": "9101d49ee29087ba53e8b17d45a947ed0bbcb2bd0eaf71db366d623f2910eed1",
+      "worker_transcript_sha256": "7c27f911f5c4fed1ae378be0b573537b9219b00e9366d9e184fa364112bf8993"
+    },
+    "v9-directed": {
+      "opponent": "v9-directed",
+      "policy_class": "V9Policy",
+      "policy_identity": "public-planner-v9",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 3,
+      "final_scores_by_native_seat": [
+        5,
+        7,
+        6,
+        10
+      ],
+      "final_turn": 75,
+      "offers": 65,
+      "multi_recipient_offers": 0,
+      "settled_offers": 17,
+      "explicit_recipient_refusals": 48,
+      "offers_without_an_explicit_reply": 0,
+      "public_journal_sha256": "85600f21b005e24a4f8c50e1a95ca7ea0bc636ad3390e870b6d15456eb1f7579",
+      "worker_transcript_sha256": "53d961e9187b7575a53f83ecf5f43fb63f5433df51767aad840c3d92ece2e9db",
+      "explicit_replies_joined_to_proposer_by_version_and_turn": 65
+    },
+    "v9-robber": {
+      "opponent": "v9-robber",
+      "policy_class": "RobberPolicy",
+      "policy_identity": "public-planner-v9+robber-forecast",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 3,
+      "final_scores_by_native_seat": [
+        4,
+        7,
+        5,
+        10
+      ],
+      "final_turn": 53,
+      "offers": 40,
+      "multi_recipient_offers": 0,
+      "settled_offers": 8,
+      "explicit_recipient_refusals": 32,
+      "offers_without_an_explicit_reply": 0,
+      "public_journal_sha256": "0043cd859ec9a6e94fd66de63af8aa9cfd7b6ab3802140893a26c79f0d6c2625",
+      "worker_transcript_sha256": "8d0d22a2a1ce692d2eb00ce8d1213e312c355c500bd4ad4d9fb690d3151daaa3",
+      "explicit_replies_joined_to_proposer_by_version_and_turn": 40
+    },
+    "v9-neural-value": {
+      "opponent": "v9-neural-value",
+      "policy_class": "NeuralValuePolicy",
+      "policy_identity": "v9-neural-economic-value",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 3,
+      "final_scores_by_native_seat": [
+        8,
+        7,
+        7,
+        10
+      ],
+      "final_turn": 68,
+      "offers": 61,
+      "multi_recipient_offers": 0,
+      "settled_offers": 27,
+      "explicit_recipient_refusals": 34,
+      "offers_without_an_explicit_reply": 0,
+      "public_journal_sha256": "56c3a41204a9e54a1e1a73fa7ee706387c47148fcecdb992c79defe2f76ac144",
+      "worker_transcript_sha256": "eb92dc019830060df1e0bf6583a0d6f410369eb251102080bf3bc5068196e53d",
+      "explicit_replies_joined_to_proposer_by_version_and_turn": 61
+    }
+  }
+}

@@ -193,7 +193,7 @@ class _PublicRace:
         sites = connected_settlement_sites(board, buildings, roads, self.actor)
         edges = connectable_road_edges(board, buildings, roads, self.actor)
         cities = tuple(b.vertex for b in buildings if b.owner == self.actor and b.level == 1)
-        return _Shape(sites, edges, cities, 0.0, 0.0)
+        return _Shape(sites, edges, cities, 0.0, 0.0, self._ratios(buildings))
 
     def _ratios(self, buildings: tuple[Building, ...]) -> ResourceVector:
         result = [4] * 5

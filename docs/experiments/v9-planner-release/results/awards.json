@@ -1,0 +1,87 @@
+{
+  "matched_boards": 56,
+  "replayed_games": 112,
+  "binary": {
+    "ever_army": {
+      "baseline_wins": 5,
+      "candidate_wins": 27,
+      "gains": 24,
+      "losses": 2,
+      "difference": 0.39285714285714285,
+      "paired_bootstrap_95": [
+        0.30357142857142855,
+        0.48214285714285715
+      ],
+      "exact_sign_p": 1.049041748046875e-05
+    },
+    "ever_road": {
+      "baseline_wins": 25,
+      "candidate_wins": 28,
+      "gains": 10,
+      "losses": 7,
+      "difference": 0.05357142857142857,
+      "paired_bootstrap_95": [
+        -0.03571428571428571,
+        0.14285714285714285
+      ],
+      "exact_sign_p": 0.629058837890625
+    },
+    "army_at_finish": {
+      "baseline_wins": 5,
+      "candidate_wins": 25,
+      "gains": 22,
+      "losses": 2,
+      "difference": 0.35714285714285715,
+      "paired_bootstrap_95": [
+        0.26785714285714285,
+        0.44642857142857145
+      ],
+      "exact_sign_p": 3.5881996154785156e-05
+    },
+    "road_at_finish": {
+      "baseline_wins": 19,
+      "candidate_wins": 20,
+      "gains": 8,
+      "losses": 7,
+      "difference": 0.017857142857142856,
+      "paired_bootstrap_95": [
+        -0.07142857142857142,
+        0.10714285714285714
+      ],
+      "exact_sign_p": 1.0
+    },
+    "any_vp_card": {
+      "baseline_wins": 25,
+      "candidate_wins": 36,
+      "gains": 18,
+      "losses": 7,
+      "difference": 0.19642857142857142,
+      "paired_bootstrap_95": [
+        0.07142857142857142,
+        0.32142857142857145
+      ],
+      "exact_sign_p": 0.043285250663757324
+    }
+  },
+  "totals": {
+    "v8": {
+      "focal_wins": 21,
+      "wins_with_army": 4,
+      "wins_with_road": 16,
+      "wins_with_both": 2,
+      "wins_with_vp_card": 11,
+      "knights_played": 75,
+      "vp_cards_at_finish": 28
+    },
+    "v9": {
+      "focal_wins": 31,
+      "wins_with_army": 19,
+      "wins_with_road": 18,
+      "wins_with_both": 9,
+      "wins_with_vp_card": 21,
+      "knights_played": 158,
+      "vp_cards_at_finish": 54
+    }
+  },
+  "raw_sha256": "600a7869263c926efc88479453b5f111b417137eb2378edb5ba4e256331cbe29"
+}

@@ -44,7 +44,38 @@ def test_dynamic_quote_native_receipts(practice_client):
 
 
 @pytest.mark.gameplay
-@pytest.mark.parametrize("args", [(), ("--dynamic-trading",)], ids=["default", "explicit"])
+def test_directed_v9_learns_a_native_recipient_reply_once(practice_client):
+    root, classpath = practice_client
+    result = subprocess.run(
+        [
+            "java",
+            f"-Dcatan.python={sys.executable}",
+            "-cp",
+            classpath,
+            "soc.robot.PracticePlannerTest",
+            "directed-reply",
+        ],
+        cwd=root,
+        env={
+            **os.environ,
+            "PYTHONPATH": str(root / "src"),
+            "CATAN_PRACTICE_OPPONENT": "v9-directed",
+            "CATAN_TRACE": "true",
+        },
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=True,
+    )
+    assert "fell back" not in result.stderr
+    replies = [s for s in result.stderr.splitlines() if s.startswith("Catan Practice trade reply")]
+    assert len(replies) == 1 and replies[0].endswith("proposer=0 recipient=1 outcome=reject")
+
+
+@pytest.mark.gameplay
+@pytest.mark.parametrize(
+    "args", [(), ("--dynamic-trading",), ("--v9",)], ids=["default", "explicit", "v9"]
+)
 def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, tmp_path, args):
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
@@ -86,11 +117,17 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, t
 
 @pytest.mark.gameplay
 @pytest.mark.parametrize(
-    ("args", "expected"),
-    [(["--v8"], "PlannerPolicy"), (["--human-trained"], "HumanTournamentPolicy")],
+    ("args", "expected", "model"),
+    [
+        (["--v8"], "PlannerPolicy", "public-planner-v8"),
+        (["--human-trained"], "HumanTournamentPolicy", "human-tournament-v2"),
+        (["--v9-directed"], "V9Policy", "public-planner-v9"),
+        (["--v9-robber"], "RobberPolicy", "public-planner-v9+robber-forecast"),
+        (["--v9-neural-value"], "NeuralValuePolicy", "v9-neural-economic-value"),
+    ],
 )
 def test_launcher_selects_the_policy_for_each_practice_opponent(
-    practice_client, tmp_path, args, expected
+    practice_client, tmp_path, args, expected, model
 ):
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
@@ -151,7 +188,6 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     assert result.returncode == 0, result.stderr
     assert "fell back to JSettlers" not in result.stderr
     selected = [s for s in result.stderr.splitlines() if s.startswith("Catan Practice seat=")]
-    model = "human-tournament-v2" if human_trained else "public-planner-v8"
     assert len(selected) == 3
     assert all(
         message.startswith(f"Catan Practice seat={seat} policy={expected} model={model}")
@@ -168,7 +204,9 @@ def test_launcher_rejects_unrecognized_options_before_startup():
 
 
 @pytest.mark.gameplay
-@pytest.mark.parametrize("opponent", [None, "human-trained", "v8"])
+@pytest.mark.parametrize(
+    "opponent", [None, "human-trained", "v8", "v9-directed", "v9-robber", "v9-neural-value"]
+)
 def test_public_replay_records_completed_human_trade(practice_client, tmp_path, opponent):
     root, classpath = practice_client
     env = os.environ.copy()

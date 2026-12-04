@@ -18,6 +18,8 @@ For an offline match against three dynamic V9 opponents, run `./integrations/jse
 
 The default player in four-player simulation, evaluation and desktop Practice is **V9 with dynamic trading**. It can negotiate with several opponents, trade again after a deal or a build, and spend the cards it acquires during the same turn. In `simulate` and `evaluate`, use `--candidate v8` to select the earlier planner. [Trading results](docs/experiments/dynamic-market-arena/README.md)
 
+Use `--candidate v9-directed` to play the V9 that faced V8 in the 576-board study. It can offer one trade to one player per turn. The same trading rules apply to two selectable experiments, `v9-robber` for robber placement and victim choice, and `v9-neural-value` for spending and incoming trades. All three can occupy the focal seat or any opponent seat. Desktop Practice accepts the corresponding flags, for example `./integrations/jsettlers/play.sh --v9-robber`. [Match commands, timing and strength comparisons](docs/experiments/v9-planner-release/README.md)
+
 The V8 planner experiments remain available with `--candidate planner`. In fourth seat, reversing the two setup placements raised road-funded starts from 21 to 127 in 256 matched games. Both versions won 74. Use `--no-fourth-seat-road-grant` with that candidate for the previous ordering.
 
 Optional experiments include `--rival-purchases` for predicting the next rival purchase and `--waiting-cost` for pricing a development card before settling. [Rival purchases](docs/experiments/v8-rival-purchase/README.md) · [Waiting-cost example and results](docs/experiments/waiting-cost-pricer/README.md)

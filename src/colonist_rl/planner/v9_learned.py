@@ -17,8 +17,7 @@ from ..settlement_sites import connected_settlement_sites
 from .immediate_turn_win import immediate_win_action
 from .road_building_finish import find_road_building_finish
 from .road_plan_value import board_production, maritime_ratios
-from .turn_win_search import search_turn_win
-from .v9_trade import TradePolicy
+from .v9_trade import TradePolicy, _current_accept_action
 
 NAMES = (
     "points",
@@ -124,7 +123,7 @@ class Inventory:
 
     def value(self, hand=None):
         cards = self.hand if hand is None else hand
-        return float(
+        return self.score(
             features(
                 self.points,
                 self.cards,
@@ -140,12 +139,17 @@ class Inventory:
                 self.ratios,
                 self.turn,
             )
-            @ model()
         )
+
+    @staticmethod
+    def score(design):
+        return float(design @ model())
 
 
 class LocalEconomy:
     """Price an immediate purchase or a bank/market-funded purchase on the same board."""
+
+    inventory_type = Inventory
 
     def __init__(self, view, seat, hand):
         self.view, self.seat = view, seat
@@ -166,7 +170,7 @@ class LocalEconomy:
         homes = tuple(b.vertex for b in owned if b.level == 1)
         sites = connected_settlement_sites(view.board, view.buildings, view.roads, seat)
         p = self.player
-        self.root = Inventory(
+        self.root = self.inventory_type(
             p.victory_points,
             p.development_count,
             p.played_knights,
@@ -245,6 +249,8 @@ class LocalEconomy:
 class LearnedPolicy(TradePolicy):
     """Use a fitted finish-race value for ordinary purchases, funding, and exchange."""
 
+    economy_type = LocalEconomy
+
     def __init__(self):
         super().__init__()
         self.identity = "v9-learned-terminal-ranker"
@@ -254,7 +260,7 @@ class LearnedPolicy(TradePolicy):
         return (
             immediate_win_action(view) is not None
             or self._finisher.pending_proof(view) is not None
-            or search_turn_win(view).proof is not None
+            or self._finisher.has_winning_route(view)
             or bool(find_road_building_finish(view))
         )
 
@@ -263,21 +269,17 @@ class LearnedPolicy(TradePolicy):
         ctx = view.context
         if ctx.kind == "TRADE_RESPONSE":
             offer = ctx.offer
-            accept = next((a for a in view.legal_actions if a.kind == "ACCEPT_TRADE"), None)
-            if (
-                offer is None
-                or accept is None
-                or protect_against_winning_trade(view, accept) != accept
-            ):
+            accept = _current_accept_action(view)
+            if accept is None or protect_against_winning_trade(view, accept) != accept:
                 return incumbent
             buyer = next((b for b in view.beliefs if b.player_id == offer.proposer), None)
             if buyer is None:
                 return incumbent
-            focal = LocalEconomy(view, view.player_id, view.hand)
+            focal = self.economy_type(view, view.player_id, view.hand)
             our_hand = focal.root.hand
             net = np.asarray(offer.give) - offer.receive
             benefit = focal.price(our_hand + net) - focal.price(our_hand)
-            rival = LocalEconomy(view, offer.proposer, buyer.expected)
+            rival = self.economy_type(view, offer.proposer, buyer.expected)
             rival_hand = np.maximum(rival.root.hand, offer.give)
             risk = rival.price(rival_hand - net) - rival.price(rival_hand)
             weight = np.clip(np.exp((rival.root.points - focal.root.points) * 0.35) / 3, 0.12, 1.0)
@@ -298,7 +300,7 @@ class LearnedPolicy(TradePolicy):
             or self._safe(view)
         ):
             return incumbent
-        economy = LocalEconomy(view, view.player_id, view.hand)
+        economy = self.economy_type(view, view.player_id, view.hand)
         root = economy.root
         candidates = {}
         for action in view.legal_actions:
