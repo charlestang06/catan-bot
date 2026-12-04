@@ -78,13 +78,13 @@ final class PlannerBrain extends SOCRobotBrain {
                 if (outgoing == null)
                     throw new IllegalArgumentException("Python planner returned an invalid trade");
                 sendOffer(outgoing);
-                log("OFFER_TRADE");
+                log("OFFER_TRADE", outgoing);
                 return null;
             }
             if (answer.length != 1 || answer[0] < 0 || answer[0] >= menu.size())
                 throw new IllegalArgumentException("Python planner returned an invalid menu index");
             Choice choice = menu.get(answer[0]);
-            log(choice.kind);
+            log(choice.kind, offer);
             return choice;
         } catch (Exception error) {
             workerFailed = true;
@@ -98,9 +98,18 @@ final class PlannerBrain extends SOCRobotBrain {
         }
     }
 
-    private void log(String action) {
-        if (trace)
-            System.err.println("Catan Agent " + ourPlayerName + " " + action);
+    private void log(String action, SOCTradeOffer offer) {
+        if (!trace)
+            return;
+        String line = "Catan Agent " + ourPlayerName + " " + action;
+        if (offer != null) {
+            SOCPlayer proposer = game.getPlayer(offer.getFrom());
+            line += " turn=" + game.getTurnCount() + " proposer=" + proposer.getName()
+                    + " publicVP=" + proposer.getPublicVP()
+                    + " gives=" + Arrays.toString(PlannerView.resources(offer.getGiveSet()))
+                    + " asks=" + Arrays.toString(PlannerView.resources(offer.getGetSet()));
+        }
+        System.err.println(line);
     }
 
     @Override
@@ -168,6 +177,7 @@ final class PlannerBrain extends SOCRobotBrain {
         menu.add(new Choice("ROLL"));
         if (game.canPlayKnight(ourPlayerNumber) && rejectedPlayDevCardType != SOCDevCardConstants.KNIGHT)
             menu.add(new Choice("PLAY_KNIGHT_CARD"));
+        addRoadBuilding(menu);
         Choice action = choose("PLAY_TURN", menu);
         if (action == null) {
             super.rollOrPlayKnightOrExpectDice();
@@ -177,6 +187,8 @@ final class PlannerBrain extends SOCRobotBrain {
         if (action.kind.equals("PLAY_KNIGHT_CARD")) {
             expectPLACING_ROBBER = true;
             playCard(SOCDevCardConstants.KNIGHT);
+        } else if (action.kind.equals("PLAY_ROAD_BUILDING")) {
+            playRoadBuilding();
         } else {
             expectDICERESULT = true;
             counter = 0;
@@ -208,9 +220,7 @@ final class PlannerBrain extends SOCRobotBrain {
         int pn = ourPlayerNumber;
         if (game.canPlayKnight(pn) && rejectedPlayDevCardType != SOCDevCardConstants.KNIGHT)
             menu.add(new Choice("PLAY_KNIGHT_CARD"));
-        if (game.canPlayRoadBuilding(pn) && rejectedPlayDevCardType != SOCDevCardConstants.ROADS
-                && ourPlayerData.hasPotentialRoad())
-            menu.add(new Choice("PLAY_ROAD_BUILDING"));
+        addRoadBuilding(menu);
         boolean monopoly = game.canPlayMonopoly(pn) && rejectedPlayDevCardType != SOCDevCardConstants.MONO;
         boolean plenty = game.canPlayDiscovery(pn) && rejectedPlayDevCardType != SOCDevCardConstants.DISC;
         for (int i = 0; i < RESOURCES.length; i++) {
@@ -221,6 +231,12 @@ final class PlannerBrain extends SOCRobotBrain {
                 for (int j = i; j < RESOURCES.length; j++)
                     menu.add(new Choice("PLAY_YEAR_OF_PLENTY", null, null, resource, RESOURCES[j], null, null));
         }
+    }
+
+    private void addRoadBuilding(List<Choice> menu) {
+        if (game.canPlayRoadBuilding(ourPlayerNumber) && rejectedPlayDevCardType != SOCDevCardConstants.ROADS
+                && ourPlayerData.hasPotentialRoad())
+            menu.add(new Choice("PLAY_ROAD_BUILDING"));
     }
 
     private void addMaritimeTrades(List<Choice> menu) {
@@ -283,9 +299,7 @@ final class PlannerBrain extends SOCRobotBrain {
             playCard(SOCDevCardConstants.KNIGHT);
             break;
         case "PLAY_ROAD_BUILDING":
-            plannerRoadBuilding = true;
-            expectPLACING_FREE_ROAD1 = true;
-            playCard(SOCDevCardConstants.ROADS);
+            playRoadBuilding();
             break;
         case "PLAY_YEAR_OF_PLENTY":
             SOCResourceSet picks = decisionMaker.getResourceChoices();
@@ -312,6 +326,12 @@ final class PlannerBrain extends SOCRobotBrain {
         client.buildRequest(game, piece.getType());
     }
 
+    private void playRoadBuilding() {
+        plannerRoadBuilding = true;
+        expectPLACING_FREE_ROAD1 = true;
+        playCard(SOCDevCardConstants.ROADS);
+    }
+
     private void playCard(int type) {
         waitingForGameState = true;
         counter = 0;
@@ -336,7 +356,9 @@ final class PlannerBrain extends SOCRobotBrain {
         Choice action = choose("PLAY_TURN", menu, 0, remaining, ourPlayerData.getResources(), false, null);
         expectPLACING_FREE_ROAD1 = false;
         expectPLACING_FREE_ROAD2 = false;
-        expectPLAY1 = true;
+        // JSettlers resumes ROLL_OR_CARD after a pre-roll Road Building.
+        expectPLAY1 = game.getCurrentDice() > 0;
+        expectROLL_OR_CARD = !expectPLAY1;
         waitingForGameState = true;
         counter = 0;
         if (menu.isEmpty()) {

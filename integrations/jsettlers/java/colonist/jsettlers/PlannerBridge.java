@@ -43,7 +43,7 @@ final class PlannerBridge implements AutoCloseable {
             if (reply == null)
                 throw new EOFException("Python planner exited");
             return Arrays.stream(reply.split(" ")).mapToInt(Integer::parseInt).toArray();
-        }).get(5, TimeUnit.SECONDS);
+        }).get(120, TimeUnit.SECONDS);
     }
 
     // Requests contain only fixed action/phase names and integer data.

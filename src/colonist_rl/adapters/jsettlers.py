@@ -20,6 +20,7 @@ from ..contracts import (
     TradeOffer,
     VisibleEvent,
 )
+from ..incoming_trade_risk import protect_against_winning_trade
 from ..planner.policy import PlannerPolicy
 from ..trades import validate_trade_offer
 
@@ -181,7 +182,8 @@ class _Session:
         outgoing = self.policy.propose(view) if propose else None
         if outgoing is not None and validate_trade_offer(outgoing, view, view.context):
             return (-1, native[outgoing.recipient], *outgoing.give, *outgoing.receive)
-        return (actions.index(self.policy.act(view)),)
+        action = protect_against_winning_trade(view, self.policy.act(view))
+        return (actions.index(action),)
 
 
 def main():
