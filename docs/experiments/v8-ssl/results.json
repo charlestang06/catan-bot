@@ -1,0 +1,44 @@
+{
+  "source_sha256": "334078ca889ca5ade23f76d9f6487ea099e3205e0eb46a8a5c8874d6e124c05d",
+  "boards": [
+    256,
+    128,
+    128
+  ],
+  "transition_counts": [
+    3869,
+    2012,
+    1941
+  ],
+  "target_positive_rate": 0.22926326096057892,
+  "ssl_epoch": 29,
+  "ssl_log_loss": 0.415031373500824,
+  "frequency_log_loss": 0.5428242683410645,
+  "ssl_minus_frequency": {
+    "mean": -0.12779289484024048,
+    "ci95": [
+      -0.13934032805263996,
+      -0.11599543802440167
+    ]
+  },
+  "ssl_brier": 0.13529518246650696,
+  "frequency_brier": 0.17867276072502136,
+  "downstream_test_turns": 2069,
+  "downstream": {
+    "scratch": {
+      "epoch": 22,
+      "log_loss": 0.0938282236456871
+    },
+    "pretrained": {
+      "epoch": 23,
+      "log_loss": 0.09311693906784058
+    }
+  },
+  "pretrained_minus_scratch": {
+    "mean": -0.0007112958701327443,
+    "ci95": [
+      -0.005162265407852828,
+      0.004082953976467249
+    ]
+  }
+}
