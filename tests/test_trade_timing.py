@@ -80,7 +80,7 @@ def test_timing_requires_a_focal_proposer_and_is_recorded_on_evaluations():
         planner_trade_timing="after-abstention",
         planner_pricing="protected",
     )
-    assert metrics["candidate_identity"].endswith("+protected-pricing-v1+after-abstention")
+    assert metrics["candidate_identity"].endswith("+protected-pricing-v1+exact-need-v1+after-abstention")
 
 
 def test_a_second_pass_consumes_the_window_even_after_another_real_build():

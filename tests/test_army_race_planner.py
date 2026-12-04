@@ -21,7 +21,7 @@ def vertex44():
 
 
 def test_affordable_exact_site_can_be_closed_by_own_adjacent_settlement(vertex44, monkeypatch):
-    driver, actor, tape = model.native.public_world(vertex44, 0, "KNIGHT")
+    driver, actor, tape = model.public_world(vertex44, 0, "KNIGHT")
     actor.destination_plan.remember(44, ())
     planned = actor.act(vertex44)
     assert (planned.kind, planned.target) == (model.native.SITE, 44)

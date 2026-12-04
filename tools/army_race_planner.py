@@ -16,6 +16,13 @@ prior = native.ARMY
 KNIGHT_WORLDS = 32
 
 
+def public_world(view, seed, face):
+    """Use the four trading policies that generated the archived Army continuations."""
+    driver, _, tape = native.public_world(view, seed, face)
+    driver.policies = {seat: PlannerPolicy(exact_trades=False) for seat in driver.policies}
+    return driver, PlannerPolicy(exact_trades=False), tape
+
+
 def _play(world, actor, choice, target):
     driver, _, tape = world
     view = driver.view
@@ -92,13 +99,13 @@ def price_army_race(view, target, base_price=None, *, focal_policy=None):
     if not old.evaluated:
         return old
     if focal_policy is None:
-        focal_policy = PlannerPolicy()
+        focal_policy = PlannerPolicy(exact_trades=False)
         root_action = focal_policy.act(view)
         if root_action.kind != native.SITE or root_action.target != target:
             # A saved menu omits planning memory, but the caller supplied the
             # deferred vertex. Replay the root with that destination as v8's
             # tie-breaker. Future purchases still use v8's ordinary policy.
-            focal_policy = PlannerPolicy()
+            focal_policy = PlannerPolicy(exact_trades=False)
             focal_policy.destination_plan.remember(target, ())
             focal_policy.act(view)
     else:
@@ -111,7 +118,7 @@ def price_army_race(view, target, base_price=None, *, focal_policy=None):
     rows = {"card": [], "settlement": []}
     for index in range(KNIGHT_WORLDS):
         try:
-            world = native.public_world(view, native._seed(seed, index), "KNIGHT")
+            world = public_world(view, native._seed(seed, index), "KNIGHT")
         except ValueError:
             # No native estimate is available. Keep the two-turn base decision.
             values = native._dict(base)
@@ -155,7 +162,7 @@ def price_army_race(view, target, base_price=None, *, focal_policy=None):
 
 class ArmyRacePlanner(PlannerPolicy):
     def __init__(self):
-        super().__init__(waiting_cost=True)
+        super().__init__(waiting_cost=True, exact_trades=False)
         self.identity += "+army-site-recovery"
 
     def _price_settlement(self, view, site, prior_target):

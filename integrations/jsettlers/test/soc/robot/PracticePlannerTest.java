@@ -2,6 +2,7 @@
 package soc.robot;
 
 import colonist.jsettlers.PlannerClient;
+import java.util.Collections;
 import soc.baseclient.ServerConnectInfo;
 import soc.game.SOCCity;
 import soc.game.SOCDevCardConstants;
@@ -24,6 +25,8 @@ public final class PracticePlannerTest {
     private static final class Loopback extends SOCRobotClient {
         int roads;
         int rolls;
+        int bankTrades;
+        int ends;
 
         Loopback() {
             super(LOCAL, "focal", "");
@@ -48,6 +51,26 @@ public final class PracticePlannerTest {
         @Override
         public void rollDice(SOCGame game) {
             rolls++;
+        }
+
+        @Override
+        public void bankTrade(SOCGame game, SOCResourceSet give, SOCResourceSet get) {
+            if (!game.canMakeBankTrade(give, get))
+                throw new AssertionError("illegal fallback bank trade");
+            game.makeBankTrade(give, get);
+            bankTrades++;
+        }
+
+        @Override
+        public void buildRequest(SOCGame game, int piece) {
+            if (piece != SOCPlayingPiece.ROAD || !game.couldBuildRoad(0))
+                throw new AssertionError("expected the funded fallback road");
+            game.buyRoad(0);
+        }
+
+        @Override
+        public void endTurn(SOCGame game) {
+            ends++;
         }
     }
 
@@ -121,7 +144,17 @@ public final class PracticePlannerTest {
         proposer.getResources().add(3, SOCResourceConstants.ORE);
         proposer.getResources().add(1, SOCResourceConstants.WHEAT);
         proposer.getResources().add(1, SOCResourceConstants.WOOD);
-        game.getPlayer(0).getResources().add(3, SOCResourceConstants.WHEAT);
+        proposer.getResources().add(1, SOCResourceConstants.SHEEP);
+        SOCPlayer focal = game.getPlayer(0);
+        int[] focalSites = new int[5];
+        for (int i = 0; i < focalSites.length; i++) {
+            focalSites[i] = Collections.min(focal.getLegalSettlements());
+            game.putPiece(new SOCSettlement(focal, focalSites[i], null));
+            if (i < 2)
+                game.putPiece(new SOCCity(focal, focalSites[i], null));
+        }
+        focal.getResources().add(3, SOCResourceConstants.WHEAT);
+        focal.getResources().add(1, SOCResourceConstants.CLAY);
 
         SOCResourceSet give = new SOCResourceSet();
         give.add(1, SOCResourceConstants.WOOD);
@@ -131,13 +164,30 @@ public final class PracticePlannerTest {
                 new boolean[] {true, false, false, false}, give, get);
         proposer.setCurrentOffer(offer);
         SOCRobotBrain brain = newBrain(game, new Loopback());
-        if (!game.canMakeTrade(1, 0) || proposer.getPublicVP() != 8)
-            throw new AssertionError("expected a legal offer by the eight-point player");
-        if (brain.considerOffer(offer) != SOCRobotNegotiator.ACCEPT_OFFER)
-            throw new AssertionError("should accept the ordinary exchange at eight points");
+        if (!game.canMakeTrade(1, 0) || focal.getPublicVP() != 7 || proposer.getPublicVP() != 8
+                || !focal.hasPotentialRoad() || game.couldBuildRoad(0))
+            throw new AssertionError("expected a legal trade for the last card of a road at seven vs eight");
+        if (brain.considerOffer(offer) != SOCRobotNegotiator.REJECT_OFFER)
+            throw new AssertionError("should decline the higher-scoring player even for the missing wood");
 
+        game.putPiece(new SOCCity(focal, focalSites[2], null));
+        if (focal.getPublicVP() != proposer.getPublicVP())
+            throw new AssertionError("expected tied visible scores");
+        if (brain.considerOffer(offer) != SOCRobotNegotiator.ACCEPT_OFFER)
+            throw new AssertionError("should accept the same road-funding trade with a tied player");
+
+        SOCResourceSet sheep = new SOCResourceSet();
+        sheep.add(1, SOCResourceConstants.SHEEP);
+        SOCTradeOffer neutral = new SOCTradeOffer(game.getName(), 1,
+                new boolean[] {true, false, false, false}, sheep, get);
+        proposer.setCurrentOffer(neutral);
+        if (!game.canMakeTrade(1, 0) || brain.considerOffer(neutral) != SOCRobotNegotiator.REJECT_OFFER)
+            throw new AssertionError("should decline affordable sheep for wheat that funds no purchase");
+
+        proposer.setCurrentOffer(offer);
         game.putPiece(new SOCCity(proposer, 0x45, null));
-        if (proposer.getPublicVP() != 9 || game.couldBuildCity(1))
+        game.putPiece(new SOCCity(focal, focalSites[3], null));
+        if (proposer.getPublicVP() != 9 || focal.getPublicVP() != 9 || game.couldBuildCity(1))
             throw new AssertionError("expected the proposer to be one wheat short of a winning city");
         if (brain.considerOffer(offer) != SOCRobotNegotiator.REJECT_OFFER)
             throw new AssertionError("should reject the exchange that funds the winning city");
@@ -153,10 +203,60 @@ public final class PracticePlannerTest {
             throw new AssertionError("expected the proposer to win with the funded city");
     }
 
+    private static void failedWorkerTrades() {
+        SOCGame game = newGame("failed worker trades", 1);
+        game.setCurrentDice(6);
+        SOCPlayer focal = game.getPlayer(0);
+        game.putPiece(new SOCSettlement(focal, 0x67, null));
+        focal.getResources().add(4, SOCResourceConstants.ORE);
+        focal.getResources().add(1, SOCResourceConstants.WOOD);
+        SOCResourceSet give = new SOCResourceSet();
+        SOCResourceSet get = new SOCResourceSet();
+        give.add(1, SOCResourceConstants.CLAY);
+        get.add(1, SOCResourceConstants.ORE);
+        game.getPlayer(1).getResources().add(give);
+        SOCTradeOffer offer = new SOCTradeOffer(game.getName(), 1,
+                new boolean[] {true, false, false, false}, give, get);
+        game.getPlayer(1).setCurrentOffer(offer);
+        Loopback client = new Loopback();
+        SOCRobotBrain brain = newBrain(game, client);
+        brain.negotiator = new SOCRobotNegotiator(brain) {
+            @Override
+            public int considerOffer2(SOCTradeOffer deal, int seat) {
+                throw new AssertionError("unverified incoming player trade reached the native negotiator");
+            }
+            @Override
+            public SOCTradeOffer makeOffer(SOCBuildPlan plan) {
+                throw new AssertionError("unverified outgoing player trade reached the native negotiator");
+            }
+        };
+        if (!game.canMakeTrade(1, 0) || brain.considerOffer(offer) != SOCRobotNegotiator.REJECT_OFFER)
+            throw new AssertionError("expected the failed worker to decline a legal offer");
+
+        game.getPlayer(1).setCurrentOffer(null);
+        game.setCurrentPlayerNumber(0);
+        brain.ourTurn = true;
+        brain.waitingForOurTurn = false;
+        brain.setDoneTrading(false);
+        brain.buildingPlan.push(new SOCPossibleRoad(focal, 0x67, Collections.emptyList()));
+        brain.planAndDoActionForPLAY1();
+        if (!brain.doneTrading || brain.waitingForTradeResponse || client.bankTrades != 1)
+            throw new AssertionError("expected fallback to bank for brick without waiting on another player");
+        brain.clearTradingFlags(false, false, false);
+        brain.planAndDoActionForPLAY1();
+        brain.handleGAMESTATE(game.getGameState());
+        brain.placeIfExpectPlacing();
+        brain.handleGAMESTATE(SOCGame.PLAY1);
+        brain.planAndDoActionForPLAY1();
+        if (client.roads != 1 || client.ends != 1)
+            throw new AssertionError("expected fallback to place its road and end the turn");
+    }
+
     public static void main(String[] args) {
         switch (args[0]) {
         case "pre-roll-roads": preRollWin(); break;
         case "winning-city-trade": cityTrade(); break;
+        case "failed-worker-trades": failedWorkerTrades(); break;
         default: throw new IllegalArgumentException(args[0]);
         }
     }
