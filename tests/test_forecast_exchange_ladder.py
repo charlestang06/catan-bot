@@ -76,3 +76,39 @@ def test_premium_quotes_depend_only_on_each_sellers_marginal():
     ]
     assert bids[0] == QuoteRequest((1, 2), ORE, TWO_BRICK)
     assert bids[0] == bids[1]
+
+
+def test_premium_vetoes_only_positive_mass_that_can_fund_the_sellers_winning_city():
+    safe_hand = (0, 2, 4, 0, 0)
+    city_short_one_ore = (0, 2, 0, 2, 2)
+    view = offer_view(TWO_ORE, safe_hand, safe_hand)
+    view = replace(
+        view,
+        context=replace(view.context, eligible_partners=(1,)),
+        players=tuple(
+            replace(player, victory_points=9) if player.player_id == 1 else player
+            for player in view.players
+        ),
+    )
+    worlds = ((view.hand, safe_hand, safe_hand, EMPTY),
+              (view.hand, city_short_one_ore, safe_hand, EMPTY))
+    policy = dynamic_v9_player("v10-ladder-forecast")
+    history = TurnHistory(3)
+    offer = QuoteRequest((1,), ORE, TWO_BRICK)
+
+    assert policy.propose_quote(with_hands(view, worlds[:1], (1.,)), history) == offer
+    assert policy.propose_quote(with_hands(view, worlds, (1., 0.)), history) == offer
+    assert policy.propose_quote(with_hands(view, worlds, (.999999, .000001)), history) is None
+
+
+def test_unpayable_seller_hands_count_towards_premium_fill_odds():
+    view = offer_view(TWO_ORE, TWO_BRICK, TWO_WOOD)
+    view = replace(view, context=replace(view.context, eligible_partners=(1,)))
+    worlds = ((view.hand, TWO_BRICK, TWO_WOOD, EMPTY),
+              (view.hand, TWO_WOOD, TWO_BRICK, EMPTY))
+    policy = dynamic_v9_player("v10-ladder-forecast")
+    # A seller who holds two wood has already declined the other payable basket.
+    history = TurnHistory(2, declined=frozenset({(1, ORE, TWO_WOOD)}))
+    offer = QuoteRequest((1,), ORE, TWO_BRICK)
+    assert policy.propose_quote(with_hands(view, worlds, (1., 0.)), history) == offer
+    assert policy.propose_quote(with_hands(view, worlds, (.000001, .999999)), history) is None
