@@ -15,6 +15,8 @@ from pathlib import Path
 PROFILES = {"first-accept": "first_accept", "proposer-selects": "proposer_selects"}
 NAMES = {
     "dynamic": "V9 dynamic trader",
+    "v9-direct-price": "V9 direct-price trader",
+    "v9-negotiated": "V9 negotiated-price trader",
     "stock": "released V9",
     "strict": "strict planner",
     "permissive": "permissive planner",
@@ -28,6 +30,10 @@ def parse_args():
     )
     parser.add_argument("--games", type=int, default=1, help="number of consecutive boards")
     parser.add_argument("--seed", type=int, default=497720000, help="first board seed")
+    parser.add_argument(
+        "--pricing", choices=("direct", "negotiated"),
+        help="pin the offer pricing for each dynamic seat (default follows V9)",
+    )
     parser.add_argument(
         "--seat", type=int, choices=range(1, 5), default=1, help="dynamic trader's seat"
     )
@@ -59,6 +65,9 @@ def play(args):
     roster = ["dynamic"] * 4
     for offset, role in enumerate(OPPONENT_FIELDS[args.opponents], start=1):
         roster[(focal + offset) % 4] = role
+    if args.pricing:
+        preset = "v9-direct-price" if args.pricing == "direct" else "v9-negotiated"
+        roster = [preset if role == "dynamic" else role for role in roster]
     print(f"Seats 1–4 in order are {', '.join(NAMES[name] for name in roster)}.", flush=True)
     print(f"Using {args.settlement} settlement.", flush=True)
     complete = True

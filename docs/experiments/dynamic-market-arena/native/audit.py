@@ -14,26 +14,34 @@ def checked(condition, message):
         raise ValueError(message)
 
 
-def report(journal, transcript, source):
+def report(journal, transcript, source, *, opponent="v9-dynamic"):
     rows = [json.loads(line) for line in journal.splitlines()]
     kinds = Counter(row["type"] for row in rows)
     first, last = rows[0], rows[-1]
     checked(first["type"] == "start" and kinds["start"] == 1, "missing unique game start")
     checked(last["type"] == "finish" and kinds["finish"] == 1, "missing official native finish")
     checked(first["occupied"] == first["robots"] == [True] * 4, "expected four robot seats")
-    checked(first["practice_opponent"] == "v9-dynamic", "wrong practice opponent")
+    checked(first["practice_opponent"] == opponent, "wrong practice opponent")
     checked(
         0 <= last["winner"] < 4 and last["scores"][last["winner"]] >= first["target"],
         "winner did not reach native victory target",
     )
     log = transcript.decode()
-    seats = re.findall(
-        r"^Catan Practice seat=(\d+) policy=DesktopMarketPolicy "
-        r"model=public-planner-v9\+purchase-market-v1$",
-        log,
-        re.MULTILINE,
+    model = {
+        "v9-dynamic": "public-planner-v9+purchase-market-v1",
+        "v9-negotiated": "public-planner-v9+purchase-market-v2",
+    }[opponent]
+    workers = sorted(
+        re.findall(
+            r"^Catan Practice seat=(\d+) policy=(\S+) model=(\S+)$",
+            log,
+            re.MULTILINE,
+        )
     )
-    checked(sorted(seats) == list("0123"), "expected exactly one live dynamic worker per seat")
+    checked(
+        workers == [(str(i), "DesktopMarketPolicy", model) for i in range(4)],
+        "expected exactly one worker with the selected dynamic policy per seat",
+    )
     checked("fell back" not in log.lower() and "Traceback" not in log, "worker failure")
     checked("All Robot-only games have finished" in log, "native server did not finish")
     offers, settlements, widths, prices = Counter(), Counter(), Counter(), Counter()
@@ -91,7 +99,7 @@ def report(journal, transcript, source):
         "source": source,
         "journal_sha256": hashlib.sha256(journal).hexdigest(),
         "transcript_sha256": hashlib.sha256(transcript).hexdigest(),
-        "model_by_native_seat": ["public-planner-v9+purchase-market-v1"] * 4,
+        "model_by_native_seat": [identity for _, _, identity in workers],
         "fallbacks": 0,
         "turns": last["turn"],
         "target": first["target"],
@@ -115,7 +123,7 @@ def report(journal, transcript, source):
     }
 
 
-def summarize(run, publish):
+def summarize(run, publish, *, opponent="v9-dynamic"):
     (path,) = (run / "replays").glob("practice-*.jsonl")
     journal = path.read_bytes()
     # Remove the machine-specific path while retaining every server and robot message.
@@ -125,7 +133,9 @@ def summarize(run, publish):
         (run / "server.log").read_bytes(),
         flags=re.MULTILINE,
     )
-    result = report(journal, transcript, json.loads((run / "source.json").read_text()))
+    result = report(
+        journal, transcript, json.loads((run / "source.json").read_text()), opponent=opponent
+    )
     publish.mkdir(parents=True, exist_ok=True)
     (publish / "public-replay.jsonl.gz").write_bytes(gzip.compress(journal, mtime=0))
     (publish / "server.log.gz").write_bytes(gzip.compress(transcript, mtime=0))
@@ -137,5 +147,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("publish", type=Path)
+    parser.add_argument("--opponent", choices=("v9-dynamic", "v9-negotiated"), default="v9-dynamic")
     args = parser.parse_args()
-    print(json.dumps(summarize(args.run, args.publish), indent=2))
+    print(json.dumps(summarize(args.run, args.publish, opponent=args.opponent), indent=2))

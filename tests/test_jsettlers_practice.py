@@ -1,14 +1,43 @@
 """Exercise the installed desktop backend with the same worker used by Practice."""
 
+import gzip
+import hashlib
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 from itertools import pairwise
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
+
+
+def test_published_native_source_and_game_receipts():
+    studies = Path(__file__).resolve().parents[1] / "docs/experiments"
+    original = studies / "dynamic-market-arena/native"
+    report = runpy.run_path(str(original / "audit.py"))["report"]
+    for path, opponent in (
+        (original, "v9-dynamic"),
+        (studies / "negotiated-pricing/native", "v9-negotiated"),
+    ):
+        receipt = json.loads((path / "receipt.json").read_text())
+        actual = report(
+            gzip.decompress((path / "public-replay.jsonl.gz").read_bytes()),
+            gzip.decompress((path / "server.log.gz").read_bytes()),
+            receipt["source"],
+            opponent=opponent,
+        )
+        assert json.loads(json.dumps(actual)) == receipt
+    published = json.loads((original / "receipt.json").read_text())["source"]["files"]
+    with ZipFile(original.parent / "reference/purchase-market-v1-native-sources.zip") as archive:
+        assert sorted(archive.namelist()) == sorted(published)
+        assert all(
+            hashlib.sha256(archive.read(path)).hexdigest() == digest
+            for path, digest in published.items()
+        )
 
 
 @pytest.fixture(scope="module")
@@ -44,8 +73,19 @@ def test_dynamic_quote_native_receipts(practice_client):
 
 
 @pytest.mark.gameplay
-@pytest.mark.parametrize("args", [(), ("--dynamic-trading",)], ids=["default", "explicit"])
-def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, tmp_path, args):
+@pytest.mark.parametrize(
+    ("args", "pricing"),
+    [
+        ((), "v1"),
+        (("--dynamic-trading",), "v1"),
+        (("--dynamic-v1",), "v1"),
+        (("--negotiated-pricing",), "v2"),
+    ],
+    ids=["default", "alias", "original", "negotiated"],
+)
+def test_dynamic_practice_trades_with_two_sellers_then_builds(
+    practice_client, tmp_path, args, pricing
+):
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
     adapter.mkdir(parents=True)
@@ -79,7 +119,10 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, t
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "fell back" not in result.stderr
-    assert "policy=DesktopMarketPolicy model=public-planner-v9+purchase-market-v1" in result.stderr
+    assert (
+        f"policy=DesktopMarketPolicy model=public-planner-v9+purchase-market-{pricing}"
+        in result.stderr
+    )
     assert result.stderr.count("OFFER_TRADE") == 2
     assert "BUILD_CITY" in result.stderr
 
@@ -168,7 +211,7 @@ def test_launcher_rejects_unrecognized_options_before_startup():
 
 
 @pytest.mark.gameplay
-@pytest.mark.parametrize("opponent", [None, "human-trained", "v8"])
+@pytest.mark.parametrize("opponent", [None, "v9-dynamic", "v9-negotiated", "human-trained", "v8"])
 def test_public_replay_records_completed_human_trade(practice_client, tmp_path, opponent):
     root, classpath = practice_client
     env = os.environ.copy()

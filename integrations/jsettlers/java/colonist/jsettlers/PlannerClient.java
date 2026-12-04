@@ -13,14 +13,26 @@ import soc.util.SOCRobotParameters;
 
 /** Registers the public planner through JSettlers' third-party robot API. */
 public final class PlannerClient extends SOCRobotClient {
+    private static final String DEFAULT_OPPONENT = "v9-dynamic";
+
     public static String opponentName() {
         String name = System.getenv("CATAN_PRACTICE_OPPONENT");
-        return "human-trained".equals(name) || "v8".equals(name) ? name : "v9-dynamic";
+        if (name == null) return DEFAULT_OPPONENT;
+        switch (name) {
+        case "v9-dynamic": case "v9-negotiated": case "v8": case "human-trained": return name;
+        default: return DEFAULT_OPPONENT;
+        }
+    }
+
+    static boolean usesMarket() {
+        String name = opponentName();
+        return "v9-dynamic".equals(name) || "v9-negotiated".equals(name);
     }
 
     public static String opponentLabel() {
         switch (opponentName()) {
-        case "v9-dynamic": return "V9 dynamic trading opponents";
+        case "v9-dynamic": return "V9 dynamic trading opponents (pricing V1)";
+        case "v9-negotiated": return "V9 dynamic trading opponents (negotiated pricing V2)";
         case "human-trained": return "Human-trained opponents";
         default: return "V8 opponents";
         }
@@ -28,7 +40,7 @@ public final class PlannerClient extends SOCRobotClient {
 
     @Override
     public void treat(SOCMessage message) {
-        if (message instanceof SOCMessageForGame && "v9-dynamic".equals(opponentName())) {
+        if (message instanceof SOCMessageForGame && usesMarket()) {
             String game = ((SOCMessageForGame) message).getGame();
             SOCRobotBrain brain = game == null ? null : robotBrains.get(game);
             if (brain instanceof PlannerBrain)

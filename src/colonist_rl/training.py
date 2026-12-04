@@ -27,6 +27,7 @@ from .opponents import HeuristicPolicy, RandomPolicy
 from .planner.trade_timing import TRADE_TIMINGS, TradeRevisit
 from .policy import KINDS, GraphPolicy, policy_architecture, policy_from_architecture
 from .simulator import BACKEND_VERSION, FourPlayerGame
+from .v9_presets import V9_PLAYERS, dynamic_v9_player
 
 
 @dataclass(frozen=True)
@@ -396,7 +397,7 @@ def _lineup(value, *, allow_native=False):
 
     allowed = ("random", "heuristic", "historical", "greedy_no_trade")
     if allow_native:
-        allowed += ("v9",) + NATIVE_IDS
+        allowed += V9_PLAYERS + NATIVE_IDS
     if len(value) != 3 or any(p not in allowed for p in value):
         raise ValueError(
             f"opponent_lineup requires three entries from {', '.join(allowed)}"
@@ -454,17 +455,15 @@ class _MatchDriver:
                 lineup[(p - learner - 1) % 4]
                 if lineup is not None
                 else baseline
-                if baseline in NATIVE_IDS or baseline == "v9"
+                if baseline in NATIVE_IDS or baseline in V9_PLAYERS
                 else "greedy_no_trade"
                 if baseline == "greedy_no_trade"
                 else "random"
                 if baseline == "random" or (baseline == "mixed" and p == (learner + 2) % 4)
                 else "heuristic"
             )
-            if kind == "v9":
-                from .dynamic_play import dynamic_v9_player
-
-                self.policies[p] = dynamic_v9_player()
+            if kind in V9_PLAYERS:
+                self.policies[p] = dynamic_v9_player(kind)
                 continue
             if kind in NATIVE_IDS:
                 self.native_opponents[p] = NativeOpponentRunner(

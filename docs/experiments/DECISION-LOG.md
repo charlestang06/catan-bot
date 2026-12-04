@@ -6,6 +6,7 @@ Add a dated row with the decision, the result that drove it and an evidence link
 
 | Experiment | Decision and evidence |
 | --- | --- |
+| Negotiated opening prices | Offer negotiated pricing as an option in the simulator and desktop Practice. Keep direct pricing as the default. Negotiation paid 5.0% fewer cards per card acquired and won 198/512 versus 186/512 (+2.34 percentage points, paired 95% interval −0.59 to +5.27). [Matched games and settlement receipts](negotiated-pricing/README.md) |
 | Dynamic domestic trading | Make dynamic V9 the default for four-player simulation, evaluation and desktop Practice. It won 186/512 versus 160/512 for single-offer V9 (+5.08 percentage points, paired 95% interval +0.39 to +9.77). Users can still select V8 and tournament-trained Practice opponents. [Matched outcomes and feature comparisons](dynamic-market-arena/README.md) |
 
 ## December 3, 2026

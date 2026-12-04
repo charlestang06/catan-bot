@@ -2,11 +2,13 @@
 set -euo pipefail
 
 case "$#:${1:-}" in
-    0:|1:--dynamic-trading) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
+    0:|1:--dynamic-trading) unset CATAN_PRACTICE_OPPONENT ;;
+    1:--dynamic-v1) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
+    1:--negotiated-pricing) export CATAN_PRACTICE_OPPONENT=v9-negotiated ;;
     1:--v8) export CATAN_PRACTICE_OPPONENT=v8 ;;
     1:--human-trained) export CATAN_PRACTICE_OPPONENT=human-trained ;;
-    1:--help) echo "Usage: $0 [--v8 | --human-trained | --dynamic-trading] (default: dynamic V9)"; exit 0 ;;
-    *) echo "Usage: $0 [--v8 | --human-trained | --dynamic-trading]" >&2; exit 2 ;;
+    1:--help) echo "Usage: $0 [--dynamic-trading | --negotiated-pricing | --dynamic-v1 | --v8 | --human-trained] (default: dynamic V9)"; exit 0 ;;
+    *) echo "Usage: $0 [--dynamic-trading | --negotiated-pricing | --dynamic-v1 | --v8 | --human-trained]" >&2; exit 2 ;;
 esac
 
 root=$(cd "$(dirname "$0")/../.." && pwd)

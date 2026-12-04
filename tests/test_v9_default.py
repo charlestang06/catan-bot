@@ -26,7 +26,12 @@ def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
         (["--candidate", "v8"], "planner", "heuristic"),
         (["--candidate", "random", "--baseline", "v9"], "random", "v9"),
         (
-            ["--candidate", "heuristic", "--opponent-lineup", "v9", "greedy_no_trade", "v9"],
+            ["--candidate", "v9-direct-price", "--baseline", "v9-negotiated"],
+            "v9-direct-price",
+            "v9-negotiated",
+        ),
+        (
+            ["--candidate", "heuristic", "--opponent-lineup", "v9", "greedy_no_trade", "v9-negotiated"],
             "heuristic",
             "heuristic",
         ),
@@ -36,11 +41,14 @@ def test_explicit_player_and_opponents_remain_selectable(options, candidate, bas
     assert main(["simulate", *options, "--games", "1", "--max-game-steps", "8"]) == 0
     report = json.loads(capsys.readouterr().out)
     assert (report["candidate"], report["baseline"]) == (candidate, baseline)
+    if candidate == "v9-direct-price":
+        assert report["candidate_identity"] == "public-planner-v9+purchase-market-v1"
+        assert report["baseline_identity"] == "public-planner-v9+purchase-market-v2"
     if "--opponent-lineup" in options:
         assert report["opponent_lineup_identities"] == [
             "public-planner-v9+purchase-market-v1",
             "plain-greedy-no-trade-v1",
-            "public-planner-v9+purchase-market-v1",
+            "public-planner-v9+purchase-market-v2",
         ]
 
 
@@ -58,7 +66,7 @@ def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
 
 
 @pytest.mark.gameplay
-def test_default_completes_supply_aware_game_with_multi_deal_turns(tmp_path):
+def test_direct_pricing_completes_supply_aware_game_with_multi_deal_turns(tmp_path):
     # Same board as the published game; current supply-aware policy trajectory.
     # The archived policy still reproduces its original 249-step receipt.
     path = tmp_path / "game.json"
@@ -68,6 +76,8 @@ def test_default_completes_supply_aware_game_with_multi_deal_turns(tmp_path):
             "-m",
             "colonist_rl",
             "simulate",
+            "--candidate",
+            "v9-direct-price",
             "--games",
             "1",
             "--seed",

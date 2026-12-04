@@ -13,8 +13,9 @@ from .planner.human_opponent import HumanTournamentPolicy
 from .planner.policy import V9PlannerBase
 from .planner.v9 import V9Policy
 from .race_action_effects import _key
+from .v9_presets import V9_PLAYERS, dynamic_v9_player, v9_identity
 
-V9_IDENTITY = "public-planner-v9+" + DynamicTradePolicy.trade_identity
+V9_IDENTITY = v9_identity("v9")
 OPPONENT_FIELDS = {
     "dynamic": ("dynamic",) * 3,
     "v9": ("stock",) * 3,
@@ -22,11 +23,6 @@ OPPONENT_FIELDS = {
     "mixed": ("stock", "strict", "permissive"),
 }
 _PURCHASES = {"BUILD_ROAD", "BUILD_SETTLEMENT", "BUILD_CITY", "BUY_DEVELOPMENT_CARD"}
-
-
-def dynamic_v9_player() -> DynamicTradePolicy:
-    """Build a fresh four-seat V9 player with the promoted outbound trading policy."""
-    return DynamicTradePolicy(V9Policy())
 
 
 class Negotiation:
@@ -86,6 +82,8 @@ class Negotiation:
 def _player(role):
     if role == "dynamic":
         return dynamic_v9_player()
+    if role in V9_PLAYERS:
+        return dynamic_v9_player(role)
     if role == "stock":
         return V9Policy()
     if role == "tournament":

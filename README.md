@@ -16,7 +16,7 @@ For an offline match against three dynamic V9 opponents, run `./integrations/jse
 
 ## Current planner
 
-The default player in four-player simulation, evaluation and desktop Practice is **V9 with dynamic trading**. It can negotiate with several opponents, trade again after a deal or a build, and spend the cards it acquires during the same turn. In `simulate` and `evaluate`, use `--candidate v8` to select the earlier planner. [Trading results](docs/experiments/dynamic-market-arena/README.md)
+The default player in four-player simulation, evaluation and desktop Practice is **V9 with dynamic trading and direct pricing**. It can negotiate with several opponents, trade again after a deal or a build, and spend the cards it acquires during the same turn. Select `--candidate v9-negotiated` to let it try a cheaper opening price, or `--candidate v8` to play the earlier planner. [Dynamic trading](docs/experiments/dynamic-market-arena/README.md) · [Opening prices](docs/experiments/negotiated-pricing/README.md)
 
 The V8 planner experiments remain available with `--candidate planner`. In fourth seat, reversing the two setup placements raised road-funded starts from 21 to 127 in 256 matched games. Both versions won 74. Use `--no-fourth-seat-road-grant` with that candidate for the previous ordering.
 
@@ -24,32 +24,30 @@ Optional experiments include `--rival-purchases` for predicting the next rival p
 
 ## V9 architecture
 
-V9 observes the board and its own cards, then chooses how to act. A graph neural network ranks opening settlement sites, an economic model values purchases and incoming trades, and a limited simulation compares spending decisions. On its own turn a negotiation policy also compares trading toward a purchase with holding cards or using a port. Proven winning sequences take priority. [Playing policy](src/colonist_rl/planner/v9.py) · [Negotiation policy](src/colonist_rl/dynamic_trade_policy.py)
+V9 observes the public board, its own cards and its legal moves. A graph neural network ranks opening settlements. A learned economic model helps choose purchases and answer incoming offers. On its own turn, a separate trade planner decides what to offer, what to request and whom to ask. It estimates the cards other players could hold from public information. [Playing policy](src/colonist_rl/planner/v9.py) · [Trade planner](src/colonist_rl/dynamic_trade_policy.py) · [Negotiated pricing](src/colonist_rl/negotiated_pricing.py)
 
 ```mermaid
 flowchart TD
     OBS["Player observation<br/>Public board, own hand, legal actions,<br/>public events and opponent beliefs"]
-    OBS --> BASE["Tactical planner<br/>Road destinations • Purchase funding<br/>Development-card tactics • Winning sequences"]
-    BASE --> MARKET["Trade evaluator<br/>Value exchanges and predict acceptance"]
-    MARKET --> ROUTE{"Decision type"}
+    OBS --> ROUTE{"Which decision is due?"}
 
     ROUTE -->|Opening settlement| OPEN["Graph neural network<br/>Rank legal settlement sites"]
     OPEN --> ACTION["Execute one legal action"]
 
     ROUTE -->|Incoming trade| TRADE["Learned economic comparison<br/>Our benefit versus proposer benefit<br/>Veto trades that enable a proven win"]
     TRADE --> ACTION
-    ROUTE -->|Own-turn offer| OUT["Dynamic negotiation<br/>Choose a price and invite one or more opponents"]
-    OUT -->|Settle or replan| OBS
-
-    ROUTE -->|Ordinary spending| PROOF{"Proven winning<br/>sequence available?"}
+    ROUTE -->|Own turn after rolling| PROOF{"Proven winning<br/>sequence available?"}
     PROOF -->|Yes| KEEP["Preserve winning action"]
     KEEP --> ACTION
-    PROOF -->|No| VALUE["Learned economic ranker<br/>Compare city, settlement, road,<br/>development card, bank trade and saving"]
+    PROOF -->|No| OUT["Trade planner<br/>Price a purchase and choose an audience"]
+    OUT -->|Offer worthwhile and budget available| QUOTE["Invite one or more opponents<br/>Process replies and settle at most one deal"]
+    QUOTE --> OBS
+    OUT -->|Proceed with play| VALUE["Learned economic ranker<br/>Compare city, settlement, road,<br/>development card, bank trade and saving"]
     VALUE --> SEARCH["Bounded future search<br/>Compare eligible actions using<br/>12 shared futures × 5 own turns"]
     SEARCH --> ARB["Final arbitration<br/>Override only when improvement<br/>exceeds the required margin"]
     ARB --> ACTION
 
-    ROUTE -->|Other decisions| FALLBACK["Use tactical planner's action"]
+    ROUTE -->|Other decisions| FALLBACK["Tactical planner<br/>Choose a legal move for this phase"]
     FALLBACK --> ACTION
     ACTION --> ENV["Game engine<br/>Validate and apply action"]
     ENV -->|Updated observation| OBS
@@ -65,16 +63,26 @@ For spending decisions that reach simulation, the path is **observe → propose 
 
 The default player can submit up to three offers, ask for or pay up to two cards at a time, and invite one, two, or all three opponents. Each accepted offer exchanges cards with exactly one partner. The player sees its new hand and can trade with someone else before it builds.
 
-On 512 matched four-player boards, dynamic trading won **186 games (36.33%)** versus **160 (31.25%)** for released V9. The gain was **5.08 percentage points** (paired 95% interval **+0.39 to +9.77**). It completed multiple trades on 744 turns. The biggest win gain came against tournament-trained opponents. Against three released V9 opponents it won 44 of 128 versus 43. A further 768 games compared repeat offers, wider invitations and two-card requests. [Full results and win-rate figure](docs/experiments/dynamic-market-arena/README.md)
+With negotiated pricing (`v9-negotiated`), when the best immediate offer gives two cards for one, the trade planner also considers offering just one of those two cards for the same resource. It weighs the chance of acceptance, the value of keeping the extra card and the cost of using another offer after a refusal. It can raise the price on the next attempt. With one offer left it uses the best immediate price. This decision runs in the outbound planner and requires no neural training. [Price decision](src/colonist_rl/negotiated_pricing.py) · [Two replayed decisions](docs/experiments/negotiated-pricing/positions/README.md)
+
+On **512 matched boards**, negotiated pricing cut 2-for-1 openers from **24.6% to 10.6%** of turns when the player made an offer. It paid **1.19 cards per card acquired**, down from **1.25**. It won **198 games** versus **186** for direct pricing, a gain of **2.34 percentage points** (paired 95% interval **−0.59 to +5.27**). The savings were clear. The win-rate interval includes zero, so direct pricing remains the default. To play against negotiated pricing, run `./integrations/jsettlers/play.sh --negotiated-pricing`. [Matched results and game records](docs/experiments/negotiated-pricing/README.md)
+
+In the original dynamic-trading study, the direct-price policy won **186 of 512 games (36.33%)** versus **160 (31.25%)** for single-offer V9. The gain was **5.08 percentage points** (paired 95% interval **+0.39 to +9.77**). It completed multiple trades on 744 turns. The biggest win gain came against tournament-trained opponents. Against three single-offer V9 opponents it won 44 of 128 versus 43. A further 768 games compared repeat offers, wider invitations and two-card requests. [Full results and win-rate figure](docs/experiments/dynamic-market-arena/README.md)
+
+The outgoing offer loop with negotiated pricing works as follows.
 
 ```mermaid
 flowchart TD
     V["Own hand, public board and legal moves"] --> G{"Take a proven win?"}
     G -->|Yes| A["Play the winning action"]
     G -->|No| P["Compare prices for a road, settlement, city or development card<br/>against holding cards or using a port"]
-    P -->|Trade is worthwhile and budget remains| Q["Send one price to selected opponents"]
+    P -->|Best direct offer pays two for one| L{"Try one card first?<br/>Allow for a refusal and any further trade"}
+    L -->|Yes| C["Offer one of the two cards"]
+    L -->|No| Q["Offer the direct price"]
+    P -->|Other worthwhile offer| Q
+    C --> R
     Q --> R["Each invited player checks its own hand and replies"]
-    R -->|No deal| U["Record explicit refusals"]
+    R -->|No deal| U["Remember the price tried and any explicit refusals"]
     R -->|Deal| S["Settle once with a willing partner<br/>Update both hands"]
     U --> V
     S --> V

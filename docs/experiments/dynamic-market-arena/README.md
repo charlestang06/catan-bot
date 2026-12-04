@@ -2,7 +2,7 @@
 
 **Yes, on the registered mix of opponents.** The dynamic player won **186 of 512** matched boards (36.33%). Released V9 won **160 of 512** (31.25%). That is **26 additional wins**, or **+5.08 percentage points**. The paired 95% interval was **+0.39 to +9.77 points**. Changing the focal player turned 92 losses into wins and 66 wins into losses. The exact two-sided test on those discordant boards gave *p* = 0.0464. All 1,792 games, including the feature comparisons, reached an official winner. [Primary results](results.json) · [Game records](games.jsonl.gz) · [Independent verification](diagnostics.json)
 
-The gain depended on the opponents. Nineteen of the 26 additional wins came against tournament-trained players. Against three released V9 players the change was one win. Against three dynamic opponents the focal player lost three wins. Dynamic V9 is the default in the simulator and desktop Practice. [Play in the simulator](../dynamic-trading/PLAY.md) · [Play in JSettlers](../../../integrations/jsettlers/README.md)
+The gain depended on the opponents. Nineteen of the 26 additional wins came against tournament-trained players. Against three released V9 players the change was one win. Against three dynamic opponents the focal player lost three wins. This study used the original dynamic pricing policy. Select `--candidate v9-direct-price` in the simulator or `--dynamic-v1` in desktop Practice to play that policy. [Play in the simulator](../dynamic-trading/PLAY.md) · [Play in JSettlers](../../../integrations/jsettlers/README.md)
 
 ![Paired win-rate differences and 95% intervals for the registered comparison and three trading restrictions](win-rates.png)
 

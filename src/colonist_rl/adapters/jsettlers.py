@@ -27,6 +27,9 @@ from ..planner.hidden_vp import estimate_hidden_vp
 from ..planner.policy import PlannerPolicy
 from ..trades import validate_trade_offer
 
+DEFAULT_OPPONENT = "v9-dynamic"
+MARKET_OPPONENTS = ("v9-dynamic", "v9-negotiated")
+
 # The five producing terrain types share their numeric resource and port codes.
 _RESOURCES = {1: "BRICK", 2: "ORE", 3: "SHEEP", 4: "WHEAT", 5: "WOOD"}
 
@@ -109,14 +112,14 @@ def _belief(player, cards, resource_count):
 class _Session:
     def __init__(self, opponent=None):
         if opponent is None:
-            opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9-dynamic")
+            opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", DEFAULT_OPPONENT)
         if opponent == "human-trained":
             from ..planner.human_opponent import HumanTournamentPolicy
 
             self.policy = HumanTournamentPolicy()
         elif opponent == "v8":
             self.policy = PlannerPolicy()
-        elif opponent in ("v9", "v9-dynamic"):
+        elif opponent == "v9" or opponent in MARKET_OPPONENTS:
             from ..planner.v9 import V9Policy
 
             self.policy = V9Policy()
@@ -266,12 +269,15 @@ class _Session:
 
 
 def main():
-    opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9-dynamic")
+    opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", DEFAULT_OPPONENT)
     session = _Session(opponent)
-    if opponent == "v9-dynamic":
+    if opponent in MARKET_OPPONENTS:
+        from ..dynamic_trade_policy import DynamicTradePolicy
+        from ..negotiated_pricing import NegotiatedPricePolicy
         from .jsettlers_market import DesktopMarketPolicy
 
-        session = DesktopMarketPolicy(session)
+        pricing = NegotiatedPricePolicy if opponent == "v9-negotiated" else DynamicTradePolicy
+        session = DesktopMarketPolicy(session, pricing)
     for line in sys.stdin:
         print(*session.choose(json.loads(line)), flush=True)
 

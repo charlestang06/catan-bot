@@ -22,7 +22,7 @@ import soc.message.*;
 import soc.server.SOCServer;
 
 /** Local journal of selected public server broadcasts, independent of the planner workers. */
-public final class PracticeReplayServer extends SOCServer {
+public class PracticeReplayServer extends SOCServer {
     private final Path directory;
     private final Map<String, SOCGame> games = new HashMap<>();
     private final Map<SOCGame, Path> files = new HashMap<>();

@@ -1,0 +1,237 @@
+{
+  "control_archive_sha256": "48290aa5e74efafea4738bdb99a04cad51352fcf19cd281c510b7c1d147ecf66",
+  "candidate_sha256": "bf2fd27310b9c40f05d9e1053562299e76698b0c375abe609e32422a610dd7c9",
+  "market_sha256": "03ee5899d0778adb6c65f4a543f6da17390d6b226aa66c24fa75af44b804a31e",
+  "release_revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+  "positions": [
+    {
+      "board": 497620000,
+      "turn": 30,
+      "focal_seat": 0,
+      "settlement_rule": "first_accept",
+      "original_hand": {
+        "wood": 1,
+        "wheat": 1,
+        "ore": 1
+      },
+      "incumbent": {
+        "give": {
+          "wheat": 1,
+          "ore": 1
+        },
+        "ask": {
+          "brick": 1
+        },
+        "invite": [
+          3,
+          2
+        ],
+        "replies": [
+          [
+            3,
+            true
+          ]
+        ],
+        "seller": 3,
+        "unlocked": [
+          "BUILD_ROAD"
+        ]
+      },
+      "one_card_checks_with_original_invitees": {
+        "wood": {
+          "seller": null,
+          "replies": [
+            [
+              3,
+              false
+            ],
+            [
+              2,
+              false
+            ]
+          ]
+        },
+        "wheat": {
+          "seller": null,
+          "replies": [
+            [
+              3,
+              false
+            ],
+            [
+              2,
+              false
+            ]
+          ]
+        },
+        "ore": {
+          "seller": 3,
+          "replies": [
+            [
+              3,
+              true
+            ]
+          ]
+        }
+      },
+      "candidate_rounds": [
+        {
+          "give": {
+            "ore": 1
+          },
+          "ask": {
+            "brick": 1
+          },
+          "invite": [
+            2
+          ],
+          "replies": [
+            [
+              2,
+              true
+            ]
+          ],
+          "seller": 2,
+          "hand_after": {
+            "wood": 1,
+            "brick": 1,
+            "wheat": 1
+          },
+          "unlocked": [
+            "BUILD_ROAD"
+          ]
+        }
+      ],
+      "candidate_with_one_submission_left": {
+        "give": {
+          "wheat": 1,
+          "ore": 1
+        },
+        "ask": {
+          "brick": 1
+        },
+        "invite": [
+          3,
+          2
+        ]
+      },
+      "verified_full_control_trace_sha256": "f492af225a0a047faadc601f58157579e095e5cd033aa587fdaa3f30064db402"
+    },
+    {
+      "board": 497620001,
+      "turn": 46,
+      "focal_seat": 0,
+      "settlement_rule": "first_accept",
+      "original_hand": {
+        "wood": 5,
+        "brick": 1,
+        "sheep": 2,
+        "wheat": 1,
+        "ore": 3
+      },
+      "incumbent": {
+        "give": {
+          "wood": 1,
+          "brick": 1
+        },
+        "ask": {
+          "wheat": 1
+        },
+        "invite": [
+          1
+        ],
+        "replies": [
+          [
+            1,
+            true
+          ]
+        ],
+        "seller": 1,
+        "unlocked": [
+          "BUILD_CITY"
+        ]
+      },
+      "one_card_checks_with_original_invitees": {
+        "wood": {
+          "seller": null,
+          "replies": [
+            [
+              1,
+              false
+            ]
+          ]
+        },
+        "brick": {
+          "seller": null,
+          "replies": [
+            [
+              1,
+              false
+            ]
+          ]
+        },
+        "sheep": {
+          "seller": null,
+          "replies": [
+            [
+              1,
+              false
+            ]
+          ]
+        },
+        "ore": {
+          "seller": null,
+          "replies": [
+            [
+              1,
+              false
+            ]
+          ]
+        }
+      },
+      "candidate_rounds": [
+        {
+          "give": {
+            "wood": 1,
+            "brick": 1
+          },
+          "ask": {
+            "wheat": 1
+          },
+          "invite": [
+            1
+          ],
+          "replies": [
+            [
+              1,
+              true
+            ]
+          ],
+          "seller": 1,
+          "hand_after": {
+            "wood": 4,
+            "sheep": 2,
+            "wheat": 2,
+            "ore": 3
+          },
+          "unlocked": [
+            "BUILD_CITY"
+          ]
+        }
+      ],
+      "candidate_with_one_submission_left": {
+        "give": {
+          "wood": 1,
+          "brick": 1
+        },
+        "ask": {
+          "wheat": 1
+        },
+        "invite": [
+          1
+        ]
+      },
+      "verified_full_control_trace_sha256": "33ca5d3fdb11bc187954f2f4da7e3cd3407e10d0905fcb987e3c2b716c437884"
+    }
+  ]
+}

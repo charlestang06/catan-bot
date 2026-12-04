@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..contracts import Action
-from ..dynamic_market import Quote, Submission, TurnLedger
+from ..dynamic_market import Quote, QuoteRequest, Submission, TurnLedger
 from ..dynamic_trade_policy import DynamicTradePolicy
 from ..trades import validate_trade_offer
 
@@ -20,9 +20,9 @@ class _Sent:
 class DesktopMarketPolicy:
     """Keep the released worker's parsing, actions and incoming-offer evaluation."""
 
-    def __init__(self, session):
+    def __init__(self, session, pricing_policy=DynamicTradePolicy):
         self.session = session
-        self.market = DynamicTradePolicy(session.policy)
+        self.market = pricing_policy(session.policy)
         self.identity = f"{session.policy.identity}+{self.market.trade_identity}"
         session.policy = self
         self.ledger = TurnLedger()
@@ -116,7 +116,7 @@ class DesktopMarketPolicy:
         if answer != (-1, native[quote.audience[0]], *quote.give, *quote.receive):
             raise ValueError("Practice selected different trade terms or seat")
         invited = {native[seat]: seat for seat in quote.audience}
-        token = self.ledger.submitted(view)
+        token = self.ledger.submitted(view, QuoteRequest(quote.audience, quote.give, quote.receive))
         self.sent[(quote.turn, quote.version)] = _Sent(quote, token, invited)
         mask = sum(1 << seat for seat in invited)
         return (-2, mask, *quote.give, *quote.receive)

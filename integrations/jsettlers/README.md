@@ -6,14 +6,18 @@ Launch three V9 opponents with dynamic trading from the repository root.
 ./integrations/jsettlers/play.sh
 ```
 
-For V8 opponents or tournament-trained opponents, select the corresponding mode.
+Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
 ```sh
+./integrations/jsettlers/play.sh --negotiated-pricing
+./integrations/jsettlers/play.sh --dynamic-v1
 ./integrations/jsettlers/play.sh --v8
 ./integrations/jsettlers/play.sh --human-trained
 ```
 
-The launcher loads V9 and its model weights from the Python package. The explicit `--dynamic-trading` flag selects the same default. Dynamic opponents can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal. [Trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
+The launcher loads V9 and its model weights from the Python package. Launching with no flag or with `--dynamic-trading` selects the original V1 pricing policy. Dynamic opponents can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal. [Trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
+
+With `--negotiated-pricing`, a player considering a two-card payment for one card can first offer one card if a second offer fits the turn budget. After an unanswered or refused offer, it can raise the price. With `--dynamic-v1`, the player selects a price for the current offer without evaluating a cheaper opener and a possible second offer together. On 512 paired boards, negotiated pricing won 198 games to V1’s 186. The estimated gain was 2.34 percentage points, with a 95% interval from −0.59 to +5.27. [Negotiated pricing study](../../docs/experiments/negotiated-pricing/README.md)
 
 In the JSettlers window, choose **Practice Game (against robots)**, keep the classic
 board, and click **Create Game**. Sit in a seat and click **Start Game**. The
@@ -22,8 +26,7 @@ Practice server fills the open seats with Catan Agent players, shown as
 you want fewer opponents.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
-terminal. Look for `model=public-planner-v9+purchase-market-v1`, `model=human-tournament-v2` or `model=public-planner-v8`
-on three separate seats. The V8 identity also lists enabled planner extensions.
+terminal. Negotiated V9 reports `model=public-planner-v9+purchase-market-v2`. Original V9 dynamic pricing reports `model=public-planner-v9+purchase-market-v1`. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
 
 Human-trained opponents learn opening settlements and roads from championship
 games. Their post-roll spending decisions use tournament purchases and recorded
