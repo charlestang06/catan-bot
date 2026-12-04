@@ -66,5 +66,6 @@ hands using V9's neural economic value. The search preset also compares finalist
 shared future rolls. Per-game rows for dynamic focal players report
 `discard_latency_ms_mean` and `discard_latency_ms_p95` across the focal player's
 individual discard actions. The sample count is `phase_counts.DISCARD` (zero if absent).
+See the [discard policy study](experiments/v9-discards/README.md) for the frozen panel and results.
 Neural checkpoints, decision-fork screening, confidence intervals, shared-prefix
 simulation, and automatic advancement are not implemented by this runner.
