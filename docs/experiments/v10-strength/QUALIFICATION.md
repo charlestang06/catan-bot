@@ -36,6 +36,6 @@ tar -xzf "$study/artifacts/confirm-strength/receipts.tar.gz" -C "$work"
 PYTHONPATH=src .venv/bin/python "$study/qualification_receipt.py" confirm-strength "$work/records" "$work/cache" --freeze-commit e087139edbf6aa8e5f8be842e551afc3a741a778
 ```
 
-The frozen verifier returns a NumPy boolean for its interval check. The receipt command calls that verifier and converts its check flags to standard JSON booleans for export.
+The frozen verifier returns a NumPy boolean for its interval check. The receipt command calls that verifier and converts its check flags to standard JSON booleans for export. An independent calculation from the same 384 original four-game blocks reproduced all six gate decisions. [Independent receipt](independent-holdout.json) · [Independent verifier](independent_holdout.py)
 
 Each of the three inputs under `inputs/confirm-strength/` can also be replayed with the shared research runner using the recorded Python hash seed and a shared cache. [Run a full panel](../../v9-research.md) · [Release implementation, native game and wheel](ladder/README.md) · [Test results](ladder/TESTS.md)
