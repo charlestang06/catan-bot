@@ -116,7 +116,7 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
         (("--v9-discard-search",), "v9-neural-economic-value+robber-forecast+discard-search", "v1"),
         (("--learned-contests",), "public-planner-v9+v9-learned-contest", "v1"),
     ],
-    ids=["default", "explicit", "v9", "original", "direct-price", "negotiated",
+    ids=["explicit", "v9", "original", "direct-price", "negotiated",
          "discard-heuristic", "discard-value", "discard-search", "learned-contests"],
 )
 def test_dynamic_practice_trades_with_two_sellers_then_builds(
