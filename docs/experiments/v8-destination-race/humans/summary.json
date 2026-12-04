@@ -1,0 +1,188 @@
+{
+  "cohorts": {
+    "road": {
+      "development": 59,
+      "holdout": 94,
+      "games": 7,
+      "heldout_games": [
+        "s1-league2-game2",
+        "s1-league3-game3",
+        "s2-league1-game1",
+        "s2-league3-game1",
+        "s2-league3-game5",
+        "s2-leagueM-game2",
+        "s2-leagueM-game3"
+      ],
+      "censored": 5,
+      "strict_holdout": 4,
+      "events": {
+        "0": 13,
+        "2": 2,
+        "3": 1,
+        "4": 2,
+        "6": 2,
+        "8": 74
+      },
+      "mean_model": [
+        0.08267631261082217,
+        0.004556242541896151,
+        0.006920472807727461,
+        0.014141713514043069,
+        0.027500960190755278,
+        0.003064592796903564,
+        0.016565815581447253,
+        0.008532273138074423,
+        0.8360416168183307
+      ],
+      "baseline": [
+        0.2125984251968504,
+        0.023622047244094488,
+        0.023622047244094488,
+        0.023622047244094488,
+        0.007874015748031496,
+        0.023622047244094488,
+        0.007874015748031496,
+        0.007874015748031496,
+        0.6692913385826772
+      ],
+      "metrics": {
+        "model/brier": 0.3242427535294798,
+        "model/log_loss": 1.0477663745151047,
+        "model/rival_brier": 0.027650262158384925,
+        "population/brier": 0.3808073999126722,
+        "population/log_loss": 0.8559114576889743,
+        "population/rival_brier": 0.05361625616868257,
+        "geometry/rival_brier": 0.11987087276595745
+      },
+      "model_minus_population_brier_ci95": [
+        -0.10772152206821531,
+        0.003422107169521999
+      ],
+      "rival_bins": [
+        {
+          "lo": 0,
+          "hi": 0.1,
+          "n": 82,
+          "predicted": 0.009605071732091028,
+          "events": 0
+        },
+        {
+          "lo": 0.1,
+          "hi": 0.25,
+          "n": 3,
+          "predicted": 0.14491022231386494,
+          "events": 1
+        },
+        {
+          "lo": 0.25,
+          "hi": 0.5,
+          "n": 6,
+          "predicted": 0.3290225760400591,
+          "events": 2
+        },
+        {
+          "lo": 0.5,
+          "hi": 1,
+          "n": 3,
+          "predicted": 0.6196474568384088,
+          "events": 2
+        }
+      ]
+    },
+    "spending": {
+      "development": 40,
+      "holdout": 46,
+      "games": 7,
+      "heldout_games": [
+        "s1-league2-game2",
+        "s1-league3-game3",
+        "s2-league1-game1",
+        "s2-league3-game1",
+        "s2-league3-game5",
+        "s2-leagueM-game2",
+        "s2-leagueM-game3"
+      ],
+      "censored": 3,
+      "strict_holdout": 0,
+      "events": {
+        "0": 35,
+        "4": 2,
+        "8": 9
+      },
+      "mean_model": [
+        0.6806062905284849,
+        0.0023482775517782795,
+        0.007633784977936523,
+        0.0006593217242359818,
+        0.0665810735764313,
+        0.003453258765946939,
+        0.00021042144227661436,
+        2.70400574918976e-05,
+        0.23848053137541778
+      ],
+      "baseline": [
+        0.797752808988764,
+        0.011235955056179775,
+        0.011235955056179775,
+        0.011235955056179775,
+        0.056179775280898875,
+        0.011235955056179775,
+        0.011235955056179775,
+        0.011235955056179775,
+        0.07865168539325842
+      ],
+      "metrics": {
+        "model/brier": 0.3282309631645521,
+        "model/log_loss": 0.5584071523074098,
+        "model/rival_brier": 0.0024952207510460615,
+        "population/brier": 0.3968756689702114,
+        "population/log_loss": 0.7945958727144867,
+        "population/rival_brier": 0.0045448806968817045,
+        "geometry/rival_brier": 0.11638041826086956
+      },
+      "model_minus_population_brier_ci95": [
+        -0.17318241606634843,
+        0.02591509167966495
+      ],
+      "rival_bins": [
+        {
+          "lo": 0,
+          "hi": 0.1,
+          "n": 44,
+          "predicted": 0.005366672539533943,
+          "events": 0
+        },
+        {
+          "lo": 0.1,
+          "hi": 0.25,
+          "n": 1,
+          "predicted": 0.11790123346406521,
+          "events": 0
+        },
+        {
+          "lo": 0.25,
+          "hi": 0.5,
+          "n": 1,
+          "predicted": 0.30524198270108804,
+          "events": 0
+        }
+      ]
+    }
+  },
+  "championship": {
+    "source": "f4e15611e78000b63bc552d438c9e0c2aa09aff3c77dc6cb942f19863cc36d9d",
+    "counts": {
+      "games": 105,
+      "turns_building_at_least_one_road": 1556,
+      "with_three_complete_rival_turns": 1468,
+      "same_turn_settlement_after_first_road": 287,
+      "rival_built_any_settlement_before_next_own_turn": 523
+    }
+  },
+  "sources": {
+    "PROTOCOL.md": "39e686b8d19e956e9390c77e8730e1dcf3e4b0940e31a97d2756692d4d1682be",
+    "study.py": "8ffe7e99d9faa8529ce13b0d09dc7ad2bdd9d1ad0b92b24d2ac8f57b1474d074",
+    "race.py": "e6062dd9f9c384f20f412990f173eea2e51340ea9b00eb34aadbcbbf4806ebb6",
+    "decisions.jsonl.gz": "29b788909d1c921e8073f5ac386da776ff0e1264bca13d3a3045f6a5d1dfeffb"
+  }
+}

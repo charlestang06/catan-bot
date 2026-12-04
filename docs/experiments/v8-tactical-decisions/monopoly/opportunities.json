@@ -1,0 +1,3134 @@
+{
+  "independent_boards": 9,
+  "menu_decisions": {
+    "other_stock_action": 3,
+    "stock_is_best_declaration": 8
+  },
+  "menu_advantages": [
+    {
+      "board": 811310003,
+      "version": 260,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "WOOD"
+      ],
+      "alternative": "WHEAT",
+      "raw_difference": -0.597268,
+      "after_hold_premium": -0.597268
+    },
+    {
+      "board": 811310013,
+      "version": 193,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "ORE"
+      ],
+      "alternative": "SHEEP",
+      "raw_difference": -1.129028,
+      "after_hold_premium": -1.129028
+    },
+    {
+      "board": 811310020,
+      "version": 262,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "WHEAT"
+      ],
+      "alternative": "BRICK",
+      "raw_difference": -0.0322,
+      "after_hold_premium": -0.0322
+    },
+    {
+      "board": 811310035,
+      "version": 345,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "WHEAT"
+      ],
+      "alternative": "WOOD",
+      "raw_difference": -0.026527,
+      "after_hold_premium": -0.026527
+    },
+    {
+      "board": 811310047,
+      "version": 218,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "WHEAT"
+      ],
+      "alternative": "ORE",
+      "raw_difference": 0.0,
+      "after_hold_premium": 0.0
+    },
+    {
+      "board": 811310049,
+      "version": 256,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "WHEAT"
+      ],
+      "alternative": "ORE",
+      "raw_difference": -0.856459,
+      "after_hold_premium": -0.856459
+    },
+    {
+      "board": 811310053,
+      "version": 177,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "WHEAT"
+      ],
+      "alternative": "WOOD",
+      "raw_difference": -0.030579,
+      "after_hold_premium": -0.030579
+    },
+    {
+      "board": 811310060,
+      "version": 278,
+      "stock": [
+        "PLAY_MONOPOLY",
+        "WOOD"
+      ],
+      "alternative": "WHEAT",
+      "raw_difference": -0.051435,
+      "after_hold_premium": -0.051435
+    }
+  ],
+  "positive_other_pre_margin": 0,
+  "positive_other_before_hold_premium": 0,
+  "largest_alternative_advantage": 0.0,
+  "cases": [
+    {
+      "board": 811310001,
+      "seat": 0,
+      "field": "mixed",
+      "trace": "e290b9f3238507b0e610c0927eb3fb1299870cbb3b1f7118608fb8725bf5a291",
+      "evidence": [
+        {
+          "version": 230,
+          "turn": 58,
+          "stock": [
+            "BUILD_ROAD",
+            null
+          ],
+          "chosen": [
+            "BUILD_ROAD",
+            null
+          ],
+          "forecast": {
+            "reason": "other_stock_action",
+            "points": 8,
+            "hand": [
+              2,
+              1,
+              4,
+              2,
+              4
+            ],
+            "best_declaration": "BRICK",
+            "stock": [
+              "BUILD_ROAD",
+              null
+            ],
+            "selected": [
+              "BUILD_ROAD",
+              null
+            ],
+            "advantage": -0.65,
+            "hold": {
+              "value": 2.477778,
+              "outcomes": {
+                "score_now": 1.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.0,
+                "win_next": 0.0,
+                "income": 2.111111
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [
+                {
+                  "kind": "BUILD_SETTLEMENT",
+                  "target": 52,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 2.477778,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 2.111111
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 52,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 2.477778,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 2.111111
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 52,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 2.477778,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 2.111111
+                },
+                "payouts": [
+                  [
+                    6,
+                    24
+                  ]
+                ],
+                "mean_haul": 6.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 52,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 2.477778,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 2.111111
+                },
+                "payouts": [
+                  [
+                    5,
+                    24
+                  ]
+                ],
+                "mean_haul": 5.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 52,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 2.477778,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 2.111111
+                },
+                "payouts": [
+                  [
+                    3,
+                    24
+                  ]
+                ],
+                "mean_haul": 3.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 52,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              }
+            }
+          }
+        },
+        {
+          "version": 231,
+          "turn": 58,
+          "stock": [
+            "MARITIME_TRADE",
+            null
+          ],
+          "chosen": [
+            "MARITIME_TRADE",
+            null
+          ],
+          "forecast": {
+            "reason": "other_stock_action",
+            "points": 8,
+            "hand": [
+              1,
+              0,
+              4,
+              2,
+              4
+            ],
+            "best_declaration": "BRICK",
+            "stock": [
+              "MARITIME_TRADE",
+              null
+            ],
+            "selected": [
+              "MARITIME_TRADE",
+              null
+            ],
+            "advantage": -0.65,
+            "hold": {
+              "value": 8.361111,
+              "outcomes": {
+                "score_now": 2.0,
+                "win_now": 1.0,
+                "trade_now": 1.0,
+                "score_next": 0.0,
+                "win_next": 0.0,
+                "income": 1.944444
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [
+                {
+                  "kind": "MARITIME_TRADE",
+                  "target": null,
+                  "give": [
+                    0,
+                    0,
+                    4,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "kind": "BUILD_ROAD",
+                  "target": 31,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      4
+                    ],
+                    "receive": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    6,
+                    24
+                  ]
+                ],
+                "mean_haul": 6.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      4,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      1,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      4,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      4
+                    ],
+                    "receive": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 26,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    5,
+                    24
+                  ]
+                ],
+                "mean_haul": 5.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      4,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    3,
+                    24
+                  ]
+                ],
+                "mean_haul": 3.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      4,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              }
+            }
+          }
+        },
+        {
+          "version": 232,
+          "turn": 58,
+          "stock": [
+            "BUILD_ROAD",
+            null
+          ],
+          "chosen": [
+            "BUILD_ROAD",
+            null
+          ],
+          "forecast": {
+            "reason": "other_stock_action",
+            "points": 8,
+            "hand": [
+              1,
+              1,
+              0,
+              2,
+              4
+            ],
+            "best_declaration": "BRICK",
+            "stock": [
+              "BUILD_ROAD",
+              null
+            ],
+            "selected": [
+              "BUILD_ROAD",
+              null
+            ],
+            "advantage": -0.65,
+            "hold": {
+              "value": 8.361111,
+              "outcomes": {
+                "score_now": 2.0,
+                "win_now": 1.0,
+                "trade_now": 0.0,
+                "score_next": 0.0,
+                "win_next": 0.0,
+                "income": 1.944444
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [
+                {
+                  "kind": "BUILD_ROAD",
+                  "target": 31,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    6,
+                    24
+                  ]
+                ],
+                "mean_haul": 6.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      4,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      1,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      4
+                    ],
+                    "receive": [
+                      0,
+                      1,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 26,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    5,
+                    24
+                  ]
+                ],
+                "mean_haul": 5.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 8.361111,
+                "outcomes": {
+                  "score_now": 2.0,
+                  "win_now": 1.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.944444
+                },
+                "payouts": [
+                  [
+                    3,
+                    24
+                  ]
+                ],
+                "mean_haul": 3.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 31,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310003,
+      "seat": 1,
+      "field": "mixed",
+      "trace": "a08fbc00af9ff31870baeee36fe5661e553f888e6ea453b8658269dd82d4d6b2",
+      "evidence": [
+        {
+          "version": 260,
+          "turn": 63,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "WOOD"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "WOOD"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 5,
+            "hand": [
+              1,
+              2,
+              1,
+              0,
+              0
+            ],
+            "best_declaration": "WOOD",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "WOOD"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "WOOD"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 0.789097,
+              "outcomes": {
+                "score_now": 0.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.166667,
+                "win_next": 0.0,
+                "income": 1.003472
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 0.789097,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.166667,
+                  "win_next": 0.0,
+                  "income": 1.003472
+                },
+                "payouts": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "mean_haul": 0.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 0.789097,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.166667,
+                  "win_next": 0.0,
+                  "income": 1.003472
+                },
+                "payouts": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "mean_haul": 0.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 0.794769,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.166667,
+                  "win_next": 0.0,
+                  "income": 1.011574
+                },
+                "payouts": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    4,
+                    16
+                  ],
+                  [
+                    5,
+                    4
+                  ]
+                ],
+                "mean_haul": 4.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 1.306065,
+                "outcomes": {
+                  "score_now": 0.375,
+                  "win_now": 0.0,
+                  "trade_now": 0.375,
+                  "score_next": 0.291667,
+                  "win_next": 0.0,
+                  "income": 1.113426
+                },
+                "payouts": [
+                  [
+                    4,
+                    15
+                  ],
+                  [
+                    5,
+                    9
+                  ]
+                ],
+                "mean_haul": 4.375,
+                "most_frequent_now": [],
+                "mode_worlds": 15
+              },
+              "WOOD": {
+                "value": 1.903333,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.166667,
+                  "win_next": 0.0,
+                  "income": 1.166667
+                },
+                "payouts": [
+                  [
+                    4,
+                    10
+                  ],
+                  [
+                    5,
+                    13
+                  ],
+                  [
+                    6,
+                    1
+                  ]
+                ],
+                "mean_haul": 4.625,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      2,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_ROAD",
+                    "target": 56,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_SETTLEMENT",
+                    "target": 43,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310013,
+      "seat": 2,
+      "field": "mixed",
+      "trace": "0579fe3483d327302c05530440115c22c02fe32553286d91b2e2cb08cf593446",
+      "evidence": [
+        {
+          "version": 193,
+          "turn": 52,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "ORE"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "ORE"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 5,
+            "hand": [
+              2,
+              2,
+              2,
+              0,
+              1
+            ],
+            "best_declaration": "ORE",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "ORE"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "ORE"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 0.957593,
+              "outcomes": {
+                "score_now": 0.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.333333,
+                "win_next": 0.0,
+                "income": 1.12037
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 0.868287,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.208333,
+                  "win_next": 0.0,
+                  "income": 1.085648
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 2.116389,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.333333,
+                  "win_next": 0.0,
+                  "income": 1.347222
+                },
+                "payouts": [
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "mean_haul": 2.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      2,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      2,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 23,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 0.987361,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.375,
+                  "win_next": 0.0,
+                  "income": 1.131944
+                },
+                "payouts": [
+                  [
+                    3,
+                    24
+                  ]
+                ],
+                "mean_haul": 3.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 0.898056,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.25,
+                  "win_next": 0.0,
+                  "income": 1.097222
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 0.868287,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.208333,
+                  "win_next": 0.0,
+                  "income": 1.085648
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310020,
+      "seat": 2,
+      "field": "peers",
+      "trace": "5ac2e1d4b4033b611ead465186bbf2d606cf889fb60f00674a4393c8087e2f7a",
+      "evidence": [
+        {
+          "version": 262,
+          "turn": 68,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 5,
+            "hand": [
+              1,
+              0,
+              4,
+              1,
+              2
+            ],
+            "best_declaration": "WHEAT",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 1.719444,
+              "outcomes": {
+                "score_now": 1.0,
+                "win_now": 0.0,
+                "trade_now": 1.0,
+                "score_next": 0.0,
+                "win_next": 0.0,
+                "income": 1.027778
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [
+                {
+                  "kind": "MARITIME_TRADE",
+                  "target": null,
+                  "give": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ]
+                },
+                {
+                  "kind": "MARITIME_TRADE",
+                  "target": null,
+                  "give": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ]
+                },
+                {
+                  "kind": "BUILD_CITY",
+                  "target": 23,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 1.843981,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.208333,
+                  "win_next": 0.0,
+                  "income": 1.050926
+                },
+                "payouts": [
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "mean_haul": 2.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 23,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 1.719444,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.027778
+                },
+                "payouts": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "mean_haul": 0.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 23,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 1.796597,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.125,
+                  "win_next": 0.0,
+                  "income": 1.045139
+                },
+                "payouts": [
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    2,
+                    15
+                  ]
+                ],
+                "mean_haul": 1.625,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 23,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 1.876181,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.25,
+                  "win_next": 0.0,
+                  "income": 1.065972
+                },
+                "payouts": [
+                  [
+                    7,
+                    22
+                  ],
+                  [
+                    8,
+                    2
+                  ]
+                ],
+                "mean_haul": 7.083333333333333,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 23,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 1.77169,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.083333,
+                  "win_next": 0.0,
+                  "income": 1.040509
+                },
+                "payouts": [
+                  [
+                    2,
+                    17
+                  ],
+                  [
+                    3,
+                    7
+                  ]
+                ],
+                "mean_haul": 2.2916666666666665,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 23,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310035,
+      "seat": 1,
+      "field": "mixed",
+      "trace": "f45f0f9155cf2d0f855db05484c6fda33724d39b5088476041d29b2c7275264b",
+      "evidence": [
+        {
+          "version": 345,
+          "turn": 87,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 7,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              1
+            ],
+            "best_declaration": "WHEAT",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 0.514653,
+              "outcomes": {
+                "score_now": 0.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.125,
+                "win_next": 0.0,
+                "income": 0.642361
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 0.601528,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.25,
+                  "win_next": 0.0,
+                  "income": 0.673611
+                },
+                "payouts": [
+                  [
+                    5,
+                    24
+                  ]
+                ],
+                "mean_haul": 5.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 0.833194,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.583333,
+                  "win_next": 0.0,
+                  "income": 0.756944
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 0.601528,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.25,
+                  "win_next": 0.0,
+                  "income": 0.673611
+                },
+                "payouts": [
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "mean_haul": 2.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 1.655833,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.083333,
+                  "win_next": 0.0,
+                  "income": 0.875
+                },
+                "payouts": [
+                  [
+                    8,
+                    24
+                  ]
+                ],
+                "mean_haul": 8.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      3,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      3,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 1,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 1.629306,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.041667,
+                  "win_next": 0.0,
+                  "income": 0.868056
+                },
+                "payouts": [
+                  [
+                    7,
+                    24
+                  ]
+                ],
+                "mean_haul": 7.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      3,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      3,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 1,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310047,
+      "seat": 3,
+      "field": "mixed",
+      "trace": "ce95e0e543f6b2e2a05c36ef3d64280688ff3b99c9862a49b4563c31f833861a",
+      "evidence": [
+        {
+          "version": 218,
+          "turn": 53,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 6,
+            "hand": [
+              3,
+              0,
+              0,
+              1,
+              2
+            ],
+            "best_declaration": "WHEAT",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 0.835694,
+              "outcomes": {
+                "score_now": 0.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.083333,
+                "win_next": 0.0,
+                "income": 1.131944
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 0.835694,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.083333,
+                  "win_next": 0.0,
+                  "income": 1.131944
+                },
+                "payouts": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "mean_haul": 0.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 1.981736,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.041667,
+                  "win_next": 0.0,
+                  "income": 1.371528
+                },
+                "payouts": [
+                  [
+                    5,
+                    24
+                  ]
+                ],
+                "mean_haul": 5.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      4
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      1,
+                      0
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 9,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 0.864653,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.125,
+                  "win_next": 0.0,
+                  "income": 1.142361
+                },
+                "payouts": [
+                  [
+                    3,
+                    24
+                  ]
+                ],
+                "mean_haul": 3.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 1.981736,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.041667,
+                  "win_next": 0.0,
+                  "income": 1.371528
+                },
+                "payouts": [
+                  [
+                    5,
+                    24
+                  ]
+                ],
+                "mean_haul": 5.0,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      4,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 9,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 0.922569,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.208333,
+                  "win_next": 0.0,
+                  "income": 1.163194
+                },
+                "payouts": [
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "mean_haul": 2.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310049,
+      "seat": 0,
+      "field": "mixed",
+      "trace": "d3bcda035b2f497f12e1229c4c57ad498a6ce60f2e1d551e79ce13d078452f4c",
+      "evidence": [
+        {
+          "version": 256,
+          "turn": 66,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 5,
+            "hand": [
+              1,
+              1,
+              0,
+              0,
+              2
+            ],
+            "best_declaration": "WHEAT",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 0.728542,
+              "outcomes": {
+                "score_now": 0.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.125,
+                "win_next": 0.0,
+                "income": 0.947917
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 0.728542,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.125,
+                  "win_next": 0.0,
+                  "income": 0.947917
+                },
+                "payouts": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "mean_haul": 0.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 0.960208,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.458333,
+                  "win_next": 0.0,
+                  "income": 1.03125
+                },
+                "payouts": [
+                  [
+                    6,
+                    24
+                  ]
+                ],
+                "mean_haul": 6.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 0.728542,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.125,
+                  "win_next": 0.0,
+                  "income": 0.947917
+                },
+                "payouts": [
+                  [
+                    0,
+                    7
+                  ],
+                  [
+                    1,
+                    9
+                  ],
+                  [
+                    2,
+                    8
+                  ]
+                ],
+                "mean_haul": 1.0416666666666667,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 1.816667,
+                "outcomes": {
+                  "score_now": 1.0,
+                  "win_now": 0.0,
+                  "trade_now": 1.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 1.166667
+                },
+                "payouts": [
+                  [
+                    6,
+                    9
+                  ],
+                  [
+                    7,
+                    10
+                  ],
+                  [
+                    8,
+                    5
+                  ]
+                ],
+                "mean_haul": 6.833333333333333,
+                "most_frequent_now": [
+                  {
+                    "kind": "MARITIME_TRADE",
+                    "target": null,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      4,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      1
+                    ]
+                  },
+                  {
+                    "kind": "BUILD_CITY",
+                    "target": 0,
+                    "give": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "receive": [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                ],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 0.728542,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.125,
+                  "win_next": 0.0,
+                  "income": 0.947917
+                },
+                "payouts": [
+                  [
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    17
+                  ],
+                  [
+                    2,
+                    5
+                  ]
+                ],
+                "mean_haul": 1.125,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310053,
+      "seat": 2,
+      "field": "mixed",
+      "trace": "b84e49717250f711eed506a5e8b3c392bb4ef7369c3376a8a31e4b4f6002f5b1",
+      "evidence": [
+        {
+          "version": 177,
+          "turn": 48,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "WHEAT"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 6,
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "best_declaration": "WHEAT",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "WHEAT"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 0.641667,
+              "outcomes": {
+                "score_now": 0.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.0,
+                "win_next": 0.0,
+                "income": 0.916667
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 0.641667,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 0.916667
+                },
+                "payouts": [
+                  [
+                    0,
+                    24
+                  ]
+                ],
+                "mean_haul": 0.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 0.670625,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.041667,
+                  "win_next": 0.0,
+                  "income": 0.927083
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 0.641667,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.0,
+                  "win_next": 0.0,
+                  "income": 0.916667
+                },
+                "payouts": [
+                  [
+                    1,
+                    24
+                  ]
+                ],
+                "mean_haul": 1.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 0.728542,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.125,
+                  "win_next": 0.0,
+                  "income": 0.947917
+                },
+                "payouts": [
+                  [
+                    7,
+                    24
+                  ]
+                ],
+                "mean_haul": 7.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 0.697963,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.083333,
+                  "win_next": 0.0,
+                  "income": 0.935185
+                },
+                "payouts": [
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "mean_haul": 2.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 811310060,
+      "seat": 2,
+      "field": "peers",
+      "trace": "7368d97a4d85ec00d7987e13ac541ebebe7db229a96a3180b8a49a28d82492b1",
+      "evidence": [
+        {
+          "version": 278,
+          "turn": 64,
+          "stock": [
+            "PLAY_MONOPOLY",
+            "WOOD"
+          ],
+          "chosen": [
+            "PLAY_MONOPOLY",
+            "WOOD"
+          ],
+          "forecast": {
+            "reason": "eligible",
+            "points": 8,
+            "hand": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "best_declaration": "WOOD",
+            "stock": [
+              "PLAY_MONOPOLY",
+              "WOOD"
+            ],
+            "selected": [
+              "PLAY_MONOPOLY",
+              "WOOD"
+            ],
+            "advantage": 0.0,
+            "hold": {
+              "value": 1.74625,
+              "outcomes": {
+                "score_now": 0.0,
+                "win_now": 0.0,
+                "trade_now": 0.0,
+                "score_next": 0.75,
+                "win_next": 0.0,
+                "income": 1.9375
+              },
+              "payouts": [
+                [
+                  0,
+                  24
+                ]
+              ],
+              "mean_haul": 0.0,
+              "most_frequent_now": [],
+              "mode_worlds": 24
+            },
+            "options": {
+              "BRICK": {
+                "value": 1.694815,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.666667,
+                  "win_next": 0.0,
+                  "income": 1.925926
+                },
+                "payouts": [
+                  [
+                    1,
+                    13
+                  ],
+                  [
+                    2,
+                    11
+                  ]
+                ],
+                "mean_haul": 1.4583333333333333,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "ORE": {
+                "value": 1.74625,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.75,
+                  "win_next": 0.0,
+                  "income": 1.9375
+                },
+                "payouts": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    14
+                  ]
+                ],
+                "mean_haul": 0.5833333333333334,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "SHEEP": {
+                "value": 1.694815,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.666667,
+                  "win_next": 0.0,
+                  "income": 1.925926
+                },
+                "payouts": [
+                  [
+                    0,
+                    15
+                  ],
+                  [
+                    1,
+                    9
+                  ]
+                ],
+                "mean_haul": 0.375,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WHEAT": {
+                "value": 1.771968,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.791667,
+                  "win_next": 0.0,
+                  "income": 1.943287
+                },
+                "payouts": [
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    14
+                  ]
+                ],
+                "mean_haul": 0.5833333333333334,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              },
+              "WOOD": {
+                "value": 1.823403,
+                "outcomes": {
+                  "score_now": 0.0,
+                  "win_now": 0.0,
+                  "trade_now": 0.0,
+                  "score_next": 0.875,
+                  "win_next": 0.0,
+                  "income": 1.954861
+                },
+                "payouts": [
+                  [
+                    2,
+                    24
+                  ]
+                ],
+                "mean_haul": 2.0,
+                "most_frequent_now": [],
+                "mode_worlds": 24
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

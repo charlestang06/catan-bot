@@ -1,0 +1,333 @@
+{
+  "baseline": "262e7104",
+  "distinct_layout_hashes_in_prior_published_experiments": 5826,
+  "unique_new_assignments_including_reserves": 752,
+  "distinct_new_layouts_sha256": "9422d2df5c38dec1957086c8fe9b0fdc7c8bfc7393cd8bcc03bc19bf2ec7c8ad",
+  "schedule_counts": {
+    "roads/screen": 96,
+    "roads/confirmation": 96,
+    "monopoly/screen": 80,
+    "monopoly/confirmation": 96,
+    "robber/screen": 64,
+    "robber/confirmation": 96,
+    "completed_funding/independent": 64,
+    "completed_funding/confirmation": 96,
+    "completed_funding/shared": 96,
+    "affordability": 64
+  },
+  "comparisons": {
+    "roads/screen/roads": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 35,
+        "challenger_wins": 35,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 3.072367683353283
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 21,
+        "challenger_wins": 21,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 6.050340934889431
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 14,
+        "challenger_wins": 14,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 6.050340934889431
+      }
+    },
+    "monopoly/screen/payout": {
+      "all": {
+        "boards": 80,
+        "stock_wins": 28,
+        "challenger_wins": 28,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 3.6754197779982345
+      },
+      "peers": {
+        "boards": 40,
+        "stock_wins": 12,
+        "challenger_wins": 12,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 7.21575245055146
+      },
+      "mixed": {
+        "boards": 40,
+        "stock_wins": 16,
+        "challenger_wins": 16,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 7.21575245055146
+      }
+    },
+    "robber/screen/uniform": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 21,
+        "challenger_wins": 21,
+        "changed_traces": 11,
+        "gained": 1,
+        "lost": 1,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          -4.6875,
+          4.6875
+        ],
+        "paired_one_sided_p": 0.75,
+        "flip_frequency_upper95_pp_if_zero": null
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 7,
+        "challenger_wins": 8,
+        "changed_traces": 4,
+        "gained": 1,
+        "lost": 0,
+        "delta_pp": 3.125,
+        "interval95_pp": [
+          0.0,
+          9.375
+        ],
+        "paired_one_sided_p": 0.5,
+        "flip_frequency_upper95_pp_if_zero": null
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 14,
+        "challenger_wins": 13,
+        "changed_traces": 7,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -3.125,
+        "interval95_pp": [
+          -9.375,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": null
+      }
+    },
+    "robber/screen/belief": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 21,
+        "challenger_wins": 21,
+        "changed_traces": 11,
+        "gained": 1,
+        "lost": 1,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          -4.6875,
+          4.6875
+        ],
+        "paired_one_sided_p": 0.75,
+        "flip_frequency_upper95_pp_if_zero": null
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 7,
+        "challenger_wins": 8,
+        "changed_traces": 4,
+        "gained": 1,
+        "lost": 0,
+        "delta_pp": 3.125,
+        "interval95_pp": [
+          0.0,
+          9.375
+        ],
+        "paired_one_sided_p": 0.5,
+        "flip_frequency_upper95_pp_if_zero": null
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 14,
+        "challenger_wins": 13,
+        "changed_traces": 7,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -3.125,
+        "interval95_pp": [
+          -9.375,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": null
+      }
+    },
+    "completed_funding/independent/roads": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 26,
+        "challenger_wins": 25,
+        "changed_traces": 6,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -1.5625,
+        "interval95_pp": [
+          -4.6875,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": null
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 12,
+        "challenger_wins": 11,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 1,
+        "delta_pp": -3.125,
+        "interval95_pp": [
+          -9.375,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": null
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 14,
+        "challenger_wins": 14,
+        "changed_traces": 4,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 8.93681989862648
+      }
+    },
+    "completed_funding/shared/roads": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 35,
+        "challenger_wins": 37,
+        "changed_traces": 13,
+        "gained": 2,
+        "lost": 0,
+        "delta_pp": 2.0833333333333335,
+        "interval95_pp": [
+          0.0,
+          5.208333333333334
+        ],
+        "paired_one_sided_p": 0.25,
+        "flip_frequency_upper95_pp_if_zero": null
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 21,
+        "challenger_wins": 21,
+        "changed_traces": 4,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0,
+        "flip_frequency_upper95_pp_if_zero": 6.050340934889431
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 14,
+        "challenger_wins": 16,
+        "changed_traces": 9,
+        "gained": 2,
+        "lost": 0,
+        "delta_pp": 4.166666666666667,
+        "interval95_pp": [
+          0.0,
+          10.416666666666668
+        ],
+        "paired_one_sided_p": 0.25,
+        "flip_frequency_upper95_pp_if_zero": null
+      }
+    }
+  },
+  "journals": {
+    "roads/screen": "434ff0d1276262eddf779aaf5d1604d615f8fbf2e34d7da6b81ce8f5bbbb68b8",
+    "monopoly/screen": "c24b729a2a0cf9db8aab6bc8a1c8569f3f55a46e6b35f3a857dbc22cc2118ac4",
+    "robber/screen": "ce5f9a8ac89ec0938fb3e5e2508a3ab1a6288c57afc855e7e265a98bcc78d173",
+    "completed_funding/independent": "e384073723270d0414ddf5ce062e5b2c866ddae11ec9f1ff0caf267b7f4ce32f",
+    "completed_funding/shared": "bf5dd000bf42a45889633d9d6059394d7877bc990be66d6c56e29468bcf6d695",
+    "affordability": "960f6770ef3810b08fabf99910b1c3ef7a63f50bb49ded9585d0a844b98c4c3d"
+  },
+  "stock_diagnostic_boards": 64,
+  "holm_primary_one_sided": {
+    "robber/screen/belief": 1,
+    "roads/screen/roads": 1,
+    "monopoly/screen/payout": 1
+  },
+  "distinct_competitive_boards_played": 304,
+  "advanced_to_confirmation": {
+    "roads": [],
+    "monopoly": [],
+    "robber": [],
+    "completed_funding": []
+  },
+  "released_player": {
+    "peers": {
+      "wins": 52,
+      "boards": 152
+    },
+    "mixed": {
+      "wins": 58,
+      "boards": 152
+    }
+  }
+}

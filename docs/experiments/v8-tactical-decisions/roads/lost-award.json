@@ -1,0 +1,147 @@
+{
+  "board": 811303062,
+  "chance": 11782622397584227183,
+  "layout": "440d37d285040c0eb0c57c8b61a630bae7a43b0a58730ff9b2cb613a087a821d",
+  "seat": 3,
+  "field": "peers",
+  "root_version": 111,
+  "named_site": 26,
+  "branches": {
+    "stock": {
+      "outcome": {
+        "points": [
+          7,
+          4,
+          5,
+          10
+        ],
+        "trace": "5a555f1a1fed875672d4d6f4f4b6711f2760417a0287b58bc5ff5cb3dc91e13a",
+        "turn": 85,
+        "winner": 3
+      },
+      "changes_in_award_owner": [
+        {
+          "version": 111,
+          "turn": 29,
+          "actor": 3,
+          "move": "BUILD_ROAD",
+          "target": 13,
+          "focal_trail": 5,
+          "focal_points": 5,
+          "holder": 3
+        },
+        {
+          "version": 162,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 51,
+          "focal_trail": 5,
+          "focal_points": 4,
+          "holder": 0
+        },
+        {
+          "version": 288,
+          "turn": 69,
+          "actor": 3,
+          "move": "BUILD_ROAD",
+          "target": 34,
+          "focal_trail": 9,
+          "focal_points": 8,
+          "holder": 3
+        }
+      ],
+      "winning_action": [
+        371,
+        85,
+        3,
+        "act",
+        {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 7,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ]
+    },
+    "roads": {
+      "outcome": {
+        "points": [
+          10,
+          7,
+          7,
+          8
+        ],
+        "trace": "fb1892372bee709ea99d08e4e39cea917131bdd70b4996bbaa30f511ff60cfe2",
+        "turn": 90,
+        "winner": 0
+      },
+      "changes_in_award_owner": [
+        {
+          "version": 111,
+          "turn": 29,
+          "actor": 3,
+          "move": "BUILD_ROAD",
+          "target": 32,
+          "focal_trail": 5,
+          "focal_points": 5,
+          "holder": 3
+        },
+        {
+          "version": 162,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 51,
+          "focal_trail": 5,
+          "focal_points": 4,
+          "holder": 0
+        }
+      ],
+      "winning_action": [
+        389,
+        90,
+        0,
+        "act",
+        {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1335 @@
+{
+  "board": 811361011,
+  "root_version": 166,
+  "common_future_rolls": 72,
+  "stock": {
+    "public_at_root_and_offline_check": {
+      "role": "PlannerPolicy",
+      "public_count": 4,
+      "public_rival_development_cards": 1,
+      "unseen_development_population": 20,
+      "unseen_year_of_plenty": 2,
+      "uniform_prior_at_least_one_year_of_plenty": 0.09999999999999998,
+      "public_lower": [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "public_upper": [
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      "public_connected": [],
+      "public_roads_to_32": 1,
+      "offline_rival_memory": null,
+      "offline_rival_hand": [
+        0,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    "seat3_replies": [
+      {
+        "version": 172,
+        "turn": 45,
+        "kind": "ROLL",
+        "target": null,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          2,
+          0,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 177,
+        "turn": 45,
+        "kind": "MOVE_ROBBER",
+        "target": 17,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          2,
+          0,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 178,
+        "turn": 45,
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resources": [
+          "SHEEP",
+          "SHEEP"
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          1,
+          2,
+          0,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 179,
+        "turn": 45,
+        "kind": "BUILD_ROAD",
+        "target": 41,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          1,
+          2,
+          2,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": 32,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 180,
+        "turn": 45,
+        "kind": "END_TURN",
+        "target": null,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          1,
+          2,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": 32,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      }
+    ],
+    "events_to_turn45": [
+      [
+        167,
+        43,
+        1,
+        "act",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        168,
+        44,
+        2,
+        "act",
+        {
+          "kind": "ROLL",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        169,
+        44,
+        2,
+        "act",
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        170,
+        44,
+        2,
+        "act",
+        {
+          "kind": "BUILD_CITY",
+          "target": 22,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        171,
+        44,
+        2,
+        "act",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        172,
+        45,
+        3,
+        "act",
+        {
+          "kind": "ROLL",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        173,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        174,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        175,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WOOD",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        176,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        177,
+        45,
+        3,
+        "act",
+        {
+          "kind": "MOVE_ROBBER",
+          "target": 17,
+          "resource": null,
+          "second_resource": null,
+          "partner": 2,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        178,
+        45,
+        3,
+        "act",
+        {
+          "kind": "PLAY_YEAR_OF_PLENTY",
+          "target": null,
+          "resource": "SHEEP",
+          "second_resource": "SHEEP",
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        179,
+        45,
+        3,
+        "act",
+        {
+          "kind": "BUILD_ROAD",
+          "target": 41,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        180,
+        45,
+        3,
+        "act",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ]
+    ]
+  },
+  "site_edge": {
+    "public_at_root_and_offline_check": {
+      "role": "PlannerPolicy",
+      "public_count": 4,
+      "public_rival_development_cards": 1,
+      "unseen_development_population": 20,
+      "unseen_year_of_plenty": 2,
+      "uniform_prior_at_least_one_year_of_plenty": 0.09999999999999998,
+      "public_lower": [
+        0,
+        2,
+        0,
+        1,
+        0
+      ],
+      "public_upper": [
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      "public_connected": [],
+      "public_roads_to_32": 1,
+      "offline_rival_memory": null,
+      "offline_rival_hand": [
+        0,
+        2,
+        0,
+        2,
+        0
+      ]
+    },
+    "seat3_replies": [
+      {
+        "version": 172,
+        "turn": 45,
+        "kind": "ROLL",
+        "target": null,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          2,
+          0,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 177,
+        "turn": 45,
+        "kind": "MOVE_ROBBER",
+        "target": 17,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          2,
+          0,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 178,
+        "turn": 45,
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resources": [
+          "WOOD",
+          "SHEEP"
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          1,
+          2,
+          0,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 179,
+        "turn": 45,
+        "kind": "BUILD_ROAD",
+        "target": 41,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          2,
+          2,
+          1,
+          4,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": true,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 180,
+        "turn": 45,
+        "kind": "BUILD_SETTLEMENT",
+        "target": 32,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          1,
+          1,
+          1,
+          4,
+          0
+        ],
+        "legal_settlements": [
+          32
+        ],
+        "remembered_after_decision": 32,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      },
+      {
+        "version": 181,
+        "turn": 45,
+        "kind": "END_TURN",
+        "target": null,
+        "resources": [
+          null,
+          null
+        ],
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        "legal_settlements": [],
+        "remembered_after_decision": null,
+        "funding_committed": false,
+        "policy": "PlannerPolicy"
+      }
+    ],
+    "events_to_turn45": [
+      [
+        167,
+        43,
+        1,
+        "act",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        168,
+        44,
+        2,
+        "act",
+        {
+          "kind": "ROLL",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        169,
+        44,
+        2,
+        "act",
+        {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        170,
+        44,
+        2,
+        "act",
+        {
+          "kind": "BUILD_CITY",
+          "target": 22,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        171,
+        44,
+        2,
+        "act",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        172,
+        45,
+        3,
+        "act",
+        {
+          "kind": "ROLL",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        173,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        174,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        175,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WOOD",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        176,
+        45,
+        0,
+        "act",
+        {
+          "kind": "DISCARD_RESOURCE",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        177,
+        45,
+        3,
+        "act",
+        {
+          "kind": "MOVE_ROBBER",
+          "target": 17,
+          "resource": null,
+          "second_resource": null,
+          "partner": 2,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        178,
+        45,
+        3,
+        "act",
+        {
+          "kind": "PLAY_YEAR_OF_PLENTY",
+          "target": null,
+          "resource": "WOOD",
+          "second_resource": "SHEEP",
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        179,
+        45,
+        3,
+        "act",
+        {
+          "kind": "BUILD_ROAD",
+          "target": 41,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        180,
+        45,
+        3,
+        "act",
+        {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 32,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      [
+        181,
+        45,
+        3,
+        "act",
+        {
+          "kind": "END_TURN",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ]
+    ]
+  },
+  "first_different_rival_event": {
+    "same_prior_rival_events": 10,
+    "stock": [
+      45,
+      3,
+      "act",
+      {
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resource": "SHEEP",
+        "second_resource": "SHEEP",
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "alternative": [
+      45,
+      3,
+      "act",
+      {
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resource": "WOOD",
+        "second_resource": "SHEEP",
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

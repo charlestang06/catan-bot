@@ -1,0 +1,5 @@
+# Spending after a legal action with tightened bank bounds
+
+The original 64-board screen produced zero quotes. Code inspection located a public projection mismatch: the root transition rechecks the full original state, including its bank intervals, while the spending policy had already tightened those intervals. A legal build or maritime exchange can therefore fail before any alternative is compared.
+
+Use the same actor, eligibility, pricing and thresholds with one change. For a build or exchange, require identity in the live legal menu, then apply the existing strict public step transition to the already-tightened state. Keep the pure pass and unknown-face card projections. Independently verify the projected board, actor hand, piece inventory and public points/award after actual native purchases. Preserve the first panel as a reused mechanism diagnostic. Register 64 fresh boards in 811385 and 64 reserve boards in 811386, using the original gate. On the first two fresh switches play three independent continuations with 811387 as the chance domain. Keep reused, fresh and conditional outcomes separate.

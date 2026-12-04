@@ -1,0 +1,132 @@
+{
+  "ALL": {
+    "paired_after_minus_before_brier95": [
+      -0.0464747402336325,
+      -0.00255418173518479
+    ],
+    "settlement_site_if_purchase_kind_known": {
+      "correct": 24,
+      "total": 26
+    },
+    "labeled": 249,
+    "supported": 249,
+    "actual": {
+      "END_TURN": 141,
+      "BUILD_SETTLEMENT": 26,
+      "BUILD_ROAD": 38,
+      "BUY_DEVELOPMENT_CARD": 35,
+      "BUILD_CITY": 9
+    },
+    "scores": {
+      "frequency": {
+        "brier": 0.6022353675819349,
+        "top_kind": 144
+      },
+      "before": {
+        "brier": 0.41983036978631594,
+        "top_kind": 170
+      },
+      "after": {
+        "brier": 0.3965219048169998,
+        "top_kind": 173
+      }
+    }
+  },
+  "BUILD_ROAD": {
+    "paired_after_minus_before_brier95": [
+      -0.005919717090402633,
+      2.239499569396288e-19
+    ],
+    "settlement_site_if_purchase_kind_known": {
+      "correct": 16,
+      "total": 18
+    },
+    "labeled": 130,
+    "supported": 130,
+    "actual": {
+      "END_TURN": 59,
+      "BUILD_SETTLEMENT": 18,
+      "BUILD_ROAD": 25,
+      "BUY_DEVELOPMENT_CARD": 23,
+      "BUILD_CITY": 5
+    },
+    "scores": {
+      "frequency": {
+        "brier": 0.7277615118445568,
+        "top_kind": 59
+      },
+      "before": {
+        "brier": 0.49948500509606547,
+        "top_kind": 78
+      },
+      "after": {
+        "brier": 0.4973901209703829,
+        "top_kind": 78
+      }
+    }
+  },
+  "ACCEPT_TRADE": {
+    "paired_after_minus_before_brier95": [
+      -1.493749440517005,
+      -0.0938990169444001
+    ],
+    "settlement_site_if_purchase_kind_known": {
+      "correct": 3,
+      "total": 3
+    },
+    "labeled": 6,
+    "supported": 6,
+    "actual": {
+      "BUILD_ROAD": 1,
+      "BUILD_CITY": 2,
+      "BUILD_SETTLEMENT": 3
+    },
+    "scores": {
+      "frequency": {
+        "brier": 0.7066666666666666,
+        "top_kind": 3
+      },
+      "before": {
+        "brier": 1.2344428530106073,
+        "top_kind": 1
+      },
+      "after": {
+        "brier": 0.3125307128404435,
+        "top_kind": 4
+      }
+    }
+  },
+  "REJECT_TRADE": {
+    "paired_after_minus_before_brier95": [
+      0.0,
+      0.0
+    ],
+    "settlement_site_if_purchase_kind_known": {
+      "correct": 5,
+      "total": 5
+    },
+    "labeled": 113,
+    "supported": 113,
+    "actual": {
+      "END_TURN": 82,
+      "BUY_DEVELOPMENT_CARD": 12,
+      "BUILD_ROAD": 12,
+      "BUILD_CITY": 2,
+      "BUILD_SETTLEMENT": 5
+    },
+    "scores": {
+      "frequency": {
+        "brier": 0.45227973440804775,
+        "top_kind": 82
+      },
+      "before": {
+        "brier": 0.2849385335950488,
+        "top_kind": 91
+      },
+      "after": {
+        "brier": 0.2849385335950488,
+        "top_kind": 91
+      }
+    }
+  }
+}

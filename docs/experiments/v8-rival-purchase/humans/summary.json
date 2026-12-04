@@ -1,0 +1,152 @@
+{
+  "source_sha256": {
+    "docs/experiments/v8-destination-race/humans/decisions.jsonl.gz": "29b788909d1c921e8073f5ac386da776ff0e1264bca13d3a3045f6a5d1dfeffb",
+    "datasets/stac-decisions-v1/development/manifest.json": "1837aedc3622c29595eeece683b81994d1aa7daf977f834c511414b2a9594714",
+    "datasets/stac-decisions-v1/holdout/manifest.json": "d66ba9cae1dcda4e9ad7fb8446150ac683e72b9f4d569bb7794355a03a995155",
+    "src/colonist_rl/planner/rival_purchase.py": "7719af6962544d5e9cdd41fa838cc99d8134245c61588d28e20a9aab6b9e71b3"
+  },
+  "purchase_order": [
+    "BUILD_SETTLEMENT",
+    "BUILD_CITY",
+    "BUILD_ROAD",
+    "BUY_DEVELOPMENT_CARD",
+    "END_TURN"
+  ],
+  "development_frequency": [
+    0.13846153846153847,
+    0.07692307692307693,
+    0.2,
+    0.07692307692307693,
+    0.5076923076923077
+  ],
+  "coverage": {
+    "development": {
+      "games": 5,
+      "nominations": 61,
+      "strict_public": 1,
+      "status": {
+        "labeled": 60,
+        "truncated_before_purchase": 1
+      },
+      "no_hand_support": 0,
+      "one_turn_labels_from_old_censored_cohort": 1
+    },
+    "holdout": {
+      "games": 7,
+      "nominations": 97,
+      "strict_public": 4,
+      "status": {
+        "labeled": 96,
+        "ended_before_purchase": 1
+      },
+      "no_hand_support": 0,
+      "one_turn_labels_from_old_censored_cohort": 3
+    }
+  },
+  "development_outcomes": {
+    "END_TURN": 32,
+    "BUY_DEVELOPMENT_CARD": 4,
+    "BUILD_SETTLEMENT": 8,
+    "BUILD_CITY": 4,
+    "BUILD_ROAD": 12
+  },
+  "holdout": {
+    "scored": 96,
+    "games": 7,
+    "class_counts": {
+      "END_TURN": 40,
+      "BUILD_ROAD": 27,
+      "BUILD_SETTLEMENT": 6,
+      "BUY_DEVELOPMENT_CARD": 17,
+      "BUILD_CITY": 6
+    },
+    "scores": {
+      "frequency": {
+        "brier": 0.7390138067061146,
+        "top_kind": 40
+      },
+      "forecast": {
+        "brier": 0.5821284045388894,
+        "top_kind": 57
+      }
+    },
+    "model_minus_frequency": -0.1568854021672251,
+    "paired95_game_interval": [
+      -0.23594564221657052,
+      -0.08525761993826371
+    ],
+    "conditional_settlement_site": {
+      "pips_baseline_correct": 6,
+      "unique_connected_site": 6,
+      "correct_joint_type_and_site": 3,
+      "correct": 6,
+      "supported_nonzero_site": 6,
+      "observed": 6
+    }
+  },
+  "holdout_strict": {
+    "scored": 4,
+    "games": 4,
+    "class_counts": {
+      "END_TURN": 3,
+      "BUY_DEVELOPMENT_CARD": 1
+    },
+    "scores": {
+      "frequency": {
+        "brier": 0.5287573964497042,
+        "top_kind": 3
+      },
+      "forecast": {
+        "brier": 0.3475673322721485,
+        "top_kind": 3
+      }
+    },
+    "model_minus_frequency": -0.1811900641775558,
+    "paired95_game_interval": [
+      -0.8928458904520553,
+      0.6416699398940056
+    ],
+    "conditional_settlement_site": {
+      "pips_baseline_correct": 0,
+      "unique_connected_site": 0,
+      "correct_joint_type_and_site": 0,
+      "correct": 0,
+      "supported_nonzero_site": 0,
+      "observed": 0
+    }
+  },
+  "holdout_distinct_decisions": {
+    "scored": 89,
+    "games": 7,
+    "class_counts": {
+      "END_TURN": 36,
+      "BUILD_ROAD": 25,
+      "BUILD_SETTLEMENT": 6,
+      "BUY_DEVELOPMENT_CARD": 16,
+      "BUILD_CITY": 6
+    },
+    "scores": {
+      "frequency": {
+        "brier": 0.7489821155508279,
+        "top_kind": 36
+      },
+      "forecast": {
+        "brier": 0.5733565457013315,
+        "top_kind": 53
+      }
+    },
+    "model_minus_frequency": -0.17562556984949623,
+    "paired95_game_interval": [
+      -0.2587256232925781,
+      -0.0906390271347986
+    ],
+    "conditional_settlement_site": {
+      "pips_baseline_correct": 6,
+      "unique_connected_site": 6,
+      "correct_joint_type_and_site": 3,
+      "correct": 6,
+      "supported_nonzero_site": 6,
+      "observed": 6
+    }
+  }
+}

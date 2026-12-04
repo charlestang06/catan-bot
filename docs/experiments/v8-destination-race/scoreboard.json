@@ -1,0 +1,262 @@
+{
+  "pinned_revision": "63b5c19e",
+  "older_published_layouts": 7442,
+  "disjoint_assigned_layouts": 720,
+  "played_distinct_layouts": 464,
+  "assignments": {
+    "forecast/development": 32,
+    "forecast/holdout": 64,
+    "forecast-trades/fresh": 64,
+    "spending/direct/collect": 48,
+    "roads/screen": 64,
+    "roads/confirmation": 64,
+    "two_site_roads/screen": 64,
+    "two_site_roads/confirmation": 64,
+    "spending_initial/screen": 64,
+    "spending_initial/confirmation": 64,
+    "spending_repaired/screen": 64,
+    "spending_repaired/confirmation": 64
+  },
+  "eight_turn_claimant_ranking": {
+    "first": {
+      "projects": 278,
+      "open": 211,
+      "closed": 67,
+      "correct_seat_among_four": 64,
+      "rival_closures": 20,
+      "correct_rival_among_three": 20,
+      "rival_tied_for_first": 0,
+      "rival_below_first": 0
+    },
+    "replication": {
+      "projects": 274,
+      "open": 202,
+      "closed": 72,
+      "correct_seat_among_four": 67,
+      "rival_closures": 31,
+      "correct_rival_among_three": 29,
+      "rival_tied_for_first": 1,
+      "rival_below_first": 1
+    },
+    "combined": {
+      "projects": 552,
+      "open": 413,
+      "closed": 139,
+      "correct_seat_among_four": 131,
+      "rival_closures": 51,
+      "correct_rival_among_three": 49,
+      "rival_tied_for_first": 1,
+      "rival_below_first": 1
+    },
+    "first_closure_after_forecast_window": {
+      "8_to_15": {
+        "projects": 117,
+        "correct_seat_among_four": 82,
+        "rival_closures": 44
+      },
+      "16_or_later": {
+        "projects": 157,
+        "correct_seat_among_four": 82,
+        "rival_closures": 67
+      },
+      "open_at_end": {
+        "projects": 139
+      }
+    }
+  },
+  "new_layouts_sha256": "0c8908396e772dc7e3dca7847bc994f1f688cf06bc815d95284786e2a435f054",
+  "paired": {
+    "roads/screen": {
+      "groups": {
+        "all": {
+          "boards": 64,
+          "stock_wins": 25,
+          "challenger_wins": 25,
+          "changed_traces": 6,
+          "gained": 1,
+          "lost": 1,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            -4.6875,
+            4.6875
+          ],
+          "paired_one_sided_p": 0.75
+        },
+        "peers": {
+          "boards": 32,
+          "stock_wins": 12,
+          "challenger_wins": 12,
+          "changed_traces": 2,
+          "gained": 1,
+          "lost": 1,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            -9.375,
+            9.375
+          ],
+          "paired_one_sided_p": 0.75
+        },
+        "mixed": {
+          "boards": 32,
+          "stock_wins": 13,
+          "challenger_wins": 13,
+          "changed_traces": 4,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        }
+      },
+      "meets_screen_gate": false,
+      "digest": "324f3a5cfc7b65e66936ac04f7d87b77ea911d0483cf1df164fd5010fc4014ed"
+    },
+    "two_site_roads/screen": {
+      "groups": {
+        "all": {
+          "boards": 64,
+          "stock_wins": 17,
+          "challenger_wins": 17,
+          "changed_traces": 2,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        },
+        "peers": {
+          "boards": 32,
+          "stock_wins": 6,
+          "challenger_wins": 6,
+          "changed_traces": 1,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        },
+        "mixed": {
+          "boards": 32,
+          "stock_wins": 11,
+          "challenger_wins": 11,
+          "changed_traces": 1,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        }
+      },
+      "meets_screen_gate": false,
+      "digest": "b6aa432083bfc3e68851ab2180c2af616d9da87eaf5e507f5b423383f3003143"
+    },
+    "spending_initial/screen": {
+      "groups": {
+        "all": {
+          "boards": 64,
+          "stock_wins": 12,
+          "challenger_wins": 12,
+          "changed_traces": 0,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        },
+        "peers": {
+          "boards": 32,
+          "stock_wins": 6,
+          "challenger_wins": 6,
+          "changed_traces": 0,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        },
+        "mixed": {
+          "boards": 32,
+          "stock_wins": 6,
+          "challenger_wins": 6,
+          "changed_traces": 0,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        }
+      },
+      "meets_screen_gate": false,
+      "digest": "d296a2a21fd42e45b12c73bd32e35f41438f1ca607e12bff0839f1a97dc6d3d7"
+    },
+    "spending_repaired/screen": {
+      "groups": {
+        "all": {
+          "boards": 64,
+          "stock_wins": 15,
+          "challenger_wins": 16,
+          "changed_traces": 1,
+          "gained": 1,
+          "lost": 0,
+          "delta_pp": 1.5625,
+          "interval95_pp": [
+            0.0,
+            4.6875
+          ],
+          "paired_one_sided_p": 0.5
+        },
+        "peers": {
+          "boards": 32,
+          "stock_wins": 6,
+          "challenger_wins": 6,
+          "changed_traces": 0,
+          "gained": 0,
+          "lost": 0,
+          "delta_pp": 0.0,
+          "interval95_pp": [
+            0.0,
+            0.0
+          ],
+          "paired_one_sided_p": 1.0
+        },
+        "mixed": {
+          "boards": 32,
+          "stock_wins": 9,
+          "challenger_wins": 10,
+          "changed_traces": 1,
+          "gained": 1,
+          "lost": 0,
+          "delta_pp": 3.125,
+          "interval95_pp": [
+            0.0,
+            9.375
+          ],
+          "paired_one_sided_p": 0.5
+        }
+      },
+      "meets_screen_gate": false,
+      "digest": "849d6177d5452a67b7d76b60af3059d0ec701c3936478b8cfc5b44258c375cc6"
+    }
+  }
+}

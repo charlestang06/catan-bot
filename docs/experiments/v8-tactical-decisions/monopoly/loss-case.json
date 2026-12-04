@@ -1,0 +1,99 @@
+{
+  "board": 999342228,
+  "turn": 52,
+  "own_points": 7,
+  "hand_before": [
+    0,
+    0,
+    2,
+    2,
+    0
+  ],
+  "ratios": [
+    2,
+    4,
+    4,
+    4,
+    4
+  ],
+  "public_worlds": {
+    "WHEAT": [
+      {
+        "haul": 4,
+        "points": 0,
+        "scenario_count": 7,
+        "plan": []
+      },
+      {
+        "haul": 5,
+        "points": 0,
+        "scenario_count": 15,
+        "plan": []
+      },
+      {
+        "haul": 6,
+        "points": 0,
+        "scenario_count": 2,
+        "plan": []
+      }
+    ],
+    "BRICK": [
+      {
+        "haul": 3,
+        "points": 0,
+        "scenario_count": 7,
+        "plan": []
+      },
+      {
+        "haul": 4,
+        "points": 0,
+        "scenario_count": 10,
+        "plan": []
+      },
+      {
+        "haul": 5,
+        "points": 1,
+        "scenario_count": 7,
+        "plan": [
+          {
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "kind": "BUILD_SETTLEMENT",
+            "target": 9,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "actual_chosen_haul": 4
+}

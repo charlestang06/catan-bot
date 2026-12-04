@@ -1,0 +1,130 @@
+{
+  "native_ore_hauled": 4,
+  "payout_lower_from_samples": 4,
+  "native_bank_unchanged": true,
+  "exact_aggregate_when_bank_public": true,
+  "tested_donor_prices": [
+    [
+      "WOOD",
+      4,
+      "BRICK"
+    ],
+    [
+      "BRICK",
+      4,
+      "SHEEP"
+    ],
+    [
+      "SHEEP",
+      4,
+      "WHEAT"
+    ],
+    [
+      "WHEAT",
+      4,
+      "ORE"
+    ],
+    [
+      "ORE",
+      4,
+      "WOOD"
+    ]
+  ],
+  "documented_port_frame": "s2-league5-game3:ordinary:120",
+  "known_2_and_3_to_1_prices": [
+    [
+      "WOOD",
+      3,
+      "BRICK"
+    ],
+    [
+      "BRICK",
+      3,
+      "SHEEP"
+    ],
+    [
+      "SHEEP",
+      3,
+      "WHEAT"
+    ],
+    [
+      "WHEAT",
+      2,
+      "ORE"
+    ],
+    [
+      "ORE",
+      3,
+      "WOOD"
+    ]
+  ],
+  "protected_card_and_finish": [
+    {
+      "kind": "PLAY_MONOPOLY",
+      "target": null,
+      "resource": "BRICK",
+      "second_resource": null,
+      "partner": null,
+      "give": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "receive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "offer_id": null
+    },
+    {
+      "kind": "MARITIME_TRADE",
+      "target": null,
+      "resource": null,
+      "second_resource": null,
+      "partner": null,
+      "give": [
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      "receive": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "offer_id": null
+    },
+    {
+      "kind": "BUILD_ROAD",
+      "target": 6,
+      "resource": null,
+      "second_resource": null,
+      "partner": null,
+      "give": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "receive": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "offer_id": null
+    }
+  ],
+  "native_winner_ten_points": true
+}

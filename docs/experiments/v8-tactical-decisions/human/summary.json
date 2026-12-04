@@ -1,0 +1,231 @@
+{
+  "development": {
+    "exclusions": {},
+    "PLAY_MONOPOLY": {
+      "all": {
+        "decisions": 6,
+        "games": 5,
+        "equal_game_error": {
+          "hand_size": 2.9200000000000004,
+          "bounded_hands": 0.08000000000000007,
+          "belief_mean": 0.0
+        },
+        "belief_minus_bounds": -0.08000000000000007,
+        "ci95_by_game": [
+          -0.2400000000000002,
+          0.0
+        ]
+      },
+      "uncertain_hand": {
+        "decisions": 3,
+        "games": 3,
+        "equal_game_error": {
+          "hand_size": 1.5333333333333332,
+          "bounded_hands": 0.13333333333333344,
+          "belief_mean": 0.0
+        },
+        "belief_minus_bounds": -0.13333333333333344,
+        "ci95_by_game": [
+          -0.40000000000000036,
+          0.0
+        ]
+      },
+      "ambiguous_outcome": {
+        "decisions": 2,
+        "games": 2,
+        "equal_game_error": {
+          "hand_size": 1.9,
+          "bounded_hands": 0.20000000000000018,
+          "belief_mean": 0.0
+        },
+        "belief_minus_bounds": -0.20000000000000018,
+        "ci95_by_game": [
+          -0.40000000000000036,
+          0.0
+        ]
+      },
+      "strict": {
+        "decisions": 0,
+        "games": 0
+      }
+    },
+    "MOVE_ROBBER": {
+      "all": {
+        "decisions": 84,
+        "games": 5,
+        "equal_game_error": {
+          "hand_size": 0.8000000000000004,
+          "bounded_hands": 0.5695154495799539,
+          "belief_mean": 0.5707251943411423
+        },
+        "belief_minus_bounds": 0.0012097447611882917,
+        "ci95_by_game": [
+          -0.006920082097253521,
+          0.009339571619630106
+        ]
+      },
+      "uncertain_hand": {
+        "decisions": 40,
+        "games": 5,
+        "equal_game_error": {
+          "hand_size": 0.8000000000000004,
+          "bounded_hands": 0.6504379122542525,
+          "belief_mean": 0.6601808040161993
+        },
+        "belief_minus_bounds": 0.009742891761946848,
+        "ci95_by_game": [
+          -0.012908249919435798,
+          0.03791125654472036
+        ]
+      },
+      "ambiguous_outcome": {
+        "decisions": 77,
+        "games": 5,
+        "equal_game_error": {
+          "hand_size": 0.8000000000000004,
+          "bounded_hands": 0.6163557230157559,
+          "belief_mean": 0.6174051792319231
+        },
+        "belief_minus_bounds": 0.0010494562161671218,
+        "ci95_by_game": [
+          -0.007731443613967137,
+          0.009889718242319923
+        ]
+      },
+      "strict": {
+        "decisions": 4,
+        "games": 4,
+        "equal_game_error": {
+          "hand_size": 0.8000000000000003,
+          "bounded_hands": 0.6215277777777778,
+          "belief_mean": 0.6215277777777778
+        },
+        "belief_minus_bounds": 0.0,
+        "ci95_by_game": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "holdout": {
+    "exclusions": {},
+    "PLAY_MONOPOLY": {
+      "all": {
+        "decisions": 6,
+        "games": 4,
+        "equal_game_error": {
+          "hand_size": 1.475,
+          "bounded_hands": 0.022321428571428603,
+          "belief_mean": 0.12295081967213117
+        },
+        "belief_minus_bounds": 0.10062939110070257,
+        "ci95_by_game": [
+          0.0,
+          0.3018881733021077
+        ]
+      },
+      "uncertain_hand": {
+        "decisions": 4,
+        "games": 3,
+        "equal_game_error": {
+          "hand_size": 1.6333333333333335,
+          "bounded_hands": 0.029761904761904805,
+          "belief_mean": 0.16393442622950824
+        },
+        "belief_minus_bounds": 0.13417252146760342,
+        "ci95_by_game": [
+          0.0,
+          0.4025175644028103
+        ]
+      },
+      "ambiguous_outcome": {
+        "decisions": 2,
+        "games": 2,
+        "equal_game_error": {
+          "hand_size": 1.2000000000000002,
+          "bounded_hands": 0.08928571428571441,
+          "belief_mean": 0.4918032786885247
+        },
+        "belief_minus_bounds": 0.4025175644028103,
+        "ci95_by_game": [
+          0.0,
+          0.8050351288056206
+        ]
+      },
+      "strict": {
+        "decisions": 0,
+        "games": 0
+      }
+    },
+    "MOVE_ROBBER": {
+      "all": {
+        "decisions": 101,
+        "games": 7,
+        "equal_game_error": {
+          "hand_size": 0.8000000000000002,
+          "bounded_hands": 0.5970309233450939,
+          "belief_mean": 0.5889431190696021
+        },
+        "belief_minus_bounds": -0.008087804275491764,
+        "ci95_by_game": [
+          -0.02230988796570534,
+          0.0009645425993527785
+        ]
+      },
+      "uncertain_hand": {
+        "decisions": 47,
+        "games": 6,
+        "equal_game_error": {
+          "hand_size": 0.8000000000000002,
+          "bounded_hands": 0.734341666947368,
+          "belief_mean": 0.72026201802539
+        },
+        "belief_minus_bounds": -0.014079648921978086,
+        "ci95_by_game": [
+          -0.032462026514991894,
+          0.00035808414576397424
+        ]
+      },
+      "ambiguous_outcome": {
+        "decisions": 98,
+        "games": 7,
+        "equal_game_error": {
+          "hand_size": 0.8,
+          "bounded_hands": 0.6161194618470242,
+          "belief_mean": 0.6080452246117598
+        },
+        "belief_minus_bounds": -0.008074237235264363,
+        "ci95_by_game": [
+          -0.0223429950913328,
+          0.001071823539468743
+        ]
+      },
+      "strict": {
+        "decisions": 5,
+        "games": 5,
+        "equal_game_error": {
+          "hand_size": 0.8000000000000002,
+          "bounded_hands": 0.526,
+          "belief_mean": 0.526
+        },
+        "belief_minus_bounds": 0.0,
+        "ci95_by_game": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "inputs": {
+    "docs/experiments/v8-tactical-decisions/human/check_hands.py": "ee77ef1c7987bb41228f147885e7bbffea99b2ee456bda2721cf941c40a9ebed",
+    "docs/experiments/v8-tactical-decisions/human/PROTOCOL.md": "22742fb6e8c5d4d6a8eecb83983b16ba72d447b457b480ad7fb6eb6cf7a8931b",
+    "src/colonist_rl/incoming_trade_risk.py": "4083e1b973451e492572f9a0b21c2d26d857321df2f64cc3d80057abcbe0be28",
+    "src/colonist_rl/beliefs.py": "883fb67787f4103f17295ab39a27e71a65c5f7f7ba757439135c912971d9c534",
+    "datasets/stac-decisions-v1/development/decisions.jsonl.gz": "25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1",
+    "datasets/stac-decisions-v1/development/labels.jsonl.gz": "748632204aa49a5655e422a4f514a388ba65bf6f34ae93581733fac6ec55968d",
+    "datasets/stac-decisions-v1/holdout/decisions.jsonl.gz": "3c1812d71cd5547c6d830ebc70d35e5a43892d3cdf05482dc629a7162e217c2b",
+    "datasets/stac-decisions-v1/holdout/labels.jsonl.gz": "14bb91343363997de9040a6ff40cdfddef3d298a0a40f4ddc77da2bfd44f4df8"
+  },
+  "journal_sha256": "acaf0594f4536e732a953c3a0ba14ffcbdf3afd1602a47c7705870b415748a7a"
+}

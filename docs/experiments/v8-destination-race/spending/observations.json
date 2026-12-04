@@ -1,0 +1,444 @@
+{
+  "screen": {
+    "first_per_board": [],
+    "summary": {
+      "first_per_board": {
+        "positions": 0,
+        "actual_endpoints": {},
+        "rival_predicted": null,
+        "rival_observed": null,
+        "rival_brier": null,
+        "most_likely_rival_correct": 0
+      },
+      "actually_left_open_that_turn": {
+        "positions": 0,
+        "actual_endpoints": {},
+        "rival_predicted": null,
+        "rival_observed": null,
+        "rival_brier": null,
+        "most_likely_rival_correct": 0
+      }
+    },
+    "switches": []
+  },
+  "repair-reused": {
+    "first_per_board": [
+      {
+        "board": 811374011,
+        "seat": 1,
+        "turn": 55,
+        "site": 31,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          34
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_SETTLEMENT",
+            34
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.012368001823891243,
+          "focal_adjacent": 0.0,
+          "rival_exact": 0.003861821541451869,
+          "rival_adjacent": 0.0,
+          "open": 0.9837701766346569
+        },
+        "rival_first": 0.003861821541451869,
+        "largest_rival": 0,
+        "outcome": {
+          "first": [
+            71,
+            294,
+            1,
+            31,
+            "focal_exact"
+          ],
+          "within_eight": "open"
+        },
+        "actual_rival": false,
+        "stock_actually_closed_in_same_turn": false
+      },
+      {
+        "board": 811374017,
+        "seat": 0,
+        "turn": 66,
+        "site": 42,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          43
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_SETTLEMENT",
+            43
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.03021393445772497,
+          "focal_adjacent": 0.0,
+          "rival_exact": 0.010458060114042836,
+          "rival_adjacent": 0.0,
+          "open": 0.9593280054282322
+        },
+        "rival_first": 0.010458060114042836,
+        "largest_rival": 1,
+        "outcome": {
+          "first": null,
+          "within_eight": "open"
+        },
+        "actual_rival": false,
+        "stock_actually_closed_in_same_turn": false
+      },
+      {
+        "board": 811374018,
+        "seat": 1,
+        "turn": 35,
+        "site": 6,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          24
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_SETTLEMENT",
+            24
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.0,
+          "focal_adjacent": 0.0,
+          "rival_exact": 0.0,
+          "rival_adjacent": 0.0,
+          "open": 1.0
+        },
+        "rival_first": 0.0,
+        "largest_rival": 0,
+        "outcome": {
+          "first": [
+            47,
+            177,
+            1,
+            6,
+            "focal_exact"
+          ],
+          "within_eight": "open"
+        },
+        "actual_rival": false,
+        "stock_actually_closed_in_same_turn": false
+      },
+      {
+        "board": 811374051,
+        "seat": 1,
+        "turn": 51,
+        "site": 53,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          51
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_SETTLEMENT",
+            51
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.017776370376871783,
+          "focal_adjacent": 0.0,
+          "rival_exact": 0.001220515211350834,
+          "rival_adjacent": 0.1857208398971217,
+          "open": 0.7952822745146557
+        },
+        "rival_first": 0.18694135510847254,
+        "largest_rival": 2,
+        "outcome": {
+          "first": null,
+          "within_eight": "open"
+        },
+        "actual_rival": false,
+        "stock_actually_closed_in_same_turn": false
+      }
+    ],
+    "summary": {
+      "first_per_board": {
+        "positions": 4,
+        "actual_endpoints": {
+          "open": 4
+        },
+        "rival_predicted": 0.05031530919099181,
+        "rival_observed": 0.0,
+        "rival_brier": 0.008767838734189747,
+        "most_likely_rival_correct": 0
+      },
+      "actually_left_open_that_turn": {
+        "positions": 4,
+        "actual_endpoints": {
+          "open": 4
+        },
+        "rival_predicted": 0.05031530919099181,
+        "rival_observed": 0.0,
+        "rival_brier": 0.008767838734189747,
+        "most_likely_rival_correct": 0
+      }
+    },
+    "switches": [
+      {
+        "board": 811374051,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 51,
+        "remembered": 51,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          51
+        ],
+        "took": [
+          [
+            "BUILD_ROAD",
+            70
+          ],
+          [
+            "BUILD_SETTLEMENT",
+            53
+          ]
+        ],
+        "denial_probability": 0.18694135510847254,
+        "displaced_destination_risk": 0.01783084721203567,
+        "stock_first": {
+          "first": null,
+          "within_eight": "open"
+        },
+        "candidate_first": {
+          "first": [
+            51,
+            170,
+            1,
+            53,
+            "focal_exact"
+          ],
+          "within_eight": "focal_exact"
+        },
+        "stock_winner": 0,
+        "new_winner": 1
+      }
+    ]
+  },
+  "repair-screen": {
+    "first_per_board": [
+      {
+        "board": 811385024,
+        "seat": 0,
+        "turn": 58,
+        "site": 38,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          2
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_SETTLEMENT",
+            2
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.010306991201529241,
+          "focal_adjacent": 0.027164577404474654,
+          "rival_exact": 0.0009943347973195755,
+          "rival_adjacent": 0.014093699192771772,
+          "open": 0.9474403974039047
+        },
+        "rival_first": 0.015088033990091348,
+        "largest_rival": 2,
+        "outcome": {
+          "first": null,
+          "within_eight": "open"
+        },
+        "actual_rival": false,
+        "stock_actually_closed_in_same_turn": false
+      },
+      {
+        "board": 811385025,
+        "seat": 0,
+        "turn": 46,
+        "site": 37,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          31
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_SETTLEMENT",
+            31
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.0,
+          "focal_adjacent": 0.0,
+          "rival_exact": 0.007782551485397227,
+          "rival_adjacent": 0.0005611274385791814,
+          "open": 0.9916563210760238
+        },
+        "rival_first": 0.008343678923976408,
+        "largest_rival": 3,
+        "outcome": {
+          "first": [
+            54,
+            214,
+            0,
+            37,
+            "focal_exact"
+          ],
+          "within_eight": "open"
+        },
+        "actual_rival": false,
+        "stock_actually_closed_in_same_turn": false
+      },
+      {
+        "board": 811385051,
+        "seat": 1,
+        "turn": 47,
+        "site": 47,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          12
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_SETTLEMENT",
+            12
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.00598814403429681,
+          "focal_adjacent": 0.0,
+          "rival_exact": 0.3038929848009094,
+          "rival_adjacent": 0.0,
+          "open": 0.690118871164794
+        },
+        "rival_first": 0.3038929848009094,
+        "largest_rival": 2,
+        "outcome": {
+          "first": [
+            48,
+            190,
+            2,
+            47,
+            "rival_exact"
+          ],
+          "within_eight": "rival_exact"
+        },
+        "actual_rival": true,
+        "stock_actually_closed_in_same_turn": false
+      },
+      {
+        "board": 811385059,
+        "seat": 1,
+        "turn": 43,
+        "site": 11,
+        "stock": [
+          "BUILD_CITY",
+          2
+        ],
+        "hypothetical_stock_route": [
+          [
+            "BUILD_CITY",
+            2
+          ]
+        ],
+        "probabilities": {
+          "focal_exact": 0.014248437920868114,
+          "focal_adjacent": 0.19506452642706754,
+          "rival_exact": 0.0022171456788627037,
+          "rival_adjacent": 0.016878406178327456,
+          "open": 0.7715914837948742
+        },
+        "rival_first": 0.019095551857190158,
+        "largest_rival": 3,
+        "outcome": {
+          "first": [
+            59,
+            225,
+            1,
+            11,
+            "focal_exact"
+          ],
+          "within_eight": "open"
+        },
+        "actual_rival": false,
+        "stock_actually_closed_in_same_turn": false
+      }
+    ],
+    "summary": {
+      "first_per_board": {
+        "positions": 4,
+        "actual_endpoints": {
+          "open": 3,
+          "rival_exact": 1
+        },
+        "rival_predicted": 0.08660506239304183,
+        "rival_observed": 0.25,
+        "rival_brier": 0.12130672061444753,
+        "most_likely_rival_correct": 1
+      },
+      "actually_left_open_that_turn": {
+        "positions": 4,
+        "actual_endpoints": {
+          "open": 3,
+          "rival_exact": 1
+        },
+        "rival_predicted": 0.08660506239304183,
+        "rival_observed": 0.25,
+        "rival_brier": 0.12130672061444753,
+        "most_likely_rival_correct": 1
+      }
+    },
+    "switches": [
+      {
+        "board": 811385051,
+        "field": "mixed",
+        "seat": 1,
+        "turn": 47,
+        "remembered": 12,
+        "stock": [
+          "BUILD_SETTLEMENT",
+          12
+        ],
+        "took": [
+          [
+            "BUILD_ROAD",
+            61
+          ],
+          [
+            "BUILD_SETTLEMENT",
+            47
+          ]
+        ],
+        "denial_probability": 0.3038929848009094,
+        "displaced_destination_risk": 0.0057843113688697614,
+        "stock_first": {
+          "first": [
+            48,
+            190,
+            2,
+            47,
+            "rival_exact"
+          ],
+          "within_eight": "rival_exact"
+        },
+        "candidate_first": {
+          "first": [
+            47,
+            185,
+            1,
+            47,
+            "focal_exact"
+          ],
+          "within_eight": "focal_exact"
+        },
+        "stock_winner": 0,
+        "new_winner": 1
+      }
+    ]
+  }
+}

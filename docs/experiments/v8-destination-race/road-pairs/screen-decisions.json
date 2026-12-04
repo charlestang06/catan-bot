@@ -1,0 +1,195 @@
+{
+  "stage": "screen",
+  "journal_sha256": "b6aa432083bfc3e68851ab2180c2af616d9da87eaf5e507f5b423383f3003143",
+  "menus": {
+    "paired_menus": 153,
+    "compatible_comparisons": 327,
+    "disagreed_with_single_site": 7,
+    "no_two_priced_sites": 30,
+    "incompatible_comparisons": 3,
+    "equal_award_paired_menus": 6
+  },
+  "changes": [
+    {
+      "board": 811390010,
+      "turn": 55,
+      "seat": 1,
+      "stock_edge": 13,
+      "new_edge": 48,
+      "primary_stock_site": 12,
+      "primary_new_site": 37,
+      "decision": {
+        "advantage": 0.2486840192896826,
+        "edge": 48,
+        "keep": {
+          "both_funded_by_six": 0.96875,
+          "compatible": true,
+          "first_exact": 0.010511120000339125,
+          "first_funded_by_six": 1.0,
+          "first_rival": 0.5655675029806696,
+          "first_site": 12,
+          "first_value": 0.4125492831594261,
+          "rival_concession": 0.3360581451378121,
+          "second_exact": 0.0,
+          "second_path": [
+            48
+          ],
+          "second_rival": 0.0,
+          "second_site": 37,
+          "second_value": 0.2021101528301533,
+          "value": 0.22807375264422897
+        },
+        "redirect": {
+          "both_funded_by_six": 0.90625,
+          "compatible": true,
+          "first_exact": 0.02364902042812428,
+          "first_funded_by_six": 1.0,
+          "first_rival": 0.0,
+          "first_site": 37,
+          "first_value": 0.7643849206349206,
+          "rival_concession": 0.42934514337159757,
+          "second_exact": 0.0,
+          "second_path": [
+            13
+          ],
+          "second_rival": 0.5724601911621301,
+          "second_site": 12,
+          "second_value": 0.18895732622745143,
+          "value": 0.47675777193391156
+        },
+        "risk": 0.5724601911621301
+      },
+      "stock": {
+        "stock_target": {
+          "label": "rival_adjacent",
+          "site": 12,
+          "actor": 0,
+          "vertex": 3,
+          "turn": 58,
+          "by_eight": "rival_adjacent"
+        },
+        "selected_target": {
+          "label": "open",
+          "site": 37,
+          "actor": null,
+          "vertex": null,
+          "turn": null,
+          "by_eight": "open"
+        },
+        "focal_win": false,
+        "score": 6
+      },
+      "roads": {
+        "stock_target": {
+          "label": "rival_adjacent",
+          "site": 12,
+          "actor": 0,
+          "vertex": 3,
+          "turn": 58,
+          "by_eight": "rival_adjacent"
+        },
+        "selected_target": {
+          "label": "open",
+          "site": 37,
+          "actor": null,
+          "vertex": null,
+          "turn": null,
+          "by_eight": "open"
+        },
+        "focal_win": false,
+        "score": 6
+      }
+    },
+    {
+      "board": 811390015,
+      "turn": 17,
+      "seat": 3,
+      "stock_edge": 15,
+      "new_edge": 24,
+      "primary_stock_site": 14,
+      "primary_new_site": 20,
+      "decision": {
+        "advantage": 0.37949080459198303,
+        "edge": 24,
+        "keep": {
+          "both_funded_by_six": 0.09375,
+          "compatible": true,
+          "first_exact": 0.0,
+          "first_funded_by_six": 0.625,
+          "first_rival": 0.0,
+          "first_site": 14,
+          "first_value": 0.3288690476190476,
+          "rival_concession": 0.17591235151283957,
+          "second_exact": 0.0,
+          "second_path": [
+            24
+          ],
+          "second_rival": 0.23454980201711942,
+          "second_site": 20,
+          "second_value": 0.01537734772733466,
+          "value": 0.16448970690170905
+        },
+        "redirect": {
+          "both_funded_by_six": 0.0625,
+          "compatible": true,
+          "first_exact": 0.08259109078561318,
+          "first_funded_by_six": 0.9375,
+          "first_rival": 0.21098997850451515,
+          "first_site": 20,
+          "first_value": 0.6446520014332697,
+          "rival_concession": 0.10881348972349202,
+          "second_exact": 0.0,
+          "second_path": [
+            15,
+            16
+          ],
+          "second_rival": 0.0,
+          "second_site": 14,
+          "second_value": 0.010855999711885894,
+          "value": 0.5439805114936921
+        },
+        "risk": 0.23454980201711942
+      },
+      "stock": {
+        "stock_target": {
+          "label": "own_exact",
+          "site": 14,
+          "actor": 3,
+          "vertex": 14,
+          "turn": 33,
+          "by_eight": "open"
+        },
+        "selected_target": {
+          "label": "rival_exact",
+          "site": 20,
+          "actor": 2,
+          "vertex": 20,
+          "turn": 24,
+          "by_eight": "rival_exact"
+        },
+        "focal_win": false,
+        "score": 5
+      },
+      "roads": {
+        "stock_target": {
+          "label": "own_exact",
+          "site": 14,
+          "actor": 3,
+          "vertex": 14,
+          "turn": 41,
+          "by_eight": "open"
+        },
+        "selected_target": {
+          "label": "own_exact",
+          "site": 20,
+          "actor": 3,
+          "vertex": 20,
+          "turn": 29,
+          "by_eight": "open"
+        },
+        "focal_win": false,
+        "score": 5
+      }
+    }
+  ]
+}

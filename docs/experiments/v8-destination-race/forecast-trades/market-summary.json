@@ -1,0 +1,66 @@
+{
+  "boards": 22,
+  "projects": 31,
+  "distinct_closing_purchases": 28,
+  "purchase_exposures": {
+    "maritime": 8,
+    "robber_move": 5,
+    "completed_domestic": 6,
+    "built_road": 9,
+    "year_of_plenty": 1,
+    "monopoly": 1
+  },
+  "project_exposures": {
+    "maritime": 9,
+    "robber_move": 6,
+    "completed_domestic": 7,
+    "built_road": 10,
+    "year_of_plenty": 1,
+    "monopoly": 1
+  },
+  "mean_risk_change": {
+    "other": 0.0047953281790006535,
+    "domestic": 0.027781830435568255
+  },
+  "zero_cases": [
+    {
+      "board": 811388031,
+      "trace": "e37be2ae3c23b689831763c9494a26dc9c3a1d76ba4d7f5601f82c947781c2ec",
+      "actor": 1,
+      "turn": 31,
+      "version": 108,
+      "settled": 8,
+      "projects": [
+        {
+          "site": 8,
+          "first": {
+            "offset": 6,
+            "seat": 1,
+            "site": 8,
+            "version": 108
+          },
+          "turn": 25,
+          "original_rival8": 0.0,
+          "trade_rival8": 0.0
+        }
+      ],
+      "before_claim": [
+        "ROLL",
+        "MOVE_ROBBER",
+        "PLAY_YEAR_OF_PLENTY",
+        "BUILD_ROAD"
+      ],
+      "trades": [],
+      "funding": {
+        "maritime": false,
+        "completed_domestic": false,
+        "robber_move": true,
+        "year_of_plenty": true,
+        "monopoly": false,
+        "road_building_card": false,
+        "knight": false,
+        "built_road": true
+      }
+    }
+  ]
+}

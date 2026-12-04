@@ -1,0 +1,151 @@
+{
+  "coverage": {
+    "eligible_disagreements": 2,
+    "full_estimates": 2,
+    "successful_paired_worlds": 8,
+    "unavailable_worlds": 0,
+    "root_results": [
+      {
+        "board": 811361009,
+        "stock": 22,
+        "site_edge": 47,
+        "site": 36,
+        "margin": -4.5,
+        "selected": 22,
+        "stock_won": false,
+        "search_won": false
+      },
+      {
+        "board": 811361011,
+        "stock": 7,
+        "site_edge": 39,
+        "site": 31,
+        "margin": 2.5,
+        "selected": 39,
+        "stock_won": true,
+        "search_won": false
+      }
+    ]
+  },
+  "manifest_sha256": "f1b26e0c6d7538cf88ce26e3cee70bb12dedc4b75a176cd559e0062dd14a54c6",
+  "journal_sha256": "fe38596beaa0864ca0ef33fe78d1bc0855e2d7128473d186992fabed549f8eff",
+  "groups": {
+    "all": {
+      "boards": 32,
+      "stock_wins": 10,
+      "roads_wins": 9,
+      "gains": 0,
+      "losses": 1,
+      "delta_pp": -3.125,
+      "paired_95_pp": [
+        -9.375,
+        0.0
+      ],
+      "paired_one_sided_p": 1.0,
+      "changed": 1,
+      "stock_census": {
+        "paid_stock_roads": 138,
+        "acquiring_award": 12,
+        "equal_award_roads": 11,
+        "completed_funding_reopened": 5,
+        "eligible": 6,
+        "priced_search": 2,
+        "search_menus": 2
+      },
+      "stock_boards_by_menu": {
+        "paid_stock_roads": 31,
+        "acquiring_award": 10,
+        "equal_award_roads": 10,
+        "completed_funding_reopened": 5,
+        "eligible": 6,
+        "priced_search": 2,
+        "search_menus": 2
+      },
+      "named_sites_acquired": {
+        "stock": 0,
+        "roads": 0
+      },
+      "held_award_at_end": {
+        "stock": 1,
+        "roads": 1
+      }
+    },
+    "peers": {
+      "boards": 16,
+      "stock_wins": 3,
+      "roads_wins": 3,
+      "gains": 0,
+      "losses": 0,
+      "delta_pp": 0.0,
+      "paired_95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired_one_sided_p": 1.0,
+      "changed": 0,
+      "stock_census": {
+        "paid_stock_roads": 63,
+        "acquiring_award": 3,
+        "equal_award_roads": 3,
+        "completed_funding_reopened": 1,
+        "eligible": 1
+      },
+      "stock_boards_by_menu": {
+        "paid_stock_roads": 16,
+        "acquiring_award": 3,
+        "equal_award_roads": 3,
+        "completed_funding_reopened": 1,
+        "eligible": 1
+      },
+      "named_sites_acquired": {
+        "stock": 0,
+        "roads": 0
+      },
+      "held_award_at_end": {
+        "stock": 0,
+        "roads": 0
+      }
+    },
+    "mixed": {
+      "boards": 16,
+      "stock_wins": 7,
+      "roads_wins": 6,
+      "gains": 0,
+      "losses": 1,
+      "delta_pp": -6.25,
+      "paired_95_pp": [
+        -18.75,
+        0.0
+      ],
+      "paired_one_sided_p": 1.0,
+      "changed": 1,
+      "stock_census": {
+        "paid_stock_roads": 75,
+        "acquiring_award": 9,
+        "completed_funding_reopened": 4,
+        "eligible": 5,
+        "equal_award_roads": 8,
+        "priced_search": 2,
+        "search_menus": 2
+      },
+      "stock_boards_by_menu": {
+        "paid_stock_roads": 15,
+        "acquiring_award": 7,
+        "completed_funding_reopened": 4,
+        "eligible": 5,
+        "equal_award_roads": 7,
+        "priced_search": 2,
+        "search_menus": 2
+      },
+      "named_sites_acquired": {
+        "stock": 0,
+        "roads": 0
+      },
+      "held_award_at_end": {
+        "stock": 1,
+        "roads": 1
+      }
+    }
+  },
+  "screen_gate": false
+}

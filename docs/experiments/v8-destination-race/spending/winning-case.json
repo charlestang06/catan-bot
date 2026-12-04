@@ -1,0 +1,445 @@
+{
+  "board": 811385051,
+  "focal": 1,
+  "rival": 2,
+  "root": 184,
+  "source_facts": {
+    "actors_to_act": [
+      2,
+      3,
+      0
+    ],
+    "sites": [
+      {
+        "vertex": 47,
+        "production_pips": [
+          0,
+          0,
+          0,
+          0,
+          5
+        ],
+        "port": {
+          "ratio": 3,
+          "resource": null
+        },
+        "road_distances_0_or_1": {
+          "0": null,
+          "1": 1,
+          "2": 0,
+          "3": null
+        }
+      },
+      {
+        "vertex": 12,
+        "production_pips": [
+          2,
+          0,
+          5,
+          0,
+          0
+        ],
+        "port": null,
+        "road_distances_0_or_1": {
+          "0": null,
+          "1": 0,
+          "2": null,
+          "3": null
+        }
+      }
+    ],
+    "rival_hand_size": 5,
+    "rival_belief": {
+      "expected": [
+        0.0,
+        2.0,
+        1.0,
+        2.0,
+        0.0
+      ],
+      "lower": [
+        0,
+        2,
+        1,
+        2,
+        0
+      ],
+      "upper": [
+        0,
+        2,
+        1,
+        2,
+        0
+      ]
+    },
+    "rival_ports": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "postgame": {
+    "stock": {
+      "terminal": {
+        "turn": 62,
+        "points": [
+          10,
+          7,
+          6,
+          7
+        ],
+        "winner": 0,
+        "trace": "2a50dab5c4f72ee19e7a93191bbbf52541d7c97713d4d3a4cec3a7d9f698d70a"
+      },
+      "rival_next_actual_actions": [
+        {
+          "version": 187,
+          "action": [
+            "ROLL",
+            null
+          ],
+          "hand_before": [
+            0,
+            2,
+            1,
+            2,
+            0
+          ],
+          "exchange": null,
+          "could_build_47": false
+        },
+        {
+          "version": 190,
+          "action": [
+            "BUILD_SETTLEMENT",
+            47
+          ],
+          "hand_before": [
+            1,
+            2,
+            1,
+            1,
+            0
+          ],
+          "exchange": null,
+          "could_build_47": true
+        },
+        {
+          "version": 191,
+          "action": [
+            "END_TURN",
+            null
+          ],
+          "hand_before": [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "exchange": null,
+          "could_build_47": false
+        }
+      ],
+      "all_next_turn_events": [
+        [
+          187,
+          48,
+          2,
+          "act",
+          {
+            "kind": "ROLL",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ],
+        [
+          188,
+          48,
+          2,
+          "offer",
+          {
+            "offer_id": "priced-2-188",
+            "proposer": 2,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        [
+          189,
+          48,
+          1,
+          "act",
+          {
+            "kind": "ACCEPT_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": "priced-2-188"
+          }
+        ],
+        [
+          190,
+          48,
+          2,
+          "act",
+          {
+            "kind": "BUILD_SETTLEMENT",
+            "target": 47,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ],
+        [
+          191,
+          48,
+          2,
+          "act",
+          {
+            "kind": "END_TURN",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      ]
+    },
+    "candidate": {
+      "terminal": {
+        "turn": 63,
+        "points": [
+          9,
+          10,
+          5,
+          5
+        ],
+        "winner": 1,
+        "trace": "9837cf0b398e8ce330ad2abe41bebc3073718dd60d2b9962a52efa094e2eb93b"
+      },
+      "rival_next_actual_actions": [
+        {
+          "version": 187,
+          "action": [
+            "ROLL",
+            null
+          ],
+          "hand_before": [
+            0,
+            2,
+            1,
+            2,
+            0
+          ],
+          "exchange": null,
+          "could_build_47": false
+        },
+        {
+          "version": 190,
+          "action": [
+            "END_TURN",
+            null
+          ],
+          "hand_before": [
+            0,
+            2,
+            1,
+            2,
+            0
+          ],
+          "exchange": null,
+          "could_build_47": false
+        }
+      ],
+      "all_next_turn_events": [
+        [
+          187,
+          48,
+          2,
+          "act",
+          {
+            "kind": "ROLL",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ],
+        [
+          188,
+          48,
+          2,
+          "offer",
+          {
+            "offer_id": "choice-2-188",
+            "proposer": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ]
+          }
+        ],
+        [
+          189,
+          48,
+          3,
+          "act",
+          {
+            "kind": "REJECT_TRADE",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": "choice-2-188"
+          }
+        ],
+        [
+          190,
+          48,
+          2,
+          "act",
+          {
+            "kind": "END_TURN",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      ]
+    }
+  }
+}

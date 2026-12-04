@@ -1,0 +1,193 @@
+{
+  "screen": {
+    "boards": 48,
+    "paired_histories": 48,
+    "different_boards_with_choice": 17,
+    "comparison_menus": 23,
+    "available_families": {
+      "road_settlement, settlement": 7,
+      "award_road, settlement": 5,
+      "city, settlement": 4,
+      "award_road, road_settlement, settlement": 1,
+      "award_road, city": 3,
+      "city, road_settlement": 3
+    },
+    "road_to_remembered_site_available": 1,
+    "switched_families": {
+      "settlement to road_settlement": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 1
+      },
+      "settlement to city": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 1
+      },
+      "settlement to award_road": {
+        "changed": 1,
+        "gained": 0,
+        "lost": 1
+      }
+    },
+    "focal_winner_reversals": [
+      {
+        "board": 811352001,
+        "field": "mixed",
+        "turn": 54,
+        "own": 5,
+        "stock_family": "settlement",
+        "stock_projected_route": [
+          [
+            "BUILD_SETTLEMENT",
+            47
+          ]
+        ],
+        "alternative_family": "road_settlement",
+        "alternative_native_delivery": [
+          [
+            196,
+            [
+              "MARITIME_TRADE",
+              null,
+              [
+                0,
+                0,
+                0,
+                2,
+                0
+              ],
+              [
+                0,
+                1,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          [
+            197,
+            [
+              "BUILD_ROAD",
+              62
+            ]
+          ],
+          [
+            198,
+            [
+              "BUILD_SETTLEMENT",
+              45
+            ]
+          ]
+        ],
+        "forecast_advantage": 0.808334,
+        "gained": false,
+        "lost": true,
+        "stock_finish": 86,
+        "candidate_finish": 83
+      },
+      {
+        "board": 811352004,
+        "field": "peers",
+        "turn": 44,
+        "own": 5,
+        "stock_family": "settlement",
+        "stock_projected_route": [
+          [
+            "BUILD_SETTLEMENT",
+            30
+          ]
+        ],
+        "alternative_family": "city",
+        "alternative_native_delivery": [
+          [
+            176,
+            [
+              "MARITIME_TRADE",
+              null,
+              [
+                0,
+                3,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            ]
+          ],
+          [
+            177,
+            [
+              "BUILD_CITY",
+              10
+            ]
+          ]
+        ],
+        "forecast_advantage": 0.422222,
+        "gained": false,
+        "lost": true,
+        "stock_finish": 72,
+        "candidate_finish": 69
+      },
+      {
+        "board": 811352005,
+        "field": "mixed",
+        "turn": 52,
+        "own": 4,
+        "stock_family": "settlement",
+        "stock_projected_route": [
+          [
+            "BUILD_SETTLEMENT",
+            23
+          ]
+        ],
+        "alternative_family": "award_road",
+        "alternative_native_delivery": [
+          [
+            199,
+            [
+              "BUILD_ROAD",
+              3
+            ]
+          ]
+        ],
+        "forecast_advantage": 0.681945,
+        "gained": false,
+        "lost": true,
+        "stock_finish": 96,
+        "candidate_finish": 70
+      }
+    ]
+  },
+  "forks": {
+    "boards": 2,
+    "paired_histories": 6,
+    "different_boards_with_choice": 2,
+    "comparison_menus": 6,
+    "available_families": {
+      "road_settlement, settlement": 3,
+      "city, settlement": 3
+    },
+    "road_to_remembered_site_available": 0,
+    "switched_families": {
+      "settlement to road_settlement": {
+        "changed": 3,
+        "gained": 0,
+        "lost": 0
+      },
+      "settlement to city": {
+        "changed": 3,
+        "gained": 0,
+        "lost": 0
+      }
+    },
+    "focal_winner_reversals": []
+  }
+}
