@@ -1,0 +1,2164 @@
+{
+  "board_start": 497620000,
+  "boards": 512,
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 203847,
+  "field": {
+    "dynamic": {
+      "dynamic_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.720100131817162,
+      "latency": {
+        "dynamic": {
+          "ordinary": {
+            "calls": 8307,
+            "mean_ms_per_call": 84.2829432922836,
+            "median_game_p95_ms": 256.260979
+          },
+          "quote": {
+            "calls": 6067,
+            "mean_ms_per_call": 28.327000356683698,
+            "median_game_p95_ms": 86.7881875
+          }
+        },
+        "stock": {
+          "ordinary": {
+            "calls": 8392,
+            "mean_ms_per_call": 100.00287983770258,
+            "median_game_p95_ms": 345.4161045
+          },
+          "quote": {
+            "calls": 2660,
+            "mean_ms_per_call": 31.8139059962406,
+            "median_game_p95_ms": 95.5093545
+          }
+        }
+      },
+      "matched_gains": 14,
+      "matched_losses": 17,
+      "metrics": {
+        "BUILD_CITY": {
+          "difference_per_game": -0.03125,
+          "dynamic_per_game": 1.40625,
+          "dynamic_total": 180,
+          "paired_95": [
+            -0.2421875,
+            0.1875
+          ],
+          "stock_per_game": 1.4375,
+          "stock_total": 184
+        },
+        "BUILD_ROAD": {
+          "difference_per_game": 0.109375,
+          "dynamic_per_game": 6.6484375,
+          "dynamic_total": 851,
+          "paired_95": [
+            -0.28125,
+            0.5078125
+          ],
+          "stock_per_game": 6.5390625,
+          "stock_total": 837
+        },
+        "BUILD_SETTLEMENT": {
+          "difference_per_game": 0.03125,
+          "dynamic_per_game": 4.09375,
+          "dynamic_total": 524,
+          "paired_95": [
+            -0.125,
+            0.1875
+          ],
+          "stock_per_game": 4.0625,
+          "stock_total": 520
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "difference_per_game": 0.4453125,
+          "dynamic_per_game": 4.640625,
+          "dynamic_total": 594,
+          "paired_95": [
+            -0.015625,
+            0.9140625
+          ],
+          "stock_per_game": 4.1953125,
+          "stock_total": 537
+        },
+        "accepted_followups": {
+          "difference_per_game": 3.1796875,
+          "dynamic_per_game": 3.1796875,
+          "dynamic_total": 407,
+          "paired_95": [
+            2.875,
+            3.5
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bank_exchanges": {
+          "difference_per_game": -0.546875,
+          "dynamic_per_game": 3.2734375,
+          "dynamic_total": 419,
+          "paired_95": [
+            -1.046875,
+            -0.0546875
+          ],
+          "stock_per_game": 3.8203125,
+          "stock_total": 489
+        },
+        "broadcast": {
+          "difference_per_game": 2.21875,
+          "dynamic_per_game": 2.21875,
+          "dynamic_total": 284,
+          "paired_95": [
+            1.90625,
+            2.5390625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bundle_request": {
+          "difference_per_game": 3.59375,
+          "dynamic_per_game": 3.59375,
+          "dynamic_total": 460,
+          "paired_95": [
+            3.1796875,
+            4.03125
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "deals": {
+          "difference_per_game": 2.8671875,
+          "dynamic_per_game": 7.3984375,
+          "dynamic_total": 947,
+          "paired_95": [
+            2.328125,
+            3.4140625
+          ],
+          "stock_per_game": 4.53125,
+          "stock_total": 580
+        },
+        "deals_unlocking_purchase": {
+          "difference_per_game": 2.1953125,
+          "dynamic_per_game": 3.875,
+          "dynamic_total": 496,
+          "paired_95": [
+            1.859375,
+            2.5390625
+          ],
+          "stock_per_game": 1.6796875,
+          "stock_total": 215
+        },
+        "followups": {
+          "difference_per_game": 13.640625,
+          "dynamic_per_game": 13.640625,
+          "dynamic_total": 1746,
+          "paired_95": [
+            12.796875,
+            14.500195312499983
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "incoming_deals": {
+          "difference_per_game": -0.65625,
+          "dynamic_per_game": 7.46875,
+          "dynamic_total": 956,
+          "paired_95": [
+            -1.2109375,
+            -0.109375
+          ],
+          "stock_per_game": 8.125,
+          "stock_total": 1040
+        },
+        "incoming_replies": {
+          "difference_per_game": -3.0,
+          "dynamic_per_game": 37.0859375,
+          "dynamic_total": 4747,
+          "paired_95": [
+            -4.96875,
+            -1.0078125
+          ],
+          "stock_per_game": 40.0859375,
+          "stock_total": 5131
+        },
+        "incoming_willing": {
+          "difference_per_game": -0.5546875,
+          "dynamic_per_game": 8.5234375,
+          "dynamic_total": 1091,
+          "paired_95": [
+            -1.171875,
+            0.0546875
+          ],
+          "stock_per_game": 9.078125,
+          "stock_total": 1162
+        },
+        "invited": {
+          "difference_per_game": 25.7890625,
+          "dynamic_per_game": 38.140625,
+          "dynamic_total": 4882,
+          "paired_95": [
+            23.609375,
+            27.9921875
+          ],
+          "stock_per_game": 12.3515625,
+          "stock_total": 1581
+        },
+        "multi_deal_turns": {
+          "difference_per_game": 0.8125,
+          "dynamic_per_game": 0.8125,
+          "dynamic_total": 104,
+          "paired_95": [
+            0.65625,
+            0.96875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "multi_recipient": {
+          "difference_per_game": 10.9375,
+          "dynamic_per_game": 10.9375,
+          "dynamic_total": 1400,
+          "paired_95": [
+            10.0546875,
+            11.8359375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "offers": {
+          "difference_per_game": 12.6328125,
+          "dynamic_per_game": 24.984375,
+          "dynamic_total": 3198,
+          "paired_95": [
+            11.359375,
+            13.8984375
+          ],
+          "stock_per_game": 12.3515625,
+          "stock_total": 1581
+        },
+        "points": {
+          "difference_per_game": 0.0703125,
+          "dynamic_per_game": 7.328125,
+          "dynamic_total": 938,
+          "paired_95": [
+            -0.28125,
+            0.4140625
+          ],
+          "stock_per_game": 7.2578125,
+          "stock_total": 929
+        },
+        "purchases": {
+          "difference_per_game": 0.5546875,
+          "dynamic_per_game": 16.7890625,
+          "dynamic_total": 2149,
+          "paired_95": [
+            -0.09375,
+            1.203125
+          ],
+          "stock_per_game": 16.234375,
+          "stock_total": 2078
+        },
+        "purchases_after_deal": {
+          "difference_per_game": 1.3671875,
+          "dynamic_per_game": 3.1171875,
+          "dynamic_total": 399,
+          "paired_95": [
+            1.09375,
+            1.6484375
+          ],
+          "stock_per_game": 1.75,
+          "stock_total": 224
+        },
+        "replies": {
+          "difference_per_game": 24.0078125,
+          "dynamic_per_game": 36.359375,
+          "dynamic_total": 4654,
+          "paired_95": [
+            21.953125,
+            26.0703125
+          ],
+          "stock_per_game": 12.3515625,
+          "stock_total": 1581
+        },
+        "willing": {
+          "difference_per_game": 4.078125,
+          "dynamic_per_game": 8.609375,
+          "dynamic_total": 1102,
+          "paired_95": [
+            3.46875,
+            4.6953125
+          ],
+          "stock_per_game": 4.53125,
+          "stock_total": 580
+        },
+        "win": {
+          "difference_per_game": -0.0234375,
+          "dynamic_per_game": 0.2109375,
+          "dynamic_total": 27,
+          "paired_95": [
+            -0.109375,
+            0.0625
+          ],
+          "stock_per_game": 0.234375,
+          "stock_total": 30
+        }
+      },
+      "pairs": 128,
+      "stock_censored": 0,
+      "win_difference_range_if_censored": [
+        -0.0234375,
+        -0.0234375
+      ]
+    },
+    "mixed": {
+      "dynamic_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.2220528201560228,
+      "latency": {
+        "dynamic": {
+          "ordinary": {
+            "calls": 8202,
+            "mean_ms_per_call": 79.55560478797854,
+            "median_game_p95_ms": 244.5793125
+          },
+          "quote": {
+            "calls": 5965,
+            "mean_ms_per_call": 28.71074848583403,
+            "median_game_p95_ms": 94.38025
+          }
+        },
+        "stock": {
+          "ordinary": {
+            "calls": 8383,
+            "mean_ms_per_call": 86.01851601407611,
+            "median_game_p95_ms": 300.5023335
+          },
+          "quote": {
+            "calls": 2513,
+            "mean_ms_per_call": 28.9652005614803,
+            "median_game_p95_ms": 111.538396
+          }
+        }
+      },
+      "matched_gains": 26,
+      "matched_losses": 17,
+      "metrics": {
+        "BUILD_CITY": {
+          "difference_per_game": 0.046875,
+          "dynamic_per_game": 1.5546875,
+          "dynamic_total": 199,
+          "paired_95": [
+            -0.1484375,
+            0.2421875
+          ],
+          "stock_per_game": 1.5078125,
+          "stock_total": 193
+        },
+        "BUILD_ROAD": {
+          "difference_per_game": -0.1640625,
+          "dynamic_per_game": 6.0,
+          "dynamic_total": 768,
+          "paired_95": [
+            -0.5,
+            0.171875
+          ],
+          "stock_per_game": 6.1640625,
+          "stock_total": 789
+        },
+        "BUILD_SETTLEMENT": {
+          "difference_per_game": -0.015625,
+          "dynamic_per_game": 3.84375,
+          "dynamic_total": 492,
+          "paired_95": [
+            -0.1640625,
+            0.125
+          ],
+          "stock_per_game": 3.859375,
+          "stock_total": 494
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "difference_per_game": 0.40625,
+          "dynamic_per_game": 5.453125,
+          "dynamic_total": 698,
+          "paired_95": [
+            -0.0546875,
+            0.8671875
+          ],
+          "stock_per_game": 5.046875,
+          "stock_total": 646
+        },
+        "accepted_followups": {
+          "difference_per_game": 3.0078125,
+          "dynamic_per_game": 3.0078125,
+          "dynamic_total": 385,
+          "paired_95": [
+            2.7578125,
+            3.265625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bank_exchanges": {
+          "difference_per_game": -0.5625,
+          "dynamic_per_game": 3.0,
+          "dynamic_total": 384,
+          "paired_95": [
+            -1.0,
+            -0.1171875
+          ],
+          "stock_per_game": 3.5625,
+          "stock_total": 456
+        },
+        "broadcast": {
+          "difference_per_game": 2.6875,
+          "dynamic_per_game": 2.6875,
+          "dynamic_total": 344,
+          "paired_95": [
+            2.3515625,
+            3.0390625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bundle_request": {
+          "difference_per_game": 4.234375,
+          "dynamic_per_game": 4.234375,
+          "dynamic_total": 542,
+          "paired_95": [
+            3.71875,
+            4.7578125
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "deals": {
+          "difference_per_game": 2.3125,
+          "dynamic_per_game": 8.9296875,
+          "dynamic_total": 1143,
+          "paired_95": [
+            1.8203125,
+            2.8125
+          ],
+          "stock_per_game": 6.6171875,
+          "stock_total": 847
+        },
+        "deals_unlocking_purchase": {
+          "difference_per_game": 2.5234375,
+          "dynamic_per_game": 5.234375,
+          "dynamic_total": 670,
+          "paired_95": [
+            2.140625,
+            2.921875
+          ],
+          "stock_per_game": 2.7109375,
+          "stock_total": 347
+        },
+        "followups": {
+          "difference_per_game": 14.6171875,
+          "dynamic_per_game": 14.6171875,
+          "dynamic_total": 1871,
+          "paired_95": [
+            13.8125,
+            15.421875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "incoming_deals": {
+          "difference_per_game": -0.8203125,
+          "dynamic_per_game": 2.1640625,
+          "dynamic_total": 277,
+          "paired_95": [
+            -1.21875,
+            -0.4296875
+          ],
+          "stock_per_game": 2.984375,
+          "stock_total": 382
+        },
+        "incoming_replies": {
+          "difference_per_game": -1.6484375,
+          "dynamic_per_game": 8.7734375,
+          "dynamic_total": 1123,
+          "paired_95": [
+            -2.4140625,
+            -0.890625
+          ],
+          "stock_per_game": 10.421875,
+          "stock_total": 1334
+        },
+        "incoming_willing": {
+          "difference_per_game": -0.8203125,
+          "dynamic_per_game": 2.1640625,
+          "dynamic_total": 277,
+          "paired_95": [
+            -1.21875,
+            -0.4296875
+          ],
+          "stock_per_game": 2.984375,
+          "stock_total": 382
+        },
+        "invited": {
+          "difference_per_game": 28.8671875,
+          "dynamic_per_game": 41.84375,
+          "dynamic_total": 5356,
+          "paired_95": [
+            26.8671875,
+            30.890625
+          ],
+          "stock_per_game": 12.9765625,
+          "stock_total": 1661
+        },
+        "multi_deal_turns": {
+          "difference_per_game": 1.3203125,
+          "dynamic_per_game": 1.3203125,
+          "dynamic_total": 169,
+          "paired_95": [
+            1.15625,
+            1.4921875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "multi_recipient": {
+          "difference_per_game": 12.1875,
+          "dynamic_per_game": 12.1875,
+          "dynamic_total": 1560,
+          "paired_95": [
+            11.3046875,
+            13.1015625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "offers": {
+          "difference_per_game": 13.9921875,
+          "dynamic_per_game": 26.96875,
+          "dynamic_total": 3452,
+          "paired_95": [
+            12.84375,
+            15.1328125
+          ],
+          "stock_per_game": 12.9765625,
+          "stock_total": 1661
+        },
+        "points": {
+          "difference_per_game": 0.2890625,
+          "dynamic_per_game": 7.890625,
+          "dynamic_total": 1010,
+          "paired_95": [
+            -0.0546875,
+            0.640625
+          ],
+          "stock_per_game": 7.6015625,
+          "stock_total": 973
+        },
+        "purchases": {
+          "difference_per_game": 0.2734375,
+          "dynamic_per_game": 16.8515625,
+          "dynamic_total": 2157,
+          "paired_95": [
+            -0.2734375,
+            0.828125
+          ],
+          "stock_per_game": 16.578125,
+          "stock_total": 2122
+        },
+        "purchases_after_deal": {
+          "difference_per_game": 1.3515625,
+          "dynamic_per_game": 4.2890625,
+          "dynamic_total": 549,
+          "paired_95": [
+            1.0234375,
+            1.6875
+          ],
+          "stock_per_game": 2.9375,
+          "stock_total": 376
+        },
+        "replies": {
+          "difference_per_game": 26.6015625,
+          "dynamic_per_game": 39.578125,
+          "dynamic_total": 5066,
+          "paired_95": [
+            24.703125,
+            28.515625
+          ],
+          "stock_per_game": 12.9765625,
+          "stock_total": 1661
+        },
+        "willing": {
+          "difference_per_game": 2.96875,
+          "dynamic_per_game": 9.5859375,
+          "dynamic_total": 1227,
+          "paired_95": [
+            2.4609375,
+            3.4921875
+          ],
+          "stock_per_game": 6.6171875,
+          "stock_total": 847
+        },
+        "win": {
+          "difference_per_game": 0.0703125,
+          "dynamic_per_game": 0.3671875,
+          "dynamic_total": 47,
+          "paired_95": [
+            -0.0234375,
+            0.171875
+          ],
+          "stock_per_game": 0.296875,
+          "stock_total": 38
+        }
+      },
+      "pairs": 128,
+      "stock_censored": 0,
+      "win_difference_range_if_censored": [
+        0.0703125,
+        0.0703125
+      ]
+    },
+    "tournament": {
+      "dynamic_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.005401572654591291,
+      "latency": {
+        "dynamic": {
+          "ordinary": {
+            "calls": 7809,
+            "mean_ms_per_call": 73.58458248341657,
+            "median_game_p95_ms": 218.326792
+          },
+          "quote": {
+            "calls": 5525,
+            "mean_ms_per_call": 24.07760207076923,
+            "median_game_p95_ms": 84.942187
+          }
+        },
+        "stock": {
+          "ordinary": {
+            "calls": 7672,
+            "mean_ms_per_call": 89.90601359710637,
+            "median_game_p95_ms": 318.072625
+          },
+          "quote": {
+            "calls": 2328,
+            "mean_ms_per_call": 30.492439417525773,
+            "median_game_p95_ms": 113.2842085
+          }
+        }
+      },
+      "matched_gains": 31,
+      "matched_losses": 12,
+      "metrics": {
+        "BUILD_CITY": {
+          "difference_per_game": -0.0078125,
+          "dynamic_per_game": 1.71875,
+          "dynamic_total": 220,
+          "paired_95": [
+            -0.203125,
+            0.1875
+          ],
+          "stock_per_game": 1.7265625,
+          "stock_total": 221
+        },
+        "BUILD_ROAD": {
+          "difference_per_game": 0.203125,
+          "dynamic_per_game": 5.875,
+          "dynamic_total": 752,
+          "paired_95": [
+            -0.1328125,
+            0.546875
+          ],
+          "stock_per_game": 5.671875,
+          "stock_total": 726
+        },
+        "BUILD_SETTLEMENT": {
+          "difference_per_game": 0.2265625,
+          "dynamic_per_game": 3.78125,
+          "dynamic_total": 484,
+          "paired_95": [
+            0.09375,
+            0.3671875
+          ],
+          "stock_per_game": 3.5546875,
+          "stock_total": 455
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "difference_per_game": 0.828125,
+          "dynamic_per_game": 5.5234375,
+          "dynamic_total": 707,
+          "paired_95": [
+            0.375,
+            1.2890625
+          ],
+          "stock_per_game": 4.6953125,
+          "stock_total": 601
+        },
+        "accepted_followups": {
+          "difference_per_game": 4.078125,
+          "dynamic_per_game": 4.078125,
+          "dynamic_total": 522,
+          "paired_95": [
+            3.75,
+            4.40625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bank_exchanges": {
+          "difference_per_game": -0.9296875,
+          "dynamic_per_game": 2.2421875,
+          "dynamic_total": 287,
+          "paired_95": [
+            -1.3359375,
+            -0.5390625
+          ],
+          "stock_per_game": 3.171875,
+          "stock_total": 406
+        },
+        "broadcast": {
+          "difference_per_game": 2.1640625,
+          "dynamic_per_game": 2.1640625,
+          "dynamic_total": 277,
+          "paired_95": [
+            1.8515625,
+            2.4921875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bundle_request": {
+          "difference_per_game": 3.2421875,
+          "dynamic_per_game": 3.2421875,
+          "dynamic_total": 415,
+          "paired_95": [
+            2.84375,
+            3.65625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "deals": {
+          "difference_per_game": 3.703125,
+          "dynamic_per_game": 12.0,
+          "dynamic_total": 1536,
+          "paired_95": [
+            3.1015625,
+            4.296875
+          ],
+          "stock_per_game": 8.296875,
+          "stock_total": 1062
+        },
+        "deals_unlocking_purchase": {
+          "difference_per_game": 3.7109375,
+          "dynamic_per_game": 7.21875,
+          "dynamic_total": 924,
+          "paired_95": [
+            3.296875,
+            4.1328125
+          ],
+          "stock_per_game": 3.5078125,
+          "stock_total": 449
+        },
+        "followups": {
+          "difference_per_game": 9.0234375,
+          "dynamic_per_game": 9.0234375,
+          "dynamic_total": 1155,
+          "paired_95": [
+            8.3359375,
+            9.7265625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "incoming_deals": {
+          "difference_per_game": -0.2109375,
+          "dynamic_per_game": 1.59375,
+          "dynamic_total": 204,
+          "paired_95": [
+            -0.46875,
+            0.046875
+          ],
+          "stock_per_game": 1.8046875,
+          "stock_total": 231
+        },
+        "incoming_replies": {
+          "difference_per_game": -1.0234375,
+          "dynamic_per_game": 7.4609375,
+          "dynamic_total": 955,
+          "paired_95": [
+            -1.703125,
+            -0.375
+          ],
+          "stock_per_game": 8.484375,
+          "stock_total": 1086
+        },
+        "incoming_willing": {
+          "difference_per_game": -0.2109375,
+          "dynamic_per_game": 1.59375,
+          "dynamic_total": 204,
+          "paired_95": [
+            -0.46875,
+            0.046875
+          ],
+          "stock_per_game": 1.8046875,
+          "stock_total": 231
+        },
+        "invited": {
+          "difference_per_game": 19.125,
+          "dynamic_per_game": 30.8671875,
+          "dynamic_total": 3951,
+          "paired_95": [
+            17.46875,
+            20.78125
+          ],
+          "stock_per_game": 11.7421875,
+          "stock_total": 1503
+        },
+        "multi_deal_turns": {
+          "difference_per_game": 2.671875,
+          "dynamic_per_game": 2.671875,
+          "dynamic_total": 342,
+          "paired_95": [
+            2.4296875,
+            2.9140625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "multi_recipient": {
+          "difference_per_game": 8.890625,
+          "dynamic_per_game": 8.890625,
+          "dynamic_total": 1138,
+          "paired_95": [
+            8.25,
+            9.5390625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "offers": {
+          "difference_per_game": 8.0703125,
+          "dynamic_per_game": 19.8125,
+          "dynamic_total": 2536,
+          "paired_95": [
+            7.0466796875,
+            9.109375
+          ],
+          "stock_per_game": 11.7421875,
+          "stock_total": 1503
+        },
+        "points": {
+          "difference_per_game": 0.734375,
+          "dynamic_per_game": 8.59375,
+          "dynamic_total": 1100,
+          "paired_95": [
+            0.40625,
+            1.0546875
+          ],
+          "stock_per_game": 7.859375,
+          "stock_total": 1006
+        },
+        "purchases": {
+          "difference_per_game": 1.25,
+          "dynamic_per_game": 16.8984375,
+          "dynamic_total": 2163,
+          "paired_95": [
+            0.7265625,
+            1.7890625
+          ],
+          "stock_per_game": 15.6484375,
+          "stock_total": 2003
+        },
+        "purchases_after_deal": {
+          "difference_per_game": 2.1953125,
+          "dynamic_per_game": 5.6796875,
+          "dynamic_total": 727,
+          "paired_95": [
+            1.8359375,
+            2.5625
+          ],
+          "stock_per_game": 3.484375,
+          "stock_total": 446
+        },
+        "replies": {
+          "difference_per_game": 15.8984375,
+          "dynamic_per_game": 27.640625,
+          "dynamic_total": 3538,
+          "paired_95": [
+            14.3359375,
+            17.4609375
+          ],
+          "stock_per_game": 11.7421875,
+          "stock_total": 1503
+        },
+        "willing": {
+          "difference_per_game": 6.0625,
+          "dynamic_per_game": 14.359375,
+          "dynamic_total": 1838,
+          "paired_95": [
+            5.2890625,
+            6.8359375
+          ],
+          "stock_per_game": 8.296875,
+          "stock_total": 1062
+        },
+        "win": {
+          "difference_per_game": 0.1484375,
+          "dynamic_per_game": 0.53125,
+          "dynamic_total": 68,
+          "paired_95": [
+            0.0546875,
+            0.2421875
+          ],
+          "stock_per_game": 0.3828125,
+          "stock_total": 49
+        }
+      },
+      "pairs": 128,
+      "stock_censored": 0,
+      "win_difference_range_if_censored": [
+        0.1484375,
+        0.1484375
+      ]
+    },
+    "v9": {
+      "dynamic_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 1.0,
+      "latency": {
+        "dynamic": {
+          "ordinary": {
+            "calls": 8243,
+            "mean_ms_per_call": 80.15138747579765,
+            "median_game_p95_ms": 269.501833
+          },
+          "quote": {
+            "calls": 6054,
+            "mean_ms_per_call": 26.7868571374298,
+            "median_game_p95_ms": 83.324729
+          }
+        },
+        "stock": {
+          "ordinary": {
+            "calls": 8503,
+            "mean_ms_per_call": 100.69878409596613,
+            "median_game_p95_ms": 356.722708
+          },
+          "quote": {
+            "calls": 2702,
+            "mean_ms_per_call": 29.83495116099186,
+            "median_game_p95_ms": 120.061021
+          }
+        }
+      },
+      "matched_gains": 21,
+      "matched_losses": 20,
+      "metrics": {
+        "BUILD_CITY": {
+          "difference_per_game": 0.109375,
+          "dynamic_per_game": 1.6796875,
+          "dynamic_total": 215,
+          "paired_95": [
+            -0.09375,
+            0.3125
+          ],
+          "stock_per_game": 1.5703125,
+          "stock_total": 201
+        },
+        "BUILD_ROAD": {
+          "difference_per_game": -0.3828125,
+          "dynamic_per_game": 6.1484375,
+          "dynamic_total": 787,
+          "paired_95": [
+            -0.7734375,
+            0.0078125
+          ],
+          "stock_per_game": 6.53125,
+          "stock_total": 836
+        },
+        "BUILD_SETTLEMENT": {
+          "difference_per_game": -0.1015625,
+          "dynamic_per_game": 3.9296875,
+          "dynamic_total": 503,
+          "paired_95": [
+            -0.28125,
+            0.078125
+          ],
+          "stock_per_game": 4.03125,
+          "stock_total": 516
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "difference_per_game": 0.34375,
+          "dynamic_per_game": 4.8125,
+          "dynamic_total": 616,
+          "paired_95": [
+            -0.109375,
+            0.8046875
+          ],
+          "stock_per_game": 4.46875,
+          "stock_total": 572
+        },
+        "accepted_followups": {
+          "difference_per_game": 3.2421875,
+          "dynamic_per_game": 3.2421875,
+          "dynamic_total": 415,
+          "paired_95": [
+            2.9609375,
+            3.5234375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bank_exchanges": {
+          "difference_per_game": -0.2734375,
+          "dynamic_per_game": 3.484375,
+          "dynamic_total": 446,
+          "paired_95": [
+            -0.828125,
+            0.3046875
+          ],
+          "stock_per_game": 3.7578125,
+          "stock_total": 481
+        },
+        "broadcast": {
+          "difference_per_game": 2.875,
+          "dynamic_per_game": 2.875,
+          "dynamic_total": 368,
+          "paired_95": [
+            2.46875,
+            3.2890625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bundle_request": {
+          "difference_per_game": 4.875,
+          "dynamic_per_game": 4.875,
+          "dynamic_total": 624,
+          "paired_95": [
+            4.34375,
+            5.4296875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "deals": {
+          "difference_per_game": 2.9765625,
+          "dynamic_per_game": 7.75,
+          "dynamic_total": 992,
+          "paired_95": [
+            2.4609375,
+            3.4921875
+          ],
+          "stock_per_game": 4.7734375,
+          "stock_total": 611
+        },
+        "deals_unlocking_purchase": {
+          "difference_per_game": 2.453125,
+          "dynamic_per_game": 4.421875,
+          "dynamic_total": 566,
+          "paired_95": [
+            2.125,
+            2.796875
+          ],
+          "stock_per_game": 1.96875,
+          "stock_total": 252
+        },
+        "followups": {
+          "difference_per_game": 14.40625,
+          "dynamic_per_game": 14.40625,
+          "dynamic_total": 1844,
+          "paired_95": [
+            13.5859375,
+            15.2421875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "incoming_deals": {
+          "difference_per_game": -0.4296875,
+          "dynamic_per_game": 4.21875,
+          "dynamic_total": 540,
+          "paired_95": [
+            -0.8671875,
+            0.0
+          ],
+          "stock_per_game": 4.6484375,
+          "stock_total": 595
+        },
+        "incoming_replies": {
+          "difference_per_game": -1.9609375,
+          "dynamic_per_game": 10.8359375,
+          "dynamic_total": 1387,
+          "paired_95": [
+            -3.03125,
+            -0.890625
+          ],
+          "stock_per_game": 12.796875,
+          "stock_total": 1638
+        },
+        "incoming_willing": {
+          "difference_per_game": -0.4296875,
+          "dynamic_per_game": 4.21875,
+          "dynamic_total": 540,
+          "paired_95": [
+            -0.8671875,
+            0.0
+          ],
+          "stock_per_game": 4.6484375,
+          "stock_total": 595
+        },
+        "invited": {
+          "difference_per_game": 28.59375,
+          "dynamic_per_game": 41.8359375,
+          "dynamic_total": 5355,
+          "paired_95": [
+            26.3984375,
+            30.8203125
+          ],
+          "stock_per_game": 13.2421875,
+          "stock_total": 1695
+        },
+        "multi_deal_turns": {
+          "difference_per_game": 1.0078125,
+          "dynamic_per_game": 1.0078125,
+          "dynamic_total": 129,
+          "paired_95": [
+            0.84375,
+            1.1796875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "multi_recipient": {
+          "difference_per_game": 12.4375,
+          "dynamic_per_game": 12.4375,
+          "dynamic_total": 1592,
+          "paired_95": [
+            11.546875,
+            13.3359375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "offers": {
+          "difference_per_game": 13.28125,
+          "dynamic_per_game": 26.5234375,
+          "dynamic_total": 3395,
+          "paired_95": [
+            12.0390625,
+            14.53125
+          ],
+          "stock_per_game": 13.2421875,
+          "stock_total": 1695
+        },
+        "points": {
+          "difference_per_game": 0.140625,
+          "dynamic_per_game": 7.875,
+          "dynamic_total": 1008,
+          "paired_95": [
+            -0.2578125,
+            0.5546875
+          ],
+          "stock_per_game": 7.734375,
+          "stock_total": 990
+        },
+        "purchases": {
+          "difference_per_game": -0.03125,
+          "dynamic_per_game": 16.5703125,
+          "dynamic_total": 2121,
+          "paired_95": [
+            -0.7109375,
+            0.6484375
+          ],
+          "stock_per_game": 16.6015625,
+          "stock_total": 2125
+        },
+        "purchases_after_deal": {
+          "difference_per_game": 1.671875,
+          "dynamic_per_game": 3.6953125,
+          "dynamic_total": 473,
+          "paired_95": [
+            1.34375,
+            2.0
+          ],
+          "stock_per_game": 2.0234375,
+          "stock_total": 259
+        },
+        "replies": {
+          "difference_per_game": 26.28125,
+          "dynamic_per_game": 39.5234375,
+          "dynamic_total": 5059,
+          "paired_95": [
+            24.171875,
+            28.4375
+          ],
+          "stock_per_game": 13.2421875,
+          "stock_total": 1695
+        },
+        "willing": {
+          "difference_per_game": 4.0546875,
+          "dynamic_per_game": 8.828125,
+          "dynamic_total": 1130,
+          "paired_95": [
+            3.4453125,
+            4.6640625
+          ],
+          "stock_per_game": 4.7734375,
+          "stock_total": 611
+        },
+        "win": {
+          "difference_per_game": 0.0078125,
+          "dynamic_per_game": 0.34375,
+          "dynamic_total": 44,
+          "paired_95": [
+            -0.0859375,
+            0.1015625
+          ],
+          "stock_per_game": 0.3359375,
+          "stock_total": 43
+        }
+      },
+      "pairs": 128,
+      "stock_censored": 0,
+      "win_difference_range_if_censored": [
+        0.0078125,
+        0.0078125
+      ]
+    }
+  },
+  "format": "dynamic-market-arena-1",
+  "games": 1024,
+  "matching_dice_on_common_turns": 30348,
+  "matching_initial_boards_and_decks": 512,
+  "overall": {
+    "dynamic_censored": 0,
+    "exact_two_sided_p_on_resolved_pairs": 0.04636935439219191,
+    "latency": {
+      "dynamic": {
+        "ordinary": {
+          "calls": 32561,
+          "mean_ms_per_call": 79.48046349854121,
+          "median_game_p95_ms": 246.0089995
+        },
+        "quote": {
+          "calls": 23611,
+          "mean_ms_per_call": 27.034683428613782,
+          "median_game_p95_ms": 87.509979
+        }
+      },
+      "stock": {
+        "ordinary": {
+          "calls": 32950,
+          "mean_ms_per_call": 94.2736899796358,
+          "median_game_p95_ms": 333.017104
+        },
+        "quote": {
+          "calls": 10203,
+          "mean_ms_per_call": 30.286678032147407,
+          "median_game_p95_ms": 108.1411875
+        }
+      }
+    },
+    "matched_gains": 92,
+    "matched_losses": 66,
+    "metrics": {
+      "BUILD_CITY": {
+        "difference_per_game": 0.029296875,
+        "dynamic_per_game": 1.58984375,
+        "dynamic_total": 814,
+        "paired_95": [
+          -0.072265625,
+          0.130859375
+        ],
+        "stock_per_game": 1.560546875,
+        "stock_total": 799
+      },
+      "BUILD_ROAD": {
+        "difference_per_game": -0.05859375,
+        "dynamic_per_game": 6.16796875,
+        "dynamic_total": 3158,
+        "paired_95": [
+          -0.244140625,
+          0.125
+        ],
+        "stock_per_game": 6.2265625,
+        "stock_total": 3188
+      },
+      "BUILD_SETTLEMENT": {
+        "difference_per_game": 0.03515625,
+        "dynamic_per_game": 3.912109375,
+        "dynamic_total": 2003,
+        "paired_95": [
+          -0.041015625,
+          0.11328125
+        ],
+        "stock_per_game": 3.876953125,
+        "stock_total": 1985
+      },
+      "BUY_DEVELOPMENT_CARD": {
+        "difference_per_game": 0.505859375,
+        "dynamic_per_game": 5.107421875,
+        "dynamic_total": 2615,
+        "paired_95": [
+          0.275390625,
+          0.73828125
+        ],
+        "stock_per_game": 4.6015625,
+        "stock_total": 2356
+      },
+      "accepted_followups": {
+        "difference_per_game": 3.376953125,
+        "dynamic_per_game": 3.376953125,
+        "dynamic_total": 1729,
+        "paired_95": [
+          3.23046875,
+          3.525390625
+        ],
+        "stock_per_game": 0.0,
+        "stock_total": 0
+      },
+      "bank_exchanges": {
+        "difference_per_game": -0.578125,
+        "dynamic_per_game": 3.0,
+        "dynamic_total": 1536,
+        "paired_95": [
+          -0.81640625,
+          -0.341796875
+        ],
+        "stock_per_game": 3.578125,
+        "stock_total": 1832
+      },
+      "broadcast": {
+        "difference_per_game": 2.486328125,
+        "dynamic_per_game": 2.486328125,
+        "dynamic_total": 1273,
+        "paired_95": [
+          2.314453125,
+          2.662109375
+        ],
+        "stock_per_game": 0.0,
+        "stock_total": 0
+      },
+      "bundle_request": {
+        "difference_per_game": 3.986328125,
+        "dynamic_per_game": 3.986328125,
+        "dynamic_total": 2041,
+        "paired_95": [
+          3.747998046875,
+          4.2265625
+        ],
+        "stock_per_game": 0.0,
+        "stock_total": 0
+      },
+      "deals": {
+        "difference_per_game": 2.96484375,
+        "dynamic_per_game": 9.01953125,
+        "dynamic_total": 4618,
+        "paired_95": [
+          2.6953125,
+          3.232421875
+        ],
+        "stock_per_game": 6.0546875,
+        "stock_total": 3100
+      },
+      "deals_unlocking_purchase": {
+        "difference_per_game": 2.720703125,
+        "dynamic_per_game": 5.1875,
+        "dynamic_total": 2656,
+        "paired_95": [
+          2.537109375,
+          2.91015625
+        ],
+        "stock_per_game": 2.466796875,
+        "stock_total": 1263
+      },
+      "followups": {
+        "difference_per_game": 12.921875,
+        "dynamic_per_game": 12.921875,
+        "dynamic_total": 6616,
+        "paired_95": [
+          12.527294921875,
+          13.328125
+        ],
+        "stock_per_game": 0.0,
+        "stock_total": 0
+      },
+      "incoming_deals": {
+        "difference_per_game": -0.529296875,
+        "dynamic_per_game": 3.861328125,
+        "dynamic_total": 1977,
+        "paired_95": [
+          -0.744140625,
+          -0.3203125
+        ],
+        "stock_per_game": 4.390625,
+        "stock_total": 2248
+      },
+      "incoming_replies": {
+        "difference_per_game": -1.908203125,
+        "dynamic_per_game": 16.0390625,
+        "dynamic_total": 8212,
+        "paired_95": [
+          -2.53515625,
+          -1.2890625
+        ],
+        "stock_per_game": 17.947265625,
+        "stock_total": 9189
+      },
+      "incoming_willing": {
+        "difference_per_game": -0.50390625,
+        "dynamic_per_game": 4.125,
+        "dynamic_total": 2112,
+        "paired_95": [
+          -0.726611328125,
+          -0.28515625
+        ],
+        "stock_per_game": 4.62890625,
+        "stock_total": 2370
+      },
+      "invited": {
+        "difference_per_game": 25.59375,
+        "dynamic_per_game": 38.171875,
+        "dynamic_total": 19544,
+        "paired_95": [
+          24.591748046875,
+          26.634814453124996
+        ],
+        "stock_per_game": 12.578125,
+        "stock_total": 6440
+      },
+      "multi_deal_turns": {
+        "difference_per_game": 1.453125,
+        "dynamic_per_game": 1.453125,
+        "dynamic_total": 744,
+        "paired_95": [
+          1.361328125,
+          1.546875
+        ],
+        "stock_per_game": 0.0,
+        "stock_total": 0
+      },
+      "multi_recipient": {
+        "difference_per_game": 11.11328125,
+        "dynamic_per_game": 11.11328125,
+        "dynamic_total": 5690,
+        "paired_95": [
+          10.6953125,
+          11.537109375
+        ],
+        "stock_per_game": 0.0,
+        "stock_total": 0
+      },
+      "offers": {
+        "difference_per_game": 11.994140625,
+        "dynamic_per_game": 24.572265625,
+        "dynamic_total": 12581,
+        "paired_95": [
+          11.41015625,
+          12.593798828124996
+        ],
+        "stock_per_game": 12.578125,
+        "stock_total": 6440
+      },
+      "points": {
+        "difference_per_game": 0.30859375,
+        "dynamic_per_game": 7.921875,
+        "dynamic_total": 4056,
+        "paired_95": [
+          0.13276367187500004,
+          0.48828125
+        ],
+        "stock_per_game": 7.61328125,
+        "stock_total": 3898
+      },
+      "purchases": {
+        "difference_per_game": 0.51171875,
+        "dynamic_per_game": 16.77734375,
+        "dynamic_total": 8590,
+        "paired_95": [
+          0.20698242187500004,
+          0.814453125
+        ],
+        "stock_per_game": 16.265625,
+        "stock_total": 8328
+      },
+      "purchases_after_deal": {
+        "difference_per_game": 1.646484375,
+        "dynamic_per_game": 4.1953125,
+        "dynamic_total": 2148,
+        "paired_95": [
+          1.482421875,
+          1.80859375
+        ],
+        "stock_per_game": 2.548828125,
+        "stock_total": 1305
+      },
+      "replies": {
+        "difference_per_game": 23.197265625,
+        "dynamic_per_game": 35.775390625,
+        "dynamic_total": 18317,
+        "paired_95": [
+          22.240185546875,
+          24.189453125
+        ],
+        "stock_per_game": 12.578125,
+        "stock_total": 6440
+      },
+      "willing": {
+        "difference_per_game": 4.291015625,
+        "dynamic_per_game": 10.345703125,
+        "dynamic_total": 5297,
+        "paired_95": [
+          3.970703125,
+          4.611328125
+        ],
+        "stock_per_game": 6.0546875,
+        "stock_total": 3100
+      },
+      "win": {
+        "difference_per_game": 0.05078125,
+        "dynamic_per_game": 0.36328125,
+        "dynamic_total": 186,
+        "paired_95": [
+          0.00390625,
+          0.09765625
+        ],
+        "stock_per_game": 0.3125,
+        "stock_total": 160
+      }
+    },
+    "pairs": 512,
+    "stock_censored": 0,
+    "win_difference_range_if_censored": [
+      0.05078125,
+      0.05078125
+    ]
+  },
+  "profile": {
+    "first_accept": {
+      "dynamic_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.32613417119198296,
+      "latency": {
+        "dynamic": {
+          "ordinary": {
+            "calls": 16181,
+            "mean_ms_per_call": 79.95668854335332,
+            "median_game_p95_ms": 257.9177085
+          },
+          "quote": {
+            "calls": 11788,
+            "mean_ms_per_call": 27.620429988123515,
+            "median_game_p95_ms": 89.775146
+          }
+        },
+        "stock": {
+          "ordinary": {
+            "calls": 16646,
+            "mean_ms_per_call": 100.95935317001081,
+            "median_game_p95_ms": 334.1056665
+          },
+          "quote": {
+            "calls": 5156,
+            "mean_ms_per_call": 33.93831202114042,
+            "median_game_p95_ms": 118.9936875
+          }
+        }
+      },
+      "matched_gains": 47,
+      "matched_losses": 37,
+      "metrics": {
+        "BUILD_CITY": {
+          "difference_per_game": -0.0234375,
+          "dynamic_per_game": 1.60546875,
+          "dynamic_total": 411,
+          "paired_95": [
+            -0.16015625,
+            0.109375
+          ],
+          "stock_per_game": 1.62890625,
+          "stock_total": 417
+        },
+        "BUILD_ROAD": {
+          "difference_per_game": -0.34375,
+          "dynamic_per_game": 6.14453125,
+          "dynamic_total": 1573,
+          "paired_95": [
+            -0.59375,
+            -0.09765625
+          ],
+          "stock_per_game": 6.48828125,
+          "stock_total": 1661
+        },
+        "BUILD_SETTLEMENT": {
+          "difference_per_game": -0.05078125,
+          "dynamic_per_game": 3.9375,
+          "dynamic_total": 1008,
+          "paired_95": [
+            -0.15625,
+            0.0546875
+          ],
+          "stock_per_game": 3.98828125,
+          "stock_total": 1021
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "difference_per_game": 0.4921875,
+          "dynamic_per_game": 5.19140625,
+          "dynamic_total": 1329,
+          "paired_95": [
+            0.16015625,
+            0.82421875
+          ],
+          "stock_per_game": 4.69921875,
+          "stock_total": 1203
+        },
+        "accepted_followups": {
+          "difference_per_game": 3.34375,
+          "dynamic_per_game": 3.34375,
+          "dynamic_total": 856,
+          "paired_95": [
+            3.1328125,
+            3.55859375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bank_exchanges": {
+          "difference_per_game": -0.796875,
+          "dynamic_per_game": 3.07421875,
+          "dynamic_total": 787,
+          "paired_95": [
+            -1.1171875,
+            -0.47265625
+          ],
+          "stock_per_game": 3.87109375,
+          "stock_total": 991
+        },
+        "broadcast": {
+          "difference_per_game": 2.4375,
+          "dynamic_per_game": 2.4375,
+          "dynamic_total": 624,
+          "paired_95": [
+            2.203125,
+            2.6875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bundle_request": {
+          "difference_per_game": 3.9296875,
+          "dynamic_per_game": 3.9296875,
+          "dynamic_total": 1006,
+          "paired_95": [
+            3.58984375,
+            4.27734375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "deals": {
+          "difference_per_game": 2.90625,
+          "dynamic_per_game": 8.9921875,
+          "dynamic_total": 2302,
+          "paired_95": [
+            2.5234375,
+            3.296875
+          ],
+          "stock_per_game": 6.0859375,
+          "stock_total": 1558
+        },
+        "deals_unlocking_purchase": {
+          "difference_per_game": 2.7578125,
+          "dynamic_per_game": 5.1640625,
+          "dynamic_total": 1322,
+          "paired_95": [
+            2.49609375,
+            3.02734375
+          ],
+          "stock_per_game": 2.40625,
+          "stock_total": 616
+        },
+        "followups": {
+          "difference_per_game": 12.68359375,
+          "dynamic_per_game": 12.68359375,
+          "dynamic_total": 3247,
+          "paired_95": [
+            12.15234375,
+            13.234375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "incoming_deals": {
+          "difference_per_game": -0.56640625,
+          "dynamic_per_game": 3.76171875,
+          "dynamic_total": 963,
+          "paired_95": [
+            -0.87109375,
+            -0.26171875
+          ],
+          "stock_per_game": 4.328125,
+          "stock_total": 1108
+        },
+        "incoming_replies": {
+          "difference_per_game": -2.08984375,
+          "dynamic_per_game": 15.1328125,
+          "dynamic_total": 3874,
+          "paired_95": [
+            -2.8828125,
+            -1.29296875
+          ],
+          "stock_per_game": 17.22265625,
+          "stock_total": 4409
+        },
+        "incoming_willing": {
+          "difference_per_game": -0.56640625,
+          "dynamic_per_game": 3.76171875,
+          "dynamic_total": 963,
+          "paired_95": [
+            -0.87109375,
+            -0.26171875
+          ],
+          "stock_per_game": 4.328125,
+          "stock_total": 1108
+        },
+        "invited": {
+          "difference_per_game": 24.953125,
+          "dynamic_per_game": 37.6015625,
+          "dynamic_total": 9626,
+          "paired_95": [
+            23.5703125,
+            26.359375
+          ],
+          "stock_per_game": 12.6484375,
+          "stock_total": 3238
+        },
+        "multi_deal_turns": {
+          "difference_per_game": 1.45703125,
+          "dynamic_per_game": 1.45703125,
+          "dynamic_total": 373,
+          "paired_95": [
+            1.32421875,
+            1.59375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "multi_recipient": {
+          "difference_per_game": 10.921875,
+          "dynamic_per_game": 10.921875,
+          "dynamic_total": 2796,
+          "paired_95": [
+            10.3515625,
+            11.5078125
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "offers": {
+          "difference_per_game": 11.59375,
+          "dynamic_per_game": 24.2421875,
+          "dynamic_total": 6206,
+          "paired_95": [
+            10.78515625,
+            12.41015625
+          ],
+          "stock_per_game": 12.6484375,
+          "stock_total": 3238
+        },
+        "points": {
+          "difference_per_game": 0.11328125,
+          "dynamic_per_game": 7.95703125,
+          "dynamic_total": 2037,
+          "paired_95": [
+            -0.12890625,
+            0.36328125
+          ],
+          "stock_per_game": 7.84375,
+          "stock_total": 2008
+        },
+        "purchases": {
+          "difference_per_game": 0.07421875,
+          "dynamic_per_game": 16.87890625,
+          "dynamic_total": 4321,
+          "paired_95": [
+            -0.3359375,
+            0.4765625
+          ],
+          "stock_per_game": 16.8046875,
+          "stock_total": 4302
+        },
+        "purchases_after_deal": {
+          "difference_per_game": 1.60546875,
+          "dynamic_per_game": 4.15234375,
+          "dynamic_total": 1063,
+          "paired_95": [
+            1.37109375,
+            1.84375
+          ],
+          "stock_per_game": 2.546875,
+          "stock_total": 652
+        },
+        "replies": {
+          "difference_per_game": 20.16015625,
+          "dynamic_per_game": 32.80859375,
+          "dynamic_total": 8399,
+          "paired_95": [
+            18.921875,
+            21.421875
+          ],
+          "stock_per_game": 12.6484375,
+          "stock_total": 3238
+        },
+        "willing": {
+          "difference_per_game": 2.90625,
+          "dynamic_per_game": 8.9921875,
+          "dynamic_total": 2302,
+          "paired_95": [
+            2.5234375,
+            3.296875
+          ],
+          "stock_per_game": 6.0859375,
+          "stock_total": 1558
+        },
+        "win": {
+          "difference_per_game": 0.0390625,
+          "dynamic_per_game": 0.37890625,
+          "dynamic_total": 97,
+          "paired_95": [
+            -0.03125,
+            0.10546875
+          ],
+          "stock_per_game": 0.33984375,
+          "stock_total": 87
+        }
+      },
+      "pairs": 256,
+      "stock_censored": 0,
+      "win_difference_range_if_censored": [
+        0.0390625,
+        0.0390625
+      ]
+    },
+    "proposer_selects": {
+      "dynamic_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.08050685743008212,
+      "latency": {
+        "dynamic": {
+          "ordinary": {
+            "calls": 16380,
+            "mean_ms_per_call": 79.01002409377288,
+            "median_game_p95_ms": 239.024646
+          },
+          "quote": {
+            "calls": 11823,
+            "mean_ms_per_call": 26.450670873128647,
+            "median_game_p95_ms": 83.643333
+          }
+        },
+        "stock": {
+          "ordinary": {
+            "calls": 16304,
+            "mean_ms_per_call": 87.44778532636163,
+            "median_game_p95_ms": 322.0217915
+          },
+          "quote": {
+            "calls": 5047,
+            "mean_ms_per_call": 26.556179746582128,
+            "median_game_p95_ms": 98.09975
+          }
+        }
+      },
+      "matched_gains": 45,
+      "matched_losses": 29,
+      "metrics": {
+        "BUILD_CITY": {
+          "difference_per_game": 0.08203125,
+          "dynamic_per_game": 1.57421875,
+          "dynamic_total": 403,
+          "paired_95": [
+            -0.0703125,
+            0.23046875
+          ],
+          "stock_per_game": 1.4921875,
+          "stock_total": 382
+        },
+        "BUILD_ROAD": {
+          "difference_per_game": 0.2265625,
+          "dynamic_per_game": 6.19140625,
+          "dynamic_total": 1585,
+          "paired_95": [
+            -0.04296875,
+            0.5
+          ],
+          "stock_per_game": 5.96484375,
+          "stock_total": 1527
+        },
+        "BUILD_SETTLEMENT": {
+          "difference_per_game": 0.12109375,
+          "dynamic_per_game": 3.88671875,
+          "dynamic_total": 995,
+          "paired_95": [
+            0.01171875,
+            0.234375
+          ],
+          "stock_per_game": 3.765625,
+          "stock_total": 964
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "difference_per_game": 0.51953125,
+          "dynamic_per_game": 5.0234375,
+          "dynamic_total": 1286,
+          "paired_95": [
+            0.203125,
+            0.84375
+          ],
+          "stock_per_game": 4.50390625,
+          "stock_total": 1153
+        },
+        "accepted_followups": {
+          "difference_per_game": 3.41015625,
+          "dynamic_per_game": 3.41015625,
+          "dynamic_total": 873,
+          "paired_95": [
+            3.20703125,
+            3.61328125
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bank_exchanges": {
+          "difference_per_game": -0.359375,
+          "dynamic_per_game": 2.92578125,
+          "dynamic_total": 749,
+          "paired_95": [
+            -0.7109375,
+            -0.015625
+          ],
+          "stock_per_game": 3.28515625,
+          "stock_total": 841
+        },
+        "broadcast": {
+          "difference_per_game": 2.53515625,
+          "dynamic_per_game": 2.53515625,
+          "dynamic_total": 649,
+          "paired_95": [
+            2.28515625,
+            2.7890625
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "bundle_request": {
+          "difference_per_game": 4.04296875,
+          "dynamic_per_game": 4.04296875,
+          "dynamic_total": 1035,
+          "paired_95": [
+            3.71875,
+            4.375
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "deals": {
+          "difference_per_game": 3.0234375,
+          "dynamic_per_game": 9.046875,
+          "dynamic_total": 2316,
+          "paired_95": [
+            2.640625,
+            3.390625
+          ],
+          "stock_per_game": 6.0234375,
+          "stock_total": 1542
+        },
+        "deals_unlocking_purchase": {
+          "difference_per_game": 2.68359375,
+          "dynamic_per_game": 5.2109375,
+          "dynamic_total": 1334,
+          "paired_95": [
+            2.42578125,
+            2.9375
+          ],
+          "stock_per_game": 2.52734375,
+          "stock_total": 647
+        },
+        "followups": {
+          "difference_per_game": 13.16015625,
+          "dynamic_per_game": 13.16015625,
+          "dynamic_total": 3369,
+          "paired_95": [
+            12.57021484375,
+            13.76171875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "incoming_deals": {
+          "difference_per_game": -0.4921875,
+          "dynamic_per_game": 3.9609375,
+          "dynamic_total": 1014,
+          "paired_95": [
+            -0.7890625,
+            -0.203125
+          ],
+          "stock_per_game": 4.453125,
+          "stock_total": 1140
+        },
+        "incoming_replies": {
+          "difference_per_game": -1.7265625,
+          "dynamic_per_game": 16.9453125,
+          "dynamic_total": 4338,
+          "paired_95": [
+            -2.671875,
+            -0.78125
+          ],
+          "stock_per_game": 18.671875,
+          "stock_total": 4780
+        },
+        "incoming_willing": {
+          "difference_per_game": -0.44140625,
+          "dynamic_per_game": 4.48828125,
+          "dynamic_total": 1149,
+          "paired_95": [
+            -0.765625,
+            -0.12109375
+          ],
+          "stock_per_game": 4.9296875,
+          "stock_total": 1262
+        },
+        "invited": {
+          "difference_per_game": 26.234375,
+          "dynamic_per_game": 38.7421875,
+          "dynamic_total": 9918,
+          "paired_95": [
+            24.7578125,
+            27.703125
+          ],
+          "stock_per_game": 12.5078125,
+          "stock_total": 3202
+        },
+        "multi_deal_turns": {
+          "difference_per_game": 1.44921875,
+          "dynamic_per_game": 1.44921875,
+          "dynamic_total": 371,
+          "paired_95": [
+            1.3203125,
+            1.5743164062499915
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "multi_recipient": {
+          "difference_per_game": 11.3046875,
+          "dynamic_per_game": 11.3046875,
+          "dynamic_total": 2894,
+          "paired_95": [
+            10.69921875,
+            11.91796875
+          ],
+          "stock_per_game": 0.0,
+          "stock_total": 0
+        },
+        "offers": {
+          "difference_per_game": 12.39453125,
+          "dynamic_per_game": 24.90234375,
+          "dynamic_total": 6375,
+          "paired_95": [
+            11.53125,
+            13.2578125
+          ],
+          "stock_per_game": 12.5078125,
+          "stock_total": 3202
+        },
+        "points": {
+          "difference_per_game": 0.50390625,
+          "dynamic_per_game": 7.88671875,
+          "dynamic_total": 2019,
+          "paired_95": [
+            0.24609375,
+            0.76171875
+          ],
+          "stock_per_game": 7.3828125,
+          "stock_total": 1890
+        },
+        "purchases": {
+          "difference_per_game": 0.94921875,
+          "dynamic_per_game": 16.67578125,
+          "dynamic_total": 4269,
+          "paired_95": [
+            0.5,
+            1.40234375
+          ],
+          "stock_per_game": 15.7265625,
+          "stock_total": 4026
+        },
+        "purchases_after_deal": {
+          "difference_per_game": 1.6875,
+          "dynamic_per_game": 4.23828125,
+          "dynamic_total": 1085,
+          "paired_95": [
+            1.45703125,
+            1.91015625
+          ],
+          "stock_per_game": 2.55078125,
+          "stock_total": 653
+        },
+        "replies": {
+          "difference_per_game": 26.234375,
+          "dynamic_per_game": 38.7421875,
+          "dynamic_total": 9918,
+          "paired_95": [
+            24.7578125,
+            27.703125
+          ],
+          "stock_per_game": 12.5078125,
+          "stock_total": 3202
+        },
+        "willing": {
+          "difference_per_game": 5.67578125,
+          "dynamic_per_game": 11.69921875,
+          "dynamic_total": 2995,
+          "paired_95": [
+            5.1640625,
+            6.1796875
+          ],
+          "stock_per_game": 6.0234375,
+          "stock_total": 1542
+        },
+        "win": {
+          "difference_per_game": 0.0625,
+          "dynamic_per_game": 0.34765625,
+          "dynamic_total": 89,
+          "paired_95": [
+            0.0,
+            0.125
+          ],
+          "stock_per_game": 0.28515625,
+          "stock_total": 73
+        }
+      },
+      "pairs": 256,
+      "stock_censored": 0,
+      "win_difference_range_if_censored": [
+        0.0625,
+        0.0625
+      ]
+    }
+  },
+  "score_script_sha256": "4e955b3bec496e063b36ed91c8c6f70f927f8665488f5ace0161a04db70e5ad4",
+  "source": {
+    "arena.py": "dc114a0cb7968a77987f3f2bb3c587df78fd70452a6fd91720804a841b03d966",
+    "dynamic_market.py": "4148b057366b8a1431093f4bd0de2d89ac4f2fd5fb01aa1199eb7d60ecbc2415",
+    "dynamic_trade_policy.py": "35d1bcfdbbcb02847cf38687a86290098fa20906399b66f110738d1cbd7861fa",
+    "e2e_game.py": "2f4668bbadc88c42cf68bbcf36f201cf98a581285843c0395ed4c6298f83c373",
+    "e2e_v9.py": "e229497f5aa21de1ed309537369094f1c751dc7120178bc29feb594ee8706fab",
+    "engine": {
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "distribution": "catanatron",
+      "number_placement": "official_spiral",
+      "seed_offset": 1,
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "version": "3.3.0"
+    },
+    "release": {
+      "files": 149,
+      "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+      "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21"
+    }
+  }
+}

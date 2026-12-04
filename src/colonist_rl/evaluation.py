@@ -213,11 +213,11 @@ def _evaluate_matches(
         or on_candidate_step is not None
     ):
         raise ValueError("native focal selection is evaluation-only without a policy/step callback")
-    if candidate not in ("heuristic", "random", "graph", "greedy_no_trade", "planner") or (
+    if candidate not in ("heuristic", "random", "graph", "greedy_no_trade", "planner", "v9") or (
         candidate == "graph" and policy is None
     ):
         raise ValueError(
-            "candidate must be heuristic, random, greedy_no_trade, planner, "
+            "candidate must be heuristic, random, greedy_no_trade, planner, v9, "
             "or a supplied graph policy"
         )
     planner_candidate = candidate == "planner"
@@ -231,15 +231,16 @@ def _evaluate_matches(
         raise ValueError("fourth_seat_road_grant must be boolean and requires the planner")
     if bank_settlement != "off" and not planner_candidate:
         raise ValueError("bank_settlement requires the planner candidate")
-    if planner_candidate and policy is not None:
-        raise ValueError("planner candidate cannot be combined with a policy")
+    v9_candidate = candidate == "v9"
+    if (planner_candidate or v9_candidate) and policy is not None:
+        raise ValueError(f"{candidate} candidate cannot be combined with a policy")
     if (
         candidate == "greedy_no_trade"
         and policy is not None
         and not isinstance(policy, GreedyNoTrade)
     ):
         raise ValueError("greedy_no_trade candidate requires no policy or a GreedyNoTrade actor")
-    if baseline not in ("heuristic", "random", "mixed", "greedy_no_trade") + NATIVE_IDS:
+    if baseline not in ("v9", "heuristic", "random", "mixed", "greedy_no_trade") + NATIVE_IDS:
         raise ValueError("a known opponent baseline is required")
     if type(max_game_steps) is not int or max_game_steps < 1:
         raise ValueError("max_game_steps must be a positive integer")
@@ -259,7 +260,15 @@ def _evaluate_matches(
     has_native = _native_focal_identity is not None or any(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
-    can_offer = planner_candidate and not no_offers and not has_native
+    v9_table = v9_candidate or "v9" in (opponent_lineup or (baseline,))
+    game_driver = _MatchDriver
+    if v9_table:
+        from .dynamic_play import V9_IDENTITY, dynamic_v9_player
+        from .v9_matches import V9MatchDriver
+
+        game_driver = V9MatchDriver
+        corrected_topology = True
+    can_offer = (planner_candidate or v9_candidate) and not no_offers and not has_native
     if planner_trades is None:
         planner_trades = can_offer
     elif type(planner_trades) is not bool:
@@ -268,6 +277,8 @@ def _evaluate_matches(
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
+    if v9_candidate and (planner_pricing is not None or planner_trade_timing != "single"):
+        raise ValueError("V8 pricing and trade timing require the planner candidate")
     if planner_trade_timing not in TRADE_TIMINGS:
         raise ValueError(f"unknown planner trade timing {planner_trade_timing!r}")
     if planner_trade_timing != "single" and not planner_trades:
@@ -324,7 +335,7 @@ def _evaluate_matches(
         else "deterministic_greedy_no_trade"
         if greedy_candidate
         else "deterministic_planner"
-        if planner_candidate
+        if planner_candidate or v9_candidate
         else ("deterministic" if deterministic else "stochastic")
         if policy is not None
         else ("seeded_" + candidate)
@@ -351,7 +362,7 @@ def _evaluate_matches(
             env.reset(seed=board_seed)
             if corrected_topology:
                 require_corrected_game(env)
-            driver = _MatchDriver(
+            driver = game_driver(
                 env,
                 seat,
                 board_seed,
@@ -371,6 +382,8 @@ def _evaluate_matches(
             )
             if native_focal is not None:
                 actor = None
+            elif v9_candidate:
+                actor = dynamic_v9_player()
             elif planner_candidate:
                 actor = planner_type(**planner_options)
             else:
@@ -494,6 +507,7 @@ def _evaluate_matches(
                 "steps": env.version,
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
+                **(driver.market_metrics() if v9_candidate else {}),
                 **({"rival_purchase_changes": dict(actor.changes)} if rival_purchases else {}),
                 **({"waiting_cost_decision": actor.waiting_cost_decision} if waiting_cost else {}),
                 **(
@@ -593,6 +607,21 @@ def _evaluate_matches(
         "action_mode": action_mode,
         **(
             {
+                "candidate_identity": V9_IDENTITY,
+                **{
+                    key: sum(row[key] for row in selected)
+                    for key in (
+                        "focal_multi_recipient_offers", "focal_broadcast_offers",
+                        "focal_followup_offers", "focal_multi_deal_turns",
+                    )
+                },
+            }
+            if v9_candidate
+            else {}
+        ),
+        **({"baseline_identity": V9_IDENTITY} if baseline == "v9" and opponent_lineup is None else {}),
+        **(
+            {
                 "focal_role": "native_reference",
                 "focal_identity": _native_focal_identity,
                 "evaluation_only": True,
@@ -634,6 +663,8 @@ def _evaluate_matches(
                 "opponent_lineup_identities": [
                     GreedyNoTrade().identity
                     if name == "greedy_no_trade"
+                    else V9_IDENTITY
+                    if name == "v9"
                     else name
                     if name in NATIVE_IDS
                     else None
@@ -641,7 +672,7 @@ def _evaluate_matches(
                 ]
             }
             if opponent_lineup is not None
-            and any(name == "greedy_no_trade" or name in NATIVE_IDS for name in opponent_lineup)
+            and any(name in ("v9", "greedy_no_trade") or name in NATIVE_IDS for name in opponent_lineup)
             else {}
         ),
         **(

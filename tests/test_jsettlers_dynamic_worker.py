@@ -1,0 +1,161 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from colonist_rl.adapters.jsettlers import _Session
+from colonist_rl.adapters.jsettlers_market import DesktopMarketPolicy
+from colonist_rl.contracts import TradeOffer
+from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
+
+WOOD = (1, 0, 0, 0, 0)
+ORE = (0, 0, 0, 0, 1)
+EMPTY = (0, 0, 0, 0, 0)
+BOARD = json.loads((Path(__file__).parent / "fixtures/orange-practice-builds.json").read_text())
+
+
+def packet(seq, *, board=False, turn=14, hand=WOOD, receipts=(), propose=True):
+    # Native 2 placed first. Our seat 3 is seat 1 in the released policy's view.
+    hands = [ORE, ORE, ORE, hand]
+    players = [[i, 3, sum(h), 0, 14, 4, 4, 1, 0, False, False, h] for i, h in enumerate(hands)]
+    return [
+        [BOARD["tiles"], BOARD["ports"]] if board else None,
+        3,
+        2,
+        10,
+        "PLAY_TURN",
+        seq,
+        turn,
+        3,
+        True,
+        False,
+        0,
+        0,
+        None,
+        players,
+        hand,
+        EMPTY,
+        [],
+        [],
+        85,
+        [["END_TURN", None, None, None, None, None, None]],
+        propose,
+        [],
+        receipts,
+    ]
+
+
+@pytest.fixture
+def worker(monkeypatch):
+    # Exercise the actual stock request parser. Script only the price and the
+    # selected menu index so that rotation, wire data and history are observable.
+    monkeypatch.setenv("CATAN_PRACTICE_OPPONENT", "v8")
+    session = _Session()
+    return DesktopMarketPolicy(session)
+
+
+def test_explicit_stock_v9_receives_its_directed_reply(monkeypatch):
+    session = _Session("v9")
+    observed = []
+
+    def reply(version, turn, seat, *, accepted):
+        observed.append((version, turn, seat, accepted))
+        return True
+
+    monkeypatch.setattr(session.policy, "observe_trade_reply", reply)
+    data = packet(41, board=True, propose=False)
+    data[22] = [40, 14, 0, False]
+    assert session.choose(data) == (0,)
+    assert observed == [(40, 14, 2, False)]
+
+
+def test_correlated_replies_from_grouped_quotes_and_multiple_sales(worker, monkeypatch):
+    histories = {}
+
+    def prices(view, history):
+        assert view.player_id == 1
+        version = view.context.version
+        histories[version] = history
+        audience = {40: (0, 2, 3), 41: (2, 0), 42: (0,)}.get(version)
+        return QuoteRequest(audience, WOOD, ORE) if audience else None
+
+    monkeypatch.setattr(worker.market, "propose_quote", prices)
+    assert worker.choose(packet(40, board=True)) == (-2, 7, *WOOD, *ORE)
+    # Ignore messages for another sequence, turn, our own seat and a nonbinary reply.
+    receipts = [
+        [39, 14, 1, 0],
+        [40, 13, 0, 0],
+        [40, 14, 3, 1],
+        [40, 14, 0, 2],
+        [40, 14, 1, 0],
+        [40, 14, 1, 0],
+    ]
+    assert worker.choose(packet(41, receipts=receipts)) == (-2, 5, *WOOD, *ORE)
+    assert histories[41] == TurnHistory(2, frozenset({(3, WOOD, ORE)}))
+    # Native 1 is outside the new audience. Native 0 accepts and a duplicate
+    # acceptance from native 2 cannot produce another sale.
+    receipts = [[41, 14, 1, 1], [41, 14, 0, 1], [41, 14, 2, 1], [41, 14, 2, 0]]
+    next_hand = (2, 0, 0, 0, 1)
+    assert worker.choose(packet(42, hand=next_hand, receipts=receipts)) == (-2, 4, *WOOD, *ORE)
+    prior = TradeOffer("jsettlers-41", 1, 2, WOOD, ORE)
+    assert histories[42] == TurnHistory(1, settled=(prior,))
+    assert worker.choose(packet(43, hand=next_hand, receipts=[[42, 14, 2, 1]])) == (0,)
+    # No fourth invitation is evaluated. A new turn restores the budget.
+    assert 43 not in histories
+    assert worker.choose(packet(50, turn=18, receipts=[[42, 14, 1, 0]])) == (0,)
+    assert histories[50] == TurnHistory(3)
+
+
+def test_delayed_refusal_uses_original_hand_and_silence_is_unknown(worker, monkeypatch):
+    seen = []
+
+    def prices(view, history):
+        seen.append(history)
+        return QuoteRequest((2, 3), WOOD, ORE) if len(seen) == 1 else None
+
+    monkeypatch.setattr(worker.market, "propose_quote", prices)
+    assert worker.choose(packet(17, board=True))[0] == -2
+    assert worker.choose(packet(18, hand=(2, 0, 0, 0, 0), receipts=[[17, 14, 0, 0]])) == (0,)
+    assert seen[-1] == TurnHistory(2)
+    assert worker.choose(packet(19)) == (0,)
+    assert seen[-1] == TurnHistory(2, frozenset({(2, WOOD, ORE)}))
+    # A second game can reuse a native turn and a sequence without inheriting sales.
+    assert worker.choose(packet(17, board=True)) == (0,)
+    assert seen[-1] == TurnHistory(3)
+
+
+@pytest.mark.parametrize(
+    "bad_quote",
+    [
+        QuoteRequest((), WOOD, ORE),
+        QuoteRequest((0, 0), WOOD, ORE),
+        QuoteRequest((1,), WOOD, ORE),
+        QuoteRequest((0, 4), WOOD, ORE),
+        QuoteRequest((2,), ORE, WOOD),
+        QuoteRequest((0,), WOOD, (0, 0, 0, 0, 3)),
+    ],
+)
+def test_invalid_quote_falls_through_without_spending_invitation(worker, monkeypatch, bad_quote):
+    def prices(view, history):
+        assert history == TurnHistory(3)
+        return bad_quote if view.context.version == 4 else QuoteRequest((0,), WOOD, ORE)
+
+    monkeypatch.setattr(worker.market, "propose_quote", prices)
+    assert worker.choose(packet(4, board=True)) == (0,)
+    assert worker.choose(packet(5)) == (-2, 4, *WOOD, *ORE)
+
+
+def test_incoming_trade_routes_the_original_menu_with_actor_relative_terms(worker, monkeypatch):
+    def select(view):
+        assert view.player_id == 1 and view.context.turn_owner == 2
+        assert view.context.offer == TradeOffer("jsettlers-81", 2, 1, ORE, WOOD)
+        assert view.context.offer.for_player(1) == (WOOD, ORE)
+        return view.legal_actions[1]
+
+    monkeypatch.setattr(worker.market.stock, "act", select)
+    data = packet(81, board=True, propose=False)
+    data[4], data[7], data[12] = "TRADE_RESPONSE", 0, [0, ORE, WOOD]
+    data[19] = [
+        [kind, None, None, None, None, None, None] for kind in ("REJECT_TRADE", "ACCEPT_TRADE")
+    ]
+    assert worker.choose(data) == (1,)

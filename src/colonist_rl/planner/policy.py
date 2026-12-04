@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, replace
+from functools import partial
 
 from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import Action, Observation, TradeOffer
@@ -27,10 +28,19 @@ _LEARNED_PRICING = "protected-pricing+conditional-logit-road-dev-v1"
 
 class _PlannerEconomy:
     def __init__(
-        self, config: TurnPlannerConfig | None, *, draft_opening: bool, hidden_vp_timing: bool
+        self,
+        config: TurnPlannerConfig | None,
+        *,
+        draft_opening: bool,
+        hidden_vp_timing: bool,
+        return_survival: bool = False,
     ):
         self.raw = PublicTurnPlannerPolicy() if config is None else PublicTurnPlannerPolicy(config)
-        self._placement = draft_placement if draft_opening else recipe_placement
+        self._placement = (
+            partial(draft_placement, return_survival=return_survival)
+            if draft_opening
+            else recipe_placement
+        )
         self._hidden_vp_timing = hidden_vp_timing
 
     def _ordinary(self, view: Observation) -> Action:
@@ -73,7 +83,9 @@ class PlannerPolicy:
         exact_trades: bool | None = None,
         fourth_seat_road_grant: bool | None = None,
         waiting_cost: bool = False,
-        hidden_vp_timing: bool = False,
+        opening_urgency: bool = False,
+        hidden_vp_timing: bool | None = False,
+        return_survival: bool = False,
     ):
         self._unblock_before_roll = unblock_before_roll
         self._selective_robber = selective_robber
@@ -121,6 +133,8 @@ class PlannerPolicy:
                 self.identity in ("public-planner-v7", "public-planner-v8")
                 or self._learned_on_older_presets
             )
+        if hidden_vp_timing is None:
+            hidden_vp_timing = self.identity == "public-planner-v8"
         self._learned_trades = learned_trades
         if type(self).trade_identity in (_LEARNED_PRICING, _PROTECTED_PRICING):
             self.trade_identity = _LEARNED_PRICING if learned_trades else _PROTECTED_PRICING
@@ -135,6 +149,13 @@ class PlannerPolicy:
         self.waiting_cost_decision: dict | None = None
         if waiting_cost:
             self.identity += "+waiting-cost"
+        self._opening_urgency = None
+        self.opening_urgency_decision = None
+        if opening_urgency:
+            from .opening_urgency import OpeningUrgency
+
+            self._opening_urgency = OpeningUrgency()
+            self.identity += "+opening-urgency"
         if exact_trades is None:
             exact_trades = self.identity == "public-planner-v8" and self.trade_identity in (
                 _LEARNED_PRICING,
@@ -147,7 +168,10 @@ class PlannerPolicy:
             self.identity += "+fourth-seat-road-grant"
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = self._economy_type(
-            config, draft_opening=draft_opening, hidden_vp_timing=hidden_vp_timing
+            config,
+            draft_opening=draft_opening,
+            hidden_vp_timing=hidden_vp_timing,
+            return_survival=return_survival,
         )
         if funding:
             self._economy = FundingPolicy(self._economy)
@@ -158,6 +182,8 @@ class PlannerPolicy:
             offer = view.context.offer
             if offer is None or not meets_trade_requirements(view, offer):
                 return next(a for a in view.legal_actions if a.kind == "REJECT_TRADE")
+        if self._opening_urgency is not None:
+            self._opening_urgency.observe_turn(view)
         if self._grant_opening is not None and view.player_id == 3 and view.context.kind in ("BUILD_INITIAL_SETTLEMENT", "BUILD_INITIAL_ROAD"):
             return self._grant_opening.act(view, self)
         return self._ordinary_act(view)
@@ -224,7 +250,9 @@ class PlannerPolicy:
                 return knight
         return action
 
-    def _price_settlement(self, view: Observation, site: Action, prior_target: int | None) -> Action:
+    def _price_settlement(
+        self, view: Observation, site: Action, prior_target: int | None
+    ) -> Action:
         """Price the first eligible settlement while keeping its ordinary planning state."""
         ctx = view.context
         if ctx.kind != "PLAY_TURN" or not _context_supported(view):
@@ -299,6 +327,7 @@ class PlannerPolicy:
         return offer
 
     def _propose(self, view: Observation) -> TradeOffer | None:
+        self.opening_urgency_decision = None
         if self._learned_trades:
             from .learned_trade import propose_learned_trade
 
@@ -311,4 +340,31 @@ class PlannerPolicy:
             ).offer
         if offer is not None and self._road_building_finish and find_road_building_finish(view):
             return None
+        if self._opening_urgency is not None:
+            target = self.destination_plan.target if self.destination_plan is not None else None
+            decision = self._opening_urgency.choose(view, offer, target)
+            if decision is not None:
+                if offer is None and decision.offer is not None:
+                    from .turn_win_search import search_turn_win
+
+                    if (
+                        immediate_win_action(view) is not None
+                        or self._finisher.pending_proof(view)
+                        or search_turn_win(view).proof is not None
+                        or (self._road_building_finish and find_road_building_finish(view))
+                    ):
+                        return None
+                self.opening_urgency_decision = decision
+                return decision.offer
         return offer
+
+
+class V9PlannerBase(PlannerPolicy):
+    """Planner settings shared by V9 and the directed opponents in its trading study."""
+
+    def __init__(self, *args, return_survival=True, hidden_vp_timing=None, **kwargs):
+        # The V9 release forecast the return pick and enabled holding-time inference
+        # on its full planner preset. Earlier planners keep their recorded choices.
+        super().__init__(
+            *args, return_survival=return_survival, hidden_vp_timing=hidden_vp_timing, **kwargs
+        )

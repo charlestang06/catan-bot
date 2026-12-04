@@ -30,15 +30,64 @@ def practice_client(tmp_path_factory):
             str(tmp_path),
             *sorted((adapter / "java/colonist/jsettlers").glob("*.java")),
             adapter / "test/soc/robot/PracticePlannerTest.java",
+            adapter / "test/soc/server/PracticeReplayTest.java",
+            adapter / "test/colonist/jsettlers/MarketRepliesTest.java",
         ],
         check=True,
     )
     return root, os.pathsep.join(map(str, (tmp_path, jar)))
 
 
+def test_dynamic_quote_native_receipts(practice_client):
+    _, classpath = practice_client
+    subprocess.run(["java", "-cp", classpath, "colonist.jsettlers.MarketRepliesTest"], check=True)
+
+
+@pytest.mark.gameplay
+@pytest.mark.parametrize("args", [(), ("--dynamic-trading",)], ids=["default", "explicit"])
+def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, tmp_path, args):
+    root, classpath = practice_client
+    adapter = tmp_path / "integrations/jsettlers"
+    adapter.mkdir(parents=True)
+    for name in ("play.sh", "java"):
+        (adapter / name).symlink_to(root / "integrations/jsettlers" / name)
+    (tmp_path / "src").symlink_to(root / "src")
+    java = tmp_path / "java"
+    java.write_text(
+        f"#!{sys.executable}\n"
+        "import os, sys\n"
+        "args = sys.argv[1:]\n"
+        "assert args[-1] == 'soc.client.PlannerPractice'\n"
+        f"args[args.index('-cp') + 1] += {os.pathsep + classpath!r}\n"
+        "args[-1:] = ['soc.robot.PracticePlannerTest', 'dynamic-city']\n"
+        f"os.execv({shutil.which('java')!r}, ['java', *args])\n"
+    )
+    java.chmod(0o755)
+    result = subprocess.run(
+        [adapter / "play.sh", *args],
+        check=False,
+        env={
+            **os.environ,
+            "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
+            "JSETTLERS_JAR": classpath.split(os.pathsep)[-1],
+            "CATAN_PYTHON": sys.executable,
+            "CATAN_TRACE": "true",
+        },
+        capture_output=True,
+        text=True,
+        timeout=180,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "fell back" not in result.stderr
+    assert "policy=DesktopMarketPolicy model=public-planner-v9+purchase-market-v1" in result.stderr
+    assert result.stderr.count("OFFER_TRADE") == 2
+    assert "BUILD_CITY" in result.stderr
+
+
 @pytest.mark.gameplay
 @pytest.mark.parametrize(
-    ("args", "expected"), [([], "PlannerPolicy"), (["--human-trained"], "HumanTournamentPolicy")]
+    ("args", "expected"),
+    [(["--v8"], "PlannerPolicy"), (["--human-trained"], "HumanTournamentPolicy")],
 )
 def test_launcher_selects_the_policy_for_each_practice_opponent(
     practice_client, tmp_path, args, expected
@@ -65,7 +114,8 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     )
     java.chmod(0o755)
     python = sys.executable
-    if args:
+    human_trained = args == ["--human-trained"]
+    if human_trained:
         # Observe the real model's prediction on the worker's funded JSettlers
         # menu. A legal V8/fallback move by itself would not exercise the fit.
         python = tmp_path / "observed-python"
@@ -101,13 +151,13 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     assert result.returncode == 0, result.stderr
     assert "fell back to JSettlers" not in result.stderr
     selected = [s for s in result.stderr.splitlines() if s.startswith("Catan Practice seat=")]
-    model = "human-tournament-v2" if args else "public-planner-v8"
+    model = "human-tournament-v2" if human_trained else "public-planner-v8"
     assert len(selected) == 3
     assert all(
         message.startswith(f"Catan Practice seat={seat} policy={expected} model={model}")
         for seat, message in enumerate(selected)
     )
-    if args:
+    if human_trained:
         assert "Practice fixture spending prediction" in result.stderr
 
 
@@ -115,6 +165,37 @@ def test_launcher_rejects_unrecognized_options_before_startup():
     launcher = Path(__file__).resolve().parents[1] / "integrations/jsettlers/play.sh"
     result = subprocess.run([launcher, "--unknown"], check=False, capture_output=True, text=True)
     assert result.returncode == 2 and "--human-trained" in result.stderr
+
+
+@pytest.mark.gameplay
+@pytest.mark.parametrize("opponent", [None, "human-trained", "v8"])
+def test_public_replay_records_completed_human_trade(practice_client, tmp_path, opponent):
+    root, classpath = practice_client
+    env = os.environ.copy()
+    if opponent is None:
+        env.pop("CATAN_PRACTICE_OPPONENT", None)
+    else:
+        env["CATAN_PRACTICE_OPPONENT"] = opponent
+    subprocess.run(
+        ["java", "-cp", classpath, "soc.server.PracticeReplayTest", str(tmp_path)],
+        env=env,
+        cwd=root,
+        check=True,
+        timeout=30,
+    )
+    (replay,) = tmp_path.glob("practice-*.jsonl")
+    rows = [json.loads(line) for line in replay.read_text().splitlines()]
+    start = rows[0]
+    assert start["type"] == "start" and start["robots"] == [True, False, True, True]
+    assert start["practice_opponent"] == (opponent or "v9-dynamic")
+    assert len(start["tiles"]) == 19 and len(start["ports"]) == 9
+    assert len({edge for edge, _, _ in start["edges"]}) == 72
+    offer, trade = rows[-2:]
+    assert [offer["type"], trade["type"]] == ["offer", "trade"]
+    assert offer["to"] == [False, False, True, False]
+    assert trade["active"] == trade["seat"] == 1 and trade["partner"] == 2
+    assert trade["give"] == [0, 0, 0, 0, 1] and trade["get"] == [0, 0, 0, 1, 0]
+    assert trade["lengths"] == [0, 0, 0, 0]
 
 
 @pytest.mark.gameplay
@@ -133,7 +214,7 @@ def test_practice_decision(practice_client, case, tmp_path):
             case,
         ],
         cwd=root,
-        env={**os.environ, "PYTHONPATH": str(root / "src")},
+        env={**os.environ, "PYTHONPATH": str(root / "src"), "CATAN_PRACTICE_OPPONENT": "v8"},
         check=False,
         capture_output=True,
         text=True,
@@ -180,6 +261,7 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         env={
             **os.environ,
             "PYTHONPATH": str(root / "src"),
+            "CATAN_PRACTICE_OPPONENT": "v8",
             "PRACTICE_TEST_CAPTURE": str(capture),
             "CATAN_TRACE": "true",
         },

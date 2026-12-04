@@ -136,7 +136,7 @@ class HumanTournamentPolicy(PlannerPolicy):
     identity = "human-tournament-v2"
     _economy_type = _TournamentEconomy
 
-    def __init__(self):
+    def __init__(self, *, return_survival: bool = False):
         # Human choices govern ordinary spending and opening placement. Keep the
         # planner's legal targeting, verified finishes, card tactics and offer pricing.
         super().__init__(
@@ -144,6 +144,7 @@ class HumanTournamentPolicy(PlannerPolicy):
             destination_planning=False,
             learned_trades=True,
             hidden_vp_timing=True,
+            return_survival=return_survival,
             road_building_finish=True,
             exact_trades=False,
             fourth_seat_road_grant=False,

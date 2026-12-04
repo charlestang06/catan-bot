@@ -62,18 +62,18 @@ def parser():
         command.add_argument("--seed", type=int, default=100000)
         command.add_argument(
             "--baseline",
-            choices=("random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
-            default="heuristic",
+            choices=("v9", "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            help="opponent policy (default: v9 for the v9 candidate, heuristic otherwise)",
         )
         command.add_argument(
             "--candidate",
-            choices=("heuristic", "random", "greedy_no_trade", "planner"),
-            default="heuristic",
+            choices=("v9", "v8", "planner", "heuristic", "random", "greedy_no_trade"),
+            help="focal player (default: dynamic V9; v8 and planner select the earlier planner)",
         )
         command.add_argument(
             "--opponent-lineup",
             nargs=3,
-            choices=("random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            choices=("v9", "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
         )
         command.add_argument(
             "--wall-seconds",
@@ -128,8 +128,15 @@ def parser():
 def main(argv=None):
     command_parser = parser()
     args = command_parser.parse_args(argv)
-    if args.command == "evaluate" and args.candidate == "planner" and args.checkpoint:
-        command_parser.error("--candidate planner cannot be combined with --checkpoint")
+    if args.command in ("simulate", "evaluate"):
+        if args.candidate is None:
+            args.candidate = "heuristic" if getattr(args, "checkpoint", None) else "v9"
+        elif args.candidate == "v8":
+            args.candidate = "planner"
+        if args.baseline is None:
+            args.baseline = "v9" if args.candidate == "v9" else "heuristic"
+    if args.command == "evaluate" and args.candidate in ("planner", "v9") and args.checkpoint:
+        command_parser.error(f"--candidate {args.candidate} cannot be combined with --checkpoint")
     if getattr(args, "rival_purchases", False) and args.candidate != "planner":
         command_parser.error("--rival-purchases requires --candidate planner")
     if getattr(args, "bank_settlement", "off") != "off" and args.candidate != "planner":
@@ -139,10 +146,10 @@ def main(argv=None):
     if getattr(args, "fourth_seat_road_grant", False) and args.candidate != "planner":
         command_parser.error("--fourth-seat-road-grant requires --candidate planner")
     if getattr(args, "planner_trades", False) and (
-        args.candidate != "planner"
+        args.candidate not in ("planner", "v9")
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
     ):
-        command_parser.error("--planner-trades requires --candidate planner and public opponents")
+        command_parser.error("--planner-trades requires --candidate planner or v9 and public opponents")
     if (
         getattr(args, "planner_trade_timing", "single") != "single"
         or getattr(args, "planner_pricing", None) == "learned"
@@ -152,6 +159,13 @@ def main(argv=None):
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
     ):
         command_parser.error("custom pricing or trade timing requires enabled focal planner offers")
+    if (
+        getattr(args, "candidate", None) == "v9"
+        and getattr(args, "planner_pricing", None) is not None
+    ):
+        command_parser.error("--planner-pricing requires --candidate planner")
+    if args.command == "evaluate" and args.compare_rejection and not args.checkpoint:
+        command_parser.error("--compare-rejection requires --checkpoint")
     if args.command == "experiment":
         from .experiments import run_experiment
 
@@ -346,8 +360,6 @@ def main(argv=None):
     }
     result = evaluate(policy, **kwargs)
     if args.command == "evaluate" and args.compare_rejection:
-        if policy is None:
-            raise ValueError("--compare-rejection requires --checkpoint")
         torch.manual_seed(args.seed)
         result = {
             "learned_response": result,

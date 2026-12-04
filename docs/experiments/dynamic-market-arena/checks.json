@@ -1,0 +1,56 @@
+{
+  "ablation_audit": {
+    "synthetic_restrictions_verified": 3
+  },
+  "assignments": {
+    "boards_per_stratum": 16,
+    "physical_boards": 512,
+    "strata": 32
+  },
+  "paired_scorer": {
+    "bootstrap_resamples_checked": 20000,
+    "synthetic_pairs": 9
+  },
+  "stock_parity": {
+    "board_seed": 483100000,
+    "matching_rolls": 68,
+    "offers": 56,
+    "official_winner": 3,
+    "points": [
+      9,
+      7,
+      5,
+      10
+    ],
+    "published_and_replayed_native_action_sha256": "5630ac80aaa674b7758caea3271f4a064c5019db052fbe1f105525ef458330fc",
+    "replayed_and_new_arena_action_sha256": "3b48e5bd9ef291c9e8e120bd3d520fce1757677561466c5110c14455d0ffbb73",
+    "settlements": 17,
+    "source": {
+      "engine": {
+        "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "distribution": "catanatron",
+        "number_placement": "official_spiral",
+        "seed_offset": 1,
+        "source_url": "https://github.com/bcollazo/catanatron.git",
+        "version": "3.3.0"
+      },
+      "files": {
+        "arena.py": "dc114a0cb7968a77987f3f2bb3c587df78fd70452a6fd91720804a841b03d966",
+        "e2e_game.py": "2f4668bbadc88c42cf68bbcf36f201cf98a581285843c0395ed4c6298f83c373",
+        "e2e_v9.py": "e229497f5aa21de1ed309537369094f1c751dc7120178bc29feb594ee8706fab"
+      },
+      "release": {
+        "files": 149,
+        "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+        "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21"
+      }
+    },
+    "turns": 73,
+    "versions": 381
+  },
+  "turn_receipt_diagnostics": {
+    "synthetic_journal_entries": 5,
+    "synthetic_turns": 2
+  }
+}

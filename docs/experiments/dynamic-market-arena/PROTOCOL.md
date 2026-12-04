@@ -1,0 +1,17 @@
+# Dynamic negotiation against released V9
+
+The primary question is whether replacing the focal player's outgoing trade strategy increases its chance of reaching ten points first. Freeze one candidate before looking at results. Run the complete panel as the first strength experiment. Contract and parity tests use fixtures independently of playing strength.
+
+## Assignments
+
+Use 512 new physical boards, seeds 497620000 through 497620511. On each board play one game with a stock focal V9 and one with the dynamic focal player. Both use released V9 revision `6758396fa9cb913855cd64fba9c4027299f80205` for ordinary moves and incoming offer decisions. Each pair has the same seat, opponents, board, initial deck, turn-indexed dice, and turn- and ordinal-indexed steals. Play to an official winner, record any censorship, and never replace a board based on its outcome. There are 1,024 scheduled games.
+
+For zero-based board offset `i`, select field `i % 4` and focal seat `(i // 4) % 4`. The four fields in order use three stock V9 opponents, three dynamic V9 opponents, three tournament-trained proxy opponents, and a mixed table of stock V9, standard V8 and permissive V8. Alternate first-accept settlement and proposer-confirmed settlement by `(i // 16) % 2`. Rotate the mixed seats by `(i // 32) % 3`. Each of the 32 field/seat/profile combinations has 16 separate boards. The same opponents use the same capabilities in both arms. A dynamic player can submit up to three quotes on an own turn, offer or request up to two cards on each side, and invite a subset of the other seats. A stock player retains its ordinary directed proposal cadence. An invitation can complete at most one transfer. Each responder sees only its own player observation. The order of replies must be independent of willingness.
+
+## Outcomes and interpretation
+
+The primary estimand is the equally weighted mean paired difference in focal win rate across the registered fields and profiles. Report both raw win counts, gains, losses, a two-sided 95% paired bootstrap interval resampling boards within their assigned strata, and the exact two-sided sign test over discordant pairs. A positive lower bound supports improvement on this mixture, a negative upper bound supports regression, and an interval spanning zero leaves direction unresolved. Do not stop when an interim estimate crosses a threshold. If an arm reaches a cap, retain that outcome explicitly and report the sensitivity to assigning each unfinished board either way.
+
+Secondary outcomes include final points, purchases (roads, settlements, cities and cards), outgoing submissions, replies and completed exchanges, repeated deals on a turn, and decision cost. Document the relevant denominators. Field and settlement-mode estimates are exploratory. More deals or purchases can coexist with fewer wins. The 512-board panel can still leave a small effect uncertain. For illustration, if 30% of pairs disagree, the approximate unstratified 95% half-width on a near-zero difference is 4.7 percentage points.
+
+Freeze the protocol, governor settings, rules, source digests, release identity and runner configuration for resumed jobs. Verify matched initial state and chance on shared turns before counting a pair. Publish the compact game records, scoring code and reproduction command alongside the report. A gameplay change prompted by observed wins requires a new independent sample.

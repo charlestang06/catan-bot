@@ -1,0 +1,827 @@
+{
+  "design": "Exploratory eight matched boards, one focal seat per board, each focal seat twice. Both arms give all seats the same three directed offer opportunities. Each opponent uses V9 and declines are excluded for the rest of the turn. Only the focal negotiation policy changes its voluntary submission limit from one to three.",
+  "release": {
+    "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+    "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21",
+    "files": 149
+  },
+  "games_per_arm": 8,
+  "truncations": 0,
+  "gains": 2,
+  "losses": 1,
+  "matched_rolls": 492,
+  "totals": {
+    "one": {
+      "focal_wins": 1,
+      "focal_offers": 100,
+      "rival_offers": 577,
+      "focal_deals": 35,
+      "rival_deals": 194,
+      "focal_followups": 0,
+      "rival_followups": 269,
+      "focal_accepted_followups": 0,
+      "rival_accepted_followups": 74,
+      "focal_turns_with_multiple_deals": 0,
+      "rival_turns_with_multiple_deals": 34
+    },
+    "three": {
+      "focal_wins": 2,
+      "focal_offers": 209,
+      "rival_offers": 552,
+      "focal_deals": 61,
+      "rival_deals": 177,
+      "focal_followups": 111,
+      "rival_followups": 262,
+      "focal_accepted_followups": 27,
+      "rival_accepted_followups": 68,
+      "focal_turns_with_multiple_deals": 13,
+      "rival_turns_with_multiple_deals": 30
+    }
+  },
+  "games": [
+    {
+      "initial_board_sha256": "990b72ea004db23883d1e90f83142bad8321b0160239ca7d682a421cc1f3831d",
+      "initial_deck_sha256": "8a9924607f1c00f7cd85b25b6d1043274e95da8417244e0ace858e41cbd210e8",
+      "board_seed": 489670000,
+      "chance_seed": 1958680000,
+      "focal_seat": 0,
+      "arm": "one",
+      "winner": 2,
+      "points": [
+        6,
+        9,
+        10,
+        6
+      ],
+      "actions": 400,
+      "turns": 68,
+      "action_trace_sha256": "90f39b5676913858204db7c1784ef4af5bfd553c421d486526bf339394fa9880",
+      "offers_by_proposer": [
+        14,
+        26,
+        20,
+        9
+      ],
+      "deals_by_proposer": [
+        4,
+        8,
+        3,
+        4
+      ],
+      "followups_by_proposer": [
+        0,
+        12,
+        7,
+        2
+      ],
+      "accepted_followups_by_proposer": [
+        0,
+        5,
+        1,
+        0
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "matched_rolls": 57
+    },
+    {
+      "initial_board_sha256": "990b72ea004db23883d1e90f83142bad8321b0160239ca7d682a421cc1f3831d",
+      "initial_deck_sha256": "8a9924607f1c00f7cd85b25b6d1043274e95da8417244e0ace858e41cbd210e8",
+      "board_seed": 489670000,
+      "chance_seed": 1958680000,
+      "focal_seat": 0,
+      "arm": "three",
+      "winner": 0,
+      "points": [
+        10,
+        7,
+        4,
+        7
+      ],
+      "actions": 429,
+      "turns": 62,
+      "action_trace_sha256": "0ac58718087a57aebb69c77587122d8541e3153a900cdbcfd03dc9cd2cbebcdb",
+      "offers_by_proposer": [
+        31,
+        21,
+        22,
+        17
+      ],
+      "deals_by_proposer": [
+        12,
+        5,
+        9,
+        5
+      ],
+      "followups_by_proposer": [
+        17,
+        8,
+        10,
+        6
+      ],
+      "accepted_followups_by_proposer": [
+        5,
+        2,
+        5,
+        0
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        3,
+        0,
+        1,
+        0
+      ],
+      "matched_rolls": 57
+    },
+    {
+      "initial_board_sha256": "074adcd0c759ddd6fe1448dd639b6cc4a9c8a8aa4d2518e8209a70d71da32f10",
+      "initial_deck_sha256": "a3568f6b91b6e224c1588af251b031e5d61b4f3167b9fed30aedc820d6c81107",
+      "board_seed": 489670001,
+      "chance_seed": 1958680005,
+      "focal_seat": 1,
+      "arm": "one",
+      "winner": 3,
+      "points": [
+        8,
+        6,
+        6,
+        11
+      ],
+      "actions": 550,
+      "turns": 85,
+      "action_trace_sha256": "99aac3087a20ac049d2949e03a5cfe64ce081c88021a9fa9ec8c0b1fa84e69d8",
+      "offers_by_proposer": [
+        37,
+        15,
+        31,
+        29
+      ],
+      "deals_by_proposer": [
+        12,
+        6,
+        10,
+        9
+      ],
+      "followups_by_proposer": [
+        19,
+        0,
+        15,
+        15
+      ],
+      "accepted_followups_by_proposer": [
+        5,
+        0,
+        5,
+        4
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        3,
+        0,
+        2,
+        2
+      ],
+      "matched_rolls": 80
+    },
+    {
+      "initial_board_sha256": "074adcd0c759ddd6fe1448dd639b6cc4a9c8a8aa4d2518e8209a70d71da32f10",
+      "initial_deck_sha256": "a3568f6b91b6e224c1588af251b031e5d61b4f3167b9fed30aedc820d6c81107",
+      "board_seed": 489670001,
+      "chance_seed": 1958680005,
+      "focal_seat": 1,
+      "arm": "three",
+      "winner": 0,
+      "points": [
+        10,
+        5,
+        7,
+        9
+      ],
+      "actions": 713,
+      "turns": 106,
+      "action_trace_sha256": "47916510c7cc6d753e502ec6d60a861b225840a2c35ecec4483fb7a6f44f23e8",
+      "offers_by_proposer": [
+        44,
+        32,
+        42,
+        30
+      ],
+      "deals_by_proposer": [
+        13,
+        7,
+        12,
+        12
+      ],
+      "followups_by_proposer": [
+        22,
+        18,
+        24,
+        13
+      ],
+      "accepted_followups_by_proposer": [
+        7,
+        2,
+        6,
+        6
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        2,
+        1,
+        4,
+        2
+      ],
+      "matched_rolls": 80
+    },
+    {
+      "initial_board_sha256": "859ed1f78823b18584b498e61ed20f6f6f4e11f450c8c8eb0cca1c894c36d5b8",
+      "initial_deck_sha256": "3c74658214b6aaab0db2b70d4c2aea88f70339affafd9dfddd24c42f170e5c4e",
+      "board_seed": 489670002,
+      "chance_seed": 1958680010,
+      "focal_seat": 2,
+      "arm": "one",
+      "winner": 3,
+      "points": [
+        8,
+        8,
+        7,
+        10
+      ],
+      "actions": 533,
+      "turns": 81,
+      "action_trace_sha256": "a8682372366d85423dcba593f1455671fe9beed41f16efa1c02566a96b943f33",
+      "offers_by_proposer": [
+        39,
+        25,
+        13,
+        30
+      ],
+      "deals_by_proposer": [
+        12,
+        6,
+        5,
+        5
+      ],
+      "followups_by_proposer": [
+        22,
+        11,
+        0,
+        13
+      ],
+      "accepted_followups_by_proposer": [
+        4,
+        3,
+        0,
+        2
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "matched_rolls": 59
+    },
+    {
+      "initial_board_sha256": "859ed1f78823b18584b498e61ed20f6f6f4e11f450c8c8eb0cca1c894c36d5b8",
+      "initial_deck_sha256": "3c74658214b6aaab0db2b70d4c2aea88f70339affafd9dfddd24c42f170e5c4e",
+      "board_seed": 489670002,
+      "chance_seed": 1958680010,
+      "focal_seat": 2,
+      "arm": "three",
+      "winner": 2,
+      "points": [
+        7,
+        6,
+        10,
+        8
+      ],
+      "actions": 421,
+      "turns": 64,
+      "action_trace_sha256": "5ae40bcf420006d991c0ca779141b8824084674cef2feb82fa97efbe35b2ad79",
+      "offers_by_proposer": [
+        24,
+        22,
+        30,
+        19
+      ],
+      "deals_by_proposer": [
+        8,
+        5,
+        10,
+        6
+      ],
+      "followups_by_proposer": [
+        14,
+        10,
+        18,
+        9
+      ],
+      "accepted_followups_by_proposer": [
+        2,
+        3,
+        6,
+        2
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        2,
+        3,
+        1
+      ],
+      "matched_rolls": 59
+    },
+    {
+      "initial_board_sha256": "c8bc4f10d8a32f81bf3b1e55888d466af7e28635fcedbbe2cf8ddd40d643ebf5",
+      "initial_deck_sha256": "0bce95fa52fc27aa1d3ae150d0078c292375ec61e3390cb4f8517891b151db5e",
+      "board_seed": 489670003,
+      "chance_seed": 1958680015,
+      "focal_seat": 3,
+      "arm": "one",
+      "winner": 0,
+      "points": [
+        10,
+        7,
+        8,
+        7
+      ],
+      "actions": 434,
+      "turns": 70,
+      "action_trace_sha256": "305b6772f79977e8ff2bc6d25ac250d6e85b0d4dfc3a5ba377fb6260e87abdf5",
+      "offers_by_proposer": [
+        26,
+        21,
+        22,
+        14
+      ],
+      "deals_by_proposer": [
+        9,
+        7,
+        8,
+        8
+      ],
+      "followups_by_proposer": [
+        14,
+        7,
+        11,
+        0
+      ],
+      "accepted_followups_by_proposer": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "matched_rolls": 65
+    },
+    {
+      "initial_board_sha256": "c8bc4f10d8a32f81bf3b1e55888d466af7e28635fcedbbe2cf8ddd40d643ebf5",
+      "initial_deck_sha256": "0bce95fa52fc27aa1d3ae150d0078c292375ec61e3390cb4f8517891b151db5e",
+      "board_seed": 489670003,
+      "chance_seed": 1958680015,
+      "focal_seat": 3,
+      "arm": "three",
+      "winner": 0,
+      "points": [
+        10,
+        6,
+        7,
+        8
+      ],
+      "actions": 468,
+      "turns": 70,
+      "action_trace_sha256": "f39fa3ca46895485d0c0392096fe61a6cb74bb622a03083b22bdcf418f846480",
+      "offers_by_proposer": [
+        31,
+        15,
+        24,
+        26
+      ],
+      "deals_by_proposer": [
+        7,
+        7,
+        3,
+        8
+      ],
+      "followups_by_proposer": [
+        18,
+        6,
+        12,
+        12
+      ],
+      "accepted_followups_by_proposer": [
+        5,
+        2,
+        0,
+        4
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "matched_rolls": 65
+    },
+    {
+      "initial_board_sha256": "e1587ecffdc95d392c9c5b5b7b3b74e9eb8ee2c83a80a3bce534d5d168f22423",
+      "initial_deck_sha256": "caadd1da9445a7dd351acce333a9d562a938bd7ae8dd5f68e6cbf6ff19441fb6",
+      "board_seed": 489670004,
+      "chance_seed": 1958680016,
+      "focal_seat": 0,
+      "arm": "one",
+      "winner": 3,
+      "points": [
+        4,
+        7,
+        8,
+        10
+      ],
+      "actions": 456,
+      "turns": 73,
+      "action_trace_sha256": "4a2b318c8ea1f4a59f74a48bf713731a455b451c973166a4f5f1e137ef07711e",
+      "offers_by_proposer": [
+        15,
+        33,
+        26,
+        21
+      ],
+      "deals_by_proposer": [
+        3,
+        6,
+        8,
+        16
+      ],
+      "followups_by_proposer": [
+        0,
+        17,
+        10,
+        8
+      ],
+      "accepted_followups_by_proposer": [
+        0,
+        3,
+        3,
+        5
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        0,
+        1,
+        1,
+        3
+      ],
+      "matched_rolls": 60
+    },
+    {
+      "initial_board_sha256": "e1587ecffdc95d392c9c5b5b7b3b74e9eb8ee2c83a80a3bce534d5d168f22423",
+      "initial_deck_sha256": "caadd1da9445a7dd351acce333a9d562a938bd7ae8dd5f68e6cbf6ff19441fb6",
+      "board_seed": 489670004,
+      "chance_seed": 1958680016,
+      "focal_seat": 0,
+      "arm": "three",
+      "winner": 3,
+      "points": [
+        5,
+        5,
+        7,
+        10
+      ],
+      "actions": 426,
+      "turns": 65,
+      "action_trace_sha256": "b14d1564c1df458e069db0d6a5d79dd1c32eb114a48b5f99646535611523bd9b",
+      "offers_by_proposer": [
+        27,
+        25,
+        19,
+        23
+      ],
+      "deals_by_proposer": [
+        5,
+        5,
+        7,
+        13
+      ],
+      "followups_by_proposer": [
+        12,
+        12,
+        10,
+        11
+      ],
+      "accepted_followups_by_proposer": [
+        1,
+        3,
+        4,
+        3
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "matched_rolls": 60
+    },
+    {
+      "initial_board_sha256": "777b1c74ffa3fe56f1e3606d61f8a3e539a241f370416dddf2e1ce03d84b9cfa",
+      "initial_deck_sha256": "c7a88b48fc775f69a990b50408d32fd8595df7ac4171d9938ce1b25fb99153df",
+      "board_seed": 489670005,
+      "chance_seed": 1958680021,
+      "focal_seat": 1,
+      "arm": "one",
+      "winner": 0,
+      "points": [
+        10,
+        7,
+        8,
+        8
+      ],
+      "actions": 476,
+      "turns": 74,
+      "action_trace_sha256": "ae8f6748b9c9e36d2481fdd00ff7e5e808ca9c758413793554ba18f21959ca2b",
+      "offers_by_proposer": [
+        34,
+        13,
+        40,
+        23
+      ],
+      "deals_by_proposer": [
+        11,
+        3,
+        14,
+        10
+      ],
+      "followups_by_proposer": [
+        18,
+        0,
+        24,
+        11
+      ],
+      "accepted_followups_by_proposer": [
+        4,
+        0,
+        8,
+        3
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        0,
+        5,
+        3
+      ],
+      "matched_rolls": 67
+    },
+    {
+      "initial_board_sha256": "777b1c74ffa3fe56f1e3606d61f8a3e539a241f370416dddf2e1ce03d84b9cfa",
+      "initial_deck_sha256": "c7a88b48fc775f69a990b50408d32fd8595df7ac4171d9938ce1b25fb99153df",
+      "board_seed": 489670005,
+      "chance_seed": 1958680021,
+      "focal_seat": 1,
+      "arm": "three",
+      "winner": 2,
+      "points": [
+        7,
+        9,
+        10,
+        6
+      ],
+      "actions": 463,
+      "turns": 72,
+      "action_trace_sha256": "c483ae45a9ecf8f900995524031f70930fd494e2a5403c0e967e243f608af577",
+      "offers_by_proposer": [
+        26,
+        33,
+        30,
+        18
+      ],
+      "deals_by_proposer": [
+        8,
+        10,
+        8,
+        8
+      ],
+      "followups_by_proposer": [
+        13,
+        20,
+        16,
+        7
+      ],
+      "accepted_followups_by_proposer": [
+        4,
+        6,
+        4,
+        3
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "matched_rolls": 67
+    },
+    {
+      "initial_board_sha256": "dad987824b048ec3295c6e182e634f7e1fd416f07988baac2b659912e9c20557",
+      "initial_deck_sha256": "ceb217b89a74c145a416445bcf413b9f01580d027002c1b6eb490a75b52d01b5",
+      "board_seed": 489670006,
+      "chance_seed": 1958680026,
+      "focal_seat": 2,
+      "arm": "one",
+      "winner": 2,
+      "points": [
+        7,
+        5,
+        10,
+        6
+      ],
+      "actions": 350,
+      "turns": 64,
+      "action_trace_sha256": "112c4209b8169d02224a329d13011e85cf6666efb9562bc8c7c924ab623b7500",
+      "offers_by_proposer": [
+        14,
+        12,
+        12,
+        16
+      ],
+      "deals_by_proposer": [
+        10,
+        5,
+        4,
+        6
+      ],
+      "followups_by_proposer": [
+        6,
+        4,
+        0,
+        6
+      ],
+      "accepted_followups_by_proposer": [
+        5,
+        1,
+        0,
+        3
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        3,
+        0,
+        0,
+        2
+      ],
+      "matched_rolls": 59
+    },
+    {
+      "initial_board_sha256": "dad987824b048ec3295c6e182e634f7e1fd416f07988baac2b659912e9c20557",
+      "initial_deck_sha256": "ceb217b89a74c145a416445bcf413b9f01580d027002c1b6eb490a75b52d01b5",
+      "board_seed": 489670006,
+      "chance_seed": 1958680026,
+      "focal_seat": 2,
+      "arm": "three",
+      "winner": 0,
+      "points": [
+        10,
+        6,
+        7,
+        6
+      ],
+      "actions": 400,
+      "turns": 66,
+      "action_trace_sha256": "6dec8417172d6fe93de00720d0c6d01be6b5cc7efb70a0f4e147ca1a119cef66",
+      "offers_by_proposer": [
+        25,
+        12,
+        22,
+        19
+      ],
+      "deals_by_proposer": [
+        7,
+        4,
+        6,
+        9
+      ],
+      "followups_by_proposer": [
+        13,
+        2,
+        11,
+        8
+      ],
+      "accepted_followups_by_proposer": [
+        2,
+        0,
+        3,
+        3
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "matched_rolls": 59
+    },
+    {
+      "initial_board_sha256": "00e5bf2f72bfd2defd7a86460d15acef91f93da2ebde03a371ec2b8d35207a8c",
+      "initial_deck_sha256": "d82abc88475c03aa47cbbc1da7f6562835cf0134c041556c1827eb3247a27396",
+      "board_seed": 489670007,
+      "chance_seed": 1958680031,
+      "focal_seat": 3,
+      "arm": "one",
+      "winner": 0,
+      "points": [
+        10,
+        5,
+        5,
+        4
+      ],
+      "actions": 267,
+      "turns": 50,
+      "action_trace_sha256": "1201d0e1928852442a36724dde4b859e28a1d27aa1a251b435adcadea20d1516",
+      "offers_by_proposer": [
+        15,
+        15,
+        13,
+        4
+      ],
+      "deals_by_proposer": [
+        5,
+        5,
+        5,
+        2
+      ],
+      "followups_by_proposer": [
+        7,
+        6,
+        4,
+        0
+      ],
+      "accepted_followups_by_proposer": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "matched_rolls": 45
+    },
+    {
+      "initial_board_sha256": "00e5bf2f72bfd2defd7a86460d15acef91f93da2ebde03a371ec2b8d35207a8c",
+      "initial_deck_sha256": "d82abc88475c03aa47cbbc1da7f6562835cf0134c041556c1827eb3247a27396",
+      "board_seed": 489670007,
+      "chance_seed": 1958680031,
+      "focal_seat": 3,
+      "arm": "three",
+      "winner": 0,
+      "points": [
+        10,
+        5,
+        5,
+        4
+      ],
+      "actions": 276,
+      "turns": 50,
+      "action_trace_sha256": "1ac899648609e1682b6964dc4560e88e80329e1dad0736e3b14ae5f7e46be9f7",
+      "offers_by_proposer": [
+        14,
+        15,
+        15,
+        8
+      ],
+      "deals_by_proposer": [
+        6,
+        4,
+        6,
+        3
+      ],
+      "followups_by_proposer": [
+        6,
+        7,
+        5,
+        3
+      ],
+      "accepted_followups_by_proposer": [
+        0,
+        1,
+        1,
+        0
+      ],
+      "turns_with_multiple_deals_by_proposer": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "matched_rolls": 45
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "inputs_sha256": {
+    "datasets/stac-gameplay-v1/actions.jsonl.gz": "2597b0dcdc456935e68c707e93ab92a10e9a67ef17cb994ac08089cbaba9f581",
+    "datasets/stac-gameplay-v1/games.jsonl.gz": "a0175caf1e6b1cff406f3b633592ceb7c9a63d63b7c0a7284583e93df3a8e77b",
+    "datasets/stac-gameplay-v1/public-states.jsonl.gz": "554ccb58408383eae5aff50017765d205fa220f4c21e9356bb51310d27269460",
+    "datasets/stac-gameplay-v1/wire-trades.jsonl.gz": "0c491c8fb2b17890f2e79317b8b5bed13779bba333061e0aedb8ca149161e257",
+    "docs/experiments/tournament-replays-2026-12-02/data/champs-s35-d1.jsonl.gz": "f4e15611e78000b63bc552d438c9e0c2aa09aff3c77dc6cb942f19863cc36d9d"
+  },
+  "stac_wire": {
+    "all_seat_counts": {
+      "aligned_active_offers_per_offer_turn": {
+        "1": 292,
+        "2": 47,
+        "3": 9
+      },
+      "confirmed_offer_echoes_removed": 441,
+      "games_with_offers": 42,
+      "multiple_active_offer_turns": 56,
+      "multiple_active_offer_turns_addressing_distinct_seats": 39,
+      "offers_after_echo_removal": 441,
+      "offers_by_recipient_count": {
+        "1": 441
+      },
+      "turn_aligned_offers": 413,
+      "turn_aligned_offers_by_active_seat": 413,
+      "turns_with_aligned_active_seat_offers": 348,
+      "wire_linked_games": 45
+    },
+    "definitions": "Offers are wire SOCMakeOffer records after removal of confirmed server echoes. Audience is the explicit recipient mask. Per-turn grouping uses only the earlier SQL anchor exported for messages in an aligned source turn, grouping by the SQL turn boundary and game. Unaligned offers contribute to audience counts only. No inference from silence or clears and no coverage of negotiation that occurred only in conversation.",
+    "four_seats": {
+      "aligned_active_offers_per_offer_turn": {
+        "1": 161,
+        "2": 16,
+        "3": 6
+      },
+      "confirmed_offer_echoes_removed": 213,
+      "games_with_offers": 19,
+      "multiple_active_offer_turns": 22,
+      "multiple_active_offer_turns_addressing_distinct_seats": 16,
+      "offers_after_echo_removal": 213,
+      "offers_by_recipient_count": {
+        "1": 213
+      },
+      "turn_aligned_offers": 211,
+      "turn_aligned_offers_by_active_seat": 211,
+      "turns_with_aligned_active_seat_offers": 183,
+      "wire_linked_games": 19
+    }
+  },
+  "tournament": {
+    "adjacent_exact_reverse_pairs": 16,
+    "completed_domestic_deals": 1366,
+    "completed_domestic_deals_per_turn": {
+      "0": 5888,
+      "1": 879,
+      "2": 159,
+      "3": 37,
+      "4": 12,
+      "5": 2
+    },
+    "coverage_definition": "Among all turns with a completed domestic deal, count turns where every observed deal fits the per-turn submission budget and term sizes shown. Assume the active seat sends all offers, every submission succeeds, and baskets are nonempty and disjoint. Actual submission counts, original proposers and broadcasts are unavailable.",
+    "deals_fitting_stock_basket": 903,
+    "domestic_baskets_oriented_to_turn_owner": {
+      "1_for_1": 704,
+      "1_for_2": 179,
+      "1_for_3": 96,
+      "1_for_4": 51,
+      "1_for_5": 9,
+      "1_for_6": 5,
+      "1_for_7": 1,
+      "2_for_1": 199,
+      "2_for_2": 67,
+      "2_for_3": 11,
+      "2_for_4": 3,
+      "2_for_5": 2,
+      "2_for_7": 1,
+      "3_for_1": 7,
+      "3_for_2": 14,
+      "3_for_3": 7,
+      "3_for_5": 1,
+      "3_for_6": 1,
+      "4_for_1": 3,
+      "4_for_2": 3,
+      "4_for_5": 1,
+      "5_for_1": 1
+    },
+    "example_two_consecutive_partner_trades_immediately_before_city": {
+      "active_seat": 1,
+      "game_id": "-NrRieP95pQGYOkIcnH8",
+      "post_setup_turn_one_based": 21,
+      "turn_events": [
+        [
+          "roll",
+          1,
+          4,
+          2
+        ],
+        [
+          "production_or_grant",
+          1,
+          "sheep"
+        ],
+        [
+          "production_or_grant",
+          3,
+          "sheep"
+        ],
+        [
+          "trade",
+          1,
+          3,
+          [
+            "ore"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "trade",
+          1,
+          2,
+          [
+            "brick",
+            "sheep"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          1,
+          "city"
+        ],
+        [
+          "end",
+          1
+        ]
+      ]
+    },
+    "explicit_offer_or_reply_markers": 0,
+    "games": 105,
+    "games_with_multiple_domestic_deals_on_one_turn": 80,
+    "multiple_deal_turns_with_later_build_or_card_purchase": 142,
+    "multiple_deal_turns_with_later_city": 29,
+    "multiple_deal_turns_with_multiple_partners": 62,
+    "post_setup_turn_segments": 6977,
+    "sequence_definition": "A post-setup turn ends at its end marker or the end of the recording, including a terminal segment with no roll. Later builds or card purchases occur strictly after the second domestic deal in the same turn. A build can include a free road. The reverse-pair sensitivity discards nonoverlapping consecutive event pairs with the same partner exchanging exactly the inverse multisets; no claim of intent.",
+    "turns_with_both_domestic_and_bank_deals": 386,
+    "turns_with_domestic_deals": 1089,
+    "turns_with_multiple_deals_after_removing_reverse_pairs": 197,
+    "turns_with_multiple_domestic_deals": 210,
+    "whole_trade_turn_coverage": {
+      "give_up_to_2_receive_up_to_1": {
+        "1": 656,
+        "2": 682,
+        "3": 685,
+        "unbounded": 685
+      },
+      "give_up_to_2_receive_up_to_2": {
+        "1": 793,
+        "2": 869,
+        "3": 886,
+        "unbounded": 890
+      },
+      "give_up_to_4_receive_up_to_4": {
+        "1": 873,
+        "2": 1022,
+        "3": 1057,
+        "unbounded": 1069
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ Use this index to find a study. Each row uses its own opponents and boards. For 
 
 | Area | Finding | Evidence |
 | --- | --- | --- |
+| Dynamic V9 trading | On 512 matched boards, the dynamic trader won 186 times versus 160 for released V9 (+5.08 percentage points, paired 95% interval +0.39 to +9.77). It closed multiple deals on 744 turns. Another 768 games isolated three trading features. | [Trading results](dynamic-market-arena/README.md) |
 | Funding scoring builds | Funding improved mean capped VP by 0.115 over v5 across 768 paired assignments; the win-rate interval included zero. The maintainer promoted it to the default. | [Funding](funding-default/README.md) |
 | Destination planning | V7 reached its first-road target in 54/128 games versus 22/128 for v6. Both won 50/128; the maintainer made destination planning the default. | [Destination promotion](destination-policy-promotion-2026-12-03/RESULT.md) |
 | Learned trade pricing | Learned pricing won 559/1,536 versus 449/1,536 for protected v7 in the primary confirmation. It became the default; a later v8 panel won 88/256 versus 82/256, with an interval spanning zero. | [V7 confirmation](v7-trade-promotion/RESULT.md) · [V8 panel](v8-pricing-at-scale/README.md) |
