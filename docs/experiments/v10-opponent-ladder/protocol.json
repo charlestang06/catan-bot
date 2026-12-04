@@ -1,0 +1,61 @@
+{
+  "role": "development",
+  "source_commit": "d02d5452d411b7f05fb26a26e3d3531db726e595",
+  "runtime": {
+    "source": "4ad8521de3160e735a8e360b8a987909496d1473c3c5abf67bc697f5a6fd2f58",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "hash_seed": "917406",
+    "hash_probe": -5123329526077123162
+  },
+  "selectors": {
+    "reference": {
+      "name": "v10-ladder-market",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"
+    },
+    "personalized": {
+      "name": "v10-opponent-ladder",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+opponent-specific-premium-ladder"
+    },
+    "v9": {
+      "name": "v9-discard-value",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1"
+    }
+  },
+  "board_seed": 411280739,
+  "range": [
+    2001000000,
+    2010000000
+  ],
+  "fields": [
+    "strong",
+    "mixed",
+    "human-style"
+  ],
+  "boards_per_field": 5,
+  "manifests_sha256": {
+    "strong": "fb84df1c4a8211a29c3696790e714c7f458e2c1c7133da607bcefec3abc9d3d4",
+    "mixed": "18d2c0ed310b5f266c41b8238050ca822f33d8b3762132d26a24db3d0ca5780f",
+    "human-style": "e8adf00206e24b999fda5a49c05fbb076d6f0559c4312eabd17a44c673b48282"
+  },
+  "primary": "personalized vs reference (plain ladder)",
+  "secondary": "v9 benchmark anchor",
+  "uncertainty": "four-seat board signed differences with 40000 bootstrap draws independently within each field, RNG 552017, two-sided exact board sign-flip",
+  "mechanism": "Identical price menus, holdings samples and purchase utilities. Four neutral initial observations regularize each seat\u2019s premium and total response rates. Only an explicitly addressed refusal or selected settlement updates the corresponding seat. Personalized odds rescale the bidding probability, bounded by visible affordability. Existing direct last offers remain available.",
+  "diagnostic": "At every real personalized quote call, compare a neutral ladder on the same view and public history. The denominator is a positive offer from either policy. Separate first divergence from subsequent same-state comparisons in the resulting personalized history, count same-turn follow-up opportunities, price changes, audience sets and ordering among shared recipients. Categories can overlap.",
+  "latency": "median per-game focal action and offer p95 milliseconds, fixed one worker per field",
+  "selection": "Separate development-only study. No stable V10 promotion or confirmation decision uses these games."
+}

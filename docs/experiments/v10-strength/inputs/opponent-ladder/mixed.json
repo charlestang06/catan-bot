@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Does receipt-based opponent willingness improve the unchanged premium-price ladder against the same public opponents? The primary paired contrast is personalized minus plain ladder. V9 anchors absolute win counts.",
+  "boards": [
+    2004371938,
+    2008354193,
+    2005155577,
+    2002583386,
+    2001986125
+  ],
+  "arms": {
+    "reference": "v10-ladder-market",
+    "personalized": "v10-opponent-ladder",
+    "v9": "v9-discard-value"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
