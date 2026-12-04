@@ -1,5 +1,8 @@
 # Reproduce the dynamic trading evaluation
 
+These commands reproduce the historical study under its frozen rules. For new
+V9 comparisons, use the [shared research harness](../../v9-research.md).
+
 From the repository root, the following suite checks market settlement, counteroffers, policy decisions, the desktop adapter and the existing trade, simulator and observation contracts. The Java cases use the official JSettlers JAR and a JDK. The separate [native game check](native/README.md) runs four Python players through the official server to a terminal winner.
 
 ```sh

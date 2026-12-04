@@ -1,0 +1,236 @@
+"""Resumable V9 research panels using the production evaluation and market loop."""
+
+from __future__ import annotations
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import platform
+import sys
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from importlib.metadata import version
+from multiprocessing import get_context
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+
+def digest(value):
+    return hashlib.sha256(json.dumps(
+        value, sort_keys=True, separators=(",", ":"), allow_nan=False
+    ).encode()).hexdigest()
+
+
+def identity():
+    from .engine_identity import verify_engine_installation
+
+    root = Path(__file__).resolve().parent
+    files = {
+        str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(root.rglob("*")) if p.suffix in {".py", ".json", ".pt", ".npz"}
+    }
+    files["pyproject.toml"] = hashlib.sha256(
+        (root.parents[1] / "pyproject.toml").read_bytes()
+    ).hexdigest()
+    seed = os.environ.get("PYTHONHASHSEED", "")
+    if not seed.isdecimal() or not 0 <= int(seed) < 2**32:
+        raise ValueError("start Python with a fixed numeric PYTHONHASHSEED")
+    return {
+        "source": digest(files), "engine": verify_engine_installation(),
+        "python": sys.version, "platform": platform.platform(),
+        "packages": {p: version(p) for p in ("numpy", "torch")},
+        "hash_seed": seed, "hash_probe": hash("v9-research-v1"),
+    }
+
+
+def validate(spec):
+    from .planner.v9_presets import V9_PLAYERS
+
+    required = {"version", "hypothesis", "role", "boards", "arms", "reference",
+                "opponent_lineup", "max_game_steps"}
+    if (not isinstance(spec, dict) or set(spec) != required
+            or type(spec["version"]) is not int or spec["version"] != 1):
+        raise ValueError("expected a version 1 research manifest with exact documented fields")
+    if not isinstance(spec["hypothesis"], str) or not spec["hypothesis"].strip():
+        raise ValueError("a hypothesis is required")
+    if spec["role"] not in {"smoke", "development", "confirmation"}:
+        raise ValueError("unknown research role")
+    boards = spec["boards"]
+    if (not isinstance(boards, list) or not boards
+            or any(type(b) is not int or b < 0 for b in boards)
+            or len(set(boards)) != len(boards)):
+        raise ValueError("boards must be unique nonnegative integers")
+    arms = spec["arms"]
+    supported = {*V9_PLAYERS, "planner", "heuristic", "greedy_no_trade"}
+    if (not isinstance(arms, dict) or len(arms) < 2
+            or any(not isinstance(n, str) or not n or not isinstance(p, str)
+                   or p not in supported for n, p in arms.items())
+            or spec["reference"] not in arms):
+        raise ValueError("declare at least two named supported arms and a reference")
+    lineup = spec["opponent_lineup"]
+    if (not isinstance(lineup, list) or len(lineup) != 3
+            or any(not isinstance(p, str) or p not in supported - {"planner"} for p in lineup)):
+        raise ValueError("declare three supported public opponents")
+    if type(spec["max_game_steps"]) is not int or spec["max_game_steps"] < 1:
+        raise ValueError("max_game_steps must be positive")
+    return spec
+
+
+def read(path):
+    packet = json.loads(path.read_text())
+    if packet["sha256"] != digest(packet["payload"]):
+        raise ValueError(f"artifact digest mismatch: {path}")
+    return packet["payload"]
+
+
+def publish(path, payload, *, reuse_block=False):
+    """Publish once; concurrent writers must agree exactly."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps({"payload": payload, "sha256": digest(payload)}, sort_keys=True)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        stream.write(data.encode())
+        stream.flush()
+        os.fsync(stream.fileno())
+    try:
+        try:
+            os.link(temporary, path)
+        except FileExistsError:
+            existing = read(path)
+            if reuse_block:
+                check_block(existing, payload["binding"])
+                payload = existing
+            elif existing != payload:
+                raise ValueError(f"conflicting frozen artifact: {path}") from None
+    finally:
+        temporary.unlink(missing_ok=True)
+    return payload
+
+
+def _worker(task):
+    import torch
+
+    from .evaluation import evaluate_blocks
+
+    key, binding = task
+    if identity() != binding["identity"]:
+        raise ValueError("worker runtime/source differs from frozen panel")
+    torch.set_num_threads(1)
+    rows = []
+    evaluate_blocks(
+        board_seeds=[binding["board"]], candidate=binding["policy"],
+        opponent_lineup=binding["opponents"], max_game_steps=binding["max_game_steps"],
+        corrected_topology=True, on_game_end=rows.append,
+    )
+    if identity() != binding["identity"]:
+        raise ValueError("source changed during gameplay")
+    return key, {"binding": binding, "rows": rows}
+
+
+def check_block(block, binding):
+    rows = block["rows"]
+    if (block["binding"] != binding or len(rows) != 4
+            or {r["seat"] for r in rows} != set(range(4))
+            or any(r["board_seed"] != binding["board"] for r in rows)):
+        raise ValueError("cached block does not match its frozen assignment")
+
+
+def summarize(spec, blocks):
+    comparisons = {}
+    reference = spec["reference"]
+    for arm in spec["arms"]:
+        if arm == reference:
+            continue
+        pairs = []
+        for board in spec["boards"]:
+            left = {r["seat"]: r for r in blocks[reference, board]["rows"]}
+            right = {r["seat"]: r for r in blocks[arm, board]["rows"]}
+            pairs.extend((left[s], right[s]) for s in range(4))
+        resolved = all(type(r.get("won")) is bool and r.get("terminated") is True
+                       and r.get("truncated") is False for pair in pairs for r in pair)
+        comparisons[arm] = {
+            "assignments": len(pairs), "resolved": resolved,
+            "unresolved_pairs": sum(any(type(r.get("won")) is not bool
+                                        or not r.get("terminated") or r.get("truncated")
+                                        for r in pair) for pair in pairs),
+            "wins_gained": sum(not a["won"] and b["won"] for a, b in pairs)
+            if resolved else None,
+            "wins_lost": sum(a["won"] and not b["won"] for a, b in pairs)
+            if resolved else None,
+            "win_rate_difference": sum(int(b["won"]) - int(a["won"]) for a, b in pairs)
+            / len(pairs) if resolved else None,
+        }
+    return {"comparisons": comparisons,
+            "note": "Descriptive paired outcomes; no automatic promotion or significance claim."}
+
+
+def run(spec, output, *, cache, workers=1):
+    validate(spec)
+    if type(workers) is not int or workers < 1:
+        raise ValueError("workers must be positive")
+    output, cache = Path(output), Path(cache)
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        frozen = identity()
+        publish(output / "manifest.json", {"spec": spec, "identity": frozen})
+        tasks, aliases, blocks = {}, {}, {}
+        reused = 0
+        for arm, policy in spec["arms"].items():
+            for board in spec["boards"]:
+                binding = {"identity": frozen, "board": board, "policy": policy,
+                           "opponents": spec["opponent_lineup"],
+                           "max_game_steps": spec["max_game_steps"]}
+                key = digest(binding)
+                aliases.setdefault(key, []).append((arm, board))
+                path = cache / f"{key}.json"
+                if path.exists():
+                    block = read(path)
+                    check_block(block, binding)
+                    blocks[arm, board] = block
+                    reused += 1
+                else:
+                    tasks[key] = binding
+
+        def save(result):
+            key, block = result
+            check_block(block, tasks[key])
+            block = publish(cache / f"{key}.json", block, reuse_block=True)
+            for assignment in aliases[key]:
+                blocks[assignment] = block
+            print(f"saved {len(blocks)}/{len(spec['arms']) * len(spec['boards'])} blocks",
+                  flush=True)
+
+        if workers == 1:
+            for task in tasks.items():
+                save(_worker(task))
+        else:
+            with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
+                for future in as_completed([pool.submit(_worker, t) for t in tasks.items()]):
+                    save(future.result())
+        if identity() != frozen:
+            raise ValueError("source changed during panel")
+        report = {**summarize(spec, blocks), "cached_arm_blocks": reused,
+                  "computed_blocks": len(tasks),
+                  "artifacts": {f"{arm}/{board}": digest(block["binding"])
+                                for (arm, board), block in blocks.items()}}
+        # The immutable result excludes invocation-specific cache accounting.
+        publish(output / "results.json", {k: v for k, v in report.items()
+                                          if k not in {"cached_arm_blocks", "computed_blocks"}})
+        return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cache", type=Path, required=True)
+    parser.add_argument("--workers", type=int, default=1)
+    args = parser.parse_args()
+    print(json.dumps(run(json.loads(args.manifest.read_text()), args.output,
+                         cache=args.cache, workers=args.workers), indent=2))
+
+
+if __name__ == "__main__":
+    main()

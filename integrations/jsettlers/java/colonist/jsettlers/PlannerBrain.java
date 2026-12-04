@@ -85,6 +85,11 @@ final class PlannerBrain extends SOCRobotBrain {
                 request = Arrays.copyOf(request, request.length + 1);
                 request[request.length - 1] = tradeReplies.take();
             }
+            // Archived experiment workers retain their original wire contract.
+            if (!bridge.archivedWorker) {
+                request = Arrays.copyOf(request, 24);
+                request[23] = game.getNumDevCards();
+            }
             int[] answer = bridge.choose(request);
             if (answer.length == 12 && answer[0] == (dynamicTrading ? -2 : -1) && propose) {
                 SOCTradeOffer outgoing = outgoingTrade(answer);

@@ -1,5 +1,10 @@
 # Fast paired experiment loop
 
+For current V9 research, use the
+[V9 research runner](v9-research.md). It uses the production multi-offer market,
+resumes four-seat board blocks, and reuses compatible baseline blocks across
+challengers. The older runners below retain their original policy and game rules.
+
 Use one JSON manifest to compare public policies on the same board seeds and
 four focal seats. The [paired CLI](../src/colonist_rl/experiment_cli.py) calls
 the existing evaluator; the [analysis command](../src/colonist_rl/experiment_analysis.py)

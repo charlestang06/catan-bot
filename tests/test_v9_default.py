@@ -65,8 +65,31 @@ def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
 
 
 @pytest.mark.gameplay
-def test_dynamic_control_reproduces_published_full_game_with_multi_deal_turns(tmp_path):
-    # games.jsonl.gz, dynamic arm on board 497620433, focal seat 0.
+@pytest.mark.parametrize(
+    ("preset", "identity", "outcome", "offers", "audiences", "followups"),
+    [
+        (
+            "v9-dynamic-control",
+            "public-planner-v9+purchase-market-v1",
+            (3, 7, 337),
+            (27, 5),
+            (6, 3),
+            (15, 1),
+        ),
+        (
+            "v9",
+            "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+            (2, 7, 325),
+            (18, 8),
+            (10, 2),
+            (9, 2),
+        ),
+    ],
+    ids=["previous-dynamic-control", "promoted-default"],
+)
+def test_supply_aware_v9_game_on_historical_board(
+    tmp_path, preset, identity, outcome, offers, audiences, followups
+):
     path = tmp_path / "game.json"
     subprocess.run(
         [
@@ -74,8 +97,7 @@ def test_dynamic_control_reproduces_published_full_game_with_multi_deal_turns(tm
             "-m",
             "colonist_rl",
             "simulate",
-            "--candidate",
-            "v9-dynamic-control",
+            *(["--candidate", preset] if preset != "v9" else []),
             "--games",
             "1",
             "--seed",
@@ -90,15 +112,11 @@ def test_dynamic_control_reproduces_published_full_game_with_multi_deal_turns(tm
         timeout=120,
     )
     report = json.loads(path.read_text())
-    assert report["candidate"] == report["baseline"] == "v9-dynamic-control"
-    assert (
-        report["candidate_identity"]
-        == report["baseline_identity"]
-        == "public-planner-v9+purchase-market-v1"
-    )
+    assert report["candidate"] == report["baseline"] == preset
+    assert report["candidate_identity"] == report["baseline_identity"] == identity
     assert report["resolved_games"] == 1 and report["truncations"] == 0
     (row,) = report["outcomes"]
-    assert (row["winner"], row["victory_points"], row["steps"]) == (2, 7, 249)
-    assert (row["focal_offers"], row["focal_offers_accepted"]) == (23, 8)
-    assert (row["focal_multi_recipient_offers"], row["focal_broadcast_offers"]) == (14, 1)
-    assert (row["focal_followup_offers"], row["focal_multi_deal_turns"]) == (14, 2)
+    assert (row["winner"], row["victory_points"], row["steps"]) == outcome
+    assert (row["focal_offers"], row["focal_offers_accepted"]) == offers
+    assert (row["focal_multi_recipient_offers"], row["focal_broadcast_offers"]) == audiences
+    assert (row["focal_followup_offers"], row["focal_multi_deal_turns"]) == followups

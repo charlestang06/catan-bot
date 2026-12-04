@@ -301,6 +301,7 @@ class FourPlayerGame:
             "roads": roads,
             "robber_tile": self._coordinate_to_tile[state.board.robber_coordinate],
             "legal_actions": legal,
+            "development_cards_remaining": len(state.development_listdeck),
             "beliefs": self._ledgers[p].summaries(),
             "events": tuple(self._events[p][-64:]),
         }

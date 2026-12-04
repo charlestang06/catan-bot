@@ -293,7 +293,18 @@ def test_practice_decision(practice_client, case, tmp_path):
 
 
 @pytest.mark.gameplay
-def test_practice_worker_receives_public_card_and_spending_history(practice_client, tmp_path):
+@pytest.mark.parametrize(
+    ("opponent", "pinned", "expected_remaining"),
+    [
+        ("v8", False, 0),
+        ("v9-dynamic", False, 0),
+        ("v9-dynamic-control", True, 0),
+        ("v9-dynamic", True, None),
+    ],
+)
+def test_practice_worker_receives_public_card_and_spending_history(
+    practice_client, tmp_path, opponent, pinned, expected_remaining
+):
     root, classpath = practice_client
     capture = tmp_path / "view.json"
     worker = tmp_path / "observed-worker"
@@ -302,12 +313,13 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         "import json, os\n"
         "from dataclasses import asdict\n"
         "from colonist_rl.adapters import jsettlers\n"
-        "act = jsettlers.PlannerPolicy.act\n"
-        "def observe(self, view):\n"
+        "trace = jsettlers._Session._trace_hidden_vp\n"
+        "def observe(self, view, native):\n"
         "    with open(os.environ['PRACTICE_TEST_CAPTURE'], 'w') as out:\n"
-        "        json.dump([view.player_id, view.development, [asdict(e) for e in view.events]], out)\n"
-        "    return act(self, view)\n"
-        "jsettlers.PlannerPolicy.act = observe\n"
+        "        json.dump([view.player_id, view.development, [asdict(e) for e in view.events], "
+        "view.development_cards_remaining], out)\n"
+        "    return trace(self, view, native)\n"
+        "jsettlers._Session._trace_hidden_vp = observe\n"
         "jsettlers.main()\n"
     )
     worker.chmod(0o755)
@@ -315,6 +327,7 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         [
             "java",
             f"-Dcatan.python={worker}",
+            *(["-Dcatan.dynamicWorker=archived-worker.py"] if pinned else []),
             "-cp",
             classpath,
             "soc.robot.PracticePlannerTest",
@@ -324,7 +337,7 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         env={
             **os.environ,
             "PYTHONPATH": str(root / "src"),
-            "CATAN_PRACTICE_OPPONENT": "v8",
+            "CATAN_PRACTICE_OPPONENT": opponent,
             "PRACTICE_TEST_CAPTURE": str(capture),
             "CATAN_TRACE": "true",
         },
@@ -336,7 +349,8 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
     assert "Catan public VP estimate turn=" in run.stderr
     assert "seat=0 held=1 VP_per_card=" in run.stderr
     assert "at_least_one_VP=" in run.stderr
-    actor, own, events = json.loads(capture.read_text())
+    actor, own, events, remaining = json.loads(capture.read_text())
+    assert remaining == expected_remaining
     assert (actor, own) == (2, [0, 0, 0, 0, 1])
     assert [e["actor"] for e in events if e["kind"] == "END_TURN"] == [2, 3, 0, 1] * 4
     relevant = [e for e in events if e["kind"] != "END_TURN"]

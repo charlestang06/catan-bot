@@ -129,6 +129,8 @@ def _cards(view, rivals):
         knights.append((hand == 0).sum(1))
         vp.append((hand == 4).sum(1))
         start += p.development_count
+    if view.development_cards_remaining is not None:
+        remaining = min(remaining, max(0, view.development_cards_remaining))
     return faces[:, :remaining], np.array(knights).T, np.array(vp).T
 
 

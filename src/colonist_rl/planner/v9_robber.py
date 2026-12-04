@@ -104,7 +104,12 @@ def _score_inventory(state, hands):
     )
     cols = [np.broadcast_to(x, shape) for x in scalars]
     coded = features(
-        *cols, hands, np.broadcast_to(state.income, hands.shape), state.ratios, state.turn
+        *cols,
+        hands,
+        np.broadcast_to(state.income, hands.shape),
+        state.ratios,
+        state.turn,
+        development_available=state.development_available,
     )
     return coded @ model()
 

@@ -239,6 +239,8 @@ def _choose_economic(view: Observation, goal: str) -> Action:
     deck_has_cards = sum(e.kind == _DEVELOPMENT for e in view.events) < sum(
         view.rules.development_cards
     )
+    if view.development_cards_remaining is not None:
+        deck_has_cards = view.development_cards_remaining > 0
     by_kind = {
         "BUILD_CITY": city_scores,
         "BUILD_SETTLEMENT": settlement_scores,

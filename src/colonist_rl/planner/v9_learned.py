@@ -14,6 +14,7 @@ from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import RESOURCES, Road
 from ..incoming_trade_risk import protect_against_winning_trade
 from ..settlement_sites import connected_settlement_sites
+from .exact_trade import development_purchase_available
 from .immediate_turn_win import immediate_win_action
 from .road_building_finish import find_road_building_finish
 from .road_plan_value import board_production, maritime_ratios
@@ -45,6 +46,10 @@ NAMES = (
 )
 INTERACTIONS = (0, 1, 2, 5, 6, 7, 8, 9, 21, 22, 23, 24, 25)
 COLUMNS = NAMES + tuple("late_" + NAMES[i] for i in INTERACTIONS)
+_DEVELOPMENT_RECIPE_COLUMNS = tuple(
+    i for i, name in enumerate(COLUMNS)
+    if name in ("dev_income", "dev_stock", "late_dev_income", "late_dev_stock")
+)
 ECONOMIC = ("BUILD_CITY", "BUILD_SETTLEMENT", "BUY_DEVELOPMENT_CARD", "BUILD_ROAD")
 COST = {k: np.asarray(PUBLIC_BUILD_COSTS[k]) for k in ECONOMIC}
 
@@ -63,6 +68,8 @@ def features(
     income,
     ratios,
     turn,
+    *,
+    development_available=True,
 ):
     """Support one state or a batch. Production is expected cards per die roll."""
     h = np.moveaxis(np.asarray(hand), -1, 0)
@@ -94,7 +101,11 @@ def features(
         np.minimum.reduce([hw, hb, np.ones_like(hw)]),
     )
     phase = np.clip((np.asarray(turn) - 12) / 65, 0, 1)
-    return np.stack((*raw, *(raw[i] * phase for i in INTERACTIONS)), axis=-1)
+    row = np.stack((*raw, *(raw[i] * phase for i in INTERACTIONS)), axis=-1)
+    if not development_available:
+        # Held cards and general resource value still matter after the deck runs out.
+        row[..., _DEVELOPMENT_RECIPE_COLUMNS] = 0
+    return row
 
 
 @lru_cache(maxsize=1)
@@ -120,26 +131,27 @@ class Inventory:
     income: np.ndarray
     ratios: np.ndarray
     turn: int
+    development_available: bool = True
 
     def value(self, hand=None):
         cards = self.hand if hand is None else hand
-        return self.score(
-            features(
-                self.points,
-                self.cards,
-                self.knights,
-                self.army,
-                self.road_award,
-                self.length,
-                bool(self.sites),
-                len(self.homes),
-                self.cities,
-                cards,
-                self.income,
-                self.ratios,
-                self.turn,
-            )
+        row = features(
+            self.points,
+            self.cards,
+            self.knights,
+            self.army,
+            self.road_award,
+            self.length,
+            bool(self.sites),
+            len(self.homes),
+            self.cities,
+            cards,
+            self.income,
+            self.ratios,
+            self.turn,
+            development_available=self.development_available,
         )
+        return self.score(row)
 
     @staticmethod
     def score(design):
@@ -184,6 +196,7 @@ class LocalEconomy:
             income,
             maritime_ratios(self.ports, self.owned),
             view.context.turn_number,
+            development_purchase_available(view),
         )
         self.options = {}
         if p.cities_left:
@@ -209,12 +222,11 @@ class LocalEconomy:
                     income=income + self.pips[vertex],
                 )
                 self.options[("BUILD_SETTLEMENT", vertex)] = after
-        # The deck size is public from the supply minus public purchases and plays
-        # only in some adapters. Never assume a buy inside a known empty deck.
-        public_removed = sum(q.development_count + q.played_knights for q in view.players)
-        if public_removed < sum(view.rules.development_cards):
+        if self.root.development_available:
             self.options[("BUY_DEVELOPMENT_CARD", None)] = replace(
-                self.root, cards=self.root.cards + 1
+                self.root,
+                cards=self.root.cards + 1,
+                development_available=view.development_cards_remaining != 1,
             )
 
     def price(self, hand, allow_next=True):
