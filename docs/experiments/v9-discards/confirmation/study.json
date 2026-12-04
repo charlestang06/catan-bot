@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "hypothesis": "The selected whole-hand value discard policy improves paired focal wins over the previous dynamic V9 player on fresh boards.",
+  "role": "confirmation",
+  "boards": [
+    729107300, 729107301, 729107302, 729107303, 729107304, 729107305,
+    729107306, 729107307, 729107308, 729107309, 729107310, 729107311,
+    729107312, 729107313, 729107314, 729107315, 729107316, 729107317,
+    729107318, 729107319, 729107320, 729107321, 729107322, 729107323
+  ],
+  "arms": {"previous": "v9-discard-heuristic", "default": "v9"},
+  "reference": "previous",
+  "opponent_lineup": ["v9-discard-heuristic", "heuristic", "greedy_no_trade"],
+  "max_game_steps": 4000
+}
