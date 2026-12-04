@@ -6,6 +6,8 @@ Every seat begins with the same four neutral prior observations. An addressed re
 
 With neutral priors, the new planner and the original ladder from commit `a6ff84c3779e26c57b3dfa1597f0f8b22fb7a3c1` produced identical ordered audiences and terms on 195 stored production development quote menus. Of those, 142 proposed a trade. During this study, each personalized decision records the plain selection using the same purchase calculations, position and public turn history.
 
+The personalized ladder won 27 of 60 games, compared with 28 for the plain ladder and 23 for pinned V9. Its personalized-minus-plain win-rate difference was −1.67 percentage points, with a 95% board-bootstrap interval from −10.00 to +6.67. It changed 504 of 2,370 reached offer opportunities (21.3%), settled 610 outgoing trades from 2,174 invitations, and paid 0.866 cards per card acquired. The plain ladder settled 592 trades from 2,312 invitations and paid 0.864. [Paired field results and bargaining outcomes](REPORT.md)
+
 ## Reproduce
 
 Use the pinned Python environment in a checkout containing this study. Run from the project root. Review the original manifest JSONs in `docs/experiments/v10-strength/inputs/opponent-ladder`. The analyzer verifies their digests, regenerated board IDs, player identities, source and all checksummed four-game blocks.
@@ -21,4 +23,15 @@ do
 done
 .venv/bin/python docs/experiments/v10-opponent-ladder/report.py \
   "runs/$stage/records" runs/v9-research-cache --output "runs/$stage/report"
+```
+
+
+To verify the archived games without playing again, use the same environment and extract the original packets into an empty directory. The output reproduces the report, numeric summary and compressed archive.
+
+```sh
+mkdir -p runs/verify-opponent-ladder
+tar -xzf docs/experiments/v10-opponent-ladder/receipts.tar.gz -C runs/verify-opponent-ladder
+.venv/bin/python docs/experiments/v10-opponent-ladder/report.py \
+  runs/verify-opponent-ladder/records runs/verify-opponent-ladder/cache \
+  --output runs/verify-opponent-ladder/recomputed
 ```

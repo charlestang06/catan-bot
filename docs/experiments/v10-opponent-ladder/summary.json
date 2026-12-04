@@ -1,0 +1,408 @@
+{
+  "statistics": {
+    "strong": {
+      "reference": {
+        "n": 20,
+        "wins": 8,
+        "unresolved": 0,
+        "vp": 8.05,
+        "median_p95_ms": 83.38405844915539,
+        "median_quote_p95_ms": 37.12644775077931,
+        "changes": {
+          "premium_sale": 315
+        },
+        "focal_offers": 721,
+        "focal_offers_accepted": 188,
+        "focal_cards_paid": 255,
+        "focal_cards_acquired": 268
+      },
+      "personalized": {
+        "n": 20,
+        "wins": 6,
+        "unresolved": 0,
+        "vp": 8.0,
+        "median_p95_ms": 89.80215627307189,
+        "median_quote_p95_ms": 31.481837599130785,
+        "changes": {
+          "changed_audience": 47,
+          "changed_opportunities": 136,
+          "changed_price": 51,
+          "first_changes": 20,
+          "followup_opportunities_on_changed_turn": 120,
+          "later_changes": 116,
+          "matched_offer_opportunities": 721,
+          "matched_quote_calls": 1007,
+          "observed_refusals": 747,
+          "observed_settlements": 181,
+          "opportunities_after_first_change": 528,
+          "premium_menus": 592,
+          "premium_sale": 243,
+          "withheld_offers": 61,
+          "changed_recipient_order": 15,
+          "added_offers": 1
+        },
+        "focal_offers": 660,
+        "focal_offers_accepted": 181,
+        "focal_cards_paid": 245,
+        "focal_cards_acquired": 255
+      },
+      "v9": {
+        "n": 20,
+        "wins": 8,
+        "unresolved": 0,
+        "vp": 8.4,
+        "median_p95_ms": 76.95557722745434,
+        "median_quote_p95_ms": 29.239833300016464,
+        "changes": {},
+        "focal_offers": 547,
+        "focal_offers_accepted": 168,
+        "focal_cards_paid": 248,
+        "focal_cards_acquired": 176
+      },
+      "paired": {
+        "gained": 0,
+        "lost": 2,
+        "difference_pp": -10.0,
+        "board_bootstrap_95_pp": [
+          -20.0,
+          0.0
+        ],
+        "board_sign_flip_p": 0.5,
+        "unresolved": 0
+      },
+      "paired_v9": {
+        "gained": 1,
+        "lost": 3,
+        "difference_pp": -10.0,
+        "board_bootstrap_95_pp": [
+          -35.0,
+          10.0
+        ],
+        "board_sign_flip_p": 0.75,
+        "unresolved": 0
+      }
+    },
+    "mixed": {
+      "reference": {
+        "n": 20,
+        "wins": 15,
+        "unresolved": 0,
+        "vp": 9.35,
+        "median_p95_ms": 82.06436240070613,
+        "median_quote_p95_ms": 41.797425400000066,
+        "changes": {
+          "premium_sale": 453
+        },
+        "focal_offers": 829,
+        "focal_offers_accepted": 168,
+        "focal_cards_paid": 206,
+        "focal_cards_acquired": 247
+      },
+      "personalized": {
+        "n": 20,
+        "wins": 16,
+        "unresolved": 0,
+        "vp": 9.35,
+        "median_p95_ms": 77.17224677689953,
+        "median_quote_p95_ms": 40.33497694981634,
+        "changes": {
+          "changed_opportunities": 223,
+          "changed_price": 111,
+          "changed_recipient_order": 23,
+          "first_changes": 20,
+          "followup_opportunities_on_changed_turn": 200,
+          "later_changes": 203,
+          "matched_offer_opportunities": 866,
+          "matched_quote_calls": 1041,
+          "observed_refusals": 940,
+          "observed_settlements": 175,
+          "opportunities_after_first_change": 699,
+          "premium_menus": 714,
+          "premium_sale": 363,
+          "withheld_offers": 70,
+          "changed_audience": 97,
+          "added_offers": 1
+        },
+        "focal_offers": 796,
+        "focal_offers_accepted": 175,
+        "focal_cards_paid": 221,
+        "focal_cards_acquired": 260
+      },
+      "v9": {
+        "n": 20,
+        "wins": 13,
+        "unresolved": 0,
+        "vp": 8.8,
+        "median_p95_ms": 59.765688374318415,
+        "median_quote_p95_ms": 24.064005472428065,
+        "changes": {},
+        "focal_offers": 647,
+        "focal_offers_accepted": 167,
+        "focal_cards_paid": 223,
+        "focal_cards_acquired": 181
+      },
+      "paired": {
+        "gained": 2,
+        "lost": 1,
+        "difference_pp": 5.0,
+        "board_bootstrap_95_pp": [
+          -10.0,
+          20.0
+        ],
+        "board_sign_flip_p": 1.0,
+        "unresolved": 0
+      },
+      "paired_v9": {
+        "gained": 4,
+        "lost": 1,
+        "difference_pp": 15.0,
+        "board_bootstrap_95_pp": [
+          -10.0,
+          35.0
+        ],
+        "board_sign_flip_p": 0.5,
+        "unresolved": 0
+      }
+    },
+    "human-style": {
+      "reference": {
+        "n": 20,
+        "wins": 5,
+        "unresolved": 0,
+        "vp": 7.65,
+        "median_p95_ms": 70.0802520761499,
+        "median_quote_p95_ms": 31.64287695071834,
+        "changes": {
+          "premium_sale": 384
+        },
+        "focal_offers": 762,
+        "focal_offers_accepted": 236,
+        "focal_cards_paid": 282,
+        "focal_cards_acquired": 345
+      },
+      "personalized": {
+        "n": 20,
+        "wins": 5,
+        "unresolved": 0,
+        "vp": 7.8,
+        "median_p95_ms": 81.99071249837286,
+        "median_quote_p95_ms": 37.362928152651875,
+        "changes": {
+          "changed_opportunities": 145,
+          "first_changes": 20,
+          "followup_opportunities_on_changed_turn": 120,
+          "later_changes": 125,
+          "matched_offer_opportunities": 783,
+          "matched_quote_calls": 1093,
+          "observed_refusals": 719,
+          "observed_settlements": 254,
+          "opportunities_after_first_change": 559,
+          "premium_menus": 651,
+          "premium_sale": 316,
+          "withheld_offers": 65,
+          "changed_audience": 43,
+          "changed_price": 47,
+          "changed_recipient_order": 14,
+          "added_offers": 3
+        },
+        "focal_offers": 718,
+        "focal_offers_accepted": 254,
+        "focal_cards_paid": 304,
+        "focal_cards_acquired": 374
+      },
+      "v9": {
+        "n": 20,
+        "wins": 2,
+        "unresolved": 0,
+        "vp": 6.85,
+        "median_p95_ms": 77.36088464789644,
+        "median_quote_p95_ms": 25.77534275096695,
+        "changes": {},
+        "focal_offers": 476,
+        "focal_offers_accepted": 199,
+        "focal_cards_paid": 260,
+        "focal_cards_acquired": 215
+      },
+      "paired": {
+        "gained": 2,
+        "lost": 2,
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          -15.0,
+          15.0
+        ],
+        "board_sign_flip_p": 1.0,
+        "unresolved": 0
+      },
+      "paired_v9": {
+        "gained": 4,
+        "lost": 1,
+        "difference_pp": 15.0,
+        "board_bootstrap_95_pp": [
+          5.0,
+          25.0
+        ],
+        "board_sign_flip_p": 0.25,
+        "unresolved": 0
+      }
+    },
+    "pooled": {
+      "reference": {
+        "n": 60,
+        "wins": 28,
+        "unresolved": 0,
+        "vp": 8.35,
+        "median_p95_ms": 73.91211987396673,
+        "median_quote_p95_ms": 36.57308825077051,
+        "changes": {
+          "premium_sale": 1152
+        },
+        "focal_offers": 2312,
+        "focal_offers_accepted": 592,
+        "focal_cards_paid": 743,
+        "focal_cards_acquired": 860
+      },
+      "personalized": {
+        "n": 60,
+        "wins": 27,
+        "unresolved": 0,
+        "vp": 8.383333333333333,
+        "median_p95_ms": 82.25931260167269,
+        "median_quote_p95_ms": 35.24967939665656,
+        "changes": {
+          "changed_audience": 187,
+          "changed_opportunities": 504,
+          "changed_price": 209,
+          "first_changes": 60,
+          "followup_opportunities_on_changed_turn": 440,
+          "later_changes": 444,
+          "matched_offer_opportunities": 2370,
+          "matched_quote_calls": 3141,
+          "observed_refusals": 2406,
+          "observed_settlements": 610,
+          "opportunities_after_first_change": 1786,
+          "premium_menus": 1957,
+          "premium_sale": 922,
+          "withheld_offers": 196,
+          "changed_recipient_order": 52,
+          "added_offers": 5
+        },
+        "focal_offers": 2174,
+        "focal_offers_accepted": 610,
+        "focal_cards_paid": 770,
+        "focal_cards_acquired": 889
+      },
+      "v9": {
+        "n": 60,
+        "wins": 23,
+        "unresolved": 0,
+        "vp": 8.016666666666667,
+        "median_p95_ms": 73.38260845044717,
+        "median_quote_p95_ms": 26.773415398747595,
+        "changes": {},
+        "focal_offers": 1670,
+        "focal_offers_accepted": 534,
+        "focal_cards_paid": 731,
+        "focal_cards_acquired": 572
+      },
+      "paired": {
+        "gained": 4,
+        "lost": 5,
+        "difference_pp": -1.6666666666666667,
+        "board_bootstrap_95_pp": [
+          -10.000000000000002,
+          6.666666666666667
+        ],
+        "board_sign_flip_p": 1.0,
+        "unresolved": 0
+      },
+      "paired_v9": {
+        "gained": 9,
+        "lost": 5,
+        "difference_pp": 6.666666666666667,
+        "board_bootstrap_95_pp": [
+          -5.0,
+          16.666666666666668
+        ],
+        "board_sign_flip_p": 0.46484375,
+        "unresolved": 0
+      }
+    }
+  },
+  "evidence": {
+    "strong": {
+      "changed_audience": 47,
+      "changed_opportunities": 136,
+      "changed_price": 51,
+      "first_changes": 20,
+      "followup_opportunities_on_changed_turn": 120,
+      "later_changes": 116,
+      "matched_offer_opportunities": 721,
+      "matched_quote_calls": 1007,
+      "observed_refusals": 747,
+      "observed_settlements": 181,
+      "opportunities_after_first_change": 528,
+      "premium_menus": 592,
+      "premium_sale": 243,
+      "withheld_offers": 61,
+      "changed_recipient_order": 15,
+      "added_offers": 1
+    },
+    "mixed": {
+      "changed_opportunities": 223,
+      "changed_price": 111,
+      "changed_recipient_order": 23,
+      "first_changes": 20,
+      "followup_opportunities_on_changed_turn": 200,
+      "later_changes": 203,
+      "matched_offer_opportunities": 866,
+      "matched_quote_calls": 1041,
+      "observed_refusals": 940,
+      "observed_settlements": 175,
+      "opportunities_after_first_change": 699,
+      "premium_menus": 714,
+      "premium_sale": 363,
+      "withheld_offers": 70,
+      "changed_audience": 97,
+      "added_offers": 1
+    },
+    "human-style": {
+      "changed_opportunities": 145,
+      "first_changes": 20,
+      "followup_opportunities_on_changed_turn": 120,
+      "later_changes": 125,
+      "matched_offer_opportunities": 783,
+      "matched_quote_calls": 1093,
+      "observed_refusals": 719,
+      "observed_settlements": 254,
+      "opportunities_after_first_change": 559,
+      "premium_menus": 651,
+      "premium_sale": 316,
+      "withheld_offers": 65,
+      "changed_audience": 43,
+      "changed_price": 47,
+      "changed_recipient_order": 14,
+      "added_offers": 3
+    },
+    "pooled": {
+      "changed_audience": 187,
+      "changed_opportunities": 504,
+      "changed_price": 209,
+      "first_changes": 60,
+      "followup_opportunities_on_changed_turn": 440,
+      "later_changes": 444,
+      "matched_offer_opportunities": 2370,
+      "matched_quote_calls": 3141,
+      "observed_refusals": 2406,
+      "observed_settlements": 610,
+      "opportunities_after_first_change": 1786,
+      "premium_menus": 1957,
+      "premium_sale": 922,
+      "withheld_offers": 196,
+      "changed_recipient_order": 52,
+      "added_offers": 5
+    }
+  },
+  "source": "4ad8521de3160e735a8e360b8a987909496d1473c3c5abf67bc697f5a6fd2f58",
+  "archive_sha256": "e25aa87c172ea0e671bd8e0846b5dbb5a8addf2aac2418925998656cabea7043"
+}

@@ -63,6 +63,17 @@ def render(table, counters, digest):
         "| Field | Personalized wins | Plain ladder wins | V9 wins | Gained / lost | Difference, pp [95% CI] | Exact p | Unresolved, personalized / plain / V9 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
+    pooled = table["pooled"]
+    primary = pooled["paired"]
+    if not primary["unresolved"]:
+        lo, hi = primary["board_bootstrap_95_pp"]
+        first = (
+            f"The personalized ladder won {pooled['personalized']['wins']}/{pooled['personalized']['n']} games. "
+            f"The plain ladder won {pooled['reference']['wins']} and pinned V9 won {pooled['v9']['wins']}. "
+            f"The paired change from the plain ladder was {primary['difference_pp']:+.2f} percentage points "
+            f"(95% board-bootstrap interval {lo:+.2f} to {hi:+.2f})."
+        )
+        lines[2:2] = [first, ""]
     for field, data in table.items():
         a, b, c = (data[k] for k in ("personalized", "reference", "v9"))
         p = data["paired"]
