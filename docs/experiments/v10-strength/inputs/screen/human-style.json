@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen: matched win-rate test in the human-style field",
+  "boards": [
+    1791645251,
+    1606618933,
+    1664536545
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "growth": "v10-growth",
+    "recipe": "v10-recipe",
+    "spend": "v10-production",
+    "tempo": "v10-tempo",
+    "surplus": "v10-surplus",
+    "reserved": "v10-reserved",
+    "growth-all": "v10-growth-all",
+    "recipe-all": "v10-recipe-all",
+    "production-tempo": "v10-production-tempo"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

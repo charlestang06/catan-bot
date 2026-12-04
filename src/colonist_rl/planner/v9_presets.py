@@ -23,7 +23,22 @@ _V10_MOVES = {
     "v10-opening": ("v10", "MarketOpeningPolicy"),
     "v10-opening-economy": ("v10", "EconomyOpeningPolicy"),
 }
-_POLICIES = {**_DIRECTED, **_DISCARD, **CONTEST_PRESETS, **_V10_MOVES}
+_STRENGTH_MOVES = {
+    "v10-growth": ("v10_strength", "GrowthPlanner"),
+    "v10-recipe": ("v10_strength", "RecipePlanner"),
+    "v10-production": ("v10_strength", "EconomyPlanner"),
+    "v10-growth-production": ("v10_strength", "GrowthEconomy"),
+    "v10-recipe-production": ("v10_strength", "RecipeEconomy"),
+}
+_STRENGTH_MARKETS = {
+    "v10-tempo": "v9-discard-value",
+    "v10-surplus": "v9-discard-value",
+    "v10-reserved": "v9-discard-value",
+    "v10-growth-all": "v10-growth-production",
+    "v10-recipe-all": "v10-recipe-production",
+    "v10-production-tempo": "v10-production",
+}
+_POLICIES = {**_STRENGTH_MOVES, **_DIRECTED, **_DISCARD, **CONTEST_PRESETS, **_V10_MOVES}
 HUMAN_PROXY = "human-tournament-v2"
 V9_PRESETS = tuple(_DIRECTED)
 V9_DEFAULT_BASE = "v9-discard-value"
@@ -36,6 +51,8 @@ DYNAMIC_V9_BASES = {
     **{name: name for name in _DISCARD},
     **{name: name for name in CONTEST_PRESETS},
     **{name: name for name in _V10_MOVES},
+    **{name: name for name in _STRENGTH_MOVES},
+    **_STRENGTH_MARKETS,
     "v10-trade": V9_DEFAULT_BASE,
     "v10-trade-cheap": V9_DEFAULT_BASE,
 }
@@ -51,6 +68,14 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
+    if name in {"v10-tempo", "v10-growth-all", "v10-recipe-all", "v10-production-tempo"}:
+        from ..v10_tempo_trade import TempoTradePolicy
+
+        return TempoTradePolicy
+    if name in {"v10-surplus", "v10-reserved"}:
+        from ..v10_surplus_market import ReservedSeller, SurplusMarket
+
+        return SurplusMarket if name == "v10-surplus" else ReservedSeller
     if name in {"v10", "v10-trade"}:
         from ..v10_trade import V10TradePolicy
 

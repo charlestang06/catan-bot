@@ -1,0 +1,9 @@
+# V10 strength qualification
+
+The incumbent is the `v9-discard-value` player and weights from annotated tag `v9-reference-2026-12-04`. The first `v10` prerelease failed its confirmation test. Full games use the shared production multi-offer evaluator, a 4,000-step limit and all four focal seats. Use the three equally weighted pinned benchmark fields. Compare arms on identical board and seat assignments within a field. Keep all development and confirmation layouts disjoint.
+
+In the initial screen, compare new opening, spending, seller and proposer policies and combinations on three randomly generated boards per field. Use development results only to choose finalists. Validate plausible finalists on a larger, independent development panel before confirmation. Freeze the selected runtime, identifiers, checkpoints, opponent lineups, exact seeds, criteria, and analysis method before opening a confirmation panel. Treat any subsequent policy change as a new candidate.
+
+For a first stable V10, require all confirmation games resolved, a paired gain of at least five percentage points, a positive lower 95% stratified board-bootstrap bound, a two-sided board sign-flip p at most 0.05, and median per-game p95 decision and quote latency within twice the reference. Report all three fields and gained/lost outcomes. Only one policy from this search may see the first confirmation panel. If it fails, keep that outcome in the record and use fresh confirmation boards and a fresh predeclared error budget for any future claim. An economic metric cannot substitute for more wins.
+
+Use the production runner's cache, `PYTHONHASHSEED=917406`, and one BLAS, OpenMP and Torch thread per worker. The game records include focal decision changes, timing, builds and market receipts. Archive sources and game records for results presented as a release.
