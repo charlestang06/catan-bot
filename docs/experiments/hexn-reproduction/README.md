@@ -2,6 +2,8 @@
 
 We verified HexN's published two-player results, trained fresh networks with the author's PPO code and ran paired-rollout search on the resulting checkpoints. We also tested opening search on this project's four-player v8 planner and built a separate four-player policy with an action-conditioned resource forecast. [Research paper](https://hexn.brsm.dev/papers/StMarie2026-TwoPlayerCatan.pdf) · [Archived games](https://doi.org/10.57967/hf/11587) · [Four-player architecture and training plan](ARCHITECTURE.md)
 
+For the repaired four-player opener, the trained weights, and its comparison with the original checkpoints, see the [settlement training and evaluation report](OPENING-REPAIR.md).
+
 ## Against three stock v8 opponents
 
 Keep stock v8 for starting settlements. We tested four opening policies on the same eight fresh boards, rotating the focal player through all four seats. Each policy chose only its two starting settlements. V8 chose every road and every later move, and domestic offers were disabled. The two evaluation runners agreed on all 32 stock winners and all 64 stock settlement placements. [Comparison protocol](PROTOCOL.md)
