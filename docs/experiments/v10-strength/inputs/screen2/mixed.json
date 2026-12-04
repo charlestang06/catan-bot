@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen2: matched win-rate test in the mixed field",
+  "boards": [
+    1900723501,
+    1907404984,
+    1871127871
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "expert": "v10-expert",
+    "army": "v10-army",
+    "expert-army": "v10-expert-army",
+    "next-seller": "v10-next-seller",
+    "liquid": "v10-liquid-seller",
+    "surplus": "v10-surplus",
+    "pressure": "v10-pressure",
+    "early-reserved": "v10-early-reserved"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

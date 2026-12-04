@@ -1,0 +1,46 @@
+{
+  "features": [
+    "gross_pips",
+    "scarcity_weighted_pips",
+    "ore_pips",
+    "city_rate",
+    "dev_rate",
+    "settlement_rate",
+    "port_production",
+    "number_coverage",
+    "wood_initial_cards",
+    "roll_8_affordable_build_city",
+    "roll_16_affordable_build_settlement"
+  ],
+  "coefficients": [
+    0.018914261,
+    -0.001783616,
+    -0.016299225,
+    0.081802538,
+    0.016441452,
+    0.021857718,
+    -0.016882827,
+    -0.048382419,
+    -0.016655712,
+    0.361717031,
+    -0.0209447
+  ],
+  "train_boards": 2200,
+  "audit_boards": 510,
+  "development": {
+    "observations": 3730,
+    "mean_centered_squared_error": 0.190571,
+    "group_centered_constant_error": 0.192659,
+    "discordant_comparisons_correct": 65,
+    "incorrect": 31,
+    "tied_score": 2
+  },
+  "holdout": {
+    "observations": 838,
+    "mean_centered_squared_error": 0.182735,
+    "group_centered_constant_error": 0.186057,
+    "discordant_comparisons_correct": 12,
+    "incorrect": 16,
+    "tied_score": 0
+  }
+}

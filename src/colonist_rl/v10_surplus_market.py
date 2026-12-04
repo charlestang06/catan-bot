@@ -18,7 +18,7 @@ from .planner.v9_trade import _current_accept_action, _sample_hands
 
 _UNIT = np.eye(5, dtype=int)
 _BASKETS = tuple(
-    _Price(tuple(_UNIT[i]), tuple(_UNIT[j] + _UNIT[k]), ())
+    _Price(tuple(_UNIT[i].tolist()), tuple((_UNIT[j] + _UNIT[k]).tolist()), ())
     for i in range(5)
     for j, k in combinations_with_replacement(range(5), 2)
     if i not in (j, k)

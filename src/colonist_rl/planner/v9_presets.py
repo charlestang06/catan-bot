@@ -24,6 +24,10 @@ _V10_MOVES = {
     "v10-opening-economy": ("v10", "EconomyOpeningPolicy"),
 }
 _STRENGTH_MOVES = {
+    "v10-expert": ("v10_strategy", "ExpertPlanner"),
+    "v10-army": ("v10_strategy", "ArmyPlanner"),
+    "v10-recipe-army": ("v10_strategy", "RecipeArmy"),
+    "v10-expert-army": ("v10_strategy", "ExpertArmy"),
     "v10-growth": ("v10_strength", "GrowthPlanner"),
     "v10-recipe": ("v10_strength", "RecipePlanner"),
     "v10-production": ("v10_strength", "EconomyPlanner"),
@@ -31,9 +35,19 @@ _STRENGTH_MOVES = {
     "v10-recipe-production": ("v10_strength", "RecipeEconomy"),
 }
 _STRENGTH_MARKETS = {
+    "v10-next-seller": "v9-discard-value",
+    "v10-recipe-army-tempo": "v10-recipe-army",
+    "v10-recipe-army-seller": "v10-recipe-army",
+    "v10-army-seller": "v10-army",
+    "v10-liquid-seller": "v9-discard-value",
+    "v10-pressure": "v9-discard-value",
     "v10-tempo": "v9-discard-value",
     "v10-surplus": "v9-discard-value",
     "v10-reserved": "v9-discard-value",
+    "v10-recipe-reserved": "v10-recipe",
+    "v10-early-reserved": "v10-recipe-production",
+    "v10-growth-reserved": "v10-growth",
+    "v10-army-reserved": "v10-army",
     "v10-growth-all": "v10-growth-production",
     "v10-recipe-all": "v10-recipe-production",
     "v10-production-tempo": "v10-production",
@@ -68,11 +82,19 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
-    if name in {"v10-tempo", "v10-growth-all", "v10-recipe-all", "v10-production-tempo"}:
+    if name in {"v10-next-seller", "v10-liquid-seller", "v10-recipe-army-seller", "v10-army-seller"}:
+        from ..v10_trade_responses import LiquidSeller, ReturnSeller
+
+        return LiquidSeller if name == "v10-liquid-seller" else ReturnSeller
+    if name == "v10-pressure":
+        from .v10_pressure import PressureMarketPolicy
+
+        return PressureMarketPolicy
+    if name in {"v10-tempo", "v10-growth-all", "v10-recipe-all", "v10-production-tempo", "v10-recipe-army-tempo"}:
         from ..v10_tempo_trade import TempoTradePolicy
 
         return TempoTradePolicy
-    if name in {"v10-surplus", "v10-reserved"}:
+    if name in {"v10-surplus", "v10-reserved", "v10-recipe-reserved", "v10-early-reserved", "v10-growth-reserved", "v10-army-reserved"}:
         from ..v10_surplus_market import ReservedSeller, SurplusMarket
 
         return SurplusMarket if name == "v10-surplus" else ReservedSeller

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate: matched win-rate test in the mixed field",
+  "boards": [
+    1324638233,
+    1547922729,
+    1819821540,
+    1625626286,
+    1313520475,
+    1715970544,
+    1302455293,
+    1713981920,
+    1415263936,
+    1334643914
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "recipe-all": "v10-recipe-all",
+    "army": "v10-army",
+    "next-seller": "v10-next-seller",
+    "recipe-army": "v10-recipe-army",
+    "recipe-army-tempo": "v10-recipe-army-tempo",
+    "recipe-army-seller": "v10-recipe-army-seller"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
