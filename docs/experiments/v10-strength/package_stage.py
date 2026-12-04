@@ -16,7 +16,7 @@ from colonist_rl.v9_research import check_block, digest, read, summarize
 HERE = Path(__file__).resolve().parent
 
 
-def collect(stage, records, cache):
+def collect(stage, records, cache, *, reference_policy="v9-discard-value"):
     """Require all field receipts, the checked-in specifications, and every original game block."""
     files, manifests, results = {}, {}, {}
     boards = set()
@@ -40,7 +40,7 @@ def collect(stage, records, cache):
         if boards.intersection(spec["boards"]) or len(set(spec["boards"])) != len(spec["boards"]):
             raise ValueError(f"{field}: repeated board inside stage")
         boards.update(spec["boards"])
-        if spec["reference"] != "reference" or spec["arms"]["reference"] != "v9-discard-value":
+        if spec["reference"] != "reference" or spec["arms"]["reference"] != reference_policy:
             raise ValueError(f"{field}: unexpected reference policy")
         manifests[field], results[field] = manifest, result
         for filename in ("manifest.json", "results.json"):

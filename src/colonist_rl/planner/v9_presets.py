@@ -46,6 +46,7 @@ _STRENGTH_MOVES = {
     "v10-recipe-production": ("v10_strength", "RecipeEconomy"),
 }
 _STRENGTH_MARKETS = {
+    "v10-opponent-ladder": "v9-discard-value",
     "v10-rebid": "v9-discard-value",
     "v10-fast-seller": "v9-discard-value",
     "v10-stratified-market": "v10-stratified",
@@ -124,6 +125,10 @@ def v9_market_type(name):
         from ..v10_portfolio_market import PortfolioMarket
 
         return PortfolioMarket
+    if name == "v10-opponent-ladder":
+        from ..v10_opponent_ladder import OpponentLadder
+
+        return OpponentLadder
     if name == "v10-ladder-market":
         from ..v10_exchange_ladder import ExchangeLadder
 

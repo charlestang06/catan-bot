@@ -32,7 +32,7 @@ def _value_goods(view, seat, hand):
     return (marginal * (np.minimum(hand, 2) + 0.55 * np.clip(hand - 2, 0, 2) + 0.35 * np.maximum(hand - 4, 0))).sum(axis=-1)
 
 
-def _sale(view, history, base):
+def _sale(view, history, base, *, selector=None):
     hand = np.asarray(view.hand)
     can_give = (_GIVE <= hand).all(axis=1)
     if not can_give.any():
@@ -51,8 +51,7 @@ def _sale(view, history, base):
         reserve = 0.065
     players = {p.player_id: p for p in view.players}
     own = players[view.player_id]
-    expected = np.zeros(len(row))
-    all_probs, all_utilities = {}, {}
+    all_probs, all_utilities, caps = {}, {}, {}
     for seat in view.context.eligible_partners:
         rivals = _public_hands(view, seat)
         if not len(rivals):
@@ -76,9 +75,19 @@ def _sale(view, history, base):
         odds = np.where(gives_win | (utility < 0.06), 0.0, odds)
         all_probs[seat] = odds
         all_utilities[seat] = utility
-        expected += np.maximum(0, odds * utility - 0.02)
+        if selector is not None:
+            caps[seat] = can_pay.mean(axis=1)
     if not all_probs:
         return None
+    if selector is not None:
+        return selector(row, all_probs, all_utilities, caps, reserve, history)
+    return _select_premium(row, all_probs, all_utilities, reserve, history)
+
+
+def _select_premium(row, all_probs, all_utilities, reserve, history, priority=None):
+    expected = np.zeros(len(row))
+    for seat, odds in all_probs.items():
+        expected += np.maximum(0, odds * all_utilities[seat] - 0.02)
     # Two sellers in an audience cannot both fill a single offer.
     fill = 1 - np.prod([1 - p for p in all_probs.values()], axis=0)
     expected *= fill / np.maximum(np.sum(list(all_probs.values()), axis=0), 1e-8)
@@ -91,7 +100,7 @@ def _sale(view, history, base):
     if expected[chosen] <= reserve:
         return None
     seats = [s for s in all_probs if all_probs[s][chosen] * all_utilities[s][chosen] > 0.02]
-    seats.sort(key=lambda s: -all_utilities[s][chosen])
+    seats.sort(key=lambda s: -(all_utilities[s][chosen] + (priority[s] if priority else 0)))
     return QuoteRequest(tuple(seats), *_TERMS[row[chosen]]) if seats else None
 
 
@@ -102,6 +111,8 @@ class ExchangeLadder(DynamicTradePolicy):
         super().__init__(stock)
         self.research_changes = Counter()
 
+    _premium = staticmethod(_sale)
+
     def propose_quote(self, view, history):
         base = super().propose_quote(view, history)
         if not history.remaining or not _can_shop(view):
@@ -110,7 +121,7 @@ class ExchangeLadder(DynamicTradePolicy):
             return base
         if base is not None and history.remaining == 1:
             return base
-        offer = _sale(view, history, base)
+        offer = self._premium(view, history, base)
         if offer is None or offer == base:
             return base
         self.research_changes["premium_sale"] += 1
