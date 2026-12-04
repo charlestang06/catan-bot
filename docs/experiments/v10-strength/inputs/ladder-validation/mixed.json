@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Compare the sequential two-card price policy with the adaptive buyer on the same assignments as the buyer and seller combination.",
+  "boards": [
+    1801013622,
+    1720812047,
+    1511685687,
+    1466384255,
+    1747507355,
+    1631453374,
+    1388669411,
+    1639725128
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "ladder": "v10-ladder-market"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
