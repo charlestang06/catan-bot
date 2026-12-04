@@ -119,7 +119,7 @@ class _Session:
             self.policy = HumanTournamentPolicy()
         elif opponent == "v8":
             self.policy = PlannerPolicy()
-        elif opponent in V9_PRESETS:
+        elif opponent in V9_PRESETS or opponent in _DYNAMIC_BASES.values():
             self.policy = v9_policy_type(opponent)()
         else:
             raise ValueError(f"Unknown Practice opponent {opponent!r}")

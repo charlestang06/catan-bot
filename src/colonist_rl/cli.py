@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .native_opponents import NATIVE_IDS
 from .planner.trade_timing import TRADE_TIMINGS
-from .planner.v9_presets import DYNAMIC_V9_BASES, V9_PLAYERS, V9_PRESETS
+from .planner.v9_presets import DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS
 
 
 def _positive(value):
@@ -81,7 +81,7 @@ def parser():
         command.add_argument(
             "--opponent-lineup",
             nargs=3,
-            choices=(*V9_PLAYERS, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            choices=(*V9_PLAYERS, HUMAN_PROXY, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
         )
         command.add_argument(
             "--wall-seconds",
