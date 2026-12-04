@@ -1,0 +1,8 @@
+{
+  "previous_freeze_sha256": "677f97a51d1a1ed4ac506ef63c452d1a5517b5b9b822468b87f61e63ddd522ea",
+  "current_freeze_sha256": "d182b3102e3515ca122411184a560a1bb97e1d5c610036d0f349b00f263c478e",
+  "change": "The initial lock omitted the stats and decisions attributes the arena reads for all challengers. Before initiating a fresh game, four bookkeeping lines were added to expose the existing selected decision and match the arena interface.",
+  "only_changed_source": "docs/experiments/v8-destination-race/spending/player.py",
+  "prior_player_sha256": "e244499b2097a686ed2cfc5292710b07445e0f3352d031b1e78905a9ebae0235",
+  "current_player_sha256": "303da22160a8ac7bd64dc523f093092dd2f7a365e965d23188156923278beed8"
+}

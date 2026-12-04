@@ -1,0 +1,1506 @@
+{
+  "development": {
+    "boards": 32,
+    "boards_with_projects": 32,
+    "early_terminal_open": 7,
+    "first_by_eight": 40,
+    "first_by_four": 16,
+    "legacy_own_forecast": {
+      "applicable_paid_roads": 19,
+      "exact_by_offset8": 8,
+      "exact_on_added_owned_turn_offset8": 2,
+      "structural_brier_own_through_offset7": 0.26763864654144875,
+      "v7_brier_on_own_native_scope": 0.2485264626966254
+    },
+    "models": {
+      "calibrated": {
+        "auc_rival": 0.8571428571428571,
+        "brier9": 0.3024575740680239,
+        "brier_any_by4": 0.036662843513474756,
+        "brier_any_by8": 0.14386779250597448,
+        "brier_own_exact": 0.09826370095589779,
+        "brier_rival": 0.03343903657599344,
+        "logloss9": 0.5608539122934577,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.013900559400073493,
+            "n": 111,
+            "observed": 0.036036036036036036,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.08942357175870441,
+            "n": 17,
+            "observed": 0.35294117647058826,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.20227857189743295,
+            "n": 9,
+            "observed": 0.5555555555555556,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.3951915060347642,
+            "n": 6,
+            "observed": 0.8333333333333334,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.5991007871178387,
+            "n": 1,
+            "observed": 1.0,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.789216991098428,
+            "n": 4,
+            "observed": 1.0,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.8390341071059052,
+          "own_adjacent": 0.038052175656725536,
+          "own_exact": 0.07439721451421055,
+          "rival_adjacent": 0.016839997066836598,
+          "rival_exact": 0.03167650565632217
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.008068376049771737,
+            "n": 118,
+            "observed": 0.01694915254237288,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.07831185456230397,
+            "n": 16,
+            "observed": 0.0,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.22647832741726845,
+            "n": 9,
+            "observed": 0.3333333333333333,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.3865546173473373,
+            "n": 1,
+            "observed": 0.0,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.5671476868483412,
+            "n": 3,
+            "observed": 0.3333333333333333,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.8490817315097959,
+            "n": 1,
+            "observed": 1.0,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 0.8571428571428571,
+        "seat_accuracy_given_closure": 0.9
+      },
+      "distance": {
+        "auc_rival": 0.9159067882472138,
+        "brier9": 0.3405477638275469,
+        "brier_any_by4": 0.08650442378329855,
+        "brier_any_by8": 0.15702086922125755,
+        "brier_own_exact": 0.09672504538128886,
+        "brier_rival": 0.03733237396444836,
+        "logloss9": 0.6501598561031845,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.08010121741434059,
+            "n": 88,
+            "observed": 0.03409090909090909,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.17347713546160484,
+            "n": 42,
+            "observed": 0.21428571428571427,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.5002185792349727,
+            "n": 18,
+            "observed": 0.7222222222222222,
+            "range": [
+              0.5,
+              0.7
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.7439818163593618,
+          "own_adjacent": 0.048330736935620046,
+          "own_exact": 0.15769514356810058,
+          "rival_adjacent": 0.0035707556051769603,
+          "rival_exact": 0.046421547531740055
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.028069520606321275,
+            "n": 126,
+            "observed": 0.007936507936507936,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.09395784543325528,
+            "n": 5,
+            "observed": 0.2,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.19954776710005656,
+            "n": 17,
+            "observed": 0.29411764705882354,
+            "range": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 0.5714285714285714,
+        "seat_accuracy_given_closure": 0.825
+      },
+      "prior": {
+        "auc_rival": 0.5,
+        "brier9": 0.4359604919017378,
+        "brier_any_by4": 0.09642074506939372,
+        "brier_any_by8": 0.19755747147308553,
+        "brier_own_exact": 0.14038822751803132,
+        "brier_rival": 0.04539429243809786,
+        "logloss9": 0.8981268611097671,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.16721311475409834,
+            "n": 148,
+            "observed": 0.16891891891891891,
+            "range": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.711475409836068,
+          "own_adjacent": 0.0557377049180329,
+          "own_exact": 0.16721311475409814,
+          "rival_adjacent": 0.009836065573770517,
+          "rival_exact": 0.0557377049180329
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.06557377049180328,
+            "n": 148,
+            "observed": 0.0472972972972973,
+            "range": [
+              0.05,
+              0.15
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 0.42857142857142855,
+        "seat_accuracy_given_closure": 0.825
+      },
+      "structural": {
+        "auc_rival": 0.8571428571428571,
+        "brier9": 0.302452673235757,
+        "brier_any_by4": 0.03521127420834465,
+        "brier_any_by8": 0.14480454368236484,
+        "brier_own_exact": 0.09785858978254337,
+        "brier_rival": 0.03360809649300937,
+        "logloss9": 0.570444547008476,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.005831477539335341,
+            "n": 111,
+            "observed": 0.036036036036036036,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.08532938528526264,
+            "n": 17,
+            "observed": 0.35294117647058826,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.20412412227339796,
+            "n": 9,
+            "observed": 0.5555555555555556,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.40719036873374675,
+            "n": 6,
+            "observed": 0.8333333333333334,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.6218317172422461,
+            "n": 1,
+            "observed": 1.0,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.8219540372218139,
+            "n": 4,
+            "observed": 1.0,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.8457477227516862,
+          "own_adjacent": 0.037121358327183045,
+          "own_exact": 0.06951216713316384,
+          "rival_adjacent": 0.01720862504015583,
+          "rival_exact": 0.03041012674781115
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.005041776342296397,
+            "n": 118,
+            "observed": 0.01694915254237288,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.07898228003969875,
+            "n": 16,
+            "observed": 0.0,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.23494698830808242,
+            "n": 9,
+            "observed": 0.3333333333333333,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.40344834612920744,
+            "n": 1,
+            "observed": 0.0,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.593546314025001,
+            "n": 3,
+            "observed": 0.3333333333333333,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.890318992616006,
+            "n": 1,
+            "observed": 1.0,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 0.9047619047619048,
+        "seat_accuracy_given_closure": 0.9
+      },
+      "v8_contest": {
+        "auc_rival": 0.8718338399189463,
+        "brier_rival": 0.12706633891891891,
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.0,
+            "n": 16,
+            "observed": 0.0,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.11425454545454544,
+            "n": 11,
+            "observed": 0.0,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.20906666666666668,
+            "n": 36,
+            "observed": 0.0,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.3879223880597015,
+            "n": 67,
+            "observed": 0.04477611940298507,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.6023999999999999,
+            "n": 12,
+            "observed": 0.16666666666666666,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.7199999999999999,
+            "n": 6,
+            "observed": 0.3333333333333333,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    "observed_counts": {
+      "open": 108,
+      "own_adjacent": 8,
+      "own_exact": 25,
+      "rival_adjacent": 0,
+      "rival_exact": 7
+    },
+    "open_at_eight_then_settled": 77,
+    "paired_differences": {
+      "calibrated minus distance": {
+        "brier9": {
+          "delta": -0.038090189759523094,
+          "paired95_board_interval": [
+            -0.09497190653037464,
+            0.020855507017489908
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.049841580269823764,
+          "paired95_board_interval": [
+            -0.07371408974814812,
+            -0.029045348013608134
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.013153076715283058,
+          "paired95_board_interval": [
+            -0.04048860763487828,
+            0.014486663497040015
+          ]
+        },
+        "brier_own_exact": {
+          "delta": 0.0015386555746089458,
+          "paired95_board_interval": [
+            -0.01895453410131151,
+            0.0215088960585866
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.003893337388454915,
+          "paired95_board_interval": [
+            -0.013943315303150752,
+            0.006218109396914833
+          ]
+        },
+        "logloss9": {
+          "delta": -0.08930594380972684,
+          "paired95_board_interval": [
+            -0.19469060332770183,
+            0.01763324746640003
+          ]
+        }
+      },
+      "calibrated minus prior": {
+        "brier9": {
+          "delta": -0.13350291783371399,
+          "paired95_board_interval": [
+            -0.1937282951792187,
+            -0.07888969692066285
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.059757901555918945,
+          "paired95_board_interval": [
+            -0.08904831191865378,
+            -0.03484400669102626
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.05368967896711108,
+          "paired95_board_interval": [
+            -0.08135807656964,
+            -0.02767277009777773
+          ]
+        },
+        "brier_own_exact": {
+          "delta": -0.04212452656213353,
+          "paired95_board_interval": [
+            -0.06332596431260376,
+            -0.02262470860233096
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.01195525586210443,
+          "paired95_board_interval": [
+            -0.02666948513158975,
+            0.002591454468474103
+          ]
+        },
+        "logloss9": {
+          "delta": -0.3372729488163094,
+          "paired95_board_interval": [
+            -0.4705144395437526,
+            -0.2085322552299697
+          ]
+        }
+      },
+      "calibrated minus v8_contest": {
+        "brier_rival": {
+          "delta": -0.09362730234292546,
+          "paired95_board_interval": [
+            -0.11091146012526062,
+            -0.07658681522589078
+          ]
+        }
+      },
+      "structural minus distance": {
+        "brier9": {
+          "delta": -0.038095090591789955,
+          "paired95_board_interval": [
+            -0.09580840326856178,
+            0.022073203170607205
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.05129314957495389,
+          "paired95_board_interval": [
+            -0.07599017981570326,
+            -0.029843541326977547
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.012216325538892727,
+          "paired95_board_interval": [
+            -0.04042790025886048,
+            0.016214804904272236
+          ]
+        },
+        "brier_own_exact": {
+          "delta": 0.001133544401254504,
+          "paired95_board_interval": [
+            -0.019842625403693026,
+            0.021550747065603785
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.003724277471438985,
+          "paired95_board_interval": [
+            -0.014201993081775829,
+            0.006769093150063515
+          ]
+        },
+        "logloss9": {
+          "delta": -0.07971530909470849,
+          "paired95_board_interval": [
+            -0.19341312228427981,
+            0.03819372323787303
+          ]
+        }
+      },
+      "structural minus prior": {
+        "brier9": {
+          "delta": -0.13350781866598083,
+          "paired95_board_interval": [
+            -0.1951598146610713,
+            -0.07731633085834641
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.061209470861049074,
+          "paired95_board_interval": [
+            -0.09126054585632076,
+            -0.03562690882524816
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.052752927790720744,
+          "paired95_board_interval": [
+            -0.08145090988215503,
+            -0.02577977875640088
+          ]
+        },
+        "brier_own_exact": {
+          "delta": -0.042529637735487964,
+          "paired95_board_interval": [
+            -0.06432812657272793,
+            -0.022351526136237178
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.011786195945088496,
+          "paired95_board_interval": [
+            -0.02697431166968655,
+            0.0032359270321073814
+          ]
+        },
+        "logloss9": {
+          "delta": -0.32768231410129106,
+          "paired95_board_interval": [
+            -0.4727431576742749,
+            -0.18841137608456246
+          ]
+        }
+      },
+      "structural minus v8_contest": {
+        "brier_rival": {
+          "delta": -0.09345824242590955,
+          "paired95_board_interval": [
+            -0.11056889521709398,
+            -0.07665877605930348
+          ]
+        }
+      }
+    },
+    "projects": 148,
+    "relative_seat_counts_exact_adjacent_open": [
+      25,
+      2,
+      3,
+      2,
+      8,
+      0,
+      0,
+      0,
+      108
+    ],
+    "subgroups": {
+      "best": {
+        "projects": 51,
+        "rival_brier": {
+          "calibrated": 0.0167884327426641,
+          "distance": 0.02638399266534646,
+          "prior": 0.038372564828134954,
+          "structural": 0.0167596936487879,
+          "v8_contest": 0.05955268549019608
+        },
+        "rival_first": 2
+      },
+      "contested_alternative": {
+        "projects": 63,
+        "rival_brier": {
+          "calibrated": 0.05033884416410079,
+          "distance": 0.05367858500357288,
+          "prior": 0.05946515486961605,
+          "structural": 0.05073013884871852,
+          "v8_contest": 0.21508893460317458
+        },
+        "rival_first": 4
+      },
+      "mixed": {
+        "projects": 73,
+        "rival_brier": {
+          "calibrated": 0.015450086756197237,
+          "distance": 0.012001109669942698,
+          "prior": 0.01620200785618831,
+          "structural": 0.01579225690561623,
+          "v8_contest": 0.11832182849315068
+        },
+        "rival_first": 1
+      },
+      "peers": {
+        "projects": 75,
+        "rival_brier": {
+          "calibrated": 0.05094828106726174,
+          "distance": 0.061988137877767205,
+          "prior": 0.07380811609782313,
+          "structural": 0.05094884702473869,
+          "v8_contest": 0.1355776624
+        },
+        "rival_first": 6
+      },
+      "remembered": {
+        "projects": 34,
+        "rival_brier": {
+          "calibrated": 0.027100592971553233,
+          "distance": 0.02346637839942929,
+          "prior": 0.02985440346522914,
+          "structural": 0.027154563453174612,
+          "v8_contest": 0.06523612705882352
+        },
+        "rival_first": 1
+      },
+      "stock_road": {
+        "projects": 43,
+        "rival_brier": {
+          "calibrated": 0.008526748602201583,
+          "distance": 0.004480387756660384,
+          "prior": 0.004299919376511691,
+          "structural": 0.009225980433894644,
+          "v8_contest": 0.11099250790697672
+        },
+        "rival_first": 0
+      },
+      "stock_settlement": {
+        "projects": 17,
+        "rival_brier": {
+          "calibrated": 0.03929360857800859,
+          "distance": 0.046579773499819496,
+          "prior": 0.0554088875539466,
+          "structural": 0.04062889411855036,
+          "v8_contest": 0.20924502823529412
+        },
+        "rival_first": 1
+      }
+    },
+    "timing_counts": {
+      "0": 13,
+      "1": 2,
+      "2": 1,
+      "4": 20,
+      "6": 2,
+      "7": 2
+    },
+    "zero_raw_support_observed": 1
+  },
+  "holdout": {
+    "boards": 64,
+    "boards_with_projects": 64,
+    "early_terminal_open": 9,
+    "first_by_eight": 67,
+    "first_by_four": 29,
+    "legacy_own_forecast": {
+      "applicable_paid_roads": 32,
+      "exact_by_offset8": 13,
+      "exact_on_added_owned_turn_offset8": 4,
+      "structural_brier_own_through_offset7": 0.22085563527226684,
+      "v7_brier_on_own_native_scope": 0.20400541984385656
+    },
+    "models": {
+      "calibrated": {
+        "auc_rival": 0.9565891472868217,
+        "brier9": 0.2602807702037014,
+        "brier_any_by4": 0.0479356565658098,
+        "brier_any_by8": 0.12372179995468406,
+        "brier_own_exact": 0.07974855228434324,
+        "brier_rival": 0.04094586517513212,
+        "logloss9": 0.45244124156981547,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.013814521379569518,
+            "n": 210,
+            "observed": 0.01904761904761905,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.08942326733325856,
+            "n": 31,
+            "observed": 0.3225806451612903,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.20799021089573383,
+            "n": 21,
+            "observed": 0.5714285714285714,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.37445702080974197,
+            "n": 5,
+            "observed": 0.6,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.6134056796777427,
+            "n": 5,
+            "observed": 1.0,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.8049897562270929,
+            "n": 6,
+            "observed": 1.0,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.8542346760897023,
+          "own_adjacent": 0.02470884298790107,
+          "own_exact": 0.07125977426493155,
+          "rival_adjacent": 0.01847723577193137,
+          "rival_exact": 0.031319470885534155
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.010009125752676545,
+            "n": 232,
+            "observed": 0.01293103448275862,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.09114600146780746,
+            "n": 21,
+            "observed": 0.19047619047619047,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.2282621653484478,
+            "n": 11,
+            "observed": 0.2727272727272727,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.4324553320069083,
+            "n": 6,
+            "observed": 0.6666666666666666,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.5627106793070126,
+            "n": 8,
+            "observed": 0.75,
+            "range": [
+              0.5,
+              0.7
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 1.0,
+        "seat_accuracy_given_closure": 0.9402985074626866
+      },
+      "distance": {
+        "auc_rival": 0.8458333333333333,
+        "brier9": 0.35033657384922406,
+        "brier_any_by4": 0.08502095320502286,
+        "brier_any_by8": 0.15635765270159577,
+        "brier_own_exact": 0.0967100624265,
+        "brier_rival": 0.0616186875772281,
+        "logloss9": 0.8092489439367501,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.07856278845310426,
+            "n": 171,
+            "observed": 0.029239766081871343,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.17294631208575012,
+            "n": 69,
+            "observed": 0.2318840579710145,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.5002185792349725,
+            "n": 38,
+            "observed": 0.5,
+            "range": [
+              0.5,
+              0.7
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.731474038243684,
+          "own_adjacent": 0.062110222737443765,
+          "own_exact": 0.1596253178788726,
+          "rival_adjacent": 0.0036271339812632085,
+          "rival_exact": 0.043163287158738156
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.029682851865764425,
+            "n": 245,
+            "observed": 0.044897959183673466,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.1051435510451904,
+            "n": 9,
+            "observed": 0.1111111111111111,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.1995477671000566,
+            "n": 24,
+            "observed": 0.3333333333333333,
+            "range": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 0.4,
+        "seat_accuracy_given_closure": 0.7014925373134329
+      },
+      "prior": {
+        "auc_rival": 0.5,
+        "brier9": 0.40614212346843837,
+        "brier_any_by4": 0.09344898077155515,
+        "brier_any_by8": 0.18518062948190225,
+        "brier_own_exact": 0.12372623588847279,
+        "brier_rival": 0.06680729052877019,
+        "logloss9": 0.9196621061799954,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.1672131147540983,
+            "n": 278,
+            "observed": 0.14388489208633093,
+            "range": [
+              0.15,
+              0.3
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.7114754098360635,
+          "own_adjacent": 0.055737704918032524,
+          "own_exact": 0.1672131147540981,
+          "rival_adjacent": 0.009836065573770493,
+          "rival_exact": 0.055737704918032524
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.06557377049180328,
+            "n": 278,
+            "observed": 0.07194244604316546,
+            "range": [
+              0.05,
+              0.15
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 0.5,
+        "seat_accuracy_given_closure": 0.7014925373134329
+      },
+      "structural": {
+        "auc_rival": 0.9565891472868217,
+        "brier9": 0.2589857636760183,
+        "brier_any_by4": 0.046746894640370365,
+        "brier_any_by8": 0.12388405564581602,
+        "brier_own_exact": 0.0792150557564175,
+        "brier_rival": 0.04036384834956271,
+        "logloss9": 0.4441053657019088,
+        "own_exact_reliability": [
+          {
+            "mean_prediction": 0.006339609292924882,
+            "n": 213,
+            "observed": 0.018779342723004695,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.08930198510640519,
+            "n": 28,
+            "observed": 0.35714285714285715,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.20062273829989835,
+            "n": 19,
+            "observed": 0.5263157894736842,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.36112211388956805,
+            "n": 7,
+            "observed": 0.7142857142857143,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.6368894988842504,
+            "n": 5,
+            "observed": 1.0,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.8385569478835663,
+            "n": 6,
+            "observed": 1.0,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ],
+        "predicted_fraction_by_outcome": {
+          "open": 0.8617483216819988,
+          "own_adjacent": 0.023075744991578367,
+          "own_exact": 0.06620959844971239,
+          "rival_adjacent": 0.01893203420341351,
+          "rival_exact": 0.030034300673297296
+        },
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.007267865736604911,
+            "n": 233,
+            "observed": 0.012875536480686695,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.09462804883821616,
+            "n": 20,
+            "observed": 0.2,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.22927721087597125,
+            "n": 10,
+            "observed": 0.2,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.4203977115616955,
+            "n": 6,
+            "observed": 0.6666666666666666,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.5608986420273373,
+            "n": 8,
+            "observed": 0.75,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.724319887983756,
+            "n": 1,
+            "observed": 1.0,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ],
+        "rival_seat_accuracy_given_rival_first": 1.0,
+        "seat_accuracy_given_closure": 0.9552238805970149
+      },
+      "v8_contest": {
+        "auc_rival": 0.9160852713178295,
+        "brier_rival": 0.12643636258992805,
+        "rival_reliability": [
+          {
+            "mean_prediction": 0.0,
+            "n": 31,
+            "observed": 0.0,
+            "range": [
+              0.0,
+              0.05
+            ]
+          },
+          {
+            "mean_prediction": 0.11711428571428571,
+            "n": 14,
+            "observed": 0.0,
+            "range": [
+              0.05,
+              0.15
+            ]
+          },
+          {
+            "mean_prediction": 0.22908285714285717,
+            "n": 70,
+            "observed": 0.0,
+            "range": [
+              0.15,
+              0.3
+            ]
+          },
+          {
+            "mean_prediction": 0.405075,
+            "n": 136,
+            "observed": 0.051470588235294115,
+            "range": [
+              0.3,
+              0.5
+            ]
+          },
+          {
+            "mean_prediction": 0.6083999999999999,
+            "n": 12,
+            "observed": 0.4166666666666667,
+            "range": [
+              0.5,
+              0.7
+            ]
+          },
+          {
+            "mean_prediction": 0.7200000000000001,
+            "n": 15,
+            "observed": 0.5333333333333333,
+            "range": [
+              0.7,
+              1.0
+            ]
+          }
+        ]
+      }
+    },
+    "observed_counts": {
+      "open": 211,
+      "own_adjacent": 7,
+      "own_exact": 40,
+      "rival_adjacent": 8,
+      "rival_exact": 12
+    },
+    "open_at_eight_then_settled": 145,
+    "paired_differences": {
+      "calibrated minus distance": {
+        "brier9": {
+          "delta": -0.09005580364552268,
+          "paired95_board_interval": [
+            -0.13202011432216798,
+            -0.04907084990141849
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.037085296639213075,
+          "paired95_board_interval": [
+            -0.05143343340150995,
+            -0.023958628775679263
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.03263585274691172,
+          "paired95_board_interval": [
+            -0.05389525264618488,
+            -0.011695148526540597
+          ]
+        },
+        "brier_own_exact": {
+          "delta": -0.016961510142156754,
+          "paired95_board_interval": [
+            -0.030550914710065172,
+            -0.0034133230291378217
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.020672822402095965,
+          "paired95_board_interval": [
+            -0.03381147533032594,
+            -0.00978986072504317
+          ]
+        },
+        "logloss9": {
+          "delta": -0.35680770236693465,
+          "paired95_board_interval": [
+            -0.4696228909434227,
+            -0.2536958208884778
+          ]
+        }
+      },
+      "calibrated minus prior": {
+        "brier9": {
+          "delta": -0.14586135326473706,
+          "paired95_board_interval": [
+            -0.18523149595893268,
+            -0.1058312384555691
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.04551332420574534,
+          "paired95_board_interval": [
+            -0.06321938795192886,
+            -0.029634218532200364
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.0614588295272182,
+          "paired95_board_interval": [
+            -0.08219871684112631,
+            -0.04079372064439242
+          ]
+        },
+        "brier_own_exact": {
+          "delta": -0.04397768360412953,
+          "paired95_board_interval": [
+            -0.06193763522641389,
+            -0.02815282519408758
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.025861425353638095,
+          "paired95_board_interval": [
+            -0.041167000055950594,
+            -0.012251343938367135
+          ]
+        },
+        "logloss9": {
+          "delta": -0.46722086461017986,
+          "paired95_board_interval": [
+            -0.5721869243134914,
+            -0.3664431972290763
+          ]
+        }
+      },
+      "calibrated minus v8_contest": {
+        "brier_rival": {
+          "delta": -0.08549049741479592,
+          "paired95_board_interval": [
+            -0.10340140403581188,
+            -0.06603987740731806
+          ]
+        }
+      },
+      "structural minus distance": {
+        "brier9": {
+          "delta": -0.0913508101732057,
+          "paired95_board_interval": [
+            -0.1344478005873347,
+            -0.048848268195556245
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.0382740585646525,
+          "paired95_board_interval": [
+            -0.05302105304282188,
+            -0.024668019193286733
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.032473597055779756,
+          "paired95_board_interval": [
+            -0.0545599002155355,
+            -0.010757959607696545
+          ]
+        },
+        "brier_own_exact": {
+          "delta": -0.017495006670082497,
+          "paired95_board_interval": [
+            -0.03124865462571075,
+            -0.0037620191524803484
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.02125483922766538,
+          "paired95_board_interval": [
+            -0.03492408851258881,
+            -0.009781595107465261
+          ]
+        },
+        "logloss9": {
+          "delta": -0.3651435782348412,
+          "paired95_board_interval": [
+            -0.479757371592264,
+            -0.25924657935483414
+          ]
+        }
+      },
+      "structural minus prior": {
+        "brier9": {
+          "delta": -0.1471563597924201,
+          "paired95_board_interval": [
+            -0.1880415791325851,
+            -0.10582262692746763
+          ]
+        },
+        "brier_any_by4": {
+          "delta": -0.04670208613118478,
+          "paired95_board_interval": [
+            -0.06497941826534023,
+            -0.03028521718699595
+          ]
+        },
+        "brier_any_by8": {
+          "delta": -0.06129657383608624,
+          "paired95_board_interval": [
+            -0.082931437960961,
+            -0.0397711887485838
+          ]
+        },
+        "brier_own_exact": {
+          "delta": -0.044511180132055274,
+          "paired95_board_interval": [
+            -0.06301735441097313,
+            -0.02816660236705987
+          ]
+        },
+        "brier_rival": {
+          "delta": -0.0264434421792075,
+          "paired95_board_interval": [
+            -0.042361567710974754,
+            -0.01217196285452225
+          ]
+        },
+        "logloss9": {
+          "delta": -0.47555674047808644,
+          "paired95_board_interval": [
+            -0.5848414716945591,
+            -0.3706297320048292
+          ]
+        }
+      },
+      "structural minus v8_contest": {
+        "brier_rival": {
+          "delta": -0.08607251424036533,
+          "paired95_board_interval": [
+            -0.10373664696474136,
+            -0.0668488239720218
+          ]
+        }
+      }
+    },
+    "projects": 278,
+    "relative_seat_counts_exact_adjacent_open": [
+      40,
+      4,
+      6,
+      2,
+      7,
+      4,
+      4,
+      0,
+      211
+    ],
+    "subgroups": {
+      "best": {
+        "projects": 96,
+        "rival_brier": {
+          "calibrated": 0.017176708630343356,
+          "distance": 0.02239749638857912,
+          "prior": 0.02240101227268654,
+          "structural": 0.01729553792780523,
+          "v8_contest": 0.08477157541666665
+        },
+        "rival_first": 2
+      },
+      "contested_alternative": {
+        "projects": 117,
+        "rival_brier": {
+          "calibrated": 0.07855670229408478,
+          "distance": 0.1117327871154043,
+          "prior": 0.12311734966935184,
+          "structural": 0.07745201340456166,
+          "v8_contest": 0.19001024102564099
+        },
+        "rival_first": 16
+      },
+      "mixed": {
+        "projects": 142,
+        "rival_brier": {
+          "calibrated": 0.029637725643553943,
+          "distance": 0.05199629901346914,
+          "prior": 0.059368032976142265,
+          "structural": 0.028772422099904757,
+          "v8_contest": 0.12881184535211268
+        },
+        "rival_first": 9
+      },
+      "peers": {
+        "projects": 136,
+        "rival_brier": {
+          "calibrated": 0.0527528932154564,
+          "distance": 0.07166559328350584,
+          "prior": 0.07457475062048469,
+          "structural": 0.052466661051411456,
+          "v8_contest": 0.12395607911764707
+        },
+        "rival_first": 11
+      },
+      "remembered": {
+        "projects": 65,
+        "rival_brier": {
+          "calibrated": 0.008351574181013044,
+          "distance": 0.029339990779438562,
+          "prior": 0.031033841192400716,
+          "structural": 0.007675271258083338,
+          "v8_contest": 0.07353906707692308
+        },
+        "rival_first": 2
+      },
+      "stock_road": {
+        "projects": 77,
+        "rival_brier": {
+          "calibrated": 0.04640607642031658,
+          "distance": 0.09148299079829206,
+          "prior": 0.09457030472886424,
+          "structural": 0.04489889698330738,
+          "v8_contest": 0.13299966753246753
+        },
+        "rival_first": 8
+      },
+      "stock_settlement": {
+        "projects": 23,
+        "rival_brier": {
+          "calibrated": 0.04147257780087099,
+          "distance": 0.04346971367930465,
+          "prior": 0.042076113246789656,
+          "structural": 0.041615485618628545,
+          "v8_contest": 0.11975052173913042
+        },
+        "rival_first": 1
+      }
+    },
+    "timing_counts": {
+      "0": 20,
+      "1": 3,
+      "2": 4,
+      "3": 2,
+      "4": 27,
+      "5": 5,
+      "6": 6
+    },
+    "zero_raw_support_observed": 0
+  }
+}

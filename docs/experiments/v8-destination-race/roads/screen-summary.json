@@ -1,0 +1,81 @@
+{
+  "groups": {
+    "all": {
+      "boards": 64,
+      "stock_wins": 25,
+      "challenger_wins": 25,
+      "changed_traces": 6,
+      "gained": 1,
+      "lost": 1,
+      "delta_pp": 0.0,
+      "interval95_pp": [
+        -4.6875,
+        4.6875
+      ],
+      "paired_one_sided_p": 0.75
+    },
+    "peers": {
+      "boards": 32,
+      "stock_wins": 12,
+      "challenger_wins": 12,
+      "changed_traces": 2,
+      "gained": 1,
+      "lost": 1,
+      "delta_pp": 0.0,
+      "interval95_pp": [
+        -9.375,
+        9.375
+      ],
+      "paired_one_sided_p": 0.75
+    },
+    "mixed": {
+      "boards": 32,
+      "stock_wins": 13,
+      "challenger_wins": 13,
+      "changed_traces": 4,
+      "gained": 0,
+      "lost": 0,
+      "delta_pp": 0.0,
+      "interval95_pp": [
+        0.0,
+        0.0
+      ],
+      "paired_one_sided_p": 1.0
+    }
+  },
+  "gate": false,
+  "census": {
+    "compared": 167,
+    "paid_roads": 280
+  },
+  "compared_boards": 64,
+  "changed_boards": [
+    811372003,
+    811372012,
+    811372019,
+    811372032,
+    811372033,
+    811372059
+  ],
+  "selected_target_at_eight": {
+    "stock": {
+      "open": 6
+    },
+    "roads": {
+      "open": 6
+    }
+  },
+  "selected_target_by_finish": {
+    "stock": {
+      "own_exact": 3,
+      "open": 2,
+      "rival_exact": 1
+    },
+    "roads": {
+      "own_exact": 5,
+      "open": 1
+    }
+  },
+  "source_sha256": "ae9a955638a61fb78bc136dd98123d828ac0664eaefdd68d153ce10140c9cf9b",
+  "journal_sha256": "324f3a5cfc7b65e66936ac04f7d87b77ea911d0483cf1df164fd5010fc4014ed"
+}

@@ -1,0 +1,315 @@
+{
+  "board": 811390015,
+  "version": 58,
+  "focal_seat": 3,
+  "paid_edges": {
+    "15": [
+      12,
+      13
+    ],
+    "24": [
+      0,
+      20
+    ]
+  },
+  "first_different_opponent_decision": {
+    "same_prior_rival_events": 7,
+    "stock": [
+      20,
+      2,
+      "act",
+      {
+        "kind": "MARITIME_TRADE",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        "receive": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "alternative": [
+      20,
+      2,
+      "act",
+      {
+        "kind": "MARITIME_TRADE",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    ]
+  },
+  "stock": {
+    "seat2_actions": [
+      {
+        "turn": 20,
+        "action": "ROLL",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          3,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 20,
+        "action": "MARITIME_TRADE",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          5,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 20,
+        "action": "END_TURN",
+        "target": null,
+        "hand": [
+          1,
+          2,
+          1,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": [
+          24,
+          25,
+          28,
+          29,
+          56,
+          60,
+          64,
+          68
+        ]
+      },
+      {
+        "turn": 21,
+        "action": "REJECT_TRADE",
+        "target": null,
+        "hand": [
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 24,
+        "action": "ROLL",
+        "target": null,
+        "hand": [
+          1,
+          2,
+          1,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 24,
+        "action": "BUILD_SETTLEMENT",
+        "target": 20,
+        "hand": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [
+          20
+        ],
+        "legal_roads": [
+          24,
+          25,
+          28,
+          29,
+          56,
+          60,
+          64,
+          68
+        ]
+      },
+      {
+        "turn": 24,
+        "action": "END_TURN",
+        "target": null,
+        "hand": [
+          0,
+          0,
+          0,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      }
+    ],
+    "result": {
+      "turn": 68,
+      "points": [
+        7,
+        5,
+        10,
+        5
+      ],
+      "winner": 2,
+      "trace": "82f277036949717c4932d72f5a3ebd74c4ed53083eaa0b861b8ef5d738bf0140"
+    }
+  },
+  "roads": {
+    "seat2_actions": [
+      {
+        "turn": 20,
+        "action": "ROLL",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          3,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 20,
+        "action": "MARITIME_TRADE",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          5,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 20,
+        "action": "BUY_DEVELOPMENT_CARD",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          1,
+          1,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 20,
+        "action": "END_TURN",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 24,
+        "action": "ROLL",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          0,
+          0,
+          1
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      },
+      {
+        "turn": 24,
+        "action": "END_TURN",
+        "target": null,
+        "hand": [
+          0,
+          2,
+          0,
+          0,
+          2
+        ],
+        "roads_to20": 0,
+        "legal_settlements": [],
+        "legal_roads": []
+      }
+    ],
+    "result": {
+      "turn": 52,
+      "points": [
+        6,
+        4,
+        10,
+        5
+      ],
+      "winner": 2,
+      "trace": "da4fcd7b018d19a58c75743724a6591aa8486189113413a40e080d7ee4ef1a6d"
+    }
+  }
+}

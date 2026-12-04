@@ -1,0 +1,891 @@
+{
+  "board": 811361011,
+  "seat": 1,
+  "new": {
+    "stock": {
+      "focal_wins": 0,
+      "by_eight": {
+        "own_adjacent": 3,
+        "open": 2,
+        "rival_adjacent": 1
+      },
+      "by_finish": {
+        "own_adjacent": 4,
+        "rival_adjacent": 2
+      },
+      "seat3_vertex32_by_eight": 1
+    },
+    "site_edge": {
+      "focal_wins": 0,
+      "by_eight": {
+        "own_adjacent": 3,
+        "rival_adjacent": 2,
+        "open": 1
+      },
+      "by_finish": {
+        "own_adjacent": 4,
+        "rival_adjacent": 2
+      },
+      "seat3_vertex32_by_eight": 2
+    },
+    "site_and_memory": {
+      "focal_wins": 1,
+      "by_eight": {
+        "own_exact": 3,
+        "rival_adjacent": 2,
+        "open": 1
+      },
+      "by_finish": {
+        "own_exact": 4,
+        "rival_adjacent": 2
+      },
+      "seat3_vertex32_by_eight": 2
+    }
+  },
+  "original": {
+    "stock": {
+      "focal_wins": 1,
+      "by_eight": {
+        "open": 1
+      },
+      "by_finish": {
+        "own_adjacent": 1
+      },
+      "seat3_vertex32_by_eight": 0
+    },
+    "site_edge": {
+      "focal_wins": 0,
+      "by_eight": {
+        "rival_adjacent": 1
+      },
+      "by_finish": {
+        "rival_adjacent": 1
+      },
+      "seat3_vertex32_by_eight": 1
+    },
+    "site_and_memory": {
+      "focal_wins": 0,
+      "by_eight": {
+        "rival_adjacent": 1
+      },
+      "by_finish": {
+        "rival_adjacent": 1
+      },
+      "seat3_vertex32_by_eight": 1
+    }
+  },
+  "rows": [
+    {
+      "index": 0,
+      "chance_after_root": null,
+      "deck": "333f232cc8c7bffe5b7bf6db1c18cce5b4cc02ace30c4c7f5d9e5049b2cac350",
+      "branches": {
+        "stock": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 7,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 51,
+            "elapsed_table_turns": 8,
+            "by_eight": "open"
+          },
+          "finish": {
+            "turn": 95,
+            "points": [
+              8,
+              10,
+              7,
+              8
+            ],
+            "winner": 1,
+            "trace": "0d125bf1cd388b88d5013c11eef3adf69266aa579d473dc8bb1ff034688b2362"
+          }
+        },
+        "site_edge": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 45,
+            "elapsed_table_turns": 2,
+            "by_eight": "rival_adjacent"
+          },
+          "finish": {
+            "turn": 77,
+            "points": [
+              6,
+              7,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "11be747353ad2ea5c681f84330f71377e107e084d508e052c031e2b5eea49a80"
+          }
+        },
+        "site_and_memory": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 31,
+            "after_route": [
+              39
+            ]
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 45,
+            "elapsed_table_turns": 2,
+            "by_eight": "rival_adjacent"
+          },
+          "finish": {
+            "turn": 77,
+            "points": [
+              6,
+              7,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "11be747353ad2ea5c681f84330f71377e107e084d508e052c031e2b5eea49a80"
+          }
+        }
+      },
+      "original_rival_divergences": {
+        "site_edge": {
+          "same_prior_rival_events": 10,
+          "stock": [
+            45,
+            3,
+            "act",
+            {
+              "kind": "PLAY_YEAR_OF_PLENTY",
+              "target": null,
+              "resource": "SHEEP",
+              "second_resource": "SHEEP",
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "alternative": [
+            45,
+            3,
+            "act",
+            {
+              "kind": "PLAY_YEAR_OF_PLENTY",
+              "target": null,
+              "resource": "WOOD",
+              "second_resource": "SHEEP",
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        "site_and_memory": {
+          "same_prior_rival_events": 10,
+          "stock": [
+            45,
+            3,
+            "act",
+            {
+              "kind": "PLAY_YEAR_OF_PLENTY",
+              "target": null,
+              "resource": "SHEEP",
+              "second_resource": "SHEEP",
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "alternative": [
+            45,
+            3,
+            "act",
+            {
+              "kind": "PLAY_YEAR_OF_PLENTY",
+              "target": null,
+              "resource": "WOOD",
+              "second_resource": "SHEEP",
+              "partner": null,
+              "give": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "receive": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "index": 1,
+      "chance_after_root": 3563066566996771559,
+      "deck": "333f232cc8c7bffe5b7bf6db1c18cce5b4cc02ace30c4c7f5d9e5049b2cac350",
+      "branches": {
+        "stock": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 7,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_adjacent"
+          },
+          "finish": {
+            "turn": 69,
+            "points": [
+              8,
+              7,
+              5,
+              11
+            ],
+            "winner": 3,
+            "trace": "5f928ea4b769c23fb1b53e4eecb4807e19919f2c18db85cb9e3c596a2f0fa48d"
+          }
+        },
+        "site_edge": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_adjacent"
+          },
+          "finish": {
+            "turn": 69,
+            "points": [
+              8,
+              7,
+              5,
+              10
+            ],
+            "winner": 3,
+            "trace": "956a02bf00e92c67e734baa7d0a3a0a456c220e55c7c92c83f8bb718b868c453"
+          }
+        },
+        "site_and_memory": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 31,
+            "after_route": [
+              39
+            ]
+          },
+          "race": {
+            "site": 31,
+            "label": "own_exact",
+            "actor": 1,
+            "vertex": 31,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_exact"
+          },
+          "finish": {
+            "turn": 74,
+            "points": [
+              10,
+              9,
+              5,
+              5
+            ],
+            "winner": 0,
+            "trace": "6d49f955b0f239e7f547ac79e33be4665e9953a2fb856a4f650a9bbc9c72c9e0"
+          }
+        }
+      },
+      "original_rival_divergences": {}
+    },
+    {
+      "index": 2,
+      "chance_after_root": 13271999251448863831,
+      "deck": "333f232cc8c7bffe5b7bf6db1c18cce5b4cc02ace30c4c7f5d9e5049b2cac350",
+      "branches": {
+        "stock": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 7,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_adjacent"
+          },
+          "finish": {
+            "turn": 73,
+            "points": [
+              9,
+              6,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "90a9a89aa3ec23ee6ac58a2bce70d50fb18b0ce00ccac653a5332609249cea22"
+          }
+        },
+        "site_edge": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_adjacent"
+          },
+          "finish": {
+            "turn": 74,
+            "points": [
+              10,
+              6,
+              6,
+              9
+            ],
+            "winner": 0,
+            "trace": "6a9dc874a759b6f669a3cdc0446cba8fe213dab5f5217a71a3fa355f450722e7"
+          }
+        },
+        "site_and_memory": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 31,
+            "after_route": [
+              39
+            ]
+          },
+          "race": {
+            "site": 31,
+            "label": "own_exact",
+            "actor": 1,
+            "vertex": 31,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_exact"
+          },
+          "finish": {
+            "turn": 77,
+            "points": [
+              7,
+              7,
+              5,
+              11
+            ],
+            "winner": 3,
+            "trace": "424c7b511c29dd8cccea62d33529721d0f68472a3876f41046bd1f84cba6de83"
+          }
+        }
+      },
+      "original_rival_divergences": {}
+    },
+    {
+      "index": 3,
+      "chance_after_root": 8838079945652916353,
+      "deck": "333f232cc8c7bffe5b7bf6db1c18cce5b4cc02ace30c4c7f5d9e5049b2cac350",
+      "branches": {
+        "stock": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 7,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 57,
+            "elapsed_table_turns": 14,
+            "by_eight": "open"
+          },
+          "finish": {
+            "turn": 61,
+            "points": [
+              5,
+              6,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "485ce00f6b7e7bd78617b58680b4b5472962860f5b26842755c1d6034bbcc2c3"
+          }
+        },
+        "site_edge": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 49,
+            "elapsed_table_turns": 6,
+            "by_eight": "rival_adjacent"
+          },
+          "finish": {
+            "turn": 77,
+            "points": [
+              9,
+              8,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "ea7fc7176de9919641dacafea7aa0a31eabf46cd238cdd9c0110a4afee8ea789"
+          }
+        },
+        "site_and_memory": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 31,
+            "after_route": [
+              39
+            ]
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 49,
+            "elapsed_table_turns": 6,
+            "by_eight": "rival_adjacent"
+          },
+          "finish": {
+            "turn": 77,
+            "points": [
+              9,
+              8,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "ea7fc7176de9919641dacafea7aa0a31eabf46cd238cdd9c0110a4afee8ea789"
+          }
+        }
+      },
+      "original_rival_divergences": {}
+    },
+    {
+      "index": 4,
+      "chance_after_root": 15429127865548895114,
+      "deck": "333f232cc8c7bffe5b7bf6db1c18cce5b4cc02ace30c4c7f5d9e5049b2cac350",
+      "branches": {
+        "stock": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 7,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_adjacent"
+          },
+          "finish": {
+            "turn": 77,
+            "points": [
+              5,
+              7,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "20a406ff32857275e7b129faf032186710c650a019b01cb24a525deb224a8ae2"
+          }
+        },
+        "site_edge": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_adjacent"
+          },
+          "finish": {
+            "turn": 77,
+            "points": [
+              6,
+              6,
+              5,
+              10
+            ],
+            "winner": 3,
+            "trace": "8f548bb8b6c3d4bba849ad22f0ef44fa55d5b2e6659b927d36da192fef2fd207"
+          }
+        },
+        "site_and_memory": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 31,
+            "after_route": [
+              39
+            ]
+          },
+          "race": {
+            "site": 31,
+            "label": "own_exact",
+            "actor": 1,
+            "vertex": 31,
+            "turn": 47,
+            "elapsed_table_turns": 4,
+            "by_eight": "own_exact"
+          },
+          "finish": {
+            "turn": 87,
+            "points": [
+              8,
+              10,
+              5,
+              7
+            ],
+            "winner": 1,
+            "trace": "22ad420c51fa56e2eed43b4b1057b62d2e742075949a7a93683bb59beffe0b68"
+          }
+        }
+      },
+      "original_rival_divergences": {}
+    },
+    {
+      "index": 5,
+      "chance_after_root": 10978702631857167226,
+      "deck": "333f232cc8c7bffe5b7bf6db1c18cce5b4cc02ace30c4c7f5d9e5049b2cac350",
+      "branches": {
+        "stock": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 7,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 49,
+            "elapsed_table_turns": 6,
+            "by_eight": "rival_adjacent"
+          },
+          "finish": {
+            "turn": 61,
+            "points": [
+              5,
+              5,
+              4,
+              10
+            ],
+            "winner": 3,
+            "trace": "3e744f8c1c94b2df0cec099d55b81385266db33ae4b2ff197159a12bbd8b51b4"
+          }
+        },
+        "site_edge": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 49,
+            "elapsed_table_turns": 6,
+            "by_eight": "rival_adjacent"
+          },
+          "finish": {
+            "turn": 65,
+            "points": [
+              6,
+              7,
+              5,
+              10
+            ],
+            "winner": 3,
+            "trace": "7f76c8bc7acc25b0a27706ffa3941c2484f949f149cdf978a813aae24da57c26"
+          }
+        },
+        "site_and_memory": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 31,
+            "after_route": [
+              39
+            ]
+          },
+          "race": {
+            "site": 31,
+            "label": "rival_adjacent",
+            "actor": 3,
+            "vertex": 32,
+            "turn": 49,
+            "elapsed_table_turns": 6,
+            "by_eight": "rival_adjacent"
+          },
+          "finish": {
+            "turn": 65,
+            "points": [
+              6,
+              7,
+              5,
+              10
+            ],
+            "winner": 3,
+            "trace": "7f76c8bc7acc25b0a27706ffa3941c2484f949f149cdf978a813aae24da57c26"
+          }
+        }
+      },
+      "original_rival_divergences": {}
+    },
+    {
+      "index": 6,
+      "chance_after_root": 10693709993851499912,
+      "deck": "333f232cc8c7bffe5b7bf6db1c18cce5b4cc02ace30c4c7f5d9e5049b2cac350",
+      "branches": {
+        "stock": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 7,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 55,
+            "elapsed_table_turns": 12,
+            "by_eight": "open"
+          },
+          "finish": {
+            "turn": 86,
+            "points": [
+              10,
+              8,
+              6,
+              8
+            ],
+            "winner": 0,
+            "trace": "8fb90d2b6631b6ec2c7a611a7778b0df170379f8b6e806b146e2eb2d4b86533d"
+          }
+        },
+        "site_edge": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 30,
+            "after_route": []
+          },
+          "race": {
+            "site": 31,
+            "label": "own_adjacent",
+            "actor": 1,
+            "vertex": 30,
+            "turn": 55,
+            "elapsed_table_turns": 12,
+            "by_eight": "open"
+          },
+          "finish": {
+            "turn": 93,
+            "points": [
+              9,
+              8,
+              7,
+              10
+            ],
+            "winner": 3,
+            "trace": "1fa00b12931b197e42a8f2e1683b416ed8d7620d0da6f0e2c13927927fc8d399"
+          }
+        },
+        "site_and_memory": {
+          "decision": {
+            "stock": 7,
+            "before_target": 30,
+            "before_route": [],
+            "chosen": 39,
+            "after_target": 31,
+            "after_route": [
+              39
+            ]
+          },
+          "race": {
+            "site": 31,
+            "label": "own_exact",
+            "actor": 1,
+            "vertex": 31,
+            "turn": 55,
+            "elapsed_table_turns": 12,
+            "by_eight": "open"
+          },
+          "finish": {
+            "turn": 73,
+            "points": [
+              6,
+              9,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "03c9b435cb303690c2348a5bb875d1f6c544d5f241e50b833ed80b1ad45257d3"
+          }
+        }
+      },
+      "original_rival_divergences": {}
+    }
+  ],
+  "lock_sha256": "7413d705a1e466034ceed290635600d48da5e345cca7a8c798bd8d526ac36e29"
+}

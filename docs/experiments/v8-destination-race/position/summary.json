@@ -1,0 +1,492 @@
+{
+  "game": 811361011,
+  "seat": 1,
+  "turn": 43,
+  "archived_results": {
+    "stock": {
+      "points": [
+        8,
+        10,
+        7,
+        8
+      ],
+      "trace": "0d125bf1cd388b88d5013c11eef3adf69266aa579d473dc8bb1ff034688b2362",
+      "turn": 95,
+      "winner": 1
+    },
+    "roads": {
+      "points": [
+        6,
+        7,
+        6,
+        10
+      ],
+      "trace": "11be747353ad2ea5c681f84330f71377e107e084d508e052c031e2b5eea49a80",
+      "turn": 77,
+      "winner": 3
+    },
+    "stock_outcome": {
+      "acquired_turn": null,
+      "after_edge": {
+        "actor": 1,
+        "focal_points": 6,
+        "focal_trail": 5,
+        "holder": 1,
+        "move": "BUILD_ROAD",
+        "target": 7,
+        "turn": 43,
+        "version": 166
+      },
+      "award_at_end": true,
+      "award_lost_turn": null,
+      "first_site_or_neighbor_closed_by": {
+        "actor": 1,
+        "focal_points": 7,
+        "focal_trail": 5,
+        "holder": 1,
+        "move": "BUILD_SETTLEMENT",
+        "target": 30,
+        "turn": 51,
+        "version": 209
+      },
+      "subsequent_settlements": [
+        [
+          51,
+          30
+        ],
+        [
+          79,
+          24
+        ]
+      ]
+    },
+    "roads_outcome": {
+      "acquired_turn": null,
+      "after_edge": {
+        "actor": 1,
+        "focal_points": 6,
+        "focal_trail": 5,
+        "holder": 1,
+        "move": "BUILD_ROAD",
+        "target": 39,
+        "turn": 43,
+        "version": 166
+      },
+      "award_at_end": true,
+      "award_lost_turn": null,
+      "first_site_or_neighbor_closed_by": {
+        "actor": 3,
+        "focal_points": 6,
+        "focal_trail": 5,
+        "holder": 1,
+        "move": "BUILD_SETTLEMENT",
+        "target": 32,
+        "turn": 45,
+        "version": 180
+      },
+      "subsequent_settlements": [
+        [
+          51,
+          30
+        ]
+      ]
+    }
+  },
+  "sources": {
+    "screen-games.jsonl.gz": "b8be28556ac3a0369a6272d4d5bf388345fb97b82614df66818c409dd3ffc5b2",
+    "PROTOCOL.md": "762c4c65ed261b7935c3329c4948ecc2e7bb5073fb1d6ddd307fa9521c3bcf5c",
+    "study.py": "7aa0e20ea9ec844cd27f40c9cdbc085aa06d63d65be473202e2bfe52912f3df5",
+    "worlds.jsonl.gz": "22479406b8e8d0297a6bc07aec8b45b248908fd128cf300d8c1c072892c05b37"
+  },
+  "coverage": 12,
+  "groups": {
+    "original": {
+      "fresh/peers/7/8": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 3,
+        "held": 3,
+        "rival_32_legal": 0
+      },
+      "fresh/peers/7/20": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 0,
+        "rival_32_legal": 1
+      },
+      "fresh/peers/39/8": {
+        "worlds": 4,
+        "own_exact": 1,
+        "own_adjacent": 0,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 3,
+        "held": 2,
+        "rival_32_legal": 0
+      },
+      "fresh/peers/39/20": {
+        "worlds": 4,
+        "own_exact": 3,
+        "own_adjacent": 0,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 0,
+        "rival_32_legal": 1
+      },
+      "fresh/table/7/8": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 2,
+        "held": 4,
+        "rival_32_legal": 1
+      },
+      "fresh/table/7/20": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 4,
+        "rival_32_legal": 1
+      },
+      "fresh/table/39/8": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 2,
+        "held": 4,
+        "rival_32_legal": 1
+      },
+      "fresh/table/39/20": {
+        "worlds": 4,
+        "own_exact": 2,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 4,
+        "rival_32_legal": 1
+      },
+      "live/peers/7/8": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 3,
+        "held": 3,
+        "rival_32_legal": 0
+      },
+      "live/peers/7/20": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 0,
+        "rival_32_legal": 1
+      },
+      "live/peers/39/8": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 3,
+        "held": 2,
+        "rival_32_legal": 0
+      },
+      "live/peers/39/20": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 0,
+        "rival_32_legal": 1
+      },
+      "live/table/7/8": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 2,
+        "held": 4,
+        "rival_32_legal": 1
+      },
+      "live/table/7/20": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 4,
+        "rival_32_legal": 1
+      },
+      "live/table/39/8": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 2,
+        "held": 4,
+        "rival_32_legal": 1
+      },
+      "live/table/39/20": {
+        "worlds": 4,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 4,
+        "rival_32_legal": 1
+      }
+    },
+    "additional": {
+      "fresh/peers/7/8": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 2,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 6,
+        "held": 6,
+        "rival_32_legal": 0
+      },
+      "fresh/peers/7/20": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 7,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 2,
+        "rival_32_legal": 1
+      },
+      "fresh/peers/39/8": {
+        "worlds": 8,
+        "own_exact": 1,
+        "own_adjacent": 1,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 6,
+        "held": 6,
+        "rival_32_legal": 0
+      },
+      "fresh/peers/39/20": {
+        "worlds": 8,
+        "own_exact": 4,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 2,
+        "rival_32_legal": 1
+      },
+      "fresh/table/7/8": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 5,
+        "held": 8,
+        "rival_32_legal": 0
+      },
+      "fresh/table/7/20": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 7,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 8,
+        "rival_32_legal": 1
+      },
+      "fresh/table/39/8": {
+        "worlds": 8,
+        "own_exact": 3,
+        "own_adjacent": 0,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 5,
+        "held": 8,
+        "rival_32_legal": 0
+      },
+      "fresh/table/39/20": {
+        "worlds": 8,
+        "own_exact": 4,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 8,
+        "rival_32_legal": 1
+      },
+      "live/peers/7/8": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 2,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 6,
+        "held": 6,
+        "rival_32_legal": 0
+      },
+      "live/peers/7/20": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 7,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 2,
+        "rival_32_legal": 1
+      },
+      "live/peers/39/8": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 2,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 6,
+        "held": 6,
+        "rival_32_legal": 0
+      },
+      "live/peers/39/20": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 7,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 5,
+        "rival_32_legal": 1
+      },
+      "live/table/7/8": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 5,
+        "held": 8,
+        "rival_32_legal": 0
+      },
+      "live/table/7/20": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 7,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 8,
+        "rival_32_legal": 1
+      },
+      "live/table/39/8": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 3,
+        "rival_exact": 0,
+        "rival_adjacent": 0,
+        "rival_32": 0,
+        "rival_32_by_45": 0,
+        "open": 5,
+        "held": 8,
+        "rival_32_legal": 0
+      },
+      "live/table/39/20": {
+        "worlds": 8,
+        "own_exact": 0,
+        "own_adjacent": 7,
+        "rival_exact": 0,
+        "rival_adjacent": 1,
+        "rival_32": 1,
+        "rival_32_by_45": 0,
+        "open": 0,
+        "held": 8,
+        "rival_32_legal": 1
+      }
+    }
+  }
+}

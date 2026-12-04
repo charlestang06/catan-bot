@@ -1,0 +1,753 @@
+{
+  "boards": 64,
+  "nine": {
+    "fitted_trade": {
+      "delta": -0.0020669625227942605,
+      "paired95_board_interval": [
+        -0.006171100513868859,
+        0.0011255485755212046
+      ],
+      "raw_brier9": 0.3091290550916537
+    },
+    "full_trade": {
+      "delta": -0.00387775742597638,
+      "paired95_board_interval": [
+        -0.01945899632236328,
+        0.008796665394760586
+      ],
+      "raw_brier9": 0.30731826018847164
+    },
+    "original": {
+      "delta": 0.0,
+      "paired95_board_interval": [
+        0.0,
+        0.0
+      ],
+      "raw_brier9": 0.31119601761444804
+    }
+  },
+  "projects": 274,
+  "rival": {
+    "4": {
+      "changed_risks": 36,
+      "fields": {
+        "mixed": {
+          "brier": {
+            "distance": 0.03666202095034482,
+            "fitted_trade": 0.026430315711553153,
+            "full_trade": 0.02806737797425257,
+            "original": 0.026395597896208715
+          },
+          "n": 149,
+          "rival_first": 6
+        },
+        "peers": {
+          "brier": {
+            "distance": 0.019787783587114346,
+            "fitted_trade": 0.01850686793399612,
+            "full_trade": 0.019138046799928254,
+            "original": 0.0188160414012946
+          },
+          "n": 125,
+          "rival_first": 3
+        }
+      },
+      "higher": 36,
+      "higher_and_rival_won": 4,
+      "largest_changes": [
+        {
+          "board": 811388049,
+          "first": {
+            "offset": 40,
+            "seat": 0,
+            "site": 18,
+            "version": 274
+          },
+          "fitted": 0.3686825591469,
+          "original": 0.27781922234267875,
+          "seat": 0,
+          "site": 18,
+          "truth": 0,
+          "turn": 22
+        },
+        {
+          "board": 811388046,
+          "first": {
+            "offset": 17,
+            "seat": 0,
+            "site": 12,
+            "version": 134
+          },
+          "fitted": 0.10565723753318157,
+          "original": 0.035478541385735175,
+          "seat": 3,
+          "site": 12,
+          "truth": 0,
+          "turn": 17
+        },
+        {
+          "board": 811388045,
+          "first": {
+            "offset": 14,
+            "seat": 0,
+            "site": 40,
+            "version": 155
+          },
+          "fitted": 0.0683977661168415,
+          "original": 0.0,
+          "seat": 2,
+          "site": 40,
+          "truth": 0,
+          "turn": 28
+        },
+        {
+          "board": 811388050,
+          "first": {
+            "offset": 21,
+            "seat": 2,
+            "site": 9,
+            "version": 149
+          },
+          "fitted": 0.1137431637765671,
+          "original": 0.05050065682984717,
+          "seat": 1,
+          "site": 2,
+          "truth": 0,
+          "turn": 15
+        },
+        {
+          "board": 811388034,
+          "first": {
+            "offset": 1,
+            "seat": 2,
+            "site": 46,
+            "version": 177
+          },
+          "fitted": 0.2506874243784521,
+          "original": 0.194438999517913,
+          "seat": 1,
+          "site": 46,
+          "truth": 1,
+          "turn": 39
+        },
+        {
+          "board": 811388031,
+          "first": {
+            "offset": 4,
+            "seat": 3,
+            "site": 49,
+            "version": 227
+          },
+          "fitted": 0.07648378799488985,
+          "original": 0.02519068573066802,
+          "seat": 3,
+          "site": 48,
+          "truth": 0,
+          "turn": 57
+        }
+      ],
+      "metrics": {
+        "distance": {
+          "brier": 0.028963919963469604,
+          "mean_absolute_change_from_original": 0.020154000027022632,
+          "mean_risk": 0.01705642125990677,
+          "reliability": [
+            {
+              "mean_prediction": 0.007119855256798508,
+              "n": 248,
+              "observed": 0.012096774193548387,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.11183597390493943,
+              "n": 26,
+              "observed": 0.23076923076923078,
+              "range": [
+                0.05,
+                0.15
+              ]
+            }
+          ],
+          "rival_won_at_zero": 0,
+          "zeros": 0
+        },
+        "fitted_trade": {
+          "brier": 0.02281560413420049,
+          "mean_absolute_change_from_original": 0.0026231507529413966,
+          "mean_risk": 0.020508025881261386,
+          "reliability": [
+            {
+              "mean_prediction": 0.0016221226583503043,
+              "n": 243,
+              "observed": 0.0,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.09860957659481714,
+              "n": 17,
+              "observed": 0.11764705882352941,
+              "range": [
+                0.05,
+                0.15
+              ]
+            },
+            {
+              "mean_prediction": 0.21182416157526623,
+              "n": 11,
+              "observed": 0.5454545454545454,
+              "range": [
+                0.15,
+                0.3
+              ]
+            },
+            {
+              "mean_prediction": 0.3391144492280416,
+              "n": 2,
+              "observed": 0.5,
+              "range": [
+                0.3,
+                0.5
+              ]
+            },
+            {
+              "mean_prediction": 0.540365807590593,
+              "n": 1,
+              "observed": 0.0,
+              "range": [
+                0.5,
+                0.7
+              ]
+            }
+          ],
+          "rival_won_at_zero": 0,
+          "zeros": 198
+        },
+        "full_trade": {
+          "brier": 0.023993777985965928,
+          "mean_absolute_change_from_original": 0.010492603011765585,
+          "mean_risk": 0.028377478140085576,
+          "reliability": [
+            {
+              "mean_prediction": 0.002371711017964583,
+              "n": 243,
+              "observed": 0.0,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.10313139017575362,
+              "n": 9,
+              "observed": 0.2222222222222222,
+              "range": [
+                0.05,
+                0.15
+              ]
+            },
+            {
+              "mean_prediction": 0.21787450145140372,
+              "n": 14,
+              "observed": 0.21428571428571427,
+              "range": [
+                0.15,
+                0.3
+              ]
+            },
+            {
+              "mean_prediction": 0.33598513895996046,
+              "n": 6,
+              "observed": 0.6666666666666666,
+              "range": [
+                0.3,
+                0.5
+              ]
+            },
+            {
+              "mean_prediction": 0.6023834336784286,
+              "n": 2,
+              "observed": 0.0,
+              "range": [
+                0.5,
+                0.7
+              ]
+            }
+          ],
+          "rival_won_at_zero": 0,
+          "zeros": 198
+        },
+        "original": {
+          "brier": 0.022937771028090956,
+          "mean_absolute_change_from_original": 0.0,
+          "mean_risk": 0.01788487512831999,
+          "reliability": [
+            {
+              "mean_prediction": 0.0016021478697836205,
+              "n": 246,
+              "observed": 0.0,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.08970850233609129,
+              "n": 15,
+              "observed": 0.13333333333333333,
+              "range": [
+                0.05,
+                0.15
+              ]
+            },
+            {
+              "mean_prediction": 0.2107724749079389,
+              "n": 11,
+              "observed": 0.5454545454545454,
+              "range": [
+                0.15,
+                0.3
+              ]
+            },
+            {
+              "mean_prediction": 0.30954633930918324,
+              "n": 1,
+              "observed": 1.0,
+              "range": [
+                0.3,
+                0.5
+              ]
+            },
+            {
+              "mean_prediction": 0.5326563108550263,
+              "n": 1,
+              "observed": 0.0,
+              "range": [
+                0.5,
+                0.7
+              ]
+            }
+          ],
+          "rival_won_at_zero": 0,
+          "zeros": 209
+        }
+      },
+      "n": 274,
+      "paired": {
+        "fitted_trade minus distance": {
+          "delta": -0.006148315829269114,
+          "paired95_board_interval": [
+            -0.01268017623153075,
+            -0.0006951928832971341
+          ]
+        },
+        "fitted_trade minus original": {
+          "delta": -0.0001221668938904698,
+          "paired95_board_interval": [
+            -0.001087817068448906,
+            0.0007061139905906823
+          ]
+        },
+        "full_trade minus distance": {
+          "delta": -0.004970141977503675,
+          "paired95_board_interval": [
+            -0.013708505559037874,
+            0.002539476564804485
+          ]
+        },
+        "full_trade minus original": {
+          "delta": 0.0010560069578749675,
+          "paired95_board_interval": [
+            -0.002944242437766327,
+            0.0049539729524871795
+          ]
+        }
+      },
+      "rival_first": 9
+    },
+    "8": {
+      "changed_risks": 58,
+      "fields": {
+        "mixed": {
+          "brier": {
+            "distance": 0.07958683338345231,
+            "fitted_trade": 0.06018514737322545,
+            "full_trade": 0.06245801523753169,
+            "original": 0.05986508211414666
+          },
+          "n": 149,
+          "rival_first": 14
+        },
+        "peers": {
+          "brier": {
+            "distance": 0.11825517081551196,
+            "fitted_trade": 0.08110972607016843,
+            "full_trade": 0.07969196508973987,
+            "original": 0.08239859311483957
+          },
+          "n": 125,
+          "rival_first": 17
+        }
+      },
+      "higher": 50,
+      "higher_and_rival_won": 13,
+      "largest_changes": [
+        {
+          "board": 811388046,
+          "first": {
+            "offset": 17,
+            "seat": 0,
+            "site": 12,
+            "version": 134
+          },
+          "fitted": 0.26976837309507845,
+          "original": 0.18467400551360444,
+          "seat": 3,
+          "site": 12,
+          "truth": 0,
+          "turn": 17
+        },
+        {
+          "board": 811388050,
+          "first": {
+            "offset": 21,
+            "seat": 2,
+            "site": 9,
+            "version": 149
+          },
+          "fitted": 0.266822634102568,
+          "original": 0.19306563075506197,
+          "seat": 1,
+          "site": 2,
+          "truth": 0,
+          "turn": 15
+        },
+        {
+          "board": 811388045,
+          "first": {
+            "offset": 14,
+            "seat": 0,
+            "site": 40,
+            "version": 155
+          },
+          "fitted": 0.26839869223170576,
+          "original": 0.19834441643634823,
+          "seat": 2,
+          "site": 40,
+          "truth": 0,
+          "turn": 28
+        },
+        {
+          "board": 811388028,
+          "first": {
+            "offset": 5,
+            "seat": 3,
+            "site": 13,
+            "version": 198
+          },
+          "fitted": 0.28826535695503797,
+          "original": 0.21899206995716317,
+          "seat": 2,
+          "site": 14,
+          "truth": 1,
+          "turn": 44
+        },
+        {
+          "board": 811388028,
+          "first": {
+            "offset": 5,
+            "seat": 3,
+            "site": 13,
+            "version": 198
+          },
+          "fitted": 0.2886195071394257,
+          "original": 0.219543335114922,
+          "seat": 2,
+          "site": 13,
+          "truth": 1,
+          "turn": 44
+        },
+        {
+          "board": 811388031,
+          "first": {
+            "offset": 4,
+            "seat": 3,
+            "site": 49,
+            "version": 227
+          },
+          "fitted": 0.20069699641881905,
+          "original": 0.14305065667615746,
+          "seat": 3,
+          "site": 48,
+          "truth": 0,
+          "turn": 57
+        }
+      ],
+      "metrics": {
+        "distance": {
+          "brier": 0.09722749827034083,
+          "mean_absolute_change_from_original": 0.04902091346443376,
+          "mean_risk": 0.04012891661978203,
+          "reliability": [
+            {
+              "mean_prediction": 0.022892183745266925,
+              "n": 244,
+              "observed": 0.08196721311475409,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.1045045045045045,
+              "n": 4,
+              "observed": 0.0,
+              "range": [
+                0.05,
+                0.15
+              ]
+            },
+            {
+              "mean_prediction": 0.19198508853681268,
+              "n": 26,
+              "observed": 0.4230769230769231,
+              "range": [
+                0.15,
+                0.3
+              ]
+            }
+          ],
+          "rival_won_at_zero": 0,
+          "zeros": 0
+        },
+        "fitted_trade": {
+          "brier": 0.06973103181526148,
+          "mean_absolute_change_from_original": 0.0032302789366739832,
+          "mean_risk": 0.061986733636209004,
+          "reliability": [
+            {
+              "mean_prediction": 0.006826915923042264,
+              "n": 219,
+              "observed": 0.045662100456621,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.09246341474925883,
+              "n": 17,
+              "observed": 0.058823529411764705,
+              "range": [
+                0.05,
+                0.15
+              ]
+            },
+            {
+              "mean_prediction": 0.23181496918447814,
+              "n": 19,
+              "observed": 0.2631578947368421,
+              "range": [
+                0.15,
+                0.3
+              ]
+            },
+            {
+              "mean_prediction": 0.41522047439308024,
+              "n": 11,
+              "observed": 0.8181818181818182,
+              "range": [
+                0.3,
+                0.5
+              ]
+            },
+            {
+              "mean_prediction": 0.557004423556934,
+              "n": 6,
+              "observed": 0.6666666666666666,
+              "range": [
+                0.5,
+                0.7
+              ]
+            },
+            {
+              "mean_prediction": 0.8017281021335196,
+              "n": 2,
+              "observed": 1.0,
+              "range": [
+                0.7,
+                1.0
+              ]
+            }
+          ],
+          "rival_won_at_zero": 1,
+          "zeros": 112
+        },
+        "full_trade": {
+          "brier": 0.07032021863726169,
+          "mean_absolute_change_from_original": 0.012921115746695933,
+          "mean_risk": 0.07161905862064374,
+          "reliability": [
+            {
+              "mean_prediction": 0.006973285024885932,
+              "n": 218,
+              "observed": 0.045871559633027525,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.0877243702338661,
+              "n": 14,
+              "observed": 0.07142857142857142,
+              "range": [
+                0.05,
+                0.15
+              ]
+            },
+            {
+              "mean_prediction": 0.20029969699816336,
+              "n": 14,
+              "observed": 0.14285714285714285,
+              "range": [
+                0.15,
+                0.3
+              ]
+            },
+            {
+              "mean_prediction": 0.42103995675768957,
+              "n": 17,
+              "observed": 0.5882352941176471,
+              "range": [
+                0.3,
+                0.5
+              ]
+            },
+            {
+              "mean_prediction": 0.5542297504219699,
+              "n": 8,
+              "observed": 0.75,
+              "range": [
+                0.5,
+                0.7
+              ]
+            },
+            {
+              "mean_prediction": 0.8265305723754537,
+              "n": 3,
+              "observed": 0.6666666666666666,
+              "range": [
+                0.7,
+                1.0
+              ]
+            }
+          ],
+          "rival_won_at_zero": 1,
+          "zeros": 112
+        },
+        "original": {
+          "brier": 0.07014496851957226,
+          "mean_absolute_change_from_original": 0.0,
+          "mean_risk": 0.05877595864139742,
+          "reliability": [
+            {
+              "mean_prediction": 0.006627076373271098,
+              "n": 219,
+              "observed": 0.045662100456621,
+              "range": [
+                0.0,
+                0.05
+              ]
+            },
+            {
+              "mean_prediction": 0.09341029678074299,
+              "n": 19,
+              "observed": 0.05263157894736842,
+              "range": [
+                0.05,
+                0.15
+              ]
+            },
+            {
+              "mean_prediction": 0.21352371522615102,
+              "n": 17,
+              "observed": 0.29411764705882354,
+              "range": [
+                0.15,
+                0.3
+              ]
+            },
+            {
+              "mean_prediction": 0.4158502190977567,
+              "n": 13,
+              "observed": 0.7692307692307693,
+              "range": [
+                0.3,
+                0.5
+              ]
+            },
+            {
+              "mean_prediction": 0.5613843130238282,
+              "n": 4,
+              "observed": 0.75,
+              "range": [
+                0.5,
+                0.7
+              ]
+            },
+            {
+              "mean_prediction": 0.7984970219758436,
+              "n": 2,
+              "observed": 1.0,
+              "range": [
+                0.7,
+                1.0
+              ]
+            }
+          ],
+          "rival_won_at_zero": 1,
+          "zeros": 116
+        }
+      },
+      "n": 274,
+      "paired": {
+        "fitted_trade minus distance": {
+          "delta": -0.02749646645507935,
+          "paired95_board_interval": [
+            -0.044616077632629154,
+            -0.01208010292057568
+          ]
+        },
+        "fitted_trade minus original": {
+          "delta": -0.000413936704310778,
+          "paired95_board_interval": [
+            -0.0022706870242100072,
+            0.0009505034024097251
+          ]
+        },
+        "full_trade minus distance": {
+          "delta": -0.026907279633079144,
+          "paired95_board_interval": [
+            -0.04735171636828137,
+            -0.008699166472283542
+          ]
+        },
+        "full_trade minus original": {
+          "delta": 0.0001752501176894274,
+          "paired95_board_interval": [
+            -0.006724733616874001,
+            0.005734263765238514
+          ]
+        }
+      },
+      "rival_first": 31
+    }
+  },
+  "weight": 0.25
+}
