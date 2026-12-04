@@ -1,0 +1,202 @@
+{
+  "source": "9f919d6abb6837d6065630142fede10dc30b2ec3d7acfa3eb34f7e019c823c93",
+  "fields": {
+    "human-proxy": {
+      "boards": [
+        973696100,
+        973696101,
+        973696102,
+        973696103,
+        973696104,
+        973696105,
+        973696106,
+        973696107,
+        973696108,
+        973696109,
+        973696110,
+        973696111,
+        973696112,
+        973696113,
+        973696114,
+        973696115
+      ],
+      "arms": {
+        "champion": {
+          "games": 64,
+          "unresolved": 0,
+          "wins": 22,
+          "changed_games": 0,
+          "changes": {},
+          "settlements": 137,
+          "contested_settlements": 32,
+          "direct_threat_settlements": 9,
+          "mean_points": 8.03125,
+          "mean_action_ms": 13.6839746057626,
+          "median_game_p95_ms": 58.14594689800283
+        },
+        "learned": {
+          "games": 64,
+          "unresolved": 0,
+          "wins": 21,
+          "changed_games": 2,
+          "changes": {
+            "END_TURN->BUILD_SETTLEMENT": 1,
+            "BUILD_SETTLEMENT->BUY_DEVELOPMENT_CARD": 1
+          },
+          "settlements": 136,
+          "contested_settlements": 31,
+          "direct_threat_settlements": 7,
+          "mean_points": 7.984375,
+          "mean_action_ms": 18.54602842748825,
+          "median_game_p95_ms": 72.0187478997104
+        }
+      },
+      "paired": {
+        "assignments": 64,
+        "resolved": true,
+        "unresolved_pairs": 0,
+        "win_rate_difference": -0.015625,
+        "wins_gained": 0,
+        "wins_lost": 1,
+        "paired_win_difference_95": [
+          -0.046875,
+          0.0
+        ]
+      }
+    },
+    "all-v9": {
+      "boards": [
+        973696200,
+        973696201,
+        973696202,
+        973696203,
+        973696204,
+        973696205,
+        973696206,
+        973696207,
+        973696208,
+        973696209,
+        973696210,
+        973696211,
+        973696212,
+        973696213,
+        973696214,
+        973696215
+      ],
+      "arms": {
+        "champion": {
+          "games": 64,
+          "unresolved": 0,
+          "wins": 16,
+          "changed_games": 0,
+          "changes": {},
+          "settlements": 145,
+          "contested_settlements": 35,
+          "direct_threat_settlements": 5,
+          "mean_points": 7.65625,
+          "mean_action_ms": 12.967869264440447,
+          "median_game_p95_ms": 54.501956376043324
+        },
+        "learned": {
+          "games": 64,
+          "unresolved": 0,
+          "wins": 17,
+          "changed_games": 4,
+          "changes": {
+            "BUILD_ROAD->MARITIME_TRADE": 2,
+            "BUY_DEVELOPMENT_CARD->BUILD_ROAD": 1,
+            "BUILD_SETTLEMENT->BUY_DEVELOPMENT_CARD": 1,
+            "BUILD_ROAD->BUILD_SETTLEMENT": 1
+          },
+          "settlements": 146,
+          "contested_settlements": 36,
+          "direct_threat_settlements": 4,
+          "mean_points": 7.703125,
+          "mean_action_ms": 17.375222301390878,
+          "median_game_p95_ms": 75.43276650230834
+        }
+      },
+      "paired": {
+        "assignments": 64,
+        "resolved": true,
+        "unresolved_pairs": 0,
+        "win_rate_difference": 0.015625,
+        "wins_gained": 1,
+        "wins_lost": 0,
+        "paired_win_difference_95": [
+          0.0,
+          0.046875
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "champion": {
+      "games": 128,
+      "unresolved": 0,
+      "wins": 38,
+      "changed_games": 0,
+      "changes": {},
+      "settlements": 282,
+      "contested_settlements": 67,
+      "direct_threat_settlements": 14,
+      "mean_points": 7.84375,
+      "mean_action_ms": 13.298362462298178,
+      "median_game_p95_ms": 55.67359027772906
+    },
+    "learned": {
+      "games": 128,
+      "unresolved": 0,
+      "wins": 38,
+      "changed_games": 6,
+      "changes": {
+        "END_TURN->BUILD_SETTLEMENT": 1,
+        "BUILD_SETTLEMENT->BUY_DEVELOPMENT_CARD": 2,
+        "BUILD_ROAD->MARITIME_TRADE": 2,
+        "BUY_DEVELOPMENT_CARD->BUILD_ROAD": 1,
+        "BUILD_ROAD->BUILD_SETTLEMENT": 1
+      },
+      "settlements": 282,
+      "contested_settlements": 67,
+      "direct_threat_settlements": 11,
+      "mean_points": 7.84375,
+      "mean_action_ms": 17.914480347330777,
+      "median_game_p95_ms": 72.81417275044076
+    },
+    "paired": {
+      "wins_gained": 1,
+      "wins_lost": 1,
+      "win_rate_difference": 0.0,
+      "paired_win_difference_95": [
+        -0.0234375,
+        0.0234375
+      ]
+    }
+  },
+  "outcome_switches": [
+    {
+      "field": "human-proxy",
+      "board": 973696109,
+      "seat": 1,
+      "change": -1,
+      "actions": {
+        "END_TURN->BUILD_SETTLEMENT": 1
+      },
+      "champion_points": 10,
+      "learned_points": 8
+    },
+    {
+      "field": "all-v9",
+      "board": 973696214,
+      "seat": 2,
+      "change": 1,
+      "actions": {
+        "BUILD_ROAD->BUILD_SETTLEMENT": 1,
+        "BUILD_ROAD->MARITIME_TRADE": 1
+      },
+      "champion_points": 9,
+      "learned_points": 10
+    }
+  ],
+  "meets_promotion_rule": false
+}

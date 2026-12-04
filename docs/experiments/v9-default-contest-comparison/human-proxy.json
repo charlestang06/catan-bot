@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "role": "confirmation",
+  "hypothesis": "Adding the fixed human-trained settlement priority improves the released V9 win rate.",
+  "boards": [
+    963584400,
+    963584401,
+    963584402,
+    963584403,
+    963584404,
+    963584405,
+    963584406,
+    963584407,
+    963584408,
+    963584409,
+    963584410,
+    963584411,
+    963584412,
+    963584413,
+    963584414,
+    963584415,
+    963584416,
+    963584417,
+    963584418,
+    963584419,
+    963584420,
+    963584421,
+    963584422,
+    963584423
+  ],
+  "arms": {
+    "champion": "v9",
+    "learned": "v9-robber-neural-learned-contest"
+  },
+  "reference": "champion",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9",
+    "v9"
+  ],
+  "max_game_steps": 4000
+}

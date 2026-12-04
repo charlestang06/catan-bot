@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Paired terminal win labels teach the value of claiming versus the best alternative.",
+  "boards": [
+    973695100,
+    973695101,
+    973695102,
+    973695103,
+    973695104,
+    973695105,
+    973695106,
+    973695107
+  ],
+  "arms": {
+    "champion": "v9",
+    "source": "v9-contest-fork-source"
+  },
+  "reference": "champion",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9",
+    "v9"
+  ],
+  "max_game_steps": 4000
+}
