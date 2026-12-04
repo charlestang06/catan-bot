@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate-market: matched win-rate test in the human-style field",
+  "boards": [
+    1444341446,
+    1434131997,
+    1743706604,
+    1624333111,
+    1677410161,
+    1626393946,
+    1650950028,
+    1467130350,
+    1781233425,
+    1659983329,
+    1451751127,
+    1323780237
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "adaptive": "v10-adaptive-market",
+    "frontier-army": "v10-table-frontier-army",
+    "combined": "v10-table-frontier-army-adaptive"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

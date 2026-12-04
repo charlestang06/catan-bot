@@ -7,10 +7,15 @@ from colonist_rl.planner.v10_finish_economy import FinishEconomyPlanner
 from colonist_rl.planner.v10_rollout_player import RolloutPlayer
 from colonist_rl.v10_exchange_ladder import ExchangeLadder
 from colonist_rl.v10_fast_market import FastAdaptiveMarket
+from colonist_rl.v10_market_strategy import CompetitiveAdaptiveMarket
+from colonist_rl.planner.v10_stratified_search import StratifiedSearchPlanner
 from colonist_rl.v10_portfolio_market import PortfolioMarket
 
 
 @pytest.mark.parametrize("name, market, stock", [
+    ("v10-fast-seller", CompetitiveAdaptiveMarket, DiscardValuePolicy),
+    ("v10-stratified-market", FastAdaptiveMarket, StratifiedSearchPlanner),
+    ("v10-stratified-seller-market", CompetitiveAdaptiveMarket, StratifiedSearchPlanner),
     ("v10-fast-market", FastAdaptiveMarket, DiscardValuePolicy),
     ("v10-fast-finish", FastAdaptiveMarket, FinishEconomyPlanner),
     ("v10-fast-rollouts", FastAdaptiveMarket, RolloutPlayer),

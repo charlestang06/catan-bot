@@ -46,6 +46,9 @@ _STRENGTH_MOVES = {
     "v10-recipe-production": ("v10_strength", "RecipeEconomy"),
 }
 _STRENGTH_MARKETS = {
+    "v10-fast-seller": "v9-discard-value",
+    "v10-stratified-market": "v10-stratified",
+    "v10-stratified-seller-market": "v10-stratified",
     "v10-fast-market": "v9-discard-value",
     "v10-fast-finish": "v10-finish-economy",
     "v10-fast-rollouts": "v10-public-rollouts",
@@ -104,7 +107,11 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
-    if name in {"v10-fast-market", "v10-fast-finish", "v10-fast-rollouts", "v10-fast-table-army"}:
+    if name in {"v10-fast-seller", "v10-stratified-seller-market"}:
+        from ..v10_market_strategy import CompetitiveAdaptiveMarket
+
+        return CompetitiveAdaptiveMarket
+    if name in {"v10-stratified-market", "v10-fast-market", "v10-fast-finish", "v10-fast-rollouts", "v10-fast-table-army"}:
         from ..v10_fast_market import FastAdaptiveMarket
 
         return FastAdaptiveMarket

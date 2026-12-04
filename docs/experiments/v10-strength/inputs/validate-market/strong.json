@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate-market: matched win-rate test in the strong field",
+  "boards": [
+    1759849079,
+    1470350007,
+    1707757210,
+    1851644547,
+    1438625992,
+    1810037002,
+    1762611542,
+    1560139425,
+    1335714739,
+    1944334705,
+    1656698654,
+    1379514570
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "adaptive": "v10-adaptive-market",
+    "frontier-army": "v10-table-frontier-army",
+    "combined": "v10-table-frontier-army-adaptive"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}
