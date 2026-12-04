@@ -1,0 +1,3109 @@
+{
+  "protocol": "Only the two focal settlements differ across arms. Three stock v8 opponents, stock roads and post-setup play, domestic offers disabled. Frozen imitation-only checkpoint run on all 64 previously reported board/seat assignments and chance seeds. The SSL-on and stock outcomes are from the published panel; the first SSL-on assignment was replayed independently here. Both checkpoints used the same development selection rule.",
+  "boards": [
+    426156000,
+    426156001,
+    426156002,
+    426156003,
+    426156004,
+    426156005,
+    426156006,
+    426156007,
+    426156008,
+    426156009,
+    426156010,
+    426156011,
+    426156012,
+    426156013,
+    426156014,
+    426156015
+  ],
+  "seed": 20261203,
+  "resources": [
+    "WOOD",
+    "BRICK",
+    "SHEEP",
+    "WHEAT",
+    "ORE"
+  ],
+  "runtime": {
+    "python": "3.13.2",
+    "torch": "2.15.0",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "corrected_road_topology": true
+  },
+  "source_receipt_sha256": "c3a351dee7bb87651100c3e80fcf046208e359f39ca48a33f7f70ec674d7094d",
+  "control_source_sha256": "1f65e5330a0204f781b4a11ff2e912b86b954c8e2ae255b86191babbf9b61d22",
+  "candidate_source_sha256": "20f5bd83824c7d1162c4e189a0281d478c598997c14d2b724d864d52f1e8e317",
+  "training_tensor_sha256": {
+    "ssl_on": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e",
+    "ssl_off": "a84c26da09c1821f162bdeddc466006503a46bae0a2572435eb23de6a3b281ea"
+  },
+  "training_checkpoint_sha256": {
+    "ssl_on": "2061b6886b63bd2872a3401d400fdb8a518b58f98f85081778f67a74ab6510a7",
+    "ssl_off": "e617b27b6760ce795158436d75ea77bb169aa8ae5f54f93ca1d2106cc783e4bc"
+  },
+  "summary": {
+    "arms": {
+      "ssl_on": {
+        "wins": 19,
+        "gross_cards_per_36_rolls": 19.5625,
+        "openings_without_wheat": 1
+      },
+      "ssl_off": {
+        "wins": 18,
+        "gross_cards_per_36_rolls": 19.390625,
+        "openings_without_wheat": 1
+      },
+      "stock": {
+        "wins": 17,
+        "gross_cards_per_36_rolls": 19.40625,
+        "openings_without_wheat": 2
+      }
+    },
+    "ssl_on_gains": 1,
+    "ssl_on_losses": 0,
+    "same_pair": 60,
+    "board_net_wins": {
+      "426156000": 0,
+      "426156001": 0,
+      "426156002": 0,
+      "426156003": 0,
+      "426156004": 1,
+      "426156005": 0,
+      "426156006": 0,
+      "426156007": 0,
+      "426156008": 0,
+      "426156009": 0,
+      "426156010": 0,
+      "426156011": 0,
+      "426156012": 0,
+      "426156013": 0,
+      "426156014": 0,
+      "426156015": 0
+    },
+    "difference_pp": 1.5625,
+    "whole_board_bootstrap_95_pp": [
+      0.0,
+      4.6875
+    ]
+  },
+  "assignments": [
+    {
+      "board": 426156000,
+      "focal": 0,
+      "chance_tape_seed": 3709399715274430247,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          18,
+          22
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          2,
+          8,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          18,
+          22
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          2,
+          8,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          18,
+          29
+        ],
+        "resource_cards_per_36": [
+          11,
+          4,
+          0,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156000,
+      "focal": 1,
+      "chance_tape_seed": 3861166740800843506,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          0,
+          32
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          3,
+          10
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          0,
+          32
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          3,
+          10
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          0,
+          32
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          3,
+          10
+        ]
+      }
+    },
+    {
+      "board": 426156000,
+      "focal": 2,
+      "chance_tape_seed": 12593684303007453391,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          13,
+          21
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          11,
+          2,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          13,
+          21
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          11,
+          2,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          13,
+          21
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          11,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156000,
+      "focal": 3,
+      "chance_tape_seed": 7210361799664865526,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          7,
+          4
+        ],
+        "resource_cards_per_36": [
+          9,
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          7,
+          4
+        ],
+        "resource_cards_per_36": [
+          9,
+          1,
+          2,
+          4,
+          2
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          7,
+          4
+        ],
+        "resource_cards_per_36": [
+          9,
+          1,
+          2,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "board": 426156001,
+      "focal": 0,
+      "chance_tape_seed": 12522887094999964459,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          1,
+          14
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          3,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          1,
+          14
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          3,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          1,
+          14
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156001,
+      "focal": 1,
+      "chance_tape_seed": 6392967498041894062,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          6,
+          2,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          6,
+          2,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          10,
+          18
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "board": 426156001,
+      "focal": 2,
+      "chance_tape_seed": 1384090516993716789,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          6,
+          2,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          6,
+          2,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          6,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156001,
+      "focal": 3,
+      "chance_tape_seed": 12855316018744324823,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          21,
+          7
+        ],
+        "resource_cards_per_36": [
+          1,
+          3,
+          5,
+          7,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          21,
+          7
+        ],
+        "resource_cards_per_36": [
+          1,
+          3,
+          5,
+          7,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          21,
+          7
+        ],
+        "resource_cards_per_36": [
+          1,
+          3,
+          5,
+          7,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156002,
+      "focal": 0,
+      "chance_tape_seed": 6306445566556543192,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          8,
+          4,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          8,
+          4,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          8,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156002,
+      "focal": 1,
+      "chance_tape_seed": 13567990020856643690,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          18,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          4,
+          4,
+          2,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          18,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          4,
+          4,
+          2,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          18,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          4,
+          4,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "board": 426156002,
+      "focal": 2,
+      "chance_tape_seed": 2659073564633173418,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          13,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          5,
+          7,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          13,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          5,
+          7,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          13,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          5,
+          7,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156002,
+      "focal": 3,
+      "chance_tape_seed": 11388889667333320408,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          3,
+          11
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          5,
+          7,
+          7
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          3,
+          11
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          5,
+          7,
+          7
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          3,
+          11
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          5,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "board": 426156003,
+      "focal": 0,
+      "chance_tape_seed": 4221920673409842376,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          4,
+          22
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          6,
+          4,
+          2
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          4,
+          22
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          6,
+          4,
+          2
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          4,
+          22
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          6,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "board": 426156003,
+      "focal": 1,
+      "chance_tape_seed": 11649966829931795341,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          21,
+          8
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          3,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          21,
+          8
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          3,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          13,
+          18
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          0,
+          10,
+          2
+        ]
+      }
+    },
+    {
+      "board": 426156003,
+      "focal": 2,
+      "chance_tape_seed": 10652687142766404487,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          21,
+          8
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          3,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          21,
+          8
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          3,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          21,
+          8
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156003,
+      "focal": 3,
+      "chance_tape_seed": 4502385972410172080,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          0,
+          32
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          3,
+          2
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          0,
+          32
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          3,
+          2
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          0,
+          32
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "board": 426156004,
+      "focal": 0,
+      "chance_tape_seed": 9051270903750103117,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          21,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          2,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          21,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          2,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          21,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156004,
+      "focal": 1,
+      "chance_tape_seed": 10204298312583535611,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          4,
+          4,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          4,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156004,
+      "focal": 2,
+      "chance_tape_seed": 17590850328321282374,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          4,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          2,
+          5,
+          10
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          4,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          2,
+          5,
+          10
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          4,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          2,
+          5,
+          10
+        ]
+      }
+    },
+    {
+      "board": 426156004,
+      "focal": 3,
+      "chance_tape_seed": 11946662449660033072,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          0,
+          8
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          9,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          29,
+          8
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          10,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          0,
+          8
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156005,
+      "focal": 0,
+      "chance_tape_seed": 9647886892835417398,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          15,
+          32
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          5,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          15,
+          32
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          5,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          15,
+          32
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156005,
+      "focal": 1,
+      "chance_tape_seed": 1867853363464193757,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          18,
+          13
+        ],
+        "resource_cards_per_36": [
+          3,
+          7,
+          1,
+          5,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          18,
+          13
+        ],
+        "resource_cards_per_36": [
+          3,
+          7,
+          1,
+          5,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          18,
+          13
+        ],
+        "resource_cards_per_36": [
+          3,
+          7,
+          1,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156005,
+      "focal": 2,
+      "chance_tape_seed": 16238922778309433856,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          22,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          4,
+          5,
+          2
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          22,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          4,
+          5,
+          2
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          22,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          4,
+          5,
+          2
+        ]
+      }
+    },
+    {
+      "board": 426156005,
+      "focal": 3,
+      "chance_tape_seed": 15894574301847252499,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          5,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          5,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          5,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156006,
+      "focal": 0,
+      "chance_tape_seed": 4609757109288118741,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          0,
+          10,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          0,
+          10,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          0,
+          10,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156006,
+      "focal": 1,
+      "chance_tape_seed": 3489476122797324684,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          4,
+          20
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          6,
+          4,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          4,
+          20
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          6,
+          4,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          4,
+          20
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          6,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "board": 426156006,
+      "focal": 2,
+      "chance_tape_seed": 11606750279794750401,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          10,
+          8
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          7,
+          10,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          10,
+          8
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          7,
+          10,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          10,
+          8
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          7,
+          10,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156006,
+      "focal": 3,
+      "chance_tape_seed": 2018527046871523004,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          23,
+          46
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          6,
+          5,
+          6
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          23,
+          46
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          6,
+          5,
+          6
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          23,
+          46
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          6,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "board": 426156007,
+      "focal": 0,
+      "chance_tape_seed": 15785767946170836146,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          15,
+          43
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          2,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          15,
+          43
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          2,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          15,
+          43
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156007,
+      "focal": 1,
+      "chance_tape_seed": 552067593722231506,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          7
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          7
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "board": 426156007,
+      "focal": 2,
+      "chance_tape_seed": 13016021487186062603,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          16,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          10,
+          2,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          16,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          10,
+          2,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          16,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          10,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "board": 426156007,
+      "focal": 3,
+      "chance_tape_seed": 11185414011958528571,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          12,
+          1
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          2,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          12,
+          1
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          2,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          12,
+          1
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156008,
+      "focal": 0,
+      "chance_tape_seed": 5033754466167664152,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          15,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          1,
+          4,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          15,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          1,
+          4,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          15,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          1,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156008,
+      "focal": 1,
+      "chance_tape_seed": 10090893901636867089,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          9,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          3,
+          4,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          9,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          3,
+          4,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          9,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          3,
+          4,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156008,
+      "focal": 2,
+      "chance_tape_seed": 5516934336829847785,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          6,
+          16
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          7,
+          7
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          16,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          3,
+          7,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          6,
+          16
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          7,
+          7
+        ]
+      }
+    },
+    {
+      "board": 426156008,
+      "focal": 3,
+      "chance_tape_seed": 3079190022806507483,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          13,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          3,
+          1
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          13,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          3,
+          1
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          13,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          3,
+          1
+        ]
+      }
+    },
+    {
+      "board": 426156009,
+      "focal": 0,
+      "chance_tape_seed": 6168996443368994540,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          18,
+          9
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          3,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          18,
+          9
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          3,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          18,
+          9
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156009,
+      "focal": 1,
+      "chance_tape_seed": 5320701829261740532,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          6,
+          39
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          3,
+          3,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          6,
+          39
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          3,
+          3,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          6,
+          39
+        ],
+        "resource_cards_per_36": [
+          8,
+          4,
+          3,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "board": 426156009,
+      "focal": 2,
+      "chance_tape_seed": 11069457214772319991,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          15,
+          9
+        ],
+        "resource_cards_per_36": [
+          8,
+          0,
+          5,
+          5,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          15,
+          9
+        ],
+        "resource_cards_per_36": [
+          8,
+          0,
+          5,
+          5,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          4,
+          29
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          2,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156009,
+      "focal": 3,
+      "chance_tape_seed": 6311787638551337402,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          20,
+          11
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          7,
+          2,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          20,
+          11
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          7,
+          2,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          20,
+          11
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          7,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156010,
+      "focal": 0,
+      "chance_tape_seed": 6633868414903452223,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          19,
+          49
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          0,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          3,
+          22
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          5,
+          0,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          19,
+          49
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156010,
+      "focal": 1,
+      "chance_tape_seed": 8700093012299370376,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          3,
+          7
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          1,
+          8,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          3,
+          7
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          1,
+          8,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          3,
+          7
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          1,
+          8,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156010,
+      "focal": 2,
+      "chance_tape_seed": 11452064125824757996,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          10,
+          43
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          5,
+          3,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          10,
+          43
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          5,
+          3,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          10,
+          43
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          5,
+          3,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156010,
+      "focal": 3,
+      "chance_tape_seed": 17077438665271605618,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156011,
+      "focal": 0,
+      "chance_tape_seed": 2969219679481450150,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          15,
+          43
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          3,
+          4,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          15,
+          43
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          3,
+          4,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          15,
+          43
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156011,
+      "focal": 1,
+      "chance_tape_seed": 5414815762953504953,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          5,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          5,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156011,
+      "focal": 2,
+      "chance_tape_seed": 7245447827385791436,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          4,
+          2,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          4,
+          2,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          4,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156011,
+      "focal": 3,
+      "chance_tape_seed": 3862715257838143021,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          10,
+          8
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          3,
+          10,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          10,
+          8
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          3,
+          10,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          10,
+          8
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          3,
+          10,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156012,
+      "focal": 0,
+      "chance_tape_seed": 11704014740949468341,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          18,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          7,
+          4,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          18,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          7,
+          4,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          18,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          7,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156012,
+      "focal": 1,
+      "chance_tape_seed": 4696797511512419542,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          8,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          7,
+          3,
+          4,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          8,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          7,
+          3,
+          4,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          8,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          7,
+          3,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "board": 426156012,
+      "focal": 2,
+      "chance_tape_seed": 13769710900612480630,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          22,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          22,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          4,
+          5,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          22,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          4,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156012,
+      "focal": 3,
+      "chance_tape_seed": 6782700131859744440,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          19,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          5,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          19,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          5,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          19,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          3,
+          5,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156013,
+      "focal": 0,
+      "chance_tape_seed": 1945529210504884781,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          15,
+          9
+        ],
+        "resource_cards_per_36": [
+          6,
+          4,
+          5,
+          8,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          15,
+          9
+        ],
+        "resource_cards_per_36": [
+          6,
+          4,
+          5,
+          8,
+          0
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          15,
+          9
+        ],
+        "resource_cards_per_36": [
+          6,
+          4,
+          5,
+          8,
+          0
+        ]
+      }
+    },
+    {
+      "board": 426156013,
+      "focal": 1,
+      "chance_tape_seed": 10802979187599425254,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          18,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          0,
+          8,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          18,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          0,
+          8,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          18,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          0,
+          8,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156013,
+      "focal": 2,
+      "chance_tape_seed": 17437728856729792583,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          1,
+          12
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          7,
+          3,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          1,
+          12
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          7,
+          3,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          1,
+          12
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          7,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156013,
+      "focal": 3,
+      "chance_tape_seed": 11530048256442444943,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          23,
+          5
+        ],
+        "resource_cards_per_36": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          23,
+          5
+        ],
+        "resource_cards_per_36": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          23,
+          5
+        ],
+        "resource_cards_per_36": [
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156014,
+      "focal": 0,
+      "chance_tape_seed": 13925327814732569705,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          8,
+          23
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          8,
+          23
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          8,
+          23
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          5
+        ]
+      }
+    },
+    {
+      "board": 426156014,
+      "focal": 1,
+      "chance_tape_seed": 7229203583934970300,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          3,
+          4
+        ]
+      },
+      "ssl_off": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          3,
+          4
+        ]
+      },
+      "stock": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "board": 426156014,
+      "focal": 2,
+      "chance_tape_seed": 557738882514224312,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          3,
+          2
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          3,
+          2
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          3,
+          2
+        ]
+      }
+    },
+    {
+      "board": 426156014,
+      "focal": 3,
+      "chance_tape_seed": 3894335099406947475,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          3,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          5,
+          5,
+          7
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          3,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          5,
+          5,
+          7
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          3,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          5,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "board": 426156015,
+      "focal": 0,
+      "chance_tape_seed": 2093577886005893704,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          21,
+          3
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          2,
+          3,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          21,
+          3
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          2,
+          3,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          21,
+          3
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156015,
+      "focal": 1,
+      "chance_tape_seed": 7036977157807461063,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          2,
+          3,
+          3
+        ]
+      },
+      "ssl_off": {
+        "winner": 1,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          2,
+          3,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 1,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          2,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "board": 426156015,
+      "focal": 2,
+      "chance_tape_seed": 17162255390229930422,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          22,
+          15
+        ],
+        "resource_cards_per_36": [
+          9,
+          0,
+          5,
+          8,
+          2
+        ]
+      },
+      "ssl_off": {
+        "winner": 3,
+        "sites": [
+          22,
+          15
+        ],
+        "resource_cards_per_36": [
+          9,
+          0,
+          5,
+          8,
+          2
+        ]
+      },
+      "stock": {
+        "winner": 3,
+        "sites": [
+          22,
+          15
+        ],
+        "resource_cards_per_36": [
+          9,
+          0,
+          5,
+          8,
+          2
+        ]
+      }
+    },
+    {
+      "board": 426156015,
+      "focal": 3,
+      "chance_tape_seed": 11696531185077491918,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          15,
+          8
+        ],
+        "resource_cards_per_36": [
+          5,
+          9,
+          0,
+          11,
+          0
+        ]
+      },
+      "ssl_off": {
+        "winner": 0,
+        "sites": [
+          5,
+          7
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          1,
+          7,
+          3
+        ]
+      },
+      "stock": {
+        "winner": 0,
+        "sites": [
+          5,
+          7
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          1,
+          7,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "protocol": "Use all eight teacher-forced public settlement positions on each of the 16 new gameplay boards. Each model ranks all legal sites. Compute resource forecast RMSE across legal candidates and the five public gross-production counts per 36 rolls.",
+  "boards": [
+    426157000,
+    426157001,
+    426157002,
+    426157003,
+    426157004,
+    426157005,
+    426157006,
+    426157007,
+    426157008,
+    426157009,
+    426157010,
+    426157011,
+    426157012,
+    426157013,
+    426157014,
+    426157015
+  ],
+  "seed": 20261203,
+  "roots": 128,
+  "candidate_sites": 5332,
+  "model_tensor_sha256": {
+    "ssl_on": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e",
+    "ssl_off": "a84c26da09c1821f162bdeddc466006503a46bae0a2572435eb23de6a3b281ea"
+  },
+  "metrics": {
+    "ssl_on": {
+      "roots": 128,
+      "v8_top1": 0.90625,
+      "imitation_nll": 0.22671513259410858,
+      "production_rmse_cards_per_36_by_resource": 0.5898637599663527,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.3515625,
+      "teacher_mean_gross_pips_on_same_roots": 15.359375,
+      "roots_with_zero_wheat_after_choice": 28
+    },
+    "ssl_off": {
+      "roots": 128,
+      "v8_top1": 0.90625,
+      "imitation_nll": 0.20761865004897118,
+      "production_rmse_cards_per_36_by_resource": 3.6408666648571213,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.359375,
+      "teacher_mean_gross_pips_on_same_roots": 15.359375,
+      "roots_with_zero_wheat_after_choice": 28
+    }
+  }
+}
