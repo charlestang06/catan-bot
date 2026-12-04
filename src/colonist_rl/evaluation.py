@@ -8,7 +8,7 @@ import time
 from collections import Counter
 from collections.abc import Callable
 from copy import deepcopy
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
 import numpy as np
 import torch
@@ -68,6 +68,7 @@ def evaluate_blocks(
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
     waiting_cost: bool = False,
+    fourth_seat_road_grant: bool | None = None,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -95,6 +96,8 @@ def evaluate_blocks(
     When omitted, the playing preset selects its own prices.
     With ``waiting_cost=True``, planner outcomes include the first eligible
     card-versus-settlement price and the action taken.
+    The optional fourth-seat road grant keeps the planner's chosen pair of sites
+    and records whether their order was reversed to collect both road materials.
     """
     seeds = _seed_list(board_seeds)
     return _evaluate_matches(
@@ -118,6 +121,7 @@ def evaluate_blocks(
         planner_trade_timing=planner_trade_timing,
         planner_pricing=planner_pricing,
         waiting_cost=waiting_cost,
+        fourth_seat_road_grant=fourth_seat_road_grant,
     )
 
 
@@ -186,6 +190,7 @@ def _evaluate_matches(
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
     waiting_cost: bool = False,
+    fourth_seat_road_grant: bool | None = None,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -214,6 +219,10 @@ def _evaluate_matches(
     planner_candidate = candidate == "planner"
     if type(waiting_cost) is not bool or (waiting_cost and not planner_candidate):
         raise ValueError("waiting_cost must be a boolean and requires the planner when enabled")
+    if (fourth_seat_road_grant is not None and type(fourth_seat_road_grant) is not bool) or (
+        fourth_seat_road_grant and not planner_candidate
+    ):
+        raise ValueError("fourth_seat_road_grant must be boolean and requires the planner")
     if bank_settlement != "off" and not planner_candidate:
         raise ValueError("bank_settlement requires the planner candidate")
     if planner_candidate and policy is not None:
@@ -279,7 +288,10 @@ def _evaluate_matches(
             "learned_trades": learned_trades,
             "waiting_cost": waiting_cost,
         }
+
+        planner_options["fourth_seat_road_grant"] = fourth_seat_road_grant
         planner = PlannerPolicy(**planner_options)
+        report_grant = planner._grant_opening is not None
         planner_identity = planner.identity
         planner_trade_identity = planner.trade_identity
 
@@ -471,6 +483,16 @@ def _evaluate_matches(
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
                 **({"waiting_cost_decision": actor.waiting_cost_decision} if waiting_cost else {}),
+                **(
+                    {
+                        "fourth_seat_grant_decision": (
+                            asdict(actor.road_grant_decision) if actor.road_grant_decision else None
+                        ),
+                        "fourth_seat_grant_fallback": actor.road_grant_fallback,
+                    }
+                    if planner_candidate and report_grant
+                    else {}
+                ),
                 **(
                     {
                         "focal_offers": driver.focal_offers,

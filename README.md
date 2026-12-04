@@ -12,6 +12,14 @@ those same decisions in Colonist.
 - [Human replay datasets](datasets/README.md) and [trade and spending model results](docs/experiments/trade-scorer-replay/RESULT.md)
 - [Adapter boundaries](docs/adapters.md) and [Colonist controls](docs/colonist-controls.md)
 
+
+The default planner uses the fourth seat's consecutive setup placements to collect
+wood and brick when reversing its two chosen settlements and attached roads
+funds a road. In 256 matched fourth-seat games this increased road-funded starts
+from 21 to 127. Both versions won 74 games. Use `--no-fourth-seat-road-grant`
+with `simulate` or `evaluate`, or `PlannerPolicy(fourth_seat_road_grant=False)`,
+to use the previous ordering.
+
 ## Run
 
 Requires Python 3.11+; development was verified with Python 3.13 on macOS.
