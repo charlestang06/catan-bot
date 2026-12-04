@@ -1,0 +1,1032 @@
+{
+  "development": {
+    "forecast9": {
+      "incumbent": {
+        "games": 8,
+        "unresolved_games": 0,
+        "resolved_wins": 2,
+        "wins": 2,
+        "decision_calls": 878,
+        "games_with_decision_calls": 8,
+        "outgoing_quote_calls": 415,
+        "games_with_quote_calls": 8,
+        "offers": 227,
+        "deals": 76,
+        "mean_game_decision_ms_per_call": 59.89140492434627,
+        "mean_game_quote_ms_per_call": 35.435485918403444,
+        "median_game_decision_p95_ms": 279.47540044697234,
+        "median_game_quote_p95_ms": 93.9124708726012,
+        "quote_ms_per_call": 34.68892771536092,
+        "mean_game_decision_total_ms": 6507.29496833992,
+        "mean_game_quote_total_ms": 1799.4881252343475,
+        "mean_game_seconds": 36.45546629699493,
+        "tracker_ms_per_game": 0.0,
+        "avg_steps": 334.875
+      },
+      "candidate": {
+        "games": 8,
+        "unresolved_games": 0,
+        "resolved_wins": 1,
+        "wins": 1,
+        "decision_calls": 925,
+        "games_with_decision_calls": 8,
+        "outgoing_quote_calls": 440,
+        "games_with_quote_calls": 8,
+        "offers": 235,
+        "deals": 70,
+        "mean_game_decision_ms_per_call": 66.19211171876333,
+        "mean_game_quote_ms_per_call": 30.96330816339858,
+        "median_game_decision_p95_ms": 311.3062791519039,
+        "median_game_quote_p95_ms": 100.90290439838999,
+        "quote_ms_per_call": 31.786831738943214,
+        "mean_game_decision_total_ms": 7474.25230125009,
+        "mean_game_quote_total_ms": 1748.2757456418767,
+        "mean_game_seconds": 40.90426859887339,
+        "tracker_ms_per_game": 490.3585489373654,
+        "avg_steps": 356.875
+      },
+      "unresolved": 0,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 1,
+      "win_rate_change": {
+        "mean": -0.125,
+        "board_ci95": [
+          -0.25,
+          0.0
+        ]
+      },
+      "latency_and_step_changes": {
+        "mean_game_decision_ms_per_call": {
+          "mean": 6.30070679441706,
+          "board_ci95": [
+            0.03501922283304282,
+            12.566394366001077
+          ]
+        },
+        "mean_game_quote_ms_per_call": {
+          "mean": -4.472177755004864,
+          "board_ci95": [
+            -8.60965336427519,
+            -0.3347021457345356
+          ]
+        },
+        "median_game_decision_p95_ms": {
+          "mean": 31.830878704931536,
+          "board_ci95": [
+            3.6576977567168,
+            52.15185407323588
+          ]
+        },
+        "median_game_quote_p95_ms": {
+          "mean": 6.990433525788788,
+          "board_ci95": [
+            -19.256007053991283,
+            17.713079376699113
+          ]
+        },
+        "quote_ms_per_call": {
+          "mean": -2.902095976417705,
+          "board_ci95": [
+            -4.092267917512146,
+            -1.4428410679543227
+          ]
+        },
+        "mean_game_decision_total_ms": {
+          "mean": 966.9573329101695,
+          "board_ci95": [
+            95.35647204393172,
+            1838.5581937764073
+          ]
+        },
+        "mean_game_quote_total_ms": {
+          "mean": -51.212379592470825,
+          "board_ci95": [
+            -116.61251095574698,
+            14.187751770805335
+          ]
+        },
+        "mean_game_seconds": {
+          "mean": 4.448802301878459,
+          "board_ci95": [
+            1.801879437000025,
+            7.095725166756893
+          ]
+        },
+        "tracker_ms_per_game": {
+          "mean": 490.3585489373654,
+          "board_ci95": [
+            351.93297789010103,
+            628.7841199846298
+          ]
+        },
+        "avg_steps": {
+          "mean": 22.0,
+          "board_ci95": [
+            22.0,
+            22.0
+          ]
+        }
+      },
+      "boards": {
+        "864203110": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": 12.566394366001077,
+            "mean_game_quote_ms_per_call": -8.60965336427519,
+            "median_game_decision_p95_ms": 52.15185407323588,
+            "median_game_quote_p95_ms": -19.256007053991283,
+            "quote_ms_per_call": -4.092267917512146,
+            "mean_game_decision_total_ms": 1838.5581937764073,
+            "mean_game_quote_total_ms": -116.61251095574698,
+            "mean_game_seconds": 7.095725166756893,
+            "tracker_ms_per_game": 628.7841199846298,
+            "avg_steps": 22.0
+          },
+          "seat_win_differences": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "864203111": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": 0.03501922283304282,
+            "mean_game_quote_ms_per_call": -0.3347021457345356,
+            "median_game_decision_p95_ms": 3.6576977567168,
+            "median_game_quote_p95_ms": 17.713079376699113,
+            "quote_ms_per_call": -1.4428410679543227,
+            "mean_game_decision_total_ms": 95.35647204393172,
+            "mean_game_quote_total_ms": 14.187751770805335,
+            "mean_game_seconds": 1.801879437000025,
+            "tracker_ms_per_game": 351.93297789010103,
+            "avg_steps": 22.0
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "bootstrap": {
+        "unit": "board",
+        "draws": 10000,
+        "seed": 482911
+      }
+    },
+    "forecast10": {
+      "incumbent": {
+        "games": 8,
+        "unresolved_games": 0,
+        "resolved_wins": 2,
+        "wins": 2,
+        "decision_calls": 913,
+        "games_with_decision_calls": 8,
+        "outgoing_quote_calls": 421,
+        "games_with_quote_calls": 8,
+        "offers": 228,
+        "deals": 67,
+        "mean_game_decision_ms_per_call": 40.75241623333696,
+        "mean_game_quote_ms_per_call": 21.82008026732698,
+        "median_game_decision_p95_ms": 162.1700762043472,
+        "median_game_quote_p95_ms": 68.60833337341316,
+        "quote_ms_per_call": 21.80936551994905,
+        "mean_game_decision_total_ms": 4625.799858114988,
+        "mean_game_quote_total_ms": 1147.7178604873188,
+        "mean_game_seconds": 25.799556291498448,
+        "tracker_ms_per_game": 0.0,
+        "avg_steps": 356.125
+      },
+      "candidate": {
+        "games": 8,
+        "unresolved_games": 0,
+        "resolved_wins": 2,
+        "wins": 2,
+        "decision_calls": 985,
+        "games_with_decision_calls": 8,
+        "outgoing_quote_calls": 436,
+        "games_with_quote_calls": 8,
+        "offers": 226,
+        "deals": 62,
+        "mean_game_decision_ms_per_call": 38.00650176316273,
+        "mean_game_quote_ms_per_call": 27.665853049924557,
+        "median_game_decision_p95_ms": 148.00545622892966,
+        "median_game_quote_p95_ms": 76.23825428017872,
+        "quote_ms_per_call": 29.472414490797796,
+        "mean_game_decision_total_ms": 4638.195725503465,
+        "mean_game_quote_total_ms": 1606.24658974848,
+        "mean_game_seconds": 25.36323628649916,
+        "tracker_ms_per_game": 304.516669775694,
+        "avg_steps": 367.0
+      },
+      "unresolved": 0,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "win_rate_change": {
+        "mean": 0.0,
+        "board_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "latency_and_step_changes": {
+        "mean_game_decision_ms_per_call": {
+          "mean": -2.7459144701742275,
+          "board_ci95": [
+            -3.6885154871742927,
+            -1.8033134531741624
+          ]
+        },
+        "mean_game_quote_ms_per_call": {
+          "mean": 5.845772782597578,
+          "board_ci95": [
+            2.2003643812349907,
+            9.491181183960162
+          ]
+        },
+        "median_game_decision_p95_ms": {
+          "mean": -14.164619975417537,
+          "board_ci95": [
+            -16.346119988156815,
+            -8.085820264386768
+          ]
+        },
+        "median_game_quote_p95_ms": {
+          "mean": 7.6299209067655624,
+          "board_ci95": [
+            -8.885585766256526,
+            12.36875479080473
+          ]
+        },
+        "quote_ms_per_call": {
+          "mean": 7.663048970848745,
+          "board_ci95": [
+            1.754654723192072,
+            13.438695398560562
+          ]
+        },
+        "mean_game_decision_total_ms": {
+          "mean": 12.3958673884772,
+          "board_ci95": [
+            -160.58560378223774,
+            185.37733855919214
+          ]
+        },
+        "mean_game_quote_total_ms": {
+          "mean": 458.52872926116106,
+          "board_ci95": [
+            130.21880029918975,
+            786.8386582231321
+          ]
+        },
+        "mean_game_seconds": {
+          "mean": -0.43632000499928836,
+          "board_ci95": [
+            -0.5706043437567132,
+            -0.3020356662418635
+          ]
+        },
+        "tracker_ms_per_game": {
+          "mean": 304.516669775694,
+          "board_ci95": [
+            251.60643603521748,
+            357.42690351617057
+          ]
+        },
+        "avg_steps": {
+          "mean": 10.875,
+          "board_ci95": [
+            -1.0,
+            22.75
+          ]
+        }
+      },
+      "boards": {
+        "864203110": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -1.8033134531741624,
+            "mean_game_quote_ms_per_call": 2.2003643812349907,
+            "median_game_decision_p95_ms": -16.346119988156815,
+            "median_game_quote_p95_ms": -8.885585766256526,
+            "quote_ms_per_call": 1.754654723192072,
+            "mean_game_decision_total_ms": -160.58560378223774,
+            "mean_game_quote_total_ms": 130.21880029918975,
+            "mean_game_seconds": -0.5706043437567132,
+            "tracker_ms_per_game": 357.42690351617057,
+            "avg_steps": -1.0
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203111": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -3.6885154871742927,
+            "mean_game_quote_ms_per_call": 9.491181183960162,
+            "median_game_decision_p95_ms": -8.085820264386768,
+            "median_game_quote_p95_ms": 12.36875479080473,
+            "quote_ms_per_call": 13.438695398560562,
+            "mean_game_decision_total_ms": 185.37733855919214,
+            "mean_game_quote_total_ms": 786.8386582231321,
+            "mean_game_seconds": -0.3020356662418635,
+            "tracker_ms_per_game": 251.60643603521748,
+            "avg_steps": 22.75
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "bootstrap": {
+        "unit": "board",
+        "draws": 10000,
+        "seed": 482911
+      }
+    }
+  },
+  "final-confirmation": {
+    "forecast9": {
+      "incumbent": {
+        "games": 48,
+        "unresolved_games": 0,
+        "resolved_wins": 9,
+        "wins": 9,
+        "decision_calls": 5193,
+        "games_with_decision_calls": 48,
+        "outgoing_quote_calls": 2299,
+        "games_with_quote_calls": 48,
+        "offers": 1252,
+        "deals": 362,
+        "mean_game_decision_ms_per_call": 25.814266174822986,
+        "mean_game_quote_ms_per_call": 11.176266847097105,
+        "median_game_decision_p95_ms": 98.7889292493491,
+        "median_game_quote_p95_ms": 35.39811059708881,
+        "quote_ms_per_call": 11.802935337456336,
+        "mean_game_decision_total_ms": 2811.372907760415,
+        "mean_game_quote_total_ms": 565.3114237669191,
+        "mean_game_seconds": 14.735871419269946,
+        "tracker_ms_per_game": 0.0,
+        "avg_steps": 329.2291666666667
+      },
+      "candidate": {
+        "games": 48,
+        "unresolved_games": 0,
+        "resolved_wins": 7,
+        "wins": 7,
+        "decision_calls": 5209,
+        "games_with_decision_calls": 48,
+        "outgoing_quote_calls": 2387,
+        "games_with_quote_calls": 48,
+        "offers": 1285,
+        "deals": 402,
+        "mean_game_decision_ms_per_call": 19.53329244692532,
+        "mean_game_quote_ms_per_call": 8.217443700691826,
+        "median_game_decision_p95_ms": 68.79450839478523,
+        "median_game_quote_p95_ms": 25.056152199977074,
+        "quote_ms_per_call": 8.696128197587775,
+        "mean_game_decision_total_ms": 2143.3946103813164,
+        "mean_game_quote_total_ms": 432.4512084925421,
+        "mean_game_seconds": 11.345792856749236,
+        "tracker_ms_per_game": 178.75334374123972,
+        "avg_steps": 335.2083333333333
+      },
+      "unresolved": 0,
+      "unresolved_pairs": 0,
+      "wins_gained": 3,
+      "wins_lost": 5,
+      "win_rate_change": {
+        "mean": -0.041666666666666664,
+        "board_ci95": [
+          -0.1875,
+          0.08333333333333333
+        ]
+      },
+      "latency_and_step_changes": {
+        "mean_game_decision_ms_per_call": {
+          "mean": -6.280973727897667,
+          "board_ci95": [
+            -8.433626931495546,
+            -4.215999650145962
+          ]
+        },
+        "mean_game_quote_ms_per_call": {
+          "mean": -2.9588231464052797,
+          "board_ci95": [
+            -5.490089492804262,
+            -0.5461105808644352
+          ]
+        },
+        "median_game_decision_p95_ms": {
+          "mean": -29.99442085456387,
+          "board_ci95": [
+            -45.256964273721664,
+            -12.626514439762147
+          ]
+        },
+        "median_game_quote_p95_ms": {
+          "mean": -10.341958397111735,
+          "board_ci95": [
+            -14.76599082196116,
+            -7.4032263008120935
+          ]
+        },
+        "quote_ms_per_call": {
+          "mean": -3.106807139868561,
+          "board_ci95": [
+            -6.202477188087532,
+            -0.13878848530325308
+          ]
+        },
+        "mean_game_decision_total_ms": {
+          "mean": -667.9782973790984,
+          "board_ci95": [
+            -902.6119965515059,
+            -433.4385961896865
+          ]
+        },
+        "mean_game_quote_total_ms": {
+          "mean": -132.86021527437703,
+          "board_ci95": [
+            -288.0284679281279,
+            14.464697561076422
+          ]
+        },
+        "mean_game_seconds": {
+          "mean": -3.39007856252071,
+          "board_ci95": [
+            -4.6742336685143595,
+            -2.1840250096630154
+          ]
+        },
+        "tracker_ms_per_game": {
+          "mean": 178.75334374123972,
+          "board_ci95": [
+            143.30021811982382,
+            213.62643276625022
+          ]
+        },
+        "avg_steps": {
+          "mean": 5.979166666666629,
+          "board_ci95": [
+            -5.4166666666666305,
+            18.47916666666663
+          ]
+        }
+      },
+      "boards": {
+        "864203300": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -0.8498730461546238,
+            "mean_game_quote_ms_per_call": -2.1796243345496293,
+            "median_game_decision_p95_ms": -5.911513099636068,
+            "median_game_quote_p95_ms": -9.81507935430271,
+            "quote_ms_per_call": -2.238387528906543,
+            "mean_game_decision_total_ms": -102.9995829667314,
+            "mean_game_quote_total_ms": -103.27465496811783,
+            "mean_game_seconds": -1.2769674789997225,
+            "tracker_ms_per_game": 216.75844459969085,
+            "avg_steps": 2.25
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203301": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -0.11413521228683976,
+            "mean_game_quote_ms_per_call": -3.1282436331532635,
+            "median_game_decision_p95_ms": -12.604958175870706,
+            "median_game_quote_p95_ms": -12.934765979662174,
+            "quote_ms_per_call": -2.914085781278126,
+            "mean_game_decision_total_ms": -1.0250522827845998,
+            "mean_game_quote_total_ms": -119.7571147713461,
+            "mean_game_seconds": -0.9028767497511581,
+            "tracker_ms_per_game": 262.37693487200886,
+            "avg_steps": 0.75
+          },
+          "seat_win_differences": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "864203302": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -7.378059230927651,
+            "mean_game_quote_ms_per_call": -0.5457272729867135,
+            "median_game_decision_p95_ms": -22.180407150881337,
+            "median_game_quote_p95_ms": -8.134988649180737,
+            "quote_ms_per_call": -0.36996477482067824,
+            "mean_game_decision_total_ms": -546.6995179704099,
+            "mean_game_quote_total_ms": 7.9183124616974965,
+            "mean_game_seconds": -2.4312651247528265,
+            "tracker_ms_per_game": 257.0452615036629,
+            "avg_steps": 27.5
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "864203303": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -6.7833430369078584,
+            "mean_game_quote_ms_per_call": 4.985568515700885,
+            "median_game_decision_p95_ms": -44.73944213132202,
+            "median_game_quote_p95_ms": -6.055799776368076,
+            "quote_ms_per_call": 8.394900944897339,
+            "mean_game_decision_total_ms": -753.8173180728336,
+            "mean_game_quote_total_ms": 325.04364698252175,
+            "mean_game_seconds": -3.009032906502398,
+            "tracker_ms_per_game": 92.19861780729843,
+            "avg_steps": -4.5
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203304": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -6.5784090022846655,
+            "mean_game_quote_ms_per_call": -4.8734602510480975,
+            "median_game_decision_p95_ms": -1.5407184539071181,
+            "median_game_quote_p95_ms": 28.16177769564093,
+            "quote_ms_per_call": -5.944170562813472,
+            "mean_game_decision_total_ms": -813.4402759569639,
+            "mean_game_quote_total_ms": -307.329482264322,
+            "mean_game_seconds": -5.573211687504227,
+            "tracker_ms_per_game": 227.96769966589636,
+            "avg_steps": -11.0
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "864203305": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -8.545649849022862,
+            "mean_game_quote_ms_per_call": -8.972148583663897,
+            "median_game_decision_p95_ms": -49.29215258198383,
+            "median_game_quote_p95_ms": -16.48539939305922,
+            "quote_ms_per_call": -12.050045662458304,
+            "mean_game_decision_total_ms": -1319.711070293124,
+            "mean_game_quote_total_ms": -572.3131702252431,
+            "mean_game_seconds": -6.428154468492721,
+            "tracker_ms_per_game": 161.5622154677112,
+            "avg_steps": -29.0
+          },
+          "seat_win_differences": [
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "864203306": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -6.050748643916217,
+            "mean_game_quote_ms_per_call": 0.20616923480684335,
+            "median_game_decision_p95_ms": -26.9988116528111,
+            "median_game_quote_p95_ms": -17.518372126869508,
+            "quote_ms_per_call": 0.3744646394858284,
+            "mean_game_decision_total_ms": -714.5664795170887,
+            "mean_game_quote_total_ms": 12.747717490128707,
+            "mean_game_seconds": -3.5568633545008197,
+            "tracker_ms_per_game": 152.58798499053228,
+            "avg_steps": -4.75
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203307": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -3.2184688803023285,
+            "mean_game_quote_ms_per_call": 0.5821041424478821,
+            "median_game_decision_p95_ms": -4.717897677619433,
+            "median_game_quote_p95_ms": -5.54420719672634,
+            "quote_ms_per_call": 1.2720781485654893,
+            "mean_game_decision_total_ms": -266.52212150293053,
+            "mean_game_quote_total_ms": 120.01220925958478,
+            "mean_game_seconds": -0.03943811474891845,
+            "tracker_ms_per_game": 192.0783550121996,
+            "avg_steps": 29.75
+          },
+          "seat_win_differences": [
+            -1,
+            0,
+            -1,
+            0
+          ]
+        },
+        "864203308": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -4.7979710837116745,
+            "mean_game_quote_ms_per_call": -1.6491493994186168,
+            "median_game_decision_p95_ms": -18.401752049976523,
+            "median_game_quote_p95_ms": -5.267981274664638,
+            "quote_ms_per_call": -1.642412497428598,
+            "mean_game_decision_total_ms": -562.1278252583579,
+            "mean_game_quote_total_ms": -82.53122799578705,
+            "mean_game_seconds": -2.540631551997649,
+            "tracker_ms_per_game": 110.430715532857,
+            "avg_steps": 0.0
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203309": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -6.339091750460293,
+            "mean_game_quote_ms_per_call": -2.170555154729712,
+            "median_game_decision_p95_ms": -35.666201029380254,
+            "median_game_quote_p95_ms": -7.877170857682355,
+            "quote_ms_per_call": -2.2688835993973635,
+            "mean_game_decision_total_ms": -500.4868416581303,
+            "mean_game_quote_total_ms": -8.039030759391608,
+            "mean_game_seconds": -2.5834387709946895,
+            "tracker_ms_per_game": 252.92772372995387,
+            "avg_steps": 55.25
+          },
+          "seat_win_differences": [
+            -1,
+            0,
+            0,
+            -1
+          ]
+        },
+        "864203310": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -14.454627151034195,
+            "mean_game_quote_ms_per_call": -5.513878877322247,
+            "median_game_decision_p95_ms": -57.67062522099863,
+            "median_game_quote_p95_ms": -28.100197949606784,
+            "quote_ms_per_call": -5.300597490274165,
+            "mean_game_decision_total_ms": -1207.526876067277,
+            "mean_game_quote_total_ms": -185.63299799279775,
+            "mean_game_seconds": -4.714589989755041,
+            "tracker_ms_per_game": 82.96800798780168,
+            "avg_steps": 13.75
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203311": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -10.261307847762794,
+            "mean_game_quote_ms_per_call": -12.24693214294678,
+            "median_game_decision_p95_ms": -38.23575249625711,
+            "median_game_quote_p95_ms": -17.01453113673778,
+            "quote_ms_per_call": -13.641266880784713,
+            "mean_game_decision_total_ms": -1226.8166070025472,
+            "mean_game_quote_total_ms": -681.166790509451,
+            "mean_game_seconds": -7.624472552248335,
+            "tracker_ms_per_game": 136.13816372526344,
+            "avg_steps": -8.25
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "bootstrap": {
+        "unit": "board",
+        "draws": 10000,
+        "seed": 482911
+      }
+    }
+  },
+  "final-v10-confirmation": {
+    "forecast10": {
+      "incumbent": {
+        "games": 32,
+        "unresolved_games": 0,
+        "resolved_wins": 6,
+        "wins": 6,
+        "decision_calls": 3374,
+        "games_with_decision_calls": 32,
+        "outgoing_quote_calls": 1542,
+        "games_with_quote_calls": 32,
+        "offers": 797,
+        "deals": 227,
+        "mean_game_decision_ms_per_call": 28.72112552336648,
+        "mean_game_quote_ms_per_call": 15.220582010118918,
+        "median_game_decision_p95_ms": 113.23667900142021,
+        "median_game_quote_p95_ms": 44.88495680561753,
+        "quote_ms_per_call": 15.241305340635899,
+        "mean_game_decision_total_ms": 2993.6072265118128,
+        "mean_game_quote_total_ms": 734.4404011018923,
+        "mean_game_seconds": 14.941140986937626,
+        "tracker_ms_per_game": 0.0,
+        "avg_steps": 321.25
+      },
+      "candidate": {
+        "games": 32,
+        "unresolved_games": 0,
+        "resolved_wins": 4,
+        "wins": 4,
+        "decision_calls": 3321,
+        "games_with_decision_calls": 32,
+        "outgoing_quote_calls": 1509,
+        "games_with_quote_calls": 32,
+        "offers": 777,
+        "deals": 214,
+        "mean_game_decision_ms_per_call": 25.335513911008892,
+        "mean_game_quote_ms_per_call": 15.164970754443308,
+        "median_game_decision_p95_ms": 103.8161718770425,
+        "median_game_quote_p95_ms": 44.98572192678693,
+        "quote_ms_per_call": 15.327159852389526,
+        "mean_game_decision_total_ms": 2622.992495123981,
+        "mean_game_quote_total_ms": 722.7713817892436,
+        "mean_game_seconds": 13.198951022217443,
+        "tracker_ms_per_game": 185.90718245604876,
+        "avg_steps": 316.0625
+      },
+      "unresolved": 0,
+      "unresolved_pairs": 0,
+      "wins_gained": 1,
+      "wins_lost": 3,
+      "win_rate_change": {
+        "mean": -0.0625,
+        "board_ci95": [
+          -0.21875,
+          0.0625
+        ]
+      },
+      "latency_and_step_changes": {
+        "mean_game_decision_ms_per_call": {
+          "mean": -3.3856116123575895,
+          "board_ci95": [
+            -5.104163746925009,
+            -1.486978353447881
+          ]
+        },
+        "mean_game_quote_ms_per_call": {
+          "mean": -0.05561125567560943,
+          "board_ci95": [
+            -0.9582844383047622,
+            1.0084110796932144
+          ]
+        },
+        "median_game_decision_p95_ms": {
+          "mean": -9.420507124377707,
+          "board_ci95": [
+            -22.650933479599146,
+            0.7680982438614734
+          ]
+        },
+        "median_game_quote_p95_ms": {
+          "mean": 0.1007651211694025,
+          "board_ci95": [
+            -7.72607754697669,
+            3.563093534103267
+          ]
+        },
+        "quote_ms_per_call": {
+          "mean": 0.08585451175362735,
+          "board_ci95": [
+            -0.821348435596367,
+            1.1581127414350547
+          ]
+        },
+        "mean_game_decision_total_ms": {
+          "mean": -370.61473138783185,
+          "board_ci95": [
+            -639.2142927566056,
+            -130.44921612254257
+          ]
+        },
+        "mean_game_quote_total_ms": {
+          "mean": -11.669019312648743,
+          "board_ci95": [
+            -76.08699644142689,
+            56.29160347862117
+          ]
+        },
+        "mean_game_seconds": {
+          "mean": -1.7421899647201826,
+          "board_ci95": [
+            -2.6121296495668163,
+            -0.8329050078436921
+          ]
+        },
+        "tracker_ms_per_game": {
+          "mean": 185.90718245604876,
+          "board_ci95": [
+            141.36002969205492,
+            235.0219872323578
+          ]
+        },
+        "avg_steps": {
+          "mean": -5.1875,
+          "board_ci95": [
+            -15.5,
+            3.21875
+          ]
+        }
+      },
+      "boards": {
+        "864203300": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -4.509529976986947,
+            "mean_game_quote_ms_per_call": -0.8816970804327102,
+            "median_game_decision_p95_ms": -0.8825736749713542,
+            "median_game_quote_p95_ms": -0.7920706979348324,
+            "quote_ms_per_call": -0.12164689983044319,
+            "mean_game_decision_total_ms": -84.31955222113174,
+            "mean_game_quote_total_ms": 21.486803012521705,
+            "mean_game_seconds": -0.16218331275740638,
+            "tracker_ms_per_game": 162.9432452537003,
+            "avg_steps": 6.5
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "864203301": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -1.6060907323535503,
+            "mean_game_quote_ms_per_call": 2.480098862637144,
+            "median_game_decision_p95_ms": -20.80380928018701,
+            "median_game_quote_p95_ms": 6.56576040018993,
+            "quote_ms_per_call": 2.6505711018326963,
+            "mean_game_decision_total_ms": -118.9386035221105,
+            "mean_game_quote_total_ms": 182.21659200935392,
+            "mean_game_seconds": 0.11319492675102083,
+            "tracker_ms_per_game": 317.5453845469747,
+            "avg_steps": 9.0
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203302": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -4.6028586732028245,
+            "mean_game_quote_ms_per_call": -0.927244944011731,
+            "median_game_decision_p95_ms": -14.715592657375922,
+            "median_game_quote_p95_ms": 2.8749419241648724,
+            "quote_ms_per_call": -0.28029849228158277,
+            "mean_game_decision_total_ms": -417.87536780248047,
+            "mean_game_quote_total_ms": -17.73310526914429,
+            "mean_game_seconds": -3.528824291250203,
+            "tracker_ms_per_game": 261.3987700569851,
+            "avg_steps": -3.5
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203303": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -4.296336846792244,
+            "mean_game_quote_ms_per_call": 0.16135251350082314,
+            "median_game_decision_p95_ms": -5.8959467241948005,
+            "median_game_quote_p95_ms": 3.8239307974435945,
+            "quote_ms_per_call": -0.5635153331521643,
+            "mean_game_decision_total_ms": -1119.0787100094894,
+            "mean_game_quote_total_ms": -181.17027021799004,
+            "mean_game_seconds": -3.042769062001753,
+            "tracker_ms_per_game": 90.79155408835504,
+            "avg_steps": -34.0
+          },
+          "seat_win_differences": [
+            0,
+            -1,
+            -1,
+            0
+          ]
+        },
+        "864203304": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -0.9722886477904638,
+            "mean_game_quote_ms_per_call": 2.094429791697543,
+            "median_game_decision_p95_ms": -4.422413300926479,
+            "median_game_quote_p95_ms": -25.009436651816884,
+            "quote_ms_per_call": 2.6162093917336584,
+            "mean_game_decision_total_ms": -118.61651900107972,
+            "mean_game_quote_total_ms": 44.95876024157042,
+            "mean_game_seconds": -2.245777322757931,
+            "tracker_ms_per_game": 182.96075425314484,
+            "avg_steps": -19.75
+          },
+          "seat_win_differences": [
+            0,
+            -1,
+            0,
+            0
+          ]
+        },
+        "864203305": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -6.945217754718655,
+            "mean_game_quote_ms_per_call": -1.0446832853545178,
+            "median_game_decision_p95_ms": -26.977423023345153,
+            "median_game_quote_p95_ms": -3.5871374351699643,
+            "quote_ms_per_call": -0.8518421283738196,
+            "mean_game_decision_total_ms": -671.6256677536876,
+            "mean_game_quote_total_ms": -36.20329045588733,
+            "mean_game_seconds": -1.537223874747724,
+            "tracker_ms_per_game": 118.195343966363,
+            "avg_steps": 1.0
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203306": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": 1.7035190407098,
+            "mean_game_quote_ms_per_call": -1.1228756699864846,
+            "median_game_decision_p95_ms": -3.4979407460923824,
+            "median_game_quote_p95_ms": -3.54189229910844,
+            "quote_ms_per_call": -1.003539416438917,
+            "mean_game_decision_total_ms": 91.5911129777669,
+            "mean_game_quote_total_ms": -52.92880054548732,
+            "mean_game_seconds": -0.7234247187479923,
+            "tracker_ms_per_game": 167.51798056793632,
+            "avg_steps": 0.0
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "864203307": {
+          "timing_and_step_differences": {
+            "mean_game_decision_ms_per_call": -5.856089307725831,
+            "mean_game_quote_ms_per_call": -1.2042702334549542,
+            "median_game_decision_p95_ms": -22.468130145352944,
+            "median_game_quote_p95_ms": -9.392319057951696,
+            "quote_ms_per_call": -1.1213873409319142,
+            "mean_game_decision_total_ms": -526.0545437704423,
+            "mean_game_quote_total_ms": -53.97884327612701,
+            "mean_game_seconds": -2.8105120622494724,
+            "tracker_ms_per_game": 185.9044269149308,
+            "avg_steps": -0.75
+          },
+          "seat_win_differences": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "bootstrap": {
+        "unit": "board",
+        "draws": 10000,
+        "seed": 482911
+      }
+    }
+  }
+}
