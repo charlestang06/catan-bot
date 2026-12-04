@@ -1,0 +1,143 @@
+{
+  "protocol": "All eight stock v8 settlement decision positions on each fresh board. RMSE across five resources and all legal sites, in expected gross cards per 36 fair rolls. All models frozen before computing held-out metrics.",
+  "boards": [
+    426162000,
+    426162001,
+    426162002,
+    426162003,
+    426162004,
+    426162005,
+    426162006,
+    426162007,
+    426162008,
+    426162009,
+    426162010,
+    426162011,
+    426162012,
+    426162013,
+    426162014,
+    426162015
+  ],
+  "seed": 20261203,
+  "roots": 128,
+  "legal_sites": 5295,
+  "model_tensor_sha256": {
+    "old_ssl": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e",
+    "old_off": "a84c26da09c1821f162bdeddc466006503a46bae0a2572435eb23de6a3b281ea",
+    "long_ssl_final": "a49cf061b72bfb8b6c38addda1876603c018d1275722a4557cb6d46e3d9c319a",
+    "long_off_final": "37b900f7f3bc98c227283bde5262135b33ab596edfa5ba60a243fe6628aa4ec0",
+    "long_ssl_selected": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e",
+    "long_off_selected": "a84c26da09c1821f162bdeddc466006503a46bae0a2572435eb23de6a3b281ea",
+    "pretrained_ssl": "50e50d60a8a89ce78c31fe8d862b1a9ef7fc0e1865aa65f67f3b005d69ad44bd",
+    "prefix_ssl_final": "4dccf6bbfcc358d259bf40d06588154a1f41a7fb07f5a491722153ba4b6e3e67",
+    "prefix_off_final": "2167c0110ff13b4753eee7c8094bc2ab5c7794f1e55b1623a1b180b0fec981d1"
+  },
+  "metrics": {
+    "old_ssl": {
+      "roots": 128,
+      "v8_top1": 0.8515625,
+      "imitation_nll": 0.32806993648409843,
+      "production_rmse_cards_per_36_by_resource": 0.6254762998610843,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.046875,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "old_off": {
+      "roots": 128,
+      "v8_top1": 0.859375,
+      "imitation_nll": 0.3175712414085865,
+      "production_rmse_cards_per_36_by_resource": 3.6139425066614166,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.0625,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "long_ssl_final": {
+      "roots": 128,
+      "v8_top1": 0.84375,
+      "imitation_nll": 0.39779483526945114,
+      "production_rmse_cards_per_36_by_resource": 0.2859401203200938,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.0703125,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "long_off_final": {
+      "roots": 128,
+      "v8_top1": 0.8671875,
+      "imitation_nll": 0.3327259086072445,
+      "production_rmse_cards_per_36_by_resource": 3.564010683953574,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.1015625,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "long_ssl_selected": {
+      "roots": 128,
+      "v8_top1": 0.8515625,
+      "imitation_nll": 0.32806993648409843,
+      "production_rmse_cards_per_36_by_resource": 0.6254762998610843,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.046875,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "long_off_selected": {
+      "roots": 128,
+      "v8_top1": 0.859375,
+      "imitation_nll": 0.3175712414085865,
+      "production_rmse_cards_per_36_by_resource": 3.6139425066614166,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.0625,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "pretrained_ssl": {
+      "roots": 128,
+      "v8_top1": 0.8515625,
+      "imitation_nll": 0.3200063817203045,
+      "production_rmse_cards_per_36_by_resource": 0.10277035940384391,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.1015625,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "prefix_ssl_final": {
+      "roots": 128,
+      "v8_top1": 0.8515625,
+      "imitation_nll": 0.34946266934275627,
+      "production_rmse_cards_per_36_by_resource": 0.4345175802928006,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.09375,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    },
+    "prefix_off_final": {
+      "roots": 128,
+      "v8_top1": 0.8671875,
+      "imitation_nll": 0.3142058961093426,
+      "production_rmse_cards_per_36_by_resource": 3.6044387325195655,
+      "mean_gross_pips_after_choice_on_teacher_roots": 15.0625,
+      "teacher_mean_gross_pips_on_same_roots": 15.0625,
+      "roots_with_zero_wheat_after_choice": 21
+    }
+  },
+  "choices_different_from_old_ssl": {
+    "old_ssl": 0,
+    "old_off": 1,
+    "long_ssl_final": 7,
+    "long_off_final": 4,
+    "long_ssl_selected": 0,
+    "long_off_selected": 1,
+    "pretrained_ssl": 4,
+    "prefix_ssl_final": 4,
+    "prefix_off_final": 2
+  },
+  "runtime": {
+    "python": "3.13.2",
+    "torch": "2.15.0",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "corrected_road_topology": true
+  }
+}

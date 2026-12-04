@@ -1,0 +1,7503 @@
+{
+  "method": "Only the focal player's two starting settlements vary. Stock v8 chooses all roads and subsequent decisions and acts for all three opponents. Standard 10 points, domestic offers disabled. All policies draft independently. Identical complete 16-action engine setup prefixes share the resulting deterministic v8 continuation at the same chance seed. All distinct opening prefixes and all arms on the first assignment were played independently to termination; equal-prefix duplicate checks require identical winners, economics and full dice streams. Other continuations match dice on their common prefix.",
+  "panel": "Prospectively fixed replication on 16 entirely new boards; both settled sites and all 16 setup actions checked as in the first panel.",
+  "boards": [
+    426162000,
+    426162001,
+    426162002,
+    426162003,
+    426162004,
+    426162005,
+    426162006,
+    426162007,
+    426162008,
+    426162009,
+    426162010,
+    426162011,
+    426162012,
+    426162013,
+    426162014,
+    426162015
+  ],
+  "seed": 20261203,
+  "resources": [
+    "WOOD",
+    "BRICK",
+    "SHEEP",
+    "WHEAT",
+    "ORE"
+  ],
+  "source_identity": {
+    "runtime": {
+      "python": "3.13.2",
+      "torch": "2.15.0",
+      "engine": {
+        "distribution": "catanatron",
+        "version": "3.3.0",
+        "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "source_url": "https://github.com/bcollazo/catanatron.git",
+        "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "number_placement": "official_spiral",
+        "seed_offset": 1
+      },
+      "corrected_road_topology": true
+    },
+    "control_source_sha256": "1f65e5330a0204f781b4a11ff2e912b86b954c8e2ae255b86191babbf9b61d22",
+    "candidate_source_sha256": "20f5bd83824c7d1162c4e189a0281d478c598997c14d2b724d864d52f1e8e317",
+    "runner_sha256": "3b0f3bd262b2633d9501c92841c8a04c72a22072fe9732b5ee483e74d5dedea3",
+    "replication_runner_sha256": "6142a827063a106563b4d63ffe214e222125a069e8aaa3b98330183fc0688c2c",
+    "first_panel_sha256": "d89e2dc945ed90e0af9dc9b3907e1e8e81d2ba091ad41969bf51575d2e3d3319"
+  },
+  "model_identities": {
+    "old_ssl": {
+      "path": "docs/experiments/hexn-reproduction/opening-models/model.pt",
+      "file_sha256": "2061b6886b63bd2872a3401d400fdb8a518b58f98f85081778f67a74ab6510a7",
+      "tensor_sha256": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e",
+      "receipt_sha256": "11d6c3c29c669f0eccd420aa17b4613d00a23e21f113357f2ff5d7d94c9b21af"
+    },
+    "prefix_ssl_final": {
+      "path": "runs/hexn-reproduction/opening-ssl-longer/prefix-ssl-final.pt",
+      "file_sha256": "7be1a6f7218fd1107d36605255af1da35e694d53c2fda63866265378a1cae0d2",
+      "tensor_sha256": "4dccf6bbfcc358d259bf40d06588154a1f41a7fb07f5a491722153ba4b6e3e67",
+      "training_receipt": "runs/hexn-reproduction/opening-ssl-longer/prefix-finals.json",
+      "receipt_sha256": "f388c726b95c15241a670bf15216cb6d027d29fc05cf7784d85ea792945ff4d3",
+      "selection_epoch": 60
+    },
+    "long_ssl_final": {
+      "path": "runs/hexn-reproduction/opening-ssl-longer/long-ssl-final.pt",
+      "file_sha256": "42d8fe183cde39aa8aae8cc42fbe2bf612b8dc9b9501b36cda167d3f6fbced46",
+      "tensor_sha256": "a49cf061b72bfb8b6c38addda1876603c018d1275722a4557cb6d46e3d9c319a",
+      "training_receipt": "runs/hexn-reproduction/opening-ssl-longer/long-ssl-training.json",
+      "receipt_sha256": "47ffe9539111bfcae52fa06a772c1d9944c8f1cdae88d5db0cabf7fd5fe31dc2",
+      "selection_epoch": 180
+    },
+    "long_off_final": {
+      "path": "runs/hexn-reproduction/opening-ssl-longer/long-off-final.pt",
+      "file_sha256": "7708cf8f61f0d94aed8489328a132c58f4e5560e5a29ec6ee9d61eda03bcb1a9",
+      "tensor_sha256": "37b900f7f3bc98c227283bde5262135b33ab596edfa5ba60a243fe6628aa4ec0",
+      "training_receipt": "runs/hexn-reproduction/opening-ssl-longer/long-off-training.json",
+      "receipt_sha256": "0bac505f33688614fd87dd0bd0fbff6bb952c74fdbea38f0ddff49be686c4c07",
+      "selection_epoch": 180
+    },
+    "pretrained_ssl": {
+      "path": "runs/hexn-reproduction/opening-ssl-longer/pretrained-ssl.pt",
+      "file_sha256": "a7a85c3cbd2b853f9976c074772efe1e81d259a9e36c9e583d3e0d968ba03045",
+      "tensor_sha256": "50e50d60a8a89ce78c31fe8d862b1a9ef7fc0e1865aa65f67f3b005d69ad44bd",
+      "training_receipt": "runs/hexn-reproduction/opening-ssl-longer/pretrained-ssl-training.json",
+      "receipt_sha256": "1e149e76f2a7ad6a9a267847410ca5b737ba07ea7b2c337cd2500fb04ec4bc84",
+      "selection_epoch": 32
+    }
+  },
+  "excluded_prior_board_count": 516,
+  "primary_contrasts": [
+    [
+      "long_ssl_final",
+      "long_off_final"
+    ],
+    [
+      "long_ssl_final",
+      "old_ssl"
+    ],
+    [
+      "pretrained_ssl",
+      "old_ssl"
+    ]
+  ],
+  "secondary_contrasts": [
+    [
+      "long_ssl_final",
+      "prefix_ssl_final"
+    ]
+  ],
+  "summary": {
+    "games_per_arm": 64,
+    "arms": {
+      "stock": {
+        "wins": 22,
+        "expected_resource_cards_per_36": 19.359375,
+        "expected_cards_by_resource": {
+          "WOOD": 4.140625,
+          "BRICK": 3.671875,
+          "SHEEP": 4.265625,
+          "WHEAT": 4.109375,
+          "ORE": 3.171875
+        },
+        "without_wheat": 2,
+        "independent_terminals": 64,
+        "independent_duplicate_checks": 0
+      },
+      "old_ssl": {
+        "wins": 21,
+        "expected_resource_cards_per_36": 19.4375,
+        "expected_cards_by_resource": {
+          "WOOD": 4.28125,
+          "BRICK": 3.484375,
+          "SHEEP": 4.3125,
+          "WHEAT": 4.109375,
+          "ORE": 3.25
+        },
+        "without_wheat": 3,
+        "independent_terminals": 20,
+        "independent_duplicate_checks": 1
+      },
+      "prefix_ssl_final": {
+        "wins": 22,
+        "expected_resource_cards_per_36": 19.484375,
+        "expected_cards_by_resource": {
+          "WOOD": 4.140625,
+          "BRICK": 3.484375,
+          "SHEEP": 4.421875,
+          "WHEAT": 4.1875,
+          "ORE": 3.25
+        },
+        "without_wheat": 3,
+        "independent_terminals": 2,
+        "independent_duplicate_checks": 1
+      },
+      "long_ssl_final": {
+        "wins": 23,
+        "expected_resource_cards_per_36": 19.4375,
+        "expected_cards_by_resource": {
+          "WOOD": 4.1875,
+          "BRICK": 3.484375,
+          "SHEEP": 4.5,
+          "WHEAT": 4.0625,
+          "ORE": 3.203125
+        },
+        "without_wheat": 3,
+        "independent_terminals": 3,
+        "independent_duplicate_checks": 1
+      },
+      "long_off_final": {
+        "wins": 21,
+        "expected_resource_cards_per_36": 19.484375,
+        "expected_cards_by_resource": {
+          "WOOD": 4.140625,
+          "BRICK": 3.484375,
+          "SHEEP": 4.421875,
+          "WHEAT": 4.1875,
+          "ORE": 3.25
+        },
+        "without_wheat": 3,
+        "independent_terminals": 1,
+        "independent_duplicate_checks": 1
+      },
+      "pretrained_ssl": {
+        "wins": 21,
+        "expected_resource_cards_per_36": 19.484375,
+        "expected_cards_by_resource": {
+          "WOOD": 4.15625,
+          "BRICK": 3.515625,
+          "SHEEP": 4.421875,
+          "WHEAT": 4.140625,
+          "ORE": 3.25
+        },
+        "without_wheat": 3,
+        "independent_terminals": 2,
+        "independent_duplicate_checks": 1
+      }
+    },
+    "comparisons": {
+      "long_ssl_final_minus_long_off_final": {
+        "wins_gained": 2,
+        "wins_lost": 0,
+        "same_pair": 60,
+        "first_site_changes": 1,
+        "second_site_changes": 4,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": 0,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 0,
+          "426162015": 0
+        },
+        "difference_pp": 3.125,
+        "board_bootstrap_95_pp": [
+          0.0,
+          7.8125
+        ]
+      },
+      "long_ssl_final_minus_old_ssl": {
+        "wins_gained": 3,
+        "wins_lost": 1,
+        "same_pair": 58,
+        "first_site_changes": 3,
+        "second_site_changes": 6,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": -1,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 1,
+          "426162015": 0
+        },
+        "difference_pp": 3.125,
+        "board_bootstrap_95_pp": [
+          -3.125,
+          9.375
+        ]
+      },
+      "pretrained_ssl_minus_old_ssl": {
+        "wins_gained": 1,
+        "wins_lost": 1,
+        "same_pair": 60,
+        "first_site_changes": 2,
+        "second_site_changes": 4,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 0,
+          "426162008": 0,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": -1,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 1,
+          "426162015": 0
+        },
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          -4.6875,
+          4.6875
+        ]
+      },
+      "long_ssl_final_minus_prefix_ssl_final": {
+        "wins_gained": 2,
+        "wins_lost": 1,
+        "same_pair": 59,
+        "first_site_changes": 1,
+        "second_site_changes": 5,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": -1,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 0,
+          "426162015": 0
+        },
+        "difference_pp": 1.5625,
+        "board_bootstrap_95_pp": [
+          -3.125,
+          6.25
+        ]
+      },
+      "stock_minus_old_ssl": {
+        "wins_gained": 5,
+        "wins_lost": 4,
+        "same_pair": 45,
+        "first_site_changes": 14,
+        "second_site_changes": 16,
+        "board_net_wins": {
+          "426162000": -1,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 2,
+          "426162004": -1,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 1,
+          "426162011": -1,
+          "426162012": -1,
+          "426162013": 0,
+          "426162014": 0,
+          "426162015": 0
+        },
+        "difference_pp": 1.5625,
+        "board_bootstrap_95_pp": [
+          -7.8125,
+          12.5
+        ]
+      },
+      "stock_minus_prefix_ssl_final": {
+        "wins_gained": 5,
+        "wins_lost": 5,
+        "same_pair": 46,
+        "first_site_changes": 14,
+        "second_site_changes": 15,
+        "board_net_wins": {
+          "426162000": -1,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 2,
+          "426162004": -1,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 1,
+          "426162011": -1,
+          "426162012": -1,
+          "426162013": 0,
+          "426162014": -1,
+          "426162015": 0
+        },
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          -10.9375,
+          10.9375
+        ]
+      },
+      "stock_minus_long_ssl_final": {
+        "wins_gained": 4,
+        "wins_lost": 5,
+        "same_pair": 45,
+        "first_site_changes": 15,
+        "second_site_changes": 16,
+        "board_net_wins": {
+          "426162000": -1,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 2,
+          "426162004": -1,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 0,
+          "426162008": 0,
+          "426162009": 0,
+          "426162010": 1,
+          "426162011": 0,
+          "426162012": -1,
+          "426162013": 0,
+          "426162014": -1,
+          "426162015": 0
+        },
+        "difference_pp": -1.5625,
+        "board_bootstrap_95_pp": [
+          -9.375,
+          7.8125
+        ]
+      },
+      "stock_minus_long_off_final": {
+        "wins_gained": 5,
+        "wins_lost": 4,
+        "same_pair": 47,
+        "first_site_changes": 14,
+        "second_site_changes": 14,
+        "board_net_wins": {
+          "426162000": -1,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 2,
+          "426162004": -1,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 1,
+          "426162011": 0,
+          "426162012": -1,
+          "426162013": 0,
+          "426162014": -1,
+          "426162015": 0
+        },
+        "difference_pp": 1.5625,
+        "board_bootstrap_95_pp": [
+          -7.8125,
+          12.5
+        ]
+      },
+      "stock_minus_pretrained_ssl": {
+        "wins_gained": 5,
+        "wins_lost": 4,
+        "same_pair": 45,
+        "first_site_changes": 14,
+        "second_site_changes": 16,
+        "board_net_wins": {
+          "426162000": -1,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 2,
+          "426162004": -1,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 1,
+          "426162011": 0,
+          "426162012": -1,
+          "426162013": 0,
+          "426162014": -1,
+          "426162015": 0
+        },
+        "difference_pp": 1.5625,
+        "board_bootstrap_95_pp": [
+          -7.8125,
+          12.5
+        ]
+      },
+      "old_ssl_minus_prefix_ssl_final": {
+        "wins_gained": 0,
+        "wins_lost": 1,
+        "same_pair": 61,
+        "first_site_changes": 2,
+        "second_site_changes": 3,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 0,
+          "426162008": 0,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": 0,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": -1,
+          "426162015": 0
+        },
+        "difference_pp": -1.5625,
+        "board_bootstrap_95_pp": [
+          -4.6875,
+          0.0
+        ]
+      },
+      "old_ssl_minus_long_off_final": {
+        "wins_gained": 1,
+        "wins_lost": 1,
+        "same_pair": 60,
+        "first_site_changes": 2,
+        "second_site_changes": 4,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 0,
+          "426162008": 0,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": 1,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": -1,
+          "426162015": 0
+        },
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          -4.6875,
+          4.6875
+        ]
+      },
+      "prefix_ssl_final_minus_long_off_final": {
+        "wins_gained": 1,
+        "wins_lost": 0,
+        "same_pair": 63,
+        "first_site_changes": 0,
+        "second_site_changes": 1,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 0,
+          "426162008": 0,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": 1,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 0,
+          "426162015": 0
+        },
+        "difference_pp": 1.5625,
+        "board_bootstrap_95_pp": [
+          0.0,
+          4.6875
+        ]
+      },
+      "prefix_ssl_final_minus_pretrained_ssl": {
+        "wins_gained": 1,
+        "wins_lost": 0,
+        "same_pair": 61,
+        "first_site_changes": 0,
+        "second_site_changes": 3,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 0,
+          "426162008": 0,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": 1,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 0,
+          "426162015": 0
+        },
+        "difference_pp": 1.5625,
+        "board_bootstrap_95_pp": [
+          0.0,
+          4.6875
+        ]
+      },
+      "long_ssl_final_minus_pretrained_ssl": {
+        "wins_gained": 2,
+        "wins_lost": 0,
+        "same_pair": 60,
+        "first_site_changes": 1,
+        "second_site_changes": 4,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 1,
+          "426162008": 1,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": 0,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 0,
+          "426162015": 0
+        },
+        "difference_pp": 3.125,
+        "board_bootstrap_95_pp": [
+          0.0,
+          7.8125
+        ]
+      },
+      "long_off_final_minus_pretrained_ssl": {
+        "wins_gained": 0,
+        "wins_lost": 0,
+        "same_pair": 62,
+        "first_site_changes": 0,
+        "second_site_changes": 2,
+        "board_net_wins": {
+          "426162000": 0,
+          "426162001": 0,
+          "426162002": 0,
+          "426162003": 0,
+          "426162004": 0,
+          "426162005": 0,
+          "426162006": 0,
+          "426162007": 0,
+          "426162008": 0,
+          "426162009": 0,
+          "426162010": 0,
+          "426162011": 0,
+          "426162012": 0,
+          "426162013": 0,
+          "426162014": 0,
+          "426162015": 0
+        },
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "assignments": [
+    {
+      "board": 426162000,
+      "focal": 0,
+      "chance_tape_seed": 17400044738048584454,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          0,
+          3
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          0,
+          3
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "independent_checked"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          0,
+          3
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "independent_checked"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          0,
+          3
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "independent_checked"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          0,
+          3
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "independent_checked"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          0,
+          3
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "independent_checked"
+      }
+    },
+    {
+      "board": 426162000,
+      "focal": 1,
+      "chance_tape_seed": 4501156524289870628,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          8,
+          0
+        ],
+        "dice_rolls": 99,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          8,
+          0
+        ],
+        "dice_rolls": 99,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          8,
+          0
+        ],
+        "dice_rolls": 99,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          8,
+          0
+        ],
+        "dice_rolls": 99,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          8,
+          0
+        ],
+        "dice_rolls": 99,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          8,
+          0
+        ],
+        "dice_rolls": 99,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162000,
+      "focal": 2,
+      "chance_tape_seed": 17726053573028452206,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          11,
+          8
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          7,
+          7
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 75,
+        "setup_sha256": "5ca8f04de401b246242752ccd18a2f6f25f58c921a2ee89a0ae9dea82f957b43",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 75,
+        "setup_sha256": "5ca8f04de401b246242752ccd18a2f6f25f58c921a2ee89a0ae9dea82f957b43",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 75,
+        "setup_sha256": "5ca8f04de401b246242752ccd18a2f6f25f58c921a2ee89a0ae9dea82f957b43",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 75,
+        "setup_sha256": "5ca8f04de401b246242752ccd18a2f6f25f58c921a2ee89a0ae9dea82f957b43",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 75,
+        "setup_sha256": "5ca8f04de401b246242752ccd18a2f6f25f58c921a2ee89a0ae9dea82f957b43",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162000,
+      "focal": 3,
+      "chance_tape_seed": 14921806413050477147,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          3,
+          1
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          5,
+          2
+        ],
+        "dice_rolls": 95,
+        "setup_sha256": "f9572e440b36bc988008cee28b8578a0a3f2e7277fd2c2520df184c32e056021",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 96,
+        "setup_sha256": "fd643b1d431718fca96732d1c2649886fc5318421c087bbc25cca519ec32d807",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 96,
+        "setup_sha256": "fd643b1d431718fca96732d1c2649886fc5318421c087bbc25cca519ec32d807",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 96,
+        "setup_sha256": "fd643b1d431718fca96732d1c2649886fc5318421c087bbc25cca519ec32d807",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 96,
+        "setup_sha256": "fd643b1d431718fca96732d1c2649886fc5318421c087bbc25cca519ec32d807",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          3,
+          4,
+          3
+        ],
+        "dice_rolls": 96,
+        "setup_sha256": "fd643b1d431718fca96732d1c2649886fc5318421c087bbc25cca519ec32d807",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162001,
+      "focal": 0,
+      "chance_tape_seed": 1225220436534054759,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          15,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          15,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          15,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162001,
+      "focal": 1,
+      "chance_tape_seed": 3635884715947163420,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          18,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          1
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          18,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          1
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          18,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          1
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          18,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          1
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          18,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          1
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          18,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          1
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162001,
+      "focal": 2,
+      "chance_tape_seed": 1838696076943986227,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          19,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 104,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          19,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 104,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          19,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 104,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          19,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 104,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          19,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 104,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          19,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          3,
+          1
+        ],
+        "dice_rolls": 104,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162001,
+      "focal": 3,
+      "chance_tape_seed": 14386084696412057648,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          8,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          7,
+          4,
+          2
+        ],
+        "dice_rolls": 56,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          7,
+          4,
+          2
+        ],
+        "dice_rolls": 56,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          7,
+          4,
+          2
+        ],
+        "dice_rolls": 56,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          7,
+          4,
+          2
+        ],
+        "dice_rolls": 56,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          7,
+          4,
+          2
+        ],
+        "dice_rolls": 56,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          7,
+          4,
+          2
+        ],
+        "dice_rolls": 56,
+        "setup_sha256": "f57a55960c1bf0cb71482217b8f30357da129f299a149ffee116c71ccfceb107",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162002,
+      "focal": 0,
+      "chance_tape_seed": 994819901841376248,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          6,
+          21
+        ],
+        "resource_cards_per_36": [
+          8,
+          2,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          6,
+          21
+        ],
+        "resource_cards_per_36": [
+          8,
+          2,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          6,
+          21
+        ],
+        "resource_cards_per_36": [
+          8,
+          2,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          6,
+          21
+        ],
+        "resource_cards_per_36": [
+          8,
+          2,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          6,
+          21
+        ],
+        "resource_cards_per_36": [
+          8,
+          2,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          6,
+          21
+        ],
+        "resource_cards_per_36": [
+          8,
+          2,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162002,
+      "focal": 1,
+      "chance_tape_seed": 15011403194824553219,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          20,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          2,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          20,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          2,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          20,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          2,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          20,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          2,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          20,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          2,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          20,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          4,
+          2,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162002,
+      "focal": 2,
+      "chance_tape_seed": 7128865459348401278,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          15,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          11,
+          5,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          9,
+          18
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          4,
+          3,
+          5
+        ],
+        "dice_rolls": 52,
+        "setup_sha256": "a10bcaf29379cc38cd7f16e1d8066695cc1afb44f406c0e9d7313ef7aec20078",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          11,
+          5,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          11,
+          5,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          11,
+          5,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          15,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          11,
+          5,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162002,
+      "focal": 3,
+      "chance_tape_seed": 5559931229465923759,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          9,
+          18
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          4,
+          3,
+          5
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          9,
+          18
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          4,
+          3,
+          5
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          9,
+          18
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          4,
+          3,
+          5
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          9,
+          18
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          4,
+          3,
+          5
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          9,
+          18
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          4,
+          3,
+          5
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          9,
+          18
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          4,
+          3,
+          5
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bd598377a8f466715236817b8046f53fe2cdfe987962a4eee2285888819f5114",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162003,
+      "focal": 0,
+      "chance_tape_seed": 8122421110796056632,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          12,
+          27
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          2,
+          4,
+          0
+        ],
+        "dice_rolls": 74,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          12,
+          27
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          2,
+          4,
+          0
+        ],
+        "dice_rolls": 74,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          12,
+          27
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          2,
+          4,
+          0
+        ],
+        "dice_rolls": 74,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          12,
+          27
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          2,
+          4,
+          0
+        ],
+        "dice_rolls": 74,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          12,
+          27
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          2,
+          4,
+          0
+        ],
+        "dice_rolls": 74,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          12,
+          27
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          2,
+          4,
+          0
+        ],
+        "dice_rolls": 74,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162003,
+      "focal": 1,
+      "chance_tape_seed": 5248477579861707870,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          15,
+          1
+        ],
+        "resource_cards_per_36": [
+          7,
+          1,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 70,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "5ab85ecda94433ec2defe61871a7ccce17729141e84078f63f443aa63f2b1258",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "5ab85ecda94433ec2defe61871a7ccce17729141e84078f63f443aa63f2b1258",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "5ab85ecda94433ec2defe61871a7ccce17729141e84078f63f443aa63f2b1258",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "5ab85ecda94433ec2defe61871a7ccce17729141e84078f63f443aa63f2b1258",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "5ab85ecda94433ec2defe61871a7ccce17729141e84078f63f443aa63f2b1258",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162003,
+      "focal": 2,
+      "chance_tape_seed": 218860651447573152,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          9,
+          16
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          2,
+          3,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 86,
+        "setup_sha256": "af12ab9ffddf133944fc2f647e6f10996cfb653200dde973d0cededb1ac147c0",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 86,
+        "setup_sha256": "af12ab9ffddf133944fc2f647e6f10996cfb653200dde973d0cededb1ac147c0",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 86,
+        "setup_sha256": "af12ab9ffddf133944fc2f647e6f10996cfb653200dde973d0cededb1ac147c0",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 86,
+        "setup_sha256": "af12ab9ffddf133944fc2f647e6f10996cfb653200dde973d0cededb1ac147c0",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 86,
+        "setup_sha256": "af12ab9ffddf133944fc2f647e6f10996cfb653200dde973d0cededb1ac147c0",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162003,
+      "focal": 3,
+      "chance_tape_seed": 17470274691514420617,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 76,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 76,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 76,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 76,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 76,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          19,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          9,
+          4,
+          5
+        ],
+        "dice_rolls": 76,
+        "setup_sha256": "d217f81c1092c55c8a45e8246c85012b1e2b94d90df02f9e88d98c9c43e04695",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162004,
+      "focal": 0,
+      "chance_tape_seed": 12636543101416028254,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          5,
+          6
+        ],
+        "dice_rolls": 98,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          5,
+          6
+        ],
+        "dice_rolls": 98,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          5,
+          6
+        ],
+        "dice_rolls": 98,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          5,
+          6
+        ],
+        "dice_rolls": 98,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          5,
+          6
+        ],
+        "dice_rolls": 98,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          4,
+          5,
+          6
+        ],
+        "dice_rolls": 98,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162004,
+      "focal": 1,
+      "chance_tape_seed": 13023919503165359586,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          13,
+          3,
+          0,
+          0,
+          2
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          13,
+          3,
+          0,
+          0,
+          2
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          13,
+          3,
+          0,
+          0,
+          2
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          13,
+          3,
+          0,
+          0,
+          2
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          13,
+          3,
+          0,
+          0,
+          2
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          13,
+          3,
+          0,
+          0,
+          2
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162004,
+      "focal": 2,
+      "chance_tape_seed": 6095696364518855685,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 90,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 90,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 90,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 90,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 90,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 90,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162004,
+      "focal": 3,
+      "chance_tape_seed": 9825914431663729785,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          13,
+          7
+        ],
+        "resource_cards_per_36": [
+          3,
+          8,
+          5,
+          2,
+          1
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "f6bb92c2fd86dd8d3c6a13290bff21323535ce308ccebc8c32cce849e1ffafeb",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          32,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          8,
+          3,
+          0,
+          0
+        ],
+        "dice_rolls": 80,
+        "setup_sha256": "d53d9ea6c469fe5a10c54ac92bfb2cbf04ba92a81d38f3f8b442892a6f0cb581",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          32,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          8,
+          3,
+          0,
+          0
+        ],
+        "dice_rolls": 80,
+        "setup_sha256": "d53d9ea6c469fe5a10c54ac92bfb2cbf04ba92a81d38f3f8b442892a6f0cb581",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          32,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          8,
+          3,
+          0,
+          0
+        ],
+        "dice_rolls": 80,
+        "setup_sha256": "d53d9ea6c469fe5a10c54ac92bfb2cbf04ba92a81d38f3f8b442892a6f0cb581",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          32,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          8,
+          3,
+          0,
+          0
+        ],
+        "dice_rolls": 80,
+        "setup_sha256": "d53d9ea6c469fe5a10c54ac92bfb2cbf04ba92a81d38f3f8b442892a6f0cb581",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          32,
+          8
+        ],
+        "resource_cards_per_36": [
+          8,
+          8,
+          3,
+          0,
+          0
+        ],
+        "dice_rolls": 80,
+        "setup_sha256": "d53d9ea6c469fe5a10c54ac92bfb2cbf04ba92a81d38f3f8b442892a6f0cb581",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162005,
+      "focal": 0,
+      "chance_tape_seed": 4643027301135026008,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 73,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 73,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 73,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 73,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 73,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 73,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162005,
+      "focal": 1,
+      "chance_tape_seed": 14587205321843965846,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          9,
+          3
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          5,
+          3,
+          6
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          9,
+          3
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          5,
+          3,
+          6
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          9,
+          3
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          5,
+          3,
+          6
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          9,
+          3
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          5,
+          3,
+          6
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          9,
+          3
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          5,
+          3,
+          6
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          9,
+          3
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          5,
+          3,
+          6
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162005,
+      "focal": 2,
+      "chance_tape_seed": 2615946013014088131,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          1,
+          7,
+          4,
+          3,
+          2
+        ],
+        "dice_rolls": 53,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          1,
+          7,
+          4,
+          3,
+          2
+        ],
+        "dice_rolls": 53,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          1,
+          7,
+          4,
+          3,
+          2
+        ],
+        "dice_rolls": 53,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          1,
+          7,
+          4,
+          3,
+          2
+        ],
+        "dice_rolls": 53,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          1,
+          7,
+          4,
+          3,
+          2
+        ],
+        "dice_rolls": 53,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          1,
+          13
+        ],
+        "resource_cards_per_36": [
+          1,
+          7,
+          4,
+          3,
+          2
+        ],
+        "dice_rolls": 53,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162005,
+      "focal": 3,
+      "chance_tape_seed": 17010317914464689129,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          22,
+          39
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          22,
+          39
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          22,
+          39
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          22,
+          39
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          22,
+          39
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "64a5f742c71fc0b6148675a3855f127d3cbeecf371c0b7e31fd8971b6d6bc557",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          22,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 70,
+        "setup_sha256": "af323cdf2c13e9374dcf9e304e7e221bcb788f0591db7898ef23aa92aba22901",
+        "evaluated_as": "played"
+      }
+    },
+    {
+      "board": 426162006,
+      "focal": 0,
+      "chance_tape_seed": 18190898464699335377,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          15,
+          26
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          4,
+          9
+        ],
+        "dice_rolls": 47,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          15,
+          26
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          4,
+          9
+        ],
+        "dice_rolls": 47,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          15,
+          26
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          4,
+          9
+        ],
+        "dice_rolls": 47,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          15,
+          26
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          4,
+          9
+        ],
+        "dice_rolls": 47,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          15,
+          26
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          4,
+          9
+        ],
+        "dice_rolls": 47,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          15,
+          26
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          4,
+          4,
+          9
+        ],
+        "dice_rolls": 47,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162006,
+      "focal": 1,
+      "chance_tape_seed": 4999913224378054297,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          16,
+          11
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          4,
+          6,
+          4
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          16,
+          24
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 71,
+        "setup_sha256": "b1bcaf721f36896beef0762e268b8d017874f65b5e8ff41e6d39badb674768c4",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          16,
+          11
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          4,
+          6,
+          4
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          16,
+          24
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 71,
+        "setup_sha256": "b1bcaf721f36896beef0762e268b8d017874f65b5e8ff41e6d39badb674768c4",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          16,
+          11
+        ],
+        "resource_cards_per_36": [
+          0,
+          5,
+          4,
+          6,
+          4
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          16,
+          24
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 71,
+        "setup_sha256": "b1bcaf721f36896beef0762e268b8d017874f65b5e8ff41e6d39badb674768c4",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162006,
+      "focal": 2,
+      "chance_tape_seed": 3576027297049196843,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          8,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          6,
+          5,
+          5
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          8,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          6,
+          5,
+          5
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          6,
+          5,
+          5
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          6,
+          5,
+          5
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          6,
+          5,
+          5
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          8,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          6,
+          5,
+          5
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162006,
+      "focal": 3,
+      "chance_tape_seed": 348036088160254063,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          3,
+          2,
+          3,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          3,
+          2,
+          3,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          3,
+          2,
+          3,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          3,
+          2,
+          3,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          3,
+          2,
+          3,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          1,
+          19
+        ],
+        "resource_cards_per_36": [
+          11,
+          3,
+          2,
+          3,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "41de3e7901b8148ed39013e86b6581e06e0c599ba6178c79d81b716e758a29b1",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162007,
+      "focal": 0,
+      "chance_tape_seed": 4128754412416005748,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          10,
+          0
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          10,
+          0
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          10,
+          0
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          20
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 77,
+        "setup_sha256": "c275a46c7cc8c8a112b5ce6848875374b8e40870b7b90698323f8405dfbe392a",
+        "evaluated_as": "played"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          10,
+          0
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          15,
+          19
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          10,
+          0
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162007,
+      "focal": 1,
+      "chance_tape_seed": 5389363849512616953,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          8,
+          2
+        ],
+        "resource_cards_per_36": [
+          6,
+          0,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 66,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "a4862210b0bb0bf104a7e5aef8726a3d650756fa00a9547c6764c5a3b67b8451",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "a4862210b0bb0bf104a7e5aef8726a3d650756fa00a9547c6764c5a3b67b8451",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "a4862210b0bb0bf104a7e5aef8726a3d650756fa00a9547c6764c5a3b67b8451",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "a4862210b0bb0bf104a7e5aef8726a3d650756fa00a9547c6764c5a3b67b8451",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "a4862210b0bb0bf104a7e5aef8726a3d650756fa00a9547c6764c5a3b67b8451",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162007,
+      "focal": 2,
+      "chance_tape_seed": 16610896115375427076,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          0,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162007,
+      "focal": 3,
+      "chance_tape_seed": 10472669202703472752,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          5,
+          23
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          1,
+          3,
+          2
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          5,
+          23
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          1,
+          3,
+          2
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          5,
+          23
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          1,
+          3,
+          2
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          5,
+          23
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          1,
+          3,
+          2
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          5,
+          23
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          1,
+          3,
+          2
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          5,
+          23
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          1,
+          3,
+          2
+        ],
+        "dice_rolls": 57,
+        "setup_sha256": "7c0a98def72d5ee8290b2ea70c58807bcd6cb12f7014500440eb02db86a2f3bf",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162008,
+      "focal": 0,
+      "chance_tape_seed": 4483946486420598275,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          1,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          1,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          1,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          1,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          1,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          1,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162008,
+      "focal": 1,
+      "chance_tape_seed": 1099805567065550423,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          18,
+          12
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          4,
+          7,
+          0
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "c26af377efddad8f84e102ef892c440a7e941c52f6aab556f01c9a0c21ab765c",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "c26af377efddad8f84e102ef892c440a7e941c52f6aab556f01c9a0c21ab765c",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "c26af377efddad8f84e102ef892c440a7e941c52f6aab556f01c9a0c21ab765c",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "c26af377efddad8f84e102ef892c440a7e941c52f6aab556f01c9a0c21ab765c",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          10,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "c26af377efddad8f84e102ef892c440a7e941c52f6aab556f01c9a0c21ab765c",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162008,
+      "focal": 2,
+      "chance_tape_seed": 6477673707357198657,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          10,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          10,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          10,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          10,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          10,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          10,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          5,
+          9,
+          3
+        ],
+        "dice_rolls": 100,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162008,
+      "focal": 3,
+      "chance_tape_seed": 13978601520137058363,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          1,
+          21
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          2,
+          3
+        ],
+        "dice_rolls": 108,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          1,
+          43
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          2,
+          3
+        ],
+        "dice_rolls": 101,
+        "setup_sha256": "10a85c9a1c66d982f819f91ac89be38e966907fb2a5f38a5e33053be5bcd07ee",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          1,
+          43
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          2,
+          3
+        ],
+        "dice_rolls": 101,
+        "setup_sha256": "10a85c9a1c66d982f819f91ac89be38e966907fb2a5f38a5e33053be5bcd07ee",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          1,
+          21
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          2,
+          3
+        ],
+        "dice_rolls": 108,
+        "setup_sha256": "03bbd4432af057b675d30ed1860b552117a28b95f46671ec289989d941bb170e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          1,
+          43
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          2,
+          3
+        ],
+        "dice_rolls": 101,
+        "setup_sha256": "10a85c9a1c66d982f819f91ac89be38e966907fb2a5f38a5e33053be5bcd07ee",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          1,
+          43
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          2,
+          3
+        ],
+        "dice_rolls": 101,
+        "setup_sha256": "10a85c9a1c66d982f819f91ac89be38e966907fb2a5f38a5e33053be5bcd07ee",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162009,
+      "focal": 0,
+      "chance_tape_seed": 18233779175213764397,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          0,
+          8,
+          5,
+          6,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          0,
+          8,
+          5,
+          6,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          0,
+          8,
+          5,
+          6,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          0,
+          8,
+          5,
+          6,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          0,
+          8,
+          5,
+          6,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          21,
+          18
+        ],
+        "resource_cards_per_36": [
+          0,
+          8,
+          5,
+          6,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162009,
+      "focal": 1,
+      "chance_tape_seed": 11818807910421419962,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          4
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          4
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          4
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          4
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          4
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          4
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162009,
+      "focal": 2,
+      "chance_tape_seed": 13471862861029296414,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          15,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          8,
+          0,
+          1,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          15,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          8,
+          0,
+          1,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          8,
+          0,
+          1,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          8,
+          0,
+          1,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          8,
+          0,
+          1,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          15,
+          5
+        ],
+        "resource_cards_per_36": [
+          7,
+          8,
+          0,
+          1,
+          3
+        ],
+        "dice_rolls": 68,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162009,
+      "focal": 3,
+      "chance_tape_seed": 16484690992853228987,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          3,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          3,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          3,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          3,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          3,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          3,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "b6ea873cdc7352fc1fffdf35b59c159228ae331924d6fed4e2e912bcfa4930c8",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162010,
+      "focal": 0,
+      "chance_tape_seed": 1512142343344025558,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          19,
+          40
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          7,
+          5,
+          0
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          19,
+          2
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "0903511d8e4e1f06ee0155793f15a36b5de1e33fc5606e4f4eb532ae0af0006b",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          2
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "0903511d8e4e1f06ee0155793f15a36b5de1e33fc5606e4f4eb532ae0af0006b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          2
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "0903511d8e4e1f06ee0155793f15a36b5de1e33fc5606e4f4eb532ae0af0006b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          19,
+          2
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "0903511d8e4e1f06ee0155793f15a36b5de1e33fc5606e4f4eb532ae0af0006b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          19,
+          2
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 59,
+        "setup_sha256": "0903511d8e4e1f06ee0155793f15a36b5de1e33fc5606e4f4eb532ae0af0006b",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162010,
+      "focal": 1,
+      "chance_tape_seed": 12113187373392808402,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          16,
+          52
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          6
+        ],
+        "dice_rolls": 64,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          16,
+          52
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          6
+        ],
+        "dice_rolls": 64,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          16,
+          52
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          6
+        ],
+        "dice_rolls": 64,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          16,
+          52
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          6
+        ],
+        "dice_rolls": 64,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          16,
+          52
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          6
+        ],
+        "dice_rolls": 64,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          16,
+          52
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          3,
+          5,
+          6
+        ],
+        "dice_rolls": 64,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162010,
+      "focal": 2,
+      "chance_tape_seed": 2449161436866370688,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          11,
+          6
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          4,
+          3,
+          4
+        ],
+        "dice_rolls": 53,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bc6475b0f558b892abdfd35d1119bf42bf5fb89590e3a1fd1355a9430e3c9c0d",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bc6475b0f558b892abdfd35d1119bf42bf5fb89590e3a1fd1355a9430e3c9c0d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bc6475b0f558b892abdfd35d1119bf42bf5fb89590e3a1fd1355a9430e3c9c0d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bc6475b0f558b892abdfd35d1119bf42bf5fb89590e3a1fd1355a9430e3c9c0d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 61,
+        "setup_sha256": "bc6475b0f558b892abdfd35d1119bf42bf5fb89590e3a1fd1355a9430e3c9c0d",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162010,
+      "focal": 3,
+      "chance_tape_seed": 17089180511866307755,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 58,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 58,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 58,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 58,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 58,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          8,
+          22
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          4,
+          8
+        ],
+        "dice_rolls": 58,
+        "setup_sha256": "ebd365af3de41db17af17a92fe8ead85a181d897c97159597f55c8e4a3482723",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162011,
+      "focal": 0,
+      "chance_tape_seed": 10412705568759500092,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          8,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          8,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          8,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          8,
+          52
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162011,
+      "focal": 1,
+      "chance_tape_seed": 3628576355870384461,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          15,
+          1
+        ],
+        "resource_cards_per_36": [
+          6,
+          3,
+          1,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          1,
+          5,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "80aee17deaf34f8b43e19e2bd0eba4d13deb27afb7a2ad01568317a9f6bc265b",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          1,
+          5,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "80aee17deaf34f8b43e19e2bd0eba4d13deb27afb7a2ad01568317a9f6bc265b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          1,
+          5,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "80aee17deaf34f8b43e19e2bd0eba4d13deb27afb7a2ad01568317a9f6bc265b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          1,
+          5,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "80aee17deaf34f8b43e19e2bd0eba4d13deb27afb7a2ad01568317a9f6bc265b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          1,
+          5,
+          5,
+          4
+        ],
+        "dice_rolls": 79,
+        "setup_sha256": "80aee17deaf34f8b43e19e2bd0eba4d13deb27afb7a2ad01568317a9f6bc265b",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162011,
+      "focal": 2,
+      "chance_tape_seed": 11743768766378770923,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          10,
+          21
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          5,
+          5
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          10,
+          43
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          5,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "4cc60eb7c014a0f6029439712bd4942a9f02dde0d0b81204bd6e273d521e44f0",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          10,
+          43
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          5,
+          5
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "4cc60eb7c014a0f6029439712bd4942a9f02dde0d0b81204bd6e273d521e44f0",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          21
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          5,
+          5
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          10,
+          21
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          5,
+          5
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          10,
+          21
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          5,
+          5
+        ],
+        "dice_rolls": 82,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162011,
+      "focal": 3,
+      "chance_tape_seed": 6558355255069562928,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          18,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          2,
+          8
+        ],
+        "dice_rolls": 78,
+        "setup_sha256": "d9ccf4c8a993e2bcb3c635b8f072853c40b76f81e8d1c299483e29f3ef07d58d",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          22,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          2,
+          8
+        ],
+        "dice_rolls": 62,
+        "setup_sha256": "b02f83330a3112e5bca169e57d2abf9cc8518e9600046217f83d0c4ec638d85e",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          22,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          2,
+          8
+        ],
+        "dice_rolls": 62,
+        "setup_sha256": "b02f83330a3112e5bca169e57d2abf9cc8518e9600046217f83d0c4ec638d85e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          22,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          2,
+          8
+        ],
+        "dice_rolls": 62,
+        "setup_sha256": "b02f83330a3112e5bca169e57d2abf9cc8518e9600046217f83d0c4ec638d85e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          22,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          2,
+          8
+        ],
+        "dice_rolls": 62,
+        "setup_sha256": "b02f83330a3112e5bca169e57d2abf9cc8518e9600046217f83d0c4ec638d85e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          22,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          5,
+          2,
+          8
+        ],
+        "dice_rolls": 62,
+        "setup_sha256": "b02f83330a3112e5bca169e57d2abf9cc8518e9600046217f83d0c4ec638d85e",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162012,
+      "focal": 0,
+      "chance_tape_seed": 10657159815503344990,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          8,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          5,
+          0
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          8,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          5,
+          0
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          8,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          5,
+          0
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          8,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          5,
+          0
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          8,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          5,
+          0
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          8,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          5,
+          0
+        ],
+        "dice_rolls": 69,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162012,
+      "focal": 1,
+      "chance_tape_seed": 9431450052480445038,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          21,
+          0
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          6,
+          0
+        ],
+        "dice_rolls": 97,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          21,
+          0
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          6,
+          0
+        ],
+        "dice_rolls": 97,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          21,
+          0
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          6,
+          0
+        ],
+        "dice_rolls": 97,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          21,
+          0
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          6,
+          0
+        ],
+        "dice_rolls": 97,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          21,
+          0
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          6,
+          0
+        ],
+        "dice_rolls": 97,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          21,
+          0
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          5,
+          6,
+          0
+        ],
+        "dice_rolls": 97,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162012,
+      "focal": 2,
+      "chance_tape_seed": 14514218165146590883,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          4,
+          12
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          2,
+          2,
+          10
+        ],
+        "dice_rolls": 64,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          22,
+          12
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          2,
+          6,
+          10
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "6de7b2a3a2475bc833796316d8256938993bb5d6484e798e3c875791ef5e9ed8",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          12
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          2,
+          6,
+          10
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "6de7b2a3a2475bc833796316d8256938993bb5d6484e798e3c875791ef5e9ed8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          12
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          2,
+          6,
+          10
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "6de7b2a3a2475bc833796316d8256938993bb5d6484e798e3c875791ef5e9ed8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          12
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          2,
+          6,
+          10
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "6de7b2a3a2475bc833796316d8256938993bb5d6484e798e3c875791ef5e9ed8",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          22,
+          12
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          2,
+          6,
+          10
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "6de7b2a3a2475bc833796316d8256938993bb5d6484e798e3c875791ef5e9ed8",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162012,
+      "focal": 3,
+      "chance_tape_seed": 2872891595895503422,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          22,
+          10
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          8,
+          6,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          22,
+          10
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          8,
+          6,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          22,
+          10
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          8,
+          6,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          22,
+          10
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          8,
+          6,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          22,
+          10
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          8,
+          6,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          22,
+          10
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          8,
+          6,
+          5
+        ],
+        "dice_rolls": 60,
+        "setup_sha256": "9e10bbf098d164868dcb18040b0ffb3e6d14464a0ca21be050687f88b4725805",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162013,
+      "focal": 0,
+      "chance_tape_seed": 11158241336215176484,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          21,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          5,
+          3
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          21,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          5,
+          3
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          21,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          5,
+          3
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          21,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          5,
+          3
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          21,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          5,
+          3
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          21,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          5,
+          3
+        ],
+        "dice_rolls": 83,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162013,
+      "focal": 1,
+      "chance_tape_seed": 14504675835002836773,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          5,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "dice_rolls": 63,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          0,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "dice_rolls": 85,
+        "setup_sha256": "bb5852a285f62f8d564a78057c7b7d70c3dcedbe217e600697d2b3f6e2bbfcf2",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          0,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "dice_rolls": 85,
+        "setup_sha256": "bb5852a285f62f8d564a78057c7b7d70c3dcedbe217e600697d2b3f6e2bbfcf2",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          0,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "dice_rolls": 85,
+        "setup_sha256": "bb5852a285f62f8d564a78057c7b7d70c3dcedbe217e600697d2b3f6e2bbfcf2",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          0,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "dice_rolls": 85,
+        "setup_sha256": "bb5852a285f62f8d564a78057c7b7d70c3dcedbe217e600697d2b3f6e2bbfcf2",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          0,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          4,
+          2,
+          3
+        ],
+        "dice_rolls": 85,
+        "setup_sha256": "bb5852a285f62f8d564a78057c7b7d70c3dcedbe217e600697d2b3f6e2bbfcf2",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162013,
+      "focal": 2,
+      "chance_tape_seed": 4691371334062739651,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          8,
+          2,
+          2
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          8,
+          2,
+          2
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          8,
+          2,
+          2
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          8,
+          2,
+          2
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          8,
+          2,
+          2
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          8,
+          2,
+          2
+        ],
+        "dice_rolls": 67,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162013,
+      "focal": 3,
+      "chance_tape_seed": 10806794212470535016,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          18,
+          32
+        ],
+        "resource_cards_per_36": [
+          5,
+          7,
+          4,
+          3,
+          0
+        ],
+        "dice_rolls": 86,
+        "setup_sha256": "f6d709dff08440734b555523de82f3d489902aa892efaac32e3de6c3d120ff05",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          5,
+          7,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 70,
+        "setup_sha256": "64a3de2dc3345f293e9b0d6d3655b91c29105cbc188e0caeec248443fd008d10",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          5,
+          7,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 70,
+        "setup_sha256": "64a3de2dc3345f293e9b0d6d3655b91c29105cbc188e0caeec248443fd008d10",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          5,
+          7,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 70,
+        "setup_sha256": "64a3de2dc3345f293e9b0d6d3655b91c29105cbc188e0caeec248443fd008d10",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          5,
+          7,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 70,
+        "setup_sha256": "64a3de2dc3345f293e9b0d6d3655b91c29105cbc188e0caeec248443fd008d10",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 2,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          5,
+          7,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 70,
+        "setup_sha256": "64a3de2dc3345f293e9b0d6d3655b91c29105cbc188e0caeec248443fd008d10",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162014,
+      "focal": 0,
+      "chance_tape_seed": 5873944554072478878,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          17,
+          2
+        ],
+        "resource_cards_per_36": [
+          7,
+          4,
+          3,
+          2,
+          2
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          17,
+          2
+        ],
+        "resource_cards_per_36": [
+          7,
+          4,
+          3,
+          2,
+          2
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          3,
+          2,
+          2
+        ],
+        "dice_rolls": 81,
+        "setup_sha256": "9ee7f81bb1a6df2baa82c1457b7719fb7ccb48d8f79c0d7e48802722c8a1664b",
+        "evaluated_as": "played"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          3,
+          2,
+          2
+        ],
+        "dice_rolls": 81,
+        "setup_sha256": "9ee7f81bb1a6df2baa82c1457b7719fb7ccb48d8f79c0d7e48802722c8a1664b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          3,
+          2,
+          2
+        ],
+        "dice_rolls": 81,
+        "setup_sha256": "9ee7f81bb1a6df2baa82c1457b7719fb7ccb48d8f79c0d7e48802722c8a1664b",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          4,
+          3,
+          2,
+          2
+        ],
+        "dice_rolls": 81,
+        "setup_sha256": "9ee7f81bb1a6df2baa82c1457b7719fb7ccb48d8f79c0d7e48802722c8a1664b",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162014,
+      "focal": 1,
+      "chance_tape_seed": 16296199573587415139,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          5,
+          5
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          5,
+          5
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          5,
+          5
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          5,
+          5
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          5,
+          5
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          5,
+          5
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162014,
+      "focal": 2,
+      "chance_tape_seed": 8378141290020278905,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          14,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          14,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          14,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          14,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          14,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          14,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          5,
+          0
+        ],
+        "dice_rolls": 65,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162014,
+      "focal": 3,
+      "chance_tape_seed": 5309853186489158970,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 78,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 78,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 78,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 78,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 78,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          0,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          5,
+          4
+        ],
+        "dice_rolls": 78,
+        "setup_sha256": "cfeb098ddc4a85cefdbca74a9394c2989432454d99a4f16d42d69fbd4b921aaa",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162015,
+      "focal": 0,
+      "chance_tape_seed": 3640419283690214043,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          4,
+          3
+        ],
+        "dice_rolls": 45,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          4,
+          3
+        ],
+        "dice_rolls": 45,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          4,
+          3
+        ],
+        "dice_rolls": 45,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          18,
+          29
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          10,
+          4,
+          0
+        ],
+        "dice_rolls": 105,
+        "setup_sha256": "23e4ac873bd68a22ab7b11a4bf2ec3f36855dec920b193748c040a1cdef1c9ec",
+        "evaluated_as": "played"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          4,
+          3
+        ],
+        "dice_rolls": 45,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          5,
+          4,
+          3
+        ],
+        "dice_rolls": 45,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162015,
+      "focal": 1,
+      "chance_tape_seed": 1731334260582043673,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          6,
+          4
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 1,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          6,
+          4
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 1,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          6,
+          4
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 1,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          6,
+          4
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 1,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          6,
+          4
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 1,
+        "sites": [
+          8,
+          20
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          6,
+          4
+        ],
+        "dice_rolls": 94,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162015,
+      "focal": 2,
+      "chance_tape_seed": 18316519449700879156,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          23,
+          40
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          4,
+          0
+        ],
+        "dice_rolls": 74,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 0,
+        "sites": [
+          15,
+          10
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          7,
+          4,
+          0
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "8e1457ef70d99d7c98b32cd7a6fd25fca9a68f49b6bf6399d4c23157242cc080",
+        "evaluated_as": "played"
+      },
+      "prefix_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          10
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          7,
+          4,
+          0
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "8e1457ef70d99d7c98b32cd7a6fd25fca9a68f49b6bf6399d4c23157242cc080",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          10
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          7,
+          4,
+          0
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "8e1457ef70d99d7c98b32cd7a6fd25fca9a68f49b6bf6399d4c23157242cc080",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 0,
+        "sites": [
+          15,
+          10
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          7,
+          4,
+          0
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "8e1457ef70d99d7c98b32cd7a6fd25fca9a68f49b6bf6399d4c23157242cc080",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 0,
+        "sites": [
+          15,
+          10
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          7,
+          4,
+          0
+        ],
+        "dice_rolls": 93,
+        "setup_sha256": "8e1457ef70d99d7c98b32cd7a6fd25fca9a68f49b6bf6399d4c23157242cc080",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    },
+    {
+      "board": 426162015,
+      "focal": 3,
+      "chance_tape_seed": 14051659584714778983,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          2,
+          4,
+          2
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "played"
+      },
+      "old_ssl": {
+        "winner": 3,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          2,
+          4,
+          2
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "prefix_ssl_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          2,
+          4,
+          2
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_ssl_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          2,
+          4,
+          2
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "long_off_final": {
+        "winner": 3,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          2,
+          4,
+          2
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      },
+      "pretrained_ssl": {
+        "winner": 3,
+        "sites": [
+          15,
+          11
+        ],
+        "resource_cards_per_36": [
+          9,
+          3,
+          2,
+          4,
+          2
+        ],
+        "dice_rolls": 72,
+        "setup_sha256": "ad39098261253a9e27d61e24749295a9eb865fdc7e824c31aa99a5c7cb63d77e",
+        "evaluated_as": "identical_16_setup_actions"
+      }
+    }
+  ]
+}
