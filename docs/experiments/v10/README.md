@@ -1,6 +1,8 @@
 # V10 research prerelease
 
-Combined V10 won **16 of 48** paired seat assignments. Pinned V9 won **22 of 48**. V10 gained four wins and lost ten, a difference of **−12.5 percentage points** across the three equally weighted benchmark fields. The descriptive 95% stratified board-bootstrap interval was −20.8 to 0.0 points, and the two-sided board sign-flip diagnostic was 0.156. All 96 confirmation games finished. The original `v10` prerelease tag preserves this experiment. Select it with `v10-pilot` or `v10-stock-hands`. The marginal-forecast derivative is `v10-hand-forecast`. Pinned V9 remains the benchmarking reference. [Frozen protocol and gate](PROTOCOL.md) · [Numerical results](summary.json)
+Combined V10 won **16 of 48** paired seat assignments. Pinned V9 won **22 of 48**. V10 gained four wins and lost ten, a difference of **−12.5 percentage points** across the three equally weighted benchmark fields. The descriptive 95% stratified board-bootstrap interval was −20.8 to 0.0 points, and the two-sided board sign-flip diagnostic was 0.156. All 96 confirmation games finished. The original `v10` prerelease tag preserves this experiment. Select it with `v10-pilot` or `v10-stock-hands`. Its marginal-forecast derivative is `v10-hand-forecast` and its joint-forecast derivative is `v10-joint-hand-forecast`. Pinned V9 remains the benchmarking reference. [Frozen protocol and gate](PROTOCOL.md) · [Numerical results](summary.json)
+
+The current `v10` default is the plain sequential price ladder, also named `v10-ladder`. [Four-arm comparison and release decision](../v10-pr34-compare/REPORT.md)
 
 | Fresh confirmation field | V9 wins / 16 | V10 wins / 16 | V10 gains / losses |
 | --- | ---: | ---: | ---: |

@@ -1,6 +1,6 @@
 # Resource-hand forecasts in live trades
 
-This archived experiment used the selectors `v9-hand-forecast` and `v10-hand-forecast` at commit `2cd1162f`. On current main, select `v10-joint-hand-forecast` to play the V10 variant measured here. The current V10 default uses the improved estimates with its original scoring rules. [Current V10 results](../../v10-forecast-only/README.md)
+This archived experiment used `v9-hand-forecast` and `v10-hand-forecast` at commit `2cd1162f`. On the current release the same two policies are `v9-hand-forecast` and `v10-joint-hand-forecast`. The default `v10` selects the qualified plain price ladder. [Four-arm comparison and release decision](../../v10-pr34-compare/REPORT.md)
 
 Each seated trader keeps its own estimate of the other hands. It uses weighted probabilities to choose a price and decide which opponents to invite, including cases where several invitees might hold the same scarce card. This adds no neural-network forward pass.
 

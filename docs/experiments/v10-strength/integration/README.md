@@ -1,4 +1,6 @@
-# V10 release integration
+# V10 compatibility after the first hand-forecast integration
+
+This receipt covers the integration of PR #33 at `5de898a`. The final release also includes PR #34 and the forecast-ladder comparison. [Final package verification](../integration-final/README.md)
 
 The win-rate confirmation evaluated the package frozen at `e087139edbf6aa8e5f8be842e551afc3a741a778` with research-runner source fingerprint `5567777606726ab42fd255256b31c5644ad119d023409de54bb4398a54d57697`. While those games were running, a separate change added two optional resource-hand forecasts. The integrated release code is `5de898abb58b79f29b84b1f1f40aeef535178bbe`, with fingerprint `56afc5da3e1d84db2304ee5a59b2b2f69f38a0e2c219839bc1f6139f515d823a`. The original 335 versus 254 result comes from the frozen package. [Qualification](../QUALIFICATION.md) · [Integrated engine and selector identities](identity.json)
 

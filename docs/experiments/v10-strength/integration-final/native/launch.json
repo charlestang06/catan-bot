@@ -1,0 +1,16 @@
+{
+  "source_commit": "b7ba843e822a42874f4cac659d0cd567f10f5d39",
+  "verifier": "docs/experiments/v10-strength/native/check.py",
+  "requested_episodes": 1,
+  "native_selector_override": false,
+  "native_selector_disposition": "unset before executing /usr/bin/java; Java and Python choose their built-in default",
+  "verifier_expected_selector": "v10",
+  "expected_identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+  "java_launcher": "#!/bin/sh\nunset CATAN_PRACTICE_OPPONENT\nexec /usr/bin/java \"$@\"\n",
+  "source_sha256": {
+    "docs/experiments/v10-strength/native/check.py": "28985ac829daef84feea76a341554da982d96bd58db07f86bdb28462bae8f700",
+    "docs/experiments/v10/native/NativeV10.java": "cc031082d3e94a3896f7d2687096b8775043b6db339e0439d67a74baa4c208f4",
+    "integrations/jsettlers/java/colonist/jsettlers/PlannerClient.java": "61cecd1412a7d6ee022c3bf8f5989e95cb6eaaa525e0fa66ebb0b12e97657923",
+    "src/colonist_rl/adapters/jsettlers.py": "c317ec8fb91722b27608b2bb47504ddc5b8bc024423f0603ccaedf85e1b86393"
+  }
+}

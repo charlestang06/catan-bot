@@ -40,4 +40,8 @@ The frozen verifier returns a NumPy boolean for its interval check. The receipt 
 
 Each of the three inputs under `inputs/confirm-strength/` can also be replayed with the shared research runner using the recorded Python hash seed and a shared cache. [Run a full panel](../../v9-research.md) · [Release implementation, native game and wheel](ladder/README.md) · [Test results](ladder/TESTS.md)
 
-The release also integrates the two optional hand-forecast selectors added after the holdout began. The frozen holdout and the compatibility replay have separate source identities and receipts. [Final package verification](integration/README.md)
+## Forecast hands and the final default
+
+On a separate 18-board development panel, the ladder with forecast hands won 32/72, the plain ladder won 34/72, the forecast pilot won 32/72 and pinned V9 won 29/72. Forecast hands gained nine wins and lost eleven versus the plain ladder, a change of −2.78 percentage points (95% board interval −16.67 to +11.11). The median game-level p95 for an outgoing offer fell from 35.52 ms to 22.06 ms. All 288 games finished. The prespecified screen required a five-point gain to advance the combined policy. The plain ladder is the stable default. [Crossover study and original games](../v10-pr34-compare/REPORT.md) · [Reproduction from the release checkout](../v10-pr34-compare/README.md) · [Decision rule](../v10-pr34-compare/RELEASE-RULE.md)
+
+Use `v10` or `v10-ladder` for the stable policy, `v10-ladder-forecast` for the ladder with forecast hands, and `v10-hand-forecast` for the pilot with marginal forecasts. The V9 strength confirmation, the subsequent comparison and release compatibility checks retain their separate sources and original game records. [Final package verification](integration-final/README.md) · [Earlier compatibility replay](integration/README.md)

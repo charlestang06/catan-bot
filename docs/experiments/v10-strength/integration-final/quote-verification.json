@@ -1,0 +1,81 @@
+{
+  "production": {
+    "opportunities": 195,
+    "games": 2,
+    "slots_remaining": {
+      "1": 36,
+      "2": 63,
+      "3": 96
+    },
+    "with_refusals": 50,
+    "with_settlements": 56,
+    "decisions": {
+      "ladder_quotes": 142,
+      "v9_quotes": 100,
+      "different_quotes": 72,
+      "different_with_refusal": 19,
+      "different_after_settlement": 10,
+      "final_v9_quote_retained": 20
+    },
+    "action_sha256": {
+      "ladder": "43521fb81baecd1ebac4a637e78b3faec96ebf55a7625ecf3cd3ebce0ee5af11",
+      "v9": "d4362b4a090953ccf313b6d53941fdbe7614ed9b205a2ae5a982c89f12193eba"
+    },
+    "latency_ms": {
+      "ladder_cpu": {
+        "p50": 2.828,
+        "p95": 4.454
+      },
+      "ladder_wall": {
+        "p50": 3.442,
+        "p95": 32.916
+      },
+      "v9_cpu": {
+        "p50": 1.604,
+        "p95": 2.535
+      },
+      "v9_wall": {
+        "p50": 1.695,
+        "p95": 19.798
+      }
+    }
+  },
+  "human_development": {
+    "opportunities": 175,
+    "games": 5,
+    "slots_remaining": {
+      "3": 175
+    },
+    "with_refusals": 0,
+    "with_settlements": 0,
+    "decisions": {
+      "ladder_quotes": 161,
+      "v9_quotes": 118,
+      "different_quotes": 107,
+      "different_with_refusal": 0,
+      "different_after_settlement": 0
+    },
+    "action_sha256": {
+      "ladder": "b9614c8b92c1ac20deb07b670086a1d3d2fab3cb02eea55aadea6ceea57f09f4",
+      "v9": "839f800884d71ba89fe7085762a45760f886ec277bf11c4a6daed56875e6291a"
+    },
+    "latency_ms": {
+      "ladder_cpu": {
+        "p50": 3.511,
+        "p95": 7.519
+      },
+      "ladder_wall": {
+        "p50": 4.406,
+        "p95": 25.222
+      },
+      "v9_cpu": {
+        "p50": 1.873,
+        "p95": 4.543
+      },
+      "v9_wall": {
+        "p50": 1.968,
+        "p95": 21.974
+      }
+    }
+  }
+}

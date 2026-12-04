@@ -125,8 +125,9 @@ def test_production_worker_rotates_forecasting_opponent_and_focal_seats(
     from colonist_rl import v9_research as research
 
     monkeypatch.setenv('PYTHONHASHSEED', '917406')
+    # Allow every rotated seat to receive an observation during setup.
     binding = {'identity': research.identity(), 'board': 873402395,
-               'policy': policy, 'opponents': opponents, 'max_game_steps': 4}
+               'policy': policy, 'opponents': opponents, 'max_game_steps': 24}
     _, block = research._worker((research.digest(binding), binding))
     for row in block['rows']:
         seat = row['seat']
