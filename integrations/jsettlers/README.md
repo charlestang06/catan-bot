@@ -28,6 +28,14 @@ offers from the player whose turn it is. JSettlers uses an unlimited bank. The
 planner uses its standard resource-supply assumptions for lookahead, while
 JSettlers determines the live trade menu.
 
+Practice bots check whether accepting an offer would give the active player
+the known resources for a winning city, settlement, or Longest Road build.
+They decline if the public cards establish that finish only after the trade.
+They can also play Road Building before rolling to claim a winning Longest Road.
+
 Use `CATAN_TRACE=true ./integrations/jsettlers/play.sh` to log the agent's action
-types. If a Python worker fails or stops responding, that seat uses the built-in
+types. Trade decisions include the turn, proposer's public points, and cards
+offered and requested in wood, brick, sheep, wheat, ore order. An acceptance
+records the bot's reply; the server determines whether the exchange completes.
+If a Python worker fails or stops responding, that seat uses the built-in
 JSettlers strategy for the rest of the game and logs the reason to the terminal.

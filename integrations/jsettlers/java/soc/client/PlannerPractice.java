@@ -33,6 +33,7 @@ public final class PlannerPractice extends SOCPlayerClient {
         props.setProperty(SOCServer.PROP_JSETTLERS_STARTROBOTS, "0");
         props.setProperty(SOCServer.PROP_JSETTLERS_BOTS_START3P,
                 "3," + PlannerClient.class.getName());
+        props.setProperty(SOCServer.PROP_JSETTLERS_BOTS_TIMEOUT_TURN, "180");
         props.setProperty(SOCServer.PROP_JSETTLERS_GAME_DISALLOW_6PLAYER, "Y");
         props.setProperty(SOCServer.PROP_JSETTLERS_GAME_DISALLOW_SEA__BOARD, "Y");
         return props;
