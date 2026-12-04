@@ -71,3 +71,10 @@ individual discard actions. The sample count is `phase_counts.DISCARD` (zero if 
 See the [discard policy study](experiments/v9-discards/README.md) for the frozen panel and results.
 Neural checkpoints, decision-fork screening, confidence intervals, shared-prefix
 simulation, and automatic advancement are not implemented by this runner.
+
+For settlement research, `v9-learned-contest` and its hand-written comparator
+`v9-contested-site` use classic V9 moves with direct multi-offer pricing. Use
+`v9-direct-price` for their matched baseline. An explicit opponent lineup can
+include the tournament-trained human proxy `human-tournament-v2`. Dynamic V9
+game rows record the turn, site and rival reach for each post-setup focal
+settlement in `settlement_claims`. [Study](experiments/v9-learned-contests/README.md)

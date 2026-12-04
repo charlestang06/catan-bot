@@ -396,9 +396,9 @@ def _lineup(value, *, allow_native=False):
 
     allowed = ("random", "heuristic", "historical", "greedy_no_trade")
     if allow_native:
-        from .planner.v9_presets import V9_PLAYERS
+        from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
 
-        allowed += V9_PLAYERS + NATIVE_IDS
+        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY,)
     if len(value) != 3 or any(p not in allowed for p in value):
         raise ValueError(
             f"opponent_lineup requires three entries from {', '.join(allowed)}"
@@ -439,7 +439,7 @@ class _MatchDriver:
         self.policies = {}
         lineup = _lineup(opponent_lineup, allow_native=allow_native)
         from .native_opponents import NATIVE_IDS, NativeOpponentRunner
-        from .planner.v9_presets import DYNAMIC_V9_BASES, V9_PLAYERS, V9_PRESETS, v9_policy_type
+        from .planner.v9_presets import DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type
 
         if baseline in NATIVE_IDS and not allow_native:
             raise ValueError("native opponents are evaluation-only")
@@ -464,6 +464,11 @@ class _MatchDriver:
                 if baseline == "random" or (baseline == "mixed" and p == (learner + 2) % 4)
                 else "heuristic"
             )
+            if kind == HUMAN_PROXY:
+                from .planner.human_opponent import HumanTournamentPolicy
+
+                self.policies[p] = HumanTournamentPolicy(return_survival=True)
+                continue
             if kind in V9_PRESETS:
                 self.policies[p] = v9_policy_type(kind)()
                 continue

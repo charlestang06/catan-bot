@@ -11,9 +11,12 @@ Select a specific V9 pricing policy, V8, or tournament-trained opponents with a 
 ```sh
 ./integrations/jsettlers/play.sh --negotiated-pricing
 ./integrations/jsettlers/play.sh --dynamic-v1
+./integrations/jsettlers/play.sh --learned-contests
 ./integrations/jsettlers/play.sh --v8
 ./integrations/jsettlers/play.sh --human-trained
 ```
+
+The experimental `--learned-contests` flag runs classic V9 with direct pricing and a settlement priority fitted to human games. The lobby label is **V9 opponents (learned contested settlements)**. The logged model is `public-planner-v9+v9-learned-contest+purchase-market-v1`. [Study and match results](../../docs/experiments/v9-learned-contests/README.md)
 
 The launcher loads V9 and its model weights from the Python package. Launching with no flag, `--v9` or `--dynamic-trading` selects the default. The robber forecast guides blocking and victim choices, the neural model values purchases and incoming offers, and the dynamic trader selects an immediate offer price. It can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal.
 

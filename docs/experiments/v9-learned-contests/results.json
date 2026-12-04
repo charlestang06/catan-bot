@@ -1,0 +1,211 @@
+{
+  "role": "confirmation",
+  "source": "5a84c86886e8659525502a2e53b2cf19e2d848f95dc9e5757370113ef4b83ef4",
+  "boards": [
+    942074100,
+    942074101,
+    942074102,
+    942074103,
+    942074104,
+    942074105,
+    942074106,
+    942074107,
+    942074108,
+    942074109,
+    942074110,
+    942074111,
+    942074112,
+    942074113,
+    942074114,
+    942074115
+  ],
+  "statistics": {
+    "fixed": {
+      "games": 64,
+      "unresolved": 0,
+      "wins": 18,
+      "mean_points": 7.296875,
+      "changed_games": 3,
+      "change_counts": {
+        "BUY_DEVELOPMENT_CARD->END_TURN": 1,
+        "BUY_DEVELOPMENT_CARD->BUILD_SETTLEMENT": 1,
+        "BUY_DEVELOPMENT_CARD->MARITIME_TRADE": 1
+      },
+      "mean_decision_ms": 22.892391130608072,
+      "median_game_p95_ms": 86.69622380093642,
+      "followup_offers": 729,
+      "multi_recipient_offers": 600,
+      "assignments": 64,
+      "resolved": true,
+      "unresolved_pairs": 0,
+      "win_rate_difference": -0.015625,
+      "wins_gained": 0,
+      "wins_lost": 1,
+      "board_bootstrap_95": [
+        -0.046875,
+        0.0
+      ],
+      "post_setup_settlements": 117,
+      "contested": 31,
+      "direct": 9,
+      "one_road": 22
+    },
+    "learned": {
+      "games": 64,
+      "unresolved": 0,
+      "wins": 19,
+      "mean_points": 7.390625,
+      "changed_games": 2,
+      "change_counts": {
+        "BUILD_SETTLEMENT->BUILD_SETTLEMENT": 1,
+        "BUY_DEVELOPMENT_CARD->MARITIME_TRADE": 1
+      },
+      "mean_decision_ms": 22.32353548086951,
+      "median_game_p95_ms": 86.52315822710082,
+      "followup_offers": 739,
+      "multi_recipient_offers": 602,
+      "assignments": 64,
+      "resolved": true,
+      "unresolved_pairs": 0,
+      "win_rate_difference": 0.0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "board_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "post_setup_settlements": 117,
+      "contested": 33,
+      "direct": 10,
+      "one_road": 23
+    },
+    "stock": {
+      "games": 64,
+      "unresolved": 0,
+      "wins": 19,
+      "mean_points": 7.359375,
+      "changed_games": 0,
+      "change_counts": {},
+      "mean_decision_ms": 27.76930064597559,
+      "median_game_p95_ms": 99.74927787243361,
+      "followup_offers": 739,
+      "multi_recipient_offers": 605,
+      "post_setup_settlements": 116,
+      "contested": 31,
+      "direct": 9,
+      "one_road": 22
+    }
+  },
+  "paired": {
+    "stock": {
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "win_difference_95": [
+        0.0,
+        0.0
+      ],
+      "contested_difference_per_game": 0.03125,
+      "contested_difference_per_game_95": [
+        0.0,
+        0.078125
+      ],
+      "learned_contested_claim_timing": {
+        "same_turn": 30,
+        "only_learned": 3
+      },
+      "earlier_or_unique_learned_sites": [
+        {
+          "board": 942074101,
+          "seat": 3,
+          "site": 32,
+          "learned_turn": 33,
+          "threat": "direct",
+          "other_turn": null,
+          "learned_win": false,
+          "other_win": false
+        },
+        {
+          "board": 942074101,
+          "seat": 3,
+          "site": 34,
+          "learned_turn": 45,
+          "threat": "one_road",
+          "other_turn": null,
+          "learned_win": false,
+          "other_win": false
+        },
+        {
+          "board": 942074109,
+          "seat": 1,
+          "site": 28,
+          "learned_turn": 55,
+          "threat": "direct",
+          "other_turn": null,
+          "learned_win": false,
+          "other_win": false
+        }
+      ]
+    },
+    "fixed": {
+      "unresolved_pairs": 0,
+      "wins_gained": 1,
+      "wins_lost": 0,
+      "win_difference_95": [
+        0.0,
+        0.046875
+      ],
+      "contested_difference_per_game": 0.03125,
+      "contested_difference_per_game_95": [
+        -0.03125,
+        0.109375
+      ],
+      "learned_contested_claim_timing": {
+        "only_learned": 4,
+        "same_turn": 29
+      },
+      "earlier_or_unique_learned_sites": [
+        {
+          "board": 942074100,
+          "seat": 1,
+          "site": 1,
+          "learned_turn": 43,
+          "threat": "direct",
+          "other_turn": null,
+          "learned_win": true,
+          "other_win": false
+        },
+        {
+          "board": 942074100,
+          "seat": 1,
+          "site": 38,
+          "learned_turn": 51,
+          "threat": "direct",
+          "other_turn": null,
+          "learned_win": true,
+          "other_win": false
+        },
+        {
+          "board": 942074101,
+          "seat": 3,
+          "site": 32,
+          "learned_turn": 33,
+          "threat": "direct",
+          "other_turn": null,
+          "learned_win": false,
+          "other_win": false
+        },
+        {
+          "board": 942074101,
+          "seat": 3,
+          "site": 34,
+          "learned_turn": 45,
+          "threat": "one_road",
+          "other_turn": null,
+          "learned_win": false,
+          "other_win": false
+        }
+      ]
+    }
+  }
+}

@@ -115,9 +115,10 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
         (("--v9-discard-heuristic",), "v9-neural-economic-value+robber-forecast", "v1"),
         (("--v9-discard-value",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9-discard-search",), "v9-neural-economic-value+robber-forecast+discard-search", "v1"),
+        (("--learned-contests",), "public-planner-v9+v9-learned-contest", "v1"),
     ],
     ids=["default", "explicit", "v9", "original", "direct-price", "negotiated",
-         "discard-heuristic", "discard-value", "discard-search"],
+         "discard-heuristic", "discard-value", "discard-search", "learned-contests"],
 )
 def test_dynamic_practice_trades_with_two_sellers_then_builds(
     practice_client, tmp_path, args, model, pricing
@@ -262,6 +263,7 @@ def test_launcher_rejects_unrecognized_options_before_startup():
         "v9-dynamic",
         "v9-dynamic-control",
         "v9-negotiated",
+        "v9-learned-contest",
         "human-trained",
         "v8",
         "v9-directed",

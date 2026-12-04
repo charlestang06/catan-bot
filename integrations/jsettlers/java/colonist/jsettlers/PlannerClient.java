@@ -23,6 +23,7 @@ public final class PlannerClient extends SOCRobotClient {
         case "v9-discard-value":
         case "v9-discard-search":
         case "v9-negotiated":
+        case "v9-learned-contest":
         case "v9-directed":
         case "v9-robber":
         case "v9-neural-value":
@@ -33,8 +34,9 @@ public final class PlannerClient extends SOCRobotClient {
 
     static boolean usesDynamicTrading(String name) {
         return "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name)
-                || "v9-negotiated".equals(name) || "v9-discard-value".equals(name)
-                || "v9-discard-search".equals(name) || "v9-discard-heuristic".equals(name);
+                || "v9-learned-contest".equals(name) || "v9-negotiated".equals(name)
+                || "v9-discard-value".equals(name) || "v9-discard-search".equals(name)
+                || "v9-discard-heuristic".equals(name);
     }
 
     public static String opponentLabel() {
@@ -45,6 +47,7 @@ public final class PlannerClient extends SOCRobotClient {
         case "v9-negotiated": return "V9 negotiated pricing opponents";
         case "v9-discard-heuristic": return "V9 heuristic discards and dynamic trading";
         case "v9-discard-search": return "V9 experimental discard search";
+        case "v9-learned-contest": return "V9 opponents (learned contested settlements)";
         case "v9-directed": return "V9 directed trading opponents";
         case "v9-robber": return "V9 experimental robber planner";
         case "v9-neural-value": return "V9 experimental neural economy";

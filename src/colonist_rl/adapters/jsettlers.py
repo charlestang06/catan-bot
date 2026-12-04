@@ -25,7 +25,7 @@ from ..contracts import (
 from ..incoming_trade_risk import protect_against_winning_trade
 from ..planner.hidden_vp import estimate_hidden_vp
 from ..planner.policy import PlannerPolicy
-from ..planner.v9_presets import DYNAMIC_V9_BASES, V9_PLAYERS, v9_market_type, v9_policy_type
+from ..planner.v9_presets import DYNAMIC_V9_BASES, V9_PRESETS, v9_market_type, v9_policy_type
 from ..trades import validate_trade_offer
 
 # The five producing terrain types share their numeric resource and port codes.
@@ -119,7 +119,7 @@ class _Session:
             self.policy = HumanTournamentPolicy()
         elif opponent == "v8":
             self.policy = PlannerPolicy()
-        elif opponent in V9_PLAYERS:
+        elif opponent in V9_PRESETS or opponent in _DYNAMIC_BASES.values():
             self.policy = v9_policy_type(opponent)()
         else:
             raise ValueError(f"Unknown Practice opponent {opponent!r}")
