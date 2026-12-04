@@ -31,6 +31,7 @@ HAND_FORECAST_PRESETS = frozenset(
     {"v9-hand-forecast", "v10", "v10-hand-forecast", "v10-joint-hand-forecast"}
 )
 DYNAMIC_V9_BASES = {
+    "v10-ladder": V9_DEFAULT_BASE,
     "v9-hand-forecast": V9_DEFAULT_BASE,
     "v10-hand-forecast": "v10",
     "v10-stock-hands": "v10",
@@ -58,6 +59,10 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
+    if name == "v10-ladder":
+        from ..v10_market import ExchangeLadder
+
+        return ExchangeLadder
     if name == "v9-hand-forecast":
         from ..dynamic_trade_policy import ForecastTradePolicy
 
