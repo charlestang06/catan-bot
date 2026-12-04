@@ -20,7 +20,7 @@ from .opponents import HeuristicPolicy, RandomPolicy
 from .planner.trade_timing import TRADE_TIMINGS
 from .planner.contested_sites import contests
 from .planner.v9_presets import (
-    CONTEST_PRESETS, DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type,
+    DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type,
 )
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
@@ -546,9 +546,12 @@ def _evaluate_matches(
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
                 **(driver.market_metrics() if v9_candidate else {}),
+                **(_latency_summary(driver.focal_quote_seconds, phase="quote") if v9_candidate else {}),
                 **({"settlement_claims": settlement_claims} if v9_candidate else {}),
                 **({"research_changes": dict(actor.stock.research_changes)}
-                   if candidate in CONTEST_PRESETS else {}),
+                   if v9_candidate and hasattr(actor.stock, "research_changes") else {}),
+                **({"trade_changes": dict(actor.research_changes)}
+                   if v9_candidate and hasattr(actor, "research_changes") else {}),
                 **({"rival_purchase_changes": dict(actor.changes)} if rival_purchases else {}),
                 **({"waiting_cost_decision": actor.waiting_cost_decision} if waiting_cost else {}),
                 **(

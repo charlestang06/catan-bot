@@ -261,6 +261,7 @@ def test_launcher_rejects_unrecognized_options_before_startup():
     [
         None,
         "v9-dynamic",
+        "v10",
         "v9-dynamic-control",
         "v9-negotiated",
         "v9-learned-contest",
