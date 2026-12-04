@@ -3,7 +3,7 @@
 | Player | Trading | Decisions |
 | --- | --- | --- |
 | `v9` (default) | Dynamic invitations and follow-up offers | Robber forecast and neural valuation of spending and incoming trades |
-| `v9-dynamic-control` | Dynamic invitations and follow-up offers | Previous default used in the 512-board trading study |
+| `v9-dynamic-control` | Dynamic invitations and follow-up offers | Previous default planner with the current public development-card supply rules |
 | `v9-directed` | One offer to one player per own turn | The control used in the V8 and challenger comparisons |
 | `v9-robber` | Same as `v9-directed` | Compares legal tile and victim pairs in 36 sampled futures, accounting for theft, blocked production and the purchases each player can fund |
 | `v9-neural-value` | Same offer budget as `v9-directed` | Uses a trained 24-unit neural correction to value spending and incoming offers |
@@ -20,13 +20,32 @@ uv run colonist-rl evaluate --candidate v9-robber --baseline v9-directed --games
 
 ## Default V9
 
-On two fresh boards, the combined default won 3 of 8 matched seat assignments and the previous default won 4 of 8. Each player took all four seats, against three previous-default opponents on one board and a mixed field on the other. The first different decision was a robber move in four assignments, a trade reply in three, and an exchange of two sheep for ore in one. Across its eight games, the combined default sent 100 offers to multiple players, made 150 follow-up offers, and completed 66 trades as proposer. Two boards establish that the policies play differently and give limited evidence about their relative win rates. [Paired game records and opponent lineups](results/dynamic-default-comparison.json)
+The combined planner uses the public count of remaining development cards. It values a card already held after the deck runs out and stops crediting resources for a future development purchase, including after it buys the last card. The same rule applies when the robber forecast evaluates prospective hands. [Development supply and public information](../../development-supply-audit.md)
+
+With that rule in place, the promoted default won **4 of 8 matched assignments** and the previous dynamic policy won **5 of 8**. The shared research runner played all four seats on each of two fresh boards against the same mixed lineup. The combined default completed 59 trades as proposer, sent 104 offers to multiple opponents and made 122 follow-up offers. Mean decision times were 24.3 ms for the combined default and 23.9 ms for the control. Two independent boards give insufficient precision to establish a win-rate improvement. [Frozen study and per-game records](results/supply-aware-default/) · [Wins, trades and timing](results/supply-aware-default/summary.json)
+
+In a desktop game started without flags, four combined bots finished on turn 59 at 10–5–9–5. They completed 29 trades, including 14 from multi-player offers, and had five turns with more than one completed trade. All four workers used the combined model throughout. Seven simulator games also finished from the installed wheel. [Native default game](results/supply-aware-default-native.json) · [Package contents and CLI games](results/supply-aware-wheel.json)
+
+Run the production comparison from the repository root. The committed cache reproduces the saved report on the recorded runtime. Use an empty cache directory to play the games again. [Research runner](../../v9-research.md)
+
+```sh
+study=docs/experiments/v9-planner-release/results/supply-aware-default
+PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  uv run python -m colonist_rl.v9_research --manifest "$study/study.json" \
+  --output runs/v9-supply-aware-replay --cache "$study/cache" --workers 4
+```
+
+### Games before the public supply change
+
+On two fresh boards, the combined default won 3 of 8 matched seat assignments and the previous default won 4 of 8. Each player took all four seats, against three previous-default opponents on one board and a mixed field on the other. The first different decision was a robber move in four assignments, a trade reply in three, and an exchange of two sheep for ore in one. Across its eight games, the combined default sent 100 offers to multiple players, made 150 follow-up offers, and completed 66 trades as proposer. Two boards give limited evidence about relative win rates. [Paired game records and opponent lineups](results/dynamic-default-comparison.json)
 
 Starting desktop Practice with no flags seated four combined V9 players. They completed 29 trades in the native game. Of 137 offers, 85 went to multiple opponents and 22 of those offers became trades. All four workers finished without a fallback. Select `--v9-dynamic-control` to play the previous default. [Native game receipt](results/combined-default-native.json)
 
-Replay the 16 simulator games and check their saved actions, market events and outcomes from the repository root.
+The release archives below were recorded before the public development-card supply change. To reproduce their exact trajectories, create a checkout of the recorded source. Run the historical replay commands in that checkout.
 
 ```sh
+git worktree add --detach ../v9-planner-archive 51815035dbee10c32f8dd1d5002a77da686dbb94
+cd ../v9-planner-archive
 PYTHONHASHSEED=917406 uv run python docs/experiments/v9-planner-release/compare_default.py --check
 ```
 
@@ -55,7 +74,7 @@ Using directed trading, the combined player won **31 of 56** matched seat assign
 
 The intervals use each physical board as one independent observation and are unadjusted across the three comparisons. Adding neural spending to robber alone gained five assignments and lost five others. Of the 47 games where the two players made different decisions, the first difference was an ordinary move in 34 and an incoming trade reply in 13. Against neural value alone, all 50 games with different decisions first diverged on a robber move. The combined option keeps the original robber forecast and applies neural valuation to spending and trade replies. [Decision counts and comparisons](results/combined.json)
 
-To verify the saved results and replay one assignment with all four players, run the command below. To rerun all 224 games, omit `--replay-sample`.
+To verify the saved results and replay one assignment with all four players, run the command in the archive checkout above. To rerun all 224 games, omit `--replay-sample`.
 
 ```sh
 PYTHONHASHSEED=0 uv run python docs/experiments/v9-planner-release/compare_combined.py --replay-sample
@@ -75,13 +94,13 @@ The original dynamic control and all four directed desktop modes finished native
 
 The integrated robber and neural players reproduced the full action histories of 14 confirmation games, one per opponent field for each player. Replaying the directed controls on the same assignments brought the total to 28 games, 8,077 actions and 957 offers. The checker uses the original experiments’ opponent settings, including their opening policies. The integrated directed player also made the same choices as the archived reference planner on 2,225 decision prompts from 42 human games, before and after applying the trade safeguard. [Per-field game traces and human replay digest](results/integration-parity.json) · [Confirmation opponents](confirmation_opponents.py)
 
-Run the seven-field comparison from the repository root. Omit `--with-controls` to run just the 14 challenger games.
+Run the seven-field comparison in the archive checkout above. Omit `--with-controls` to run just the 14 challenger games.
 
 ```sh
 PYTHONHASHSEED=0 uv run python docs/experiments/v9-planner-release/check_challengers.py --with-controls
 ```
 
-The historical dynamic control reproduced the earlier default’s eight games across all four focal seats against dynamic and mixed opponents. All 2,923 actions, 632 posted dynamic quotes, 168 settled dynamic trades, terminal scores and winners matched. The regression checks hashes of the ordered actions and market events, including recipients, replies and settlements. Run it from the repository root. [Eight reference games](parent-traces.json)
+The historical dynamic control reproduced the earlier default’s eight games across all four focal seats against dynamic and mixed opponents. All 2,923 actions, 632 posted dynamic quotes, 168 settled dynamic trades, terminal scores and winners matched. The regression checks hashes of the ordered actions and market events, including recipients, replies and settlements. Run it in the archive checkout above. [Eight reference games](parent-traces.json)
 
 ```sh
 PYTHONHASHSEED=917406 uv run python docs/experiments/v9-planner-release/check_default.py --check

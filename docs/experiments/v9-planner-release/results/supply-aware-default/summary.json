@@ -1,0 +1,56 @@
+{
+  "arm_totals": {
+    "control": {
+      "decision_weighted_mean_latency_ms": 23.876,
+      "focal_decisions": 639,
+      "focal_followup_offers": 152,
+      "focal_multi_deal_turns": 11,
+      "focal_multi_recipient_offers": 124,
+      "focal_offers": 260,
+      "focal_offers_accepted": 65,
+      "games": 8,
+      "median_game_p95_decision_latency_ms": 95.868,
+      "unresolved": 0,
+      "wins": 5
+    },
+    "promoted": {
+      "decision_weighted_mean_latency_ms": 24.303,
+      "focal_decisions": 637,
+      "focal_followup_offers": 122,
+      "focal_multi_deal_turns": 10,
+      "focal_multi_recipient_offers": 104,
+      "focal_offers": 216,
+      "focal_offers_accepted": 59,
+      "games": 8,
+      "median_game_p95_decision_latency_ms": 95.644,
+      "unresolved": 0,
+      "wins": 4
+    }
+  },
+  "manifest_payload_sha256": "3a2e4e8702da63bc7a2b985226c25932167eb227008e2f9842913f76d4530a69",
+  "per_board_wins_of_four": {
+    "947050000": {
+      "control": 3,
+      "promoted": 2
+    },
+    "947050001": {
+      "control": 2,
+      "promoted": 2
+    }
+  },
+  "promoted_minus_control_pp": -12.5,
+  "results_payload_sha256": "c44e2e4edb32ac3b6388efe81abcf6f2349d6a4b5ea2ad41543ba973a1c8fc13",
+  "source_identity": "400be62a98f559ece47bb6958668439330e0ad16796010328af0eb739bfde106",
+  "uncertainty": {
+    "boards": 2,
+    "paired_board_differences_pp": [
+      -25,
+      0
+    ],
+    "paired_board_t95_pp_clipped_to_possible_range": [
+      -100,
+      100
+    ],
+    "unit": "physical board, all four seats together"
+  }
+}

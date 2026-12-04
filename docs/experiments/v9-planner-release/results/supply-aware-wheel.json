@@ -1,0 +1,133 @@
+{
+  "verified_package_files": 161,
+  "package_contents_sha256": "be46a3d155197172670ea9541180553edbd5b87e6cf454ffed967d26cc2f20f2",
+  "wheel_sha256": "459f2f565403cd3d4dfce95ab7560ee939a9eeb743bd7a837e2ae423b2e165aa",
+  "assets_sha256": {
+    "v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
+    "v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
+    "v9_opening_weights.pt": "42d8fe183cde39aa8aae8cc42fbe2bf612b8dc9b9501b36cda167d3f6fbced46"
+  },
+  "policy_sources_sha256": {
+    "v9_learned.py": "1f399e9671721afe8bf8db9233511437539116ccb19e2ca535e63d9e2dcca3eb",
+    "v9_neural_value.py": "927b89a4416c4ac84a0b5b203a106c1a09af79be53de6325b3c510499ad5cbd9",
+    "v9_presets.py": "a2e5b72a67e81a4e413c1d6527fad2ed84be0f9c2739625b7316718594f7878f",
+    "v9_robber.py": "4050b801188a6a07240a9c67e456b08fb5f7f54d359e430ea4b2753c65b077de",
+    "v9_robber_neural_value.py": "17ba991e1d681f5f856dbfb901b2ea8e48c96060d70556746b77d83549cb04fc",
+    "v9_trade.py": "2ca0d97227cfa0dd888670a15cc87243b0267eef9696ae4fe52e639a85fa87e2"
+  },
+  "runtime_source_commit": "5cb1f7d9e5cb429825f0246bb1ddc90fb196900f",
+  "engine": "Catanatron",
+  "board_seed": 103041,
+  "focal_seat": 0,
+  "python_hash_seed": 0,
+  "package_verification": "Every package file matched the source, wheel and independent installation. Every policy import in each simulator game came from that installation.",
+  "directed": {
+    "command": "colonist-rl simulate --candidate <candidate> --baseline heuristic --games 1 --seed 103041",
+    "games": [
+      {
+        "candidate": "v9-directed",
+        "candidate_identity": "public-planner-v9+v9-one-roll-race-market",
+        "winner_seat": 0,
+        "focal_victory_points": 10,
+        "steps": 292,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 13,
+        "focal_offers_accepted": 7,
+        "verified_wheel_imports": 82
+      },
+      {
+        "candidate": "v9-robber",
+        "candidate_identity": "public-planner-v9+robber-forecast+v9-one-roll-race-market",
+        "winner_seat": 3,
+        "focal_victory_points": 6,
+        "steps": 209,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 10,
+        "focal_offers_accepted": 5,
+        "verified_wheel_imports": 82
+      },
+      {
+        "candidate": "v9-neural-value",
+        "candidate_identity": "v9-neural-economic-value+v9-one-roll-race-market",
+        "winner_seat": 0,
+        "focal_victory_points": 10,
+        "steps": 285,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 12,
+        "focal_offers_accepted": 8,
+        "verified_wheel_imports": 82
+      },
+      {
+        "candidate": "v9-robber-neural-value",
+        "candidate_identity": "v9-neural-economic-value+robber-forecast+v9-one-roll-race-market",
+        "winner_seat": 3,
+        "focal_victory_points": 6,
+        "steps": 238,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 9,
+        "focal_offers_accepted": 6,
+        "verified_wheel_imports": 82
+      }
+    ]
+  },
+  "dynamic_self_play": {
+    "command": "colonist-rl simulate [--candidate <candidate>] --games 1 --seed 103041",
+    "games": [
+      {
+        "candidate": "v9",
+        "candidate_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "winner_seat": 1,
+        "focal_victory_points": 8,
+        "steps": 392,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 32,
+        "focal_offers_accepted": 8,
+        "verified_wheel_imports": 82,
+        "baseline": "v9",
+        "baseline_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "multi_recipient_offers": 12,
+        "followup_offers": 17,
+        "candidate_argument": null
+      },
+      {
+        "candidate": "v9",
+        "candidate_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "winner_seat": 1,
+        "focal_victory_points": 8,
+        "steps": 392,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 32,
+        "focal_offers_accepted": 8,
+        "verified_wheel_imports": 82,
+        "baseline": "v9",
+        "baseline_identity": "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "multi_recipient_offers": 12,
+        "followup_offers": 17,
+        "candidate_argument": "v9"
+      },
+      {
+        "candidate": "v9-dynamic-control",
+        "candidate_identity": "public-planner-v9+purchase-market-v1",
+        "winner_seat": 3,
+        "focal_victory_points": 6,
+        "steps": 321,
+        "terminal": true,
+        "truncated": false,
+        "focal_offers": 30,
+        "focal_offers_accepted": 8,
+        "verified_wheel_imports": 82,
+        "baseline": "v9-dynamic-control",
+        "baseline_identity": "public-planner-v9+purchase-market-v1",
+        "multi_recipient_offers": 8,
+        "followup_offers": 16,
+        "candidate_argument": "v9-dynamic-control"
+      }
+    ]
+  }
+}
