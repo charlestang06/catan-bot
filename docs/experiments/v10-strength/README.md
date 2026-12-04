@@ -1,4 +1,6 @@
-# Qualifying a stronger V10
+# V10 strength study
+
+The sequential price ladder passed its frozen release test and became the default V10. It won 335 of 768 assignments versus 254 for pinned V9 (paired gain +10.55 percentage points, 95% interval +6.77 to +14.19). [Final qualification and original games](QUALIFICATION.md)
 
 Pinned V9 is the reference for a stable V10. The first V10 prerelease won 16 of 48 confirmation games versus 22 for V9. Its release is labeled as a failed win-rate experiment. The qualification study requires an improvement of at least five percentage points on fresh boards, a positive lower 95% board-bootstrap bound, and a two-sided board-level sign-flip p-value at most 0.05. All games must finish, and both decision and offer latency must meet the limit. [Original pilot](../v10/README.md) · [Frozen protocol](PROTOCOL.md)
 
@@ -21,7 +23,7 @@ Each assignment pairs a board, physical seat and opponent lineup across policies
 | [Replicating purchase search and seller replies](artifacts/combined-replication/REPORT.md) | 72 | The combined adaptive buyer won 31 versus 24 for V9 on the repeated-offer boards. The standalone price ladder won 34. | [a6ff84c](https://github.com/charlestang06/colonist-rl/tree/a6ff84c3779e26c57b3dfa1597f0f8b22fb7a3c1) |
 | [Combining the ladder with search and seller replies](combined-ladder.md) | 72 | On fresh boards the combination won 37, versus 35 for the ladder and 32 for V9. The change over the ladder was +2.78 points (95% interval −5.56 to +12.50). | [0d046fe](https://github.com/charlestang06/colonist-rl/tree/0d046feaa134a9e83a25a32dc21a4517c87e7837) |
 
-Adaptive trading asked for an extra card when a rival appeared able and willing to pay. It acquired 1.32 cards per settled outgoing offer, versus 1.07 for V9, and it closed 8.80 outgoing deals per game versus 8.62. Its net card intake improved by 2.90 per game, with a board-bootstrap 95% interval of 2.43 to 3.35. Those results support a pricing improvement. A separate sample tests the effect on wins. [Trade outcomes](market-effects-screen3.json)
+Adaptive trading asked for an extra card when a rival appeared able and willing to pay. It acquired 1.32 cards per settled outgoing offer, versus 1.07 for V9, and it closed 8.80 outgoing deals per game versus 8.62. Its net card intake improved by 2.90 per game, with a board-bootstrap 95% interval of 2.43 to 3.35. Those results support a pricing improvement. [Trade outcomes](market-effects-screen3.json)
 
 On 144 independent assignments, the adaptive buyer paid 0.972 cards per card acquired versus 1.260 for V9. It closed 10.13 outgoing deals per game versus 8.67. Its net card intake improved by 2.81 per game (95% board-bootstrap interval 2.38 to 3.26). Its win rate rose by 7.64 percentage points (95% interval 0.00 to 15.28, two-sided sign-flip p = 0.090). All three opponent fields contributed wins. [Replicated trade outcomes](market-effects-validate-market.json)
 
@@ -31,9 +33,9 @@ Three development panels compared both pricing strategies directly. On 228 uniqu
 
 The initial opening-and-spending screen stopped when the quote contract rejected NumPy integer card counts from an experimental seller. The repaired nine-arm manifest reused valid blocks at the same frozen source. The corrected seller was evaluated on separate second-screen boards. Each linked report includes uncertainty, all fields, unresolved-game counts, timings and original checksummed records.
 
-## Sequential price ladder candidate
+## Released price ladder implementation
 
-The alternative release candidate uses V9’s move policy with the sequential price ladder. Its offline audit compares every proposed price and ordered audience on 370 archived opportunities. Its 48 full-game records matched the original research outcomes on six development boards, and four ladder workers completed an official native game in 46 turns. The existing native and matched-game implementation receipts in this directory belong to the adaptive-market candidate at `51e690b`. [Price ladder implementation audit](ladder/README.md) · [Ladder native receipt](ladder/native/receipt.json) · [Adaptive-market native receipt](native/receipt.json)
+The released player uses V9’s move policy with the sequential price ladder. Its offline audit compares every proposed price and ordered audience on 370 archived opportunities. Its 48 full-game records matched the original research outcomes on six development boards, and four ladder workers completed an official native game in 46 turns. The existing native and matched-game implementation receipts in this directory belong to the adaptive-market candidate at `51e690b`. [Price ladder implementation audit](ladder/README.md) · [Ladder native receipt](ladder/native/receipt.json) · [Adaptive-market native receipt](native/receipt.json)
 
 ## Reproduce a panel
 

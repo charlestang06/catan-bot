@@ -80,6 +80,6 @@ include the tournament-trained human proxy `human-tournament-v2`. Dynamic V9
 game rows record the turn, site and rival reach for each post-setup focal
 settlement in `settlement_claims`. [Study](experiments/v9-learned-contests/README.md)
 
-Select `v10` for the sequential price ladder in this release candidate and `v9-discard-value` for the pinned benchmark. Their named selectors also work as opponents. [Price ladder checks](experiments/v10-strength/ladder/README.md)
+Select `v10` for the released sequential price ladder and `v9-discard-value` for the pinned benchmark. Their named selectors also work as opponents. [V10 qualification and frozen games](experiments/v10-strength/QUALIFICATION.md)
 
 The archived V10 pilot plays through this same evaluator. Select `v10-pilot` for its three interventions, `v10-race` or `v10-race-solo` for late purchases, `v10-trade` or `v10-trade-cheap` for trading, and `v10-opening` or `v10-opening-economy` for second settlements. Each uses the pinned V9 base. Quote timing measures focal outgoing evaluations, including decisions to make no offer. A purchase after a settled deal counts at most once per focal proposer turn. [Matched manifests, data and results](experiments/v10/README.md)

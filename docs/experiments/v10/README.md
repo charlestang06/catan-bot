@@ -1,6 +1,6 @@
 # V10 research prerelease
 
-Combined V10 won **16 of 48** paired seat assignments. Pinned V9 won **22 of 48**. V10 gained four wins and lost ten, a difference of **−12.5 percentage points** across the three equally weighted benchmark fields. The descriptive 95% stratified board-bootstrap interval was −20.8 to 0.0 points, and the two-sided board sign-flip diagnostic was 0.156. All 96 confirmation games finished. The release is available as `v10`. V9 remains the default and the frozen benchmarking reference. [Frozen protocol and gate](PROTOCOL.md) · [Numerical results](summary.json)
+Combined V10 won **16 of 48** paired seat assignments. Pinned V9 won **22 of 48**. V10 gained four wins and lost ten, a difference of **−12.5 percentage points** across the three equally weighted benchmark fields. The descriptive 95% stratified board-bootstrap interval was −20.8 to 0.0 points, and the two-sided board sign-flip diagnostic was 0.156. All 96 confirmation games finished. The original `v10` prerelease tag preserves this experiment. Current releases select it with `v10-pilot`. Pinned V9 remains the benchmarking reference. [Frozen protocol and gate](PROTOCOL.md) · [Numerical results](summary.json)
 
 | Fresh confirmation field | V9 wins / 16 | V10 wins / 16 | V10 gains / losses |
 | --- | ---: | ---: | ---: |
@@ -37,7 +37,7 @@ After seeing the confirmation result, we ran a separate diagnostic on three unus
 
 ## Play and reproduce
 
-Use `uv run colonist-rl simulate --candidate v10 --baseline v9-discard-value --games 4`, or launch desktop Practice with `./integrations/jsettlers/play.sh --v10`. Four independent V10 workers completed a 56-turn JSettlers2 game with 24 settled player trades and zero worker fallbacks. [Native receipt and replay](native/README.md)
+Use `uv run colonist-rl simulate --candidate v10-pilot --baseline v9-discard-value --games 4`, or launch desktop Practice with `./integrations/jsettlers/play.sh --v10-pilot`. Four independent V10 workers completed a 56-turn JSettlers2 game with 24 settled player trades and zero worker fallbacks. [Native receipt and replay](native/README.md)
 
 The policy source is frozen in commit `6717f23`. One mixed board replayed with the unmodified reference tag matched all four focal seats on every pre-existing non-timing game field. The archived full-game records include one digest-checked block per arm and board, with all four seats. [Reference replay](reference-check.json) · [Input manifests](manifests/) · [Bound sources and runner results](records/) · [Game cache](cache.tar.gz)
 

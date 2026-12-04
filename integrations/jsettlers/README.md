@@ -1,6 +1,6 @@
 # Catan Agent for JSettlers2
 
-Launch three V10 release-candidate opponents with the sequential price ladder and the V9 economic planner from the repository root.
+Launch three V10 opponents with the sequential price ladder and the V9 economic planner from the repository root.
 
 ```sh
 ./integrations/jsettlers/play.sh
