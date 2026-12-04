@@ -45,7 +45,7 @@ def identity():
 
 
 def validate(spec):
-    from .planner.v9_presets import V9_PLAYERS
+    from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
 
     required = {"version", "hypothesis", "role", "boards", "arms", "reference",
                 "opponent_lineup", "max_game_steps"}
@@ -68,9 +68,10 @@ def validate(spec):
                    or p not in supported for n, p in arms.items())
             or spec["reference"] not in arms):
         raise ValueError("declare at least two named supported arms and a reference")
+    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY}
     lineup = spec["opponent_lineup"]
     if (not isinstance(lineup, list) or len(lineup) != 3
-            or any(not isinstance(p, str) or p not in supported - {"planner"} for p in lineup)):
+            or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):
         raise ValueError("declare three supported public opponents")
     if type(spec["max_game_steps"]) is not int or spec["max_game_steps"] < 1:
         raise ValueError("max_game_steps must be positive")

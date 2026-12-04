@@ -2,19 +2,26 @@
 
 from importlib import import_module
 
-_POLICIES = {
+_DIRECTED = {
     "v9-directed": ("v9", "V9Policy"),
     "v9-robber": ("v9_robber", "RobberPolicy"),
     "v9-neural-value": ("v9_neural_value", "NeuralValuePolicy"),
     "v9-robber-neural-value": ("v9_robber_neural_value", "RobberNeuralValuePolicy"),
 }
-V9_PRESETS = tuple(_POLICIES)
+CONTEST_PRESETS = {
+    "v9-contested-site": ("v9_contests", "ContestedSitePolicy"),
+    "v9-learned-contest": ("v9_contests", "LearnedContestPolicy"),
+}
+_POLICIES = {**_DIRECTED, **CONTEST_PRESETS}
+HUMAN_PROXY = "human-tournament-v2"
+V9_PRESETS = tuple(_DIRECTED)
 V9_DEFAULT_BASE = "v9-robber-neural-value"
 DYNAMIC_V9_BASES = {
     "v9": V9_DEFAULT_BASE,
     "v9-dynamic-control": "v9-directed",
     "v9-direct-price": "v9-directed",
     "v9-negotiated": "v9-directed",
+    **{name: name for name in CONTEST_PRESETS},
 }
 V9_PLAYERS = (*DYNAMIC_V9_BASES, *V9_PRESETS)
 

@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "role": "confirmation",
+  "hypothesis": "Release integration reproduces the original classic V9 confirmation outcomes by board and seat.",
+  "reference": "stock",
+  "boards": [
+    942074100,
+    942074101,
+    942074102,
+    942074103,
+    942074104,
+    942074105,
+    942074106,
+    942074107,
+    942074108,
+    942074109,
+    942074110,
+    942074111,
+    942074112,
+    942074113,
+    942074114,
+    942074115
+  ],
+  "arms": {
+    "stock": "v9-direct-price",
+    "fixed": "v9-contested-site",
+    "learned": "v9-learned-contest"
+  },
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-direct-price",
+    "v9-direct-price"
+  ],
+  "max_game_steps": 4000
+}

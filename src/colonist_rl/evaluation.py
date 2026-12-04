@@ -18,7 +18,10 @@ from .greedy_no_trade import GreedyNoTrade
 from .native_opponents import NATIVE_IDS, NativeOpponentRunner
 from .opponents import HeuristicPolicy, RandomPolicy
 from .planner.trade_timing import TRADE_TIMINGS
-from .planner.v9_presets import DYNAMIC_V9_BASES, V9_PLAYERS, V9_PRESETS, v9_policy_type
+from .planner.contested_sites import contests
+from .planner.v9_presets import (
+    CONTEST_PRESETS, DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type,
+)
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
 
@@ -336,7 +339,7 @@ def _evaluate_matches(
             opponent_identities[name] = dynamic_v9_identity(name)
         elif name == "greedy_no_trade":
             opponent_identities[name] = GreedyNoTrade().identity
-        elif name in NATIVE_IDS:
+        elif name in (*NATIVE_IDS, HUMAN_PROXY):
             opponent_identities[name] = name
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
     identity = (
@@ -419,6 +422,7 @@ def _evaluate_matches(
                 )
             memory = None
             phases, kinds = Counter(), Counter()
+            settlement_claims = []
             latency = []
             decisions = non_forced = 0
             result = None
@@ -472,6 +476,17 @@ def _evaluate_matches(
                     non_forced += int(len(view.legal_actions) > 1)
                     phases[view.context.kind] += 1
                     kinds[action.kind] += 1
+                    if (
+                        v9_candidate and view.context.kind == "PLAY_TURN"
+                        and action.kind == "BUILD_SETTLEMENT"
+                    ):
+                        races = contests(view, {action.target})
+                        threat = None
+                        if races:
+                            threat = "direct" if races[0].direct_threat else "one_road"
+                        settlement_claims.append({
+                            "turn": view.context.turn_number, "site": action.target, "threat": threat,
+                        })
                 else:
                     action = driver.opponent_action(deadline=deadline)
                 if deadline is not None and time.monotonic() >= deadline:
@@ -527,6 +542,9 @@ def _evaluate_matches(
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
                 **(driver.market_metrics() if v9_candidate else {}),
+                **({"settlement_claims": settlement_claims} if v9_candidate else {}),
+                **({"research_changes": dict(actor.stock.research_changes)}
+                   if candidate in CONTEST_PRESETS else {}),
                 **({"rival_purchase_changes": dict(actor.changes)} if rival_purchases else {}),
                 **({"waiting_cost_decision": actor.waiting_cost_decision} if waiting_cost else {}),
                 **(

@@ -1,0 +1,5 @@
+# Release integration replay
+
+Replay the original 16 confirmation boards and four seats per arm once through the released multi-offer harness. Pin stock and the two bot opponents to `v9-direct-price`, the classic strategy underlying the historical `v9` alias. The human proxy, learned checkpoint, fixed comparator, seat order, step limit and hash seed follow the original confirmation. Freeze all package sources and weights before the replay. This is a compatibility check on the existing confirmation boards. The independent training and development partitions keep their original assignments.
+
+Verify every board/seat/arm against the original cached game. Compare winners, focal points, turn and location of every focal settlement, and recorded overrides. A replay passes exact gameplay parity when all 192 games finish and every checked gameplay field matches. Report any differences, completed counts, paired wins with whole-board uncertainty, and decision latency. The learned selector is opt-in.
