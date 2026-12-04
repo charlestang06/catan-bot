@@ -91,6 +91,24 @@ def render(table, counters, digest):
     lines.extend(
         [
             "",
+            "The secondary comparison pairs the personalized ladder with pinned V9 on the same boards and seats.",
+            "",
+            "| Field | Gained / lost against V9 | Personalized minus V9, pp [95% CI] | Exact p | Unresolved pairs |",
+            "| --- | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for field, data in table.items():
+        p = data["paired_v9"]
+        if p["unresolved"]:
+            lines.append(f"| {field} | — | — | — | {p['unresolved']} |")
+        else:
+            lower, upper = p["board_bootstrap_95_pp"]
+            lines.append(
+                f"| {field} | {p['gained']} / {p['lost']} | {p['difference_pp']:+.1f} [{lower:+.1f}, {upper:+.1f}] | {p['board_sign_flip_p']:.4f} | 0 |"
+            )
+    lines.extend(
+        [
+            "",
             "| Field | Personalized action / offer p95, ms | Plain ladder action / offer p95, ms | V9 action / offer p95, ms |",
             "| --- | ---: | ---: | ---: |",
         ]
@@ -203,6 +221,7 @@ def main(records, cache, output):
         data["paired"] = paired(
             [(panels[f]["reference"], panels[f]["personalized"]) for f in fields]
         )
+        data["paired_v9"] = paired([(panels[f]["v9"], panels[f]["personalized"]) for f in fields])
         table[field] = data
         counters[field] = Counter(data["personalized"]["changes"])
     output.mkdir(parents=True, exist_ok=True)
