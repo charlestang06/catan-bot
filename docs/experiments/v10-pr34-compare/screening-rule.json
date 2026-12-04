@@ -1,0 +1,14 @@
+{
+  "action_if_passes": "Advance exactly the frozen forecast ladder to a new, independently frozen confirmation against the plain ladder and the incumbent. No release decision on these boards.",
+  "action_otherwise": "Do not advance the forecast ladder from this screen.",
+  "primary_candidate": "forecast_ladder",
+  "primary_comparator": "ladder",
+  "all_arms_complete": true,
+  "minimum_paired_advantage_vs_plain_ladder_pp": 5.0,
+  "minimum_additional_wins_vs_marginal_pilot": 0,
+  "minimum_additional_wins_vs_pinned_v9": 0,
+  "maximum_pooled_median_game_p95_decision_ratio_vs_pinned_v9": 2.0,
+  "maximum_pooled_median_game_p95_quote_ratio_vs_pinned_v9": 2.0,
+  "p_value_gate": false,
+  "bootstrap_interval_gate": false
+}
