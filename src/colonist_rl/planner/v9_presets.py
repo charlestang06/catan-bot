@@ -77,7 +77,11 @@ def v9_market_type(name):
         from ..v10_market import ForecastExchangeLadder
 
         return ForecastExchangeLadder
-    if name in {"v10", "v10-ladder"}:
+    if name == "v10":
+        from ..v10_market import OpponentLadder
+
+        return OpponentLadder
+    if name == "v10-ladder":
         from ..v10_market import ExchangeLadder
 
         return ExchangeLadder

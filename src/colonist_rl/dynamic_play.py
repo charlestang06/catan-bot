@@ -94,6 +94,12 @@ class Negotiation:
             else:
                 result = self.market.select(self.quote, self.quote.proposer, partner)
                 self.paid = partner
+        observer = getattr(self.policy, "observe_quote_receipt", None)
+        if observer is not None:
+            if action.kind == "REJECT_TRADE":
+                observer(self.quote, seat, settled=False)
+            if self.paid is not None:
+                observer(self.quote, self.paid, settled=True)
         return result
 
 

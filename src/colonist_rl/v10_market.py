@@ -1,6 +1,6 @@
 """Offer one card for two when the public economy supports the price."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations_with_replacement
 
 import numpy as np
@@ -36,7 +36,7 @@ def _goods_value(marginal, hand):
     return (marginal * units).sum(axis=-1)
 
 
-def _premium_quote(view, history, direct, forecast=None):
+def _premium_quote(view, history, direct, forecast=None, *, shifts=None):
     hand = np.asarray(view.hand)
     rows = np.flatnonzero((_GIVE <= hand).all(axis=1))
     if not len(rows):
@@ -95,6 +95,11 @@ def _premium_quote(view, history, direct, forecast=None):
             if terms in history.attempted or terms in history.declined:
                 odds[i] = 0
         odds = np.where(gives_win | (utility < 0.06), 0.0, odds)
+        shift = shifts.get(seat, 0) if shifts else 0
+        if shift:
+            multiplier = np.exp(shift)
+            cap = payable.mean(axis=1)
+            odds = np.minimum(cap, odds * multiplier / (1 + (multiplier - 1) * odds))
         probabilities[seat] = odds
         utilities[seat] = utility
         expected += np.maximum(0, odds * utility - 0.02)
@@ -112,7 +117,10 @@ def _premium_quote(view, history, direct, forecast=None):
     if expected[chosen] <= threshold:
         return None
     audience = [s for s in probabilities if probabilities[s][chosen] * utilities[s][chosen] > 0.02]
-    audience.sort(key=lambda s: -utilities[s][chosen])
+    if shifts:
+        audience.sort(key=lambda s: -(utilities[s][chosen] + 0.04 * shifts.get(s, 0)))
+    else:
+        audience.sort(key=lambda s: -utilities[s][chosen])
     return QuoteRequest(tuple(audience), *_TERMS[rows[chosen]]) if audience else None
 
 
@@ -123,6 +131,10 @@ class ExchangeLadder(DynamicTradePolicy):
         super().__init__(stock)
         self.research_changes = Counter()
 
+    def _premium(self, view, history, direct):
+        forecast = self._forecast_hands(view, view.context.eligible_partners)
+        return _premium_quote(view, history, direct, forecast)
+
     def propose_quote(self, view: Observation, history: TurnHistory) -> QuoteRequest | None:
         direct = super().propose_quote(view, history)
         if history.remaining <= 0 or not _can_shop(view):
@@ -131,8 +143,7 @@ class ExchangeLadder(DynamicTradePolicy):
             return None
         if direct is not None and history.remaining == 1:
             return direct
-        forecast = self._forecast_hands(view, view.context.eligible_partners)
-        premium = _premium_quote(view, history, direct, forecast)
+        premium = self._premium(view, history, direct)
         if premium is None or premium == direct:
             return direct
         self.research_changes["premium_sale"] += 1
@@ -144,3 +155,46 @@ class ForecastExchangeLadder(ExchangeLadder):
 
     trade_identity = "multi-offer-premium-ladder+forecast-hands"
     uses_hand_forecast = True
+
+
+class OpponentLadder(ExchangeLadder):
+    """Adjust premium offers using each seller's observed replies in this game."""
+
+    trade_identity = "opponent-specific-premium-ladder"
+
+    def __init__(self, stock):
+        super().__init__(stock)
+        self.reset_quote_memory()
+
+    def reset_quote_memory(self):
+        self._responses = defaultdict(Counter)
+        self._receipt_turn = None
+        self._seen = set()
+
+    def observe_quote_receipt(self, quote, seat, *, settled):
+        if seat not in quote.audience:
+            return
+        if self._receipt_turn != quote.turn:
+            self._receipt_turn = quote.turn
+            self._seen.clear()
+        key = quote.quote_id, seat
+        if key in self._seen:
+            return
+        self._seen.add(key)
+        premium = sum(quote.receive) > sum(quote.give)
+        self._responses[seat][premium, settled] += 1
+
+    def _offset(self, seat):
+        counts = self._responses.get(seat)
+        if not counts:
+            return 0
+        sales = counts[True, True]
+        misses = counts[True, False]
+        # Four neutral observations regularize both estimates.
+        premium = (sales + 2) / (sales + misses + 4)
+        overall = (sales + counts[False, True] + 2) / (sum(counts.values()) + 4)
+        return 3.2 * (0.75 * premium + 0.25 * overall - 0.5)
+
+    def _premium(self, view, history, direct):
+        shifts = {seat: self._offset(seat) for seat in view.context.eligible_partners}
+        return _premium_quote(view, history, direct, shifts=shifts)

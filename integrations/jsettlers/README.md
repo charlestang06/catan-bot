@@ -6,7 +6,7 @@ Launch three V10 opponents using the qualified sequential price ladder from the 
 ./integrations/jsettlers/play.sh
 ```
 
-The launcher default, `--v10` and `--v10-ladder` all select the same sequential price ladder. In its four-bot qualification game, one player reached ten points on turn 46 and the referee recorded 36 settled trades. [Native ladder game receipt](../../docs/experiments/v10-strength/ladder/native/receipt.json)
+The launcher default and `--v10` select the individualized ladder. It adapts premium offers to each opponent’s settlements and explicit refusals during play. Use `--v10-ladder` for the plain ladder shipped in `v10.0.0`. In the plain ladder’s four-bot qualification game, one player reached ten points on turn 46 and the referee recorded 36 settled trades. [Native ladder game receipt](../../docs/experiments/v10-strength/ladder/native/receipt.json)
 
 Choose `--v10-hand-forecast` for the pilot with marginal hand forecasts, `--v10-joint-hand-forecast` for the pilot with joint forecasts, or `--v10-pilot` or `--v10-stock-hands` for the original pilot with sampled hands. `--v9-hand-forecast` selects the V9 forecast baseline. Each forecast-enabled worker tracks the resource and trade messages it receives from JSettlers. `CATAN_TRACE=true` includes forecast diagnostics for submitted offers. [Marginal forecast results](../../docs/experiments/v10-forecast-only/README.md) · [Joint forecast results](../../docs/experiments/opponent-hand-forecast/live/README.md)
 
@@ -41,7 +41,7 @@ Practice server fills the open seats with Catan Agent players, shown as
 you want fewer opponents.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
-terminal. With the default, `--v10` or `--v10-ladder`, the three seats report `model=v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder`. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
+terminal. The default and `--v10` report an identity ending in `+opponent-specific-premium-ladder`. The plain `--v10-ladder` reports `+multi-offer-premium-ladder`. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
 
 Human-trained opponents learn opening settlements and roads from championship
 games. Their post-roll spending decisions use tournament purchases and recorded

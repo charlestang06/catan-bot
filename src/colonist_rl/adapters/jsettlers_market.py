@@ -77,6 +77,7 @@ class DesktopMarketPolicy:
         return quote.for_seat(quote.audience[0])
 
     def _observe(self, receipts):
+        observer = getattr(self.market, "observe_quote_receipt", None)
         for row in receipts:
             if (
                 not isinstance(row, (list, tuple))
@@ -90,9 +91,11 @@ class DesktopMarketPolicy:
                 continue
             seat = sent.invited[native]
             if accepted:
-                self.ledger.settle(sent.token, sent.quote.for_seat(seat))
+                recorded = self.ledger.settle(sent.token, sent.quote.for_seat(seat))
             else:
-                self.ledger.decline(sent.token, seat, sent.quote.give, sent.quote.receive)
+                recorded = self.ledger.decline(sent.token, seat, sent.quote.give, sent.quote.receive)
+            if recorded and observer is not None:
+                observer(sent.quote, seat, settled=bool(accepted))
 
     def choose(self, request):
         if len(request) not in (23, 24, 25):
@@ -101,10 +104,13 @@ class DesktopMarketPolicy:
         if request[0] is not None:
             self.ledger = TurnLedger()
             self.sent.clear()
+            reset = getattr(self.market, "reset_quote_memory", None)
+            if reset is not None:
+                reset()
         # Explicit refusals are stamped with the *submitted* hand even when
         # Java delivers them on a request with a different hand or menu.
-        self.sent = {key: sent for key, sent in self.sent.items() if key[0] == turn}
         self._observe(request[22])
+        self.sent = {key: sent for key, sent in self.sent.items() if key[0] == turn}
         self._selection = None
         answer = self.session.choose(
             request[:22] if len(request) == 23 else [*request[:22], None, *request[23:]]

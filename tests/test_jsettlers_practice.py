@@ -173,11 +173,11 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
 @pytest.mark.parametrize(
     ("args", "expected", "model"),
     [
-        ([], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
+        ([], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+opponent-specific-premium-ladder"),
         (["--v10-ladder"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
         (["--v10-pilot"], "DesktopMarketPolicy", V10_PRACTICE_BASE),
         (["--v9-hand-forecast"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast"),
-        (["--v10"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
+        (["--v10"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+opponent-specific-premium-ladder"),
         (["--v10-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+forecast-hands"),
         (["--v10-joint-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+hand-forecast"),
         (["--v10-stock-hands"], "DesktopMarketPolicy", V10_PRACTICE_BASE),
