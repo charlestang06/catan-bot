@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TAG = "v9-reference-2026-12-04"
-CANDIDATE = "51e690b954b9cc6f4c2a6763999ad4252caad70f"
+CANDIDATE = "74e17516983067c91104d77507a91b71b777578a"
 FIELDS = ("strong", "mixed", "human-style")
 
 
