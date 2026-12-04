@@ -25,6 +25,8 @@ public final class PracticePlannerTest {
     private static final class Loopback extends SOCRobotClient {
         int roads;
         int rolls;
+        int bankTrades;
+        int ends;
 
         Loopback() {
             super(LOCAL, "focal", "");
@@ -49,6 +51,26 @@ public final class PracticePlannerTest {
         @Override
         public void rollDice(SOCGame game) {
             rolls++;
+        }
+
+        @Override
+        public void bankTrade(SOCGame game, SOCResourceSet give, SOCResourceSet get) {
+            if (!game.canMakeBankTrade(give, get))
+                throw new AssertionError("illegal fallback bank trade");
+            game.makeBankTrade(give, get);
+            bankTrades++;
+        }
+
+        @Override
+        public void buildRequest(SOCGame game, int piece) {
+            if (piece != SOCPlayingPiece.ROAD || !game.couldBuildRoad(0))
+                throw new AssertionError("expected the funded fallback road");
+            game.buyRoad(0);
+        }
+
+        @Override
+        public void endTurn(SOCGame game) {
+            ends++;
         }
     }
 
@@ -181,10 +203,60 @@ public final class PracticePlannerTest {
             throw new AssertionError("expected the proposer to win with the funded city");
     }
 
+    private static void failedWorkerTrades() {
+        SOCGame game = newGame("failed worker trades", 1);
+        game.setCurrentDice(6);
+        SOCPlayer focal = game.getPlayer(0);
+        game.putPiece(new SOCSettlement(focal, 0x67, null));
+        focal.getResources().add(4, SOCResourceConstants.ORE);
+        focal.getResources().add(1, SOCResourceConstants.WOOD);
+        SOCResourceSet give = new SOCResourceSet();
+        SOCResourceSet get = new SOCResourceSet();
+        give.add(1, SOCResourceConstants.CLAY);
+        get.add(1, SOCResourceConstants.ORE);
+        game.getPlayer(1).getResources().add(give);
+        SOCTradeOffer offer = new SOCTradeOffer(game.getName(), 1,
+                new boolean[] {true, false, false, false}, give, get);
+        game.getPlayer(1).setCurrentOffer(offer);
+        Loopback client = new Loopback();
+        SOCRobotBrain brain = newBrain(game, client);
+        brain.negotiator = new SOCRobotNegotiator(brain) {
+            @Override
+            public int considerOffer2(SOCTradeOffer deal, int seat) {
+                throw new AssertionError("unverified incoming player trade reached the native negotiator");
+            }
+            @Override
+            public SOCTradeOffer makeOffer(SOCBuildPlan plan) {
+                throw new AssertionError("unverified outgoing player trade reached the native negotiator");
+            }
+        };
+        if (!game.canMakeTrade(1, 0) || brain.considerOffer(offer) != SOCRobotNegotiator.REJECT_OFFER)
+            throw new AssertionError("expected the failed worker to decline a legal offer");
+
+        game.getPlayer(1).setCurrentOffer(null);
+        game.setCurrentPlayerNumber(0);
+        brain.ourTurn = true;
+        brain.waitingForOurTurn = false;
+        brain.setDoneTrading(false);
+        brain.buildingPlan.push(new SOCPossibleRoad(focal, 0x67, Collections.emptyList()));
+        brain.planAndDoActionForPLAY1();
+        if (!brain.doneTrading || brain.waitingForTradeResponse || client.bankTrades != 1)
+            throw new AssertionError("expected fallback to bank for brick without waiting on another player");
+        brain.clearTradingFlags(false, false, false);
+        brain.planAndDoActionForPLAY1();
+        brain.handleGAMESTATE(game.getGameState());
+        brain.placeIfExpectPlacing();
+        brain.handleGAMESTATE(SOCGame.PLAY1);
+        brain.planAndDoActionForPLAY1();
+        if (client.roads != 1 || client.ends != 1)
+            throw new AssertionError("expected fallback to place its road and end the turn");
+    }
+
     public static void main(String[] args) {
         switch (args[0]) {
         case "pre-roll-roads": preRollWin(); break;
         case "winning-city-trade": cityTrade(); break;
+        case "failed-worker-trades": failedWorkerTrades(); break;
         default: throw new IllegalArgumentException(args[0]);
         }
     }

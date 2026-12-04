@@ -35,13 +35,14 @@ def practice_client(tmp_path_factory):
 
 
 @pytest.mark.gameplay
-@pytest.mark.parametrize("case", ["pre-roll-roads", "winning-city-trade"])
-def test_practice_decision(practice_client, case):
+@pytest.mark.parametrize("case", ["pre-roll-roads", "winning-city-trade", "failed-worker-trades"])
+def test_practice_decision(practice_client, case, tmp_path):
     root, classpath = practice_client
+    worker = tmp_path / "missing-python" if case == "failed-worker-trades" else sys.executable
     result = subprocess.run(
         [
             "java",
-            f"-Dcatan.python={sys.executable}",
+            f"-Dcatan.python={worker}",
             "-Dcatan.trace=true",
             "-cp",
             classpath,
@@ -56,7 +57,7 @@ def test_practice_decision(practice_client, case):
         timeout=180,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "fell back to JSettlers" not in result.stderr
+    assert ("fell back to JSettlers" in result.stderr) == (case == "failed-worker-trades")
     if case == "winning-city-trade":
         replies = [
             s.split()[3] for s in result.stderr.splitlines() if s.startswith("Catan Agent focal ")
