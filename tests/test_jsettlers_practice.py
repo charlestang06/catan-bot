@@ -112,8 +112,11 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
         (("--v9-dynamic-control",), "public-planner-v9", "v1"),
         (("--dynamic-v1",), "public-planner-v9", "v1"),
         (("--negotiated-pricing",), "public-planner-v9", "v2"),
+        (("--v9-discard-value",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
+        (("--v9-discard-search",), "v9-neural-economic-value+robber-forecast+discard-search", "v1"),
     ],
-    ids=["default", "explicit", "v9", "original", "direct-price", "negotiated"],
+    ids=["default", "explicit", "v9", "original", "direct-price", "negotiated",
+         "discard-value", "discard-search"],
 )
 def test_dynamic_practice_trades_with_two_sellers_then_builds(
     practice_client, tmp_path, args, model, pricing
@@ -154,6 +157,7 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
     assert f"policy=DesktopMarketPolicy model={model}+purchase-market-{pricing}" in result.stderr
     assert result.stderr.count("OFFER_TRADE") == 2
     assert "BUILD_CITY" in result.stderr
+    assert result.stderr.count("DISCARD_RESOURCE") == 4
 
 
 @pytest.mark.gameplay

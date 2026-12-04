@@ -37,6 +37,7 @@ public final class PracticePlannerTest {
         int rolls;
         int cardsBought;
         int citiesRequested;
+        SOCResourceSet discarded;
         int bankTrades;
         int ends;
         SOCTradeOffer sent;
@@ -76,6 +77,13 @@ public final class PracticePlannerTest {
         @Override
         public void rollDice(SOCGame game) {
             rolls++;
+        }
+
+        @Override
+        public void discard(SOCGame game, SOCResourceSet cards) {
+            if (!game.canDiscard(0, cards))
+                throw new AssertionError("illegal discard");
+            discarded = cards;
         }
 
         @Override
@@ -457,6 +465,16 @@ public final class PracticePlannerTest {
         brain.planAndDoActionForPLAY1();
         if (client.citiesRequested != 1)
             throw new AssertionError("expected the worker to request the funded city");
+
+        // Another seat rolls seven. The worker chooses per card and Java submits the bundle.
+        game.setCurrentPlayerNumber(3);
+        game.setCurrentDice(7);
+        game.setGameState(SOCGame.WAITING_FOR_DISCARDS);
+        game.getPlayer(0).setNeedToDiscard(true);
+        focal.add(4, SOCResourceConstants.WOOD);
+        brain.discard(focal.getTotal() / 2);
+        if (client.discarded == null || client.discarded.getTotal() != 4)
+            throw new AssertionError("expected a legal four-card discard from nine");
     }
 
     public static void main(String[] args) throws Exception {

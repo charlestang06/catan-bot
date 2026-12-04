@@ -19,6 +19,8 @@ The launcher loads V9 and its model weights from the Python package. Launching w
 
 With the classic V9 planner, `--dynamic-v1` (also `--v9-dynamic-control`) selects direct pricing and `--negotiated-pricing` selects negotiated pricing. Both use the same robber, spending and incoming-trade decisions. The negotiated player can offer one card for a resource and raise to two after a refusal. On 512 matched boards with the frozen classic planner, negotiated pricing won 198 games to direct pricing’s 186, a gain of 2.34 percentage points (paired 95% interval −0.59 to +5.27). [Opening price comparison](../../docs/experiments/negotiated-pricing/README.md) · [Original dynamic trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
 
+Use `--v9-discard-value` to play against V9 with experimental discard selection. It scores the complete hands it could keep. With `--v9-discard-search`, it also evaluates what each finalist could buy when V9 can next build. Both use the default V9 trading policy.
+
 To play against the planner from the matched V8 comparison, launch `./integrations/jsettlers/play.sh --v9-directed`. This V9 can make one offer to one player per turn. Its spending planner evaluates purchases and savings, and its trader considers what each side could buy after a deal.
 
 Three variants use the same directed trading rules. Choose `--v9-robber` for the robber placement and victim planner, `--v9-neural-value` for neural spending and trade valuation, or `--v9-robber-neural-value` for the default's combined planner with directed offers. The window title and public replay identify which mode played.
