@@ -6,7 +6,7 @@ Launch three V10 release-candidate opponents with the sequential price ladder an
 ./integrations/jsettlers/play.sh
 ```
 
-Use `--v10` to select the default explicitly or `--v10-pilot` to replay the first V10 experiment. The candidate uses the same price ladder as the simulator. [Price ladder checks](../../docs/experiments/v10-strength/ladder/README.md)
+Use `--v10` to select the default explicitly or `--v10-pilot` to replay the first V10 experiment. The four-bot native price ladder game finished in 46 turns with 36 settled trades. All four seats reported the ladder model and the winner reached 10 points. [Native ladder game receipt](../../docs/experiments/v10-strength/ladder/native/receipt.json)
 
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 

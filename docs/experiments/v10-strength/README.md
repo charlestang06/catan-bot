@@ -15,7 +15,7 @@ The initial opening-and-spending screen stopped when the quote contract rejected
 
 ## Sequential price ladder candidate
 
-The alternative release candidate uses V9’s move policy with the sequential price ladder. Its offline audit compares every proposed price and ordered audience on 370 archived opportunities. The existing native and matched-game implementation receipts in this directory belong to the adaptive-market candidate at `51e690b`. [Price ladder implementation audit](ladder/README.md) · [Adaptive-market native receipt](native/receipt.json)
+The alternative release candidate uses V9’s move policy with the sequential price ladder. Its offline audit compares every proposed price and ordered audience on 370 archived opportunities. Its 48 full-game records matched the original research outcomes on six development boards, and four ladder workers completed an official native game in 46 turns. The existing native and matched-game implementation receipts in this directory belong to the adaptive-market candidate at `51e690b`. [Price ladder implementation audit](ladder/README.md) · [Ladder native receipt](ladder/native/receipt.json) · [Adaptive-market native receipt](native/receipt.json)
 
 ## Reproduce a panel
 

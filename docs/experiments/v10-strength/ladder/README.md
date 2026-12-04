@@ -13,6 +13,14 @@ The production prefixes cover every post-roll PLAY_TURN quote decision through t
 
 Timing covers individual quote calls in one Python 3.13.2 process on arm64 macOS. The two policies alternate which one prices each menu first. Elapsed time includes contention from concurrent jobs. The qualification protocol measures the median of per-game p95s on complete games. Seller responses here come from the archived V9 histories. Independent full games are needed to measure how people or bots would respond to the alternative prices and whether changing the offers improves the win rate. [Qualification protocol](../PROTOCOL.md)
 
+## Release preflight
+
+The shared production runner replayed all four focal seats on the first two fifth-screen boards in each of the three benchmark fields. Every non-latency outcome field matched the archived research source, including winners, scores, steps, market decisions and activity counters. All 24 ladder and 24 pinned-V9 games resolved. Ladder won 13/24 and V9 won 9/24 on these reused development assignments. This replay verifies behavior on the original boards. It contributes no new boards to the strength comparison. Median per-game p95 decision and quote time was 65.48 and 32.68 ms for ladder, compared with 64.57 and 23.41 ms for V9. [Per-field results](../artifacts/ladder-implementation-check/REPORT.md) · [Exact comparison digests](implementation-check.json) · [Checksummed manifests and game records](../artifacts/ladder-implementation-check/receipts.tar.gz)
+
+The official JSettlers2 2.6.10 server completed a four-robot game in 46 turns. Each seat reported the expected ladder identity and no worker fell back. Seat 3 reached 10 points, with final seat-order scores of 5, 5, 3 and 10. Of 109 offers, 53 addressed multiple sellers and 36 trades settled. The peak was three offers in one turn. [Native receipt](native/receipt.json) · [Public referee journal](native/public-replay.jsonl.gz) · [Server and worker log](native/server.log.gz)
+
+The earlier adaptive-market candidate at `51e690b` has separate matched-game and native receipts. Its published wheel SHA-256 is `6fe07c0e123721aa0c648d04b69d89ee38e33a6b819a6b3b5b2ecf04ac9508e4`, and its model identity ends in `v10-adaptive-market`. The ladder preflight uses the source checkout at `74e1751` and its model identity ends in `multi-offer-premium-ladder`. [Earlier matched-game checks](../implementation-check.json) · [Earlier native receipt](../native/receipt.json) · [Earlier wheel receipt](../release-wheel.json)
+
 ## Reproduce the audit
 
 Start in the release checkout. The script reads frozen public views and archived histories. The reference command needs the `90c31ce` research commit present in Git.
@@ -32,3 +40,21 @@ PYTHONPATH=src .venv/bin/python "$audit/check.py" --compare "$work/research.json
 | STAC development decisions | `25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1` |
 | Research ladder module at `90c31ce` | `0c36495de1a73ae7bd69ed38f7ccaa554ae60954b14bc5f302068d09bd347cd6` |
 | Release ladder module | `31db042e60f6ac94bb6594dd125ad83210b0de2435a0c847144cb95e8959e95e` |
+
+
+## Reproduce the full-game comparison
+
+From the release checkout, extract the previously archived fifth-screen panel and the ladder smoke into separate directories. Their original checksummed cache blocks may share the same local cache directory.
+
+```sh
+study=docs/experiments/v10-strength
+work=$(mktemp -d)
+mkdir -p "$work/original" "$work/release"
+git show "2627e19ed452b372da34d492883bbcee5c13dcd5:$study/artifacts/screen5/receipts.tar.gz" | tar -xz -C "$work/original"
+tar -xzf "$study/artifacts/ladder-implementation-check/receipts.tar.gz" -C "$work/release"
+cp "$work"/release/cache/*.json "$work/original/cache/"
+PYTHONPATH=src .venv/bin/python "$study/verify_implementation.py" "$work/original/records" "$work/release/records" "$work/original/cache" --arm ladder > "$work/check.json"
+cmp "$study/ladder/implementation-check.json" "$work/check.json"
+```
+
+The three frozen smoke specifications use a 4,000-step cap and a single worker per field. Each field can be rerun with `python -m colonist_rl.v9_research` and the hash seed and thread settings given above. [Strong field](../inputs/ladder-implementation-check/strong.json) · [Mixed field](../inputs/ladder-implementation-check/mixed.json) · [Human-style field](../inputs/ladder-implementation-check/human-style.json)
