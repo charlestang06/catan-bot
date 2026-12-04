@@ -16,11 +16,13 @@ For an offline match against three dynamic V9 opponents, run `./integrations/jse
 
 ## Current planner
 
-The default **V9** forecasts robber placement and victim choices, uses a neural model to value purchases and incoming trades, and chooses its outgoing offers with direct pricing. It can invite several opponents, then trade again after a deal or build in the same turn. Run `uv run colonist-rl simulate --games 1` for a simulator game or `./integrations/jsettlers/play.sh` for desktop Practice. [Planner and trading comparisons](docs/experiments/v9-planner-release/README.md)
+The default **V9** uses a neural economic model to choose which hand to keep when discarding and to value purchases and incoming trades. It forecasts robber placement and victim choices and uses direct pricing for outgoing offers. It can invite several opponents, then trade again after a deal or build in the same turn. Run `uv run colonist-rl simulate --games 1` for a simulator game or `./integrations/jsettlers/play.sh` for desktop Practice. [Planner and trading comparisons](docs/experiments/v9-planner-release/README.md)
+
+Select `v9-discard-value` to name the default explicitly. On a seven, it scores every hand it could legally keep and discards toward the best one. Select `v9-discard-search` to also evaluate purchases for up to eight finalists, or `v9-discard-heuristic` for the preceding default’s one-card-at-a-time choices. [Discard comparison](docs/experiments/v9-discards/README.md)
 
 Two simulator presets isolate the price decision. `v9-direct-price` and `v9-negotiated` use the same classic V9 planner for opening, robber moves, spending and incoming trades. The first selects the best immediate offer. The second can try a cheaper price and raise after a refusal. `v9-dynamic-control` also selects classic V9 with direct pricing. [Price comparison](docs/experiments/negotiated-pricing/README.md)
 
-For one offer to one player per turn, select `v9-directed` (the V8 study control), `v9-robber`, `v9-neural-value`, or `v9-robber-neural-value`. The last option uses the same robber and economic decisions as the default with that single-offer budget. Each can occupy the focal seat or an opponent seat. [Match commands and results](docs/experiments/v9-planner-release/README.md)
+For one offer to one player per turn, select `v9-directed` (the V8 study control), `v9-robber`, `v9-neural-value`, or `v9-robber-neural-value`. The last option combines the robber forecast and neural purchase valuation with directed trading and heuristic discards. Each can occupy the focal seat or an opponent seat. [Match commands and results](docs/experiments/v9-planner-release/README.md)
 
 The V8 planner experiments remain available with `--candidate planner`. In fourth seat, reversing the two setup placements raised road-funded starts from 21 to 127 in 256 matched games. Both versions won 74. Use `--no-fourth-seat-road-grant` with that candidate for the previous ordering.
 
@@ -28,7 +30,7 @@ Optional experiments include `--rival-purchases` for predicting the next rival p
 
 ## V9 architecture
 
-V9 observes the public board, its own cards and its legal moves. A graph neural network ranks opening settlements. The default player's robber forecast compares tiles and victims over 36 sampled futures. A neural economic model values purchases and incoming offers, and a limited simulation compares spending decisions. A separate trade planner uses public information to estimate what opponents can supply and compares buying from them with holding cards or using a port. A proven winning sequence takes priority. [Default playing policy](src/colonist_rl/planner/v9_robber_neural_value.py) · [Trade planner](src/colonist_rl/dynamic_trade_policy.py)
+V9 observes the public board, its own cards and its legal moves. A graph neural network ranks opening settlements. The default player's robber forecast compares tiles and victims over 36 sampled futures. A neural economic model values purchases and incoming offers, and a limited simulation compares spending decisions. A separate trade planner uses public information to estimate what opponents can supply and compares buying from them with holding cards or using a port. A proven winning sequence takes priority. [Default playing policy](src/colonist_rl/planner/v9_discard_policy.py) · [Trade planner](src/colonist_rl/dynamic_trade_policy.py)
 
 ```mermaid
 flowchart TD
@@ -39,6 +41,8 @@ flowchart TD
     OPEN --> ACTION["Execute one legal action"]
     ROUTE -->|Move robber| ROBBER["Compare legal tiles and victims<br/>across 36 sampled futures"]
     ROBBER --> ACTION
+    ROUTE -->|Discard| DISCARD["Score feasible retained hands<br/>Discard toward the selected hand"]
+    DISCARD --> ACTION
 
     ROUTE -->|Incoming trade| TRADE["Neural economic comparison<br/>Our benefit versus proposer benefit<br/>Veto trades that enable a proven win"]
     TRADE --> ACTION
@@ -61,6 +65,7 @@ flowchart TD
     OW["Trained opening weights"] -.-> OPEN
     EW["Economic weights learned<br/>from eventual game winners"] -.-> VALUE
     EW -.-> TRADE
+    EW -.-> DISCARD
 ```
 
 For spending decisions that reach simulation, the path is **observe → propose → value alternatives → simulate → compare → act**. Alternatives face the same sampled future dice and development cards so their outcomes can be compared. The player changes its proposed action only when the estimated advantage exceeds a margin. After executing one action, it observes the updated game and evaluates again.

@@ -95,7 +95,8 @@ def evaluate_blocks(
     ``planner_trades=False`` to disable only its outgoing offers.
     The directed V9 presets share the V9 deck, dice and steal streams. Use
     ``v9-directed`` as the comparison player for the robber and neural-value policies.
-    ``v9-dynamic-control`` plays the previous dynamic-market release on those same streams.
+    ``v9-discard-heuristic`` plays the preceding V9 default on those same streams.
+    ``v9-dynamic-control`` plays classic V9 with the dynamic market.
     ``planner_trade_timing`` controls when the focal planner may reconsider an offer.
     ``planner_pricing`` can select learned road and development pricing or protected pricing.
     When omitted, the playing preset selects its own prices.

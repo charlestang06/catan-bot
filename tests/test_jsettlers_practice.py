@@ -106,17 +106,18 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
 @pytest.mark.parametrize(
     ("args", "model", "pricing"),
     [
-        ((), "v9-neural-economic-value+robber-forecast", "v1"),
-        (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast", "v1"),
-        (("--v9",), "v9-neural-economic-value+robber-forecast", "v1"),
+        ((), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
+        (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
+        (("--v9",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9-dynamic-control",), "public-planner-v9", "v1"),
         (("--dynamic-v1",), "public-planner-v9", "v1"),
         (("--negotiated-pricing",), "public-planner-v9", "v2"),
+        (("--v9-discard-heuristic",), "v9-neural-economic-value+robber-forecast", "v1"),
         (("--v9-discard-value",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9-discard-search",), "v9-neural-economic-value+robber-forecast+discard-search", "v1"),
     ],
     ids=["default", "explicit", "v9", "original", "direct-price", "negotiated",
-         "discard-value", "discard-search"],
+         "discard-heuristic", "discard-value", "discard-search"],
 )
 def test_dynamic_practice_trades_with_two_sellers_then_builds(
     practice_client, tmp_path, args, model, pricing

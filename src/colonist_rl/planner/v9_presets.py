@@ -10,12 +10,13 @@ _POLICIES = {
     "v9-discard-value": ("v9_discard_policy", "DiscardValuePolicy"),
     "v9-discard-search": ("v9_discard_policy", "DiscardSearchPolicy"),
 }
-V9_DEFAULT_BASE = "v9-robber-neural-value"
+V9_DEFAULT_BASE = "v9-discard-value"
 DYNAMIC_V9_BASES = {
     "v9": V9_DEFAULT_BASE,
     "v9-dynamic-control": "v9-directed",
     "v9-direct-price": "v9-directed",
     "v9-negotiated": "v9-directed",
+    "v9-discard-heuristic": "v9-robber-neural-value",
     "v9-discard-value": "v9-discard-value",
     "v9-discard-search": "v9-discard-search",
 }

@@ -13,10 +13,8 @@ from .planner.human_opponent import HumanTournamentPolicy
 from .planner.policy import V9PlannerBase
 from .planner.v9 import V9Policy
 from .planner.v9_presets import DYNAMIC_V9_BASES, v9_market_type, v9_policy_type
-from .planner.v9_robber_neural_value import MODEL_IDENTITY
 from .race_action_effects import _key
 
-V9_IDENTITY = f"{MODEL_IDENTITY}+{DynamicTradePolicy.trade_identity}"
 OPPONENT_FIELDS = {
     "dynamic": ("dynamic",) * 3,
     "v9": ("stock",) * 3,
@@ -35,6 +33,9 @@ def dynamic_v9_player(name="v9") -> DynamicTradePolicy:
 def dynamic_v9_identity(name):
     player = dynamic_v9_player(name)
     return f"{player.stock.identity}+{player.trade_identity}"
+
+
+V9_IDENTITY = dynamic_v9_identity("v9")
 
 
 class Negotiation:

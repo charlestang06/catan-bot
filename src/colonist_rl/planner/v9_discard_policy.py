@@ -1,4 +1,4 @@
-"""Production V9 playing policies with experimental retained-hand discard selection."""
+"""Production V9 playing policies with retained-hand discard selection."""
 
 from .v9_discard import DiscardPlanner
 from .v9_robber_neural_value import RobberNeuralValuePolicy

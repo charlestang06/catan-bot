@@ -7,8 +7,10 @@ from colonist_rl.dynamic_play import dynamic_v9_identity, dynamic_v9_player
 from colonist_rl.simulator import FourPlayerGame
 
 
-@pytest.mark.parametrize(("mode", "search"), [("value", False), ("search", True)])
-def test_dynamic_player_routes_only_actual_discards_to_the_selected_mode(monkeypatch, mode, search):
+@pytest.mark.parametrize(("name", "mode"), [
+    ("v9", "value"), ("v9-discard-value", "value"), ("v9-discard-search", "search"),
+])
+def test_dynamic_player_routes_only_actual_discards_to_the_selected_mode(monkeypatch, name, mode):
     from colonist_rl.planner import v9_discard_policy
 
     calls = []
@@ -22,7 +24,6 @@ def test_dynamic_player_routes_only_actual_discards_to_the_selected_mode(monkeyp
             return view.legal_actions[-1]
 
     monkeypatch.setattr(v9_discard_policy, "DiscardPlanner", Probe)
-    name = f"v9-discard-{mode}"
     player = dynamic_v9_player(name)
     assert dynamic_v9_identity(name) == (
         f"v9-neural-economic-value+robber-forecast+discard-{mode}+purchase-market-v1"
@@ -38,4 +39,4 @@ def test_dynamic_player_routes_only_actual_discards_to_the_selected_mode(monkeyp
                        Action("DISCARD_RESOURCE", resource="BRICK")),
     )
     assert player.act(view) is view.legal_actions[-1]
-    assert calls == [(search, view)]
+    assert calls == [(mode == "search", view)]
