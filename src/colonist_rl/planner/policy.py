@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, replace
+from functools import partial
 
 from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import Action, Observation, TradeOffer
@@ -27,10 +28,19 @@ _LEARNED_PRICING = "protected-pricing+conditional-logit-road-dev-v1"
 
 class _PlannerEconomy:
     def __init__(
-        self, config: TurnPlannerConfig | None, *, draft_opening: bool, hidden_vp_timing: bool
+        self,
+        config: TurnPlannerConfig | None,
+        *,
+        draft_opening: bool,
+        hidden_vp_timing: bool,
+        return_survival: bool = False,
     ):
         self.raw = PublicTurnPlannerPolicy() if config is None else PublicTurnPlannerPolicy(config)
-        self._placement = draft_placement if draft_opening else recipe_placement
+        self._placement = (
+            partial(draft_placement, return_survival=return_survival)
+            if draft_opening
+            else recipe_placement
+        )
         self._hidden_vp_timing = hidden_vp_timing
 
     def _ordinary(self, view: Observation) -> Action:
@@ -74,7 +84,8 @@ class PlannerPolicy:
         fourth_seat_road_grant: bool | None = None,
         waiting_cost: bool = False,
         opening_urgency: bool = False,
-        hidden_vp_timing: bool | None = None,
+        hidden_vp_timing: bool | None = False,
+        return_survival: bool = False,
     ):
         self._unblock_before_roll = unblock_before_roll
         self._selective_robber = selective_robber
@@ -157,7 +168,10 @@ class PlannerPolicy:
             self.identity += "+fourth-seat-road-grant"
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = self._economy_type(
-            config, draft_opening=draft_opening, hidden_vp_timing=hidden_vp_timing
+            config,
+            draft_opening=draft_opening,
+            hidden_vp_timing=hidden_vp_timing,
+            return_survival=return_survival,
         )
         if funding:
             self._economy = FundingPolicy(self._economy)
@@ -343,3 +357,14 @@ class PlannerPolicy:
                 self.opening_urgency_decision = decision
                 return decision.offer
         return offer
+
+
+class V9PlannerBase(PlannerPolicy):
+    """Planner settings shared by V9 and the directed opponents in its trading study."""
+
+    def __init__(self, *args, return_survival=True, hidden_vp_timing=None, **kwargs):
+        # The V9 release forecast the return pick and enabled holding-time inference
+        # on its full planner preset. Earlier planners keep their recorded choices.
+        super().__init__(
+            *args, return_survival=return_survival, hidden_vp_timing=hidden_vp_timing, **kwargs
+        )

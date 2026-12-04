@@ -7,7 +7,7 @@ import numpy as np
 
 from ..contracts import RESOURCES
 from .opening_position_value import setup_stage
-from .policy import PlannerPolicy
+from .policy import V9PlannerBase
 
 
 @lru_cache(maxsize=48)
@@ -167,7 +167,7 @@ def draft_choice(view, incumbent, portfolio=_portfolio):
     return view.legal_actions[int(robust.argmax())]
 
 
-class DraftPolicy(PlannerPolicy):
+class DraftPolicy(V9PlannerBase):
     def __init__(self):
         super().__init__()
         self.identity += "+joint-draft"

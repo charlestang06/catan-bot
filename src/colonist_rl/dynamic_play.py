@@ -10,7 +10,7 @@ from .dynamic_market import Market, QuoteRequest
 from .dynamic_trade_policy import DynamicTradePolicy
 from .e2e_game import EndToEndGame
 from .planner.human_opponent import HumanTournamentPolicy
-from .planner.policy import PlannerPolicy
+from .planner.policy import V9PlannerBase
 from .planner.v9 import V9Policy
 from .race_action_effects import _key
 
@@ -89,9 +89,9 @@ def _player(role):
     if role == "stock":
         return V9Policy()
     if role == "tournament":
-        return HumanTournamentPolicy()
+        return HumanTournamentPolicy(return_survival=True)
     if role in ("strict", "permissive"):
-        return PlannerPolicy(exact_trades=role == "strict")
+        return V9PlannerBase(exact_trades=role == "strict")
     raise ValueError(f"unknown market opponent {role!r}")
 
 

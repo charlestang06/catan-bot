@@ -33,6 +33,32 @@ def reply(quote, accept):
     return Action("ACCEPT_TRADE" if accept else "REJECT_TRADE", offer_id=quote.quote_id)
 
 
+def test_v9_and_market_controls_keep_the_recorded_opening_and_card_timing(monkeypatch):
+    from colonist_rl.dynamic_play import _player, dynamic_v9_player
+    from colonist_rl.planner import PlannerPolicy, policy
+
+    view = corrected_game().reset(917673003)
+    holding_time = []
+    choose_monopoly = policy.choose_monopoly
+
+    def observe_card_timing(*args, **kwargs):
+        holding_time.append(kwargs["holding_time"])
+        return choose_monopoly(*args, **kwargs)
+
+    monkeypatch.setattr(policy, "choose_monopoly", observe_card_timing)
+    for player, target, timed in (
+        (PlannerPolicy(), 12, False),
+        (PlannerPolicy(funding=False), 12, False),
+        (dynamic_v9_player(), 13, True),
+        (_player("stock"), 13, True),
+        (_player("strict"), 13, True),
+        (_player("permissive"), 13, True),
+    ):
+        holding_time.clear()
+        assert player.act(view) == Action("BUILD_SETTLEMENT", target=target)
+        assert holding_time and all(enabled is timed for enabled in holding_time)
+
+
 @pytest.mark.parametrize(
     ("profile", "recipients", "seller"),
     [("first_accept", [3], 3), ("proposer_selects", [3, 2], 2)],

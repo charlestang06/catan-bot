@@ -25,7 +25,7 @@ from .exact_trade import spend_options
 from .goal_trade import _UNIT_CARDS
 from .immediate_turn_win import immediate_win_action
 from .opening_portfolios import _port_ratios
-from .policy import PlannerPolicy
+from .policy import V9PlannerBase
 from .priced_trade import _prices
 from .road_building_finish import find_road_building_finish
 from .turn_win_search import search_turn_win
@@ -337,5 +337,5 @@ class TradeMixin:
         return selected
 
 
-class TradePolicy(TradeMixin, PlannerPolicy):
+class TradePolicy(TradeMixin, V9PlannerBase):
     """Frozen v8 planner with experimental bargaining."""

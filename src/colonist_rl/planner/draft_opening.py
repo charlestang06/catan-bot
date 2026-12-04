@@ -6,7 +6,7 @@ from math import exp
 
 from ..board import BoardSpec, RulesConfig
 from ..consequences import PUBLIC_BUILD_COSTS
-from ..contracts import RESOURCES, Action, Observation
+from ..contracts import RESOURCES, Action, Building, Observation
 from ..settlement_sites import settlement_exclusion
 from .opening_position_value import OpeningCandidate, opening_slate, setup_stage
 
@@ -36,7 +36,9 @@ def _return_probability(seat, greedy_survivor, strength, strongest_threat, threa
     return 1 / (1 + exp(-logit))
 
 
-def _settlement(view: Observation, incumbent: Action, stage: int) -> Action:
+def _settlement(
+    view: Observation, incumbent: Action, stage: int, return_survival: bool
+) -> Action:
     board = view.board
     pips = _site_pips(board)
     totals = list(map(sum, zip(*pips, strict=True)))
@@ -52,10 +54,24 @@ def _settlement(view: Observation, incumbent: Action, stage: int) -> Action:
         exclusion[b].add(a)
     ports = {v for port in board.ports for v in port.vertices}
 
+    def pair_quality(first: int, second: int) -> int:
+        coverage = sum(a + b > 0 for a, b in zip(pips[first], pips[second]))
+        return sum(pips[second]) + 2 * coverage
+
     def score(option: OpeningCandidate) -> float:
         site = option.action.target
         complement = 0.0
-        if stage == 1:
+        if stage == 1 and not return_survival:
+            # The original snake-draft policy projects the opponents' greedy picks.
+            blocked = settlement_exclusion(board, (*view.buildings, Building(site, view.player_id)))
+            remaining = sites - blocked
+            for _ in range(2 * (3 - view.player_id)):
+                if not remaining:
+                    break
+                pick = max(remaining, key=rival_scores.__getitem__)
+                remaining -= settlement_exclusion(board, (Building(pick, view.player_id),))
+            complement = max((pair_quality(site, v) for v in remaining), default=0)
+        elif stage == 1:
             legal = sites - exclusion[site]
             remaining = legal.copy()
             seat = view.player_id
@@ -66,7 +82,7 @@ def _settlement(view: Observation, incumbent: Action, stage: int) -> Action:
                            key=rival_scores.__getitem__)
                 remaining -= exclusion[pick]
             for v in legal:
-                quality = sum(pips[v]) + 2 * sum(a + b > 0 for a, b in zip(pips[site], pips[v]))
+                quality = pair_quality(site, v)
                 if seat < 3:
                     threats = exclusion[v] & legal
                     quality *= _return_probability(
@@ -94,10 +110,12 @@ def _road(view: Observation) -> Action:
     return max(view.legal_actions, key=score)
 
 
-def draft_placement(view: Observation, incumbent: Action) -> Action:
+def draft_placement(
+    view: Observation, incumbent: Action, *, return_survival: bool = False
+) -> Action:
     stage = setup_stage(view)
     if stage is not None:
-        return _settlement(view, incumbent, stage)
+        return _settlement(view, incumbent, stage, return_survival)
     if view.context.kind == "BUILD_INITIAL_ROAD" and view.rules == _STANDARD:
         return _road(view)
     return incumbent

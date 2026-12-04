@@ -14,7 +14,7 @@ from ..contracts import RESOURCES, Action, Building, Observation, Road
 from ..settlement_sites import connected_settlement_sites
 from .destination_roads import _routes
 from .immediate_turn_win import immediate_win_action
-from .policy import PlannerPolicy
+from .policy import V9PlannerBase
 from .public_turn_planner import _context_supported
 from .road_plan_value import board_production, maritime_ratios
 from .v9_planning import _award_edges
@@ -418,7 +418,7 @@ def search_values(view: Observation):
     return {action: float(v) for action, v in zip(choices, score, strict=True)}
 
 
-class SearchPolicy(PlannerPolicy):
+class SearchPolicy(V9PlannerBase):
     """Rank legal economic decisions after v8's exact tactical win searches."""
 
     def __init__(self, *args, **kwargs):
