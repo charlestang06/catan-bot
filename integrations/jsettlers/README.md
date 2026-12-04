@@ -1,6 +1,12 @@
 # Catan Agent for JSettlers2
 
-Launch the desktop client from the repository root.
+Launch three opponents trained on tournament decisions from the repository root.
+
+```sh
+./integrations/jsettlers/play.sh --human-trained
+```
+
+For the standard V8 opponents, use the default command.
 
 ```sh
 ./integrations/jsettlers/play.sh
@@ -11,6 +17,17 @@ board, and click **Create Game**. Sit in a seat and click **Start Game**. The
 Practice server fills the open seats with Catan Agent players, shown as
 `extrabot 1`, `extrabot 2`, and `extrabot 3`. Lock empty seats before starting if
 you want fewer opponents.
+The lobby title shows the selected mode. On each robot's first decision its
+Python worker prints the native seat, policy class, and model identity in the
+terminal. Look for `model=human-tournament-v2` or `model=public-planner-v8`
+on three separate seats. The V8 identity also lists enabled planner extensions.
+
+Human-trained opponents learn opening settlements and roads from championship
+games. Their post-roll spending decisions use tournament purchases and recorded
+human legal moves. They prioritize connected settlements and upgrade a settlement
+to a city to free a piece when all five are on the board. V8 supplies tactical
+win searches, player-trade pricing, and
+the choice of midgame building locations. [Training and match results](../../docs/experiments/jsettlers-human-match/human_opponents/README.md)
 
 The launcher uses a JDK (11 or newer) and the project's Python environment. On
 the first run, it downloads and verifies the official JSettlers2 2.6.10 full JAR
@@ -18,8 +35,8 @@ and builds the adapter in `runs/jsettlers`. It runs `uv sync --locked` if
 `.venv/bin/python` is missing. Set `JSETTLERS_JAR` to use an existing official
 2.6.10 full JAR. [JSettlers2 release](https://github.com/jdmonin/JSettlers2/releases/tag/release-2.6.10)
 
-Practice runs offline inside the desktop app. Each seated agent runs a
-persistent Python `PlannerPolicy` using the view of a JSettlers robot client.
+Practice runs offline inside the desktop app. Each seated agent runs its own
+persistent Python policy using the view of a JSettlers robot client.
 The adapter supplies board geometry, the agent's own cards, public player state
 and known resource counts, and a menu of moves for the current phase. JSettlers
 applies the moves and resolves dice, builds, robber choices, development cards,
@@ -43,6 +60,11 @@ Use `CATAN_TRACE=true ./integrations/jsettlers/play.sh` to log the agent's actio
 types. Trade decisions include the turn, proposer's public points, and cards
 offered and requested in wood, brick, sheep, wheat, ore order. An acceptance
 records the bot's reply; the server determines whether the exchange completes.
+At the start of each bot turn, `Catan public VP estimate` lines show the native
+seat, its held card count, the chance a randomly chosen card is a VP, and the
+chance the hand contains at least one VP. These estimates use the public deck
+and the last two observable opportunities to play a held card. The trace uses
+only information available to every player.
 If a Python worker fails or stops responding, that seat logs the reason,
 declines further player trades, and continues building and trading with the
 bank using the built-in JSettlers strategy.

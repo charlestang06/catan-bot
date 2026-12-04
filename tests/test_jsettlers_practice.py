@@ -1,9 +1,11 @@
 """Exercise the installed desktop backend with the same worker used by Practice."""
 
+import json
 import os
 import shutil
 import subprocess
 import sys
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -35,6 +37,87 @@ def practice_client(tmp_path_factory):
 
 
 @pytest.mark.gameplay
+@pytest.mark.parametrize(
+    ("args", "expected"), [([], "PlannerPolicy"), (["--human-trained"], "HumanTournamentPolicy")]
+)
+def test_launcher_selects_the_policy_for_each_practice_opponent(
+    practice_client, tmp_path, args, expected
+):
+    root, classpath = practice_client
+    adapter = tmp_path / "integrations/jsettlers"
+    adapter.mkdir(parents=True)
+    for name in ("play.sh", "java"):
+        (adapter / name).symlink_to(root / "integrations/jsettlers" / name)
+    (tmp_path / "src").symlink_to(root / "src")
+
+    # Replace only the Swing entry point. Compile the real adapter and run three
+    # actual seats through the normal Java bridge and its selected Python worker.
+    java = tmp_path / "java"
+    real_java = shutil.which("java")
+    java.write_text(
+        f"#!{sys.executable}\n"
+        "import os, sys\n"
+        "args = sys.argv[1:]\n"
+        "assert args[-1] == 'soc.client.PlannerPractice'\n"
+        f"args[args.index('-cp') + 1] += {os.pathsep + classpath!r}\n"
+        "args[-1:] = ['soc.robot.PracticePlannerTest', 'three-openings']\n"
+        f"os.execv({real_java!r}, [{real_java!r}, *args])\n"
+    )
+    java.chmod(0o755)
+    python = sys.executable
+    if args:
+        # Observe the real model's prediction on the worker's funded JSettlers
+        # menu. A legal V8/fallback move by itself would not exercise the fit.
+        python = tmp_path / "observed-python"
+        python.write_text(
+            f"#!{sys.executable}\n"
+            "from colonist_rl.adapters import jsettlers\n"
+            "from colonist_rl.planner import human_opponent\n"
+            "import sys\n"
+            "predict = human_opponent.spending_kind\n"
+            "def observe(view):\n"
+            "    kind = predict(view)\n"
+            "    if kind and {a.kind for a in view.legal_actions} == {'END_TURN', 'BUY_DEVELOPMENT_CARD'}:\n"
+            "        assert kind in ('END_TURN', 'BUY_DEVELOPMENT_CARD')\n"
+            "        print('Practice fixture spending prediction', kind, file=sys.stderr)\n"
+            "    return kind\n"
+            "human_opponent.spending_kind = observe\n"
+            "jsettlers.main()\n"
+        )
+        python.chmod(0o755)
+    result = subprocess.run(
+        [str(adapter / "play.sh"), *args],
+        check=False,
+        env={
+            **os.environ,
+            "PATH": os.pathsep.join((str(tmp_path), os.environ["PATH"])),
+            "JSETTLERS_JAR": classpath.split(os.pathsep)[-1],
+            "CATAN_PYTHON": str(python),
+        },
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "fell back to JSettlers" not in result.stderr
+    selected = [s for s in result.stderr.splitlines() if s.startswith("Catan Practice seat=")]
+    model = "human-tournament-v2" if args else "public-planner-v8"
+    assert len(selected) == 3
+    assert all(
+        message.startswith(f"Catan Practice seat={seat} policy={expected} model={model}")
+        for seat, message in enumerate(selected)
+    )
+    if args:
+        assert "Practice fixture spending prediction" in result.stderr
+
+
+def test_launcher_rejects_unrecognized_options_before_startup():
+    launcher = Path(__file__).resolve().parents[1] / "integrations/jsettlers/play.sh"
+    result = subprocess.run([launcher, "--unknown"], check=False, capture_output=True, text=True)
+    assert result.returncode == 2 and "--human-trained" in result.stderr
+
+
+@pytest.mark.gameplay
 @pytest.mark.parametrize("case", ["pre-roll-roads", "winning-city-trade", "failed-worker-trades"])
 def test_practice_decision(practice_client, case, tmp_path):
     root, classpath = practice_client
@@ -63,3 +146,72 @@ def test_practice_decision(practice_client, case, tmp_path):
             s.split()[3] for s in result.stderr.splitlines() if s.startswith("Catan Agent focal ")
         ]
         assert replies == ["REJECT_TRADE", "ACCEPT_TRADE", "REJECT_TRADE", "REJECT_TRADE"]
+
+
+@pytest.mark.gameplay
+def test_practice_worker_receives_public_card_and_spending_history(practice_client, tmp_path):
+    root, classpath = practice_client
+    capture = tmp_path / "view.json"
+    worker = tmp_path / "observed-worker"
+    worker.write_text(
+        f"#!{sys.executable}\n"
+        "import json, os\n"
+        "from dataclasses import asdict\n"
+        "from colonist_rl.adapters import jsettlers\n"
+        "act = jsettlers.PlannerPolicy.act\n"
+        "def observe(self, view):\n"
+        "    with open(os.environ['PRACTICE_TEST_CAPTURE'], 'w') as out:\n"
+        "        json.dump([view.player_id, view.development, [asdict(e) for e in view.events]], out)\n"
+        "    return act(self, view)\n"
+        "jsettlers.PlannerPolicy.act = observe\n"
+        "jsettlers.main()\n"
+    )
+    worker.chmod(0o755)
+    run = subprocess.run(
+        [
+            "java",
+            f"-Dcatan.python={worker}",
+            "-cp",
+            classpath,
+            "soc.robot.PracticePlannerTest",
+            "development-history",
+        ],
+        cwd=root,
+        env={
+            **os.environ,
+            "PYTHONPATH": str(root / "src"),
+            "PRACTICE_TEST_CAPTURE": str(capture),
+            "CATAN_TRACE": "true",
+        },
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    assert "Catan public VP estimate turn=" in run.stderr
+    assert "seat=0 held=1 VP_per_card=" in run.stderr
+    assert "at_least_one_VP=" in run.stderr
+    actor, own, events = json.loads(capture.read_text())
+    assert (actor, own) == (2, [0, 0, 0, 0, 1])
+    assert [e["actor"] for e in events if e["kind"] == "END_TURN"] == [2, 3, 0, 1] * 4
+    relevant = [e for e in events if e["kind"] != "END_TURN"]
+    assert [(e["kind"], e["actor"]) for e in relevant] == [
+        ("BUY_DEVELOPMENT_CARD", 0),
+        ("BUY_DEVELOPMENT_CARD", 0),
+        ("BUY_DEVELOPMENT_CARD", 2),
+        ("PLAY_KNIGHT_CARD", 0),
+        ("BUILD_ROAD", 0),
+        ("BUILD_SETTLEMENT", 0),
+        ("BUILD_CITY", 0),
+    ]
+    assert all(e["resource"] is None for e in events)
+    assert [e["give"] for e in relevant] == [
+        [0, 0, 1, 1, 1],
+        [0, 0, 1, 1, 1],
+        [0, 0, 1, 1, 1],
+        [0] * 5,
+        [1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 0],
+        [0, 0, 0, 2, 3],
+    ]
+    assert all(a["sequence"] < b["sequence"] for a, b in pairwise(events))

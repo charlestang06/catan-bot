@@ -47,7 +47,8 @@ public final class PlannerPractice extends SOCPlayerClient {
         }
 
         PlannerPractice client = new PlannerPractice();
-        JFrame frame = new JFrame("JSettlers " + Version.version() + " · Catan Agent");
+        String opponent = PlannerClient.usesHumanTraining() ? "Human-trained opponents" : "V8 opponents";
+        JFrame frame = new JFrame("JSettlers " + Version.version() + " · " + opponent);
         int scale = SwingMainDisplay.checkDisplayScaleFactor(frame);
         SwingMainDisplay.scaleUIManagerFonts(scale);
         Color[] colors = SwingMainDisplay.getForegroundBackgroundColors(false, false);

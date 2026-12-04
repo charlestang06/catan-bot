@@ -34,21 +34,26 @@ class DestinationDecision:
     reason: str
 
 
-def _preserves_road_award(view: Observation, actor: PublicPlayer, edge: int) -> bool:
-    """Keep a road that wins the award or stretches a threatened lead."""
+def award_road_length(view: Observation, actor: PublicPlayer, edge: int) -> int:
+    """Length after this road if it wins the award or stretches a threatened lead."""
     enemies = [p.longest_road for p in view.players if p.player_id != actor.player_id]
     rival = max(enemies, default=0)
     if actor.has_longest_road:
         if rival + 1 < actor.longest_road:
-            return False
+            return 0
         needed = actor.longest_road + 1
     else:
         needed = max(5, rival + 1)
     edges = tuple(view.board.edges[r.edge] for r in view.roads if r.owner == actor.player_id)
     if len(edges) + 1 < needed:
-        return False
+        return 0
     blockers = frozenset(b.vertex for b in view.buildings if b.owner != actor.player_id)
-    return _longest_trail((*edges, view.board.edges[edge]), blockers) >= needed
+    length = _longest_trail((*edges, view.board.edges[edge]), blockers)
+    return length if length >= needed else 0
+
+
+def _preserves_road_award(view: Observation, actor: PublicPlayer, edge: int) -> bool:
+    return bool(award_road_length(view, actor, edge))
 
 
 def _dead_end(view: Observation, edge: int, stock: int) -> bool:

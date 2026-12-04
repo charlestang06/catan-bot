@@ -15,6 +15,8 @@ import soc.game.SOCResourceSet;
 import soc.game.SOCRoad;
 import soc.game.SOCSettlement;
 import soc.game.SOCTradeOffer;
+import soc.message.SOCDevCardAction;
+import soc.message.SOCPutPiece;
 import soc.server.SOCServer;
 import soc.util.CappedQueue;
 
@@ -23,13 +25,19 @@ public final class PracticePlannerTest {
     private static final ServerConnectInfo LOCAL = new ServerConnectInfo("practice", null);
 
     private static final class Loopback extends SOCRobotClient {
+        int settlements;
         int roads;
         int rolls;
+        int cardsBought;
         int bankTrades;
         int ends;
 
         Loopback() {
-            super(LOCAL, "focal", "");
+            this("focal");
+        }
+
+        Loopback(String nickname) {
+            super(LOCAL, nickname, "");
         }
 
         @Override
@@ -41,8 +49,16 @@ public final class PracticePlannerTest {
 
         @Override
         public void putPiece(SOCGame game, SOCPlayingPiece piece) {
+            SOCPlayer owner = piece.getPlayer();
+            if (piece.getType() == SOCPlayingPiece.SETTLEMENT) {
+                if (!owner.isPotentialSettlement(piece.getCoordinates()))
+                    throw new AssertionError("illegal settlement");
+                game.putPiece(piece);
+                settlements++;
+                return;
+            }
             if (piece.getType() != SOCPlayingPiece.ROAD
-                    || !game.getPlayer(0).isPotentialRoad(piece.getCoordinates()))
+                    || !owner.isPotentialRoad(piece.getCoordinates()))
                 throw new AssertionError("illegal road");
             game.putPiece(piece);
             roads++;
@@ -51,6 +67,13 @@ public final class PracticePlannerTest {
         @Override
         public void rollDice(SOCGame game) {
             rolls++;
+        }
+
+        @Override
+        public void buyDevCard(SOCGame game) {
+            if (!game.couldBuyDevCard(game.getCurrentPlayerNumber()))
+                throw new AssertionError("illegal development purchase");
+            cardsBought++;
         }
 
         @Override
@@ -86,11 +109,40 @@ public final class PracticePlannerTest {
     }
 
     private static SOCRobotBrain newBrain(SOCGame game, Loopback client) {
-        PlannerClient planner = new PlannerClient(LOCAL, "focal", "");
+        PlannerClient planner = new PlannerClient(LOCAL, client.getNickname(), "");
         SOCRobotBrain brain = planner.createBrain(SOCServer.ROBOT_PARAMS_DEFAULT, game, new CappedQueue<>());
         brain.client = client;
         brain.setOurPlayerData();
         return brain;
+    }
+
+    private static void threeOpenings() {
+        SOCGame game = newGame("Practice opponent selection", 0);
+        for (int seat = 0; seat < 3; seat++) {
+            game.setCurrentPlayerNumber(seat);
+            game.setGameState(SOCGame.START1A);
+            Loopback client = new Loopback(game.getPlayer(seat).getName());
+            SOCRobotBrain brain = newBrain(game, client);
+            brain.placeFirstSettlement(-1);
+            game.setGameState(SOCGame.START1B);
+            brain.planAndPlaceInitRoad();
+            if (client.settlements != 1 || client.roads != 1)
+                throw new AssertionError("expected a legal opening from seat " + seat);
+            if (seat == 2) {
+                game.setGameState(SOCGame.PLAY1);
+                game.setCurrentDice(6);
+                game.setNumDevCards(25);
+                SOCResourceSet hand = game.getPlayer(seat).getResources();
+                hand.add(1, SOCResourceConstants.SHEEP);
+                hand.add(1, SOCResourceConstants.WHEAT);
+                hand.add(1, SOCResourceConstants.ORE);
+                if (!game.couldBuyDevCard(seat))
+                    throw new AssertionError("expected a funded development card");
+                brain.planAndDoActionForPLAY1();
+                if (client.cardsBought + client.ends != 1)
+                    throw new AssertionError("expected a post-roll spending decision");
+            }
+        }
     }
 
     private static void preRollWin() {
@@ -252,11 +304,58 @@ public final class PracticePlannerTest {
             throw new AssertionError("expected fallback to place its road and end the turn");
     }
 
+    private static void developmentHistory() {
+        SOCGame game = newGame("public card history", 2);
+        game.setFirstPlayer(2);
+        Loopback client = new Loopback();
+        SOCRobotBrain brain = newBrain(game, client);
+        String name = game.getName();
+        game.setGameState(SOCGame.START1A);
+        brain.resetFieldsAndBuildingPlan();
+        brain.handlePUTPIECE_updateGameData(new SOCPutPiece(name, 2, SOCPlayingPiece.SETTLEMENT, 0x67));
+        for (int turn = 0; turn <= 18; turn++) {
+            int seat = (2 + turn) % 4;
+            // These are the same updates SOCRobotBrain applies on a TURN message.
+            game.setGameState(SOCGame.ROLL_OR_CARD);
+            game.setCurrentPlayerNumber(seat);
+            game.updateAtTurn();
+            brain.resetFieldsAndBuildingPlan();
+            brain.resetFieldsAndBuildingPlan();
+            if (turn == 0) {
+                for (int i = 0; i < 2; i++)
+                    brain.handleDEVCARDACTION(new SOCDevCardAction(name, seat,
+                            SOCDevCardAction.DRAW, SOCDevCardConstants.UNKNOWN));
+            } else if (turn == 2) {
+                brain.handleDEVCARDACTION(new SOCDevCardAction(name, seat,
+                        SOCDevCardAction.DRAW, SOCDevCardConstants.MARKET));
+            } else if (turn == 4) {
+                brain.handleDEVCARDACTION(new SOCDevCardAction(name, seat,
+                        SOCDevCardAction.PLAY, SOCDevCardConstants.KNIGHT));
+            } else if (turn == 16) {
+                game.setGameState(SOCGame.PLACING_FREE_ROAD1);
+                brain.handlePUTPIECE_updateGameData(new SOCPutPiece(name, seat, SOCPlayingPiece.ROAD, 0x67));
+                game.setGameState(SOCGame.PLAY1);
+                brain.handlePUTPIECE_updateGameData(new SOCPutPiece(name, seat, SOCPlayingPiece.ROAD, 0x78));
+                game.setGameState(SOCGame.PLACING_SETTLEMENT);
+                brain.handlePUTPIECE_updateGameData(new SOCPutPiece(name, seat, SOCPlayingPiece.SETTLEMENT, 0x89));
+                game.setGameState(SOCGame.PLACING_CITY);
+                brain.handlePUTPIECE_updateGameData(new SOCPutPiece(name, seat, SOCPlayingPiece.CITY, 0x67));
+            }
+        }
+        brain.ourTurn = true;
+        brain.waitingForOurTurn = false;
+        brain.rollOrPlayKnightOrExpectDice();
+        if (client.rolls != 1)
+            throw new AssertionError("expected the real Practice worker to roll");
+    }
+
     public static void main(String[] args) {
         switch (args[0]) {
+        case "three-openings": threeOpenings(); break;
         case "pre-roll-roads": preRollWin(); break;
         case "winning-city-trade": cityTrade(); break;
         case "failed-worker-trades": failedWorkerTrades(); break;
+        case "development-history": developmentHistory(); break;
         default: throw new IllegalArgumentException(args[0]);
         }
     }

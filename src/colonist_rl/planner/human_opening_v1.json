@@ -1,0 +1,81 @@
+{
+  "version": "twosheep-champs-s35-d1-opening-v1",
+  "source_sha256": "f4e15611e78000b63bc552d438c9e0c2aa09aff3c77dc6cb942f19863cc36d9d",
+  "split_sha256": "bfd25bf4f432d70957dc69d9ee799b37341506035a91fb3b4f5a56e5d0691a03",
+  "training_games": 70,
+  "l2": 2.0,
+  "features": {
+    "BUILD_INITIAL_SETTLEMENT": [
+      "pips_WOOD",
+      "pips_BRICK",
+      "pips_SHEEP",
+      "pips_WHEAT",
+      "pips_ORE",
+      "portfolio_gain_WOOD",
+      "portfolio_gain_BRICK",
+      "portfolio_gain_SHEEP",
+      "portfolio_gain_WHEAT",
+      "portfolio_gain_ORE",
+      "board_scarcity_share",
+      "distinct_numbers_gained",
+      "production_hexes",
+      "generic_port",
+      "special_port",
+      "special_port_supply",
+      "road_grant",
+      "development_grant",
+      "available_expansion_pips",
+      "available_expansion_port"
+    ],
+    "BUILD_INITIAL_ROAD": [
+      "next_sites",
+      "next_best_pips",
+      "next_best_ore_wheat",
+      "next_resource_gain",
+      "next_port",
+      "next_port_supply",
+      "next_uncontested_sites",
+      "further_sites",
+      "further_best_pips",
+      "further_port",
+      "tip_opponent_building"
+    ]
+  },
+  "coefficients": {
+    "BUILD_INITIAL_SETTLEMENT": [
+      0.5381614401771028,
+      0.5337039557359947,
+      0.4514397195853045,
+      0.6384893161741306,
+      0.7894266614012125,
+      1.1918860407560166,
+      1.376621340398749,
+      1.7014416649515889,
+      1.9749837746232644,
+      1.2980748788960639,
+      3.829407846934376,
+      0.34559722203598636,
+      1.1585995070865998,
+      2.2038125603487404,
+      1.7557295436477662,
+      0.17382191771342467,
+      2.0797020279802974,
+      0.21125878658246286,
+      0.02095953290187545,
+      1.0146976766944793
+    ],
+    "BUILD_INITIAL_ROAD": [
+      0.46685354201046353,
+      0.014386982400058536,
+      0.0697680857106686,
+      -0.21279900154019454,
+      1.0190310488327001,
+      0.10787997078882218,
+      0.6720608761092095,
+      -0.5478945727397987,
+      -0.0030882520718295914,
+      1.278610023073207,
+      0.0
+    ]
+  }
+}

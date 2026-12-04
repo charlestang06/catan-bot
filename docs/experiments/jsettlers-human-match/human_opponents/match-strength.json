@@ -1,0 +1,697 @@
+{
+  "protocol": "One paired comparison on each of 32 fresh boards, eight in each focal seat. The focal seat is either the unchanged V8 or the complete human-trained policy. All other seats use unchanged V8. The board, initial deck, turn-indexed dice and steal streams are matched. Each seat can propose once per rolled turn, and the Practice winning-trade guard is active. These are simulated opponents.",
+  "source_sha256": {
+    "human_opponent.py": "dcafacf41eb4148ccf65aa36f5365c080cd1bc9e99a1283bf0554642b6675d1f",
+    "human_opening.py": "037aaa978251bcef2d3a4182dfbc4088d5d3b6a76a416b5c6a7167d689bdecf7",
+    "human_opening_v1.json": "0e3de8bd7f6f975875303a80488d247cc1512a766d118aa8e0427783de86fe27",
+    "human_spending.py": "184cd329c8b5dbe0b68276285ac4b9c701cb042e401d63445c2291a4598466f6",
+    "human_spending.json": "d177efc5cc1ee10a74de1b8cd02195287db57f411ed8204f57579c17925399d8",
+    "policy.py": "7a639d499c2bf887fb63c32a46725fb4fa3fac70bcaa2b7b4b12786fb514bd5e"
+  },
+  "summary": {
+    "boards": 32,
+    "v8_focal_wins": 8,
+    "human_trained_focal_wins": 5,
+    "gains": 4,
+    "losses": 7,
+    "paired_win_rate_difference": -0.09375,
+    "paired_95_board_bootstrap_stratified_by_seat": [
+      -0.28125,
+      0.09375
+    ]
+  },
+  "games": [
+    {
+      "seed": 926381000,
+      "seat": 0,
+      "matched_rolls": 86,
+      "v8": {
+        "winner": 2,
+        "focal_score": 8,
+        "turn": 92,
+        "actions": 352,
+        "offers": 32,
+        "accepted": 3
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 4,
+        "turn": 91,
+        "actions": 364,
+        "offers": 51,
+        "accepted": 8
+      }
+    },
+    {
+      "seed": 926381001,
+      "seat": 1,
+      "matched_rolls": 62,
+      "v8": {
+        "winner": 1,
+        "focal_score": 10,
+        "turn": 67,
+        "actions": 281,
+        "offers": 25,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 0,
+        "focal_score": 7,
+        "turn": 70,
+        "actions": 290,
+        "offers": 27,
+        "accepted": 6
+      }
+    },
+    {
+      "seed": 926381002,
+      "seat": 2,
+      "matched_rolls": 68,
+      "v8": {
+        "winner": 0,
+        "focal_score": 7,
+        "turn": 82,
+        "actions": 329,
+        "offers": 28,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 4,
+        "turn": 73,
+        "actions": 287,
+        "offers": 34,
+        "accepted": 7
+      }
+    },
+    {
+      "seed": 926381003,
+      "seat": 3,
+      "matched_rolls": 67,
+      "v8": {
+        "winner": 1,
+        "focal_score": 6,
+        "turn": 87,
+        "actions": 354,
+        "offers": 36,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 2,
+        "focal_score": 5,
+        "turn": 72,
+        "actions": 291,
+        "offers": 34,
+        "accepted": 8
+      }
+    },
+    {
+      "seed": 926381004,
+      "seat": 0,
+      "matched_rolls": 79,
+      "v8": {
+        "winner": 0,
+        "focal_score": 10,
+        "turn": 118,
+        "actions": 513,
+        "offers": 48,
+        "accepted": 3
+      },
+      "human_trained": {
+        "winner": 2,
+        "focal_score": 4,
+        "turn": 84,
+        "actions": 346,
+        "offers": 40,
+        "accepted": 4
+      }
+    },
+    {
+      "seed": 926381005,
+      "seat": 1,
+      "matched_rolls": 73,
+      "v8": {
+        "winner": 0,
+        "focal_score": 5,
+        "turn": 78,
+        "actions": 311,
+        "offers": 33,
+        "accepted": 1
+      },
+      "human_trained": {
+        "winner": 0,
+        "focal_score": 5,
+        "turn": 86,
+        "actions": 354,
+        "offers": 37,
+        "accepted": 4
+      }
+    },
+    {
+      "seed": 926381006,
+      "seat": 2,
+      "matched_rolls": 72,
+      "v8": {
+        "winner": 2,
+        "focal_score": 10,
+        "turn": 88,
+        "actions": 354,
+        "offers": 30,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 7,
+        "turn": 77,
+        "actions": 328,
+        "offers": 33,
+        "accepted": 6
+      }
+    },
+    {
+      "seed": 926381007,
+      "seat": 3,
+      "matched_rolls": 64,
+      "v8": {
+        "winner": 2,
+        "focal_score": 7,
+        "turn": 92,
+        "actions": 373,
+        "offers": 29,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 10,
+        "turn": 69,
+        "actions": 283,
+        "offers": 26,
+        "accepted": 2
+      }
+    },
+    {
+      "seed": 926381008,
+      "seat": 0,
+      "matched_rolls": 67,
+      "v8": {
+        "winner": 2,
+        "focal_score": 9,
+        "turn": 80,
+        "actions": 336,
+        "offers": 34,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 2,
+        "focal_score": 7,
+        "turn": 72,
+        "actions": 301,
+        "offers": 30,
+        "accepted": 4
+      }
+    },
+    {
+      "seed": 926381009,
+      "seat": 1,
+      "matched_rolls": 75,
+      "v8": {
+        "winner": 2,
+        "focal_score": 8,
+        "turn": 80,
+        "actions": 349,
+        "offers": 34,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 0,
+        "focal_score": 4,
+        "turn": 82,
+        "actions": 335,
+        "offers": 32,
+        "accepted": 6
+      }
+    },
+    {
+      "seed": 926381010,
+      "seat": 2,
+      "matched_rolls": 74,
+      "v8": {
+        "winner": 1,
+        "focal_score": 7,
+        "turn": 79,
+        "actions": 330,
+        "offers": 33,
+        "accepted": 1
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 7,
+        "turn": 81,
+        "actions": 329,
+        "offers": 38,
+        "accepted": 2
+      }
+    },
+    {
+      "seed": 926381011,
+      "seat": 3,
+      "matched_rolls": 64,
+      "v8": {
+        "winner": 2,
+        "focal_score": 8,
+        "turn": 88,
+        "actions": 382,
+        "offers": 36,
+        "accepted": 1
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 10,
+        "turn": 69,
+        "actions": 296,
+        "offers": 23,
+        "accepted": 2
+      }
+    },
+    {
+      "seed": 926381012,
+      "seat": 0,
+      "matched_rolls": 56,
+      "v8": {
+        "winner": 1,
+        "focal_score": 7,
+        "turn": 87,
+        "actions": 335,
+        "offers": 35,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 6,
+        "turn": 61,
+        "actions": 222,
+        "offers": 14,
+        "accepted": 5
+      }
+    },
+    {
+      "seed": 926381013,
+      "seat": 1,
+      "matched_rolls": 55,
+      "v8": {
+        "winner": 3,
+        "focal_score": 3,
+        "turn": 61,
+        "actions": 237,
+        "offers": 19,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 10,
+        "turn": 71,
+        "actions": 295,
+        "offers": 28,
+        "accepted": 3
+      }
+    },
+    {
+      "seed": 926381014,
+      "seat": 2,
+      "matched_rolls": 76,
+      "v8": {
+        "winner": 3,
+        "focal_score": 5,
+        "turn": 81,
+        "actions": 307,
+        "offers": 29,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 8,
+        "turn": 91,
+        "actions": 349,
+        "offers": 37,
+        "accepted": 8
+      }
+    },
+    {
+      "seed": 926381015,
+      "seat": 3,
+      "matched_rolls": 67,
+      "v8": {
+        "winner": 2,
+        "focal_score": 5,
+        "turn": 76,
+        "actions": 315,
+        "offers": 25,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 2,
+        "focal_score": 3,
+        "turn": 72,
+        "actions": 279,
+        "offers": 29,
+        "accepted": 5
+      }
+    },
+    {
+      "seed": 926381016,
+      "seat": 0,
+      "matched_rolls": 51,
+      "v8": {
+        "winner": 2,
+        "focal_score": 6,
+        "turn": 64,
+        "actions": 251,
+        "offers": 29,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 2,
+        "focal_score": 8,
+        "turn": 56,
+        "actions": 216,
+        "offers": 23,
+        "accepted": 5
+      }
+    },
+    {
+      "seed": 926381017,
+      "seat": 1,
+      "matched_rolls": 56,
+      "v8": {
+        "winner": 3,
+        "focal_score": 5,
+        "turn": 73,
+        "actions": 310,
+        "offers": 32,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 4,
+        "turn": 61,
+        "actions": 249,
+        "offers": 29,
+        "accepted": 7
+      }
+    },
+    {
+      "seed": 926381018,
+      "seat": 2,
+      "matched_rolls": 60,
+      "v8": {
+        "winner": 3,
+        "focal_score": 5,
+        "turn": 65,
+        "actions": 260,
+        "offers": 26,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 7,
+        "turn": 77,
+        "actions": 302,
+        "offers": 32,
+        "accepted": 11
+      }
+    },
+    {
+      "seed": 926381019,
+      "seat": 3,
+      "matched_rolls": 53,
+      "v8": {
+        "winner": 1,
+        "focal_score": 3,
+        "turn": 63,
+        "actions": 262,
+        "offers": 23,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 0,
+        "focal_score": 6,
+        "turn": 58,
+        "actions": 229,
+        "offers": 24,
+        "accepted": 5
+      }
+    },
+    {
+      "seed": 926381020,
+      "seat": 0,
+      "matched_rolls": 93,
+      "v8": {
+        "winner": 0,
+        "focal_score": 10,
+        "turn": 98,
+        "actions": 390,
+        "offers": 35,
+        "accepted": 3
+      },
+      "human_trained": {
+        "winner": 0,
+        "focal_score": 10,
+        "turn": 106,
+        "actions": 444,
+        "offers": 48,
+        "accepted": 4
+      }
+    },
+    {
+      "seed": 926381021,
+      "seat": 1,
+      "matched_rolls": 64,
+      "v8": {
+        "winner": 3,
+        "focal_score": 5,
+        "turn": 77,
+        "actions": 312,
+        "offers": 43,
+        "accepted": 1
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 2,
+        "turn": 69,
+        "actions": 285,
+        "offers": 29,
+        "accepted": 5
+      }
+    },
+    {
+      "seed": 926381022,
+      "seat": 2,
+      "matched_rolls": 77,
+      "v8": {
+        "winner": 1,
+        "focal_score": 8,
+        "turn": 83,
+        "actions": 370,
+        "offers": 29,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 0,
+        "focal_score": 6,
+        "turn": 82,
+        "actions": 333,
+        "offers": 33,
+        "accepted": 4
+      }
+    },
+    {
+      "seed": 926381023,
+      "seat": 3,
+      "matched_rolls": 55,
+      "v8": {
+        "winner": 3,
+        "focal_score": 10,
+        "turn": 85,
+        "actions": 371,
+        "offers": 30,
+        "accepted": 3
+      },
+      "human_trained": {
+        "winner": 2,
+        "focal_score": 5,
+        "turn": 60,
+        "actions": 248,
+        "offers": 24,
+        "accepted": 1
+      }
+    },
+    {
+      "seed": 926381024,
+      "seat": 0,
+      "matched_rolls": 52,
+      "v8": {
+        "winner": 0,
+        "focal_score": 10,
+        "turn": 58,
+        "actions": 224,
+        "offers": 34,
+        "accepted": 5
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 7,
+        "turn": 67,
+        "actions": 255,
+        "offers": 36,
+        "accepted": 5
+      }
+    },
+    {
+      "seed": 926381025,
+      "seat": 1,
+      "matched_rolls": 68,
+      "v8": {
+        "winner": 3,
+        "focal_score": 6,
+        "turn": 73,
+        "actions": 281,
+        "offers": 16,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 10,
+        "turn": 91,
+        "actions": 353,
+        "offers": 26,
+        "accepted": 3
+      }
+    },
+    {
+      "seed": 926381026,
+      "seat": 2,
+      "matched_rolls": 66,
+      "v8": {
+        "winner": 3,
+        "focal_score": 7,
+        "turn": 85,
+        "actions": 355,
+        "offers": 36,
+        "accepted": 1
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 8,
+        "turn": 71,
+        "actions": 292,
+        "offers": 27,
+        "accepted": 10
+      }
+    },
+    {
+      "seed": 926381027,
+      "seat": 3,
+      "matched_rolls": 62,
+      "v8": {
+        "winner": 3,
+        "focal_score": 10,
+        "turn": 109,
+        "actions": 482,
+        "offers": 58,
+        "accepted": 1
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 6,
+        "turn": 67,
+        "actions": 269,
+        "offers": 45,
+        "accepted": 7
+      }
+    },
+    {
+      "seed": 926381028,
+      "seat": 0,
+      "matched_rolls": 76,
+      "v8": {
+        "winner": 3,
+        "focal_score": 5,
+        "turn": 81,
+        "actions": 333,
+        "offers": 33,
+        "accepted": 0
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 7,
+        "turn": 89,
+        "actions": 384,
+        "offers": 43,
+        "accepted": 1
+      }
+    },
+    {
+      "seed": 926381029,
+      "seat": 1,
+      "matched_rolls": 57,
+      "v8": {
+        "winner": 0,
+        "focal_score": 9,
+        "turn": 78,
+        "actions": 320,
+        "offers": 40,
+        "accepted": 1
+      },
+      "human_trained": {
+        "winner": 0,
+        "focal_score": 5,
+        "turn": 62,
+        "actions": 245,
+        "offers": 23,
+        "accepted": 6
+      }
+    },
+    {
+      "seed": 926381030,
+      "seat": 2,
+      "matched_rolls": 64,
+      "v8": {
+        "winner": 0,
+        "focal_score": 6,
+        "turn": 70,
+        "actions": 268,
+        "offers": 29,
+        "accepted": 3
+      },
+      "human_trained": {
+        "winner": 3,
+        "focal_score": 6,
+        "turn": 69,
+        "actions": 281,
+        "offers": 26,
+        "accepted": 6
+      }
+    },
+    {
+      "seed": 926381031,
+      "seat": 3,
+      "matched_rolls": 46,
+      "v8": {
+        "winner": 3,
+        "focal_score": 10,
+        "turn": 69,
+        "actions": 280,
+        "offers": 23,
+        "accepted": 2
+      },
+      "human_trained": {
+        "winner": 1,
+        "focal_score": 4,
+        "turn": 51,
+        "actions": 188,
+        "offers": 16,
+        "accepted": 1
+      }
+    }
+  ]
+}

@@ -9,7 +9,9 @@ from math import comb
 
 from ..board import RulesConfig
 from ..consequences import PUBLIC_BUILD_COSTS
-from ..contracts import DEVELOPMENT_CARDS, RESOURCES, ZERO, Action, Observation, PublicPlayer
+from ..contracts import RESOURCES, ZERO, Action, Observation, PublicPlayer
+from .hidden_vp import holding_log_weight, vp_count_distribution
+from .hidden_vp import unseen_development as _unseen_development
 from .public_turn_planner import ProjectedTurn, _context_supported, _PublicContract
 from .race_to_ten import _dice_paths, _PublicRace
 from .road_award_defense import _hand_bounds
@@ -40,28 +42,12 @@ def _public_world(view: Observation):
     return hands, bank
 
 
-def _unseen_development(view: Observation) -> tuple[int, int, int]:
-    # Several resource events can describe a single card play.
-    spent = Counter(
-        kind
-        for _, kind in {
-            (event.sequence, event.kind)
-            for event in view.events
-            if event.kind in ("PLAY_YEAR_OF_PLENTY", _MONOPOLY, "PLAY_ROAD_BUILDING")
-        }
-    )
-    spent["PLAY_KNIGHT"] = sum(p.played_knights for p in view.players)
-    remaining = tuple(
-        max(0, count - owned - spent["PLAY_" + kind])
-        for count, owned, kind in zip(
-            view.rules.development_cards, view.development, DEVELOPMENT_CARDS, strict=True
-        )
-    )
-    return remaining[-1], remaining[0], sum(remaining[1:-1])
-
-
 def _development_points(
-    view: Observation, rival: PublicPlayer, unseen: tuple[int, int, int]
+    view: Observation,
+    rival: PublicPlayer,
+    unseen: tuple[int, int, int],
+    *,
+    holding_time: bool = False,
 ) -> dict[int, float]:
     """Estimate hidden VP and an Army claim from mutually exclusive cards."""
     victory, knights, other = unseen
@@ -71,17 +57,17 @@ def _development_points(
     holder = next((p for p in view.players if p.has_largest_army), None)
     needed = 3 if holder is None else max(3, holder.played_knights + 1)
     can_claim = not rival.has_largest_army and rival.played_knights + 1 >= needed
-    if not can_claim:
-        other += knights
-        knights = 0
-    combinations = Counter()
-    for hidden in range(min(victory, count) + 1):
-        for held_knights in range(min(knights, count - hidden) + 1):
-            ways = comb(victory, hidden) * comb(knights, held_knights)
-            ways *= comb(other, count - hidden - held_knights)
-            combinations[hidden + 2 * (held_knights > 0)] += ways
-    denominator = comb(sum(unseen), count)
-    return {points: ways / denominator for points, ways in combinations.items() if ways}
+    weight = holding_log_weight(view.events, rival.player_id, count) if holding_time else 0.0
+    points = Counter()
+    for hidden, mass in enumerate(vp_count_distribution(victory, knights + other, count, weight)):
+        if not mass:
+            continue
+        # Once VPs are assigned, only the remaining slots can supply a Knight for Army.
+        slots = count - hidden
+        without_claim = comb(other, slots) / comb(knights + other, slots) if can_claim else 1.0
+        points[hidden] += mass * without_claim
+        points[hidden + 2] += mass * (1.0 - without_claim)
+    return {bonus: mass for bonus, mass in points.items() if mass}
 
 
 @dataclass(frozen=True)
@@ -111,7 +97,7 @@ class _RivalForecast:
         return risk / self.rolls.total()
 
 
-def _rival_forecasts(view: Observation, hands):
+def _rival_forecasts(view: Observation, hands, *, holding_time: bool = False):
     unseen = _unseen_development(view)
     forecasts = []
     for rival in view.players:
@@ -128,7 +114,9 @@ def _rival_forecasts(view: Observation, hands):
         rolls = Counter(trajectory[0][:distance] for trajectory in _dice_paths())
         forecasts.append(
             _RivalForecast(
-                _PublicRace(perspective), rolls, _development_points(view, rival, unseen)
+                _PublicRace(perspective),
+                rolls,
+                _development_points(view, rival, unseen, holding_time=holding_time),
             )
         )
     return forecasts
@@ -177,7 +165,11 @@ def _payoff(race: _PublicRace, forecasts, hands, bank, resource: int | None) -> 
 
 
 def choose_monopoly(
-    view: Observation, incumbent: Action, ordinary: Callable[[Observation], Action]
+    view: Observation,
+    incumbent: Action,
+    ordinary: Callable[[Observation], Action],
+    *,
+    holding_time: bool = False,
 ) -> Action:
     """Rerank an incumbent Monopoly or take a normal turn while saving it."""
     if (
@@ -196,7 +188,7 @@ def choose_monopoly(
         race = _PublicRace(view)
         if any(available < lower for available, lower in zip(bank, race.initial.bank_lower)):
             return incumbent
-        forecasts = _rival_forecasts(view, hands)
+        forecasts = _rival_forecasts(view, hands, holding_time=holding_time)
     except _PublicContract:
         return incumbent
     plays = {

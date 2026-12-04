@@ -2,6 +2,7 @@
 package colonist.jsettlers;
 
 import colonist.jsettlers.PlannerView.Choice;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -18,6 +19,7 @@ import soc.game.SOCSettlement;
 import soc.game.SOCTradeOffer;
 import soc.message.SOCDevCardAction;
 import soc.message.SOCMessage;
+import soc.message.SOCPutPiece;
 import soc.robot.RobberStrategy;
 import soc.robot.SOCRobotBrain;
 import soc.robot.SOCRobotNegotiator;
@@ -34,6 +36,8 @@ final class PlannerBrain extends SOCRobotBrain {
     private boolean plannerRoadBuilding;
     private final boolean trace = Boolean.getBoolean("catan.trace");
     private final List<Object[]> developmentEvents = new ArrayList<>();
+    private final ArrayDeque<Integer> recentTurnEnds = new ArrayDeque<>();
+    private int lastTurnOwner = -1;
     private int sequence;
     private int offeredTurn = -1;
     private Integer robberPartner;
@@ -115,16 +119,61 @@ final class PlannerBrain extends SOCRobotBrain {
     @Override
     protected void handleDEVCARDACTION(SOCDevCardAction message) {
         super.handleDEVCARDACTION(message);
-        if (message.getAction() == SOCDevCardAction.PLAY) {
+        if (message.getAction() == SOCDevCardAction.DRAW) {
+            // The buyer receives a private face, everyone else receives UNKNOWN.
+            // The purchase itself is public in both cases.
+            developmentEvents.add(new Object[] {++sequence, "BUY_DEVELOPMENT_CARD", message.getPlayerNumber()});
+        } else if (message.getAction() == SOCDevCardAction.PLAY) {
             String kind;
             switch (message.getCardType()) {
+            case SOCDevCardConstants.KNIGHT: kind = "PLAY_KNIGHT_CARD"; break;
             case SOCDevCardConstants.DISC: kind = "PLAY_YEAR_OF_PLENTY"; break;
             case SOCDevCardConstants.MONO: kind = "PLAY_MONOPOLY"; break;
             case SOCDevCardConstants.ROADS: kind = "PLAY_ROAD_BUILDING"; break;
-            default: return; // Knight totals are already in the player snapshots.
+            default: return;
             }
             developmentEvents.add(new Object[] {++sequence, kind, message.getPlayerNumber()});
         }
+    }
+
+    @Override
+    protected void resetFieldsAndBuildingPlan() {
+        super.resetFieldsAndBuildingPlan();
+        // SOCRobotBrain calls this after a TURN has updated its owner and count.
+        // It can also call it again for a declined request in the same turn.
+        int owner = game.getCurrentPlayerNumber();
+        if (game.getTurnCount() <= 0 || owner == lastTurnOwner)
+            return;
+        if (lastTurnOwner >= 0) {
+            developmentEvents.add(new Object[] {++sequence, "END_TURN", lastTurnOwner});
+            recentTurnEnds.addLast(sequence);
+            // Keep four full rounds of spending and at least two completed turns
+            // per player. Purchases and revealed cards are deck-bounded and persist.
+            if (recentTurnEnds.size() > 16) {
+                int cutoff = recentTurnEnds.removeFirst();
+                developmentEvents.removeIf(event -> (int) event[0] <= cutoff
+                        && ("END_TURN".equals(event[1]) || ((String) event[1]).startsWith("BUILD_")));
+            }
+        }
+        lastTurnOwner = owner;
+    }
+
+    @Override
+    protected void handlePUTPIECE_updateGameData(SOCPutPiece message) {
+        int state = game.getGameState();
+        super.handlePUTPIECE_updateGameData(message);
+        // Piece broadcasts also occur during setup and for free Road Building placements.
+        if (state != SOCGame.PLAY1 && state != SOCGame.PLACING_ROAD
+                && state != SOCGame.PLACING_SETTLEMENT && state != SOCGame.PLACING_CITY)
+            return;
+        String kind;
+        switch (message.getPieceType()) {
+        case SOCPlayingPiece.ROAD: kind = "BUILD_ROAD"; break;
+        case SOCPlayingPiece.SETTLEMENT: kind = "BUILD_SETTLEMENT"; break;
+        case SOCPlayingPiece.CITY: kind = "BUILD_CITY"; break;
+        default: return;
+        }
+        developmentEvents.add(new Object[] {++sequence, kind, message.getPlayerNumber()});
     }
 
     private void addTargets(List<Choice> menu, String kind, Iterable<Integer> coordinates,
