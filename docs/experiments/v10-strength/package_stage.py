@@ -90,6 +90,11 @@ def report(stage, manifests, receipts, summary, block_count, checksum):
         "confirmation": "The confirmation role and its full assignments are recorded in the frozen manifests.",
         "smoke": "Smoke panels check that the runner and policies can finish games.",
     }
+    inference = (
+        "The frozen confirmation rule uses this interval and p-value."
+        if spec["role"] == "confirmation"
+        else "The interval and p are descriptive for exploratory selection."
+    )
     lines = [
         f"# Strength study — {stage}",
         "",
@@ -135,7 +140,7 @@ def report(stage, manifests, receipts, summary, block_count, checksum):
         )
     lines += [
         "",
-        "Each field cell gives focal wins over assignments. Parentheses give paired wins gained and lost against V9 on identical boards and seats. For an incomplete arm, the denominator counts all assignments and the unresolved column gives the missing outcomes. The pooled interval resamples complete four-seat boards within each field. The two-sided sign-flip p uses board-level win differences. The interval and p are descriptive for exploratory selection. Latencies are medians of each game’s focal 95th-percentile measurements. [Detailed per-field statistics](summary.json)",
+        f"Each field cell gives focal wins over assignments. Parentheses give paired wins gained and lost against V9 on identical boards and seats. For an incomplete arm, the denominator counts all assignments and the unresolved column gives the missing outcomes. The pooled interval resamples complete four-seat boards within each field. The two-sided sign-flip p uses board-level win differences. {inference} Latencies are medians of each game’s focal 95th-percentile measurements. [Detailed per-field statistics](summary.json)",
         "",
     ]
     for field in FIELDS:
