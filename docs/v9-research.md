@@ -48,7 +48,8 @@ failure rather than publishing a successful panel result.
 to its cache digest and reports paired wins gained/lost and win-rate differences.
 Read the corresponding `<cache>/<digest>.json` for full per-game diagnostics,
 including trading and decision latency. The CLI also reports cache hits and work
-computed on this invocation. Any unresolved game suppresses that comparison's win
+computed on this invocation. Fresh runs schedule matched policies for each board together
+and rotate which policy starts first, distributing warm-up and host load across arms. Any unresolved game suppresses that comparison's win
 statistics. Results are descriptive, with no automatic promotion or repeated-look
 significance test. Roles label intent; they do not enforce disjoint seed splits.
 
