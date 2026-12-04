@@ -86,6 +86,11 @@ Play a simulated game with `uv run colonist-rl simulate --games 1`, or play agai
 
 ## Evaluate a planner change
 
+New V9 comparisons use the [shared V9 research harness](docs/v9-research.md),
+with frozen manifests, parallel resumable board blocks, and reusable baselines.
+Extend that runner for new V9 policies; use archived arenas to reproduce their
+original studies.
+
 1. Freeze the baseline, boards and success criteria. Smoke-test the change.
 2. Compare on fresh games with matched boards, seats, opponents and chance streams.
 3. Report paired wins, uncertainty, latency and representative changed decisions. For speed changes, measure wall time and check action and trace parity.

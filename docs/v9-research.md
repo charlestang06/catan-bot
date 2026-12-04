@@ -1,0 +1,59 @@
+# V9 research panels
+
+Run current V9 and planner comparisons through the production evaluator and multi-offer
+market. This runner supports resumable four-seat board blocks, parallel processes,
+and baseline reuse across challengers. It does not use the historical frozen V9
+wheel or the neural evaluator's single-offer game rules.
+
+Save a manifest (use fresh boards for your own experiment):
+
+```json
+{
+  "version": 1,
+  "hypothesis": "V9 improves on the previous planner",
+  "role": "development",
+  "boards": [927640100, 927640101],
+  "arms": {
+    "champion": "v9",
+    "challenger": "planner"
+  },
+  "reference": "champion",
+  "opponent_lineup": ["v9", "v9", "v9"],
+  "max_game_steps": 4000
+}
+```
+
+```sh
+PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  .venv/bin/python -m colonist_rl.v9_research \
+  --manifest runs/my-study.json --output runs/my-study \
+  --cache runs/research-cache --workers 4
+```
+
+Repeat the command to resume. Worker count can change. Use a new output directory
+when changing the manifest. Keep the cache directory to reuse compatible baseline
+blocks across studies; cache keys exclude the other arms, experiment label, and
+board panel, but bind the policy, board, opponents, step cap, Python/runtime,
+engine identity, and all package Python sources and JSON/PT weights. Changing any
+package source conservatively invalidates cached baselines too. Policy aliases
+are preserved literally; source identity freezes the meaning of `v9` for a run.
+
+Every completed block is atomically published with a digest. An interrupted
+four-seat block is rerun; completed blocks survive failures. Concurrent runs may
+share the cache. Each output directory has one writer. Keep sources frozen during
+execution; workers and the parent check provenance. A source change causes a
+failure rather than publishing a successful panel result.
+
+`manifest.json` binds the study and runtime. `results.json` maps each arm/board
+to its cache digest and reports paired wins gained/lost and win-rate differences.
+Read the corresponding `<cache>/<digest>.json` for full per-game diagnostics,
+including trading and decision latency. The CLI also reports cache hits and work
+computed on this invocation. Any unresolved game suppresses that comparison's win
+statistics. Results are descriptive, with no automatic promotion or repeated-look
+significance test. Roles label intent; they do not enforce disjoint seed splits.
+
+Supported policies: `v9`, `planner`, `heuristic`, and `greedy_no_trade`.
+When the evaluator includes `v9_presets`, its explicit V9 pricing presets are
+also supported. Opponents support the same list except `planner`.
+Neural checkpoints, decision-fork screening, confidence intervals, shared-prefix
+simulation, and automatic advancement are not implemented by this runner.
