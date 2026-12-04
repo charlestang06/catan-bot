@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.cli import main, parser
+from colonist_rl.cli import main
 from colonist_rl.contracts import Action
 from colonist_rl.evaluation import evaluate_blocks
 from colonist_rl.greedy_no_trade import GreedyNoTrade
@@ -285,14 +285,13 @@ def test_candidate_routes_bank_and_response_menus_without_model_forward(
 
 
 @pytest.mark.parametrize("command", ["simulate", "evaluate"])
-def test_cli_accepts_opt_in_greedy_baseline_and_keeps_heuristic_default(command, capsys):
-    assert parser().parse_args([command]).baseline == "heuristic"
+def test_cli_accepts_opt_in_greedy_baseline(command, capsys):
     assert (
         main([command, "--baseline", "greedy_no_trade", "--games", "1", "--max-game-steps", "8"])
         == 0
     )
     result = json.loads(capsys.readouterr().out)
-    assert result["candidate"] == "heuristic"
+    assert result["candidate"] == "v9"
     assert result["baseline"] == "greedy_no_trade"
     assert result["baseline_identity"] == "plain-greedy-no-trade-v1"
     assert result["games"] == 1

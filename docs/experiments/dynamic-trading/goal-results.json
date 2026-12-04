@@ -1,0 +1,3316 @@
+{
+  "release": {
+    "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+    "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21",
+    "files": 149
+  },
+  "summary": {
+    "bundle": {
+      "roots": 22,
+      "offers": 9,
+      "accepted": 1,
+      "two_cards_short": 21,
+      "built": 1
+    },
+    "singles": {
+      "roots": 22,
+      "offers": 40,
+      "accepted": 6,
+      "one_card_short": 6,
+      "two_cards_short": 16
+    },
+    "bundle_then_singles": {
+      "roots": 22,
+      "offers": 38,
+      "accepted": 6,
+      "one_card_short": 5,
+      "two_cards_short": 16,
+      "built": 1
+    }
+  },
+  "boards": [
+    {
+      "board": 483100000,
+      "chance_seed": 1932400000,
+      "examined_turns_with_offer_menu": 42,
+      "stock_trace": "5630ac80aaa674b7758caea3271f4a064c5019db052fbe1f105525ef458330fc",
+      "roots": [
+        {
+          "actor": 2,
+          "turn": 8,
+          "version": 25,
+          "target": 1,
+          "hand": [
+            1,
+            1,
+            1,
+            2,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 1,
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "actor": 1,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "BUILD_ROAD",
+                "target": 64
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": true
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": true
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 0,
+          "turn": 10,
+          "version": 34,
+          "target": 5,
+          "hand": [
+            1,
+            0,
+            0,
+            6,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 0,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 1,
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "actor": 1,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 0,
+                "kind": "MARITIME_TRADE",
+                "give": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 0,
+          "turn": 34,
+          "version": 143,
+          "target": 5,
+          "hand": [
+            2,
+            0,
+            2,
+            0,
+            3
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 0,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 1,
+                "give": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "actor": 1,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 0,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    2,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    2,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 1,
+          "turn": 35,
+          "version": 147,
+          "target": 8,
+          "hand": [
+            2,
+            0,
+            0,
+            2,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 1,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 3,
+                "give": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 3,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 1,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    2,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    2,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 2,
+          "turn": 40,
+          "version": 175,
+          "target": 1,
+          "hand": [
+            1,
+            1,
+            0,
+            1,
+            2
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 0,
+                "give": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 2,
+          "turn": 48,
+          "version": 216,
+          "target": 1,
+          "hand": [
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 0,
+                "give": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 483100001,
+      "chance_seed": 1932400005,
+      "examined_turns_with_offer_menu": 54,
+      "stock_trace": "efe03bae2bc8a74785e17ec8230f8c66589e7b5dbeb2d96ce48183d7e10be0d5",
+      "roots": [
+        {
+          "actor": 3,
+          "turn": 29,
+          "version": 133,
+          "target": 1,
+          "hand": [
+            0,
+            0,
+            6,
+            1,
+            2
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 3,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 2,
+                "give": [
+                  0,
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "actor": 2,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 3,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 3,
+                "kind": "MARITIME_TRADE",
+                "give": [
+                  0,
+                  0,
+                  4,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "actor": 3,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 3,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    2,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 2,
+          "turn": 32,
+          "version": 149,
+          "target": 5,
+          "hand": [
+            0,
+            2,
+            1,
+            2,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 0,
+                "give": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 3,
+          "turn": 57,
+          "version": 275,
+          "target": 1,
+          "hand": [
+            0,
+            1,
+            1,
+            1,
+            2
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 3,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 3,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 0,
+                "give": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 3,
+                "kind": "BUILD_ROAD",
+                "target": 15
+              },
+              {
+                "actor": 3,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 0,
+          "turn": 58,
+          "version": 281,
+          "target": 18,
+          "hand": [
+            0,
+            2,
+            0,
+            3,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 0,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 3,
+                "give": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 3,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 0,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 1,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 483100002,
+      "chance_seed": 1932400010,
+      "examined_turns_with_offer_menu": 38,
+      "stock_trace": "35faa303170efaa485fc69b61639662b05284e3c95114acae9403260ea9ae38c",
+      "roots": [
+        {
+          "actor": 2,
+          "turn": 24,
+          "version": 103,
+          "target": 4,
+          "hand": [
+            0,
+            0,
+            2,
+            3,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 3,
+                "give": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "receive": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 3,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 2,
+          "turn": 28,
+          "version": 121,
+          "target": 4,
+          "hand": [
+            0,
+            1,
+            2,
+            5,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 2,
+                "kind": "MARITIME_TRADE",
+                "give": [
+                  0,
+                  0,
+                  0,
+                  4,
+                  0
+                ],
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 2,
+                "kind": "BUILD_ROAD",
+                "target": 18
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 1,
+          "turn": 35,
+          "version": 153,
+          "target": 0,
+          "hand": [
+            2,
+            0,
+            1,
+            2,
+            1
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 1,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 3,
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "actor": 3,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 1,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 1,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": true
+                }
+              ],
+              "missing_after_trade": 0,
+              "built_city": true
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": true
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  "accepted": true
+                }
+              ],
+              "missing_after_trade": 0,
+              "built_city": true
+            }
+          }
+        },
+        {
+          "actor": 3,
+          "turn": 37,
+          "version": 162,
+          "target": 16,
+          "hand": [
+            1,
+            1,
+            1,
+            0,
+            3
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 3,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 2,
+                "give": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "actor": 2,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 3,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 3,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    2,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    1,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    2,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 2,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 1,
+          "turn": 39,
+          "version": 170,
+          "target": 0,
+          "hand": [
+            1,
+            0,
+            1,
+            1,
+            2
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 1,
+                "kind": "PLAY_KNIGHT_CARD"
+              },
+              {
+                "actor": 1,
+                "kind": "MOVE_ROBBER",
+                "target": 7
+              },
+              {
+                "actor": 1,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 1,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 0,
+                "give": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "receive": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 1,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 0,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 1,
+          "turn": 43,
+          "version": 191,
+          "target": 0,
+          "hand": [
+            2,
+            0,
+            0,
+            0,
+            3
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 1,
+                "kind": "PLAY_KNIGHT_CARD"
+              },
+              {
+                "actor": 1,
+                "kind": "MOVE_ROBBER",
+                "target": 7
+              },
+              {
+                "actor": 1,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "board": 483100003,
+      "chance_seed": 1932400015,
+      "examined_turns_with_offer_menu": 29,
+      "stock_trace": "256d8231c29e77f293b2673060a9acfe7872930274f2b8e6a5674a02a7e56378",
+      "roots": [
+        {
+          "actor": 2,
+          "turn": 16,
+          "version": 65,
+          "target": 4,
+          "hand": [
+            3,
+            1,
+            0,
+            0,
+            4
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 0,
+                "give": [
+                  2,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": true
+                }
+              ],
+              "missing_after_trade": 1,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 0,
+          "turn": 18,
+          "version": 74,
+          "target": 11,
+          "hand": [
+            3,
+            0,
+            0,
+            0,
+            4
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 0,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 3,
+                "give": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "receive": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 3,
+                "kind": "ACCEPT_TRADE"
+              },
+              {
+                "actor": 0,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 2,
+          "turn": 20,
+          "version": 80,
+          "target": 4,
+          "hand": [
+            2,
+            1,
+            1,
+            0,
+            3
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 3,
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              },
+              {
+                "actor": 3,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "BUILD_ROAD",
+                "target": 19
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [
+                {
+                  "recipient": 3,
+                  "give": [
+                    1,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                },
+                {
+                  "recipient": 3,
+                  "give": [
+                    0,
+                    1,
+                    0,
+                    0,
+                    0
+                  ],
+                  "receive": [
+                    0,
+                    0,
+                    0,
+                    1,
+                    0
+                  ],
+                  "accepted": false
+                }
+              ],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 2,
+          "turn": 24,
+          "version": 95,
+          "target": 4,
+          "hand": [
+            2,
+            0,
+            1,
+            0,
+            5
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 2,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 1,
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                "receive": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 1,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 2,
+                "kind": "MARITIME_TRADE",
+                "give": [
+                  0,
+                  0,
+                  0,
+                  0,
+                  4
+                ],
+                "receive": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 2,
+                "kind": "BUILD_ROAD",
+                "target": 25
+              },
+              {
+                "actor": 2,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 0,
+          "turn": 26,
+          "version": 103,
+          "target": 46,
+          "hand": [
+            4,
+            0,
+            3,
+            0,
+            3
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 0,
+                "kind": "PROPOSE_TRADE",
+                "recipient": 1,
+                "give": [
+                  1,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "actor": 1,
+                "kind": "REJECT_TRADE"
+              },
+              {
+                "actor": 0,
+                "kind": "MARITIME_TRADE",
+                "give": [
+                  4,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "receive": [
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ]
+              },
+              {
+                "actor": 0,
+                "kind": "BUY_DEVELOPMENT_CARD"
+              },
+              {
+                "actor": 0,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        },
+        {
+          "actor": 0,
+          "turn": 34,
+          "version": 145,
+          "target": 46,
+          "hand": [
+            0,
+            0,
+            2,
+            0,
+            3
+          ],
+          "shortfall": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "stock": {
+            "built_any_city": false,
+            "built_target": false,
+            "actual_moves": [
+              {
+                "actor": 0,
+                "kind": "END_TURN"
+              }
+            ]
+          },
+          "arms": {
+            "bundle": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            },
+            "bundle_then_singles": {
+              "proposals": [],
+              "missing_after_trade": 2,
+              "built_city": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

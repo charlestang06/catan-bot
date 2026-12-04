@@ -25,9 +25,17 @@ final class PlannerBridge implements AutoCloseable {
     });
 
     PlannerBridge() throws IOException {
-        worker = new ProcessBuilder(System.getProperty("catan.python", "python3"),
-                "-u", "-m", "colonist_rl.adapters.jsettlers")
-                .redirectError(ProcessBuilder.Redirect.INHERIT).start();
+        String python = System.getProperty("catan.python", "python3");
+        String opponent = PlannerClient.opponentName();
+        // A recorded experiment may pin a separate worker and source snapshot.
+        String snapshot = System.getProperty("catan.dynamicWorker");
+        ProcessBuilder builder = "v9-dynamic".equals(opponent) && snapshot != null
+                ? new ProcessBuilder(python, "-u", snapshot)
+                : new ProcessBuilder(python, "-u", "-m", "colonist_rl.adapters.jsettlers");
+        builder.environment().put("CATAN_PRACTICE_OPPONENT", opponent);
+        if ("v9-dynamic".equals(opponent))
+            builder.environment().put("PYTHONHASHSEED", "917406");
+        worker = builder.redirectError(ProcessBuilder.Redirect.INHERIT).start();
         input = new BufferedReader(new InputStreamReader(worker.getInputStream(), StandardCharsets.UTF_8));
         output = new BufferedWriter(new OutputStreamWriter(worker.getOutputStream(), StandardCharsets.UTF_8));
     }

@@ -256,5 +256,9 @@ class RoadGrantPlanner(FourthSeatOpening):
     def waiting_cost_decision(self):
         return self.stock.waiting_cost_decision
 
+    @property
+    def opening_urgency_decision(self):
+        return self.stock.opening_urgency_decision
+
     def building_point_ceiling(self, view):
         return self.stock.building_point_ceiling(view)

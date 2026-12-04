@@ -396,10 +396,10 @@ def _lineup(value, *, allow_native=False):
 
     allowed = ("random", "heuristic", "historical", "greedy_no_trade")
     if allow_native:
-        allowed += NATIVE_IDS
+        allowed += ("v9",) + NATIVE_IDS
     if len(value) != 3 or any(p not in allowed for p in value):
         raise ValueError(
-            "opponent_lineup requires three random/heuristic/historical/greedy_no_trade entries"
+            f"opponent_lineup requires three entries from {', '.join(allowed)}"
         )
     return value
 
@@ -454,13 +454,18 @@ class _MatchDriver:
                 lineup[(p - learner - 1) % 4]
                 if lineup is not None
                 else baseline
-                if baseline in NATIVE_IDS
+                if baseline in NATIVE_IDS or baseline == "v9"
                 else "greedy_no_trade"
                 if baseline == "greedy_no_trade"
                 else "random"
                 if baseline == "random" or (baseline == "mixed" and p == (learner + 2) % 4)
                 else "heuristic"
             )
+            if kind == "v9":
+                from .dynamic_play import dynamic_v9_player
+
+                self.policies[p] = dynamic_v9_player()
+                continue
             if kind in NATIVE_IDS:
                 self.native_opponents[p] = NativeOpponentRunner(
                     env, p, kind, planning_seed=seed * 97 + p

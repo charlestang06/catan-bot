@@ -8,19 +8,81 @@ Requires Python 3.11+. From the repository root:
 
 ```sh
 uv sync --extra dev
-uv run colonist-rl simulate --candidate planner --games 4
+uv run colonist-rl simulate --games 4
 uv run pytest -q
 ```
 
-For an offline match against tournament-trained opponents, run `./integrations/jsettlers/play.sh --human-trained` and choose **Practice**. Omit the flag to play standard v8. [JSettlers2 setup](integrations/jsettlers/README.md)
+For an offline match against three dynamic V9 opponents, run `./integrations/jsettlers/play.sh` and choose **Practice**. Select `--human-trained` for tournament-trained opponents or `--v8` for the earlier planner. [JSettlers2 setup](integrations/jsettlers/README.md)
 
 ## Current planner
 
-The four-player default, `public-planner-v8`, chooses roads toward specific settlement sites, revises the route as the board changes, and takes a proven scoring finish first. It prices city and settlement trades before using learned prices for roads and development cards. Use `--planner-pricing protected` for the earlier pricing rule. [Destination results](docs/experiments/destination-policy-promotion-2026-12-03/RESULT.md) · [Trade pricing](docs/trades.md#priced-planner-offers)
+The default player in four-player simulation, evaluation and desktop Practice is **V9 with dynamic trading**. It can negotiate with several opponents, trade again after a deal or a build, and spend the cards it acquires during the same turn. In `simulate` and `evaluate`, use `--candidate v8` to select the earlier planner. [Trading results](docs/experiments/dynamic-market-arena/README.md)
 
-In fourth seat, the planner can reverse its two setup placements to start with a funded road. This raised road-funded starts from 21 to 127 in 256 matched games. Both versions won 74. Use `--no-fourth-seat-road-grant` with `simulate` or `evaluate` for the previous ordering.
+The V8 planner experiments remain available with `--candidate planner`. In fourth seat, reversing the two setup placements raised road-funded starts from 21 to 127 in 256 matched games. Both versions won 74. Use `--no-fourth-seat-road-grant` with that candidate for the previous ordering.
 
 Optional experiments include `--rival-purchases` for predicting the next rival purchase and `--waiting-cost` for pricing a development card before settling. [Rival purchases](docs/experiments/v8-rival-purchase/README.md) · [Waiting-cost example and results](docs/experiments/waiting-cost-pricer/README.md)
+
+## V9 architecture
+
+V9 observes the board and its own cards, then chooses how to act. A graph neural network ranks opening settlement sites, an economic model values purchases and incoming trades, and a limited simulation compares spending decisions. On its own turn a negotiation policy also compares trading toward a purchase with holding cards or using a port. Proven winning sequences take priority. [Playing policy](src/colonist_rl/planner/v9.py) · [Negotiation policy](src/colonist_rl/dynamic_trade_policy.py)
+
+```mermaid
+flowchart TD
+    OBS["Player observation<br/>Public board, own hand, legal actions,<br/>public events and opponent beliefs"]
+    OBS --> BASE["Tactical planner<br/>Road destinations • Purchase funding<br/>Development-card tactics • Winning sequences"]
+    BASE --> MARKET["Trade evaluator<br/>Value exchanges and predict acceptance"]
+    MARKET --> ROUTE{"Decision type"}
+
+    ROUTE -->|Opening settlement| OPEN["Graph neural network<br/>Rank legal settlement sites"]
+    OPEN --> ACTION["Execute one legal action"]
+
+    ROUTE -->|Incoming trade| TRADE["Learned economic comparison<br/>Our benefit versus proposer benefit<br/>Veto trades that enable a proven win"]
+    TRADE --> ACTION
+    ROUTE -->|Own-turn offer| OUT["Dynamic negotiation<br/>Choose a price and invite one or more opponents"]
+    OUT -->|Settle or replan| OBS
+
+    ROUTE -->|Ordinary spending| PROOF{"Proven winning<br/>sequence available?"}
+    PROOF -->|Yes| KEEP["Preserve winning action"]
+    KEEP --> ACTION
+    PROOF -->|No| VALUE["Learned economic ranker<br/>Compare city, settlement, road,<br/>development card, bank trade and saving"]
+    VALUE --> SEARCH["Bounded future search<br/>Compare eligible actions using<br/>12 shared futures × 5 own turns"]
+    SEARCH --> ARB["Final arbitration<br/>Override only when improvement<br/>exceeds the required margin"]
+    ARB --> ACTION
+
+    ROUTE -->|Other decisions| FALLBACK["Use tactical planner's action"]
+    FALLBACK --> ACTION
+    ACTION --> ENV["Game engine<br/>Validate and apply action"]
+    ENV -->|Updated observation| OBS
+
+    OW["Trained opening weights"] -.-> OPEN
+    EW["Economic weights learned<br/>from eventual game winners"] -.-> VALUE
+    EW -.-> TRADE
+```
+
+For spending decisions that reach simulation, the path is **observe → propose → value alternatives → simulate → compare → act**. Alternatives face the same sampled future dice and development cards so their outcomes can be compared. The player changes its proposed action only when the estimated advantage exceeds a margin. After executing one action, it observes the updated game and evaluates again.
+
+### Dynamic trading
+
+The default player can submit up to three offers, ask for or pay up to two cards at a time, and invite one, two, or all three opponents. Each accepted offer exchanges cards with exactly one partner. The player sees its new hand and can trade with someone else before it builds.
+
+On 512 matched four-player boards, dynamic trading won **186 games (36.33%)** versus **160 (31.25%)** for released V9. The gain was **5.08 percentage points** (paired 95% interval **+0.39 to +9.77**). It completed multiple trades on 744 turns. The biggest win gain came against tournament-trained opponents. Against three released V9 opponents it won 44 of 128 versus 43. A further 768 games compared repeat offers, wider invitations and two-card requests. [Full results and win-rate figure](docs/experiments/dynamic-market-arena/README.md)
+
+```mermaid
+flowchart TD
+    V["Own hand, public board and legal moves"] --> G{"Take a proven win?"}
+    G -->|Yes| A["Play the winning action"]
+    G -->|No| P["Compare prices for a road, settlement, city or development card<br/>against holding cards or using a port"]
+    P -->|Trade is worthwhile and budget remains| Q["Send one price to selected opponents"]
+    Q --> R["Each invited player checks its own hand and replies"]
+    R -->|No deal| U["Record explicit refusals"]
+    R -->|Deal| S["Settle once with a willing partner<br/>Update both hands"]
+    U --> V
+    S --> V
+    P -->|Act now| B["Build, buy, bank, play a card or end the turn"]
+    B -->|Still acting| V
+```
+
+Play a simulated game with `uv run colonist-rl simulate --games 1`, or play against three dynamic traders in desktop Practice with `./integrations/jsettlers/play.sh`. JSettlers settles the first legal acceptance. In the simulator, you can also let the proposer choose among willing partners. [Simulator options](docs/experiments/dynamic-trading/PLAY.md)
 
 ## Evaluate a planner change
 

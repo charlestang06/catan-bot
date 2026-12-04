@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from math import exp
+
 from ..board import BoardSpec, RulesConfig
 from ..consequences import PUBLIC_BUILD_COSTS
-from ..contracts import RESOURCES, Action, Building, Observation
+from ..contracts import RESOURCES, Action, Observation
 from ..settlement_sites import settlement_exclusion
 from .opening_position_value import OpeningCandidate, opening_slate, setup_stage
 
@@ -21,6 +23,19 @@ def _site_pips(board: BoardSpec) -> list[list[int]]:
     return production
 
 
+# Frozen logistic fit from tournament-return-survival/run.py (70 development boards).
+_RETURN_WEIGHTS = (
+    7.051177808023472, 0.5514507329213171, -0.12662355349099216, 1.44440923058414,
+    -0.2698991592202686, -0.31084549012827495, -0.503858742202857, 0.24296233211655,
+)
+
+
+def _return_probability(seat, greedy_survivor, strength, strongest_threat, threat_count, port):
+    features = (1, seat, seat == 1, greedy_survivor, strength, strongest_threat, threat_count, port)
+    logit = sum(x * w for x, w in zip(features, _RETURN_WEIGHTS, strict=True))
+    return 1 / (1 + exp(-logit))
+
+
 def _settlement(view: Observation, incumbent: Action, stage: int) -> Action:
     board = view.board
     pips = _site_pips(board)
@@ -31,25 +46,34 @@ def _settlement(view: Observation, incumbent: Action, stage: int) -> Action:
     rival_scores = [sum(site) + 0.22 * weight for site, weight in zip(pips, weighted)]
     sites = {action.target for action in view.legal_actions}
 
+    exclusion = [{v} for v in range(len(board.vertices))]
+    for a, b in board.edges:
+        exclusion[a].add(b)
+        exclusion[b].add(a)
+    ports = {v for port in board.ports for v in port.vertices}
+
     def score(option: OpeningCandidate) -> float:
         site = option.action.target
-        complement = 0
+        complement = 0.0
         if stage == 1:
-            blocked = settlement_exclusion(board, (*view.buildings, Building(site, view.player_id)))
-            remaining = sites - blocked
-            # In the four-seat snake, seats 0, 1, 2, 3 wait through 6, 4, 2, 0 picks.
-            for _ in range(2 * (3 - view.player_id)):
+            legal = sites - exclusion[site]
+            remaining = legal.copy()
+            seat = view.player_id
+            for _ in range(2 * (3 - seat)):
                 if not remaining:
                     break
-                pick = max(remaining, key=rival_scores.__getitem__)
-                remaining -= settlement_exclusion(board, (Building(pick, view.player_id),))
-            complement = max(
-                (
-                    sum(pips[v]) + 2 * sum(a + b > 0 for a, b in zip(pips[site], pips[v]))
-                    for v in remaining
-                ),
-                default=0,
-            )
+                pick = max(sorted(remaining, key=board.vertices.__getitem__),
+                           key=rival_scores.__getitem__)
+                remaining -= exclusion[pick]
+            for v in legal:
+                quality = sum(pips[v]) + 2 * sum(a + b > 0 for a, b in zip(pips[site], pips[v]))
+                if seat < 3:
+                    threats = exclusion[v] & legal
+                    quality *= _return_probability(
+                        seat, v in remaining, rival_scores[v],
+                        max(rival_scores[u] for u in threats), len(threats), v in ports,
+                    )
+                complement = max(complement, quality)
         return option.recipe_score + 0.38 * complement + 0.15 * weighted[site]
 
     return max(opening_slate(view, incumbent, start_from_recipe=True), key=score).action

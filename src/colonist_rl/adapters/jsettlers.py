@@ -107,14 +107,19 @@ def _belief(player, cards, resource_count):
 
 
 class _Session:
-    def __init__(self):
-        opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v8")
+    def __init__(self, opponent=None):
+        if opponent is None:
+            opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9-dynamic")
         if opponent == "human-trained":
             from ..planner.human_opponent import HumanTournamentPolicy
 
             self.policy = HumanTournamentPolicy()
         elif opponent == "v8":
             self.policy = PlannerPolicy()
+        elif opponent in ("v9", "v9-dynamic"):
+            from ..planner.v9 import V9Policy
+
+            self.policy = V9Policy()
         else:
             raise ValueError(f"Unknown Practice opponent {opponent!r}")
         self.board = None
@@ -169,6 +174,7 @@ class _Session:
             menu,
             propose,
             events,
+            *trade_replies,
         ) = request
         if board is not None:
             self.board = _ClassicBoard(*board)
@@ -185,6 +191,20 @@ class _Session:
         native = sorted((player[0] for player in players), key=lambda pn: (pn - first) % 4)
         seats = {pn: index for index, pn in enumerate(native)}
         actor, owner = seats[seat], seats[turn]
+        observe_reply = getattr(self.policy, "observe_trade_reply", None)
+        if trade_replies and trade_replies[0] is not None and observe_reply is not None:
+            quote_version, quote_turn, recipient, accepted = trade_replies[0]
+            if recipient in seats and type(accepted) is bool:
+                learned = observe_reply(
+                    quote_version, quote_turn, seats[recipient], accepted=accepted
+                )
+                if self.trace and learned:
+                    kind = "accept" if accepted else "reject"
+                    print(
+                        f"Catan Practice trade reply turn={quote_turn} quote={quote_version} "
+                        f"proposer={seat} recipient={recipient} outcome={kind}",
+                        file=sys.stderr,
+                    )
         offer = None
         if trade is not None:
             proposer, give, receive = trade
@@ -241,7 +261,12 @@ class _Session:
 
 
 def main():
-    session = _Session()
+    opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9-dynamic")
+    session = _Session(opponent)
+    if opponent == "v9-dynamic":
+        from .jsettlers_market import DesktopMarketPolicy
+
+        session = DesktopMarketPolicy(session)
     for line in sys.stdin:
         print(*session.choose(json.loads(line)), flush=True)
 

@@ -2,10 +2,11 @@
 set -euo pipefail
 
 case "$#:${1:-}" in
-    0:) export CATAN_PRACTICE_OPPONENT=v8 ;;
+    0:|1:--dynamic-trading) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
+    1:--v8) export CATAN_PRACTICE_OPPONENT=v8 ;;
     1:--human-trained) export CATAN_PRACTICE_OPPONENT=human-trained ;;
-    1:--help) echo "Usage: $0 [--human-trained]"; exit 0 ;;
-    *) echo "Usage: $0 [--human-trained]" >&2; exit 2 ;;
+    1:--help) echo "Usage: $0 [--v8 | --human-trained | --dynamic-trading] (default: dynamic V9)"; exit 0 ;;
+    *) echo "Usage: $0 [--v8 | --human-trained | --dynamic-trading]" >&2; exit 2 ;;
 esac
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
@@ -59,5 +60,10 @@ javac --release 8 -encoding UTF-8 -cp "$jar" -d "$runtime/build" \
     integrations/jsettlers/java/soc/client/PlannerPractice.java
 
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
+replay_dir=
+if [[ "${CATAN_REPLAY:-false}" == true ]]; then
+    replay_dir="$runtime/replays"
+fi
 exec java -Dcatan.python="$python" -Dcatan.trace="${CATAN_TRACE:-false}" \
+    -Dcatan.replayDir="$replay_dir" \
     -cp "$runtime/build:$jar" soc.client.PlannerPractice

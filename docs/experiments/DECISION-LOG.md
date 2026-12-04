@@ -2,6 +2,12 @@
 
 Add a dated row with the decision, the result that drove it and an evidence link. Identify superseded decisions. Keep methods and secondary outcomes in the linked report.
 
+## December 4, 2026
+
+| Experiment | Decision and evidence |
+| --- | --- |
+| Dynamic domestic trading | Make dynamic V9 the default for four-player simulation, evaluation and desktop Practice. It won 186/512 versus 160/512 for single-offer V9 (+5.08 percentage points, paired 95% interval +0.39 to +9.77). Users can still select V8 and tournament-trained Practice opponents. [Matched outcomes and feature comparisons](dynamic-market-arena/README.md) |
+
 ## December 3, 2026
 
 | Experiment | Decision and evidence |

@@ -1,0 +1,278 @@
+{
+  "archive_sha256": "48290aa5e74efafea4738bdb99a04cad51352fcf19cd281c510b7c1d147ecf66",
+  "checked_board_pairs": 512,
+  "checked_common_dice_turns": 30348,
+  "checked_score_groups": 7,
+  "dynamic_focal_turn_example": {
+    "board_seed": 497620000,
+    "field": "v9",
+    "focal_seat": 0,
+    "profile": "first_accept",
+    "quotes": [
+      {
+        "focal_asks": {
+          "wood": 1
+        },
+        "focal_offers": {
+          "sheep": 1
+        },
+        "invited": [
+          1
+        ],
+        "newly_legal_purchase_kinds_immediately_after_settlement": [],
+        "ordinal": 1,
+        "replies_in_order": [
+          {
+            "seat": 1,
+            "willing": true
+          }
+        ],
+        "settled_with": 1
+      },
+      {
+        "focal_asks": {
+          "brick": 1
+        },
+        "focal_offers": {
+          "ore": 1
+        },
+        "invited": [
+          2
+        ],
+        "newly_legal_purchase_kinds_immediately_after_settlement": [],
+        "ordinal": 2,
+        "replies_in_order": [
+          {
+            "seat": 2,
+            "willing": false
+          }
+        ],
+        "settled_with": null
+      },
+      {
+        "focal_asks": {
+          "brick": 1
+        },
+        "focal_offers": {
+          "ore": 2
+        },
+        "invited": [
+          2
+        ],
+        "newly_legal_purchase_kinds_immediately_after_settlement": [
+          "BUILD_ROAD",
+          "BUILD_SETTLEMENT"
+        ],
+        "ordinal": 3,
+        "replies_in_order": [
+          {
+            "seat": 2,
+            "willing": true
+          }
+        ],
+        "settled_with": 2
+      }
+    ],
+    "turn": 58
+  },
+  "example_selection": "Earliest board and turn with at least two settled focal quotes with distinct partners. Fallback priority is multiple settlements, then multiple submissions.",
+  "focal_by_arm": {
+    "dynamic": {
+      "audience_size": {
+        "1": {
+          "quotes": 6891,
+          "replies": 6891,
+          "settlements": 1752,
+          "willing_replies": 1752
+        },
+        "2": {
+          "quotes": 4417,
+          "replies": 8160,
+          "settlements": 2055,
+          "willing_replies": 2415
+        },
+        "3": {
+          "quotes": 1273,
+          "replies": 3266,
+          "settlements": 811,
+          "willing_replies": 1130
+        }
+      },
+      "basket_card_counts_offered_for_requested": {
+        "1_for_1": {
+          "quotes": 7209,
+          "replies": 11038,
+          "settlements": 2875,
+          "willing_replies": 3314
+        },
+        "1_for_2": {
+          "quotes": 1183,
+          "replies": 1433,
+          "settlements": 131,
+          "willing_replies": 137
+        },
+        "2_for_1": {
+          "quotes": 3331,
+          "replies": 4768,
+          "settlements": 1388,
+          "willing_replies": 1607
+        },
+        "2_for_2": {
+          "quotes": 858,
+          "replies": 1078,
+          "settlements": 224,
+          "willing_replies": 239
+        }
+      },
+      "focal_as_recipient": {
+        "settlements": 1977,
+        "turns_accepting_at_least_two_settled_deals": 36
+      },
+      "focal_proposer_turns": {
+        "turns_settling_with_two_or_more_distinct_partners": 503,
+        "turns_with_any_quote": 5965,
+        "turns_with_multi_partner_replies_to_one_quote": 555,
+        "turns_with_multiple_settlements": 744,
+        "turns_with_repeat_quotes": 3962,
+        "turns_with_three_settlements": 96
+      },
+      "proposer_selection": {
+        "all_quotes": 6375,
+        "multi_recipient_quotes": 2894,
+        "quotes_with_multiple_willing": 593,
+        "selected_after_first_willing": 322,
+        "settled_with_multiple_willing": 593
+      },
+      "requested_card_composition": {
+        "single_card": {
+          "quotes": 10540,
+          "replies": 15806,
+          "settlements": 4263,
+          "willing_replies": 4921
+        },
+        "two_distinct_resources": {
+          "quotes": 1715,
+          "replies": 2098,
+          "settlements": 285,
+          "willing_replies": 303
+        },
+        "two_of_one_resource": {
+          "quotes": 326,
+          "replies": 413,
+          "settlements": 70,
+          "willing_replies": 73
+        }
+      },
+      "turns_by_number_of_quotes_then_settlements": {
+        "1": {
+          "0": 547,
+          "1": 1456
+        },
+        "2": {
+          "0": 373,
+          "1": 601,
+          "2": 334
+        },
+        "3": {
+          "0": 1267,
+          "1": 977,
+          "2": 314,
+          "3": 96
+        }
+      }
+    },
+    "stock": {
+      "audience_size": {
+        "1": {
+          "quotes": 6440,
+          "replies": 6440,
+          "settlements": 3100,
+          "willing_replies": 3100
+        },
+        "2": {
+          "quotes": 0,
+          "replies": 0,
+          "settlements": 0,
+          "willing_replies": 0
+        },
+        "3": {
+          "quotes": 0,
+          "replies": 0,
+          "settlements": 0,
+          "willing_replies": 0
+        }
+      },
+      "basket_card_counts_offered_for_requested": {
+        "1_for_1": {
+          "quotes": 5604,
+          "replies": 5604,
+          "settlements": 2686,
+          "willing_replies": 2686
+        },
+        "1_for_2": {
+          "quotes": 0,
+          "replies": 0,
+          "settlements": 0,
+          "willing_replies": 0
+        },
+        "2_for_1": {
+          "quotes": 836,
+          "replies": 836,
+          "settlements": 414,
+          "willing_replies": 414
+        },
+        "2_for_2": {
+          "quotes": 0,
+          "replies": 0,
+          "settlements": 0,
+          "willing_replies": 0
+        }
+      },
+      "focal_as_recipient": {
+        "settlements": 2248,
+        "turns_accepting_at_least_two_settled_deals": 35
+      },
+      "focal_proposer_turns": {
+        "turns_settling_with_two_or_more_distinct_partners": 0,
+        "turns_with_any_quote": 6440,
+        "turns_with_multi_partner_replies_to_one_quote": 0,
+        "turns_with_multiple_settlements": 0,
+        "turns_with_repeat_quotes": 0,
+        "turns_with_three_settlements": 0
+      },
+      "proposer_selection": {
+        "all_quotes": 3202,
+        "multi_recipient_quotes": 0,
+        "quotes_with_multiple_willing": 0,
+        "selected_after_first_willing": 0,
+        "settled_with_multiple_willing": 0
+      },
+      "requested_card_composition": {
+        "single_card": {
+          "quotes": 6440,
+          "replies": 6440,
+          "settlements": 3100,
+          "willing_replies": 3100
+        },
+        "two_distinct_resources": {
+          "quotes": 0,
+          "replies": 0,
+          "settlements": 0,
+          "willing_replies": 0
+        },
+        "two_of_one_resource": {
+          "quotes": 0,
+          "replies": 0,
+          "settlements": 0,
+          "willing_replies": 0
+        }
+      },
+      "turns_by_number_of_quotes_then_settlements": {
+        "1": {
+          "0": 3340,
+          "1": 3100
+        }
+      }
+    }
+  }
+}

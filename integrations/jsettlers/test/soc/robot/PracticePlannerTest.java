@@ -2,8 +2,11 @@
 package soc.robot;
 
 import colonist.jsettlers.PlannerClient;
+import java.lang.reflect.Field;
 import java.util.Collections;
+import java.util.Random;
 import soc.baseclient.ServerConnectInfo;
+import soc.game.SOCBoard;
 import soc.game.SOCCity;
 import soc.game.SOCDevCardConstants;
 import soc.game.SOCGame;
@@ -16,6 +19,9 @@ import soc.game.SOCRoad;
 import soc.game.SOCSettlement;
 import soc.game.SOCTradeOffer;
 import soc.message.SOCDevCardAction;
+import soc.message.SOCAcceptOffer;
+import soc.message.SOCMakeOffer;
+import soc.message.SOCMessage;
 import soc.message.SOCPutPiece;
 import soc.server.SOCServer;
 import soc.util.CappedQueue;
@@ -29,8 +35,10 @@ public final class PracticePlannerTest {
         int roads;
         int rolls;
         int cardsBought;
+        int citiesRequested;
         int bankTrades;
         int ends;
+        SOCTradeOffer sent;
 
         Loopback() {
             this("focal");
@@ -85,7 +93,16 @@ public final class PracticePlannerTest {
         }
 
         @Override
+        public void offerTrade(SOCGame game, SOCTradeOffer offer) {
+            sent = offer;
+        }
+
+        @Override
         public void buildRequest(SOCGame game, int piece) {
+            if (piece == SOCPlayingPiece.CITY && game.couldBuildCity(0)) {
+                citiesRequested++;
+                return;
+            }
             if (piece != SOCPlayingPiece.ROAD || !game.couldBuildRoad(0))
                 throw new AssertionError("expected the funded fallback road");
             game.buyRoad(0);
@@ -349,13 +366,68 @@ public final class PracticePlannerTest {
             throw new AssertionError("expected the real Practice worker to roll");
     }
 
-    public static void main(String[] args) {
+    /** Drive two native transfers through the real Python V9 worker and its normal play menu. */
+    private static void dynamicCity() throws Exception {
+        SOCGame game = new SOCGame("shop for a city");
+        Field random = SOCBoard.class.getDeclaredField("rand");
+        random.setAccessible(true);
+        ((Random) random.get(game.getBoard())).setSeed(2604);
+        game.getBoard().makeNewBoard(null);
+        for (int seat = 0; seat < 4; seat++)
+            game.addPlayer(seat == 0 ? "focal" : "other" + seat, seat);
+        game.setFirstPlayer(2); // Native and policy seat numbers differ.
+        game.setCurrentPlayerNumber(0);
+        game.setGameState(SOCGame.ROLL_OR_CARD);
+        game.updateAtTurn();
+        game.setGameState(SOCGame.PLAY1);
+        game.setCurrentDice(6);
+        game.setNumDevCards(25);
+        game.putPiece(new SOCSettlement(game.getPlayer(0), 0x67, null));
+        SOCResourceSet focal = game.getPlayer(0).getResources();
+        focal.add(2, SOCResourceConstants.WHEAT);
+        focal.add(2, SOCResourceConstants.WOOD);
+        focal.add(1, SOCResourceConstants.ORE);
+        for (int seat = 1; seat <= 2; seat++)
+            game.getPlayer(seat).getResources().add(1, SOCResourceConstants.ORE);
+        Loopback client = new Loopback();
+        PlannerClient planner = new PlannerClient(LOCAL, "focal", "");
+        CappedQueue<SOCMessage> incoming = new CappedQueue<>();
+        SOCRobotBrain brain = planner.createBrain(SOCServer.ROBOT_PARAMS_DEFAULT, game, incoming);
+        planner.robotBrains.put(game.getName(), brain);
+        planner.brainQs.put(game.getName(), incoming);
+        brain.client = client;
+        brain.setOurPlayerData();
+        for (int seat = 1; seat <= 2; seat++) {
+            client.sent = null;
+            brain.planAndDoActionForPLAY1();
+            SOCTradeOffer offer = client.sent;
+            if (offer == null || !offer.getTo()[seat] || !offer.getTo()[2] || offer.getTo()[0]
+                    || offer.getTo()[3] || !game.canMakeTrade(0, seat))
+                throw new AssertionError("expected a funded offer to ore seller " + seat);
+            if (offer.getGiveSet().getAmount(SOCResourceConstants.WOOD) != 1
+                    || offer.getGetSet().getAmount(SOCResourceConstants.ORE) != 1)
+                throw new AssertionError("expected one wood for one ore");
+            planner.treat(new SOCMakeOffer(game.getName(), offer));
+            game.makeTrade(0, seat);
+            planner.treat(new SOCAcceptOffer(game.getName(), seat, 0, offer.getGiveSet(), offer.getGetSet()));
+            brain.handleTradeResponse(seat, true);
+            game.getPlayer(0).setCurrentOffer(null);
+        }
+        if (!game.couldBuildCity(0))
+            throw new AssertionError("two transfers must fund the city this turn");
+        brain.planAndDoActionForPLAY1();
+        if (client.citiesRequested != 1)
+            throw new AssertionError("expected the worker to request the funded city");
+    }
+
+    public static void main(String[] args) throws Exception {
         switch (args[0]) {
         case "three-openings": threeOpenings(); break;
         case "pre-roll-roads": preRollWin(); break;
         case "winning-city-trade": cityTrade(); break;
         case "failed-worker-trades": failedWorkerTrades(); break;
         case "development-history": developmentHistory(); break;
+        case "dynamic-city": dynamicCity(); break;
         default: throw new IllegalArgumentException(args[0]);
         }
     }

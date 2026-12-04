@@ -5,8 +5,10 @@
 package soc.client;
 
 import colonist.jsettlers.PlannerClient;
+import colonist.jsettlers.PracticeReplayServer;
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.nio.file.Paths;
 import java.util.Properties;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
@@ -22,7 +24,10 @@ public final class PlannerPractice extends SOCPlayerClient {
     public boolean startPracticeGame(String name, SOCGameOptionSet options, boolean mainPanelActive) {
         ClientNetwork network = getNet();
         if (network.practiceServer == null) {
-            network.practiceServer = new SOCServer(SOCServer.PRACTICE_STRINGPORT, properties());
+            String directory = System.getProperty("catan.replayDir", "");
+            network.practiceServer = directory.isEmpty()
+                    ? new SOCServer(SOCServer.PRACTICE_STRINGPORT, properties())
+                    : new PracticeReplayServer(SOCServer.PRACTICE_STRINGPORT, properties(), Paths.get(directory));
             network.practiceServer.start();
         }
         return super.startPracticeGame(name, options, mainPanelActive);
@@ -47,7 +52,7 @@ public final class PlannerPractice extends SOCPlayerClient {
         }
 
         PlannerPractice client = new PlannerPractice();
-        String opponent = PlannerClient.usesHumanTraining() ? "Human-trained opponents" : "V8 opponents";
+        String opponent = PlannerClient.opponentLabel();
         JFrame frame = new JFrame("JSettlers " + Version.version() + " · " + opponent);
         int scale = SwingMainDisplay.checkDisplayScaleFactor(frame);
         SwingMainDisplay.scaleUIManagerFonts(scale);

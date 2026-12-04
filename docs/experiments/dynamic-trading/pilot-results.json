@@ -1,0 +1,3764 @@
+{
+  "release": {
+    "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+    "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21",
+    "files": 149
+  },
+  "games": [
+    {
+      "initial_board_sha256": "db64fa12201e0d384b3f3def00782f7f431d7d821816e2d92b00132c4aafeb3e",
+      "initial_deck_sha256": "dc8f5632dc0ff860ca25d1743af2f72c042cb20aaafa1ee5d84f79b019c4230d",
+      "board_seed": 483100000,
+      "focal_seat": 0,
+      "arm": "stock",
+      "chance_seed": 1932400000,
+      "action_trace_sha256": "5630ac80aaa674b7758caea3271f4a064c5019db052fbe1f105525ef458330fc",
+      "turns": 73,
+      "actions": 381,
+      "points": [
+        9,
+        7,
+        5,
+        10
+      ],
+      "winner": 3,
+      "offers": 56,
+      "completed_trades": 17,
+      "focal_proposals": 15,
+      "accepted_focal_proposals": 5,
+      "followup_proposals": 0,
+      "accepted_followup_proposals": 0,
+      "turns_with_multiple_focal_deals": [],
+      "followups_unlocking_purchase_kind": 0,
+      "multiple_proposal_journals": {},
+      "matching_rolls": 68
+    },
+    {
+      "initial_board_sha256": "db64fa12201e0d384b3f3def00782f7f431d7d821816e2d92b00132c4aafeb3e",
+      "initial_deck_sha256": "dc8f5632dc0ff860ca25d1743af2f72c042cb20aaafa1ee5d84f79b019c4230d",
+      "board_seed": 483100000,
+      "focal_seat": 0,
+      "arm": "repeat",
+      "chance_seed": 1932400000,
+      "action_trace_sha256": "d4b2acc73bd44bb93b807090d841098e707080f9cab6cdd2eeea8ec883fdc179",
+      "turns": 83,
+      "actions": 457,
+      "points": [
+        9,
+        10,
+        7,
+        5
+      ],
+      "winner": 1,
+      "offers": 80,
+      "completed_trades": 28,
+      "focal_proposals": 35,
+      "accepted_focal_proposals": 10,
+      "followup_proposals": 19,
+      "accepted_followup_proposals": 6,
+      "turns_with_multiple_focal_deals": [
+        82
+      ],
+      "followups_unlocking_purchase_kind": 1,
+      "multiple_proposal_journals": {
+        "6": [
+          {
+            "ordinal": 1,
+            "recipient": 3,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              1,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": true,
+            "hand_after": [
+              0,
+              0,
+              1,
+              3,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "14": [
+          {
+            "ordinal": 1,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              0,
+              3,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": true,
+            "hand_after": [
+              0,
+              0,
+              1,
+              1,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "18": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "22": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              1,
+              3,
+              1,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              1,
+              1,
+              3,
+              1,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              1,
+              3,
+              1,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              1,
+              1,
+              3,
+              1,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "ordinal": 3,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              3,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": true,
+            "hand_after": [
+              1,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "30": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": true,
+            "hand_after": [
+              0,
+              1,
+              0,
+              2,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "38": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              0,
+              1,
+              5,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              1,
+              5,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              2,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              0,
+              1,
+              5,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              1,
+              5,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              1,
+              5,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              1,
+              5,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "42": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "46": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              0,
+              5,
+              4,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              3,
+              0,
+              5,
+              4,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              0,
+              5,
+              4,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              3,
+              0,
+              5,
+              4,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              0,
+              2,
+              4,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              3,
+              0,
+              2,
+              4,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "62": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              1,
+              1,
+              3,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              1,
+              1,
+              1,
+              3,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              1,
+              1,
+              1,
+              3,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              0,
+              1,
+              1,
+              4,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "74": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              1,
+              3,
+              4,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              0,
+              1,
+              3,
+              4,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              3,
+              4,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              3,
+              4,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "ordinal": 3,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              3,
+              4,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              3,
+              4,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "78": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              2,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              2,
+              3,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              2,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              2,
+              3,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "82": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              1,
+              1,
+              2,
+              3,
+              4
+            ],
+            "purchases_before": [
+              "BUILD_CITY",
+              "BUILD_ROAD",
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              1,
+              1,
+              3,
+              3,
+              3
+            ],
+            "purchases_after": [
+              "BUILD_CITY",
+              "BUILD_ROAD",
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUILD_CITY"
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              1,
+              1,
+              3,
+              1,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              1,
+              0,
+              3,
+              2,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              0,
+              3,
+              2,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              3,
+              2,
+              0
+            ],
+            "purchases_after": []
+          }
+        ]
+      },
+      "matching_rolls": 68
+    },
+    {
+      "initial_board_sha256": "39038c8504982423c074274f3c43d090552c04850b21f8b20fa8823fd9b74575",
+      "initial_deck_sha256": "e5c31c709e33c50778160e87cee9ab72b0caa033fbbcfe2f0e07264d0a251fac",
+      "board_seed": 483100001,
+      "focal_seat": 1,
+      "arm": "stock",
+      "chance_seed": 1932400005,
+      "action_trace_sha256": "efe03bae2bc8a74785e17ec8230f8c66589e7b5dbeb2d96ce48183d7e10be0d5",
+      "turns": 59,
+      "actions": 290,
+      "points": [
+        5,
+        10,
+        4,
+        3
+      ],
+      "winner": 1,
+      "offers": 41,
+      "completed_trades": 20,
+      "focal_proposals": 10,
+      "accepted_focal_proposals": 3,
+      "followup_proposals": 0,
+      "accepted_followup_proposals": 0,
+      "turns_with_multiple_focal_deals": [],
+      "followups_unlocking_purchase_kind": 0,
+      "multiple_proposal_journals": {},
+      "matching_rolls": 54
+    },
+    {
+      "initial_board_sha256": "39038c8504982423c074274f3c43d090552c04850b21f8b20fa8823fd9b74575",
+      "initial_deck_sha256": "e5c31c709e33c50778160e87cee9ab72b0caa033fbbcfe2f0e07264d0a251fac",
+      "board_seed": 483100001,
+      "focal_seat": 1,
+      "arm": "repeat",
+      "chance_seed": 1932400005,
+      "action_trace_sha256": "1f3e29dd589af46dcf8441e5b3453493842b75505251c1857da75188944d033e",
+      "turns": 75,
+      "actions": 439,
+      "points": [
+        5,
+        10,
+        7,
+        4
+      ],
+      "winner": 1,
+      "offers": 75,
+      "completed_trades": 29,
+      "focal_proposals": 31,
+      "accepted_focal_proposals": 7,
+      "followup_proposals": 14,
+      "accepted_followup_proposals": 3,
+      "turns_with_multiple_focal_deals": [
+        43,
+        55
+      ],
+      "followups_unlocking_purchase_kind": 0,
+      "multiple_proposal_journals": {
+        "15": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              4,
+              2,
+              4,
+              0,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              4,
+              2,
+              4,
+              0,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "ordinal": 2,
+            "recipient": 0,
+            "give": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              1,
+              4,
+              0,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              1,
+              1,
+              5,
+              0,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_SETTLEMENT"
+          }
+        ],
+        "19": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 2,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "23": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              6,
+              0,
+              4,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              6,
+              0,
+              4,
+              1,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              6,
+              0,
+              4,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              6,
+              0,
+              4,
+              1,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "purchase": "BUILD_SETTLEMENT"
+          }
+        ],
+        "31": [
+          {
+            "ordinal": 1,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              4,
+              1,
+              2,
+              0,
+              2
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              4,
+              1,
+              2,
+              0,
+              2
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 2,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              4,
+              1,
+              2,
+              0,
+              2
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              4,
+              1,
+              2,
+              0,
+              2
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "35": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "purchases_after": []
+          }
+        ],
+        "39": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              3,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              3,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              3,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              3,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          }
+        ],
+        "43": [
+          {
+            "ordinal": 1,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              3,
+              1,
+              3,
+              0,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              3,
+              1,
+              2,
+              1,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": true,
+            "hand_after": [
+              2,
+              0,
+              3,
+              0,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "ordinal": 3,
+            "recipient": 3,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "47": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "51": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              0,
+              1
+            ],
+            "purchases_after": []
+          }
+        ],
+        "55": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              2,
+              2
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              0,
+              1,
+              1,
+              3,
+              2
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              1,
+              3,
+              2
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              1,
+              3,
+              2
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUILD_SETTLEMENT"
+          },
+          {
+            "ordinal": 3,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              0,
+              0,
+              2
+            ],
+            "purchases_before": [],
+            "accepted": true,
+            "hand_after": [
+              0,
+              0,
+              0,
+              1,
+              1
+            ],
+            "purchases_after": []
+          }
+        ],
+        "63": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              6,
+              2,
+              3,
+              2,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              6,
+              2,
+              3,
+              2,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              3,
+              0,
+              1,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              3,
+              3,
+              0,
+              1,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          }
+        ],
+        "67": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              0,
+              1,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              0,
+              1,
+              1
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              0,
+              1,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              0,
+              1,
+              1
+            ],
+            "purchases_after": []
+          }
+        ]
+      },
+      "matching_rolls": 54
+    },
+    {
+      "initial_board_sha256": "3e4073f7ed1548ceeef24766390faec54837aaa4059c588b35e1b10ee16e5df6",
+      "initial_deck_sha256": "35f1b7e5f60a65ee9c61ec8fa02117ea8f15ec86722fe73ce840be337ec10b32",
+      "board_seed": 483100002,
+      "focal_seat": 2,
+      "arm": "stock",
+      "chance_seed": 1932400010,
+      "action_trace_sha256": "35faa303170efaa485fc69b61639662b05284e3c95114acae9403260ea9ae38c",
+      "turns": 85,
+      "actions": 439,
+      "points": [
+        4,
+        9,
+        5,
+        10
+      ],
+      "winner": 3,
+      "offers": 60,
+      "completed_trades": 28,
+      "focal_proposals": 14,
+      "accepted_focal_proposals": 4,
+      "followup_proposals": 0,
+      "accepted_followup_proposals": 0,
+      "turns_with_multiple_focal_deals": [],
+      "followups_unlocking_purchase_kind": 0,
+      "multiple_proposal_journals": {},
+      "matching_rolls": 64
+    },
+    {
+      "initial_board_sha256": "3e4073f7ed1548ceeef24766390faec54837aaa4059c588b35e1b10ee16e5df6",
+      "initial_deck_sha256": "35f1b7e5f60a65ee9c61ec8fa02117ea8f15ec86722fe73ce840be337ec10b32",
+      "board_seed": 483100002,
+      "focal_seat": 2,
+      "arm": "repeat",
+      "chance_seed": 1932400010,
+      "action_trace_sha256": "0d125d035282a12ed1d07c26482d9661bedf85c2f9b1d83e3af29476f0199534",
+      "turns": 69,
+      "actions": 370,
+      "points": [
+        5,
+        5,
+        3,
+        10
+      ],
+      "winner": 3,
+      "offers": 63,
+      "completed_trades": 21,
+      "focal_proposals": 27,
+      "accepted_focal_proposals": 5,
+      "followup_proposals": 14,
+      "accepted_followup_proposals": 2,
+      "turns_with_multiple_focal_deals": [],
+      "followups_unlocking_purchase_kind": 0,
+      "multiple_proposal_journals": {
+        "16": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              1,
+              2,
+              1,
+              4,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              1,
+              2,
+              1,
+              4,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              1,
+              2,
+              1,
+              4,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              0,
+              2,
+              1,
+              5,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          },
+          {
+            "ordinal": 3,
+            "recipient": 0,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              2,
+              0,
+              0,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "24": [
+          {
+            "ordinal": 1,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "28": [
+          {
+            "ordinal": 1,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              3,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              3,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              3,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              3,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "32": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              4,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              4,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              4,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              0,
+              1,
+              2,
+              4,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "ordinal": 3,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              1,
+              2,
+              4,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              0,
+              1,
+              3,
+              3,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "36": [
+          {
+            "ordinal": 1,
+            "recipient": 3,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              1,
+              3,
+              2,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              1,
+              1,
+              2,
+              2,
+              1
+            ],
+            "purchases_after": [
+              "BUILD_ROAD",
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 3,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              1,
+              2,
+              2,
+              1
+            ],
+            "purchases_before": [
+              "BUILD_ROAD",
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              1,
+              1,
+              2,
+              2,
+              1
+            ],
+            "purchases_after": [
+              "BUILD_ROAD",
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "ordinal": 3,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              0,
+              0,
+              3,
+              2,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              3,
+              2,
+              1
+            ],
+            "purchases_after": [
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ],
+        "48": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "52": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              2,
+              0,
+              1,
+              1,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "64": [
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              4,
+              0,
+              1,
+              2,
+              1
+            ],
+            "purchases_before": [
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": true,
+            "hand_after": [
+              4,
+              1,
+              1,
+              1,
+              1
+            ],
+            "purchases_after": [
+              "BUILD_ROAD",
+              "BUILD_SETTLEMENT",
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUILD_SETTLEMENT"
+          },
+          {
+            "ordinal": 2,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 3,
+            "recipient": 1,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              3,
+              0,
+              0,
+              0,
+              1
+            ],
+            "purchases_after": []
+          }
+        ]
+      },
+      "matching_rolls": 64
+    },
+    {
+      "initial_board_sha256": "1167c765354d969e94cab2117b85d072f84e737462cf4fc3d777f7afc0b79b71",
+      "initial_deck_sha256": "acc5d16e1fbfa79d3f39b0777abf0a766fe13be2db8996b28386d7effbcf0715",
+      "board_seed": 483100003,
+      "focal_seat": 3,
+      "arm": "stock",
+      "chance_seed": 1932400015,
+      "action_trace_sha256": "256d8231c29e77f293b2673060a9acfe7872930274f2b8e6a5674a02a7e56378",
+      "turns": 73,
+      "actions": 347,
+      "points": [
+        7,
+        4,
+        6,
+        10
+      ],
+      "winner": 3,
+      "offers": 48,
+      "completed_trades": 19,
+      "focal_proposals": 11,
+      "accepted_focal_proposals": 3,
+      "followup_proposals": 0,
+      "accepted_followup_proposals": 0,
+      "turns_with_multiple_focal_deals": [],
+      "followups_unlocking_purchase_kind": 0,
+      "multiple_proposal_journals": {},
+      "matching_rolls": 63
+    },
+    {
+      "initial_board_sha256": "1167c765354d969e94cab2117b85d072f84e737462cf4fc3d777f7afc0b79b71",
+      "initial_deck_sha256": "acc5d16e1fbfa79d3f39b0777abf0a766fe13be2db8996b28386d7effbcf0715",
+      "board_seed": 483100003,
+      "focal_seat": 3,
+      "arm": "repeat",
+      "chance_seed": 1932400015,
+      "action_trace_sha256": "fdd517e684ee2d1e5f76889cfa6a8cde9cccf7f5829c5e75c8bca5da00845816",
+      "turns": 69,
+      "actions": 337,
+      "points": [
+        7,
+        4,
+        7,
+        10
+      ],
+      "winner": 3,
+      "offers": 54,
+      "completed_trades": 18,
+      "focal_proposals": 16,
+      "accepted_focal_proposals": 3,
+      "followup_proposals": 7,
+      "accepted_followup_proposals": 0,
+      "turns_with_multiple_focal_deals": [],
+      "followups_unlocking_purchase_kind": 0,
+      "multiple_proposal_journals": {
+        "33": [
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          },
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              0,
+              0,
+              2,
+              0,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "41": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              1,
+              0,
+              6,
+              3,
+              4
+            ],
+            "purchases_before": [
+              "BUILD_CITY",
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              6,
+              3,
+              4
+            ],
+            "purchases_after": [
+              "BUILD_CITY",
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 2,
+            "give": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              1,
+              0,
+              6,
+              3,
+              4
+            ],
+            "purchases_before": [
+              "BUILD_CITY",
+              "BUY_DEVELOPMENT_CARD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              6,
+              3,
+              4
+            ],
+            "purchases_after": [
+              "BUILD_CITY",
+              "BUY_DEVELOPMENT_CARD"
+            ]
+          },
+          {
+            "purchase": "BUILD_CITY"
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          }
+        ],
+        "45": [
+          {
+            "purchase": "BUILD_SETTLEMENT"
+          },
+          {
+            "ordinal": 1,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              1,
+              0,
+              0,
+              1,
+              3
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              0,
+              1,
+              3
+            ],
+            "purchases_after": []
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              1,
+              0,
+              0,
+              1,
+              3
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              0,
+              1,
+              3
+            ],
+            "purchases_after": []
+          },
+          {
+            "purchase": "BUILD_CITY"
+          },
+          {
+            "ordinal": 3,
+            "recipient": 2,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "purchases_before": [],
+            "accepted": false,
+            "hand_after": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "purchases_after": []
+          }
+        ],
+        "61": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "receive": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              3,
+              0,
+              0,
+              3,
+              4
+            ],
+            "purchases_before": [
+              "BUILD_CITY"
+            ],
+            "accepted": true,
+            "hand_after": [
+              3,
+              1,
+              0,
+              3,
+              3
+            ],
+            "purchases_after": [
+              "BUILD_CITY",
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_CITY"
+          },
+          {
+            "ordinal": 2,
+            "recipient": 1,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              3,
+              1,
+              0,
+              1,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              3,
+              1,
+              0,
+              1,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "ordinal": 3,
+            "recipient": 0,
+            "give": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "hand_before": [
+              3,
+              1,
+              0,
+              1,
+              0
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              3,
+              1,
+              0,
+              1,
+              0
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          }
+        ],
+        "65": [
+          {
+            "ordinal": 1,
+            "recipient": 1,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "hand_before": [
+              2,
+              5,
+              0,
+              1,
+              3
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              2,
+              5,
+              0,
+              1,
+              3
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "recipient": 0,
+            "give": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "hand_before": [
+              2,
+              5,
+              0,
+              1,
+              3
+            ],
+            "purchases_before": [
+              "BUILD_ROAD"
+            ],
+            "accepted": false,
+            "hand_after": [
+              2,
+              5,
+              0,
+              1,
+              3
+            ],
+            "purchases_after": [
+              "BUILD_ROAD"
+            ]
+          },
+          {
+            "purchase": "BUILD_ROAD"
+          },
+          {
+            "purchase": "BUY_DEVELOPMENT_CARD"
+          }
+        ]
+      },
+      "matching_rolls": 63
+    }
+  ]
+}

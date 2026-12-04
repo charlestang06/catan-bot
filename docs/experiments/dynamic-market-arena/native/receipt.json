@@ -1,0 +1,162 @@
+{
+  "deployment_check": "one native four-robot classic Practice game",
+  "source": {
+    "release": {
+      "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+      "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21",
+      "files": 149
+    },
+    "jsettlers_jar_sha256": "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844",
+    "hash_seed": "917406",
+    "files": {
+      "docs/experiments/dynamic-market-arena/native/NativeMatch.java": "de12b0c4379a11948768154f6abad79d05d8d6792d3a7dc3e2fa01926ec21e43",
+      "docs/experiments/dynamic-market-arena/native/run.py": "aa9ff42a9a8b0f34121a1a9e9950ae3bc116e6ded6f91994672376af8ff7c774",
+      "src/colonist_rl/dynamic_market.py": "4148b057366b8a1431093f4bd0de2d89ac4f2fd5fb01aa1199eb7d60ecbc2415",
+      "src/colonist_rl/dynamic_trade_policy.py": "35d1bcfdbbcb02847cf38687a86290098fa20906399b66f110738d1cbd7861fa",
+      "integrations/jsettlers/dynamic_worker.py": "3388af9db1df9bbd70e06dba05877d40da5823d5ca498eafcda0f92b96c599af",
+      "integrations/jsettlers/java/colonist/jsettlers/MarketReplies.java": "e8edcb12131f33298ba4fddaeae1fd665a46675bfd4120e63851f679f90de524",
+      "integrations/jsettlers/java/colonist/jsettlers/PlannerBrain.java": "70e06bead55458ab8d9a4d03692f1df0ada2c38dc6b6c9d998632f5faa80d59a",
+      "integrations/jsettlers/java/colonist/jsettlers/PlannerBridge.java": "26d4c90bdc0c7bbd3ba4369ab20dfe0ba0b8fb7437594eaba1725db19d188b9e",
+      "integrations/jsettlers/java/colonist/jsettlers/PlannerClient.java": "b5fea6266924dd1931df7caf6e518483eda27d4688aa0054af4d2c497575c4b0",
+      "integrations/jsettlers/java/colonist/jsettlers/PlannerView.java": "b6817d99a5bf5da5db76da6551c40577cb83b61a9485f8c63d3d23d11a3c1211",
+      "integrations/jsettlers/java/colonist/jsettlers/PracticeReplayServer.java": "414a167d5e228d9ae9d6668afe5d1925a42643fd729bf097c64f28d7ba11ad7c"
+    }
+  },
+  "journal_sha256": "391e31a5e4d8396ab1c3bf3181f83b65a8b8d91e4a06adeb1e56d5c18a1799ed",
+  "transcript_sha256": "af7f640281189a1afa7630f9fced730811435709c05c58b716d38e810955175e",
+  "model_by_native_seat": [
+    "public-planner-v9+purchase-market-v1",
+    "public-planner-v9+purchase-market-v1",
+    "public-planner-v9+purchase-market-v1",
+    "public-planner-v9+purchase-market-v1"
+  ],
+  "fallbacks": 0,
+  "turns": 58,
+  "target": 10,
+  "winner_native_seat": 2,
+  "final_scores": [
+    7,
+    7,
+    10,
+    5
+  ],
+  "public_events": {
+    "bank": 13,
+    "build": 46,
+    "buy_dev": 17,
+    "finish": 1,
+    "offer": 105,
+    "play_dev": 12,
+    "production": 47,
+    "reject": 143,
+    "robber": 18,
+    "roll": 58,
+    "start": 1,
+    "trade": 28,
+    "turn": 66
+  },
+  "offers_by_audience_size": {
+    "1": 47,
+    "2": 46,
+    "3": 12
+  },
+  "offers_by_cards_given_and_requested": {
+    "1:1": 55,
+    "1:2": 15,
+    "2:1": 33,
+    "2:2": 2
+  },
+  "turns_with_multiple_offers": 35,
+  "most_offers_in_a_turn": 3,
+  "turns_with_multiple_completed_trades": 4,
+  "most_completed_trades_in_a_turn": 2,
+  "builds_or_development_purchases_later_in_same_turn_as_trade": 19,
+  "first_multiple_settlement_turn": {
+    "turn": 4,
+    "proposer_native_seat": 0,
+    "public_offers_deals_and_purchases": [
+      {
+        "type": "offer",
+        "to": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "give": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "get": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "type": "trade",
+        "give": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "get": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "partner": 2
+      },
+      {
+        "type": "offer",
+        "to": [
+          false,
+          true,
+          false,
+          true
+        ],
+        "give": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "get": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "type": "trade",
+        "give": [
+          0,
+          2,
+          0,
+          0,
+          0
+        ],
+        "get": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "partner": 3
+      }
+    ]
+  }
+}

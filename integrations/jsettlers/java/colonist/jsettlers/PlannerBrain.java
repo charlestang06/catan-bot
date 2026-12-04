@@ -40,6 +40,9 @@ final class PlannerBrain extends SOCRobotBrain {
     private int lastTurnOwner = -1;
     private int sequence;
     private int offeredTurn = -1;
+    private int offersThisTurn;
+    private final boolean dynamicTrading = "v9-dynamic".equals(PlannerClient.opponentName());
+    final MarketReplies tradeReplies = new MarketReplies();
     private Integer robberPartner;
 
     PlannerBrain(PlannerClient client, SOCRobotParameters params, SOCGame game,
@@ -75,9 +78,14 @@ final class PlannerBrain extends SOCRobotBrain {
             boolean first = bridge == null;
             if (first)
                 bridge = new PlannerBridge();
-            int[] answer = bridge.choose(view().request(ourPlayerNumber, ++sequence, first,
-                    phase, discards, freeRoads, menu, propose, offer, hand, developmentEvents));
-            if (answer.length == 12 && answer[0] == -1 && propose) {
+            Object[] request = view().request(ourPlayerNumber, ++sequence, first,
+                    phase, discards, freeRoads, menu, propose, offer, hand, developmentEvents);
+            if (dynamicTrading) {
+                request = Arrays.copyOf(request, request.length + 1);
+                request[request.length - 1] = tradeReplies.take();
+            }
+            int[] answer = bridge.choose(request);
+            if (answer.length == 12 && answer[0] == (dynamicTrading ? -2 : -1) && propose) {
                 SOCTradeOffer outgoing = outgoingTrade(answer);
                 if (outgoing == null)
                     throw new IllegalArgumentException("Python planner returned an invalid trade");
@@ -306,8 +314,10 @@ final class PlannerBrain extends SOCRobotBrain {
     @Override
     protected void planAndDoActionForPLAY1() {
         plannerRoadBuilding = false;
+        if (dynamicTrading && waitingForTradeResponse)
+            return;
         boolean propose = robotParameters.getTradeFlag() == 1 && !game.isGameOptionSet("NT")
-                && offeredTurn != game.getTurnCount();
+                && (offeredTurn != game.getTurnCount() || (dynamicTrading && offersThisTurn < 3));
         Choice action = workerFailed ? null
                 : choose("PLAY_TURN", normalMenu(), 0, 0, ourPlayerData.getResources(), propose, null);
         if (action == null) {
@@ -508,10 +518,18 @@ final class PlannerBrain extends SOCRobotBrain {
     }
 
     private SOCTradeOffer outgoingTrade(int[] answer) {
-        int recipient = answer[1];
-        if (recipient < 0 || recipient >= game.maxPlayers || recipient == ourPlayerNumber
-                || game.isSeatVacant(recipient))
+        int target = answer[1];
+        if (!dynamicTrading && (target < 0 || target >= game.maxPlayers))
             return null;
+        int mask = dynamicTrading ? target : 1 << target;
+        if (mask <= 0 || (mask >>> game.maxPlayers) != 0)
+            return null;
+        boolean[] recipients = new boolean[game.maxPlayers];
+        for (int seat = 0; seat < recipients.length; seat++) {
+            recipients[seat] = (mask & (1 << seat)) != 0;
+            if (recipients[seat] && (seat == ourPlayerNumber || game.isSeatVacant(seat)))
+                return null;
+        }
         SOCResourceSet give = PlannerView.resourceSet(answer, 2);
         SOCResourceSet get = PlannerView.resourceSet(answer, 7);
         for (int resource : RESOURCES)
@@ -520,13 +538,22 @@ final class PlannerBrain extends SOCRobotBrain {
                 return null;
         if (give.getTotal() == 0 || get.getTotal() == 0 || !ourPlayerData.getResources().contains(give))
             return null;
-        boolean[] recipients = new boolean[game.maxPlayers];
-        recipients[recipient] = true;
+        if (dynamicTrading && (give.getTotal() > 2 || get.getTotal() > 2))
+            return null;
         return new SOCTradeOffer(game.getName(), ourPlayerNumber, recipients, give, get);
     }
 
+    @Override
+    protected void tradeStopWaitingClearOffer() {
+        tradeReplies.expire();
+        super.tradeStopWaitingClearOffer();
+    }
+
     private void sendOffer(SOCTradeOffer offer) {
+        if (offeredTurn != game.getTurnCount())
+            offersThisTurn = 0;
         offeredTurn = game.getTurnCount();
+        offersThisTurn++;
         ourPlayerData.setCurrentOffer(offer);
         Arrays.fill(offerRejections, false);
         waitingForTradeResponse = true;
@@ -535,6 +562,8 @@ final class PlannerBrain extends SOCRobotBrain {
             if (offer.getTo()[pn] && !game.getPlayer(pn).isRobot())
                 tradeResponseTimeoutSec = TRADE_RESPONSE_TIMEOUT_SEC_HUMANS;
         counter = 0;
+        if (dynamicTrading)
+            tradeReplies.submit(offer, sequence, offeredTurn);
         client.offerTrade(game, offer);
     }
 }

@@ -1,16 +1,19 @@
 # Catan Agent for JSettlers2
 
-Launch three opponents trained on tournament decisions from the repository root.
-
-```sh
-./integrations/jsettlers/play.sh --human-trained
-```
-
-For the standard V8 opponents, use the default command.
+Launch three V9 opponents with dynamic trading from the repository root.
 
 ```sh
 ./integrations/jsettlers/play.sh
 ```
+
+For V8 opponents or tournament-trained opponents, select the corresponding mode.
+
+```sh
+./integrations/jsettlers/play.sh --v8
+./integrations/jsettlers/play.sh --human-trained
+```
+
+The launcher loads V9 and its model weights from the Python package. The explicit `--dynamic-trading` flag selects the same default. Dynamic opponents can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal. [Trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
 
 In the JSettlers window, choose **Practice Game (against robots)**, keep the classic
 board, and click **Create Game**. Sit in a seat and click **Start Game**. The
@@ -19,7 +22,7 @@ Practice server fills the open seats with Catan Agent players, shown as
 you want fewer opponents.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
-terminal. Look for `model=human-tournament-v2` or `model=public-planner-v8`
+terminal. Look for `model=public-planner-v9+purchase-market-v1`, `model=human-tournament-v2` or `model=public-planner-v8`
 on three separate seats. The V8 identity also lists enabled planner extensions.
 
 Human-trained opponents learn opening settlements and roads from championship
@@ -40,7 +43,7 @@ persistent Python policy using the view of a JSettlers robot client.
 The adapter supplies board geometry, the agent's own cards, public player state
 and known resource counts, and a menu of moves for the current phase. JSettlers
 applies the moves and resolves dice, builds, robber choices, development cards,
-and trades. Agents can offer one directed player trade per turn and respond to
+and trades. V8 and human-trained agents can offer one directed player trade per turn and respond to
 offers from the player whose turn it is. JSettlers uses an unlimited bank. The
 planner uses its standard resource-supply assumptions for lookahead, while
 JSettlers determines the live trade menu.
@@ -68,3 +71,18 @@ only information available to every player.
 If a Python worker fails or stops responding, that seat logs the reason,
 declines further player trades, and continues building and trading with the
 bank using the built-in JSettlers strategy.
+
+To review a match against the planners, start the desktop with public replay
+recording enabled. You can combine this with `CATAN_TRACE=true`.
+
+```sh
+CATAN_REPLAY=true ./integrations/jsettlers/play.sh
+```
+
+At game start the terminal prints the path to a new
+`runs/jsettlers/replays/practice-*.jsonl` file. The local Practice server records
+the selected opponent mode, the board and ports, turns, dice, production,
+placements, offers, completed trades with both sides of the exchange, robber moves, development purchases
+and plays, road lengths, award holders and public points. A completed match
+ends with the server's final scores, including revealed victory points.
+Private draws and chat stay out of the file. Recording starts with a new game.

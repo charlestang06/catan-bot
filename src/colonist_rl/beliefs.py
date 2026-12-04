@@ -20,6 +20,19 @@ Joint = tuple[Hand, ...]
 Bounds = tuple[tuple[Hand, Hand], ...]
 
 
+@lru_cache(maxsize=8192)
+def _within_bounds(hand: Hand, bounds: tuple[Hand, Hand]) -> bool:
+    # Many joint hypotheses share exactly the same hand for a given seat.
+    lower, upper = bounds
+    return all(lo <= n <= hi for n, lo, hi in zip(hand, lower, upper))
+
+
+@lru_cache(maxsize=8192)
+def _shift_hand(hand: Hand, change: Hand) -> Hand | None:
+    updated = tuple(a + b for a, b in zip(hand, change))
+    return updated if min(updated) >= 0 else None
+
+
 class BeliefInconsistency(ValueError):
     """Visible evidence contradicts the ledger's public resource constraints."""
 
@@ -128,6 +141,7 @@ class BeliefLedger:
             raise ValueError(f"unknown player {player}") from exc
 
     @staticmethod
+    @lru_cache(maxsize=2048)
     def _tighten(bounds: Bounds, totals: tuple[int, ...], global_hand: Hand | None) -> Bounds:
         lower = [list(lo) for lo, _ in bounds]
         upper = [list(hi) for _, hi in bounds]
@@ -291,10 +305,7 @@ class BeliefLedger:
         bounds = self._tighten(bounds, totals, global_hand)
         compatible = defaultdict(float)
         for state, weight in zip(states, weights):
-            if all(
-                all(lo[r] <= hand[r] <= hi[r] for r in range(5))
-                for hand, (lo, hi) in zip(state, bounds)
-            ):
+            if all(map(_within_bounds, state, bounds)):
                 compatible[state] += weight
         rejuvenated = False
         if not compatible:
@@ -305,7 +316,9 @@ class BeliefLedger:
             rejuvenated = True
         else:
             states, weights, exhaustive = self._reduce(compatible, exhaustive)
-        if exhaustive:
+        if exhaustive and len(states) == 1:
+            bounds = tuple((hand, hand) for hand in states[0])
+        elif exhaustive:
             bounds = tuple(
                 (
                     tuple(min(s[p][r] for s in states) for r in range(5)),
@@ -337,8 +350,8 @@ class BeliefLedger:
         )
         weighted = defaultdict(float)
         for state, weight in zip(self._states, self._weights):
-            hand = tuple(a + b for a, b in zip(state[p], change))
-            if min(hand) >= 0:
+            hand = _shift_hand(state[p], change)
+            if hand is not None:
                 updated = list(state)
                 updated[p] = hand
                 weighted[tuple(updated)] += weight
@@ -465,6 +478,13 @@ class BeliefLedger:
         )
 
     def summaries(self) -> tuple[ResourceBelief, ...]:
+        if len(self._states) == 1:
+            # A single normalized particle has weight one. Bounds may still
+            # be uncertain when this is sampled rather than exhaustive support.
+            return tuple(
+                ResourceBelief(player, tuple(map(float, hand)), lo, hi, (0.0,) * 5, exact=lo == hi)
+                for player, hand, (lo, hi) in zip(self.player_ids, self._states[0], self._bounds)
+            )
         result = []
         for p, player in enumerate(self.player_ids):
             mean = tuple(
