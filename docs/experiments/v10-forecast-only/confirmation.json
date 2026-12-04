@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "role": "confirmation",
+  "hypothesis": "V10's unchanged outgoing-offer scoring performs better with posterior hand estimates than stock bounded hand samples.",
+  "reference": "stock",
+  "arms": {
+    "stock": "v10-stock-hands",
+    "candidate": "v10"
+  },
+  "boards": [
+    864205200,
+    864205201,
+    864205202,
+    864205203,
+    864205204,
+    864205205,
+    864205206,
+    864205207
+  ],
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

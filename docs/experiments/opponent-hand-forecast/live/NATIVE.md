@@ -4,7 +4,7 @@ The two receipts record the same [source manifest](native-source-manifest.json).
 
 Both selectors use the released JSettlers2 2.6.10 headless Practice referee. The verifier checks the official JAR hash, compiles the Java adapter, and starts one four-robot game with a separate forecast worker for each seat. Each run uses a newly drawn board and dice.
 
-From the repository root, use the project virtual environment and a JDK. Supply an official JAR and a fresh output directory. Substitute `v10-hand-forecast` to verify that selector.
+To reproduce these historical receipts, run the verifier from a checkout of commit `98dea44c` with the project virtual environment and a JDK. Supply an official JAR and a fresh output directory. Substitute `v10-hand-forecast` to verify that selector.
 
 ```sh
 .venv/bin/python docs/experiments/opponent-hand-forecast/live/native_check.py \

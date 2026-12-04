@@ -6,9 +6,9 @@ Launch three V9 opponents with the robber forecast, neural economic planner and 
 ./integrations/jsettlers/play.sh
 ```
 
-Launch the combined V10 research player with `./integrations/jsettlers/play.sh --v10`. Four V10 workers finished an official JSettlers2 game with 24 trades. [Native V10 game and receipt](../../docs/experiments/v10/native/README.md)
+Launch V10 with `./integrations/jsettlers/play.sh --v10`. Its trader now weights each opponent’s possible hands using the resource and trade messages that its own seated worker receives. `--v10-hand-forecast` selects the same policy. The worker identity ends in `v10-contingent-market+forecast-hands`. [Verified desktop game](../../docs/experiments/v10-forecast-only/native/README.md)
 
-For opponents that use resource-hand forecasts to choose outgoing offers, launch `./integrations/jsettlers/play.sh --v9-hand-forecast` or `./integrations/jsettlers/play.sh --v10-hand-forecast`. Each seated worker tracks the resource and trade messages it receives from JSettlers. `CATAN_TRACE=true` includes forecast diagnostics for submitted offers. [Playing results and timings](../../docs/experiments/opponent-hand-forecast/live/README.md)
+Choose `--v10-joint-hand-forecast` to reproduce the earlier variant that also changed multi-recipient trade scoring. Choose `--v10-stock-hands` for the preceding V10 player that samples hands from public bounds. V9 offers the optional `--v9-hand-forecast` selector. With `CATAN_TRACE=true`, forecast-enabled workers log the number of hand hypotheses and the estimated probability that someone invited can fund each submitted quote. [Earlier joint-trade comparison](../../docs/experiments/opponent-hand-forecast/live/README.md)
 
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 

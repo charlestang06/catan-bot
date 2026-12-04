@@ -83,4 +83,6 @@ The V10 prerelease plays through this same evaluator. Select `v10` for all three
 
 An optional `"forecast": {"stride": 20}` field records separate observer replay tapes and evaluation labels in the shared cache. The archived study includes the original digest-checked blocks as `replay-cache.tar.gz`. [Forecast accuracy and original protocol](experiments/opponent-hand-forecast/REPORT.md)
 
-Use the `v9-hand-forecast` or `v10-hand-forecast` playing selector for an active trader in the focal seat or opponent lineup. The optional tape recorder can be enabled independently. [Live policy protocol](experiments/opponent-hand-forecast/live/PROTOCOL.md)
+Use `v10` or its alias `v10-hand-forecast` for the V10 trader with improved per-opponent hand estimates and the original scoring rules. The matched control is `v10-stock-hands`. Both work in the focal seat or opponent lineup. [Forecast-only comparison](experiments/v10-forecast-only/README.md)
+
+Use `v9-hand-forecast` or `v10-joint-hand-forecast` to select the earlier experiment that also used joint hand probabilities to score invitations. The optional tape recorder can be enabled independently. [Joint-scoring protocol](experiments/opponent-hand-forecast/live/PROTOCOL.md)
