@@ -1,3 +1,4 @@
+import json
 import random
 
 import pytest
@@ -106,3 +107,87 @@ def test_v8_table_matches_frozen_policy_setup_and_chance(monkeypatch):
     assert [
         (p, target) for p, kind, target in row["baseline"]["setup"] if kind == "BUILD_SETTLEMENT"
     ] == [(d.view.player_id, d.view.legal_actions[d.index].target) for d in decisions]
+
+
+@pytest.mark.parametrize(("confirm_winners", "keep_override"), [(1, False), (2, True)])
+def test_confirmation_rechecks_only_the_proposed_override_on_new_worlds(
+    monkeypatch, confirm_winners, keep_override
+):
+    board, seat = 426132996, 0
+    settings = study.Settings(table="v8", confirm_worlds=4)
+    view = study._match(board, seat, settings.table).view
+    incumbent = PlannerPolicy().act(view)
+    stage = setup_stage(view)
+    screen_seeds = {
+        study._key(settings.seed, study.SCREEN_DOMAIN, board, seat, stage, i) for i in range(2)
+    }
+    confirm_seeds = [
+        study._key(settings.seed, study.CONFIRM_DOMAIN, board, seat, stage, i) for i in range(4)
+    ]
+
+    def score(branch, actor, tape):
+        after = branch.env.observe(seat)
+        (site,) = [b.vertex for b in after.buildings if b.owner == seat]
+        supported = tape.seed in screen_seeds or tape.seed in confirm_seeds[:confirm_winners]
+        won = site != incumbent.target and supported
+        return {"winner": seat if won else 1, "won": won, "rolls": []}
+
+    monkeypatch.setattr(study, "finish_game", score)
+    old, screen = study.search_placement(board, view, [], incumbent, study.Settings(table="v8"))
+    choice, record = study.search_placement(board, view, [], incumbent, settings)
+    assert old != incumbent and screen["focal_wins"] == [0, 2] and "confirmation" not in screen
+    assert (
+        record["worlds"] == screen["worlds"]
+        and record["candidate_sites"] == screen["candidate_sites"]
+    )
+    assert record["confirmation"]["focal_wins"] == [0, confirm_winners]
+    assert [w["world_seed"] for w in record["confirmation"]["worlds"]] == confirm_seeds
+    eval_seed = study._key(settings.seed, board, seat)
+    assert len({eval_seed, *screen_seeds, *confirm_seeds}) == 7
+    assert choice == (old if keep_override else incumbent)
+    assert record["selected_site"] == choice.target
+
+
+def test_search_confirmation_reports_only_applicable_world_cost():
+    rows = [
+        {
+            "board": 17,
+            "seat": seat,
+            "baseline": {"winner": 3},
+            "search": {"winner": 3},
+            "decisions": [
+                {
+                    "candidate_sites": [2, 7],
+                    "worlds": [{}, {}],
+                    "selected_site": 7,
+                    **({"confirmation": {"worlds": [{}, {}, {}, {}]}} if seat == 0 else {}),
+                }
+            ],
+        }
+        for seat in range(4)
+    ]
+    assert study.summarize(rows)["terminal_search_rollouts"] == 24
+    with pytest.raises(ValueError, match="confirmation needs"):
+        study.Settings(confirm_worlds=1)
+
+
+def test_search_recheck_selects_archived_roots_without_match_outcomes():
+    from tools.hexn_search_confirmation import ARCHIVE, disagreement_roots
+
+    rows = json.loads(ARCHIVE.read_text())["assignments"]
+    public = [
+        {
+            "board": row["board"],
+            "seat": row["seat"],
+            "search": {"setup": row["search"]["setup"]},
+            "decisions": row["decisions"],
+        }
+        for row in reversed(rows)
+    ]
+    roots = disagreement_roots({"assignments": public})
+    assert [(b, seat, d["stage"]) for b, seat, _, d in roots] == [
+        (426133000, 1, 1),
+        (426133001, 0, 2),
+        (426133003, 1, 2),
+        (426133004, 2, 1),
+    ]

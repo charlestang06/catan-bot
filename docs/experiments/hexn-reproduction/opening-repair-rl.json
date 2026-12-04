@@ -1,0 +1,487 @@
+{
+  "method": "Focal-seat REINFORCE with half greedy same-tape and half fixed 1/4 baseline; KL to frozen warmstart.",
+  "splits": {
+    "train": [
+      426150000,
+      426150001,
+      426150002,
+      426150003,
+      426150004,
+      426150005,
+      426150006,
+      426150007,
+      426150008,
+      426150009,
+      426150010,
+      426150011,
+      426150012,
+      426150013,
+      426150014,
+      426150015,
+      426150016,
+      426150017,
+      426150018,
+      426150019,
+      426150020,
+      426150021,
+      426150022,
+      426150023,
+      426150024,
+      426150025,
+      426150026,
+      426150027,
+      426150028,
+      426150029,
+      426150030,
+      426150031,
+      426150032,
+      426150033,
+      426150034,
+      426150035,
+      426150036,
+      426150037,
+      426150038,
+      426150039,
+      426150040,
+      426150041,
+      426150042,
+      426150043,
+      426150044,
+      426150045,
+      426150046,
+      426150047,
+      426150048,
+      426150049,
+      426150050,
+      426150051,
+      426150052,
+      426150053,
+      426150054,
+      426150055,
+      426150056,
+      426150057,
+      426150058,
+      426150059,
+      426150060,
+      426150061,
+      426150062,
+      426150063,
+      426150064,
+      426150065,
+      426150066,
+      426150067,
+      426150068,
+      426150069,
+      426150070,
+      426150071,
+      426150072,
+      426150073,
+      426150074,
+      426150075,
+      426150076,
+      426150077,
+      426150078,
+      426150079,
+      426150080,
+      426150081,
+      426150082,
+      426150083,
+      426150084,
+      426150085,
+      426150086,
+      426150087,
+      426150088,
+      426150089,
+      426150090,
+      426150091,
+      426150092,
+      426150093,
+      426150094,
+      426150095,
+      426150096,
+      426150097,
+      426150098,
+      426150099,
+      426150100,
+      426150101,
+      426150102,
+      426150103,
+      426150104,
+      426150105,
+      426150106,
+      426150107,
+      426150108,
+      426150109,
+      426150110,
+      426150111,
+      426150112,
+      426150113,
+      426150114,
+      426150115,
+      426150116,
+      426150117,
+      426150118,
+      426150119,
+      426150120,
+      426150121,
+      426150122,
+      426150123,
+      426150124,
+      426150125,
+      426150126,
+      426150127
+    ],
+    "development": [
+      426151000,
+      426151001,
+      426151002,
+      426151003,
+      426151004,
+      426151005,
+      426151006,
+      426151007,
+      426151008,
+      426151009,
+      426151010,
+      426151011,
+      426151012,
+      426151013,
+      426151014,
+      426151015,
+      426151016,
+      426151017,
+      426151018,
+      426151019,
+      426151020,
+      426151021,
+      426151022,
+      426151023,
+      426151024,
+      426151025,
+      426151026,
+      426151027,
+      426151028,
+      426151029,
+      426151030,
+      426151031
+    ],
+    "rl_train": [
+      426153000,
+      426153001,
+      426153002,
+      426153003,
+      426153004,
+      426153005,
+      426153006,
+      426153007,
+      426153008,
+      426153009,
+      426153010,
+      426153011,
+      426153012,
+      426153013,
+      426153014,
+      426153015
+    ]
+  },
+  "seed": 20261203,
+  "warmstart_weights_sha256": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e",
+  "model_type": "settlement-graph-v1",
+  "model_weights_sha256": "eca8937d296da59dfd037bdce99f0f900e2649cc196384b095954522f1096d80",
+  "checkpoint_sha256": "91f409dbb7125c675fa6dd20c3d4f4854d9586e035c6b6facac5072cb198aa80",
+  "runtime": {
+    "python": "3.13.2",
+    "torch": "2.15.0",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "corrected_road_topology": true
+  },
+  "learning_rate": 0.001,
+  "kl_weight": 1.0,
+  "batch_size": 4,
+  "updates": [
+    {
+      "pairs": [
+        {
+          "board": 426153000,
+          "focal": 0,
+          "sampled_winner": 0,
+          "greedy_winner": 0,
+          "sampled_sites": [
+            18,
+            32
+          ],
+          "greedy_sites": [
+            18,
+            32
+          ],
+          "advantage": 0.375
+        },
+        {
+          "board": 426153001,
+          "focal": 1,
+          "sampled_winner": 1,
+          "greedy_winner": 1,
+          "sampled_sites": [
+            16,
+            11
+          ],
+          "greedy_sites": [
+            16,
+            11
+          ],
+          "advantage": 0.375
+        },
+        {
+          "board": 426153002,
+          "focal": 2,
+          "sampled_winner": 1,
+          "greedy_winner": 1,
+          "sampled_sites": [
+            15,
+            29
+          ],
+          "greedy_sites": [
+            15,
+            29
+          ],
+          "advantage": -0.125
+        },
+        {
+          "board": 426153003,
+          "focal": 3,
+          "sampled_winner": 1,
+          "greedy_winner": 1,
+          "sampled_sites": [
+            22,
+            7
+          ],
+          "greedy_sites": [
+            22,
+            7
+          ],
+          "advantage": -0.125
+        }
+      ],
+      "sampled_actions": 8,
+      "policy_loss": 0.037453074008226395,
+      "reference_kl": 0.0,
+      "gradient_norm": 0.4676664173603058
+    },
+    {
+      "pairs": [
+        {
+          "board": 426153004,
+          "focal": 0,
+          "sampled_winner": 2,
+          "greedy_winner": 2,
+          "sampled_sites": [
+            22,
+            32
+          ],
+          "greedy_sites": [
+            22,
+            32
+          ],
+          "advantage": -0.125
+        },
+        {
+          "board": 426153005,
+          "focal": 1,
+          "sampled_winner": 3,
+          "greedy_winner": 3,
+          "sampled_sites": [
+            10,
+            22
+          ],
+          "greedy_sites": [
+            10,
+            22
+          ],
+          "advantage": -0.125
+        },
+        {
+          "board": 426153006,
+          "focal": 2,
+          "sampled_winner": 2,
+          "greedy_winner": 2,
+          "sampled_sites": [
+            9,
+            0
+          ],
+          "greedy_sites": [
+            9,
+            0
+          ],
+          "advantage": 0.375
+        },
+        {
+          "board": 426153007,
+          "focal": 3,
+          "sampled_winner": 3,
+          "greedy_winner": 3,
+          "sampled_sites": [
+            0,
+            10
+          ],
+          "greedy_sites": [
+            0,
+            10
+          ],
+          "advantage": 0.375
+        }
+      ],
+      "sampled_actions": 8,
+      "policy_loss": 0.026133669540286064,
+      "reference_kl": 0.010695410892367363,
+      "gradient_norm": 0.4301927983760834
+    },
+    {
+      "pairs": [
+        {
+          "board": 426153008,
+          "focal": 0,
+          "sampled_winner": 3,
+          "greedy_winner": 3,
+          "sampled_sites": [
+            22,
+            0
+          ],
+          "greedy_sites": [
+            22,
+            0
+          ],
+          "advantage": -0.125
+        },
+        {
+          "board": 426153009,
+          "focal": 1,
+          "sampled_winner": 0,
+          "greedy_winner": 3,
+          "sampled_sites": [
+            11,
+            52
+          ],
+          "greedy_sites": [
+            0,
+            40
+          ],
+          "advantage": -0.125
+        },
+        {
+          "board": 426153010,
+          "focal": 2,
+          "sampled_winner": 1,
+          "greedy_winner": 2,
+          "sampled_sites": [
+            6,
+            40
+          ],
+          "greedy_sites": [
+            16,
+            22
+          ],
+          "advantage": -0.625
+        },
+        {
+          "board": 426153011,
+          "focal": 3,
+          "sampled_winner": 1,
+          "greedy_winner": 1,
+          "sampled_sites": [
+            22,
+            11
+          ],
+          "greedy_sites": [
+            22,
+            11
+          ],
+          "advantage": -0.125
+        }
+      ],
+      "sampled_actions": 8,
+      "policy_loss": -0.30883365869522095,
+      "reference_kl": 0.008228277787566185,
+      "gradient_norm": 1.0102533102035522
+    },
+    {
+      "pairs": [
+        {
+          "board": 426153012,
+          "focal": 0,
+          "sampled_winner": 2,
+          "greedy_winner": 2,
+          "sampled_sites": [
+            10,
+            40
+          ],
+          "greedy_sites": [
+            10,
+            40
+          ],
+          "advantage": -0.125
+        },
+        {
+          "board": 426153013,
+          "focal": 1,
+          "sampled_winner": 3,
+          "greedy_winner": 3,
+          "sampled_sites": [
+            15,
+            23
+          ],
+          "greedy_sites": [
+            15,
+            23
+          ],
+          "advantage": -0.125
+        },
+        {
+          "board": 426153014,
+          "focal": 2,
+          "sampled_winner": 2,
+          "greedy_winner": 2,
+          "sampled_sites": [
+            14,
+            8
+          ],
+          "greedy_sites": [
+            14,
+            8
+          ],
+          "advantage": 0.375
+        },
+        {
+          "board": 426153015,
+          "focal": 3,
+          "sampled_winner": 2,
+          "greedy_winner": 2,
+          "sampled_sites": [
+            10,
+            12
+          ],
+          "greedy_sites": [
+            10,
+            12
+          ],
+          "advantage": -0.125
+        }
+      ],
+      "sampled_actions": 8,
+      "policy_loss": 0.00955953449010849,
+      "reference_kl": 0.0016666785813868046,
+      "gradient_norm": 0.19939126074314117
+    }
+  ],
+  "complete_games": 32,
+  "focal_actions_sampled": 32,
+  "opponents": "three stock v8 policies; all roads and post-draft actions use stock v8",
+  "domestic_offers": false
+}

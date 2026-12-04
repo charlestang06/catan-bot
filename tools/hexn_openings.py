@@ -27,6 +27,7 @@ from tools.joint_strategy_match import (
 from tools.race_teacher_study import _interval
 
 TABLES = (*OPPONENT_TABLES, "v8")
+SCREEN_DOMAIN, CONFIRM_DOMAIN, HELDOUT_DOMAIN = 1, 2, 3
 
 
 @dataclass(frozen=True)
@@ -35,10 +36,13 @@ class Settings:
     candidates: int = 2
     table: str = "heuristics"
     seed: int = 20261203
+    confirm_worlds: int = 0
 
     def __post_init__(self):
         if self.worlds < 1 or self.candidates < 1 or self.table not in TABLES:
             raise ValueError("need positive world and candidate counts and a supported table")
+        if self.confirm_worlds < 0 or self.confirm_worlds == 1:
+            raise ValueError("confirmation needs at least two worlds or zero to disable")
 
 
 def _match(board, seat, table):
@@ -55,7 +59,7 @@ def _decision(driver, actor):
     return policy.act(view)
 
 
-def _planning_root(board, seat, table, prefix, world_seed, expected_view):
+def _planning_root(board, seat, table, prefix, world_seed):
     """Rebuild from public setup actions. No live driver or future RNG enters search."""
     driver = _match(board, seat, table)
     actor = PlannerPolicy()
@@ -70,8 +74,8 @@ def _planning_root(board, seat, table, prefix, world_seed, expected_view):
         _decision(driver, actor)  # advance policy memory on this player's public view
         move = next(a for a in view.legal_actions if (a.kind, a.target) == (kind, target))
         tape.step(driver, view, move)
-    if driver.view != expected_view or setup_stage(driver.view) is None:
-        raise ValueError("replayed setup did not reproduce the acting player's view")
+    if driver.view.player_id != seat or setup_stage(driver.view) is None:
+        raise ValueError("prefix does not end at a focal settlement placement")
     actor.act(driver.view)  # the real policy is queried before a settlement override too
     return driver, actor, tape
 
@@ -81,21 +85,18 @@ def _check_rolls(left, right):
         raise ValueError("candidate games diverged on a shared turn's dice")
 
 
-@_preserve_rng()
-def search_placement(board, view, prefix, incumbent, settings):
+def _paired_rollouts(board, view, prefix, candidates, settings, *, domain, worlds):
     stage = setup_stage(view)
     if stage is None:
         raise ValueError("search requires a four-player settlement placement")
-    slate = opening_slate(view, incumbent, include_remaining=settings.candidates > 4)
-    candidates = [option.action for option in slate[: settings.candidates]]
-    assert candidates[0] is incumbent
     seat = view.player_id
     results = []
     wins = [0] * len(candidates)
-    for index in range(settings.worlds):
-        # Search and evaluation use disjoint seed domains, even on identical boards.
-        world_seed = _key(settings.seed, 1, board, seat, stage, index)
-        root = _planning_root(board, seat, settings.table, prefix, world_seed, view)
+    for index in range(worlds):
+        world_seed = _key(settings.seed, domain, board, seat, stage, index)
+        root = _planning_root(board, seat, settings.table, prefix, world_seed)
+        if root[0].view != view:
+            raise ValueError("replayed setup did not reproduce the acting player's view")
         winners = []
         longest_rolls = ()
         for column, candidate in enumerate(candidates):
@@ -110,15 +111,62 @@ def search_placement(board, view, prefix, incumbent, settings):
             winners.append(outcome["winner"])
             wins[column] += outcome["won"]
         results.append({"world_seed": world_seed, "winners": winners})
-    # A tie keeps the earliest candidate, including the incumbent in column zero.
-    best = max(range(len(candidates)), key=wins.__getitem__)
-    return candidates[best], {
-        "stage": stage,
+    return {
         "candidate_sites": [a.target for a in candidates],
         "focal_wins": wins,
-        "selected_site": candidates[best].target,
         "worlds": results,
     }
+
+
+def _confirm_override(board, view, prefix, incumbent, candidate, settings):
+    confirmation = _paired_rollouts(
+        board,
+        view,
+        prefix,
+        (incumbent, candidate),
+        settings,
+        domain=CONFIRM_DOMAIN,
+        worlds=settings.confirm_worlds,
+    )
+    stock, alternate = confirmation["focal_wins"]
+    # Confirmation only compares the proposed override against keeping v8's site.
+    # One net extra win is precisely the signal the original screen overused.
+    choice = candidate if alternate - stock >= 2 else incumbent
+    return choice, confirmation
+
+
+@_preserve_rng()
+def search_placement(board, view, prefix, incumbent, settings):
+    if setup_stage(view) is None:
+        raise ValueError("search requires a four-player settlement placement")
+    slate = opening_slate(view, incumbent, include_remaining=settings.candidates > 4)
+    candidates = [option.action for option in slate[: settings.candidates]]
+    assert candidates[0] is incumbent
+    screen = _paired_rollouts(
+        board,
+        view,
+        prefix,
+        candidates,
+        settings,
+        domain=SCREEN_DOMAIN,
+        worlds=settings.worlds,
+    )
+    # A tie keeps the earliest candidate, including the incumbent in column zero.
+    best = max(range(len(candidates)), key=screen["focal_wins"].__getitem__)
+    choice = candidates[best]
+    record = {
+        "stage": setup_stage(view),
+        "candidate_sites": screen["candidate_sites"],
+        "focal_wins": screen["focal_wins"],
+        "selected_site": choice.target,
+        "worlds": screen["worlds"],
+    }
+    if best and settings.confirm_worlds:
+        choice, record["confirmation"] = _confirm_override(
+            board, view, prefix, incumbent, choice, settings
+        )
+        record["selected_site"] = choice.target
+    return choice, record
 
 
 def _play_arm(board, seat, settings, eval_seed, *, search):
@@ -188,6 +236,8 @@ def summarize(rows):
         diffs[row["board"]] += delta
         for decision in row["decisions"]:
             rollouts += len(decision["candidate_sites"]) * len(decision["worlds"])
+            if "confirmation" in decision:
+                rollouts += 2 * len(decision["confirmation"]["worlds"])
             changed += decision["candidate_sites"][0] != decision["selected_site"]
     return {
         "boards": len(boards),
@@ -209,6 +259,12 @@ def main():
     parser.add_argument("--first-board", type=int, default=426120000)
     parser.add_argument("--boards", type=int, default=1)
     parser.add_argument("--worlds", type=int, default=2)
+    parser.add_argument(
+        "--confirm-worlds",
+        type=int,
+        default=0,
+        help="recheck proposed overrides on fresh paired worlds; require two net extra wins",
+    )
     parser.add_argument("--candidates", type=int, default=2)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--table", choices=TABLES, default="heuristics")
@@ -217,7 +273,9 @@ def main():
     args = parser.parse_args()
     if min(args.boards, args.worlds, args.candidates, args.workers) < 1 or args.first_board < 0:
         parser.error("counts must be positive and board seeds must be nonnegative")
-    settings = Settings(args.worlds, args.candidates, args.table, args.seed)
+    if args.confirm_worlds < 0 or args.confirm_worlds == 1:
+        parser.error("--confirm-worlds must be zero or at least two")
+    settings = Settings(args.worlds, args.candidates, args.table, args.seed, args.confirm_worlds)
     boards = range(args.first_board, args.first_board + args.boards)
     jobs = [(board, seat, settings) for board in boards for seat in range(4)]
     if args.workers > 1:
@@ -230,12 +288,15 @@ def main():
             rows = list(pool.map(play_pair, jobs))
     else:
         rows = list(map(play_pair, jobs))
+    config = asdict(settings)
+    if not settings.confirm_worlds:
+        del config["confirm_worlds"]
     report = {
         "method": "four-player paired terminal rollouts at both focal settlement placements",
         "policy": PlannerPolicy.identity,
         "engine": verify_engine_installation(),
         "corrected_topology": True,
-        "settings": asdict(settings),
+        "settings": config,
         "domestic_offers": False,
         "summary": summarize(rows),
         "assignments": rows,

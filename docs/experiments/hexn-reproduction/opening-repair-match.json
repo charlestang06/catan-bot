@@ -1,0 +1,2283 @@
+{
+  "protocol": "Three stock v8 opponents; only the two focal settlements vary. V8 plays all roads and later moves, with no domestic offers. Chance matched within board and seat. All games reached a winner.",
+  "policy": "public-planner-v8",
+  "boards": [
+    426152000,
+    426152001,
+    426152002,
+    426152003,
+    426152004,
+    426152005,
+    426152006,
+    426152007
+  ],
+  "seed": 20261203,
+  "resources": [
+    "WOOD",
+    "BRICK",
+    "SHEEP",
+    "WHEAT",
+    "ORE"
+  ],
+  "resource_metric": "Gross expected resource cards per 36 fair rolls from the two settlements before robber and bank effects.",
+  "runtime": {
+    "python": "3.13.2",
+    "torch": "2.15.0",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "corrected_road_topology": true
+  },
+  "control_source_sha256": "1f65e5330a0204f781b4a11ff2e912b86b954c8e2ae255b86191babbf9b61d22",
+  "candidate_source_sha256": "20f5bd83824c7d1162c4e189a0281d478c598997c14d2b724d864d52f1e8e317",
+  "weights_sha256": {
+    "legacy_ssl": "2a9386aaebb1efee2f5f71060b21605448008a263c7ca939ec5ae667d29b0b45",
+    "repaired": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e",
+    "rl": "eca8937d296da59dfd037bdce99f0f900e2649cc196384b095954522f1096d80"
+  },
+  "summary": {
+    "games_per_arm": 32,
+    "arms": {
+      "stock": {
+        "wins": 3,
+        "expected_cards_per_36": 20.03125,
+        "without_wheat": 0,
+        "distinct_resources": 4.59375,
+        "first_site_matches_stock": 32,
+        "both_sites_match_stock": 32,
+        "first_site_at_port": 0
+      },
+      "legacy_ssl": {
+        "wins": 0,
+        "expected_cards_per_36": 11.1875,
+        "without_wheat": 28,
+        "distinct_resources": 2.3125,
+        "first_site_matches_stock": 0,
+        "both_sites_match_stock": 0,
+        "first_site_at_port": 32
+      },
+      "repaired": {
+        "wins": 6,
+        "expected_cards_per_36": 20.0625,
+        "without_wheat": 0,
+        "distinct_resources": 4.59375,
+        "first_site_matches_stock": 25,
+        "both_sites_match_stock": 23,
+        "first_site_at_port": 0
+      },
+      "rl": {
+        "wins": 5,
+        "expected_cards_per_36": 20.125,
+        "without_wheat": 0,
+        "distinct_resources": 4.59375,
+        "first_site_matches_stock": 24,
+        "both_sites_match_stock": 23,
+        "first_site_at_port": 0
+      }
+    },
+    "comparisons": {
+      "rl_minus_legacy_ssl": {
+        "gains": 5,
+        "losses": 0,
+        "board_net_wins": {
+          "426152000": 1,
+          "426152001": 0,
+          "426152002": 1,
+          "426152003": 1,
+          "426152004": 0,
+          "426152005": 0,
+          "426152006": 0,
+          "426152007": 2
+        },
+        "difference_pp": 15.625,
+        "whole_board_bootstrap_95_pp": [
+          3.125,
+          28.125
+        ]
+      },
+      "rl_minus_stock": {
+        "gains": 2,
+        "losses": 0,
+        "board_net_wins": {
+          "426152000": 0,
+          "426152001": 0,
+          "426152002": 1,
+          "426152003": 0,
+          "426152004": 0,
+          "426152005": 0,
+          "426152006": 0,
+          "426152007": 1
+        },
+        "difference_pp": 6.25,
+        "whole_board_bootstrap_95_pp": [
+          0.0,
+          15.625
+        ]
+      },
+      "rl_minus_repaired": {
+        "gains": 0,
+        "losses": 1,
+        "board_net_wins": {
+          "426152000": 0,
+          "426152001": 0,
+          "426152002": -1,
+          "426152003": 0,
+          "426152004": 0,
+          "426152005": 0,
+          "426152006": 0,
+          "426152007": 0
+        },
+        "difference_pp": -3.125,
+        "whole_board_bootstrap_95_pp": [
+          -9.375,
+          0.0
+        ]
+      },
+      "repaired_minus_legacy_ssl": {
+        "gains": 6,
+        "losses": 0,
+        "board_net_wins": {
+          "426152000": 1,
+          "426152001": 0,
+          "426152002": 2,
+          "426152003": 1,
+          "426152004": 0,
+          "426152005": 0,
+          "426152006": 0,
+          "426152007": 2
+        },
+        "difference_pp": 18.75,
+        "whole_board_bootstrap_95_pp": [
+          6.25,
+          34.375
+        ]
+      },
+      "repaired_minus_stock": {
+        "gains": 3,
+        "losses": 0,
+        "board_net_wins": {
+          "426152000": 0,
+          "426152001": 0,
+          "426152002": 2,
+          "426152003": 0,
+          "426152004": 0,
+          "426152005": 0,
+          "426152006": 0,
+          "426152007": 1
+        },
+        "difference_pp": 9.375,
+        "whole_board_bootstrap_95_pp": [
+          0.0,
+          21.875
+        ]
+      },
+      "legacy_ssl_minus_stock": {
+        "gains": 0,
+        "losses": 3,
+        "board_net_wins": {
+          "426152000": -1,
+          "426152001": 0,
+          "426152002": 0,
+          "426152003": -1,
+          "426152004": 0,
+          "426152005": 0,
+          "426152006": 0,
+          "426152007": -1
+        },
+        "difference_pp": -9.375,
+        "whole_board_bootstrap_95_pp": [
+          -18.75,
+          -3.125
+        ]
+      }
+    }
+  },
+  "assignments": [
+    {
+      "board": 426152000,
+      "focal": 0,
+      "chance_tape_seed": 3204393153438728373,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          17,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          2,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 1,
+        "sites": [
+          35,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          9,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 3,
+        "sites": [
+          17,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          2,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 3,
+        "sites": [
+          17,
+          12
+        ],
+        "resource_cards_per_36": [
+          3,
+          6,
+          2,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152000,
+      "focal": 1,
+      "chance_tape_seed": 18335792796657493360,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          19,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          5,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          35,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          9,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 1,
+        "sites": [
+          19,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          5,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 1,
+        "sites": [
+          19,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          5,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152000,
+      "focal": 2,
+      "chance_tape_seed": 1600091693988801884,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          16,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          9,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 0,
+        "sites": [
+          35,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          9,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 3,
+        "sites": [
+          16,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          9,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 3,
+        "sites": [
+          16,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          8,
+          9,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152000,
+      "focal": 3,
+      "chance_tape_seed": 1746626946066275223,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          14,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          4,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 0,
+        "sites": [
+          35,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          9,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          14,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          4,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          14,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          4,
+          4,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152001,
+      "focal": 0,
+      "chance_tape_seed": 3234235802383731762,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          16,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          5,
+          3,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          32,
+          46
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          0,
+          2,
+          3
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          7,
+          3,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          16,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          7,
+          3,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152001,
+      "focal": 1,
+      "chance_tape_seed": 15539292662937835472,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          17,
+          4
+        ],
+        "resource_cards_per_36": [
+          3,
+          8,
+          5,
+          2,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          32,
+          46
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          0,
+          2,
+          3
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          17,
+          4
+        ],
+        "resource_cards_per_36": [
+          3,
+          8,
+          5,
+          2,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          17,
+          4
+        ],
+        "resource_cards_per_36": [
+          3,
+          8,
+          5,
+          2,
+          4
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152001,
+      "focal": 2,
+      "chance_tape_seed": 12638967916384208700,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          23,
+          8
+        ],
+        "resource_cards_per_36": [
+          1,
+          4,
+          8,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          32,
+          46
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          0,
+          2,
+          3
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          23,
+          8
+        ],
+        "resource_cards_per_36": [
+          1,
+          4,
+          8,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          23,
+          8
+        ],
+        "resource_cards_per_36": [
+          1,
+          4,
+          8,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152001,
+      "focal": 3,
+      "chance_tape_seed": 18042986079898144518,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          14,
+          0
+        ],
+        "resource_cards_per_36": [
+          1,
+          4,
+          5,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          32,
+          9
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          10,
+          2,
+          3
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 1,
+        "sites": [
+          14,
+          0
+        ],
+        "resource_cards_per_36": [
+          1,
+          4,
+          5,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 1,
+        "sites": [
+          14,
+          0
+        ],
+        "resource_cards_per_36": [
+          1,
+          4,
+          5,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152002,
+      "focal": 0,
+      "chance_tape_seed": 8471094174706726631,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          19,
+          7
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 1,
+        "sites": [
+          48,
+          4
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          19,
+          7
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          19,
+          7
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152002,
+      "focal": 1,
+      "chance_tape_seed": 13921105384587621118,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          9,
+          1
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          8,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          48,
+          4
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 1,
+        "sites": [
+          17,
+          0
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          5,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          10,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          4,
+          4,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152002,
+      "focal": 2,
+      "chance_tape_seed": 4011883051870690348,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          18,
+          11
+        ],
+        "resource_cards_per_36": [
+          3,
+          8,
+          5,
+          2,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          48,
+          4
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          17,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          5,
+          6,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          17,
+          22
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          5,
+          6,
+          4
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152002,
+      "focal": 3,
+      "chance_tape_seed": 8723638204477482948,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          22,
+          5
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          5,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          48,
+          4
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          5,
+          29
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          5,
+          4,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          5,
+          29
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          5,
+          4,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152003,
+      "focal": 0,
+      "chance_tape_seed": 16455871155002845297,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          9,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          45,
+          0
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          0,
+          5
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          19,
+          39
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          3,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          19,
+          39
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          3,
+          5
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152003,
+      "focal": 1,
+      "chance_tape_seed": 13048165862888813108,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          19,
+          39
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          3,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          45,
+          0
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          0,
+          5
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 3,
+        "sites": [
+          19,
+          39
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          3,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 3,
+        "sites": [
+          19,
+          39
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          3,
+          5
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152003,
+      "focal": 2,
+      "chance_tape_seed": 13978904388543909709,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          15,
+          7
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          4,
+          9,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 0,
+        "sites": [
+          45,
+          0
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          0,
+          5
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          15,
+          7
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          4,
+          9,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          15,
+          7
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          4,
+          9,
+          4
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152003,
+      "focal": 3,
+      "chance_tape_seed": 12599510026145539926,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          1,
+          29
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 0,
+        "sites": [
+          45,
+          0
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          4,
+          0,
+          5
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 1,
+        "sites": [
+          1,
+          29
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 1,
+        "sites": [
+          1,
+          29
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          5,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152004,
+      "focal": 0,
+      "chance_tape_seed": 8743994086458099584,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          21,
+          5
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          6,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 1,
+        "sites": [
+          44,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152004,
+      "focal": 1,
+      "chance_tape_seed": 5831551205737680936,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 0,
+        "sites": [
+          44,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          22,
+          13
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          9,
+          0
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152004,
+      "focal": 2,
+      "chance_tape_seed": 15740456006372349083,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          8,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          5,
+          5,
+          7
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          44,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 3,
+        "sites": [
+          3,
+          27
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          5,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 3,
+        "sites": [
+          3,
+          27
+        ],
+        "resource_cards_per_36": [
+          2,
+          2,
+          5,
+          5,
+          4
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152004,
+      "focal": 3,
+      "chance_tape_seed": 5486114141300754050,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          1,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 1,
+        "sites": [
+          44,
+          10
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          1,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          1,
+          18
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152005,
+      "focal": 0,
+      "chance_tape_seed": 8543289211253668912,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          21,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          3,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          38,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 1,
+        "sites": [
+          21,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          3,
+          4
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 1,
+        "sites": [
+          21,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          3,
+          4
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152005,
+      "focal": 1,
+      "chance_tape_seed": 12037702070442228370,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          8,
+          5,
+          2,
+          3,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          38,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          8,
+          5,
+          2,
+          3,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          22,
+          32
+        ],
+        "resource_cards_per_36": [
+          8,
+          5,
+          2,
+          3,
+          0
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152005,
+      "focal": 2,
+      "chance_tape_seed": 14289689068182722687,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          18,
+          10
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          0,
+          7,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 0,
+        "sites": [
+          38,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          3,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          7,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          18,
+          10
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          0,
+          7,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152005,
+      "focal": 3,
+      "chance_tape_seed": 114690419577688769,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          8,
+          13
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          6,
+          5,
+          7
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 1,
+        "sites": [
+          38,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          8,
+          13
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          6,
+          5,
+          7
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          8,
+          13
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          6,
+          5,
+          7
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152006,
+      "focal": 0,
+      "chance_tape_seed": 5787097045632734722,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          6,
+          4,
+          5,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          44,
+          8
+        ],
+        "resource_cards_per_36": [
+          9,
+          0,
+          8,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          6,
+          4,
+          5,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          16,
+          13
+        ],
+        "resource_cards_per_36": [
+          6,
+          4,
+          5,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152006,
+      "focal": 1,
+      "chance_tape_seed": 13987037589057954926,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          22,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          7,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          44,
+          8
+        ],
+        "resource_cards_per_36": [
+          9,
+          0,
+          8,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          22,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          7,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          22,
+          3
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          7,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152006,
+      "focal": 2,
+      "chance_tape_seed": 13344600448611531988,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          15,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          13,
+          4,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 3,
+        "sites": [
+          44,
+          8
+        ],
+        "resource_cards_per_36": [
+          9,
+          0,
+          8,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          15,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          13,
+          4,
+          0
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          15,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          13,
+          4,
+          0
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152006,
+      "focal": 3,
+      "chance_tape_seed": 7017608175005357893,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          1,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          8,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 0,
+        "sites": [
+          44,
+          8
+        ],
+        "resource_cards_per_36": [
+          9,
+          0,
+          8,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          1,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          8,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          1,
+          29
+        ],
+        "resource_cards_per_36": [
+          0,
+          0,
+          8,
+          4,
+          5
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152007,
+      "focal": 0,
+      "chance_tape_seed": 2397132661933355814,
+      "stock": {
+        "winner": 3,
+        "sites": [
+          9,
+          39
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          2,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 1,
+        "sites": [
+          40,
+          27
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          0,
+          0,
+          3
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152007,
+      "focal": 1,
+      "chance_tape_seed": 16576787168795865364,
+      "stock": {
+        "winner": 0,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          40,
+          27
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          0,
+          0,
+          3
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 0,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 0,
+        "sites": [
+          18,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          3,
+          4,
+          8,
+          3
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152007,
+      "focal": 2,
+      "chance_tape_seed": 6002970590013168383,
+      "stock": {
+        "winner": 2,
+        "sites": [
+          4,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 1,
+        "sites": [
+          44,
+          27
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 2,
+        "sites": [
+          4,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          4,
+          22
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          4,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      }
+    },
+    {
+      "board": 426152007,
+      "focal": 3,
+      "chance_tape_seed": 14083311696161520424,
+      "stock": {
+        "winner": 1,
+        "sites": [
+          0,
+          14
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          5,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      },
+      "legacy_ssl": {
+        "winner": 2,
+        "sites": [
+          44,
+          27
+        ],
+        "resource_cards_per_36": [
+          10,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first_site_at_port": true
+      },
+      "repaired": {
+        "winner": 1,
+        "sites": [
+          0,
+          14
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          5,
+          4,
+          2
+        ],
+        "first_site_at_port": false
+      },
+      "rl": {
+        "winner": 2,
+        "sites": [
+          22,
+          14
+        ],
+        "resource_cards_per_36": [
+          5,
+          6,
+          5,
+          4,
+          0
+        ],
+        "first_site_at_port": false
+      }
+    }
+  ]
+}

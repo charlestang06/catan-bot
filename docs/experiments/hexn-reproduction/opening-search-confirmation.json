@@ -1,0 +1,494 @@
+{
+  "archive_sha256": "4bc77d21108e2061924b1f717d8e2f882b5b2c5a7849587b69b20998a6f4c0a6",
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "design": "First archived two-world override per board in board, seat, stage order; first four distinct boards. Four fresh confirmation worlds; retain the override at two or more net focal wins. Four separate evaluation worlds at each same root. All seats continue with stock v8.",
+  "summary": {
+    "previous_overrides": 4,
+    "passed_confirmation": 3,
+    "new_terminal_continuations": 64,
+    "heldout_worlds": 16,
+    "heldout_focal_wins": {
+      "stock": 2,
+      "original_search": 7,
+      "confirmed_search": 7
+    }
+  },
+  "roots": [
+    {
+      "board": 426133000,
+      "seat": 1,
+      "stage": 1,
+      "candidate_sites": [
+        18,
+        16
+      ],
+      "screen": {
+        "worlds": [
+          {
+            "world_seed": 631951056557916148,
+            "winners": [
+              3,
+              1
+            ]
+          },
+          {
+            "world_seed": 18415891850329594767,
+            "winners": [
+              2,
+              2
+            ]
+          }
+        ],
+        "focal_wins": [
+          0,
+          1
+        ]
+      },
+      "confirmation": {
+        "candidate_sites": [
+          18,
+          16
+        ],
+        "focal_wins": [
+          1,
+          4
+        ],
+        "worlds": [
+          {
+            "world_seed": 6518828585625027070,
+            "winners": [
+              2,
+              1
+            ]
+          },
+          {
+            "world_seed": 3386496717097203203,
+            "winners": [
+              3,
+              1
+            ]
+          },
+          {
+            "world_seed": 172228539374006129,
+            "winners": [
+              2,
+              1
+            ]
+          },
+          {
+            "world_seed": 11488433397164897682,
+            "winners": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "heldout": {
+        "candidate_sites": [
+          18,
+          16
+        ],
+        "focal_wins": [
+          0,
+          3
+        ],
+        "worlds": [
+          {
+            "world_seed": 12867391381859969290,
+            "winners": [
+              0,
+              0
+            ]
+          },
+          {
+            "world_seed": 2506240821435816883,
+            "winners": [
+              3,
+              1
+            ]
+          },
+          {
+            "world_seed": 9206822230360754303,
+            "winners": [
+              2,
+              1
+            ]
+          },
+          {
+            "world_seed": 8993933041574309639,
+            "winners": [
+              0,
+              1
+            ]
+          }
+        ]
+      },
+      "confirmed_site": 16,
+      "heldout_wins": {
+        "stock": 0,
+        "original_search": 3,
+        "confirmed_search": 3
+      }
+    },
+    {
+      "board": 426133001,
+      "seat": 0,
+      "stage": 2,
+      "candidate_sites": [
+        19,
+        21
+      ],
+      "screen": {
+        "worlds": [
+          {
+            "world_seed": 12824702353304280949,
+            "winners": [
+              0,
+              0
+            ]
+          },
+          {
+            "world_seed": 16717285641809952137,
+            "winners": [
+              3,
+              0
+            ]
+          }
+        ],
+        "focal_wins": [
+          1,
+          2
+        ]
+      },
+      "confirmation": {
+        "candidate_sites": [
+          19,
+          21
+        ],
+        "focal_wins": [
+          2,
+          4
+        ],
+        "worlds": [
+          {
+            "world_seed": 13221780506195741555,
+            "winners": [
+              3,
+              0
+            ]
+          },
+          {
+            "world_seed": 7117141616057858822,
+            "winners": [
+              0,
+              0
+            ]
+          },
+          {
+            "world_seed": 16395275934859345820,
+            "winners": [
+              0,
+              0
+            ]
+          },
+          {
+            "world_seed": 533195062595218137,
+            "winners": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "heldout": {
+        "candidate_sites": [
+          19,
+          21
+        ],
+        "focal_wins": [
+          0,
+          2
+        ],
+        "worlds": [
+          {
+            "world_seed": 17426617450768362609,
+            "winners": [
+              3,
+              3
+            ]
+          },
+          {
+            "world_seed": 1041234062222452796,
+            "winners": [
+              3,
+              0
+            ]
+          },
+          {
+            "world_seed": 4040780472588312420,
+            "winners": [
+              1,
+              0
+            ]
+          },
+          {
+            "world_seed": 6083710576379703860,
+            "winners": [
+              3,
+              3
+            ]
+          }
+        ]
+      },
+      "confirmed_site": 21,
+      "heldout_wins": {
+        "stock": 0,
+        "original_search": 2,
+        "confirmed_search": 2
+      }
+    },
+    {
+      "board": 426133003,
+      "seat": 1,
+      "stage": 2,
+      "candidate_sites": [
+        0,
+        18
+      ],
+      "screen": {
+        "worlds": [
+          {
+            "world_seed": 17914953720291827592,
+            "winners": [
+              2,
+              2
+            ]
+          },
+          {
+            "world_seed": 13375616270195955769,
+            "winners": [
+              0,
+              1
+            ]
+          }
+        ],
+        "focal_wins": [
+          0,
+          1
+        ]
+      },
+      "confirmation": {
+        "candidate_sites": [
+          0,
+          18
+        ],
+        "focal_wins": [
+          2,
+          2
+        ],
+        "worlds": [
+          {
+            "world_seed": 15529172014047063918,
+            "winners": [
+              1,
+              2
+            ]
+          },
+          {
+            "world_seed": 16082869683717404493,
+            "winners": [
+              2,
+              0
+            ]
+          },
+          {
+            "world_seed": 9325777325671523222,
+            "winners": [
+              0,
+              1
+            ]
+          },
+          {
+            "world_seed": 10413676949956765536,
+            "winners": [
+              1,
+              1
+            ]
+          }
+        ]
+      },
+      "heldout": {
+        "candidate_sites": [
+          0,
+          18
+        ],
+        "focal_wins": [
+          1,
+          1
+        ],
+        "worlds": [
+          {
+            "world_seed": 12549362853328296000,
+            "winners": [
+              2,
+              2
+            ]
+          },
+          {
+            "world_seed": 11031512954736648361,
+            "winners": [
+              0,
+              1
+            ]
+          },
+          {
+            "world_seed": 3510140904099603809,
+            "winners": [
+              1,
+              0
+            ]
+          },
+          {
+            "world_seed": 11711922087306396004,
+            "winners": [
+              2,
+              0
+            ]
+          }
+        ]
+      },
+      "confirmed_site": 0,
+      "heldout_wins": {
+        "stock": 1,
+        "original_search": 1,
+        "confirmed_search": 1
+      }
+    },
+    {
+      "board": 426133004,
+      "seat": 2,
+      "stage": 1,
+      "candidate_sites": [
+        21,
+        22
+      ],
+      "screen": {
+        "worlds": [
+          {
+            "world_seed": 4212215715539800799,
+            "winners": [
+              0,
+              0
+            ]
+          },
+          {
+            "world_seed": 1179247935920685410,
+            "winners": [
+              0,
+              2
+            ]
+          }
+        ],
+        "focal_wins": [
+          0,
+          1
+        ]
+      },
+      "confirmation": {
+        "candidate_sites": [
+          21,
+          22
+        ],
+        "focal_wins": [
+          0,
+          2
+        ],
+        "worlds": [
+          {
+            "world_seed": 2197394116664264702,
+            "winners": [
+              3,
+              2
+            ]
+          },
+          {
+            "world_seed": 13313827214775617177,
+            "winners": [
+              1,
+              2
+            ]
+          },
+          {
+            "world_seed": 4548239194240951425,
+            "winners": [
+              1,
+              0
+            ]
+          },
+          {
+            "world_seed": 2035559865950368878,
+            "winners": [
+              0,
+              3
+            ]
+          }
+        ]
+      },
+      "heldout": {
+        "candidate_sites": [
+          21,
+          22
+        ],
+        "focal_wins": [
+          1,
+          1
+        ],
+        "worlds": [
+          {
+            "world_seed": 16459323438218208901,
+            "winners": [
+              2,
+              3
+            ]
+          },
+          {
+            "world_seed": 15769473104522244068,
+            "winners": [
+              0,
+              2
+            ]
+          },
+          {
+            "world_seed": 15986488529679216821,
+            "winners": [
+              0,
+              0
+            ]
+          },
+          {
+            "world_seed": 9715237867906411546,
+            "winners": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "confirmed_site": 22,
+      "heldout_wins": {
+        "stock": 1,
+        "original_search": 1,
+        "confirmed_search": 1
+      }
+    }
+  ]
+}
