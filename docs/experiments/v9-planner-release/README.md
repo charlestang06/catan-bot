@@ -6,6 +6,7 @@
 | `v9-directed` | One offer to one player per own turn | The control used in the V8 and challenger comparisons |
 | `v9-robber` | Same as `v9-directed` | Compares legal tile and victim pairs in 36 sampled futures, accounting for theft, blocked production and the purchases each player can fund |
 | `v9-neural-value` | Same offer budget as `v9-directed` | Uses a trained 24-unit neural correction to value spending and incoming offers |
+| `v9-robber-neural-value` | Same as `v9-directed` | Uses the robber forecast for tile and victim choices and the neural economic model for spending and incoming trades |
 
 The simulator and evaluator accept these names as `--candidate`, `--baseline`, and entries in `--opponent-lineup`. For a same-seat comparison, use the same seed, number of games and opponents in both runs. All V9 tables use the same seeded deck and turn-indexed dice and steals. With `--games 4`, the focal player takes each seat once on the same board. JSettlers Practice accepts the corresponding flags and displays the selected opponent in the window.
 
@@ -13,7 +14,7 @@ The simulator and evaluator accept these names as `--candidate`, `--baseline`, a
 uv run colonist-rl simulate --candidate v9-neural-value --baseline v9-directed --games 1
 uv run colonist-rl evaluate --candidate v9-directed --baseline v9-directed --games 4 --seed 917420000
 uv run colonist-rl evaluate --candidate v9-robber --baseline v9-directed --games 4 --seed 917420000
-./integrations/jsettlers/play.sh --v9-robber
+./integrations/jsettlers/play.sh --v9-robber-neural-value
 ```
 
 ## Why these settings ship
@@ -27,7 +28,25 @@ Directed V9 won 294 of 576 four-player assignments versus V8's 227 (+11.6 percen
 
 Each finalist faced seven equally weighted opponent fields with twelve assignments per focal seat per field. Each pair shared its board, deck, seat, opponents and dice on overlapping turns. The finalists used separate confirmation boards. Neither cleared the registered improvement criteria. On four 2025 Worlds layouts played by bots, released V9 won eight of sixteen seat assignments, the robber variant seven and the neural economic variant four. [Robber results](results/confirm-robber.json) · [Robber game records](results/confirm-robber-games.jsonl.gz) · [Economic results](results/confirm-value.json) · [Economic game records](results/confirm-value-games.jsonl.gz)
 
-All four V9 modes use the released neural opening-settlement model. A learned opening-road selector tied directed V9 at 49 wins on 112 boards, a learned discard policy won 48 to 49, and a second-settlement selector tied at 31 wins on 48 separate boards. Predicting when a Knight would move the robber again improved the forecast of blocked production, but the simpler robber planner and that variant both won the same 16 of 24 games. These results informed which modes to expose. [Other model comparisons](results/other-models.json)
+All five V9 modes use the released neural opening-settlement model. A learned opening-road selector tied directed V9 at 49 wins on 112 boards, a learned discard policy won 48 to 49, and a second-settlement selector tied at 31 wins on 48 separate boards. Predicting when a Knight would move the robber again improved the forecast of blocked production, but the simpler robber planner and that variant both won the same 16 of 24 games. These results informed which modes to expose. [Other model comparisons](results/other-models.json)
+
+## Combining the robber and neural economic policies
+
+The combined player won **31 of 56** matched seat assignments. Robber alone also won 31, directed V9 won 29 and neural value alone won 25. Each of the four players faced the same opponents on 14 fresh boards, two per field, from all four seats. The 224 games used matched decks, dice and steal randomness within each assignment. [Game records](results/combined-games.jsonl.gz) · [Per-field wins and paired comparisons](results/combined.json)
+
+| Comparison player | Wins out of 56 | Combined minus comparison, percentage points | Paired 95% interval |
+| --- | ---: | ---: | ---: |
+| Directed V9 | 29 | +3.57 | −7.55 to +14.69 |
+| Robber alone | 31 | 0.00 | −9.81 to +9.81 |
+| Neural value alone | 25 | +10.71 | +1.39 to +20.04 |
+
+The intervals use each physical board as one independent observation and are unadjusted across the three comparisons. Adding neural spending to robber alone gained five assignments and lost five others. Of the 47 games where the two players made different decisions, the first difference was an ordinary move in 34 and an incoming trade reply in 13. Against neural value alone, all 50 games with different decisions first diverged on a robber move. The combined option keeps the original robber forecast and applies neural valuation to spending and trade replies. [Decision counts and comparisons](results/combined.json)
+
+To verify the saved results and replay one assignment with all four players, run the command below. To rerun all 224 games, omit `--replay-sample`.
+
+```sh
+PYTHONHASHSEED=0 uv run python docs/experiments/v9-planner-release/compare_combined.py --replay-sample
+```
 
 ## Planner performance
 
@@ -39,7 +58,7 @@ The three-for-one offer from the playtest is now a regression test. Red’s priv
 
 White builds the 8–3–4 settlement when its reconstructed hand can pay for it and builds the recorded road when missing wheat. Orange still chooses the port-side road in the reconstructed position. On the 56-board award panel, directed V9 took Longest Road at some point in 28 games versus 25 for V8. That difference was too small to establish an improvement. [Playtest reconstruction](results/playtest-reconstruction.json) · [Award outcomes](results/awards.json)
 
-All four desktop modes finished native four-player games with their selected workers. The directed modes matched all 168 explicit trade replies to the original proposer, recipient, quote version and turn. Before accepting an incoming offer, the player verifies that its hand can pay and that the acceptance belongs to the current offer. The installed wheel finished a simulator game with each directed policy. [Native game and worker receipts](results/native-smoke.json) · [Wheel contents, model fingerprints and CLI games](results/wheel-smoke.json)
+All five desktop modes finished native four-player games with their selected workers. In the game with four combined bots, the referee recorded 29 deals and 40 refusals. All 69 replies reached the correct proposer, as did all 168 directed replies in the original tests. Before accepting an incoming offer, the player verifies that its hand can pay and that the acceptance belongs to the current offer. The installed wheel finished a simulator game with each of the four directed policies. [Combined native game](results/combined-native.json) · [Original native games](results/native-smoke.json) · [Wheel contents and CLI games](results/wheel-smoke.json)
 
 The integrated robber and neural players reproduced the full action histories of 14 confirmation games, one per opponent field for each player. Replaying the directed controls on the same assignments brought the total to 28 games, 8,077 actions and 957 offers. The checker uses the original experiments’ opponent settings, including their opening policies. The integrated directed player also made the same choices as the archived reference planner on 2,225 decision prompts from 42 human games, before and after applying the trade safeguard. [Per-field game traces and human replay digest](results/integration-parity.json) · [Confirmation opponents](confirmation_opponents.py)
 

@@ -1,7 +1,7 @@
 {
-  "wheel_sha256": "b1c460ae91d4b5cc53acd8cd9972d6b1124e0e15b8fdfe291363e54e0c90271b",
-  "verified_package_files": 159,
-  "package_contents_sha256": "bcebb37d2136818d3797ed591f23d2bddcb2f20b1c113f6ab25e88f2ba060676",
+  "wheel_sha256": "3346a3deb16fb69f456233d22312e77c821d50e2b5c506addd75ca1b0756c332",
+  "verified_package_files": 160,
+  "package_contents_sha256": "f3bca33f51c62f3a6a87f7813b3a294deef4a157992190f165b83ca2638abd9f",
   "assets_sha256": {
     "v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
     "v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
@@ -10,8 +10,9 @@
   "policy_sources_sha256": {
     "v9_learned.py": "7d12a4655f2c928de61d49cc8abcf3009a610d4a6cc2b88631b5a0d1df83b69a",
     "v9_neural_value.py": "927b89a4416c4ac84a0b5b203a106c1a09af79be53de6325b3c510499ad5cbd9",
-    "v9_presets.py": "3a0f6eedbd476e06024aeb00af7fcb746589b61ae9fee022842807197082f240",
+    "v9_presets.py": "e94e74407734850bb9f70cd0ac538387a0f5e73c60858649de1a157b11132f25",
     "v9_robber.py": "444e6bca71deac2efdbf58d3ae133d033d6b4c4029bf8399afcc3277e8f80797",
+    "v9_robber_neural_value.py": "071cce0aeb8aef821119b669fb210c0ac59d9d8701b1930b75a3efb63a4fee95",
     "v9_trade.py": "2ca0d97227cfa0dd888670a15cc87243b0267eef9696ae4fe52e639a85fa87e2"
   },
   "package_verification": "Every colonist_rl file matched in source, wheel and installation. The content digest uses each sorted package filename, a null byte and its binary SHA-256 digest.",
@@ -62,6 +63,18 @@
       "focal_offers": 9,
       "focal_offers_accepted": 7,
       "verified_wheel_imports": 80
+    },
+    {
+      "candidate": "v9-robber-neural-value",
+      "candidate_identity": "v9-neural-economic-value+robber-forecast+v9-one-roll-race-market",
+      "winner_seat": 3,
+      "focal_victory_points": 7,
+      "steps": 315,
+      "terminal": true,
+      "truncated": false,
+      "focal_offers": 12,
+      "focal_offers_accepted": 6,
+      "verified_wheel_imports": 82
     }
   ]
 }

@@ -6,6 +6,7 @@ Add a dated row with the decision, the result that drove it and an evidence link
 
 | Experiment | Decision and evidence |
 | --- | --- |
+| Combined V9 robber and neural value | Offer both policies together under `v9-robber-neural-value`. The combination won 31 of 56 matched assignments, tying robber alone. Neural value alone won 25 and directed V9 won 29. [Combined comparison](v9-planner-release/README.md#combining-the-robber-and-neural-economic-policies) |
 | V9 planner release | Share cached winning searches and projected port prices. The directed V9 benchmark used 13.2% less decision CPU with matching full-game traces on 28 boards. Ship the robber and neural economic policies as opt-in players after inconclusive 336-board comparisons. [Release checks and games](v9-planner-release/README.md) |
 | Dynamic domestic trading | Make dynamic V9 the default for four-player simulation, evaluation and desktop Practice. It won 186/512 versus 160/512 for single-offer V9 (+5.08 percentage points, paired 95% interval +0.39 to +9.77). Users can still select V8 and tournament-trained Practice opponents. [Matched outcomes and feature comparisons](dynamic-market-arena/README.md) |
 

@@ -20,6 +20,7 @@ from confirmation_opponents import make_policy
 
 from colonist_rl.engine_identity import verify_engine_installation
 from colonist_rl.incoming_trade_risk import protect_against_winning_trade
+from colonist_rl.planner.v9_presets import V9_PRESETS, v9_policy_type
 from colonist_rl.race_action_effects import _key
 from tools.fast_paired_study import _configure_worker, _single_thread_environment
 from tools.joint_strategy_match import ChanceTape, new_match
@@ -41,13 +42,15 @@ def digest(value):
     ).hexdigest()
 
 
-def replay(expected):
-    seed, seat, arm = expected["seed"], expected["seat"], expected["arm"]
+def play_game(seed, seat, arm, rivals, *, events=None):
     driver = new_match(seed, seat, "heuristics")
     actors = {}
-    for offset, role in enumerate((arm, *expected["rivals"])):
+    for offset, role in enumerate((arm, *rivals)):
         player = (seat + offset) % 4
-        actors[player] = make_policy(role, _key(seed, 91740, player), player, driver.env)
+        if offset == 0 and role in V9_PRESETS:
+            actors[player] = v9_policy_type(role)()
+        else:
+            actors[player] = make_policy(role, _key(seed, 91740, player), player, driver.env)
     focal = actors[seat]
     tape = ChanceTape(_key(seed, 814706, seat), driver, reuse_observations=True)
     observed = {
@@ -74,6 +77,8 @@ def replay(expected):
                 last_offer = ctx.turn_number
                 counts["offers"] += 1
                 counts["focal_offers"] += int(player == seat)
+                if events is not None:
+                    events.append((ctx.turn_number, player, "PROPOSE_TRADE", repr(offer)))
                 trace.update(
                     repr(
                         (ctx.turn_number, player, offer.recipient, offer.give, offer.receive)
@@ -84,6 +89,8 @@ def replay(expected):
         action = protect_against_winning_trade(view, actors[player].act(view))
         if action not in view.legal_actions:
             raise ValueError(f"{seed} {arm} illegal action at step {step}: {action}")
+        if events is not None:
+            events.append((view.context.turn_number, player, view.context.kind, repr(action)))
         if player == seat:
             moves[action.kind] += 1
         if view.context.kind == "TRADE_RESPONSE":
@@ -122,6 +129,16 @@ def replay(expected):
         trade_counts=dict(focal.trade_counts),
         plan_counts=dict(getattr(focal, "plan_counts", {})),
     )
+    if events is not None:
+        observed["learned_counts"] = dict(focal.learned_counts)
+        observed["steals_by_turn"] = dict(tape.steals)
+    return observed
+
+
+def replay(expected):
+    seed, seat, arm = expected["seed"], expected["seat"], expected["arm"]
+    observed = play_game(seed, seat, arm, expected["rivals"])
+    step = observed["steps"]
     mismatches = [key for key, value in observed.items() if value != expected[key]]
     if mismatches:
         raise ValueError(
