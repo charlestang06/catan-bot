@@ -12,7 +12,7 @@ Of **128** fresh starts, **54** reached the purchase. The detailed four-turn Arm
 | Both settled | 24 | 192 | 45 | 42 |
 | All selected | 28 | 224 | 63 | 61 |
 
-Across the two disagreements, the same focal outcomes occurred on all 16 paired futures. Both policies shared the one additional win against stock from the two jointly recommended buys. After weighting back to all 128 starts, the candidate's estimated advantage over stock was **+0.10 percentage points** (95% interval holding the selected boards fixed and resampling chance, **−0.20 to +0.39**). It equaled the released pricer on those futures. Across the deliberately enriched 28 positions, forcing the card independently of either policy changed the win rate by **−0.89 percentage points** (95% position interval **−8.04 to +6.70**). [Cell counts and estimates](summary.json)
+Across the two disagreements, the same focal outcomes occurred on all 16 paired futures. Both policies shared the one additional win against stock from the two jointly recommended buys. After weighting back to all 128 starts, the candidate's estimated advantage over stock was **+0.10 percentage points** (95% interval holding the selected boards fixed and resampling chance, **−0.20 to +0.39**). Across the deliberately enriched 28 positions, forcing the card independently of either policy changed the win rate by **−0.89 percentage points** (95% position interval **−8.04 to +6.70**). [Cell counts and estimates](summary.json)
 
 | Prior Knights played | Purchase | Futures | Took Army by four own turns | Had Army at game end | Built a city by four own turns | Wins |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -34,7 +34,7 @@ Across the two disagreements, the same focal outcomes occurred on all 16 paired 
 | Built a city by the fourth subsequent own turn | 2 | 2 | 6 | 2 |
 | A rival won by that deadline | 5 | 7 | 4 | 1 |
 
-At vertex 36, another seat claimed the vacant Army on turn 48 in all 16 continuations. Three of the eight card-first futures later took it back, but the same rival won every game. At vertex 39, all four first-draw Knights transferred Army from the leading rival on turn 66, the earliest legal opportunity. In one of those pairs, settling built a city at vertex 39 on turn 70 and the incumbent won on turn 76. Buying the Knight stripped the incumbent of Army but a *different* opponent won on turn 83. In another pair, buying the Knight won four turns sooner. Each policy won the same four focal futures. [Paired score, city and Army transfer records](pairs.jsonl.gz)
+At vertex 36, another seat claimed the vacant Army on turn 48 in all 16 continuations. Three of the eight card-first futures later took it back, but the same rival won every game. Each policy won the same four focal futures. [Paired score, city and Army transfer records](pairs.jsonl.gz)
 
 ### Did the forecast describe the resulting position?
 
@@ -51,9 +51,9 @@ Six positions received a detailed Army projection. In their 48 card-first future
 
 ## Positions and continuations
 
-The panel contains 128 independently assigned four-player boards, balanced over two opponent fields and four seats. The peer field has three v8 opponents. The mixed field has one v8 player, an ore–wheat–sheep specialist and a port specialist. Each saved observation is the first exact settlement stock v8 chose when buying a blind development card was also legal and the hand could not pay for both. The released pricer's same point and immediate-finish restrictions apply. We collected the root using its complete game and planner history. [Registered method](PROTOCOL.md) · [Fresh board assignments and source hashes](freeze.json)
+The panel contains 128 independently assigned four-player boards, balanced over two opponent fields and four seats. The peer field has three v8 opponents. We collected the root using its complete game and planner history. [Registered method](PROTOCOL.md) · [Fresh board assignments and source hashes](freeze.json)
 
-The sample deliberately includes different purchase recommendations, players with fewer than two Knights played, and players with at least two already played. Each selected position has eight matched continuations per purchase. Both branches retain the same four players' hidden hands, the same underlying chance tape, and stock v8 after the first move. The initial remaining deck is shuffled on each tape. Dice are indexed by public turn and steals by turn and occurrence. The simulator determines the winner and all four terminal scores. Every pair is checked for matching deck and shared rolls. [Exact selection probabilities](selection.json) · [Public quotes before play](quotes.jsonl.gz) · [Paired game records](pairs.jsonl.gz)
+The sample deliberately includes different purchase recommendations, players with fewer than two Knights played, and players with at least two already played. Each selected position has eight matched continuations per purchase. Every pair is checked for matching deck and shared rolls. [Exact selection probabilities](selection.json) · [Public quotes before play](quotes.jsonl.gz) · [Paired game records](pairs.jsonl.gz)
 
 Award changes are observed after each native action and checked against the played Knight and the previous owner. We record the whole chain of transfers, each focal city and the first action that captures or rules out the intended vertex. Time runs in individual players' turns. Four subsequent focal turns are 16 table turns after the decision in this four-player game. Terminal possession is carried forward for games that have already ended at that deadline. Claim-time and city-time medians include only continuations where the event actually occurred. [Event recorder](forks.py) · [Scorer](score.py)
 

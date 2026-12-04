@@ -1,6 +1,6 @@
 # Can human positions calibrate the chance that a rival finishes?
 
-On seven additional four-player human boards, the public scoring-route model ranked the winning rival first in **20 of 21** observable imminent-finish windows. The simpler championship lookup got all 21. These windows cover seven endings, viewed from three seats each. The route model assigned more informative probabilities to the full set of 443 end turns and achieved lower log loss (0.08576 versus 0.11477). Fitting a risk correction on twelve different human boards moved that figure to 0.08559. That small difference gives little practical reason to change the deployed decision rule. [Frozen design](PROTOCOL.md) · [Results by game and score band](results.json)
+On seven additional four-player human boards, the public scoring-route model ranked the winning rival first in **20 of 21** observable imminent-finish windows. The simpler championship lookup got all 21. That small difference gives little practical reason to change the deployed decision rule. [Frozen design](PROTOCOL.md) · [Results by game and score band](results.json)
 
 | Estimate | Four-outcome log loss | Any-rival Brier error | Correct rival / 21 |
 | --- | ---: | ---: | ---: |

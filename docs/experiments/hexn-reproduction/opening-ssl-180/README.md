@@ -38,7 +38,7 @@ Each policy played the focal seat against three frozen v8 rivals on 32 boards, w
 | Extra-board SSL pretraining plus the original fit | 15 | 21 | 36/128 | 0.104 |
 | Stock v8 | 12 | 22 | 34/128 | — |
 
-Extending training from epoch 60 to 180 gained four focal wins and lost one. The paired difference was **+2.34 percentage points**, with a 95% whole-board bootstrap interval of **−0.78 to +5.47**. Both models chose the same settlement pair in 119/128 assignments. The forecast RMSE is measured on 10,591 legal sites, in expected gross cards per resource per 36 rolls. These results cover one training seed and one opponent lineup. The snapshot is available as an opt-in for further testing. [Combined results](combined.json) · [First forecast panel](heldout-forecast.json) · [Replication forecast panel](replication-forecast.json)
+Extending training from epoch 60 to 180 gained four focal wins and lost one. The paired difference was **+2.34 percentage points**, with a 95% whole-board bootstrap interval of **−0.78 to +5.47**. The snapshot is available as an opt-in for further testing. [Combined results](combined.json) · [First forecast panel](heldout-forecast.json) · [Replication forecast panel](replication-forecast.json)
 
 ## Regenerate the checkpoint
 

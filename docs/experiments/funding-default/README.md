@@ -26,7 +26,7 @@ The prespecified VP test required a positive lower 95% bound and passed. The his
 
 ## Verify the scores
 
-From the repository root, run `python docs/experiments/funding-default/score.py` in the project's NumPy environment. The script checks the compressed journal against its archived SHA-256 digest, checks every board, seat and opponent assignment, and independently recomputes each reported mean and interval against the archived analysis. It reads final scores for all four seats, including hidden VP cards, caps each score at ten, and assigns first place to the declared winner. Tied losers split the occupied places equally. For example, two players tied for second each receive half a second, half a third and a mean place of 2.5. Intervals use 20,000 paired whole-board bootstrap samples with seed 20261203. [Scoring script](score.py) · [Reference values and checksums](archived-results.json)
+From the repository root, run `python docs/experiments/funding-default/score.py` in the project's NumPy environment. The script checks the compressed journal against its archived SHA-256 digest, checks every board, seat and opponent assignment, and independently recomputes each reported mean and interval against the archived analysis. Intervals use 20,000 paired whole-board bootstrap samples with seed 20261203. [Scoring script](score.py) · [Reference values and checksums](archived-results.json)
 
 ## Verify the release against the experiment
 

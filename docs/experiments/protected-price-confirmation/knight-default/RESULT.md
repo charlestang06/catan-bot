@@ -9,7 +9,7 @@ On eight fresh boards, protected pricing won 41 of 128 assignments and goal-dire
 | Peer, incentive | 6/32 | 6/32 | 6/32 | 0.00 (−12.50, +12.50) |
 | Peer, guarded | 10/32 | 8/32 | 8/32 | −6.25 (−15.63, 0.00) |
 
-All 384 terminal assignments resolved. Each of eight board clusters retains all four seats and all four conditions in the 20,000 bootstrap resamples. Seven protected games withheld an otherwise sendable offer before a proven win. All seven won on that turn, as did their old-priced counterparts. Six executed the recorded proof exactly. In the seventh, the planner made the same bank trade and won by upgrading a different settlement. The other 121 priced/protected assignment pairs shared a trajectory after verifying identical offers at every focal proposal. Protected and old priced had identical wins on every assignment. [Full game journals](games.jsonl.gz)
+All 384 terminal assignments resolved. Each of eight board clusters retains all four seats and all four conditions in the 20,000 bootstrap resamples. Protected and old priced had identical wins on every assignment. [Full game journals](games.jsonl.gz)
 
 The controlled witness still ended at ten on the Knight-enabled revision. The protected policy withheld the trade and built road 23 for Longest Road. When the old proposer offered brick and wheat for ore and the recipient accepted, the planner built city 52 and ended its turn at nine. [Witness branches](witness-result.json)
 

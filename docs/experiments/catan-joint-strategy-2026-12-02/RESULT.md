@@ -23,7 +23,7 @@ Lineup subgroups use different boards. The separate crossed placement
 test isolates lineup differences with the same boards in both contexts.
 
 The first policy choice was made from the completed public opening. The
-adaptive arms started with the exact same choice and could pivot at the
+adaptive arms started with the same choice and could pivot at the
 first actionable own post-roll decision of a turn. Both strategies used
 the same immediate-win guard. The pivot considered army pressure,
 affordable builds and purchases, current production, and public access to

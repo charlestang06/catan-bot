@@ -17,7 +17,7 @@ The immediate award opportunity occurred on just four boards. Those data support
 
 ## Decision time
 
-On the 20 previously archived eligible purchase positions, the selective rule changed 16 stock actions. Across 320 timed calls per arm, stock took a median 8.93 ms and p95 61.27 ms. The selective policy took a median 10.44 ms and p95 45.72 ms. **Paired additional time was 0.231 ms at the median and 32.23 ms at p95.** Each comparison used one view, a warmed process cache, a fresh policy and alternating arm order. All 640 timed calls returned their expected legal action. The machine was running other experiments concurrently, so the upper percentiles include scheduling noise. [Raw timing samples](latency-samples.json.gz) · [Scored times](latency-summary.json)
+On the 20 previously archived eligible purchase positions, the selective rule changed 16 stock actions. Across 320 timed calls per arm, stock took a median 8.93 ms and p95 61.27 ms. The machine was running other experiments concurrently, so the upper percentiles include scheduling noise. [Raw timing samples](latency-samples.json.gz) · [Scored times](latency-summary.json)
 
 From the repository root, rescore the checked-in journals with these commands.
 

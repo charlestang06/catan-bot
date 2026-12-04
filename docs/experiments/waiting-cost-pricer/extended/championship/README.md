@@ -9,7 +9,7 @@
 
 Each count has a denominator of 48. The two approaches to the board shared the same future tapes. Changing the opening road had a much larger effect on which port the player could reach than changing the purchase rule. [Outcomes by road and policy](summary.json)
 
-On tape 38, the harbor opening reached a turn-14 decision at vertex 33 with one wood, one brick, two sheep, one wheat and one ore. The pricer valued settling at 1.087 projected points versus 0.641 for the blind card. It estimated a 76.6% chance of recovering the site by the second own turn and an expected 0.22 brick lost while waiting. On tape 41 it deferred vertex 5, projecting 1.411 points for the card and 1.365 for settling. It drew a Knight. The focal player finished with six points after buying and seven after settling, and a different opponent won. [Exact observed views and realized continuations](games.jsonl.gz)
+On tape 38, the harbor opening reached a turn-14 decision at vertex 33 with one wood, one brick, two sheep, one wheat and one ore. The pricer valued settling at 1.087 projected points versus 0.641 for the blind card. The focal player finished with six points after buying and seven after settling, and a different opponent won. [Exact observed views and realized continuations](games.jsonl.gz)
 
 You can inspect the [turn-14 player observation](vertex-33.json) directly with the released pricer.
 

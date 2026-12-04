@@ -10,13 +10,13 @@ The primary test compares the combined trade and road/spending policy with relea
 | Trade component | 26/96 | 2 | 0 / 0 |
 | Road and spending component | 26/96 | 1 | 0 / 0 |
 
-Every stock outcome had zero paired focal-win difference, so the empirical bootstrap interval is 0 to 0 percentage points. Under independent draws from this board mix, zero flips in 96 gives a one-sided 95% upper bound of 3.07% on the frequency of either a gained or lost focal win. A small win-rate effect remains unresolved. Both trade changes occurred on mixed tables. The purchase-order change occurred on a peer table. The combined policy made no outgoing-offer override and never switched one paid road directly to another in this sample. [Native stock game histories](screen-stock.jsonl.gz) · [First differing actions and offers](screen-games.jsonl.gz)
+Every stock outcome had zero paired focal-win difference, so the empirical bootstrap interval is 0 to 0 percentage points. Under independent draws from this board mix, zero flips in 96 gives a one-sided 95% upper bound of 3.07% on the frequency of either a gained or lost focal win. The combined policy made no outgoing-offer override and never switched one paid road directly to another in this sample. [Native stock game histories](screen-stock.jsonl.gz) · [First differing actions and offers](screen-games.jsonl.gz)
 
 On 811410070, stock could settle site 5 immediately. The combined candidate paid for road 3 and settled site 3 on turn 17, then returned to settle 5 on turn 29. Stock left 3 open until an opponent built next door at 2 thirty turns later. The focal seat won both games, finishing on turn 69 with stock and 81 after changing its destination. [Forecasts and fate of both sites](site3.json)
 
 ## Which offers actually threatened a destination?
 
-Stock received 473 offers on 90 of the 96 screen boards and accepted 26. After 19 of these accepts, the proposer bought a settlement on that turn. Only two purchases took or blocked any site reachable by the focal seat in one additional road, and none closed an already-connected focal site. After stock’s 447 refusals, proposers still settled on 33 of those turns. Four of those settlements closed a focal site reachable in at most one road, including one site already connected. Each count uses the public roads, buildings and remaining pieces at the moment of the offer. The counts cover all geographically available sites and include sites stock may never have intended to buy. [All offers and local site closures](stock-offers.jsonl.gz) · [Counts](stock-offers-summary.json)
+Stock received 473 offers on 90 of the 96 screen boards and accepted 26. After 19 of these accepts, the proposer bought a settlement on that turn. Only two purchases took or blocked any site reachable by the focal seat in one additional road, and none closed an already-connected focal site. The counts cover all geographically available sites and include sites stock may never have intended to buy. [All offers and local site closures](stock-offers.jsonl.gz) · [Counts](stock-offers-summary.json)
 
 We selected the two accepted offers with an actual site preemption after the fact and replayed each game with only that reply reversed. This holds the board, deck, prior purchases and rolls fixed. The current candidate’s public-information guard recommended declining both offers in those stock positions.
 
@@ -29,7 +29,7 @@ In both games, refusing bought exactly one more focal turn before the same oppon
 
 ## How often the forecast ran
 
-A second observer replayed the combined candidate on the first 16 assigned boards. It counted 43 menus with competing sites across all sixteen. The road/spending policy made 187 supported rival forecasts at 33 different decisions. The trade policy considered 102 outgoing offers and four incoming offers that stock would have accepted. It reached the forecast on 19 distinct trade decisions, making 38 supported before/after price estimates. The candidate rechecked its stored route after 188 public network changes and changed the intended target or path on four of those updates. The combined candidate made zero explicit trade, road or spending overrides on these sixteen games. The coverage check compares each complete action trace with the corresponding main result. [Coverage by decision, call and board](coverage-summary.json) · [Board-level evidence](coverage.jsonl.gz)
+A second observer replayed the combined candidate on the first 16 assigned boards. It counted 43 menus with competing sites across all sixteen. The coverage check compares each complete action trace with the corresponding main result. [Coverage by decision, call and board](coverage-summary.json) · [Board-level evidence](coverage.jsonl.gz)
 
 ## Reproduction
 

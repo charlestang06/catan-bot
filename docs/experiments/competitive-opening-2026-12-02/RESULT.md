@@ -27,7 +27,7 @@ There were three wins gained and four lost by using the human order, so the two 
 
 ## Would the coastal road work if only the road changed?
 
-I forced each human's first settlement, then forked the first road toward the human's ports or along the ordinary planner's road. All subsequent moves were free choices by the same policies in both arms. Each of the three starting positions used three hard-pool opponent rotations and four paired chance tapes. The two Brazilian positions are alternative histories of one board. The Division 1 fork begins after NoisePond's first settlement. Its later setup therefore differs from the fixed-draft seat-four order experiment above. [Road protocol](port-fork/protocol.json) · [Human vs. ordinary road results](port-fork/evaluation/summary.json)
+I forced each human's first settlement, then forked the first road toward the human's ports or along the ordinary planner's road. All subsequent moves were free choices by the same policies in both arms. Its later setup therefore differs from the fixed-draft seat-four order experiment above. [Road protocol](port-fork/protocol.json) · [Human vs. ordinary road results](port-fork/evaluation/summary.json)
 
 | Starting position, 12 pairs each | Settled a target port, human / ordinary road | Used its discount, human / ordinary road | Wins, human / ordinary road |
 | --- | ---: | ---: | ---: |
@@ -39,9 +39,9 @@ Discount use counts an actual maritime trade for which the targeted harbor suppl
 
 ## Fresh test of seat-three denial
 
-Seat three picks immediately before seat four gets both settlements. Within two points of its own best recipe score, the challenger chose a site that reduced the best ore-and-wheat pair left to seat four. The threshold was at least a third of a city recipe per 36 rolls, using the lower of expected ore divided by three and wheat divided by two. This is a production upper bound before rolls, the robber or trades. All other focal moves used the same policy. [Frozen protocol](protocol.json) · [Scoring rule](denial.py)
+Seat three picks immediately before seat four gets both settlements. Within two points of its own best recipe score, the challenger chose a site that reduced the best ore-and-wheat pair left to seat four. The threshold was at least a third of a city recipe per 36 rolls, using the lower of expected ore divided by three and wheat divided by two. All other focal moves used the same policy. [Frozen protocol](protocol.json) · [Scoring rule](denial.py)
 
-Of 192 fresh boards, 24 changed. Each changed board received three paired chance tapes, totaling 144 completed games. The other 168 had identical policies throughout and exactly zero paired difference. For the 24 changed boards, fourth seat's realized ore–wheat production fell on 14, tied on six and rose on four. It built a city by roll 32 in 22/72 continuations versus 32/72 with ordinary recipe. Seat three also improved its own city-resource production on 17 boards, so these comparisons include both effects. [Fresh results](pilot/summary.json) · [Independent verification](panel-verification.json)
+Of 192 fresh boards, 24 changed. Each changed board received three paired chance tapes, totaling 144 completed games. Seat three also improved its own city-resource production on 17 boards, so these comparisons include both effects. [Fresh results](pilot/summary.json) · [Independent verification](panel-verification.json)
 
 | Seat-three outcome | Recipe | Denial |
 | --- | ---: | ---: |
@@ -49,7 +49,7 @@ Of 192 fresh boards, 24 changed. Each changed board received three paired chance
 | First new city or settlement by roll 32 | 44/72 | 42/72 |
 | Mean rolls to that first point, capped at 32 | 23.94 | 23.47 |
 
-The challenger gained 14 wins and lost 10. Its estimated difference was **+5.56 percentage points on changed boards** (95% whole-board interval −11.11 to +20.83) and **+0.69 points over all 192 seat-three boards** (−1.22 to +2.78). The first-pick scorer, including the shared shortlist, took 128 ms median and 393 ms at the 95th percentile with six workers. On the first changed board, 198760005, seat three switched from vertex 22 to 13 at a cost of 0.30 recipe points. Seat four lost all direct city-producing capacity from its pair and seat three still lost on all three tapes in both arms. Leave denial experimental. [Case 198760005](pilot/cases/198760005.json)
+The challenger gained 14 wins and lost 10. Its estimated difference was **+5.56 percentage points on changed boards** (95% whole-board interval −11.11 to +20.83) and **+0.69 points over all 192 seat-three boards** (−1.22 to +2.78). Leave denial experimental. [Case 198760005](pilot/cases/198760005.json)
 
 ## What to test next
 

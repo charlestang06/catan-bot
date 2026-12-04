@@ -1,30 +1,10 @@
 # Seat-aware opening placement
 
-The recipe planner averages the three best complementary sites on the current
-legal menu after excluding the first pick and its neighbors. The forecast arm
-replaces that term with the expected best surviving pair, with a bonus for
-holding the cards for a road, development card, or city within eight shared
-dice rolls. The bonus includes the second settlement's starting cards. It
-estimates affordability before spending, robber effects, or trading. The
-forecast optimizes its projected second site for this score, while actual play
-uses the incumbent recipe policy for the second settlement.
+**Keep the recipe opener.** Forecasting which sites would survive until the return pick improved held-out predictions. It changed one first settlement in the gameplay pilot, with no earlier builds or additional wins.
 
-Each prediction uses 256 quality-weighted and 256 uniform legal rollouts of
-the intervening snake picks. The quality model scores an opponent's first site
-by pips, resource coverage and build recipe production rates, then scores its
-return pick jointly with its simulated first site. Each pick excludes the
-chosen vertex and its neighbors. The four seats face six, four, two and zero
-intervening settlements. Seat four's second menu is therefore known from
-geometry after its first choice. Fitted weights mix complete rollout masks,
-preserving the joint survival of sites within each rollout.
+Only the first settlement varied. The challenger valued the best surviving pair and its chance of funding a road, card or city within eight shared rolls. Both arms used the recipe for the second settlement and the same roads and continuation. The earlier draft heuristic also changed roads and tied 23/64 on confirmation. [Earlier trial](../opening-draft-search-2026-11-06/RESULT.md)
 
-The retired draft heuristic also simulated the snake, but changed setup roads
-as well as settlements and compared to the then-raw planner. Its independent
-confirmation tied 23/64. This pilot asks whether a calibrated forecast of
-second-menu availability contributes beyond today's recipe planner while
-changing only the rule for the first settlement. Both arms use exact legal
-actions, the same second-settlement and setup-road policies, and the same
-guarded full-game continuation. [Retired experiment](../opening-draft-search-2026-11-06/RESULT.md)
+Each prediction combined 256 quality-weighted and 256 uniform legal snake drafts. The opponent model scored production, coverage and build recipes, accounting for the opponent’s first site on the return. Seats one to four face six, four, two and zero intervening picks.
 
 ## Held-out draft calibration
 

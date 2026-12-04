@@ -11,7 +11,7 @@ We dealt 96 new boards. **43** produced the qualifying decision. Each action rec
 
 The pricer bought a card on two decisions. Across those 16 futures the card won six and the settlement won seven. Across all 43 positions the pricer's difference against stock was −0.29 percentage points (paired 95% interval −1.74 to +0.87). The difference against the previous site-recovery rule was −1.16 points (−6.40 to +4.07). [Results by decision and chosen action](summary.json)
 
-Across all 344 settlement-first futures, the exact vertex generated 333 cards while its card-first counterpart waited. Mean forgone site production was **0.97** cards per decision, versus **1.02** estimated. The observable discounted port exchanges saved another **89 cards** in total. A card-first player reached the exact settlement by the second subsequent own turn in 242/344 futures (**70.3%**) against a mean price estimate of **68.1%**. The fork measurements validate the mean against a fresh sample. Recovery and payoff on a particular site still vary. [Counts and estimates for each position](summary.json)
+Across all 344 settlement-first futures, the exact vertex generated 333 cards while its card-first counterpart waited. Mean forgone site production was **0.97** cards per decision, versus **1.02** estimated. Recovery and payoff on a particular site still vary. [Counts and estimates for each position](summary.json)
 
 Two examples show why those distinctions matter.
 

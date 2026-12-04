@@ -1,6 +1,6 @@
 # Human trade agreement on held-out boards
 
-The road candidate and learned fallback each reproduced three of 18 actual directed proposals, including the exact price and partner. The frozen v5 proposer reproduced one. Each improvement came from two boards. The seven-game paired 95% bootstrap interval for each absolute difference of 11.1 percentage points runs from 0.0 to +28.6. These observations cover recorded human choices. They cannot determine whether a person would accept a different price or whether the resulting game would be won. [Held-out results, per game and timing](holdout-human-offers.json) · [All held-out predictions](holdout-offer-predictions.jsonl.gz)
+The road candidate and learned fallback each reproduced three of 18 actual directed proposals, including the exact price and partner. The frozen v5 proposer reproduced one. The seven-game paired 95% bootstrap interval for each absolute difference of 11.1 percentage points runs from 0.0 to +28.6. They cannot determine whether a person would accept a different price or whether the resulting game would be won. [Held-out results, per game and timing](holdout-human-offers.json) · [All held-out predictions](holdout-offer-predictions.jsonl.gz)
 
 | Human comparison | Opportunities | v5 | Road candidate | Learned fallback |
 | --- | ---: | ---: | ---: | ---: |
@@ -18,7 +18,7 @@ All three models inherited the same recipient policy. They accepted 45 of 54 rec
 
 ## Panel and controls
 
-Seven full games were assigned by board before any new model scores. All seven supplied directed proposals, and all model calls used exact shared native actor observations, including own private hand, legal menu, actor-visible history and public beliefs. Six games reconstructed to terminal. The final incomplete prefix ended when the recorded game switched players without a roll. All 900 verified normal post-roll opportunities were scored. The driver could send an offer at 436 first windows; 49 of those were immediately followed by a completed domestic exchange. The 18 eligible direct requests and 56 explicit replies are separate, overlapping views of the same historical games. Whole-game resampling retains all correlated decisions per board. [Split](../../../datasets/stac-decisions-v1/split.json) · [Coverage and source exclusions](../../../datasets/stac-decisions-v1/holdout/manifest.json) · [Frozen gameplay and human protocol](protocol.json)
+Seven full games were assigned by board before any new model scores. All seven supplied directed proposals, and all model calls used exact shared native actor observations, including own private hand, legal menu, actor-visible history and public beliefs. Whole-game resampling retains all correlated decisions per board. [Split](../../../datasets/stac-decisions-v1/split.json) · [Coverage and source exclusions](../../../datasets/stac-decisions-v1/holdout/manifest.json) · [Frozen gameplay and human protocol](protocol.json)
 
 Both alternatives preserved every incumbent proposal. Their ordinary planner actions agreed and remained legal throughout the recorded prefix. On the five development boards the respective exact proposal counts for v5, road, and learned fallback were 2/20, 2/20 and 4/20. [Development results](development-human-offers.json)
 

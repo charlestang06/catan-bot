@@ -11,7 +11,7 @@ A robber move changes the victim, the resource received and the tile producing o
 | Three v8 peers | 32 | 7 | 8 | 8 | 4 |
 | V8 and two specialists | 32 | 14 | 13 | 13 | 7 |
 
-On peer board 811320000, both players robbed seat 2. Moving from stock's hex 3 to hex 2 reduced the estimated chance of third-in-order seat 3 winning before the focal player's next turn from 18.0% to 2.6% under the belief-weighted model. Stock lost to seat 1 on turn 75. The experimental player won on turn 70. On mixed board 811320057, stock stole from seat 2 and won on turn 70. The new policy stole from next-to-act seat 1, cutting its modeled win chance from 24.7% to 11.9%. Seat 1 ultimately won on turn 75. Each isolated decision changed the later game after v8 regained control. [Decisions, per-seat projections and full scores](screen-games.jsonl.gz)
+On peer board 811320000, both players robbed seat 2. Moving from stock's hex 3 to hex 2 reduced the estimated chance of third-in-order seat 3 winning before the focal player's next turn from 18.0% to 2.6% under the belief-weighted model. Each isolated decision changed the later game after v8 regained control. [Decisions, per-seat projections and full scores](screen-games.jsonl.gz)
 
 The first two naturally changed roots each received two additional matched dice and steal futures. Stock and both variants won the same one of these four continuations. This includes the same-tile victim change on 811320007 and the original fresh rescue on 811320000. Across the two additional futures from the rescue position, neither switched the focal winner. These four comparisons share two boards. [Additional native continuations](fresh-forks.json)
 
@@ -23,7 +23,7 @@ The first two naturally changed roots each received two additional matched dice 
 
 ## How well does the public hand estimate recover buying power?
 
-On the first qualifying robber decision from each of 30 fresh stock boards, we predicted whether the next seat could pay the ordinary development-card price after the actual stock steal, including port exchanges. A referee checked the private holdings immediately after the native action. The replay matched stock's full action hash on every one of the 64 scheduled boards, including those without an eligible decision. This measures current purchasing power. A player might lack the score, the opportunity or the desire to make that purchase. [Diagnostic definition](AFFORDABILITY.md) · [All predictions and referee labels](buying-power.json)
+On the first qualifying robber decision from each of 30 fresh stock boards, we predicted whether the next seat could pay the ordinary development-card price after the actual stock steal, including port exchanges. A referee checked the private holdings immediately after the native action. A player might lack the score, the opportunity or the desire to make that purchase. [Diagnostic definition](AFFORDABILITY.md) · [All predictions and referee labels](buying-power.json)
 
 | Positions | Actual funded purchases | Mean estimate, uniform / weighted | Brier error, uniform / weighted |
 | --- | ---: | ---: | ---: |
@@ -39,7 +39,7 @@ At a legal robber decision with a rival showing at least seven points, the playe
 
 Both players generate the same 24 jointly feasible public hand and card configurations. For each legal robber action and victim hand, they integrate every possible stolen resource at its exact multiplicity in that hand. They share the same subsequent dice draws, use finite holdings to compute remaining bank stocks and apply the ratio of each seat's ports. The uniform player gives each sampled configuration equal weight. The belief-weighted player mixes that uniform distribution equally with weights from the public resource tracker's means and variances. Both can see the acting player's own cards. Game outcomes, referee hands and future native dice are excluded from decisions. [Forecast and enumerated payments](steal.py)
 
-Each simulated seat first looks for a deterministic finish. When a funded purchase could bring it to ten by drawing a victory point, it selects a payment before evaluating the face. Eligible options include direct purchases, bank exchanges, Year of Plenty, Monopoly using a public-production declaration, two legal roads that take Longest Road, and an eligible Knight that takes Army. One card can be played per turn. The forecast debits the costs and integrates the conditional victory-point odds among undealt cards. A final purchase can therefore be feasible yet yield little probability of winning. The four-turn projection treats the board geometry as fixed and skips domestic trade, routine nonwinning builds and later robber movements. It assumes a seat will execute a terminal purchase it can finance and does not simulate ordinary intervening expenditures. Its hidden-card sample is finite. Its hypothetical choices approximate how an opponent would actually spend its cards. [Controlled resource, finite-bank and purchase checks](mechanics.json)
+Each simulated seat first looks for a deterministic finish. When a funded purchase could bring it to ten by drawing a victory point, it selects a payment before evaluating the face. Its hypothetical choices approximate how an opponent would actually spend its cards. [Controlled resource, finite-bank and purchase checks](mechanics.json)
 
 ## Reproduction
 

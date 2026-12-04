@@ -8,7 +8,7 @@ Across the three previously selected examples, the instant settlements paid 15 r
 | 999243027, vertex 5 | 6 sheep, 1 wood | 5/8 | 5 Knights, all definitely played. 3 Victory Points. | 5/8 | 6 / 7 |
 | 999243071, vertex 22 | 3 wood, 1 sheep | 4/8 | 2 Year of Plenty, 1 Knight, 1 Road Building and 1 Monopoly, all held through the cutoff. 3 Victory Points. | 7/8 | 5 / 7 |
 
-On peer board **999243002**, seat 1 could settle vertex 49 on table turn 55. Under chance key **5634772407082465375**, buying a card dealt a Knight that seat 1 played on turn 59. The vertex was still unbuilt at the end of its second following turn, turn 63. In the other branch, settling 49 immediately yielded one wheat on the turn-61 roll of six. Seat 1 won the settlement-first game, and seat 2 won the card-first game. The matched games differed in subsequent choices as well as that wheat. [Archived position and counterfactuals](../boards.jsonl.gz)
+On peer board **999243002**, seat 1 could settle vertex 49 on table turn 55. Under chance key **5634772407082465375**, buying a card dealt a Knight that seat 1 played on turn 59. The matched games differed in subsequent choices as well as that wheat. [Archived position and counterfactuals](../boards.jsonl.gz)
 
 ## Measurement
 

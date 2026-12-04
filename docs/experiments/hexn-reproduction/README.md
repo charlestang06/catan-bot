@@ -28,7 +28,7 @@ Search changed 12 of 64 settlement choices and used 256 additional games to eval
 
 The archive has 116,000 agent-game records in 32 comparisons. The audit verifies each download, reconciles embedded winners with summary rows, and checks board identity and seat rotation before pairing the two arms. In the opening comparison, search reversed 677 losses and 499 wins. The uncertainty calculation treats each seat-swapped board as one observation. [Source revision, hashes and data license](archive-source.json)
 
-We also replayed all 23,193 recorded actions from the 100 human games using the public HexSet 1.33.0 release from the paper's date. Of these games, 71 finished on the board and 29 ended with an award. The same engine replayed all 32 games in a fixed sample of the opening-search comparison. HexSet 1.43.0 replayed all 100 human games and 31 of the 32 sampled agent games. The later friendly-robber rule protects the mover's own buildings and rejects one recorded robber move. The dataset does not identify the exact generating commit. [Paper-date replay](archive-paper-engine-replay.json) · [Later replay](archive-replay.json) · [Rule change](https://github.com/0xBrsm/HexSet/blob/fdea7029cb8484dfb882a385138083b215d8ecaa/CHANGELOG.md#1370)
+We also replayed all 23,193 recorded actions from the 100 human games using the public HexSet 1.33.0 release from the paper's date. Of these games, 71 finished on the board and 29 ended with an award. The dataset does not identify the exact generating commit. [Paper-date replay](archive-paper-engine-replay.json) · [Later replay](archive-replay.json) · [Rule change](https://github.com/0xBrsm/HexSet/blob/fdea7029cb8484dfb882a385138083b215d8ecaa/CHANGELOG.md#1370)
 
 ## Fresh two-player training and search
 
@@ -42,7 +42,7 @@ The independent training runs start HexN-Zero from random weights and use its 26
 
 The 64-game run includes the later release's first 16 games. Two independent launches of the later two-update configuration produced identical game records and model tensors. Strict replay recovered every action and outcome in both the paper-date run and the 64-game run. [Training guide and verification](UPSTREAM.md)
 
-We compared each checkpoint playing greedily with the same weights using the paper's opening search budget of 64 worlds, up to six candidates and eight turns of lookahead. With the paper-date release, which considers compound setup moves, greedy won one game and the other hit the turn limit. With the later release, which can evaluate one move at a time, both games on the same board hit the limit. Each checkpoint occupied both seats. A separate full-game search check at two worlds, two candidates and one turn exercised 652 decisions on another seat-swapped board. Both games also hit the limit. [Paper-date duel](paper-duel.json) · [Later two-update duel](upstream-duel.json) · [Full-game search check](full-search-smoke.json)
+We compared each checkpoint playing greedily with the same weights using the paper's opening search budget of 64 worlds, up to six candidates and eight turns of lookahead. With the paper-date release, which considers compound setup moves, greedy won one game and the other hit the turn limit. Both games also hit the limit. [Paper-date duel](paper-duel.json) · [Later two-update duel](upstream-duel.json) · [Full-game search check](full-search-smoke.json)
 
 The eight-update checkpoint played four additional boards in both seats. Opening search won once, greedy won zero and seven games hit the turn limit. The winning game ended 15–6 on turn 264. Those seven unresolved games make this too small a sample to estimate the benefit of search on the new weights. [Eight-update duel](pilot-duel.json)
 
@@ -56,7 +56,7 @@ Search changed 21 of 64 focal settlement placements. Each decision compared v8's
 
 ## Four-player SSL/RL prototype
 
-We trained a new four-seat graph policy to choose starting settlements using only the acting seat's view. It scores each legal location, predicts who will win, and can learn an auxiliary task of predicting the actor's resources after setup. Two models with identical starting weights each trained on four self-play games after six pretraining games. On two fresh boards rotated through all four seats against three stock v8 opponents, the SSL model won **0/8**, the same model trained without SSL won **0/8**, and the stock v8 focal player won **1/8**. V8 controlled roads and all subsequent turns. Neither learned opening improved on v8 in this pilot. [Architecture and larger comparison plan](ARCHITECTURE.md) · [Held-out results and checkpoint hashes](seat-graph-pilot.json)
+We trained a new four-seat graph policy to choose starting settlements using only the acting seat's view. It scores each legal location, predicts who will win, and can learn an auxiliary task of predicting the actor's resources after setup. Neither learned opening improved on v8 in this pilot. [Architecture and larger comparison plan](ARCHITECTURE.md) · [Held-out results and checkpoint hashes](seat-graph-pilot.json)
 
 ## Run from the project root
 

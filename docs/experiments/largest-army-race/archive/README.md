@@ -17,7 +17,7 @@ The replay scorer checks the original deal hashes, common dice before either gam
 
 ## New futures on all six earlier disagreements
 
-Across all 177 eligible observations of the preceding 384-board panel, the Army rule bought three cards and the released pricer bought seven. The rules disagreed on six boards, five withdrawals and one additional card purchase. We then played both actions on 16 previously unused chance tapes per board. The Army rule's choices won **37/96** and the released pricer's won **35/96**. The paired gain of **2.08 percentage points** has a 95% interval of **−13.54 to +14.58** when resampling the six positions, or **−6.25 to +10.42** when resampling future tapes within those fixed positions. [Selected decisions and frozen forecasts](disagreements.json) · [Paired results](disagreement-summary.json)
+Across all 177 eligible observations of the preceding 384-board panel, the Army rule bought three cards and the released pricer bought seven. The rules disagreed on six boards, five withdrawals and one additional card purchase. The paired gain of **2.08 percentage points** has a 95% interval of **−13.54 to +14.58** when resampling the six positions, or **−6.25 to +10.42** when resampling future tapes within those fixed positions. [Selected decisions and frozen forecasts](disagreements.json) · [Paired results](disagreement-summary.json)
 
 | By the fourth subsequent own turn | Army rule | Released pricer |
 | --- | ---: | ---: |
@@ -27,7 +27,7 @@ Across all 177 eligible observations of the preceding 384-board panel, the Army 
 | Settled the original site | 96/96 | 81/96 |
 | A rival had already won | 38/96 | 35/96 |
 
-At vertex 23 on board 997786124 the focal player had three points and two played Knights, and a rival showed eight points. The Army rule bought a card. It took Army within four own turns in **11/16** futures, against **1/16** for settling. **Neither action won a single game.** At vertex 42 on board 997786112, the focal player already had six points against a rival showing eight. Here the Army rule settled. Settling built a city within the horizon in 12/16 futures against 6/16 for buying, yet won **4/16** to the card's **9/16**. In both cases the secondary outcome moved substantially. Its value depended on how close the focal player was to actually finishing. [Full move and award records](disagreement-pairs.jsonl.gz)
+At vertex 23 on board 997786124 the focal player had three points and two played Knights, and a rival showed eight points. The Army rule bought a card. Its value depended on how close the focal player was to actually finishing. [Full move and award records](disagreement-pairs.jsonl.gz)
 
 ```sh
 PYTHONPATH=src:. .venv/bin/python docs/experiments/largest-army-race/archive/study.py verify

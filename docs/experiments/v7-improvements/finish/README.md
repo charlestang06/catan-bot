@@ -30,7 +30,7 @@ Both agents finished all 192 games, and every paired action-and-offer trace matc
 
 On 24 additional boards, the evaluator sampled 216 ordinary late-game positions from all four seats. It granted an old Road Building card from the undealt supply on a native clone. Fifty positions had no copy available and one offered no legal card action. The remaining 165 legal menus included 78 before rolling and 87 after rolling. The evaluator kept the board, hands of resources and known points from each original position. [Frozen sampling design](EXPOSURE-PROTOCOL.md)
 
-Thirteen positions on seven boards had a provable finish. A native clone executed each declared route and won on the same turn in all 13 cases. A second clone let the production planner choose each move and also won all 13. Four proofs won before rolling, six won after rolling using only the free roads, and three also used a paid build. Nine proofs started with a rival holding Longest Road. Production took the card 11 times and selected an existing guaranteed finish twice. Several positions came from the same board, and this exercise deliberately supplied the card. [Counts](exposure-summary.json) · [Per-board counts and every executed route](exposure.jsonl.gz)
+Thirteen positions on seven boards had a provable finish. A native clone executed each declared route and won on the same turn in all 13 cases. Four proofs won before rolling, six won after rolling using only the free roads, and three also used a paid build. Several positions came from the same board, and this exercise deliberately supplied the card. [Counts](exposure-summary.json) · [Per-board counts and every executed route](exposure.jsonl.gz)
 
 | Counterfactual position | Actions v8 executed |
 | --- | --- |

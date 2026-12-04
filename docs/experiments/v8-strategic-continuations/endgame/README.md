@@ -22,7 +22,7 @@ The journal contains 288 completed policy-and-board outcomes on 96 physical boar
 | Incoming offer | 479 | 90 | 26 | Every change turned a real acceptance into a rejection. |
 | Outgoing offer | 647 | 145 | 3 | Two offers that stock opponents rejected were suppressed. The third redirected an accepted offer, and the new partner also accepted. |
 
-On all eight robber changes the simulation predicted a higher focal finish share or lower rival finish share. On the resulting games the change bought one additional focal turn on one board and gave one up on another. The trade arm bought a turn on one board. On **24/26 incoming vetoes**, the predicted finishing probabilities for all four seats were identical under both choices. On 23, every probability was zero. Those vetoes followed the secondary point-gain estimate. This is a specific weakness of using a short horizon to value a transaction that may change several later purchases. [Root-by-root outcome and forecast comparisons](screen-cases.json)
+On all eight robber changes the simulation predicted a higher focal finish share or lower rival finish share. On the resulting games the change bought one additional focal turn on one board and gave one up on another. This is a specific weakness of using a short horizon to value a transaction that may change several later purchases. [Root-by-root outcome and forecast comparisons](screen-cases.json)
 
 ## What the actual decisions reveal
 
@@ -43,7 +43,7 @@ We took the first two changed boards for each of robber, incoming and outgoing, 
 | Incoming trade | 4 | 1 / 0 | 0 / 0 |
 | Outgoing trade | 4 | 0 / 0 | 0 / 0 |
 
-The model forecast lower rival finish probability on eight paired futures. Zero bought another turn. It forecast a higher focal finish probability on four. Zero changed the eventual focal winner. The one new focal win came on peer board 811210000, under the first fresh suffix. The model forecast zero wins for any seat whether v8 accepted brick for wood or refused. On that suffix v8's refusal converted a rival win on turn 73 into a focal win on turn 78. The original chance tape gave the same rival the win on turn 57 either way. One favorable repeat on a selected root carries less weight than the 96 natural board outcomes and illustrates why a favorable observed line is insufficient to promote a decision. [Fresh paired continuations](screen-suffixes.json) · [Predictions compared with realized futures](screen-suffix-score.json)
+The model forecast lower rival finish probability on eight paired futures. Zero bought another turn. One favorable repeat on a selected root carries less weight than the 96 natural board outcomes and illustrates why a favorable observed line is insufficient to promote a decision. [Fresh paired continuations](screen-suffixes.json) · [Predictions compared with realized futures](screen-suffix-score.json)
 
 ## Reproduction
 

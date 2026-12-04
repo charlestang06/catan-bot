@@ -1,6 +1,6 @@
 # Finish-protected pricing won 27 more matched games than goal-directed trading
 
-The protected proposer won **130 of 384** full games (33.9%), compared with **103 of 384** (26.8%) for goal-directed offers. The paired gain was **7.03 percentage points**, with a 95% whole-board bootstrap interval of **+2.86 to +11.20**. Protected pricing turned 55 goal losses into wins and 28 goal wins into losses. It met every frozen gate for replacing the goal-directed proposer when domestic offers are enabled on this planner. The old priced proposer also won 130 of 384. The guard preserved a demonstrated tactical win, while its incremental full-game win count on the fresh panel was zero. [Paired results](summary.json) · [Frozen gates](protocol.json)
+The protected proposer won **130 of 384** full games (33.9%), compared with **103 of 384** (26.8%) for goal-directed offers. The paired gain was **7.03 percentage points**, with a 95% whole-board bootstrap interval of **+2.86 to +11.20**. It met every frozen gate for replacing the goal-directed proposer when domestic offers are enabled on this planner. The guard preserved a demonstrated tactical win, while its incremental full-game win count on the fresh panel was zero. [Paired results](summary.json) · [Frozen gates](protocol.json)
 
 | Opponents and acceptance | Goal wins | Old priced wins | Protected wins | Protected gain vs. goal, pp (95% interval) |
 |---|---:|---:|---:|---:|
@@ -14,7 +14,7 @@ Both guarded-response cells together gained 11 wins in 192 assignments (+5.73 po
 
 ## What changed at the trade decision
 
-A proven finish blocked an offer **31 times in 31 assignments**. In their independently replayed old-priced games, recipients accepted 13 of these offers and declined 18. The protected planner won on the veto turn in all 31. The old priced planner also won that turn in all 31. On the other 353 assignments the two selectors returned identical proposals throughout the game. The fresh games therefore establish how often the guard mattered to a decision on these boards. The archived controlled witness establishes why the guard matters tactically. From the same eight-point root, accepting the old price left the player at nine, while the guard preserved the bank trade and road that won on Longest Road. [Guard activations](summary.json) · [Executed witness](../finish-protected-pricing/witness-result.json)
+A proven finish blocked an offer **31 times in 31 assignments**. In their independently replayed old-priced games, recipients accepted 13 of these offers and declined 18. From the same eight-point root, accepting the old price left the player at nine, while the guard preserved the bank trade and road that won on Longest Road. [Guard activations](summary.json) · [Executed witness](../finish-protected-pricing/witness-result.json)
 
 Protected and goal selected different offers in 333 of the 384 assignments. After removing rejected offers and version stamps, the first difference was an accepted exchange in 250 assignments, an ordinary action in 81, and absent in 53. A rejected offer can change later planner decisions through the observation history. The aggregate win gain captures the effect of the full proposer change. [Matched traces](games.jsonl.gz)
 
@@ -30,7 +30,7 @@ The two priced arms made the same 7,660 focal proposal attempts each. The small 
 
 ## What was held fixed
 
-The 24 boards were chosen before the smoke or panel ran. Each board supplies four focal seats for each of four cells, giving 384 matched assignments per arm. The hard lineup rotates the ordinary planner, finish specialist, and expansion specialist. The peer lineup seats three ordinary planners. All players in a cell use either the archived recipe-and-card incentive response or the production heuristic with the public finish-risk veto. Background players use the archived heuristic offer generator. Setup, spending, and ordinary actions use the earlier study's policy for every arm. Matches share board, seat, opponents, turn-keyed dice and robber draws, and the development deck ordering. Every executed action must be the original object from its legal menu. Every offer must pass the engine-facing public validation. [Frozen protocol](protocol.json)
+The 24 boards were chosen before the smoke or panel ran. Each board supplies four focal seats for each of four cells, giving 384 matched assignments per arm. Every offer must pass the engine-facing public validation. [Frozen protocol](protocol.json)
 
 The protected selector first computes the old price. If there is an offer, it checks the ordinary planner's carried finish proof and then the bounded public win search. A certified route withholds the offer before it can change either hand. The winning routes covered in this panel use bank trades and paid builds. The independent Road Building card experiment has a separate source binding.
 

@@ -2,7 +2,7 @@
 
 **Keep the released v8 strategy.** Six alternatives each won one fewer game than stock on its 96-board screen. An exact endgame search did find a win v8 missed. From nine points it took two ore with Year of Plenty, traded three wood for wheat and three more for ore, then upgraded its settlement to win. Stock took brick and wheat and lost on the next turn. The search won **30/96** against stock's **29/96** on archived boards. On 64 independent boards it tied stock at **25/64**, with only one board offering a playable late card and zero newly proven finishes. [Card choice, actual winning sequence and independent test](plenty/README.md)
 
-We tested alternative decisions against the released four-player v8 planner at revision `524225b9`, with its ordinary trade timing and learned prices. Each paired game gives the focal player the same seat, opponents, board, shuffled deck, and turn-indexed dice and steal randomness. Each primary screen contains 96 physical boards, evenly split between three v8 opponents and a mixed table of v8, an ore/wheat/sheep specialist and a port specialist. The three screens use distinct boards. We checked their layouts and the reserved confirmation layouts against 3,373 previously registered layouts. [Layout audit](layouts.json)
+We tested alternative decisions against the released four-player v8 planner at revision `524225b9`, with its ordinary trade timing and learned prices. Each paired game gives the focal player the same seat, opponents, board, shuffled deck, and turn-indexed dice and steal randomness. We checked their layouts and the reserved confirmation layouts against 3,373 previously registered layouts. [Layout audit](layouts.json)
 
 ## Six alternatives on 288 fresh boards
 

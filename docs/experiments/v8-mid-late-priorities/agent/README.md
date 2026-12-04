@@ -16,9 +16,9 @@ We recovered 1,034 ordinary focal end-turns on the first 64 boards. Every game m
 | 8 | 17/60 | 28.3% |
 | 9 | 14/27 | 51.9% |
 
-The eventual winner was the sole public rival leader in 24/41 losses, tied for the lead in five and behind another rival in 12. In 28/41 they already held at least one hidden VP. Their actual score at the last focal end-turn was nine or higher in 26/41, including five who showed at most seven. The referee supplies these hidden labels only after the decision. Counts of unplayed development cards, played knights, visible points, public hand size and road lengths were observable at the decision. [Boundary observations](turns.jsonl.gz)
+The eventual winner was the sole public rival leader in 24/41 losses, tied for the lead in five and behind another rival in 12. In 28/41 they already held at least one hidden VP. The referee supplies these hidden labels only after the decision. Counts of unplayed development cards, played knights, visible points, public hand size and road lengths were observable at the decision. [Boundary observations](turns.jsonl.gz)
 
-Fifteen rivals won by building a city, nine by building a settlement, nine by building a road, five by buying a development card and three by playing a Knight. Nine gained Longest Road during the final rotation and all nine won on the road placement. Five gained Largest Army in that rotation, including two who subsequently finished by another action. A model trained only on the last action would miss those two sequences. V8 itself faced at least two legal kinds of paid purchase on its final turn in 14/41 losses. Those menus establish an alternative to investigate, with subsequent hand use and final outcomes unmeasured for those alternatives. [Field and award counts](summary.json)
+Fifteen rivals won by building a city, nine by building a settlement, nine by building a road, five by buying a development card and three by playing a Knight. Nine gained Longest Road during the final rotation and all nine won on the road placement. A model trained only on the last action would miss those two sequences. Those menus establish an alternative to investigate, with subsequent hand use and final outcomes unmeasured for those alternatives. [Field and award counts](summary.json)
 
 ## What changing one robber move actually did
 
@@ -41,7 +41,7 @@ Board 999342052 illustrates the limits of targeting by visible score or assuming
 
 ## What survived a fresh test
 
-We froze a public rule after the six hindsight forks, then replayed the next 64 boards, with 32 peers and 32 mixed. It could change one steal per game when a sole rival leader at eight or more visible points was at least two points ahead of the stock victim. It kept the same hex whenever possible. Changing hex required a leader with at least nine visible points who would play immediately after v8. All 64 stock games reproduced their original action and offer traces. [Frozen public rule](SCREEN.md) · [Discovery screen journal](screen.json)
+We froze a public rule after the six hindsight forks, then replayed the next 64 boards, with 32 peers and 32 mixed. It could change one steal per game when a sole rival leader at eight or more visible points was at least two points ahead of the stock victim. All 64 stock games reproduced their original action and offer traces. [Frozen public rule](SCREEN.md) · [Discovery screen journal](screen.json)
 
 | Field | Focal robber moves | Games with a public score gap | Games with eligible change | Stock → rule wins | Gains / losses |
 | --- | ---: | ---: | ---: | ---: | ---: |

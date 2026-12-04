@@ -4,7 +4,7 @@ On 256 fresh boards the expanded forecast reduced point-gain log loss by **16.1%
 
 ## Forecast accuracy
 
-Across 2,560 distinct stock-v8 layouts, the collector recorded 41,204 end turns. The 1,920 training layouts contributed 28,915 nonterminal transitions and **86,745 rival point-gain labels**, up from 11,607 in the pilot. The 256 validation boards selected epochs. Testing used the original 128-board holdout and 256 new layouts. Half the games used three v8 opponents. Half used v8, a port specialist and an ore/wheat/sheep specialist. Lower log loss is better. The intervals resample whole boards and refer to expanded minus pilot loss. [Compressed game observations](games.jsonl.gz) · [Saved weights](expanded.pt) · [All controls and intervals](results.json)
+Across 2,560 distinct stock-v8 layouts, the collector recorded 41,204 end turns. The 1,920 training layouts contributed 28,915 nonterminal transitions and **86,745 rival point-gain labels**, up from 11,607 in the pilot. The intervals resample whole boards and refer to expanded minus pilot loss. [Compressed game observations](games.jsonl.gz) · [Saved weights](expanded.pt) · [All controls and intervals](results.json)
 
 | Holdout | Forecast | Frozen pilot | Expanded | Relative reduction | Paired difference, 95% interval |
 |---|---|---:|---:|---:|---:|

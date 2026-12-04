@@ -2,7 +2,7 @@
 
 The eligibility check added less than one microsecond at the median on ordinary menus. When a card was playable, the cost ranged from **0.50 to 457.79 ms** across four historical human decisions. The archived nine-point winning decision took **336.60 ms wall time and 72.02 ms CPU time** at the median. These are incremental costs after stock v8 has chosen its action. [Per-menu measurements](latency.json)
 
-The STAC archive supplied 1,597 ordinary, rolled, own-turn menus across 12 games. Of these, 218 had seven to nine known points. Four menus, all at seven points and spread across two games, contained a playable Year of Plenty. Thus the full search was eligible in **4/1,597 ordinary menus (0.25%)**, or **4/218 late menus (1.83%)**. All four had 15 legal resource choices and returned no proof. The separate simulator decision was selected because it had a known proof and is excluded from those coverage figures. [Historical source](../../../../datasets/stac-decisions-v1/README.md) · [Measured positions](latency.json)
+The STAC archive supplied 1,597 ordinary, rolled, own-turn menus across 12 games. Of these, 218 had seven to nine known points. The separate simulator decision was selected because it had a known proof and is excluded from those coverage figures. [Historical source](../../../../datasets/stac-decisions-v1/README.md) · [Measured positions](latency.json)
 
 | Recorded menu | Menus timed | Additional wall time, median | Additional CPU time, median |
 | --- | ---: | ---: | ---: |

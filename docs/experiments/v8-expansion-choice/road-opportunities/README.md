@@ -1,6 +1,6 @@
 # Could another road keep two settlements open?
 
-On 64 completed four-player games, v8 made 338 voluntary paid road purchases. At **23 purchases on 16 boards**, a legal edge could open a new settlement site while preserving a different, already connected site after the first settlement. V8 chose a qualifying edge 11 times. At the other **12 decisions on eight boards**, it chose an edge without this property. At every one of the 12, its hand lacked the cards to buy even the first settlement directly after paying for the road. [Scored counts and first examples](summary.json) · [Frozen definition](PROTOCOL.md)
+On 64 completed four-player games, v8 made 338 voluntary paid road purchases. At **23 purchases on 16 boards**, a legal edge could open a new settlement site while preserving a different, already connected site after the first settlement. At every one of the 12, its hand lacked the cards to buy even the first settlement directly after paying for the road. [Scored counts and first examples](summary.json) · [Frozen definition](PROTOCOL.md)
 
 | Opponents | Completed boards | Focal paid road purchases | Pair available, menus / boards | Stock chose a pair, menus / boards | Stock chose a different edge, menus / boards |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -8,9 +8,9 @@ On 64 completed four-player games, v8 made 338 voluntary paid road purchases. At
 | One learned-price v8, ore–wheat–sheep and port specialists | 32 | 183 | 13 / 8 | 5 / 5 | 8 / 5 |
 | Both fields | 64 | 338 | 23 / 16 | 11 / 10 | 12 / 8 |
 
-The first peer example was on board **998941000**, seat 0, table turn 38. V8 had two points, three settlement pieces, four wood, three brick, two ore and neither sheep nor wheat. It placed edge **15**. Edge **34** was also legal. Buying that edge would newly connect **vertex 24**. After a hypothetical settlement on 24, the already connected **vertex 12** would still satisfy the distance rule. No rival then had a connected legal placement on or adjacent to 24, and none would have such a placement against 12 after 24 was built. This checks visible rival access at the decision. Later roads and new resources can change the race. [All legal edges, hand and vertex pairs](summary.json)
+The first peer example was on board **998941000**, seat 0, table turn 38. V8 had two points, three settlement pieces, four wood, three brick, two ore and neither sheep nor wheat. Later roads and new resources can change the race. [All legal edges, hand and vertex pairs](summary.json)
 
-Across all 23 opportunities, only one hand could directly fund the road and first settlement, and none could fund the road and both settlements. On 22 of the 23 the focal player had fewer than nine points. All 12 cases where stock chose a different edge offered at least one pair with both vertices free of immediate rival-network denial. The funding measure excludes maritime exchanges, offers and future rolls. A useful next comparison would fork the stock road and the alternative edge on these public positions, let v8 continue trading and buying, and observe which sites it actually reaches and who wins. These 64 games characterize how often that comparison is possible. [Complete road journals and terminal results](games.jsonl.gz)
+Across all 23 opportunities, only one hand could directly fund the road and first settlement, and none could fund the road and both settlements. On 22 of the 23 the focal player had fewer than nine points. These 64 games characterize how often that comparison is possible. [Complete road journals and terminal results](games.jsonl.gz)
 
 ## Reproduction
 

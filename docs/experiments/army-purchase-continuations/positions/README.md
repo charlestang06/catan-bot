@@ -4,7 +4,7 @@ The position study follows a matched pair from the same legal purchase menu. One
 
 ## Purchase decisions
 
-The continuation rule changed one of 128 starts relative to stock or the prior Army rule. It favored the branch that won fewer times on all four modeled positions with unequal win counts. The fifth tied. With 12 futures per position these are noisy comparisons, particularly the one-win differences. Across all 24 sampled positions the candidate selected six empirical winners, eleven empirical losers and seven ties. The released waiting-price choices scored eight, nine and seven respectively. [Position summaries](summary.json) · [Frozen prices and all four policy choices](quotes.jsonl.gz)
+The continuation rule changed one of 128 starts relative to stock or the prior Army rule. It favored the branch that won fewer times on all four modeled positions with unequal win counts. The released waiting-price choices scored eight, nine and seven respectively. [Position summaries](summary.json) · [Frozen prices and all four policy choices](quotes.jsonl.gz)
 
 | Comparator | Estimated change per 128 starts | 95% interval with positions fixed | Estimated change per 64 eligible menus |
 | --- | ---: | ---: | ---: |
@@ -24,7 +24,7 @@ All six publicly race-relevant or disagreement positions were sampled. The other
 | 0 | Three seats on two Knights, award open | Settle | 0% / 16% | 8 / 4 | 9 / 3 |
 | 32 | Focal has three points, seven-point rival leads | Settle | 0% / 0% | 0 / 0 | 5 / 0 |
 
-Each action has 12 true-state futures per row. The frozen rule keeps the previous choice for predicted differences below 12.5 percentage points. Across these five positions buying won 17/60 and settling won 10/60. Buying led to holding Army at the checkpoint in 43/60 versus 26/60. The exact site stood in 44/60 versus 60/60 and a city was built in 22/60 versus 29/60. Across the complete 24-position sample the corresponding win totals were 66/216 versus 57/216. These forced-action counts describe the enriched sample. [Native victories, purchases and transfers](pairs.jsonl.gz)
+Each action has 12 true-state futures per row. The frozen rule keeps the previous choice for predicted differences below 12.5 percentage points. These forced-action counts describe the enriched sample. [Native victories, purchases and transfers](pairs.jsonl.gz)
 
 - **Taking Army from an incumbent at 14.** Buying recovered the exact settlement by four turns in all 12 futures, and the focal player took Army by then seven times versus twice after settling. With seat 2 acting, final wins for seats 0, 1, 2 and 3 were **6, 3, 3, 0** after buying and **4, 6, 0, 2** after settling. Seat 3 was the original Army holder and shared the public lead with seat 1. All three card-first focal wins opened with a victory point. In two, seat 2 later took Army and built city 19 on turn 64, then upgraded the recovered settlement at 14 on turn 68 to reach ten. On the corresponding settle-first futures, seats 1 and 3 won. A third-party seat also won more often after buying. [Full paired records](pairs.jsonl.gz)
 - **Chasing an open Army at 0.** The native card-first branches took Army eleven times, still held it after four turns nine times, and built the exact site eleven times. Settling immediately got a city on the named site ten times versus five after buying. The estimated Knight chance was 46.7%. A post-outcome audit found seven Knights in the 12-card sealed deck (58.3%). Eleven of the 12 actual draws were Knights. Even within those eleven matched futures the model predicted 0% focal wins after buying and 33% after settling, against eight and three realized wins. This identifies an error in the continuation forecast beyond uncertainty about the first draw. [Face-conditional forecast, sealed deck and outcomes](face-audit.json)
@@ -34,7 +34,7 @@ Across two positions, ten card-first futures displaced the root's rival Army hol
 
 ## Forecast calibration
 
-The eight public worlds correctly identified many eventual winners across the five modeled positions. They ranked the two actions poorly for the focal player. First-place prediction accuracy with ties was 53.3% after buying and 61.7% after settling. Putting equal probability on the current score leaders gave 49.2% and 51.7%. The candidate's four-seat Brier scores were 0.631 and 0.469, compared with 0.750 for a uniform forecast. Its mean card-first win probabilities for seats 0–3 were 24%, 14%, 27% and 34%. Observed counts were 13, 12, 20 and 15 out of 60. For settlement-first the prices were 20%, 14%, 33% and 34%, against counts of 13, 10, 19 and 18. Five board positions provide limited information about calibration on unfamiliar boards. [All four-seat and field-specific scores](summary.json)
+The eight public worlds correctly identified many eventual winners across the five modeled positions. They ranked the two actions poorly for the focal player. Five board positions provide limited information about calibration on unfamiliar boards. [All four-seat and field-specific scores](summary.json)
 
 | Card-first event | All-face forecast | All-face observed | Prior Brier given Knight | Continuation Brier given Knight |
 | --- | ---: | ---: | ---: | ---: |
@@ -44,7 +44,7 @@ The eight public worlds correctly identified many eventual winners across the fi
 | Reaches the exact site by four | 56.0% | 73.3% | 0.199 | 0.309 |
 | Any rival wins by four | 47.6% | 46.7% | 0.187 | 0.276 |
 
-The all-face columns cover all 60 futures. The paired Brier columns compare the two forecasts against the same 37 futures whose card-first action drew a Knight. Lower is better. The paired change in card-first Brier for Army acquisition was −0.121 with a position-resampled 95% range of −0.220 to −0.016. For recovering the exact site it was +0.110 with range +0.018 to +0.232. With five independent positions these ranges are descriptive. Across all 24 boards, the released two-turn recovery forecast averaged 67.9% and the exact site was acquired by then in 140/216 card-first futures, 64.8%. [Forecast scores, exact timings and bootstrap intervals](summary.json)
+The all-face columns cover all 60 futures. The paired Brier columns compare the two forecasts against the same 37 futures whose card-first action drew a Knight. Across all 24 boards, the released two-turn recovery forecast averaged 67.9% and the exact site was acquired by then in 140/216 card-first futures, 64.8%. [Forecast scores, exact timings and bootstrap intervals](summary.json)
 
 ## Design and evidence
 

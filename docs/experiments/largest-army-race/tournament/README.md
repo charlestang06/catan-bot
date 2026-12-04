@@ -1,6 +1,6 @@
 # How tournament players reached Largest Army
 
-The player's second Knight marked very different races depending on the other seats. On 102 occasions, every rival had played fewer than two Knights. Those players went on to claim Largest Army **79 times (77.5%)**. When at least one rival already had two or more, the corresponding figure was **28/118 (23.7%)**. When another player already held the award, **3/57 (5.3%)** eventually took it. Each player contributes at most one second-Knight observation per game. The 220 player observations come from 105 Season 35 Division 1 games. [Counts and source identity](summary.json)
+The player's second Knight marked very different races depending on the other seats. On 102 occasions, every rival had played fewer than two Knights. The 220 player observations come from 105 Season 35 Division 1 games. [Counts and source identity](summary.json)
 
 | Public position at the second Knight | Players | Claimed within four more own turns | Ever claimed | Built a city within four own turns | Won the game |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -12,7 +12,7 @@ Army appeared in 93 of 105 games. It changed hands in 14 of those 93. The first 
 
 ### Does the rival count help predict an Army claim?
 
-In a secondary check, each player's prediction used the other 104 games for training. The outcome was an Army claim within four subsequent own turns after the second Knight, achieved on **87/220** occasions. The comparison already knew the regular turn and how many other development cards the player still held. Adding whether a rival was level on Knights or already held Army reduced mean Brier score from **0.2107 to 0.1931** and log loss from **0.6116 to 0.5674**. The Brier difference was **−0.0176** (95% whole-game bootstrap interval **−0.0287 to −0.0061**). Lower values mean better probability forecasts. [Held-out predictions](forecast.json)
+In a secondary check, each player's prediction used the other 104 games for training. The outcome was an Army claim within four subsequent own turns after the second Knight, achieved on **87/220** occasions. The Brier difference was **−0.0176** (95% whole-game bootstrap interval **−0.0287 to −0.0061**). Lower values mean better probability forecasts. [Held-out predictions](forecast.json)
 
 The forecast uses frequency tables with progressively more information. Group regular turns in blocks of 16, pool turn 65 and later, and cap the count of held cards at two. Shrink each subgroup estimate toward its parent with eight prior observations. A game ending before a player claims the award counts as no claim. The paired interval resamples whole games' held-out prediction losses. The categories were selected during analysis of this league, and the interval conditions on the fitted predictions. This checks the public race signal within one tournament population. [Forecast and scoring code](forecast.py)
 

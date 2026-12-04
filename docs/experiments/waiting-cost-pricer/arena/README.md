@@ -1,6 +1,6 @@
 # The waiting-cost pricer in complete games
 
-Released v8 won **49/128** fresh simulated boards (38.3%). Both the waiting-cost pricer and the previous safety rule won **51/128** (39.8%). The pricer gained two focal wins and lost none against v8, a **+1.56 percentage-point** difference with a paired 95% bootstrap interval of **0.00 to +3.91**. The screen required at least +2.00 points, or three net wins at this panel size. The pricer met the other three conditions. **Keep the pricer opt-in and leave the 384 reserved confirmation boards unplayed.** The opponents in this experiment were simulator policies. [Screen results and gate decisions](screen-summary.json) · [All 384 game records](screen-games.jsonl.gz)
+Released v8 won **49/128** fresh simulated boards (38.3%). Both the waiting-cost pricer and the previous safety rule won **51/128** (39.8%). The pricer gained two focal wins and lost none against v8, a **+1.56 percentage-point** difference with a paired 95% bootstrap interval of **0.00 to +3.91**. The pricer met the other three conditions. **Keep the pricer opt-in and leave the 384 reserved confirmation boards unplayed.** The opponents in this experiment were simulator policies. [Screen results and gate decisions](screen-summary.json) · [All 384 game records](screen-games.jsonl.gz)
 
 | Opponents | Boards | Stock wins | Safety wins | Priced wins | Priced minus stock, pp (95% interval) | Priced minus safety, pp (95% interval) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -12,7 +12,7 @@ Only two paired tables changed winners between stock and priced, both in the mix
 
 ## Which choices changed
 
-The eligible settlement-versus-card menu arose on 57 boards. The pricer returned a quote for every one and bought a card six times (10.5% of opportunities, 4.7% of all boards). Safety bought 37 times. On the four decisions where both bought the card, both policies gained the same two wins over stock. Each of the two priced-only purchases preserved the existing opponent winner. The 33 safety-only purchases traded four focal wins for four losses against settling immediately. All three policies followed the same game on the 71 boards without an eligible decision. [Decision records](screen-games.jsonl.gz) · [Quote analysis](prices.py)
+The eligible settlement-versus-card menu arose on 57 boards. The pricer returned a quote for every one and bought a card six times (10.5% of opportunities, 4.7% of all boards). Each of the two priced-only purchases preserved the existing opponent winner. The 33 safety-only purchases traded four focal wins for four losses against settling immediately. All three policies followed the same game on the 71 boards without an eligible decision. [Decision records](screen-games.jsonl.gz) · [Quote analysis](prices.py)
 
 | Safety choice | Priced choice | Boards | Stock wins | Safety wins | Priced wins |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -21,7 +21,7 @@ The eligible settlement-versus-card menu arose on 57 boards. The pricer returned
 | Buy card | Settle | 33 | 18 | 18 | 18 |
 | Buy card | Buy card | 4 | 1 | 3 | 3 |
 
-Five of the six priced deferrals eventually reached the exact vertex. Three did so by the second following own turn. On the sixth, the focal player built next door and permanently closed its original site. Safety recovered 34 of 37 exact sites, 29 within two own turns, and closed the remaining three itself. Across the 39 distinct boards where either player bought a card, the pricer predicted an average 83.1% probability of recovering the site by that deadline. It actually happened on 30/39 (76.9%). That comparison covers only positions where at least one policy chose a card. [Full records and site outcomes](screen-games.jsonl.gz)
+Five of the six priced deferrals eventually reached the exact vertex. Three did so by the second following own turn. That comparison covers only positions where at least one policy chose a card. [Full records and site outcomes](screen-games.jsonl.gz)
 
 ## What the pricer saw
 
@@ -40,7 +40,7 @@ The scorer checks every board's assignment, chance tapes, scores and decision re
 
 The first source receipt captured the pricer before a pre-play review of Knight timing and settlement trade choices. No board from this screen or the confirmation set was played under that receipt. The 512 scheduled layouts were distinct from 2,843 earlier or parallel-development layouts. [Pre-review receipt](prelaunch-freeze.json.gz) · [Full schedules and source hashes](freeze.json)
 
-During the first screen, code review found that Python's optimized mode could skip the initial simulated purchase payment because the code called it inside an assertion. The delivered version always executes that payment. Both screen runs used ordinary Python. We completed the original screen, froze the corrected source against the same schedules, and played all 384 games again. The two 506,414-byte uncompressed journals matched byte for byte, including all public quotes, purchases, trade/action digests, site outcomes and winners. Both runs contribute the same 128 boards to the evidence. [Parity verification](source-parity.json) · [Original scored source](original-screen-scorer.py.gz) · [Original study lock](original-screen-freeze.json.gz) · [Original score](original-screen-summary.json.gz)
+During the first screen, code review found that Python's optimized mode could skip the initial simulated purchase payment because the code called it inside an assertion. The delivered version always executes that payment. Both runs contribute the same 128 boards to the evidence. [Parity verification](source-parity.json) · [Original scored source](original-screen-scorer.py.gz) · [Original study lock](original-screen-freeze.json.gz) · [Original score](original-screen-summary.json.gz)
 
 Run from the repository root with the locked project environment.
 

@@ -1,11 +1,6 @@
 # Recipe openings, robber victim choice, and competing road plans
 
-Recipe placement supplied the clearest signal in the first panel. The
-recipe and robber stack led that panel with 75 of 192 wins. In the fresh
-planner panel, the stack won 25 of 96 and the version with both road scores
-won 24. Their results varied across opponent lineups. The experiments
-support keeping recipe placement as a challenger for future comparisons
-and keeping the combined road scorer experimental.
+Keep recipe placement as a challenger and the combined road scorer experimental. Recipe plus robber selection led the opening panel (75/192). On the fresh planner panel it won 25/96 alone and 24/96 with both road scores. Results varied by opponent lineup.
 
 ## Opening and robber comparison
 
@@ -44,23 +39,7 @@ the stack because it had the most mixed wins.
 [Earlier victim trial](../catan-short-pivot-wave-2026-12-02/ROBBER-VICTIM.md)
 [Opening and robber summary](../../../runs/multi-plan-wave/stack/summary.json)
 
-Two exact opening replays kept the first settlement fixed. On mixed board
-`169198004`, seat 1, the recipe's second placement raised combined wood
-production from four to six pips and started with wood and brick in hand.
-That branch won and raw finished at eight VP. On board `169198000`, seat 2,
-the recipe added one brick pip and gained five-resource coverage, while
-combined wood and sheep fell from 13 pips to six. That branch finished at
-five VP and raw won. These examples show the value of testing specific
-resource combinations through complete games.
-[Opening replays](../../../runs/multi-plan-wave/stack/placement-audit.json)
-
-Separate exact robber replays sampled one gain and one loss from the mixed
-panel and forced each first changed victim across two common futures. The
-choices changed the stolen resource in three of the four paired futures.
-Both choices produced the same immediate ability to fund a point build,
-focal point gains and leader point gains in each. The full-game effects on
-those boards extend beyond the short replay window.
-[Robber replays](../../../runs/multi-plan-wave/stack/victim-audit.json)
+With the first pick fixed, the recipe’s second settlement won one replay with stronger wood production and lost another where five-resource coverage cost wood and sheep. Changing robber victims changed the stolen resource in three of four paired futures but left immediate build funding and short-window point gains unchanged. [Opening replays](../../../runs/multi-plan-wave/stack/placement-audit.json) · [Robber replays](../../../runs/multi-plan-wave/stack/victim-audit.json)
 
 ## Destination and award experiments
 
@@ -70,26 +49,7 @@ those boards extend beyond the short replay window.
 | Pay the minimum to protect Longest Road from a credible takeover or cut | 5/24 | 2/24 | Paid roads while holding the award fell from 59 to 36. Ordinary play with the holder buffer removed won 4/24. |
 | Defer a safe Knight while holding Largest Army | 11/48 | 11/48 | Changed five decisions on two turns. Both policies kept the same winner in every pair. |
 
-The destination score values a complete route through the settlement and
-accounts for production, ports and the chance of a rival claiming the site.
-The paired win-rate difference was 0 points [−10.4, +10.4]. Two exact menu
-replays reached the intended settlement, and all four branches lost. The
-conversion rate and wins missed the predeclared gate for the persistence arm.
-[Destination study](DESTINATION-ROADS.md)
-
-The road-defense rule respects the holder's tiebreak and searches for rival
-road extensions and settlement cuts. The minimum-spend rule retained the award
-in 19 of 20 next-turn replays, matching the fixed buffer. On one board it saved
-two cards by ending a turn with no credible threat. On another it matched the
-buffer's one paid road and held the award while ordinary play lost it. Its
-paired win difference against the buffer was −12.5 points [−33.3, +4.2].
-[Longest Road study](ROAD-DEFENSE.md)
-
-The Knight/city parent already defends against a tied rival who can overtake.
-The new rule preserved Knights in paired futures. Its five changed decisions
-produced identical full-game winners and final award ownership. This arm
-uses the legal pre-roll Knight window and was evaluated separately.
-[Largest Army study](ARMY-DEFENSE.md)
+The destination rule missed its gate for testing route persistence (win difference 0 points, 95% interval −10.4 to +10.4). Minimum road defense retained the award in 19/20 next-turn replays, matching the fixed buffer, but lost more full games (−12.5 points, interval −33.3 to +4.2). Deferring Knights preserved cards without changing a winner or final award holder. [Destination study](DESTINATION-ROADS.md) · [Longest Road](ROAD-DEFENSE.md) · [Largest Army](ARMY-DEFENSE.md)
 
 ## Shared post-roll planner
 

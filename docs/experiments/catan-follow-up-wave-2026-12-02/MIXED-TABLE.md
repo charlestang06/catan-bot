@@ -4,7 +4,7 @@ Both focal policies played all four seats on boards 169120000–169120015
 in two lineups. One lineup used three trading heuristics. The other used
 one heuristic and the frozen finish and expansion portfolios. The six
 clockwise role orders cycled across board and seat assignments, each
-appearing 10 or 11 times overall. Both arms faced the exact same role
+appearing 10 or 11 times overall. Both arms faced the same role
 order for each board, focal seat, and lineup. All 256 games resolved on
 the corrected standard simulator with domestic offers disabled.
 

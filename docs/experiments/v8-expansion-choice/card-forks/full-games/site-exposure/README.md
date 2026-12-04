@@ -7,7 +7,7 @@ Visible roads identified **one of the two sites a rival eventually claimed**. On
 | Exposed | 2 | 1 | 1 | 0 | 0 | 0 | 2 |
 | Unexposed | 47 | 41 | 1 | 1 | 4 | 8 | 3 |
 
-On board **998231029**, seat 2 could settle vertex 0 on turn 44. Seat 3 already had a road to that exact vertex and a settlement piece left. When seat 2 bought a card, seat 3 built there on turn 49. Seat 2 won the matched settlement-first game and lost the card-first game. In the other exposed game, the focal player recovered the intended site and still lost a previously won game. Two exposed decisions give little basis for estimating the effect of delaying a purchase, and the second rival claim occurred without immediate access at the time of the initial choice. [Original paired game journal](../games.jsonl.gz)
+On board **998231029**, seat 2 could settle vertex 0 on turn 44. Seat 3 already had a road to that exact vertex and a settlement piece left. Two exposed decisions give little basis for estimating the effect of delaying a purchase, and the second rival claim occurred without immediate access at the time of the initial choice. [Original paired game journal](../games.jsonl.gz)
 
 ## Method and reproduction
 

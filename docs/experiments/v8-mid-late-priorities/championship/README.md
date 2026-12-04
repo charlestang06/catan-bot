@@ -2,7 +2,7 @@
 
 Across 105 Champs Season 35 Division 1 games, **31 winners started their final turn with only five or six visible points**. Another 25 started at seven. The first player to reach seven visible points ultimately won 41 games. Those figures use the last named award holder. Allowing an unrecorded neutral Longest Road gives 56–68 winners starting their last turn at seven or below. At least 35 winners trailed the visible leader, rising to 47 under the named-holder convention. [Game-level results](games.jsonl.gz) · [Event source](../../tournament-replays-2026-12-02/report/elite-analysis/README.md)
 
-On first reaching five visible points, 88 of 105 eventual winners built a settlement or city without holding an award. On first reaching seven, 36 crossed by receiving Longest Road, 21 by receiving Largest Army, 15 by building while already holding an award and 33 by building with neither award. Among **all 274 seats** that reached seven, the same counts were 82, 37, 64 and 91. The 105-game sample includes 67 Longest Road changes between named holders and 17 Largest Army changes. On the actual winning turn, 26 winners received Longest Road, nine received Largest Army and one received both. These are observed routes, with selection for players who reached the threshold. They do not identify the return to buying a card or building a road when alternatives were available. [Count tables and example events](summary.json)
+On first reaching five visible points, 88 of 105 eventual winners built a settlement or city without holding an award. On first reaching seven, 36 crossed by receiving Longest Road, 21 by receiving Largest Army, 15 by building while already holding an award and 33 by building with neither award. These are observed routes, with selection for players who reached the threshold. They do not identify the return to buying a card or building a road when alternatives were available. [Count tables and example events](summary.json)
 
 ## Reading an opponent's unplayed cards
 
@@ -13,7 +13,7 @@ At the start of each normal turn, before the roll or any pre-roll action, predic
 | All 6,977 | 105 | 0.01341 | 0.01280 | 0.05298 | 0.04718 |
 | 2,157 at five or more visible points | 105 | 0.04336 | 0.04142 | 0.17067 | 0.15257 |
 
-Lower values mean better forecasting. On starts at five or more, the Brier difference was −0.00195 with a 95% paired whole-game bootstrap interval of −0.00294 to −0.00096. The interval resamples games' fixed held-out predictions within one division and season. It excludes variability due to refitting or playing different fields. At game end 79 winners had at least one point beyond their public score. All 420 final scores were compatible with each seat's unplayed-card count and the standard deck's five hidden VP cards. The terminal residuals are available for evaluation only. [Scores and reproducible method](summary.json)
+Lower values mean better forecasting. On starts at five or more, the Brier difference was −0.00195 with a 95% paired whole-game bootstrap interval of −0.00294 to −0.00096. The interval resamples games' fixed held-out predictions within one division and season. The terminal residuals are available for evaluation only. [Scores and reproducible method](summary.json)
 
 ## Two winning turns
 

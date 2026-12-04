@@ -19,7 +19,7 @@ The estimated advantage of buying the card differed by 1.14 points between accep
 | Buys card, 296 card paths | 48.9% | 67.2% | 63.2% | 79.4% | 81.1% | 74.0% (219) | 87.8% (260) |
 | Keeps settlement, 152 forced-card paths | 16.1% | 50.7% | 44.7% | 39.3% | 73.0% | 62.5% (95) | 80.3% (122) |
 
-The rule identified positions where a deferred site was more likely to be built. Rivals took or closed the site in nine of 296 accepted card paths and 17 of 152 declined card paths by game end. The funding forecast especially underestimated recovery in the declined positions. Actual continuations allow the planner to trade, use development cards and change its spending. The forecast assumes production from the original board and owned maritime rates. Of the 382 card paths where the focal player eventually secured the exact vertex, 128 ended in a win. Returning to the intended site is only one part of the race to ten points. [Public economic and rival model](../policy/README.md) · [Fates by position](summary.json)
+The rule identified positions where a deferred site was more likely to be built. Rivals took or closed the site in nine of 296 accepted card paths and 17 of 152 declined card paths by game end. Returning to the intended site is only one part of the race to ten points. [Public economic and rival model](../policy/README.md) · [Fates by position](summary.json)
 
 Three examples were selected by rules fixed before the run. Native vertex IDs are specific to each board.
 

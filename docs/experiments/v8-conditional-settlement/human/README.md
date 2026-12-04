@@ -1,6 +1,6 @@
 # The two human card purchases
 
-On 47 source-labeled STAC league decisions, a player had both a legal settlement and a development card available. The hand could directly pay for either, and was short of paying for both at once. The player bought a card in just two cases. The selective rule identified both, and also recommended a card at 23 other decisions. In 19 of those 23 the player bought a settlement, in three a road, and in one they played a Knight. [Public decisions, legal sites, predictions and observed actions](results.json)
+On 47 source-labeled STAC league decisions, a player had both a legal settlement and a development card available. The hand could directly pay for either, and was short of paying for both at once. The selective rule identified both, and also recommended a card at 23 other decisions. In 19 of those 23 the player bought a settlement, in three a road, and in one they played a Knight. [Public decisions, legal sites, predictions and observed actions](results.json)
 
 | Previously assigned STAC boards | Qualifying menus | Human card purchases | Menus where the selective rule could override v8 | Selective card recommendations | Exact action matches, stock / conditional / always-card challenger |
 | --- | ---: | ---: | ---: | ---: | ---: |

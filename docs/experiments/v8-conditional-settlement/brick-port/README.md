@@ -1,6 +1,6 @@
 # Seat 1 reached the brick port in the selected championship game
 
-The selected position is Season 35 Division 1 game `-NplKRxD_JeajiKo7I-h`. Seat 1 placed its first road toward the brick port on the 8 brick coast. After all eight picks, the far end of that harbor at (0, 8) remained clear. The near end at (1, 7) was adjacent to the player's first settlement and therefore permanently unavailable for a second settlement. The observed road left one more edge to the far endpoint. The viewer calls the observed opening road 66 and the inland alternative 58. In the native engine these are edges 41 and 13. The harbor settlement is native vertex 33 and the final connector is edge 42. Both reconstructions replay all 16 legal setup actions. [Archived tournament game](../../tournament-replays-2026-12-02/data/champs-s35-d1.jsonl.gz) · [Reconstruction and geometry checks](study.py)
+The selected position is Season 35 Division 1 game `-NplKRxD_JeajiKo7I-h`. Seat 1 placed its first road toward the brick port on the 8 brick coast. Both reconstructions replay all 16 legal setup actions. [Archived tournament game](../../tournament-replays-2026-12-02/data/champs-s35-d1.jsonl.gz) · [Reconstruction and geometry checks](study.py)
 
 | Public event | What seat 1 did |
 | ---: | --- |
@@ -10,7 +10,7 @@ The selected position is Season 35 Division 1 game `-NplKRxD_JeajiKo7I-h`. Seat 
 | 139–142 | Built another road, traded two sheep to another player for wood, traded two brick to the bank for wheat, and built a second settlement. |
 | 167–168 and 218–219 | Twice traded two brick for ore at the bank, buying a development card immediately after each exchange. |
 
-The trade at event 141 proves the player already owned the 2:1 brick port. Its only post-setup settlement before that trade was at event 116. Of the two possible port endpoints only (0, 8) was legal. Together these facts identify the player's exact first settlement, even though the public build event omits the vertex. The player finished on six points. Seat 2 won with ten. The recorded first card therefore illustrates what a player can buy **while building toward** a site. The simulator tests the separate decision that arises **once the site is legal and affordable**. [Public event numbers and scores](summary.json) · [Tournament archive coverage](../../tournament-replays-2026-12-02/RESULT.md)
+The trade at event 141 proves the player already owned the 2:1 brick port. Its only post-setup settlement before that trade was at event 116. Of the two possible port endpoints only (0, 8) was legal. The simulator tests the separate decision that arises **once the site is legal and affordable**. [Public event numbers and scores](summary.json) · [Tournament archive coverage](../../tournament-replays-2026-12-02/RESULT.md)
 
 ## Replaying the opening
 

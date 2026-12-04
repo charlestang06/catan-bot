@@ -1,9 +1,6 @@
 # Experiment results at a glance
 
-This is a starting point for the research archive. The [decision log](DECISION-LOG.md)
-records individual decisions and their evidence; linked reports contain methods,
-uncertainty, model files and game records. Results below describe the policies and
-opponents used in each study, and should not be compared as one leaderboard.
+Use this index to find a study. Each row uses its own opponents and boards. For dated policy choices, see the [decision log](DECISION-LOG.md).
 
 | Area | Finding | Evidence |
 | --- | --- | --- |
@@ -16,6 +13,4 @@ opponents used in each study, and should not be compared as one leaderboard.
 | Self-supervised forecasting | The expanded model reduced fresh-board point-gain log loss by 16.1% versus the pilot. Its robber policy won 248/768 versus 243/768 for stock, with a win-rate interval spanning zero. | [Forecast and games](v8-ssl-scale/README.md) |
 | Tactical and strategic variants | Many road, card, robber and route changes failed to establish a win improvement; the released v8 choices were retained. | [Tactical decisions](v8-tactical-decisions/README.md) · [Routes to ten](v8-routes-to-ten/README.md) · [Strategic continuations](v8-strategic-continuations/README.md) |
 
-For new studies, follow the [experiment quickstart](../experiment-quickstart.md):
-freeze the comparison, use fresh matched games, report uncertainty, and save
-the configuration and supporting evidence.
+Starting a study? Freeze the baseline and success criteria before running matched games. [Experiment quickstart](../experiment-quickstart.md)
