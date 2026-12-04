@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "role": "confirmation",
+  "hypothesis": "Weighting outgoing offer decisions by the observer\u2019s inferred holdings improves full-game outcomes against released V9 opponents.",
+  "boards": [
+    864203300,
+    864203301,
+    864203302,
+    864203303,
+    864203304,
+    864203305,
+    864203306,
+    864203307,
+    864203308,
+    864203309,
+    864203310,
+    864203311
+  ],
+  "reference": "v9",
+  "arms": {
+    "v9": "v9",
+    "forecast9": "v9-hand-forecast"
+  },
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

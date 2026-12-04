@@ -93,18 +93,11 @@ def render():
               'Results do not establish accuracy against humans or other policies, late-game populations absent from these histories, or improved playing strength. '
               'Only one particle seed per board/observer was used. Whole-board intervals capture board variation, not an additional independent particle-seed variance experiment. '
               'Offer-triggered frames are common in this event-weighted protocol, so the primary metric should not be interpreted as a uniformly sampled wall-clock game state.'), '',
-              '## Reproduction', '',
-              ('Run the development commands in [PROTOCOL.md](PROTOCOL.md), then the confirmation commands below. '
-              'Use a new output directory if source identity changes. The runner’s frozen manifests and shared cache digests bind exact production sources, engine and policies. '
-              'Experimental source snapshots are in `development-source/` and `confirmation-source/`; current source implements the same forecasts with parallel scoring support. Unrelated ongoing work changed `e2e_competition.py` after history collection completed; the forecaster/scoring freeze remained intact. Consequently, rerunning the production collector from the current working tree requires a new output directory and creates a new conservative package identity. The saved, digest-checked tapes remain the exact scoring inputs for this report.'), '',
-              '```sh',
-              'mkdir -p runs/hand-forecast-cache',
-              'tar -xzf docs/experiments/opponent-hand-forecast/replay-cache.tar.gz -C runs/hand-forecast-cache',
-              'PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \\\n .venv/bin/python -m colonist_rl.v9_research \\\n --manifest docs/experiments/opponent-hand-forecast/confirmation.json \\\n --output docs/experiments/opponent-hand-forecast/confirmation-regenerated-panel \\\n --cache runs/hand-forecast-cache --workers 4',
-              'OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 .venv/bin/python \\\n -m colonist_rl.hand_forecast_benchmark \\\n --panel docs/experiments/opponent-hand-forecast/confirmation-panel \\\n --cache runs/hand-forecast-cache \\\n --output docs/experiments/opponent-hand-forecast/confirmation-recomputed-results.json --workers 4',
-              '.venv/bin/python tools/report_hand_forecast.py', '```', '',
-              ('The collector command regenerates histories into a new panel under the current source identity. The scoring command deliberately replays the original saved tapes into a new result file; the report command renders the saved published results. Machine-readable results include pooled metrics, calibration counts, every board score and all pairwise primary differences. '
-              'No V10 files or playing policy were changed by this study.')]
+    ]
+    # Keep the executable reproduction commands in one place.
+    protocol = (ROOT / 'PROTOCOL.md').read_text()
+    marker = '## Reproduction\n'
+    lines.extend((marker.rstrip(), protocol.split(marker, 1)[1].rstrip()))
     (ROOT/'REPORT.md').write_text('\n'.join(lines)+'\n')
 
 

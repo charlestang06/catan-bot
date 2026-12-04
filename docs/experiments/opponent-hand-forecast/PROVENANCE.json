@@ -1,0 +1,49 @@
+{
+  "frozen_identity": {
+    "engine": {
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "distribution": "catanatron",
+      "number_placement": "official_spiral",
+      "seed_offset": 1,
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "version": "3.3.0"
+    },
+    "hash_probe": -5123329526077123162,
+    "hash_seed": "917406",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "source": "70eaa771399179cd69137f26945e4c306895814d2b001c6bf01d00014648b624"
+  },
+  "current_identity": {
+    "source": "6613bf96b8cd7d181226619b0d7c9d197ce4ce65ce42badca30a20b4f22e6e27",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "hash_seed": "917406",
+    "hash_probe": -5123329526077123162
+  },
+  "finalist_sources_match_selection": true,
+  "scoring_sources_match_results": true,
+  "differences_after_collection": [
+    "src/colonist_rl/e2e_competition.py"
+  ],
+  "result_sha256": "2c1c849ae9a74e61f3ef1a6d2689dc68a696b316d8307f95fb285df6cc4cc3fb",
+  "validation": "53 focused tests passed; lint and git diff --check passed."
+}

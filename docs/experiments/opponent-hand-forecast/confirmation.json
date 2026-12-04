@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "hypothesis": "Observer-only opponent hand forecasting on shared production V9 histories",
+  "role": "confirmation",
+  "boards": [
+    864201200,
+    864201201,
+    864201202,
+    864201203,
+    864201204,
+    864201205,
+    864201206,
+    864201207,
+    864201208,
+    864201209,
+    864201210,
+    864201211
+  ],
+  "arms": {
+    "history": "v9",
+    "same_history": "v9"
+  },
+  "reference": "history",
+  "opponent_lineup": [
+    "v9",
+    "v9",
+    "v9"
+  ],
+  "max_game_steps": 500,
+  "forecast": {
+    "stride": 20
+  }
+}

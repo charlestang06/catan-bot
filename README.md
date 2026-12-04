@@ -20,6 +20,8 @@ The default **V9** uses a neural economic model to choose which hand to keep whe
 
 V10 is a playable research prerelease combining a market-aware second settlement, contingent trading, and a late-game race forecast. It won 16/48 confirmation assignments versus pinned V9’s 22/48 and paid 9.9% less per card acquired. Run `uv run colonist-rl simulate --candidate v10 --baseline v9-discard-value --games 4` or `./integrations/jsettlers/play.sh --v10`. [V10 results and game records](docs/experiments/v10/README.md)
 
+Use `./integrations/jsettlers/play.sh --v9-hand-forecast` or `./integrations/jsettlers/play.sh --v10-hand-forecast` to play against traders that use inferred resource hands when choosing offers and invitees. In the simulator, run `uv run colonist-rl simulate --candidate v9-hand-forecast --baseline v9-discard-value --games 4`, or select `v10-hand-forecast`. [Live trading results and latency](docs/experiments/opponent-hand-forecast/live/README.md)
+
 Select `v9-discard-value` to name the default explicitly. On a seven, it scores every hand it could legally keep and discards toward the best one. Select `v9-discard-search` to also evaluate purchases for up to eight finalists, or `v9-discard-heuristic` for the preceding default’s one-card-at-a-time choices. [Discard comparison](docs/experiments/v9-discards/README.md)
 
 Two simulator presets isolate the price decision. `v9-direct-price` and `v9-negotiated` use the same classic V9 planner for opening, robber moves, spending and incoming trades. The first selects the best immediate offer. The second can try a cheaper price and raise after a refusal. `v9-dynamic-control` also selects classic V9 with direct pricing. [Price comparison](docs/experiments/negotiated-pricing/README.md)
