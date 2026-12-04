@@ -179,6 +179,20 @@ def main(records, cache, output):
     if any(m["identity"] != protocol["runtime"] for m in manifests.values()):
         raise ValueError("Unexpected production runtime")
     panels = {f: panel(records / f, cache) for f in FIELDS}
+    for field in FIELDS:
+        for key, game in panels[field]["personalized"].items():
+            counts = Counter(game["trade_changes"])
+            if (
+                counts["observed_settlements"] != game["focal_offers_accepted"]
+                or counts["matched_quote_calls"] != game["focal_quote_calls"]
+                or counts["matched_offer_opportunities"] - counts["withheld_offers"]
+                != game["focal_offers"]
+                or counts["first_changes"] + counts["later_changes"]
+                != counts["changed_opportunities"]
+            ):
+                raise ValueError(
+                    f"Personalized counters disagree with public market receipts on {field} {key}"
+                )
     table, counters = {}, {}
     for field in (*FIELDS, "pooled"):
         fields = FIELDS if field == "pooled" else (field,)
