@@ -61,10 +61,16 @@ def practice_client(tmp_path_factory):
             adapter / "test/soc/robot/PracticePlannerTest.java",
             adapter / "test/soc/server/PracticeReplayTest.java",
             adapter / "test/colonist/jsettlers/MarketRepliesTest.java",
+            adapter / "test/colonist/jsettlers/ForecastMessagesTest.java",
         ],
         check=True,
     )
     return root, os.pathsep.join(map(str, (tmp_path, jar)))
+
+
+def test_hand_forecast_native_receipts(practice_client):
+    _, classpath = practice_client
+    subprocess.run(["java", "-cp", classpath, "colonist.jsettlers.ForecastMessagesTest"], check=True)
 
 
 def test_dynamic_quote_native_receipts(practice_client):

@@ -56,6 +56,8 @@ class CounterMarket(Market):
         self._replies[seat] = "countered"
         self._counters[seat] = counter
         self.history.append(CounterEvent(quote, "countered", seat, counter))
+        self.game.record_market_post(seat, counter.give, counter.receive,
+                                     visible_to=(seat, quote.proposer))
         return counter
 
     def counters(self, quote: Quote, owner: int) -> tuple[TradeOffer, ...]:
@@ -72,6 +74,8 @@ class CounterMarket(Market):
         self._check_counter(quote, owner, counter)
         del self._counters[counter.proposer]
         self.history.append(CounterEvent(quote, "counter_rejected", owner, counter))
+        self.game.record_market_reply(owner, counter.give, counter.receive, False,
+                                      visible_to=(owner, counter.proposer))
         self._close_if_exhausted(quote)
 
     def withdraw(self, quote: Quote, seat: int):
@@ -101,5 +105,7 @@ class CounterMarket(Market):
         if not validate_trade_offer(payment.for_seat(seller), view, view.context):
             raise ValueError("active player cannot pay the counteroffer")
         self.history.append(CounterEvent(quote, "counter_selected", owner, counter))
+        self.game.record_market_reply(owner, counter.give, counter.receive, True, view,
+                                      visible_to=(owner, seller))
         self.active = payment
         return self._settle(payment, seller)

@@ -10,6 +10,7 @@ import os
 import platform
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from contextlib import nullcontext
 from importlib.metadata import version
 from multiprocessing import get_context
 from pathlib import Path
@@ -49,7 +50,7 @@ def validate(spec):
 
     required = {"version", "hypothesis", "role", "boards", "arms", "reference",
                 "opponent_lineup", "max_game_steps"}
-    if (not isinstance(spec, dict) or set(spec) != required
+    if (not isinstance(spec, dict) or set(spec) - {"forecast"} != required
             or type(spec["version"]) is not int or spec["version"] != 1):
         raise ValueError("expected a version 1 research manifest with exact documented fields")
     if not isinstance(spec["hypothesis"], str) or not spec["hypothesis"].strip():
@@ -75,6 +76,11 @@ def validate(spec):
         raise ValueError("declare three supported public opponents")
     if type(spec["max_game_steps"]) is not int or spec["max_game_steps"] < 1:
         raise ValueError("max_game_steps must be positive")
+    if "forecast" in spec:
+        config = spec["forecast"]
+        if (not isinstance(config, dict) or set(config) != {"stride"}
+                or type(config["stride"]) is not int or config["stride"] < 1):
+            raise ValueError("forecast requires a positive integer stride")
     return spec
 
 
@@ -119,14 +125,23 @@ def _worker(task):
         raise ValueError("worker runtime/source differs from frozen panel")
     torch.set_num_threads(1)
     rows = []
-    evaluate_blocks(
-        board_seeds=[binding["board"]], candidate=binding["policy"],
-        opponent_lineup=binding["opponents"], max_game_steps=binding["max_game_steps"],
-        corrected_topology=True, on_game_end=rows.append,
-    )
+    collection = nullcontext(None)
+    if "forecast" in binding:
+        from .hand_forecast_collect import collect_forecasts
+
+        collection = collect_forecasts(binding["forecast"])
+    with collection as tapes:
+        evaluate_blocks(
+            board_seeds=[binding["board"]], candidate=binding["policy"],
+            opponent_lineup=binding["opponents"], max_game_steps=binding["max_game_steps"],
+            corrected_topology=True, on_game_end=rows.append,
+        )
     if identity() != binding["identity"]:
         raise ValueError("source changed during gameplay")
-    return key, {"binding": binding, "rows": rows}
+    block = {"binding": binding, "rows": rows}
+    if tapes is not None:
+        block["forecast_tapes"] = tapes
+    return key, block
 
 
 def check_block(block, binding):
@@ -187,6 +202,8 @@ def run(spec, output, *, cache, workers=1):
                 binding = {"identity": frozen, "board": board, "policy": policy,
                            "opponents": spec["opponent_lineup"],
                            "max_game_steps": spec["max_game_steps"]}
+                if "forecast" in spec:
+                    binding["forecast"] = spec["forecast"]
                 key = digest(binding)
                 aliases.setdefault(key, []).append((arm, board))
                 path = cache / f"{key}.json"

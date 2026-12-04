@@ -1,0 +1,30 @@
+{
+  "frozen_before_confirmation": true,
+  "date": "2026-12-04",
+  "finalist": "all",
+  "reference": "production8",
+  "development_results_sha256": "4a76e6b763467d8a4e5cfd076a406f6f996170785024c4d71770867e0556ab73",
+  "confirmation_manifest_sha256": "886263d56915ba8b1ffe28c188862d9f9c68a11bca1fb8503622e77cde903ef1",
+  "selection_rule": "Lowest equal-board mean primary Brier on development; all won with 0.007856 versus production8 0.018777.",
+  "primary": "Equal-board mean paired fixed-basket named-opponent Brier change, all minus production8.",
+  "success": "Negative difference and entire whole-board paired bootstrap 95% interval below zero; 10000 resamples, seed 482911.",
+  "diagnostic_arms": [
+    "production8",
+    "joint",
+    "disclosure8",
+    "disclosure_joint",
+    "strategic_joint",
+    "behavior_joint",
+    "disclosure_strategic",
+    "disclosure_behavior",
+    "all"
+  ],
+  "diagnostics": "All nine predeclared arms and secondary metrics; unadjusted diagnostic intervals do not reselect finalist.",
+  "sources": {
+    "src/colonist_rl/hand_forecast.py": "061984dc0de947535f73614d21e27b5efc4afe0f343f5c9ee88c019dd11a2b56",
+    "src/colonist_rl/hand_forecast_collect.py": "87be4f17d35d4f6a12dc344ab66b185e2962f153c8b7302903825c90b1e5d408",
+    "src/colonist_rl/hand_forecast_benchmark.py": "e47d7b83e83068071db6901fbb67e4b8cd612f6abd49335781c3297e92f314a5",
+    "src/colonist_rl/v9_research.py": "374dfab6e63e91c6d7145ee7405db95f1108c6f61b30678855b561f636ae41c7"
+  },
+  "tests": "52 focused belief, forecast, market and runner tests passed."
+}

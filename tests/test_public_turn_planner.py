@@ -860,21 +860,26 @@ def test_heuristic_seed_retains_original_canonical_encoding():
     from dataclasses import asdict
     from hashlib import sha256
 
+    from colonist_rl.contracts import HandPosterior
     from colonist_rl.simulator import corrected_game
 
     env = corrected_game()
-    env.reset(413)
+    env.reset(413, forecast_seats=(0,))
     for _ in range(24):
         observation = env.observe()
+        original_fields = asdict(observation)
+        original_fields.pop("hand_posterior")
         canonical = json.dumps(
-            [11, "act", asdict(observation)],
+            [11, "act", original_fields],
             sort_keys=True,
             separators=(",", ":"),
             allow_nan=False,
         )
-        assert planner()._seed(observation, 11, "act") == int.from_bytes(
-            sha256(canonical.encode("utf-8")).digest(), "big"
-        )
+        expected = int.from_bytes(sha256(canonical.encode("utf-8")).digest(), "big")
+        assert planner()._seed(observation, 11, "act") == expected
+        assert planner()._seed(replace(observation, hand_posterior=None), 11, "act") == expected
+        if observation.player_id == 0:
+            assert isinstance(observation.hand_posterior, HandPosterior)
         env.step(observation.legal_actions[0])
 
 

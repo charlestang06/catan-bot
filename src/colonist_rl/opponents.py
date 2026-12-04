@@ -9,6 +9,21 @@ from .contracts import RESOURCES, Action, Observation, TradeOffer
 _RECIPES = ((1, 1, 1, 1, 0), (0, 0, 0, 2, 3), (0, 0, 1, 1, 1), (1, 1, 0, 0, 0))
 
 
+def public_recipe_goals(players, buildings, seat):
+    """Building and development goals inferred from visible pieces and card counts."""
+    me = next(player for player in players if player.player_id == seat)
+    goals = []
+    if me.settlements_left and me.roads_left:
+        goals.append((_RECIPES[0], 1.2))
+    if any(b.owner == seat and b.level == 1 for b in buildings):
+        goals.append((_RECIPES[1], 1.3))
+    if me.development_count < 8:
+        goals.append((_RECIPES[2], 0.8))
+    if me.roads_left:
+        goals.append((_RECIPES[3], 0.5))
+    return tuple(goals) or ((_RECIPES[2], 1),)
+
+
 class RandomPolicy:
     def __init__(self, seed: int = 0):
         self.rng = random.Random(seed)
@@ -39,18 +54,7 @@ class HeuristicPolicy(RandomPolicy):
         return value + 1.4 * len(coverage)
 
     def _goals(self, view):
-        players = {player.player_id: player for player in view.players}
-        me = players[view.player_id]
-        goals = []
-        if me.settlements_left and me.roads_left:
-            goals.append((_RECIPES[0], 1.2))
-        if any(b.owner == view.player_id and b.level == 1 for b in view.buildings):
-            goals.append((_RECIPES[1], 1.3))
-        if me.development_count < 8:
-            goals.append((_RECIPES[2], 0.8))
-        if me.roads_left:
-            goals.append((_RECIPES[3], 0.5))
-        return goals or [(_RECIPES[2], 1)]
+        return list(public_recipe_goals(view.players, view.buildings, view.player_id))
 
     def _utility(self, view, hand):
         scores = [

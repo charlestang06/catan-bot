@@ -19,6 +19,8 @@ public final class PlannerClient extends SOCRobotClient {
         case "v9": return "v9-dynamic";
         case "v9-dynamic":
         case "human-trained":
+        case "v9-hand-forecast":
+        case "v10-hand-forecast":
         case "v10":
         case "v10-pilot":
         case "v8":
@@ -37,7 +39,8 @@ public final class PlannerClient extends SOCRobotClient {
     }
 
     static boolean usesDynamicTrading(String name) {
-        return "v10".equals(name) || "v10-pilot".equals(name) || "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name)
+        return "v9-hand-forecast".equals(name) || "v10-hand-forecast".equals(name)
+                || "v10".equals(name) || "v10-pilot".equals(name) || "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name)
                 || "v9-learned-contest".equals(name) || "v9-negotiated".equals(name)
                 || "v9-discard-value".equals(name) || "v9-discard-search".equals(name)
                 || "v9-discard-heuristic".equals(name);
@@ -47,6 +50,8 @@ public final class PlannerClient extends SOCRobotClient {
         switch (opponentName()) {
         case "v10": return "V10 price ladder opponents";
         case "v10-pilot": return "V10 pilot opponents";
+        case "v9-hand-forecast": return "V9 opponents with hand forecasts";
+        case "v10-hand-forecast": return "V10 pilot opponents with hand forecasts";
         case "v9-dynamic":
         case "v9-discard-value": return "V9 whole-hand discards and dynamic trading";
         case "v9-dynamic-control": return "V9 original dynamic trading opponents";

@@ -22,6 +22,8 @@ V10 uses V9’s opening, spending, robber, discard and incoming-trade policies. 
 
 Select `v10-pilot` to replay the first V10 experiment. Its market-aware second settlement, contingent trading and late-game race forecast won 16/48 confirmation assignments versus 22/48 for V9. [Pilot results and game records](docs/experiments/v10/README.md)
 
+Use `./integrations/jsettlers/play.sh --v9-hand-forecast` or `./integrations/jsettlers/play.sh --v10-hand-forecast` to play against traders that use inferred resource hands when choosing offers and invitees. In the simulator, run `uv run colonist-rl simulate --candidate v9-hand-forecast --baseline v9-discard-value --games 4`, or select `v10-hand-forecast` for the pilot with inferred hands. [Live trading results and latency](docs/experiments/opponent-hand-forecast/live/README.md)
+
 Two simulator presets isolate the price decision. `v9-direct-price` and `v9-negotiated` use the same classic V9 planner for opening, robber moves, spending and incoming trades. The first selects the best immediate offer. The second can try a cheaper price and raise after a refusal. `v9-dynamic-control` also selects classic V9 with direct pricing. [Price comparison](docs/experiments/negotiated-pricing/README.md)
 
 For one offer to one player per turn, select `v9-directed` (the V8 study control), `v9-robber`, `v9-neural-value`, or `v9-robber-neural-value`. The last option combines the robber forecast and neural purchase valuation with directed trading and heuristic discards. Each can occupy the focal seat or an opponent seat. [Match commands and results](docs/experiments/v9-planner-release/README.md)

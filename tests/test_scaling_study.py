@@ -755,7 +755,7 @@ def test_checkpoint_publication_isolates_fixed_tmp_hardlink_alias(launch, tmp_pa
     assert source.read_bytes() == original
 
 
-def test_loader_rejects_hidden_observation_envelope_fields(launch, tmp_path):
+def test_loader_accepts_pre_forecast_observations_and_rejects_hidden_fields(launch, tmp_path):
     import gzip
 
     module, protocol, _, collector = launch
@@ -763,7 +763,18 @@ def test_loader_rejects_hidden_observation_envelope_fields(launch, tmp_path):
     path = tmp_path / "hidden.json.gz"
     module.save_demonstrations(path, data)
     raw = json.loads(gzip.decompress(path.read_bytes()))
-    raw["episodes"][0]["samples"][0]["observation"]["hidden_memory"] = [1.0]
+    envelope = raw["episodes"][0]["samples"][0]["observation"]
+    assert "hand_posterior" not in envelope["observation"]
+    module._load_component(module._ref(path), [100, 101, 102, 103], protocol)
+    envelope["observation"]["hand_posterior"] = None
+    path.write_bytes(gzip.compress(json.dumps(raw).encode()))
+    module._load_component(module._ref(path), [100, 101, 102, 103], protocol)
+    envelope["observation"]["hidden_memory"] = [1.0]
+    path.write_bytes(gzip.compress(json.dumps(raw).encode()))
+    with pytest.raises(ValueError, match="full observation"):
+        module._load_component(module._ref(path), [100, 101, 102, 103], protocol)
+    del envelope["observation"]["hidden_memory"]
+    envelope["hidden_memory"] = [1.0]
     path.write_bytes(gzip.compress(json.dumps(raw).encode()))
     with pytest.raises(ValueError, match="observation"):
         module._load_component(module._ref(path), [100, 101, 102, 103], protocol)

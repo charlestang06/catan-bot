@@ -20,7 +20,7 @@ from .opponents import HeuristicPolicy, RandomPolicy
 from .planner.trade_timing import TRADE_TIMINGS
 from .planner.contested_sites import contests
 from .planner.v9_presets import (
-    DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type,
+    DYNAMIC_V9_BASES, HAND_FORECAST_PRESETS, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type,
 )
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
@@ -382,7 +382,16 @@ def _evaluate_matches(
             game_factory = corrected_game if corrected_topology else FourPlayerGame
             env = game_factory(max_steps=max_game_steps)
             env.cache_observations = not has_native
-            env.reset(seed=board_seed)
+            forecast_seats = {
+                (seat + offset) % 4
+                for offset, name in enumerate((candidate, *(opponent_lineup or (baseline,) * 3)))
+                if name in HAND_FORECAST_PRESETS
+            }
+            if forecast_seats:
+                env.reset(seed=board_seed, forecast_seats=forecast_seats)
+            else:
+                env.reset(seed=board_seed)
+            game_started = time.perf_counter()
             if corrected_topology:
                 require_corrected_game(env)
             driver = game_driver(
@@ -532,6 +541,8 @@ def _evaluate_matches(
             winner = result.winner if result is not None else None
             # Private simulator diagnostics are read only after the game has ended.
             row = {
+                "gameplay_latency_seconds": time.perf_counter() - game_started,
+                **({"hand_tracker": env.forecast_metrics()} if forecast_seats else {}),
                 "game": game_index,
                 "board_seed": board_seed,
                 "seat": seat,

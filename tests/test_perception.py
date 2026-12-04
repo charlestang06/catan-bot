@@ -504,3 +504,75 @@ def test_explicit_board_target_controls_execute_with_matching_verified_mode(kind
     )
     assert browser.execute(before, action) == after
     assert transport.clicked == [(2.0, 3.0)]
+
+
+def test_optional_hand_posterior_preserves_legacy_export_and_immutable_roundtrip():
+    from colonist_rl.contracts import HandPosterior
+
+    original = observation()
+    old = observation_to_dict(original)
+    assert "hand_posterior" not in old["observation"]
+    assert observation_to_dict(view_from_dict(old)) == old
+    # The posterior can use a different seat order than the public player list.
+    a, b = (3, 0, 0, 0, 0), (0, 3, 0, 0, 0)
+    posterior = HandPosterior(
+        (2, 0, 1, 3), ((a, original.hand, b, a), (b, original.hand, a, b)), (0.35, 0.65)
+    )
+    enriched = replace(original, hand_posterior=posterior)
+    encoded = observation_to_dict(enriched)
+    restored = view_from_dict(json.loads(json.dumps(encoded)))
+    assert restored == enriched
+    assert hash(restored.hand_posterior) == hash(posterior)
+    assert restored.hand_posterior.supply_probability([1], a) == pytest.approx(0.65)
+    encoded["observation"]["hand_posterior"]["states"][0][0][0] = 999
+    assert restored.hand_posterior.states[0][0] == a
+
+
+@pytest.mark.parametrize(
+    "corruption",
+    [
+        "seat",
+        "duplicate",
+        "unknown",
+        "nan",
+        "negative",
+        "zero",
+        "mass",
+        "width",
+        "total",
+        "own",
+        "boolean_count",
+        "boolean_weight",
+    ],
+)
+def test_reject_malformed_hand_posterior(corruption):
+    old = observation()
+    exported = observation_to_dict(old)
+    raw = {
+        "player_ids": [0, 1, 2, 3],
+        "states": [[list(old.hand) for _ in range(4)]],
+        "weights": [1.0],
+    }
+    if corruption == "seat":
+        raw["player_ids"][1] = 8
+    elif corruption == "duplicate":
+        raw["player_ids"][1] = 0
+    elif corruption == "unknown":
+        raw["private_info"] = 0
+    elif corruption in {"nan", "negative", "zero", "mass", "boolean_weight"}:
+        raw["weights"] = [
+            {"nan": float("nan"), "negative": -0.1, "zero": 0, "mass": 0.2, "boolean_weight": True}[
+                corruption
+            ]
+        ]
+    elif corruption == "width":
+        raw["states"][0].pop()
+    elif corruption == "total":
+        raw["states"][0][2][0] += 1
+    elif corruption == "own":
+        raw["states"][0][0] = [0, 0, 0, 0, 3]
+    else:
+        raw["states"][0][2][0] = True
+    exported["observation"]["hand_posterior"] = raw
+    with pytest.raises(PerceptionError):
+        view_from_dict(exported)

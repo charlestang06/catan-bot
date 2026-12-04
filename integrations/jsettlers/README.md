@@ -8,6 +8,8 @@ Launch three V10 opponents with the sequential price ladder and the V9 economic 
 
 Use `--v10` to select the default explicitly or `--v10-pilot` to replay the first V10 experiment. The four-bot native price ladder game finished in 46 turns with 36 settled trades. All four seats reported the ladder model and the winner reached 10 points. [Native ladder game receipt](../../docs/experiments/v10-strength/ladder/native/receipt.json)
 
+For opponents that use resource-hand forecasts to choose outgoing offers, launch `./integrations/jsettlers/play.sh --v9-hand-forecast` or `./integrations/jsettlers/play.sh --v10-hand-forecast`. Each seated worker tracks the resource and trade messages it receives from JSettlers. `CATAN_TRACE=true` includes forecast diagnostics for submitted offers. [Playing results and timings](../../docs/experiments/opponent-hand-forecast/live/README.md)
+
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
 ```sh

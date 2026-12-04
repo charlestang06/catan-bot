@@ -54,8 +54,8 @@ def _digest(value):
     return hashlib.sha256(_json(value)).hexdigest()
 
 
-def _keys(value, keys, name):
-    if type(value) is not dict or set(value) != set(keys):
+def _keys(value, keys, name, optional=()):
+    if type(value) is not dict or set(value).difference(optional) != set(keys):
         raise ValueError(f"invalid {name} fields")
 
 
@@ -516,12 +516,16 @@ def _load_component(ref, boards, protocol, deadline=None):
     try:
         with gzip.open(path, "rt") as stream:
             raw = json.load(stream)
+        required_fields = {f.name for f in fields(Observation)} - {"hand_posterior"}
         for episode in raw["episodes"]:
             for sample in episode["samples"]:
                 view = sample["observation"]
                 _keys(view, ("format", "version", "observation"), "observation envelope")
                 _keys(
-                    view["observation"], (f.name for f in fields(Observation)), "full observation"
+                    view["observation"],
+                    required_fields,
+                    "full observation",
+                    optional=("hand_posterior",),
                 )
         del raw, episode, sample, view
     except (KeyError, TypeError, UnboundLocalError) as error:
