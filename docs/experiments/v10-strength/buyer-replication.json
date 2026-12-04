@@ -1,0 +1,70 @@
+{
+  "role": "development",
+  "method": "The initial discovery screen is excluded. Each subsequent, disjoint board is weighted equally. The percentile bootstrap resamples four-seat boards within each stage and opponent field. The sign-flip test reverses all four seats on a board together.",
+  "fields": {
+    "strong": {
+      "games": 124,
+      "reference": 34,
+      "candidate": 39,
+      "gained": 18,
+      "lost": 13
+    },
+    "mixed": {
+      "games": 124,
+      "reference": 59,
+      "candidate": 71,
+      "gained": 26,
+      "lost": 14
+    },
+    "human-style": {
+      "games": 124,
+      "reference": 28,
+      "candidate": 39,
+      "gained": 21,
+      "lost": 10
+    }
+  },
+  "stages": {
+    "validate-market": {
+      "games": 144,
+      "reference": 47,
+      "candidate": 58,
+      "gained": 23,
+      "lost": 12
+    },
+    "screen5": {
+      "games": 60,
+      "reference": 20,
+      "candidate": 23,
+      "gained": 11,
+      "lost": 8
+    },
+    "validate-both-sides": {
+      "games": 96,
+      "reference": 30,
+      "candidate": 39,
+      "gained": 19,
+      "lost": 10
+    },
+    "rebid": {
+      "games": 72,
+      "reference": 24,
+      "candidate": 29,
+      "gained": 12,
+      "lost": 7
+    }
+  },
+  "all": {
+    "games": 372,
+    "reference": 121,
+    "candidate": 149,
+    "gained": 65,
+    "lost": 37
+  },
+  "difference_pp": 7.526881720430108,
+  "board_bootstrap_95_pp": [
+    2.6881720430107525,
+    12.096774193548388
+  ],
+  "board_sign_flip_p": 0.004796157416803334
+}
