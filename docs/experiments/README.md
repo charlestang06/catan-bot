@@ -4,6 +4,7 @@ Use this index to find a study. Each row uses its own opponents and boards. For 
 
 | Area | Finding | Evidence |
 | --- | --- | --- |
+| Opponent-specific price ladder | Learning from each seller’s completed trades and explicit refusals changed 504 of 2,370 offer decisions. It closed 610 deals versus 592 for the plain ladder. It won 27/60 versus the plain ladder’s 28/60 and V9’s 23/60. | [Independent development study, paired outcomes and receipts](https://github.com/charlestang06/colonist-rl/blob/5bee08b0d229591449f304374b8248bdb6150ee3/docs/experiments/v10-opponent-ladder/REPORT.md) |
 | V10 combined research player | Paid 9.9% less per card acquired and won 16/48 against pinned V9’s 22/48 across the three benchmark fields. Available as `v10`. | [V10 pilot and receipts](v10/README.md) |
 | Contested V9 settlements | On the V9 release tested (`b4551f7e`), learned site priority claimed three more contested sites and won 48/192 versus 49/192. A second policy trained on paired spending choices tied V9 at 38/128 on fresh assignments. Both missed promotion. | [Site priority](v9-default-contest-comparison/README.md) · [Spending choices](v9-contest-win-training/README.md) |
 | V9 discards | Value and finalist search tied in development. On 24 fresh boards, the value default gained four matched wins and lost one against the former heuristic, with a mean of 0.47 ms per discard action. | [Development](v9-discards/README.md) · [Confirmation](v9-discards/confirmation/README.md) |
