@@ -89,7 +89,7 @@ def winning_costs(view):
 
 
 def rerank_finalists(view, finalists, scores, *, economy=None):
-    """Prefer a one-build finish, then mean best attainable V9 value, then static rank.
+    """Prefer a proven win this turn, then projected finishes and mean best attainable V9 value.
 
     Each world can hold or make one public-board purchase with any affordable
     maritime exchanges. Rival actions, steals and development draws are unmodeled.
@@ -103,6 +103,15 @@ def rerank_finalists(view, finalists, scores, *, economy=None):
     values = scores.copy() if worlds == 1 else inventory_values(economy.root, flat)
     finish = np.zeros(len(flat), bool)
     wins = winning_costs(view)
+    guaranteed = np.zeros(count, bool)
+    bank_floor = None
+    if view.player_id == view.context.turn_owner and bank is None and wins:
+        # Unknown bank stock is sufficient for a forecast. A guaranteed win
+        # needs stock accounted for by public totals or by our own discards.
+        rival_cards = sum(p.resource_count for p in view.players if p.player_id != view.player_id)
+        hand = np.asarray(view.hand)
+        before_discard = np.maximum(0, np.asarray(view.rules.bank_resources) - hand - rival_cards)
+        bank_floor = before_discard + hand - finalists
     payments = {}
     for kind, state in _purchases(view, economy):
         cost = PUBLIC_BUILD_COSTS[kind]
@@ -112,9 +121,11 @@ def rerank_finalists(view, finalists, scores, *, economy=None):
         if feasible.any():
             if cost in wins:
                 finish |= feasible
+                if bank_floor is not None:
+                    guaranteed |= feasible & (flat + bank_floor >= cost).all(axis=1)
             values[feasible] = np.maximum(
                 values[feasible], inventory_values(state, remaining[feasible])
             )
     win_counts = finish.reshape(count, worlds).sum(axis=1)
     means = values.reshape(count, worlds).mean(axis=1)
-    return max(range(count), key=lambda i: (win_counts[i], means[i], scores[i]))
+    return max(range(count), key=lambda i: (guaranteed[i], win_counts[i], means[i], scores[i]))

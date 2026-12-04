@@ -3,8 +3,9 @@ from dataclasses import replace
 import numpy as np
 
 from colonist_rl.board import BoardSpec, Port
-from colonist_rl.contracts import Building
+from colonist_rl.contracts import Building, Road
 from colonist_rl.planner.v9_discard_search import _next_purchase, rerank_finalists
+from colonist_rl.planner.v9_neural_value import NeuralEconomy, inventory_values
 from colonist_rl.simulator import corrected_game
 
 
@@ -50,6 +51,34 @@ def test_can_fund_a_winning_city_through_owned_port_only_if_bank_can_pay():
     scores = np.array([100.0, 0.0])
     assert rerank_finalists(view, finalists, scores) == 0
     assert rerank_finalists(replace(view, bank=(0, 0, 0, 0, 1)), finalists, scores) == 1
+
+
+def test_unknown_bank_cannot_displace_a_guaranteed_settlement_win():
+    view = discard_view()
+    seat, board = view.player_id, view.board
+    port = Port(tuple(board.tile_vertices[0][:2]), "WOOD", 2)
+    hand = (5, 1, 1, 2, 2)
+    view = replace(
+        view,
+        board=replace(board, ports=(port,)),
+        roads=(Road(board.tile_edges[1][0], seat),),
+        robber_tile=1,
+        hand=hand,
+        players=tuple(
+            replace(p, resource_count=sum(hand) if p.player_id == seat else 6) for p in view.players
+        ),
+    )
+    # Both hands can win if ore is available for a 2:1 trade. With 18 cards
+    # held by rivals, it is possible all 17 ore outside our hand is there.
+    finalists = np.array([[2, 0, 0, 2, 2], [2, 1, 1, 1, 1]])
+    economy = NeuralEconomy(view, seat, hand)
+    scores = inventory_values(economy.root, finalists)
+    assert rerank_finalists(view, finalists, scores, economy=economy) == 1
+    assert rerank_finalists(replace(view, bank=(0, 0, 0, 0, 1)), finalists, scores) == 0
+
+    # An ore returned by this discard also makes the otherwise better city certain.
+    with_spare_ore = replace(view, hand=(4, 1, 1, 2, 3))
+    assert rerank_finalists(with_spare_ore, finalists, scores, economy=economy) == 0
 
 
 def test_actor_timing_and_postdiscard_supply_on_shared_production_worlds():
