@@ -101,7 +101,8 @@ def _geometry(view, actor, threatened):
     return Geometry(homes, cities, sites, distances, ratios)
 
 
-def _cards(view, rivals):
+def _cards(view, rivals, *, shuffles=_SHUFFLES, strata=_STRATA):
+    worlds = len(strata)
     counts = np.array(view.rules.development_cards) - np.array(view.development)
     counts[0] -= sum(p.played_knights for p in view.players)
     for index, kind in enumerate(("PLAY_YEAR_OF_PLENTY", "PLAY_MONOPOLY", "PLAY_ROAD_BUILDING"), 1):
@@ -109,14 +110,14 @@ def _cards(view, rivals):
     cards = np.repeat(np.arange(5), np.maximum(0, counts))
     if not len(cards):
         return (
-            np.empty((_N, 0), int),
-            np.zeros((_N, len(rivals)), int),
-            np.zeros((_N, len(rivals)), int),
+            np.empty((worlds, 0), int),
+            np.zeros((worlds, len(rivals)), int),
+            np.zeros((worlds, len(rivals)), int),
         )
-    order = np.argsort(_SHUFFLES[:, : len(cards)], axis=1)
+    order = np.argsort(shuffles[:, : len(cards)], axis=1)
     # Reserve one representative of each quantile for the blind first card.
     # Remaining assignments are exchangeable conditional on that face.
-    first = np.minimum(len(cards) - 1, ((_STRATA + 0.5) * len(cards) / _N).astype(int))
+    first = np.minimum(len(cards) - 1, ((strata + 0.5) * len(cards) / worlds).astype(int))
     for j, which in enumerate(first):
         pos = int(np.flatnonzero(order[j] == which)[0])
         order[j, [0, pos]] = order[j, [pos, 0]]
@@ -218,7 +219,7 @@ def _pay(hand, cost, ratios):
     return paid
 
 
-def search_values(view: Observation):
+def search_values(view: Observation, *, scenarios=None):
     """Return the modeled score for each legal economic root afterstate."""
     if view.rules != _STANDARD or not _context_supported(view):
         return {}
@@ -228,16 +229,27 @@ def search_values(view: Observation):
     own = next(p for p in view.players if p.player_id == view.player_id)
     rivals = [p for p in view.players if p.player_id != view.player_id]
     states, threatened = _positions(view, choices, own, rivals)
-    faces, rival_knights, rival_vp = _cards(view, rivals)
+    if scenarios is None:
+        worlds = _N
+        hazard, steal = _HAZARD, _STEAL
+        weekly = _income(view.board, view.robber_tile)
+        faces, rival_knights, rival_vp = _cards(view, rivals)
+    else:
+        worlds = len(scenarios.dice)
+        hazard, steal = scenarios.hazard, scenarios.steal
+        weekly = scenarios.income(view.board, view.robber_tile)
+        faces, rival_knights, rival_vp = _cards(
+            view, rivals, shuffles=scenarios.shuffles, strata=scenarios.strata
+        )
     if np.all(np.array(view.hand) >= _CARD) and not any(a.kind == CARD for a in choices):
         faces = faces[:, :0]
     # Two continuations share each world: expansion-oriented and card-oriented.
     m = len(states)
-    state = np.repeat(np.arange(m), 2 * _N)
-    world = np.tile(np.arange(_N), 2 * m)
-    card_style = np.tile(np.repeat((0, 1), _N), m)
+    state = np.repeat(np.arange(m), 2 * worlds)
+    world = np.tile(np.arange(worlds), 2 * m)
+    card_style = np.tile(np.repeat((0, 1), worlds), m)
     rows = np.arange(len(state))
-    info, weekly = board_production(view.board), _income(view.board, view.robber_tile)
+    info = board_production(view.board)
     empty = len(info.pips)
     site_weekly = np.concatenate((weekly, np.zeros_like(weekly[:1])))
     home_pips = np.r_[info.pips.sum(1), 0]
@@ -300,23 +312,28 @@ def search_values(view: Observation):
             np.array([p.played_knights for p in rivals]) + np.minimum(turn, rival_knights), axis=1
         )[world]
         if turn:
-            # A seven with an exposed hand approximates the normal half-hand discard.
-            seven = np.any(_DICE[:, turn - 1] == 7, axis=1)[world]
-            losses = seven & (hand.sum(1) > view.rules.robber_discard_threshold)
-            if losses.any():
-                exposed = hand[losses]
-                discard = exposed // 2
-                stray = exposed.sum(1) // 2 - discard.sum(1)
-                for i in range(int(stray.max(initial=0))):
-                    extra = stray > i
-                    donor = np.argmax(exposed - 2 * discard, axis=1)
-                    discard[np.flatnonzero(extra), donor[extra]] += 1
-                hand[losses] -= discard
-            hand += gains[:, turn - 1]
+            if scenarios is not None:
+                scenarios.apply_rolls(
+                    hand, gains, world, turn - 1, view.rules.robber_discard_threshold
+                )
+            else:
+                # A seven with an exposed hand approximates the normal half-hand discard.
+                seven = np.any(_DICE[:, turn - 1] == 7, axis=1)[world]
+                losses = seven & (hand.sum(1) > view.rules.robber_discard_threshold)
+                if losses.any():
+                    exposed = hand[losses]
+                    discard = exposed // 2
+                    stray = exposed.sum(1) // 2 - discard.sum(1)
+                    for i in range(int(stray.max(initial=0))):
+                        extra = stray > i
+                        donor = np.argmax(exposed - 2 * discard, axis=1)
+                        discard[np.flatnonzero(extra), donor[extra]] += 1
+                    hand[losses] -= discard
+                hand += gains[:, turn - 1]
             use_knight = knights > 0
             played += use_knight
             knights -= use_knight
-            hand[rows[use_knight], _STEAL[world[use_knight], turn - 1]] += 1
+            hand[rows[use_knight], steal[world[use_knight], turn - 1]] += 1
             take = ~army & (played >= 3) & (played > rival_played)
             lose = army & (rival_played >= 3) & (rival_played > played)
             points += 2 * take - 2 * lose
@@ -332,7 +349,7 @@ def search_values(view: Observation):
                 resource_cards -= play_resources
             # A currently reachable enemy site can close before our next build.
             at_site = sites[rows, site_index]
-            gone = contested[at_site] & (_HAZARD[world, turn - 1] < 0.25)
+            gone = contested[at_site] & (hazard[world, turn - 1] < 0.25)
             site_index += gone
 
         at_site = sites[rows, site_index]
@@ -416,7 +433,7 @@ def search_values(view: Observation):
         value += np.where(won, goal, np.minimum(points, goal)) * (0.92**turn) / (_T + 1)
     value += (~won) * (0.14 * np.minimum(2, knights) + 0.035 * np.minimum(8, hand.sum(1)))
     value += 0.26 * np.where(won, goal, np.minimum(points, goal))
-    score = value.reshape(m, 2, _N).mean(axis=2).max(axis=1)
+    score = value.reshape(m, 2, worlds).mean(axis=2).max(axis=1)
     return {action: float(v) for action, v in zip(choices, score, strict=True)}
 
 

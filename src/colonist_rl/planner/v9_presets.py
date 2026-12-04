@@ -24,6 +24,12 @@ _V10_MOVES = {
     "v10-opening-economy": ("v10", "EconomyOpeningPolicy"),
 }
 _STRENGTH_MOVES = {
+    "v10-stratified": ("v10_stratified_search", "StratifiedSearchPlanner"),
+    "v10-rush": ("v10_rush_strategy", "RushPlanner"),
+    "v10-city-first": ("v10_rush_strategy", "CityPlanner"),
+    "v10-rush-draft": ("v10_rush_strategy", "RushDraft"),
+    "v10-draft-and-rush": ("v10_rush_strategy", "DraftAndRush"),
+    "v10-stratified-rush": ("v10_rush_strategy", "StratifiedRush"),
     "v10-table": ("v10_table_strategy", "TablePlanner"),
     "v10-frontier": ("v10_table_strategy", "FrontierPlanner"),
     "v10-table-frontier-army": ("v10_table_strategy", "TableFrontierArmy"),
@@ -38,6 +44,8 @@ _STRENGTH_MOVES = {
     "v10-recipe-production": ("v10_strength", "RecipeEconomy"),
 }
 _STRENGTH_MARKETS = {
+    "v10-competitive-seller": "v9-discard-value",
+    "v10-rush-seller": "v10-stratified-rush",
     "v10-adaptive-market": "v9-discard-value",
     "v10-table-adaptive": "v10-table",
     "v10-table-frontier-army-adaptive": "v10-table-frontier-army",
@@ -88,6 +96,10 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
+    if name in {"v10-competitive-seller", "v10-rush-seller"}:
+        from ..v10_competing_sellers import CompetitiveSeller
+
+        return CompetitiveSeller
     if name in {"v10-adaptive-market", "v10-table-adaptive", "v10-table-frontier-army-adaptive"}:
         from ..v10_adaptive_market import AdaptiveMarketPolicy
 

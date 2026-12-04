@@ -1,0 +1,78 @@
+{
+  "features": [
+    "gross_pips",
+    "scarce_wheat_ore",
+    "city_uptime",
+    "city_then_cards",
+    "direct_cards",
+    "settlement_bottleneck",
+    "harbor_income",
+    "road_grant",
+    "robber_exposure"
+  ],
+  "coefficients": [
+    0.075213137,
+    0.267955174,
+    0.632535747,
+    0.196171739,
+    0.171413841,
+    0.126108795,
+    0.042754733,
+    0.254127543,
+    0.199899517
+  ],
+  "ridge": 0.9,
+  "standardized_prior": [
+    0.18,
+    0.12,
+    0.22,
+    0.16,
+    0.13,
+    0.08,
+    0.07,
+    0.06,
+    -0.06
+  ],
+  "diagnostics": {
+    "development": {
+      "fitted": {
+        "boards": 70,
+        "top1": 25,
+        "winner_log_loss": 1.358370251067579,
+        "mean_winner_probability": 0.2708448982439308
+      },
+      "prior": {
+        "boards": 70,
+        "top1": 23,
+        "winner_log_loss": 1.4399750794941795,
+        "mean_winner_probability": 0.2806328341802637
+      },
+      "gross_pips": {
+        "boards": 70,
+        "top1": 17,
+        "winner_log_loss": 1.3963944227030098,
+        "mean_winner_probability": 0.2511861451987766
+      }
+    },
+    "evaluation": {
+      "fitted": {
+        "boards": 35,
+        "top1": 7,
+        "winner_log_loss": 1.4994949152066177,
+        "mean_winner_probability": 0.23787004563226938
+      },
+      "prior": {
+        "boards": 35,
+        "top1": 8,
+        "winner_log_loss": 1.6492877686448117,
+        "mean_winner_probability": 0.2285183269869635
+      },
+      "gross_pips": {
+        "boards": 35,
+        "top1": 9,
+        "winner_log_loss": 1.4207781421677628,
+        "mean_winner_probability": 0.24510282379070916
+      }
+    }
+  }
+}

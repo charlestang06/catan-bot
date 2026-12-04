@@ -16,6 +16,9 @@ class V9Policy(LearnedPolicy):
         self.identity = "public-planner-v9"
         self.search_counts = Counter()
 
+    def _purchase_values(self, view):
+        return search_values(view)
+
     def act(self, view):
         move = super().act(view)
         ctx = view.context
@@ -34,7 +37,7 @@ class V9Policy(LearnedPolicy):
         # A candidate who already knows how to win this turn must keep its certified path.
         if self._safe(view):
             return move
-        values = search_values(view)
+        values = self._purchase_values(view)
         if move not in values:
             return move
         best = max(values, key=lambda option: (values[option], option == move))
