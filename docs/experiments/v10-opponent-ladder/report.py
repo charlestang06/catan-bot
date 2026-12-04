@@ -123,6 +123,27 @@ def render(table, counters, digest):
         lines.append(
             f"| {field} | {n} | {d} ({100 * d / max(1, n):.1f}%) | {counts['changed_price']} | {counts['changed_audience']} | {counts['changed_recipient_order']} | {counts['added_offers']} / {counts['withheld_offers']} | {counts['first_changes']} |"
         )
+    lines.extend(
+        [
+            "",
+            "| Pooled outgoing trades | Invitations | Settlements | Cards paid | Cards acquired | Paid per acquired |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
+    for arm, label in (
+        ("personalized", "Personalized"),
+        ("reference", "Plain ladder"),
+        ("v9", "Pinned V9"),
+    ):
+        a = table["pooled"][arm]
+        price = (
+            f"{a['focal_cards_paid'] / a['focal_cards_acquired']:.3f}"
+            if a["focal_cards_acquired"]
+            else "—"
+        )
+        lines.append(
+            f"| {label} | {a['focal_offers']} | {a['focal_offers_accepted']} | {a['focal_cards_paid']} | {a['focal_cards_acquired']} | {price} |"
+        )
     c = counters["pooled"]
     lines.extend(
         [
@@ -135,6 +156,18 @@ def render(table, counters, digest):
         ]
     )
     return "\n".join(lines) + "\n"
+
+
+def trade_totals(rows):
+    totals = stats(rows)
+    for key in (
+        "focal_offers",
+        "focal_offers_accepted",
+        "focal_cards_paid",
+        "focal_cards_acquired",
+    ):
+        totals[key] = sum(r[key] for r in rows)
+    return totals
 
 
 def main(records, cache, output):
@@ -150,7 +183,7 @@ def main(records, cache, output):
     for field in (*FIELDS, "pooled"):
         fields = FIELDS if field == "pooled" else (field,)
         data = {
-            k: stats([r for f in fields for r in panels[f][k].values()])
+            k: trade_totals([r for f in fields for r in panels[f][k].values()])
             for k in protocol["selectors"]
         }
         data["paired"] = paired(
