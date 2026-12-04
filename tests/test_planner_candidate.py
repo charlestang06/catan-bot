@@ -18,7 +18,7 @@ def test_cli_runs_named_planner_candidate(command, capsys):
     assert result["candidate"] == "planner"
     assert (
         result["candidate_identity"]
-        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1"
+        == "public-planner-v8+fourth-seat-road-grant+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1"
     )
     assert result["action_mode"] == "deterministic_planner"
     assert result["baseline"] == "heuristic"
@@ -51,7 +51,7 @@ def test_named_planner_runs_each_seat_with_a_fresh_actor_and_corrected_topology(
     )
 
     assert result["games"] == len(games) == 4
-    assert result["candidate_identity"] == "public-planner-v8"
+    assert result["candidate_identity"] == "public-planner-v8+fourth-seat-road-grant"
     assert "focal_offers" not in result
     assert {row["seat"] for row in result["outcomes"]} == set(range(4))
     assert sorted(seat for seats in actor_seats.values() for seat in seats) == list(range(4))
@@ -85,7 +85,7 @@ def test_cli_price_selection_controls_real_fallback_offers(capsys, monkeypatch, 
     suffix = "protected-pricing-v1" if pricing == "protected" else (
         "protected-pricing+conditional-logit-road-dev-v1"
     )
-    assert result["candidate_identity"] == f"public-planner-v8+{suffix}+exact-need-v1"
+    assert result["candidate_identity"] == f"public-planner-v8+fourth-seat-road-grant+{suffix}+exact-need-v1"
     assert 0 < len(sent) == result["focal_offers"]
     assert any(offer.offer_id.startswith("choice-") for offer in sent) == (pricing != "protected")
 
@@ -119,7 +119,7 @@ def test_python_planner_evaluation_initiates_priced_offers_by_default(evaluate):
     assert result.get("focal_offers", 0) > 0
     assert (
         result["candidate_identity"]
-        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1"
+        == "public-planner-v8+fourth-seat-road-grant+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1"
     )
 
 
@@ -129,7 +129,7 @@ def test_native_opponent_protocol_keeps_implicit_planner_offers_disabled():
     result = evaluation.evaluate_blocks(
         board_seeds=[413], candidate="planner", baseline=NATIVE_IDS[0], deadline=0.0
     )
-    assert result["candidate_identity"] == "public-planner-v8"
+    assert result["candidate_identity"] == "public-planner-v8+fourth-seat-road-grant"
     assert "focal_offers" not in result
 
 

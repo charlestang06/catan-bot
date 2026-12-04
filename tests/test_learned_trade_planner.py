@@ -30,7 +30,7 @@ def test_learned_proposer_can_fund_a_road_from_a_real_league_hand():
     assert PlannerPolicy(destination_planning=False).propose(view) is None
     assert PlannerPolicy(bank_settlement="selective").propose(view) is None
     v8 = PlannerPolicy()
-    assert v8.identity == "public-planner-v8"
+    assert v8.identity == "public-planner-v8+fourth-seat-road-grant"
     offer = v8.propose(view)
     assert offer == PlannerPolicy(road_building_finish=False).propose(view)
     assert offer == LearnedTradePlanner().propose(view)

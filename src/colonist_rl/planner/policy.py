@@ -48,7 +48,7 @@ class PlannerPolicy:
     presets retain their original behavior unless road_building_finish=True.
     """
 
-    identity = "public-planner-v8"
+    identity = "public-planner-v8+fourth-seat-road-grant"
     trade_identity = _LEARNED_PRICING
     _learned_on_older_presets = False
 
@@ -65,6 +65,7 @@ class PlannerPolicy:
         road_building_finish: bool | None = None,
         learned_trades: bool | None = None,
         exact_trades: bool | None = None,
+        fourth_seat_road_grant: bool | None = None,
         waiting_cost: bool = False,
     ):
         self._unblock_before_roll = unblock_before_roll
@@ -116,6 +117,12 @@ class PlannerPolicy:
         self._learned_trades = learned_trades
         if type(self).trade_identity in (_LEARNED_PRICING, _PROTECTED_PRICING):
             self.trade_identity = _LEARNED_PRICING if learned_trades else _PROTECTED_PRICING
+        enable_grant = self.identity == "public-planner-v8" if fourth_seat_road_grant is None else fourth_seat_road_grant
+        self._grant_opening = None
+        if enable_grant:
+            from .road_grant import FourthSeatOpening
+
+            self._grant_opening = FourthSeatOpening()
         self._waiting_cost = waiting_cost
         self._priced_purchase: tuple[Observation, Action] | None = None
         self.waiting_cost_decision: dict | None = None
@@ -129,6 +136,8 @@ class PlannerPolicy:
         self._exact_trades = exact_trades
         if self._exact_trades:
             self.trade_identity += "+exact-need-v1"
+        if enable_grant:
+            self.identity += "+fourth-seat-road-grant"
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = _PlannerEconomy(config, draft_opening=draft_opening)
         if funding:
@@ -140,6 +149,19 @@ class PlannerPolicy:
             offer = view.context.offer
             if offer is None or not meets_trade_requirements(view, offer):
                 return next(a for a in view.legal_actions if a.kind == "REJECT_TRADE")
+        if self._grant_opening is not None and view.player_id == 3 and view.context.kind in ("BUILD_INITIAL_SETTLEMENT", "BUILD_INITIAL_ROAD"):
+            return self._grant_opening.act(view, self)
+        return self._ordinary_act(view)
+
+    @property
+    def road_grant_decision(self):
+        return self._grant_opening.road_grant_decision if self._grant_opening else None
+
+    @property
+    def road_grant_fallback(self):
+        return bool(self._grant_opening and self._grant_opening.road_grant_fallback)
+
+    def _ordinary_act(self, view: Observation) -> Action:
         if self._priced_purchase is not None:
             previous, selected = self._priced_purchase
             if previous.context.version == view.context.version and previous == view:

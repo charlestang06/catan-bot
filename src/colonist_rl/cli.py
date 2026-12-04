@@ -103,6 +103,10 @@ def parser():
             "--waiting-cost", action="store_true",
             help="price a development card against immediately settling its competing site",
         )
+        command.add_argument(
+            "--fourth-seat-road-grant", action=argparse.BooleanOptionalAction, default=None,
+            help="order the fourth seat's two starting sites to collect wood and brick",
+        )
         command.add_argument("--max-game-steps", type=_positive, default=20000)
         command.add_argument("--output", type=Path)
         if name == "evaluate":
@@ -126,6 +130,8 @@ def main(argv=None):
         command_parser.error("--bank-settlement requires --candidate planner")
     if getattr(args, "waiting_cost", False) and args.candidate != "planner":
         command_parser.error("--waiting-cost requires --candidate planner")
+    if getattr(args, "fourth_seat_road_grant", False) and args.candidate != "planner":
+        command_parser.error("--fourth-seat-road-grant requires --candidate planner")
     if getattr(args, "planner_trades", False) and (
         args.candidate != "planner"
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
@@ -327,6 +333,7 @@ def main(argv=None):
         "planner_trade_timing": args.planner_trade_timing,
         "planner_pricing": args.planner_pricing,
         "waiting_cost": args.waiting_cost,
+        "fourth_seat_road_grant": args.fourth_seat_road_grant,
         "opponent_lineup": args.opponent_lineup,
         "deadline": time.monotonic() + args.wall_seconds if args.wall_seconds is not None else None,
     }

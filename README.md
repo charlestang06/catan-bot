@@ -8,9 +8,17 @@ those same decisions in Colonist.
 
 - [Research roadmap](docs/agent-research-roadmap.md) and [working player](docs/working-player-card.md)
 - [Experiment quickstart](docs/experiment-quickstart.md) and [planner experiment results](docs/experiments/catan-follow-up-wave-2026-12-02/RESULT.md)
-- [HexN reproduction](docs/experiments/hexn-reproduction/README.md) and [four-player SSL/RL architecture](docs/experiments/hexn-reproduction/ARCHITECTURE.md)
+- [HexN reproduction](docs/experiments/hexn-reproduction/README.md), [four-player architecture](docs/experiments/hexn-reproduction/ARCHITECTURE.md) and [trained settlement opener](docs/experiments/hexn-reproduction/OPENING-REPAIR.md)
 - [Human replay datasets](datasets/README.md) and [trade and spending model results](docs/experiments/trade-scorer-replay/RESULT.md)
 - [Adapter boundaries](docs/adapters.md) and [Colonist controls](docs/colonist-controls.md)
+
+
+The default planner uses the fourth seat's consecutive setup placements to collect
+wood and brick when reversing its two chosen settlements and attached roads
+funds a road. In 256 matched fourth-seat games this increased road-funded starts
+from 21 to 127. Both versions won 74 games. Use `--no-fourth-seat-road-grant`
+with `simulate` or `evaluate`, or `PlannerPolicy(fourth_seat_road_grant=False)`,
+to use the previous ordering.
 
 ## Run
 

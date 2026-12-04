@@ -103,7 +103,7 @@ def test_named_cli_enables_price_per_game(command, capsys):
     result = json.loads(capsys.readouterr().out)
     assert status == 0
     assert result["candidate_identity"] == (
-        "public-planner-v8+waiting-cost+protected-pricing+conditional-logit-road-dev-v1"
+        "public-planner-v8+waiting-cost+fourth-seat-road-grant+protected-pricing+conditional-logit-road-dev-v1"
     )
     assert result["outcomes"][0]["waiting_cost_decision"] is None
     decision = result["outcomes"][1]["waiting_cost_decision"]
