@@ -35,6 +35,10 @@ V9 reuses a same-turn winning-line search while it evaluates the exact same obse
 
 ## Release checks
 
+The three-for-one offer from the playtest is now a regression test. Red’s private hand was unknown. The test covers three recipient views consistent with having wood and later asking for brick. V8 declines all three and directed V9 accepts all three. Across all eleven wood-funded views consistent with the information available at the time, V9 accepts four. A separate test checks that V9 declines a trade that would give the proposer a certain winning city. [Trade regressions](../../../tests/test_v9_trade_market.py) · [Playtest reconstruction](results/playtest-reconstruction.json)
+
+White builds the 8–3–4 settlement when its reconstructed hand can pay for it and builds the recorded road when missing wheat. Orange still chooses the port-side road in the reconstructed position. On the 56-board award panel, directed V9 took Longest Road at some point in 28 games versus 25 for V8. That difference was too small to establish an improvement. [Playtest reconstruction](results/playtest-reconstruction.json) · [Award outcomes](results/awards.json)
+
 All four desktop modes finished native four-player games with their selected workers. The directed modes match each explicit trade reply to its original proposer, recipient, quote version and turn. Before accepting an incoming offer, the player verifies that its hand can pay and that the acceptance belongs to the current offer. The installed wheel finished a simulator game with each directed policy. [Native game and worker receipts](results/native-smoke.json) · [Wheel contents, model fingerprints and CLI games](results/wheel-smoke.json)
 
 The integrated robber and neural players reproduced the full action histories of 14 confirmation games, one per opponent field for each player. The integrated directed control matched both raw and guarded choices on 2,225 decision prompts from 42 archived human games. [Per-field game traces and human replay digest](results/integration-parity.json)
