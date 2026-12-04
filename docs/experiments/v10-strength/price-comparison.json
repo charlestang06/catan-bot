@@ -1,0 +1,452 @@
+{
+  "role": "development",
+  "selectors": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "ladder": "v10-ladder-market"
+  },
+  "receipt_set_sha256": {
+    "screen5": "e6b7576b46c4ba8e2c18c35684f7a5cfc05c43fe11c005c445e56f3fd259b115",
+    "repeat-offers": "1a11f3bad57a28a1d89e53f21692edb7ce880ee45001f433e2f187001bf7825c",
+    "ladder-validation": "adc1065645d17c3eeb16910246a5838a3688cf4f751985004c6423235048baa1"
+  },
+  "method": "Each field, stage and pooled estimate pairs identical board and focal seat. The percentile interval resamples four-seat boards within stage and opponent field (40000 draws, seed 552017). The two-sided sign-flip test flips the sign of each whole board's win difference. P-values are exploratory and unadjusted. The earlier rebid and validate-both-sides runs reuse boards and contribute zero additional games.",
+  "overall": {
+    "boards": 57,
+    "assignments_per_policy": 228,
+    "policies": {
+      "reference": {
+        "wins": 74,
+        "unresolved": 0,
+        "mean_vp": 7.671052631578948,
+        "median_game_decision_p95_ms": 79.81719919825991,
+        "median_game_quote_p95_ms": 27.627177151225624
+      },
+      "fast": {
+        "wins": 91,
+        "unresolved": 0,
+        "mean_vp": 8.171052631578947,
+        "median_game_decision_p95_ms": 76.57021272534621,
+        "median_game_quote_p95_ms": 32.78650544980337
+      },
+      "ladder": {
+        "wins": 105,
+        "unresolved": 0,
+        "mean_vp": 8.258771929824562,
+        "median_game_decision_p95_ms": 71.44359504964083,
+        "median_game_quote_p95_ms": 32.90143857429937
+      }
+    },
+    "paired": {
+      "fast_minus_reference": {
+        "unresolved_pairs": 0,
+        "wins_gained": 42,
+        "wins_lost": 25,
+        "difference_pp": 7.456140350877193,
+        "board_bootstrap_95_pp": [
+          1.3157894736842106,
+          13.157894736842104
+        ],
+        "board_sign_flip_p": 0.035767849534749985
+      },
+      "ladder_minus_reference": {
+        "unresolved_pairs": 0,
+        "wins_gained": 56,
+        "wins_lost": 25,
+        "difference_pp": 13.596491228070175,
+        "board_bootstrap_95_pp": [
+          7.456140350877193,
+          19.736842105263158
+        ],
+        "board_sign_flip_p": 0.0006484953919425607
+      },
+      "ladder_minus_fast": {
+        "unresolved_pairs": 0,
+        "wins_gained": 45,
+        "wins_lost": 31,
+        "difference_pp": 6.140350877192983,
+        "board_bootstrap_95_pp": [
+          0.0,
+          12.280701754385966
+        ],
+        "board_sign_flip_p": 0.10382205806672573
+      }
+    }
+  },
+  "by_field": {
+    "strong": {
+      "boards": 19,
+      "assignments_per_policy": 76,
+      "policies": {
+        "reference": {
+          "wins": 21,
+          "unresolved": 0,
+          "mean_vp": 7.2368421052631575,
+          "median_game_decision_p95_ms": 71.76955319991973,
+          "median_game_quote_p95_ms": 24.342183175212995
+        },
+        "fast": {
+          "wins": 22,
+          "unresolved": 0,
+          "mean_vp": 7.7368421052631575,
+          "median_game_decision_p95_ms": 68.74610094982921,
+          "median_game_quote_p95_ms": 27.93186890012293
+        },
+        "ladder": {
+          "wins": 19,
+          "unresolved": 0,
+          "mean_vp": 7.4868421052631575,
+          "median_game_decision_p95_ms": 54.68128142783825,
+          "median_game_quote_p95_ms": 26.054182371808565
+        }
+      },
+      "paired": {
+        "fast_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 11,
+          "wins_lost": 10,
+          "difference_pp": 1.3157894736842106,
+          "board_bootstrap_95_pp": [
+            -6.578947368421052,
+            9.210526315789474
+          ],
+          "board_sign_flip_p": 1.0
+        },
+        "ladder_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 10,
+          "wins_lost": 12,
+          "difference_pp": -2.6315789473684212,
+          "board_bootstrap_95_pp": [
+            -11.842105263157896,
+            7.894736842105263
+          ],
+          "board_sign_flip_p": 0.80859375
+        },
+        "ladder_minus_fast": {
+          "unresolved_pairs": 0,
+          "wins_gained": 10,
+          "wins_lost": 13,
+          "difference_pp": -3.9473684210526314,
+          "board_bootstrap_95_pp": [
+            -17.105263157894736,
+            9.210526315789474
+          ],
+          "board_sign_flip_p": 0.712646484375
+        }
+      }
+    },
+    "mixed": {
+      "boards": 19,
+      "assignments_per_policy": 76,
+      "policies": {
+        "reference": {
+          "wins": 36,
+          "unresolved": 0,
+          "mean_vp": 8.421052631578947,
+          "median_game_decision_p95_ms": 86.95344797652066,
+          "median_game_quote_p95_ms": 32.703974924334034
+        },
+        "fast": {
+          "wins": 46,
+          "unresolved": 0,
+          "mean_vp": 9.013157894736842,
+          "median_game_decision_p95_ms": 84.45231025252724,
+          "median_game_quote_p95_ms": 36.645845949533374
+        },
+        "ladder": {
+          "wins": 53,
+          "unresolved": 0,
+          "mean_vp": 9.013157894736842,
+          "median_game_decision_p95_ms": 82.62868952369897,
+          "median_game_quote_p95_ms": 39.00254794880309
+        }
+      },
+      "paired": {
+        "fast_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 18,
+          "wins_lost": 8,
+          "difference_pp": 13.157894736842104,
+          "board_bootstrap_95_pp": [
+            1.3157894736842106,
+            25.0
+          ],
+          "board_sign_flip_p": 0.0872802734375
+        },
+        "ladder_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 22,
+          "wins_lost": 5,
+          "difference_pp": 22.36842105263158,
+          "board_bootstrap_95_pp": [
+            10.526315789473685,
+            35.526315789473685
+          ],
+          "board_sign_flip_p": 0.0042724609375
+        },
+        "ladder_minus_fast": {
+          "unresolved_pairs": 0,
+          "wins_gained": 15,
+          "wins_lost": 8,
+          "difference_pp": 9.210526315789474,
+          "board_bootstrap_95_pp": [
+            1.3157894736842106,
+            17.105263157894736
+          ],
+          "board_sign_flip_p": 0.09375
+        }
+      }
+    },
+    "human-style": {
+      "boards": 19,
+      "assignments_per_policy": 76,
+      "policies": {
+        "reference": {
+          "wins": 17,
+          "unresolved": 0,
+          "mean_vp": 7.355263157894737,
+          "median_game_decision_p95_ms": 81.53540437306219,
+          "median_game_quote_p95_ms": 26.659195999673102
+        },
+        "fast": {
+          "wins": 23,
+          "unresolved": 0,
+          "mean_vp": 7.7631578947368425,
+          "median_game_decision_p95_ms": 77.96126562443533,
+          "median_game_quote_p95_ms": 30.85432267689609
+        },
+        "ladder": {
+          "wins": 33,
+          "unresolved": 0,
+          "mean_vp": 8.276315789473685,
+          "median_game_decision_p95_ms": 71.82201794985302,
+          "median_game_quote_p95_ms": 32.938303050286756
+        }
+      },
+      "paired": {
+        "fast_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 13,
+          "wins_lost": 7,
+          "difference_pp": 7.894736842105263,
+          "board_bootstrap_95_pp": [
+            -2.6315789473684212,
+            18.42105263157895
+          ],
+          "board_sign_flip_p": 0.2681884765625
+        },
+        "ladder_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 24,
+          "wins_lost": 8,
+          "difference_pp": 21.05263157894737,
+          "board_bootstrap_95_pp": [
+            10.526315789473685,
+            30.263157894736842
+          ],
+          "board_sign_flip_p": 0.00372314453125
+        },
+        "ladder_minus_fast": {
+          "unresolved_pairs": 0,
+          "wins_gained": 20,
+          "wins_lost": 10,
+          "difference_pp": 13.157894736842104,
+          "board_bootstrap_95_pp": [
+            2.6315789473684212,
+            23.68421052631579
+          ],
+          "board_sign_flip_p": 0.06298828125
+        }
+      }
+    }
+  },
+  "by_stage": {
+    "screen5": {
+      "boards": 15,
+      "assignments_per_policy": 60,
+      "policies": {
+        "reference": {
+          "wins": 20,
+          "unresolved": 0,
+          "mean_vp": 7.716666666666667,
+          "median_game_decision_p95_ms": 84.25363617370752,
+          "median_game_quote_p95_ms": 27.609230077177926
+        },
+        "fast": {
+          "wins": 23,
+          "unresolved": 0,
+          "mean_vp": 8.266666666666667,
+          "median_game_decision_p95_ms": 82.52243630049634,
+          "median_game_quote_p95_ms": 33.46677529916633
+        },
+        "ladder": {
+          "wins": 26,
+          "unresolved": 0,
+          "mean_vp": 8.2,
+          "median_game_decision_p95_ms": 88.15667069866319,
+          "median_game_quote_p95_ms": 39.81302804841104
+        }
+      },
+      "paired": {
+        "fast_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 11,
+          "wins_lost": 8,
+          "difference_pp": 5.0,
+          "board_bootstrap_95_pp": [
+            -3.3333333333333335,
+            13.333333333333334
+          ],
+          "board_sign_flip_p": 0.5625
+        },
+        "ladder_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 11,
+          "wins_lost": 5,
+          "difference_pp": 10.0,
+          "board_bootstrap_95_pp": [
+            0.0,
+            18.333333333333332
+          ],
+          "board_sign_flip_p": 0.1826171875
+        },
+        "ladder_minus_fast": {
+          "unresolved_pairs": 0,
+          "wins_gained": 11,
+          "wins_lost": 8,
+          "difference_pp": 5.0,
+          "board_bootstrap_95_pp": [
+            -8.333333333333334,
+            16.666666666666668
+          ],
+          "board_sign_flip_p": 0.6171875
+        }
+      }
+    },
+    "repeat-offers": {
+      "boards": 18,
+      "assignments_per_policy": 72,
+      "policies": {
+        "reference": {
+          "wins": 24,
+          "unresolved": 0,
+          "mean_vp": 7.638888888888889,
+          "median_game_decision_p95_ms": 81.077041548815,
+          "median_game_quote_p95_ms": 31.013107348917394
+        },
+        "fast": {
+          "wins": 29,
+          "unresolved": 0,
+          "mean_vp": 8.180555555555555,
+          "median_game_decision_p95_ms": 77.27542622342295,
+          "median_game_quote_p95_ms": 33.31629387357678
+        },
+        "ladder": {
+          "wins": 34,
+          "unresolved": 0,
+          "mean_vp": 8.319444444444445,
+          "median_game_decision_p95_ms": 71.88104695178478,
+          "median_game_quote_p95_ms": 34.911576700324076
+        }
+      },
+      "paired": {
+        "fast_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 12,
+          "wins_lost": 7,
+          "difference_pp": 6.944444444444445,
+          "board_bootstrap_95_pp": [
+            -4.166666666666667,
+            19.444444444444443
+          ],
+          "board_sign_flip_p": 0.3916015625
+        },
+        "ladder_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 19,
+          "wins_lost": 9,
+          "difference_pp": 13.88888888888889,
+          "board_bootstrap_95_pp": [
+            0.0,
+            27.77777777777778
+          ],
+          "board_sign_flip_p": 0.15966796875
+        },
+        "ladder_minus_fast": {
+          "unresolved_pairs": 0,
+          "wins_gained": 18,
+          "wins_lost": 13,
+          "difference_pp": 6.944444444444445,
+          "board_bootstrap_95_pp": [
+            -6.944444444444445,
+            19.444444444444443
+          ],
+          "board_sign_flip_p": 0.49853515625
+        }
+      }
+    },
+    "ladder-validation": {
+      "boards": 24,
+      "assignments_per_policy": 96,
+      "policies": {
+        "reference": {
+          "wins": 30,
+          "unresolved": 0,
+          "mean_vp": 7.666666666666667,
+          "median_game_decision_p95_ms": 75.69457412209883,
+          "median_game_quote_p95_ms": 26.571968723692407
+        },
+        "fast": {
+          "wins": 39,
+          "unresolved": 0,
+          "mean_vp": 8.104166666666666,
+          "median_game_decision_p95_ms": 73.04638652549329,
+          "median_game_quote_p95_ms": 29.951039249135647
+        },
+        "ladder": {
+          "wins": 45,
+          "unresolved": 0,
+          "mean_vp": 8.25,
+          "median_game_decision_p95_ms": 57.97467729880735,
+          "median_game_quote_p95_ms": 26.42808127620809
+        }
+      },
+      "paired": {
+        "fast_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 19,
+          "wins_lost": 10,
+          "difference_pp": 9.375,
+          "board_bootstrap_95_pp": [
+            0.0,
+            18.75
+          ],
+          "board_sign_flip_p": 0.12310791015625
+        },
+        "ladder_minus_reference": {
+          "unresolved_pairs": 0,
+          "wins_gained": 26,
+          "wins_lost": 11,
+          "difference_pp": 15.625,
+          "board_bootstrap_95_pp": [
+            7.291666666666667,
+            23.958333333333332
+          ],
+          "board_sign_flip_p": 0.0089111328125
+        },
+        "ladder_minus_fast": {
+          "unresolved_pairs": 0,
+          "wins_gained": 16,
+          "wins_lost": 10,
+          "difference_pp": 6.25,
+          "board_bootstrap_95_pp": [
+            -1.0416666666666667,
+            14.583333333333334
+          ],
+          "board_sign_flip_p": 0.216796875
+        }
+      }
+    }
+  }
+}
