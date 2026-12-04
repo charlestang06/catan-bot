@@ -9,8 +9,7 @@ import soc.server.SOCServer;
 public final class NativeMatch {
     public static void main(String[] args) {
         Properties props = new Properties();
-        // Bot-only scheduling also requires a pool of built-in robots. All
-        // four occupied seats come from the independent third-party clients.
+        // JSettlers checks this count when enabling its robot-only scheduler.
         props.setProperty(SOCServer.PROP_JSETTLERS_STARTROBOTS, "4");
         props.setProperty(SOCServer.PROP_JSETTLERS_BOTS_START3P, "4," + PlannerClient.class.getName());
         props.setProperty(SOCServer.PROP_JSETTLERS_BOTS_PERCENT3P, "100");
@@ -23,6 +22,13 @@ public final class NativeMatch {
         props.setProperty(SOCServer.PROP_JSETTLERS_BOTS_TIMEOUT_TURN, "180");
         props.setProperty(SOCServer.PROP_JSETTLERS_GAME_DISALLOW_6PLAYER, "Y");
         props.setProperty(SOCServer.PROP_JSETTLERS_GAME_DISALLOW_SEA__BOARD, "Y");
-        new PracticeReplayServer(SOCServer.PRACTICE_STRINGPORT, props, Paths.get(args[0])).start();
+        new PracticeReplayServer(SOCServer.PRACTICE_STRINGPORT, props, Paths.get(args[0])) {
+            @Override
+            public boolean setupLocalRobots(int fast, int smart) {
+                // The scheduler accepts any connected robot, including built-ins.
+                // Register only the four configured third-party clients, as in Practice.
+                return super.setupLocalRobots(0, 0);
+            }
+        }.start();
     }
 }

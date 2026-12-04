@@ -26,6 +26,7 @@ def block(binding):
 def test_production_v9_presets_can_be_candidates_and_opponents():
     from colonist_rl.planner.v9_presets import V9_PLAYERS
 
+    assert {"v9-direct-price", "v9-negotiated"} <= set(V9_PLAYERS)
     for name in V9_PLAYERS:
         manifest = spec()
         manifest["arms"] = {"champion": "v9", "challenger": name}

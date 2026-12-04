@@ -2,6 +2,8 @@
 
 The dynamic V9 player can pursue a purchase across several offers, price two-card bundles and invite a subset of the table. A quote consumes one submission. Each invited player receives its own private response menu. First-accept play settles immediately with one partner. In proposer-choice play, respondents signal willingness and the active player selects one. The simulator rechecks affordability and moves both hands in one exchange. An optional counteroffer API lets a respondent name a different price. [Play a game](experiments/dynamic-trading/PLAY.md) · [Market API](../src/colonist_rl/dynamic_market.py) · [Counteroffer example](experiments/dynamic-trading/COUNTEROFFERS.md) · [Matched evaluation](experiments/dynamic-market-arena/README.md)
 
+The classic V9 preset `v9-negotiated` can open with one card and raise to two for the same requested card. It estimates which sellers would accept each price from public information. Even a refused offer uses one of the three submissions. If two submissions remain and paying the higher price would still leave every new purchase out of reach, it skips the cheaper probe to leave room for a second exchange. The trader remembers which sellers it has already asked at each price, including offers that timed out. Both the simulator and desktop Practice call the same Python policy. [Negotiated pricing](../src/colonist_rl/negotiated_pricing.py) · [Two replayed decisions](experiments/negotiated-pricing/positions/README.md)
+
 `colonist_rl.trades` has no simulator or neural-network dependency. It consumes
 immutable `Observation` and `DecisionContext` records. The observation contains
 only the actor's exact hand, public information, and player-visible beliefs and

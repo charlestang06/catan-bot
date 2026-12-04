@@ -20,6 +20,39 @@ def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
     assert report["truncations"] == 1
 
 
+@pytest.mark.parametrize("command", ["simulate", "evaluate"])
+@pytest.mark.parametrize(
+    ("candidate", "baseline", "candidate_version", "baseline_version"),
+    [
+        ("v9-direct-price", "v9-negotiated", "v1", "v2"),
+        ("v9-negotiated", "v9-direct-price", "v2", "v1"),
+    ],
+)
+def test_fixed_classic_pricing_on_both_sides(
+    command, candidate, baseline, candidate_version, baseline_version, capsys
+):
+    assert main([
+        command, "--candidate", candidate, "--baseline", baseline,
+        "--games", "1", "--max-game-steps", "8",
+    ]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["candidate_identity"] == f"public-planner-v9+purchase-market-{candidate_version}"
+    assert report["baseline_identity"] == f"public-planner-v9+purchase-market-{baseline_version}"
+    assert "focal_multi_recipient_offers" in report
+
+
+def test_mixed_lineup_selects_both_fixed_prices_and_the_promoted_default(capsys):
+    assert main([
+        "evaluate", "--candidate", "v9", "--opponent-lineup", "v9-negotiated", "v9-direct-price",
+        "v9", "--games", "1", "--max-game-steps", "8",
+    ]) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["opponent_lineup_identities"] == [
+        "public-planner-v9+purchase-market-v2", "public-planner-v9+purchase-market-v1",
+        "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+    ]
+
+
 @pytest.mark.parametrize(
     ("options", "candidate", "baseline"),
     [

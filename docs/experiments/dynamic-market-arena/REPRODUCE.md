@@ -23,7 +23,10 @@ PYTHONPATH=$("$python" tools/prepare_e2e_v9.py "$run/v9")
 export PYTHONPATH
 export PYTHONHASHSEED=917406 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 mkdir -p "$run/overlay"
-cp src/colonist_rl/dynamic_market.py src/colonist_rl/dynamic_trade_policy.py "$run/overlay/"
+for module in dynamic_market dynamic_trade_policy; do
+  unzip -p "$study/reference/purchase-market-v1-native-sources.zip" \
+    "src/colonist_rl/$module.py" > "$run/overlay/$module.py"
+done
 "$python" "$study/limits.py" --base "$run/overlay" --output "$run/limits"
 "$python" "$study/verify.py" --output "$run/checks.json"
 ```

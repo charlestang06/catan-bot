@@ -8,6 +8,8 @@ from colonist_rl.adapters.jsettlers import _Session, main
 from colonist_rl.adapters.jsettlers_market import DesktopMarketPolicy
 from colonist_rl.contracts import TradeOffer
 from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
+from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
+from colonist_rl.negotiated_pricing import NegotiatedPricePolicy
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)
@@ -82,6 +84,28 @@ def test_explicit_stock_v9_receives_its_directed_reply(monkeypatch):
     assert observed == [(40, 14, 2, False)]
 
 
+@pytest.mark.parametrize("receipts", [[], [[41, 14, 0, 0]]], ids=["silence", "refusal"])
+def test_desktop_prices_up_after_an_unsuccessful_city_offer(receipts):
+    # Native 3 has a settlement and is one ore short of a city. Only native 0
+    # holds ore. The native board and the visible cards stay fixed between offers.
+    hand = (0, 2, 0, 2, 2)
+    brick = (0, 1, 0, 0, 0)
+    two_bricks = (0, 2, 0, 0, 0)
+    first = packet(41, board=True, hand=hand)
+    first[13] = [
+        [i, 3, sum(cards), 0 if i == 3 else 7, 0, 0, 3, 0, 0, False, False, cards]
+        for i, cards in enumerate((ORE, EMPTY, EMPTY, hand))
+    ]
+    first[16] = [[BOARD["tiles"][0][3][0], 3, 1]]
+    original = DesktopMarketPolicy(_Session("v9-dynamic-control"), DynamicTradePolicy)
+    negotiated = DesktopMarketPolicy(_Session("v9-negotiated"), NegotiatedPricePolicy)
+    assert original.choose(first) == (-2, 1 << 0, *two_bricks, *ORE)
+    assert negotiated.choose(first) == (-2, 1 << 0, *brick, *ORE)
+    second = first.copy()
+    second[0], second[5], second[22] = None, 42, receipts
+    assert negotiated.choose(second) == (-2, 1 << 0, *two_bricks, *ORE)
+
+
 def test_correlated_replies_from_grouped_quotes_and_multiple_sales(worker, monkeypatch):
     histories = {}
 
@@ -104,7 +128,11 @@ def test_correlated_replies_from_grouped_quotes_and_multiple_sales(worker, monke
         [40, 14, 1, 0],
     ]
     assert worker.choose(packet(41, receipts=receipts)) == (-2, 5, *WOOD, *ORE)
-    assert histories[41] == TurnHistory(2, frozenset({(3, WOOD, ORE)}))
+    assert histories[41] == TurnHistory(
+        2,
+        frozenset({(3, WOOD, ORE)}),
+        attempted=frozenset({(0, WOOD, ORE), (2, WOOD, ORE), (3, WOOD, ORE)}),
+    )
     # Native 1 is outside the new audience. Native 0 accepts and a duplicate
     # acceptance from native 2 cannot produce another sale.
     receipts = [[41, 14, 1, 1], [41, 14, 0, 1], [41, 14, 2, 1], [41, 14, 2, 0]]
@@ -131,7 +159,11 @@ def test_delayed_refusal_uses_original_hand_and_silence_is_unknown(worker, monke
     assert worker.choose(packet(18, hand=(2, 0, 0, 0, 0), receipts=[[17, 14, 0, 0]])) == (0,)
     assert seen[-1] == TurnHistory(2)
     assert worker.choose(packet(19)) == (0,)
-    assert seen[-1] == TurnHistory(2, frozenset({(2, WOOD, ORE)}))
+    assert seen[-1] == TurnHistory(
+        2,
+        frozenset({(2, WOOD, ORE)}),
+        attempted=frozenset({(2, WOOD, ORE), (3, WOOD, ORE)}),
+    )
     # A second game can reuse a native turn and a sequence without inheriting sales.
     assert worker.choose(packet(17, board=True)) == (0,)
     assert seen[-1] == TurnHistory(3)

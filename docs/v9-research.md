@@ -52,8 +52,13 @@ computed on this invocation. Any unresolved game suppresses that comparison's wi
 statistics. Results are descriptive, with no automatic promotion or repeated-look
 significance test. Roles label intent; they do not enforce disjoint seed splits.
 
-The runner accepts both dynamic policies (`v9` and `v9-dynamic-control`),
-all four directed V9 presets, `planner`, `heuristic`, and `greedy_no_trade`.
+The runner accepts the default dynamic V9 (`v9`), classic V9 with direct pricing
+(`v9-direct-price` or `v9-dynamic-control`), classic V9 with negotiated pricing
+(`v9-negotiated`), all four directed V9 presets, `planner`, `heuristic`, and
+`greedy_no_trade`. To isolate pricing, use `v9-direct-price` and `v9-negotiated`
+as the two arms with the same opponent lineup. Both use classic V9's ordinary
+moves and incoming replies. The default uses the robber forecast and neural
+economic model with direct pricing.
 Opponents support the same list except `planner`.
 Neural checkpoints, decision-fork screening, confidence intervals, shared-prefix
 simulation, and automatic advancement are not implemented by this runner.

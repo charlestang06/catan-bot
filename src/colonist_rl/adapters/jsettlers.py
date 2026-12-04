@@ -25,7 +25,7 @@ from ..contracts import (
 from ..incoming_trade_risk import protect_against_winning_trade
 from ..planner.hidden_vp import estimate_hidden_vp
 from ..planner.policy import PlannerPolicy
-from ..planner.v9_presets import DYNAMIC_V9_BASES, V9_PRESETS, v9_policy_type
+from ..planner.v9_presets import DYNAMIC_V9_BASES, V9_PRESETS, v9_market_type, v9_policy_type
 from ..trades import validate_trade_offer
 
 # The five producing terrain types share their numeric resource and port codes.
@@ -272,7 +272,8 @@ def main():
     if opponent in _DYNAMIC_BASES:
         from .jsettlers_market import DesktopMarketPolicy
 
-        session = DesktopMarketPolicy(session)
+        preset = "v9" if opponent == "v9-dynamic" else opponent
+        session = DesktopMarketPolicy(session, v9_market_type(preset))
     for line in sys.stdin:
         print(*session.choose(json.loads(line)), flush=True)
 

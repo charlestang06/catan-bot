@@ -1,14 +1,43 @@
 """Exercise the installed desktop backend with the same worker used by Practice."""
 
+import gzip
+import hashlib
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 from itertools import pairwise
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
+
+
+def test_published_native_source_and_game_receipts():
+    studies = Path(__file__).resolve().parents[1] / "docs/experiments"
+    original = studies / "dynamic-market-arena/native"
+    report = runpy.run_path(str(original / "audit.py"))["report"]
+    for path, opponent in (
+        (original, "v9-dynamic"),
+        (studies / "negotiated-pricing/native", "v9-negotiated"),
+    ):
+        receipt = json.loads((path / "receipt.json").read_text())
+        actual = report(
+            gzip.decompress((path / "public-replay.jsonl.gz").read_bytes()),
+            gzip.decompress((path / "server.log.gz").read_bytes()),
+            receipt["source"],
+            opponent=opponent,
+        )
+        assert json.loads(json.dumps(actual)) == receipt
+    published = json.loads((original / "receipt.json").read_text())["source"]["files"]
+    with ZipFile(original.parent / "reference/purchase-market-v1-native-sources.zip") as archive:
+        assert sorted(archive.namelist()) == sorted(published)
+        assert all(
+            hashlib.sha256(archive.read(path)).hexdigest() == digest
+            for path, digest in published.items()
+        )
 
 
 @pytest.fixture(scope="module")
@@ -75,17 +104,19 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
 
 @pytest.mark.gameplay
 @pytest.mark.parametrize(
-    ("args", "model"),
+    ("args", "model", "pricing"),
     [
-        ((), "v9-neural-economic-value+robber-forecast"),
-        (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast"),
-        (("--v9",), "v9-neural-economic-value+robber-forecast"),
-        (("--v9-dynamic-control",), "public-planner-v9"),
+        ((), "v9-neural-economic-value+robber-forecast", "v1"),
+        (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast", "v1"),
+        (("--v9",), "v9-neural-economic-value+robber-forecast", "v1"),
+        (("--v9-dynamic-control",), "public-planner-v9", "v1"),
+        (("--dynamic-v1",), "public-planner-v9", "v1"),
+        (("--negotiated-pricing",), "public-planner-v9", "v2"),
     ],
-    ids=["default", "explicit", "v9", "original"],
+    ids=["default", "explicit", "v9", "original", "direct-price", "negotiated"],
 )
 def test_dynamic_practice_trades_with_two_sellers_then_builds(
-    practice_client, tmp_path, args, model
+    practice_client, tmp_path, args, model, pricing
 ):
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
@@ -120,7 +151,7 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "fell back" not in result.stderr
-    assert f"policy=DesktopMarketPolicy model={model}+purchase-market-v1" in result.stderr
+    assert f"policy=DesktopMarketPolicy model={model}+purchase-market-{pricing}" in result.stderr
     assert result.stderr.count("OFFER_TRADE") == 2
     assert "BUILD_CITY" in result.stderr
 
@@ -223,7 +254,9 @@ def test_launcher_rejects_unrecognized_options_before_startup():
     "opponent",
     [
         None,
+        "v9-dynamic",
         "v9-dynamic-control",
+        "v9-negotiated",
         "human-trained",
         "v8",
         "v9-directed",

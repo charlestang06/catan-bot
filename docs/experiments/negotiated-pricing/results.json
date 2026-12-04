@@ -1,0 +1,4846 @@
+{
+  "analysis_sha256": {
+    "diagnostics.py": "b1185cee8d64a7c2c6eba906fd004d64fca41e16cf6975ad7e6101980b4cb052",
+    "report.py": "78da20ed25de774b4715ef69de151d65e482105d4ac452397ea2c15015306174",
+    "score.py": "4e955b3bec496e063b36ed91c8c6f70f927f8665488f5ace0161a04db70e5ad4"
+  },
+  "bootstrap_resamples": 20000,
+  "bootstrap_seed": 203847,
+  "example_first_same_seller_subset_saving": {
+    "actual": [
+      31,
+      1,
+      1,
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          3,
+          true
+        ]
+      ],
+      3,
+      [
+        "BUILD_CITY"
+      ]
+    ],
+    "board_seed": 497620006,
+    "field": "tournament",
+    "higher_price_reference": {
+      "audience": [
+        3,
+        0
+      ],
+      "give": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "partner": 3,
+      "receive": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "replies": [
+        [
+          3,
+          true
+        ]
+      ]
+    },
+    "profile": "first_accept",
+    "proposer": 1,
+    "turn": 31,
+    "version": 128
+  },
+  "example_first_same_seller_subset_saving_omitting_five": {
+    "actual": [
+      39,
+      1,
+      1,
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        [
+          0,
+          true
+        ]
+      ],
+      0,
+      [
+        "BUILD_CITY"
+      ]
+    ],
+    "board_seed": 497620007,
+    "field": "mixed",
+    "higher_price_reference": {
+      "audience": [
+        3,
+        0,
+        2
+      ],
+      "give": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "partner": 0,
+      "receive": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "replies": [
+        [
+          3,
+          false
+        ],
+        [
+          0,
+          true
+        ]
+      ]
+    },
+    "profile": "first_accept",
+    "proposer": 1,
+    "turn": 39,
+    "version": 172
+  },
+  "fields": {
+    "dynamic": {
+      "challenger_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.2265625,
+      "incumbent_censored": 0,
+      "latency": {
+        "challenger": {
+          "ordinary": {
+            "calls": 8213,
+            "mean_ms_per_call": 65.76163953220504,
+            "median_game_p95_ms": 236.929458
+          },
+          "quote": {
+            "calls": 6006,
+            "mean_ms_per_call": 21.070561703629703,
+            "median_game_p95_ms": 80.179792
+          }
+        },
+        "incumbent": {
+          "ordinary": {
+            "calls": 8307,
+            "mean_ms_per_call": 84.2829432922836,
+            "median_game_p95_ms": 256.260979
+          },
+          "quote": {
+            "calls": 6067,
+            "mean_ms_per_call": 28.327000356683698,
+            "median_game_p95_ms": 86.7881875
+          }
+        }
+      },
+      "matched_gains": 8,
+      "matched_losses": 3,
+      "metrics": {
+        "BUILD_CITY": {
+          "challenger_per_game": 1.421875,
+          "challenger_total": 182,
+          "difference_per_game": 0.015625,
+          "incumbent_per_game": 1.40625,
+          "incumbent_total": 180,
+          "paired_95": [
+            -0.078125,
+            0.109375
+          ]
+        },
+        "BUILD_ROAD": {
+          "challenger_per_game": 6.5234375,
+          "challenger_total": 835,
+          "difference_per_game": -0.125,
+          "incumbent_per_game": 6.6484375,
+          "incumbent_total": 851,
+          "paired_95": [
+            -0.34375,
+            0.1015625
+          ]
+        },
+        "BUILD_SETTLEMENT": {
+          "challenger_per_game": 4.078125,
+          "challenger_total": 522,
+          "difference_per_game": -0.015625,
+          "incumbent_per_game": 4.09375,
+          "incumbent_total": 524,
+          "paired_95": [
+            -0.125,
+            0.09375
+          ]
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "challenger_per_game": 4.6484375,
+          "challenger_total": 595,
+          "difference_per_game": 0.0078125,
+          "incumbent_per_game": 4.640625,
+          "incumbent_total": 594,
+          "paired_95": [
+            -0.203125,
+            0.2109375
+          ]
+        },
+        "accepted_followups": {
+          "challenger_per_game": 3.78125,
+          "challenger_total": 484,
+          "difference_per_game": 0.6015625,
+          "incumbent_per_game": 3.1796875,
+          "incumbent_total": 407,
+          "paired_95": [
+            0.3828125,
+            0.8125
+          ]
+        },
+        "bank_exchanges": {
+          "challenger_per_game": 3.1796875,
+          "challenger_total": 407,
+          "difference_per_game": -0.09375,
+          "incumbent_per_game": 3.2734375,
+          "incumbent_total": 419,
+          "paired_95": [
+            -0.3203125,
+            0.1171875
+          ]
+        },
+        "broadcast": {
+          "challenger_per_game": 2.1796875,
+          "challenger_total": 279,
+          "difference_per_game": -0.0390625,
+          "incumbent_per_game": 2.21875,
+          "incumbent_total": 284,
+          "paired_95": [
+            -0.25,
+            0.171875
+          ]
+        },
+        "bundle_request": {
+          "challenger_per_game": 3.59375,
+          "challenger_total": 460,
+          "difference_per_game": 0.0,
+          "incumbent_per_game": 3.59375,
+          "incumbent_total": 460,
+          "paired_95": [
+            -0.2578125,
+            0.265625
+          ]
+        },
+        "deals": {
+          "challenger_per_game": 7.1484375,
+          "challenger_total": 915,
+          "difference_per_game": -0.25,
+          "incumbent_per_game": 7.3984375,
+          "incumbent_total": 947,
+          "paired_95": [
+            -0.4921875,
+            -0.0234375
+          ]
+        },
+        "deals_unlocking_purchase": {
+          "challenger_per_game": 3.8359375,
+          "challenger_total": 491,
+          "difference_per_game": -0.0390625,
+          "incumbent_per_game": 3.875,
+          "incumbent_total": 496,
+          "paired_95": [
+            -0.2265625,
+            0.15625
+          ]
+        },
+        "first_1_for_1": {
+          "challenger_per_game": 8.65625,
+          "challenger_total": 1108,
+          "difference_per_game": 1.5390625,
+          "incumbent_per_game": 7.1171875,
+          "incumbent_total": 911,
+          "paired_95": [
+            1.25,
+            1.828125
+          ]
+        },
+        "first_1_for_1_settled": {
+          "challenger_per_game": 2.7265625,
+          "challenger_total": 349,
+          "difference_per_game": 0.1875,
+          "incumbent_per_game": 2.5390625,
+          "incumbent_total": 325,
+          "paired_95": [
+            0.0078125,
+            0.390625
+          ]
+        },
+        "first_1_for_1_unfilled": {
+          "challenger_per_game": 5.9296875,
+          "challenger_total": 759,
+          "difference_per_game": 1.3515625,
+          "incumbent_per_game": 4.578125,
+          "incumbent_total": 586,
+          "paired_95": [
+            1.0859375,
+            1.625
+          ]
+        },
+        "first_1_for_1_unlock": {
+          "challenger_per_game": 1.296875,
+          "challenger_total": 166,
+          "difference_per_game": 0.203125,
+          "incumbent_per_game": 1.09375,
+          "incumbent_total": 140,
+          "paired_95": [
+            0.078125,
+            0.3359375
+          ]
+        },
+        "first_1_for_2": {
+          "challenger_per_game": 0.6875,
+          "challenger_total": 88,
+          "difference_per_game": 0.0390625,
+          "incumbent_per_game": 0.6484375,
+          "incumbent_total": 83,
+          "paired_95": [
+            -0.0625,
+            0.1484375
+          ]
+        },
+        "first_1_for_2_settled": {
+          "challenger_per_game": 0.03125,
+          "challenger_total": 4,
+          "difference_per_game": 0.0,
+          "incumbent_per_game": 0.03125,
+          "incumbent_total": 4,
+          "paired_95": [
+            -0.0234375,
+            0.0234375
+          ]
+        },
+        "first_1_for_2_unlock": {
+          "challenger_per_game": 0.03125,
+          "challenger_total": 4,
+          "difference_per_game": 0.0,
+          "incumbent_per_game": 0.03125,
+          "incumbent_total": 4,
+          "paired_95": [
+            -0.0234375,
+            0.0234375
+          ]
+        },
+        "first_2_for_1": {
+          "challenger_per_game": 1.3203125,
+          "challenger_total": 169,
+          "difference_per_game": -1.671875,
+          "incumbent_per_game": 2.9921875,
+          "incumbent_total": 383,
+          "paired_95": [
+            -1.9140625,
+            -1.4453125
+          ]
+        },
+        "first_2_for_1_settled": {
+          "challenger_per_game": 0.4375,
+          "challenger_total": 56,
+          "difference_per_game": -1.0078125,
+          "incumbent_per_game": 1.4453125,
+          "incumbent_total": 185,
+          "paired_95": [
+            -1.1953125,
+            -0.828125
+          ]
+        },
+        "first_2_for_1_unlock": {
+          "challenger_per_game": 0.2734375,
+          "challenger_total": 35,
+          "difference_per_game": -0.703125,
+          "incumbent_per_game": 0.9765625,
+          "incumbent_total": 125,
+          "paired_95": [
+            -0.84375,
+            -0.5703125
+          ]
+        },
+        "first_2_for_2": {
+          "challenger_per_game": 0.578125,
+          "challenger_total": 74,
+          "difference_per_game": -0.0078125,
+          "incumbent_per_game": 0.5859375,
+          "incumbent_total": 75,
+          "paired_95": [
+            -0.109375,
+            0.09375
+          ]
+        },
+        "first_2_for_2_settled": {
+          "challenger_per_game": 0.171875,
+          "challenger_total": 22,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 0.203125,
+          "incumbent_total": 26,
+          "paired_95": [
+            -0.09375,
+            0.0234375
+          ]
+        },
+        "first_2_for_2_unlock": {
+          "challenger_per_game": 0.171875,
+          "challenger_total": 22,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 0.203125,
+          "incumbent_total": 26,
+          "paired_95": [
+            -0.09375,
+            0.0234375
+          ]
+        },
+        "followups": {
+          "challenger_per_game": 14.0703125,
+          "challenger_total": 1801,
+          "difference_per_game": 0.4296875,
+          "incumbent_per_game": 13.640625,
+          "incumbent_total": 1746,
+          "paired_95": [
+            -0.09375,
+            0.9765625
+          ]
+        },
+        "incoming_deals": {
+          "challenger_per_game": 6.9453125,
+          "challenger_total": 889,
+          "difference_per_game": -0.5234375,
+          "incumbent_per_game": 7.46875,
+          "incumbent_total": 956,
+          "paired_95": [
+            -0.8671875,
+            -0.203125
+          ]
+        },
+        "incoming_replies": {
+          "challenger_per_game": 35.796875,
+          "challenger_total": 4582,
+          "difference_per_game": -1.2890625,
+          "incumbent_per_game": 37.0859375,
+          "incumbent_total": 4747,
+          "paired_95": [
+            -2.4453125,
+            -0.1875
+          ]
+        },
+        "incoming_willing": {
+          "challenger_per_game": 7.8359375,
+          "challenger_total": 1003,
+          "difference_per_game": -0.6875,
+          "incumbent_per_game": 8.5234375,
+          "incumbent_total": 1091,
+          "paired_95": [
+            -1.0703125,
+            -0.3359375
+          ]
+        },
+        "invited": {
+          "challenger_per_game": 38.359375,
+          "challenger_total": 4910,
+          "difference_per_game": 0.21875,
+          "incumbent_per_game": 38.140625,
+          "incumbent_total": 4882,
+          "paired_95": [
+            -0.9375,
+            1.421875
+          ]
+        },
+        "multi_deal_turns": {
+          "challenger_per_game": 0.734375,
+          "challenger_total": 94,
+          "difference_per_game": -0.078125,
+          "incumbent_per_game": 0.8125,
+          "incumbent_total": 104,
+          "paired_95": [
+            -0.171875,
+            0.015625
+          ]
+        },
+        "multi_recipient": {
+          "challenger_per_game": 10.8671875,
+          "challenger_total": 1391,
+          "difference_per_game": -0.0703125,
+          "incumbent_per_game": 10.9375,
+          "incumbent_total": 1400,
+          "paired_95": [
+            -0.5625,
+            0.4140625
+          ]
+        },
+        "offer_bearing_turns": {
+          "challenger_per_game": 11.2421875,
+          "challenger_total": 1439,
+          "difference_per_game": -0.1015625,
+          "incumbent_per_game": 11.34375,
+          "incumbent_total": 1452,
+          "paired_95": [
+            -0.328125,
+            0.1171875
+          ]
+        },
+        "offers": {
+          "challenger_per_game": 25.3125,
+          "challenger_total": 3240,
+          "difference_per_game": 0.328125,
+          "incumbent_per_game": 24.984375,
+          "incumbent_total": 3198,
+          "paired_95": [
+            -0.3515625,
+            1.046875
+          ]
+        },
+        "outgoing_cards_acquired": {
+          "challenger_per_game": 7.5390625,
+          "challenger_total": 965,
+          "difference_per_game": -0.3046875,
+          "incumbent_per_game": 7.84375,
+          "incumbent_total": 1004,
+          "paired_95": [
+            -0.59375,
+            -0.0390625
+          ]
+        },
+        "outgoing_cards_paid": {
+          "challenger_per_game": 10.09375,
+          "challenger_total": 1292,
+          "difference_per_game": -0.7109375,
+          "incumbent_per_game": 10.8046875,
+          "incumbent_total": 1383,
+          "paired_95": [
+            -1.1640625,
+            -0.296875
+          ]
+        },
+        "points": {
+          "challenger_per_game": 7.3671875,
+          "challenger_total": 943,
+          "difference_per_game": 0.0390625,
+          "incumbent_per_game": 7.328125,
+          "incumbent_total": 938,
+          "paired_95": [
+            -0.1171875,
+            0.203125
+          ]
+        },
+        "purchases": {
+          "challenger_per_game": 16.671875,
+          "challenger_total": 2134,
+          "difference_per_game": -0.1171875,
+          "incumbent_per_game": 16.7890625,
+          "incumbent_total": 2149,
+          "paired_95": [
+            -0.4296875,
+            0.1953125
+          ]
+        },
+        "purchases_after_deal": {
+          "challenger_per_game": 3.078125,
+          "challenger_total": 394,
+          "difference_per_game": -0.0390625,
+          "incumbent_per_game": 3.1171875,
+          "incumbent_total": 399,
+          "paired_95": [
+            -0.234375,
+            0.15625
+          ]
+        },
+        "replies": {
+          "challenger_per_game": 36.7734375,
+          "challenger_total": 4707,
+          "difference_per_game": 0.4140625,
+          "incumbent_per_game": 36.359375,
+          "incumbent_total": 4654,
+          "paired_95": [
+            -0.7109375,
+            1.59375
+          ]
+        },
+        "unfilled_1_for_1_later_filled_same_ask": {
+          "challenger_per_game": 2.1875,
+          "challenger_total": 280,
+          "difference_per_game": 0.7890625,
+          "incumbent_per_game": 1.3984375,
+          "incumbent_total": 179,
+          "paired_95": [
+            0.5859375,
+            1.0
+          ]
+        },
+        "unfilled_1_for_1_raised_for_same_ask": {
+          "challenger_per_game": 2.84375,
+          "challenger_total": 364,
+          "difference_per_game": 1.1953125,
+          "incumbent_per_game": 1.6484375,
+          "incumbent_total": 211,
+          "paired_95": [
+            0.9765625,
+            1.4140625
+          ]
+        },
+        "unfilled_1_for_1_settled_raise_for_same_ask": {
+          "challenger_per_game": 1.78125,
+          "challenger_total": 228,
+          "difference_per_game": 0.8125,
+          "incumbent_per_game": 0.96875,
+          "incumbent_total": 124,
+          "paired_95": [
+            0.640625,
+            0.9921875
+          ]
+        },
+        "unfilled_1_for_1_with_a_retry": {
+          "challenger_per_game": 5.0078125,
+          "challenger_total": 641,
+          "difference_per_game": 1.296875,
+          "incumbent_per_game": 3.7109375,
+          "incumbent_total": 475,
+          "paired_95": [
+            1.03125,
+            1.5625
+          ]
+        },
+        "willing": {
+          "challenger_per_game": 8.1484375,
+          "challenger_total": 1043,
+          "difference_per_game": -0.4609375,
+          "incumbent_per_game": 8.609375,
+          "incumbent_total": 1102,
+          "paired_95": [
+            -0.796875,
+            -0.171875
+          ]
+        },
+        "win": {
+          "challenger_per_game": 0.25,
+          "challenger_total": 32,
+          "difference_per_game": 0.0390625,
+          "incumbent_per_game": 0.2109375,
+          "incumbent_total": 27,
+          "paired_95": [
+            -0.0078125,
+            0.09375
+          ]
+        }
+      },
+      "pairs": 128,
+      "ratios": {
+        "first_1_for_1_settled_per_first_1_for_1": {
+          "challenger": 0.31498194945848373,
+          "difference": -0.04176887381264688,
+          "incumbent": 0.3567508232711306,
+          "paired_95": [
+            -0.0633251091584535,
+            -0.01985681500673675
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_per_offer_bearing_turns": {
+          "challenger": 0.11744266851980542,
+          "difference": -0.14633143616339014,
+          "incumbent": 0.26377410468319556,
+          "paired_95": [
+            -0.16585815523988198,
+            -0.12738014359465172
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_settled_per_first_2_for_1": {
+          "challenger": 0.33136094674556216,
+          "difference": -0.15166777388106972,
+          "incumbent": 0.4830287206266319,
+          "paired_95": [
+            -0.21104140120967127,
+            -0.09183961420138197
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "outgoing_cards_paid_per_outgoing_cards_acquired": {
+          "challenger": 1.338860103626943,
+          "difference": -0.03862993621369459,
+          "incumbent": 1.3774900398406376,
+          "paired_95": [
+            -0.06251941820026627,
+            -0.016015516434361367
+          ],
+          "resamples_with_positive_denominators": 20000
+        }
+      },
+      "win_difference_range_if_censored": [
+        0.0390625,
+        0.0390625
+      ]
+    },
+    "mixed": {
+      "challenger_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.6476058959960938,
+      "incumbent_censored": 0,
+      "latency": {
+        "challenger": {
+          "ordinary": {
+            "calls": 8259,
+            "mean_ms_per_call": 59.18480527012955,
+            "median_game_p95_ms": 218.8846875
+          },
+          "quote": {
+            "calls": 6103,
+            "mean_ms_per_call": 21.595254614451907,
+            "median_game_p95_ms": 79.281104
+          }
+        },
+        "incumbent": {
+          "ordinary": {
+            "calls": 8202,
+            "mean_ms_per_call": 79.55560478797854,
+            "median_game_p95_ms": 244.5793125
+          },
+          "quote": {
+            "calls": 5965,
+            "mean_ms_per_call": 28.71074848583403,
+            "median_game_p95_ms": 94.38025
+          }
+        }
+      },
+      "matched_gains": 11,
+      "matched_losses": 8,
+      "metrics": {
+        "BUILD_CITY": {
+          "challenger_per_game": 1.5625,
+          "challenger_total": 200,
+          "difference_per_game": 0.0078125,
+          "incumbent_per_game": 1.5546875,
+          "incumbent_total": 199,
+          "paired_95": [
+            -0.1484375,
+            0.15625
+          ]
+        },
+        "BUILD_ROAD": {
+          "challenger_per_game": 6.15625,
+          "challenger_total": 788,
+          "difference_per_game": 0.15625,
+          "incumbent_per_game": 6.0,
+          "incumbent_total": 768,
+          "paired_95": [
+            -0.109375,
+            0.4140625
+          ]
+        },
+        "BUILD_SETTLEMENT": {
+          "challenger_per_game": 3.9296875,
+          "challenger_total": 503,
+          "difference_per_game": 0.0859375,
+          "incumbent_per_game": 3.84375,
+          "incumbent_total": 492,
+          "paired_95": [
+            -0.0078125,
+            0.1875
+          ]
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "challenger_per_game": 5.4140625,
+          "challenger_total": 693,
+          "difference_per_game": -0.0390625,
+          "incumbent_per_game": 5.453125,
+          "incumbent_total": 698,
+          "paired_95": [
+            -0.2734375,
+            0.1875
+          ]
+        },
+        "accepted_followups": {
+          "challenger_per_game": 3.4375,
+          "challenger_total": 440,
+          "difference_per_game": 0.4296875,
+          "incumbent_per_game": 3.0078125,
+          "incumbent_total": 385,
+          "paired_95": [
+            0.1640625,
+            0.6953125
+          ]
+        },
+        "bank_exchanges": {
+          "challenger_per_game": 2.828125,
+          "challenger_total": 362,
+          "difference_per_game": -0.171875,
+          "incumbent_per_game": 3.0,
+          "incumbent_total": 384,
+          "paired_95": [
+            -0.421875,
+            0.078125
+          ]
+        },
+        "broadcast": {
+          "challenger_per_game": 2.3828125,
+          "challenger_total": 305,
+          "difference_per_game": -0.3046875,
+          "incumbent_per_game": 2.6875,
+          "incumbent_total": 344,
+          "paired_95": [
+            -0.5546875,
+            -0.0625
+          ]
+        },
+        "bundle_request": {
+          "challenger_per_game": 4.421875,
+          "challenger_total": 566,
+          "difference_per_game": 0.1875,
+          "incumbent_per_game": 4.234375,
+          "incumbent_total": 542,
+          "paired_95": [
+            -0.21875,
+            0.6171875
+          ]
+        },
+        "deals": {
+          "challenger_per_game": 9.015625,
+          "challenger_total": 1154,
+          "difference_per_game": 0.0859375,
+          "incumbent_per_game": 8.9296875,
+          "incumbent_total": 1143,
+          "paired_95": [
+            -0.28125,
+            0.4140625
+          ]
+        },
+        "deals_unlocking_purchase": {
+          "challenger_per_game": 5.2890625,
+          "challenger_total": 677,
+          "difference_per_game": 0.0546875,
+          "incumbent_per_game": 5.234375,
+          "incumbent_total": 670,
+          "paired_95": [
+            -0.2109375,
+            0.3046875
+          ]
+        },
+        "first_1_for_1": {
+          "challenger_per_game": 9.515625,
+          "challenger_total": 1218,
+          "difference_per_game": 1.7265625,
+          "incumbent_per_game": 7.7890625,
+          "incumbent_total": 997,
+          "paired_95": [
+            1.390625,
+            2.0703125
+          ]
+        },
+        "first_1_for_1_settled": {
+          "challenger_per_game": 4.78125,
+          "challenger_total": 612,
+          "difference_per_game": 0.6796875,
+          "incumbent_per_game": 4.1015625,
+          "incumbent_total": 525,
+          "paired_95": [
+            0.4140625,
+            0.9609375
+          ]
+        },
+        "first_1_for_1_unfilled": {
+          "challenger_per_game": 4.734375,
+          "challenger_total": 606,
+          "difference_per_game": 1.046875,
+          "incumbent_per_game": 3.6875,
+          "incumbent_total": 472,
+          "paired_95": [
+            0.7265625,
+            1.3671875
+          ]
+        },
+        "first_1_for_1_unlock": {
+          "challenger_per_game": 2.6796875,
+          "challenger_total": 343,
+          "difference_per_game": 0.578125,
+          "incumbent_per_game": 2.1015625,
+          "incumbent_total": 269,
+          "paired_95": [
+            0.3671875,
+            0.796875
+          ]
+        },
+        "first_1_for_2": {
+          "challenger_per_game": 0.875,
+          "challenger_total": 112,
+          "difference_per_game": 0.125,
+          "incumbent_per_game": 0.75,
+          "incumbent_total": 96,
+          "paired_95": [
+            0.015625,
+            0.25
+          ]
+        },
+        "first_1_for_2_settled": {
+          "challenger_per_game": 0.140625,
+          "challenger_total": 18,
+          "difference_per_game": 0.0,
+          "incumbent_per_game": 0.140625,
+          "incumbent_total": 18,
+          "paired_95": [
+            -0.046875,
+            0.046875
+          ]
+        },
+        "first_1_for_2_unlock": {
+          "challenger_per_game": 0.140625,
+          "challenger_total": 18,
+          "difference_per_game": 0.0,
+          "incumbent_per_game": 0.140625,
+          "incumbent_total": 18,
+          "paired_95": [
+            -0.046875,
+            0.046875
+          ]
+        },
+        "first_2_for_1": {
+          "challenger_per_game": 1.2578125,
+          "challenger_total": 161,
+          "difference_per_game": -1.71875,
+          "incumbent_per_game": 2.9765625,
+          "incumbent_total": 381,
+          "paired_95": [
+            -1.984375,
+            -1.4609375
+          ]
+        },
+        "first_2_for_1_settled": {
+          "challenger_per_game": 0.359375,
+          "challenger_total": 46,
+          "difference_per_game": -1.0078125,
+          "incumbent_per_game": 1.3671875,
+          "incumbent_total": 175,
+          "paired_95": [
+            -1.1953125,
+            -0.8203125
+          ]
+        },
+        "first_2_for_1_unlock": {
+          "challenger_per_game": 0.2421875,
+          "challenger_total": 31,
+          "difference_per_game": -0.8046875,
+          "incumbent_per_game": 1.046875,
+          "incumbent_total": 134,
+          "paired_95": [
+            -0.96875,
+            -0.6484375
+          ]
+        },
+        "first_2_for_2": {
+          "challenger_per_game": 0.828125,
+          "challenger_total": 106,
+          "difference_per_game": -0.0078125,
+          "incumbent_per_game": 0.8359375,
+          "incumbent_total": 107,
+          "paired_95": [
+            -0.1171875,
+            0.109375
+          ]
+        },
+        "first_2_for_2_settled": {
+          "challenger_per_game": 0.296875,
+          "challenger_total": 38,
+          "difference_per_game": -0.015625,
+          "incumbent_per_game": 0.3125,
+          "incumbent_total": 40,
+          "paired_95": [
+            -0.0859375,
+            0.0546875
+          ]
+        },
+        "first_2_for_2_unlock": {
+          "challenger_per_game": 0.296875,
+          "challenger_total": 38,
+          "difference_per_game": -0.015625,
+          "incumbent_per_game": 0.3125,
+          "incumbent_total": 40,
+          "paired_95": [
+            -0.0859375,
+            0.0546875
+          ]
+        },
+        "followups": {
+          "challenger_per_game": 15.3125,
+          "challenger_total": 1960,
+          "difference_per_game": 0.6953125,
+          "incumbent_per_game": 14.6171875,
+          "incumbent_total": 1871,
+          "paired_95": [
+            0.015625,
+            1.383007812499983
+          ]
+        },
+        "incoming_deals": {
+          "challenger_per_game": 2.1328125,
+          "challenger_total": 273,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 2.1640625,
+          "incumbent_total": 277,
+          "paired_95": [
+            -0.234375,
+            0.16425781249998295
+          ]
+        },
+        "incoming_replies": {
+          "challenger_per_game": 8.6953125,
+          "challenger_total": 1113,
+          "difference_per_game": -0.078125,
+          "incumbent_per_game": 8.7734375,
+          "incumbent_total": 1123,
+          "paired_95": [
+            -0.46875,
+            0.34375
+          ]
+        },
+        "incoming_willing": {
+          "challenger_per_game": 2.1328125,
+          "challenger_total": 273,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 2.1640625,
+          "incumbent_total": 277,
+          "paired_95": [
+            -0.234375,
+            0.16425781249998295
+          ]
+        },
+        "invited": {
+          "challenger_per_game": 42.0234375,
+          "challenger_total": 5379,
+          "difference_per_game": 0.1796875,
+          "incumbent_per_game": 41.84375,
+          "incumbent_total": 5356,
+          "paired_95": [
+            -1.4453125,
+            1.78125
+          ]
+        },
+        "multi_deal_turns": {
+          "challenger_per_game": 1.3828125,
+          "challenger_total": 177,
+          "difference_per_game": 0.0625,
+          "incumbent_per_game": 1.3203125,
+          "incumbent_total": 169,
+          "paired_95": [
+            -0.09375,
+            0.21875
+          ]
+        },
+        "multi_recipient": {
+          "challenger_per_game": 11.8515625,
+          "challenger_total": 1517,
+          "difference_per_game": -0.3359375,
+          "incumbent_per_game": 12.1875,
+          "incumbent_total": 1560,
+          "paired_95": [
+            -1.078125,
+            0.3984375
+          ]
+        },
+        "offer_bearing_turns": {
+          "challenger_per_game": 12.4765625,
+          "challenger_total": 1597,
+          "difference_per_game": 0.125,
+          "incumbent_per_game": 12.3515625,
+          "incumbent_total": 1581,
+          "paired_95": [
+            -0.140625,
+            0.390625
+          ]
+        },
+        "offers": {
+          "challenger_per_game": 27.7890625,
+          "challenger_total": 3557,
+          "difference_per_game": 0.8203125,
+          "incumbent_per_game": 26.96875,
+          "incumbent_total": 3452,
+          "paired_95": [
+            -0.0390625,
+            1.6953125
+          ]
+        },
+        "outgoing_cards_acquired": {
+          "challenger_per_game": 9.6328125,
+          "challenger_total": 1233,
+          "difference_per_game": 0.0390625,
+          "incumbent_per_game": 9.59375,
+          "incumbent_total": 1228,
+          "paired_95": [
+            -0.3359375,
+            0.3828125
+          ]
+        },
+        "outgoing_cards_paid": {
+          "challenger_per_game": 10.9375,
+          "challenger_total": 1400,
+          "difference_per_game": -0.53125,
+          "incumbent_per_game": 11.46875,
+          "incumbent_total": 1468,
+          "paired_95": [
+            -0.9921875,
+            -0.109375
+          ]
+        },
+        "points": {
+          "challenger_per_game": 7.953125,
+          "challenger_total": 1018,
+          "difference_per_game": 0.0625,
+          "incumbent_per_game": 7.890625,
+          "incumbent_total": 1010,
+          "paired_95": [
+            -0.15625,
+            0.28125
+          ]
+        },
+        "purchases": {
+          "challenger_per_game": 17.0625,
+          "challenger_total": 2184,
+          "difference_per_game": 0.2109375,
+          "incumbent_per_game": 16.8515625,
+          "incumbent_total": 2157,
+          "paired_95": [
+            -0.140625,
+            0.5703125
+          ]
+        },
+        "purchases_after_deal": {
+          "challenger_per_game": 4.34375,
+          "challenger_total": 556,
+          "difference_per_game": 0.0546875,
+          "incumbent_per_game": 4.2890625,
+          "incumbent_total": 549,
+          "paired_95": [
+            -0.1953125,
+            0.3046875
+          ]
+        },
+        "replies": {
+          "challenger_per_game": 39.8359375,
+          "challenger_total": 5099,
+          "difference_per_game": 0.2578125,
+          "incumbent_per_game": 39.578125,
+          "incumbent_total": 5066,
+          "paired_95": [
+            -1.3125,
+            1.828125
+          ]
+        },
+        "unfilled_1_for_1_later_filled_same_ask": {
+          "challenger_per_game": 1.03125,
+          "challenger_total": 132,
+          "difference_per_game": 0.40625,
+          "incumbent_per_game": 0.625,
+          "incumbent_total": 80,
+          "paired_95": [
+            0.234375,
+            0.5859375
+          ]
+        },
+        "unfilled_1_for_1_raised_for_same_ask": {
+          "challenger_per_game": 2.375,
+          "challenger_total": 304,
+          "difference_per_game": 1.09375,
+          "incumbent_per_game": 1.28125,
+          "incumbent_total": 164,
+          "paired_95": [
+            0.8515625,
+            1.34375
+          ]
+        },
+        "unfilled_1_for_1_settled_raise_for_same_ask": {
+          "challenger_per_game": 0.7890625,
+          "challenger_total": 101,
+          "difference_per_game": 0.4296875,
+          "incumbent_per_game": 0.359375,
+          "incumbent_total": 46,
+          "paired_95": [
+            0.2734375,
+            0.59375
+          ]
+        },
+        "unfilled_1_for_1_with_a_retry": {
+          "challenger_per_game": 4.0703125,
+          "challenger_total": 521,
+          "difference_per_game": 1.0546875,
+          "incumbent_per_game": 3.015625,
+          "incumbent_total": 386,
+          "paired_95": [
+            0.765625,
+            1.3515625
+          ]
+        },
+        "willing": {
+          "challenger_per_game": 9.5625,
+          "challenger_total": 1224,
+          "difference_per_game": -0.0234375,
+          "incumbent_per_game": 9.5859375,
+          "incumbent_total": 1227,
+          "paired_95": [
+            -0.390625,
+            0.3203125
+          ]
+        },
+        "win": {
+          "challenger_per_game": 0.390625,
+          "challenger_total": 50,
+          "difference_per_game": 0.0234375,
+          "incumbent_per_game": 0.3671875,
+          "incumbent_total": 47,
+          "paired_95": [
+            -0.0390625,
+            0.0859375
+          ]
+        }
+      },
+      "pairs": 128,
+      "ratios": {
+        "first_1_for_1_settled_per_first_1_for_1": {
+          "challenger": 0.5024630541871922,
+          "difference": -0.024116685030460827,
+          "incumbent": 0.526579739217653,
+          "paired_95": [
+            -0.05212407385452676,
+            0.0047614145324404965
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_per_offer_bearing_turns": {
+          "challenger": 0.1008140262993112,
+          "difference": -0.14017269096824098,
+          "incumbent": 0.2409867172675522,
+          "paired_95": [
+            -0.16064343543061474,
+            -0.12015896631436278
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_settled_per_first_2_for_1": {
+          "challenger": 0.2857142857142857,
+          "difference": -0.17360329958755155,
+          "incumbent": 0.45931758530183725,
+          "paired_95": [
+            -0.2495938574777156,
+            -0.09907953842803292
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "outgoing_cards_paid_per_outgoing_cards_acquired": {
+          "challenger": 1.1354420113544201,
+          "difference": -0.059997728059260735,
+          "incumbent": 1.1954397394136809,
+          "paired_95": [
+            -0.08285351125295494,
+            -0.03844397783515943
+          ],
+          "resamples_with_positive_denominators": 20000
+        }
+      },
+      "win_difference_range_if_censored": [
+        0.0234375,
+        0.0234375
+      ]
+    },
+    "tournament": {
+      "challenger_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.629058837890625,
+      "incumbent_censored": 0,
+      "latency": {
+        "challenger": {
+          "ordinary": {
+            "calls": 7703,
+            "mean_ms_per_call": 59.40875854147735,
+            "median_game_p95_ms": 207.5248535
+          },
+          "quote": {
+            "calls": 5518,
+            "mean_ms_per_call": 20.471079511960856,
+            "median_game_p95_ms": 75.073271
+          }
+        },
+        "incumbent": {
+          "ordinary": {
+            "calls": 7809,
+            "mean_ms_per_call": 73.58458248341657,
+            "median_game_p95_ms": 218.326792
+          },
+          "quote": {
+            "calls": 5525,
+            "mean_ms_per_call": 24.07760207076923,
+            "median_game_p95_ms": 84.942187
+          }
+        }
+      },
+      "matched_gains": 10,
+      "matched_losses": 7,
+      "metrics": {
+        "BUILD_CITY": {
+          "challenger_per_game": 1.6328125,
+          "challenger_total": 209,
+          "difference_per_game": -0.0859375,
+          "incumbent_per_game": 1.71875,
+          "incumbent_total": 220,
+          "paired_95": [
+            -0.2109375,
+            0.0390625
+          ]
+        },
+        "BUILD_ROAD": {
+          "challenger_per_game": 6.1015625,
+          "challenger_total": 781,
+          "difference_per_game": 0.2265625,
+          "incumbent_per_game": 5.875,
+          "incumbent_total": 752,
+          "paired_95": [
+            -0.0234375,
+            0.4765625
+          ]
+        },
+        "BUILD_SETTLEMENT": {
+          "challenger_per_game": 3.875,
+          "challenger_total": 496,
+          "difference_per_game": 0.09375,
+          "incumbent_per_game": 3.78125,
+          "incumbent_total": 484,
+          "paired_95": [
+            -0.03125,
+            0.21875
+          ]
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "challenger_per_game": 5.3359375,
+          "challenger_total": 683,
+          "difference_per_game": -0.1875,
+          "incumbent_per_game": 5.5234375,
+          "incumbent_total": 707,
+          "paired_95": [
+            -0.5,
+            0.1328125
+          ]
+        },
+        "accepted_followups": {
+          "challenger_per_game": 4.046875,
+          "challenger_total": 518,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 4.078125,
+          "incumbent_total": 522,
+          "paired_95": [
+            -0.3359375,
+            0.265625
+          ]
+        },
+        "bank_exchanges": {
+          "challenger_per_game": 2.3671875,
+          "challenger_total": 303,
+          "difference_per_game": 0.125,
+          "incumbent_per_game": 2.2421875,
+          "incumbent_total": 287,
+          "paired_95": [
+            -0.1640625,
+            0.421875
+          ]
+        },
+        "broadcast": {
+          "challenger_per_game": 1.921875,
+          "challenger_total": 246,
+          "difference_per_game": -0.2421875,
+          "incumbent_per_game": 2.1640625,
+          "incumbent_total": 277,
+          "paired_95": [
+            -0.5625,
+            0.0703125
+          ]
+        },
+        "bundle_request": {
+          "challenger_per_game": 3.1171875,
+          "challenger_total": 399,
+          "difference_per_game": -0.125,
+          "incumbent_per_game": 3.2421875,
+          "incumbent_total": 415,
+          "paired_95": [
+            -0.421875,
+            0.15625
+          ]
+        },
+        "deals": {
+          "challenger_per_game": 11.5703125,
+          "challenger_total": 1481,
+          "difference_per_game": -0.4296875,
+          "incumbent_per_game": 12.0,
+          "incumbent_total": 1536,
+          "paired_95": [
+            -0.9140625,
+            0.046875
+          ]
+        },
+        "deals_unlocking_purchase": {
+          "challenger_per_game": 6.96875,
+          "challenger_total": 892,
+          "difference_per_game": -0.25,
+          "incumbent_per_game": 7.21875,
+          "incumbent_total": 924,
+          "paired_95": [
+            -0.59375,
+            0.078125
+          ]
+        },
+        "first_1_for_1": {
+          "challenger_per_game": 7.953125,
+          "challenger_total": 1018,
+          "difference_per_game": 1.0234375,
+          "incumbent_per_game": 6.9296875,
+          "incumbent_total": 887,
+          "paired_95": [
+            0.71875,
+            1.3359375
+          ]
+        },
+        "first_1_for_1_settled": {
+          "challenger_per_game": 6.3359375,
+          "challenger_total": 811,
+          "difference_per_game": 0.7421875,
+          "incumbent_per_game": 5.59375,
+          "incumbent_total": 716,
+          "paired_95": [
+            0.4609375,
+            1.0390625
+          ]
+        },
+        "first_1_for_1_unfilled": {
+          "challenger_per_game": 1.6171875,
+          "challenger_total": 207,
+          "difference_per_game": 0.28125,
+          "incumbent_per_game": 1.3359375,
+          "incumbent_total": 171,
+          "paired_95": [
+            0.1015625,
+            0.4609375
+          ]
+        },
+        "first_1_for_1_unlock": {
+          "challenger_per_game": 3.4140625,
+          "challenger_total": 437,
+          "difference_per_game": 0.65625,
+          "incumbent_per_game": 2.7578125,
+          "incumbent_total": 353,
+          "paired_95": [
+            0.4453125,
+            0.875
+          ]
+        },
+        "first_1_for_2": {
+          "challenger_per_game": 0.859375,
+          "challenger_total": 110,
+          "difference_per_game": 0.0078125,
+          "incumbent_per_game": 0.8515625,
+          "incumbent_total": 109,
+          "paired_95": [
+            -0.1171875,
+            0.1328125
+          ]
+        },
+        "first_1_for_2_settled": {
+          "challenger_per_game": 0.3046875,
+          "challenger_total": 39,
+          "difference_per_game": -0.0234375,
+          "incumbent_per_game": 0.328125,
+          "incumbent_total": 42,
+          "paired_95": [
+            -0.1171875,
+            0.0625
+          ]
+        },
+        "first_1_for_2_unlock": {
+          "challenger_per_game": 0.3046875,
+          "challenger_total": 39,
+          "difference_per_game": -0.0234375,
+          "incumbent_per_game": 0.328125,
+          "incumbent_total": 42,
+          "paired_95": [
+            -0.1171875,
+            0.0625
+          ]
+        },
+        "first_2_for_1": {
+          "challenger_per_game": 1.0546875,
+          "challenger_total": 135,
+          "difference_per_game": -1.3203125,
+          "incumbent_per_game": 2.375,
+          "incumbent_total": 304,
+          "paired_95": [
+            -1.5703125,
+            -1.0859375
+          ]
+        },
+        "first_2_for_1_settled": {
+          "challenger_per_game": 0.4609375,
+          "challenger_total": 59,
+          "difference_per_game": -1.1328125,
+          "incumbent_per_game": 1.59375,
+          "incumbent_total": 204,
+          "paired_95": [
+            -1.3359375,
+            -0.9375
+          ]
+        },
+        "first_2_for_1_unlock": {
+          "challenger_per_game": 0.390625,
+          "challenger_total": 50,
+          "difference_per_game": -0.8515625,
+          "incumbent_per_game": 1.2421875,
+          "incumbent_total": 159,
+          "paired_95": [
+            -1.015625,
+            -0.6875
+          ]
+        },
+        "first_2_for_2": {
+          "challenger_per_game": 0.6484375,
+          "challenger_total": 83,
+          "difference_per_game": 0.015625,
+          "incumbent_per_game": 0.6328125,
+          "incumbent_total": 81,
+          "paired_95": [
+            -0.1015625,
+            0.1328125
+          ]
+        },
+        "first_2_for_2_settled": {
+          "challenger_per_game": 0.421875,
+          "challenger_total": 54,
+          "difference_per_game": 0.015625,
+          "incumbent_per_game": 0.40625,
+          "incumbent_total": 52,
+          "paired_95": [
+            -0.078125,
+            0.109375
+          ]
+        },
+        "first_2_for_2_unlock": {
+          "challenger_per_game": 0.421875,
+          "challenger_total": 54,
+          "difference_per_game": 0.015625,
+          "incumbent_per_game": 0.40625,
+          "incumbent_total": 52,
+          "paired_95": [
+            -0.078125,
+            0.109375
+          ]
+        },
+        "followups": {
+          "challenger_per_game": 9.296875,
+          "challenger_total": 1190,
+          "difference_per_game": 0.2734375,
+          "incumbent_per_game": 9.0234375,
+          "incumbent_total": 1155,
+          "paired_95": [
+            -0.3359375,
+            0.8671875
+          ]
+        },
+        "incoming_deals": {
+          "challenger_per_game": 1.4765625,
+          "challenger_total": 189,
+          "difference_per_game": -0.1171875,
+          "incumbent_per_game": 1.59375,
+          "incumbent_total": 204,
+          "paired_95": [
+            -0.28125,
+            0.0390625
+          ]
+        },
+        "incoming_replies": {
+          "challenger_per_game": 7.421875,
+          "challenger_total": 950,
+          "difference_per_game": -0.0390625,
+          "incumbent_per_game": 7.4609375,
+          "incumbent_total": 955,
+          "paired_95": [
+            -0.4765625,
+            0.390625
+          ]
+        },
+        "incoming_willing": {
+          "challenger_per_game": 1.4765625,
+          "challenger_total": 189,
+          "difference_per_game": -0.1171875,
+          "incumbent_per_game": 1.59375,
+          "incumbent_total": 204,
+          "paired_95": [
+            -0.28125,
+            0.0390625
+          ]
+        },
+        "invited": {
+          "challenger_per_game": 29.9453125,
+          "challenger_total": 3833,
+          "difference_per_game": -0.921875,
+          "incumbent_per_game": 30.8671875,
+          "incumbent_total": 3951,
+          "paired_95": [
+            -2.328125,
+            0.484375
+          ]
+        },
+        "multi_deal_turns": {
+          "challenger_per_game": 2.5703125,
+          "challenger_total": 329,
+          "difference_per_game": -0.1015625,
+          "incumbent_per_game": 2.671875,
+          "incumbent_total": 342,
+          "paired_95": [
+            -0.3203125,
+            0.109375
+          ]
+        },
+        "multi_recipient": {
+          "challenger_per_game": 8.2109375,
+          "challenger_total": 1051,
+          "difference_per_game": -0.6796875,
+          "incumbent_per_game": 8.890625,
+          "incumbent_total": 1138,
+          "paired_95": [
+            -1.28125,
+            -0.078125
+          ]
+        },
+        "offer_bearing_turns": {
+          "challenger_per_game": 10.515625,
+          "challenger_total": 1346,
+          "difference_per_game": -0.2734375,
+          "incumbent_per_game": 10.7890625,
+          "incumbent_total": 1381,
+          "paired_95": [
+            -0.5703125,
+            0.015625
+          ]
+        },
+        "offers": {
+          "challenger_per_game": 19.8125,
+          "challenger_total": 2536,
+          "difference_per_game": 0.0,
+          "incumbent_per_game": 19.8125,
+          "incumbent_total": 2536,
+          "paired_95": [
+            -0.8046875,
+            0.7890625
+          ]
+        },
+        "outgoing_cards_acquired": {
+          "challenger_per_game": 12.6015625,
+          "challenger_total": 1613,
+          "difference_per_game": -0.5078125,
+          "incumbent_per_game": 13.109375,
+          "incumbent_total": 1678,
+          "paired_95": [
+            -1.078125,
+            0.0390625
+          ]
+        },
+        "outgoing_cards_paid": {
+          "challenger_per_game": 13.359375,
+          "challenger_total": 1710,
+          "difference_per_game": -1.578125,
+          "incumbent_per_game": 14.9375,
+          "incumbent_total": 1912,
+          "paired_95": [
+            -2.2421875,
+            -0.953125
+          ]
+        },
+        "points": {
+          "challenger_per_game": 8.6796875,
+          "challenger_total": 1111,
+          "difference_per_game": 0.0859375,
+          "incumbent_per_game": 8.59375,
+          "incumbent_total": 1100,
+          "paired_95": [
+            -0.1171875,
+            0.2890625
+          ]
+        },
+        "purchases": {
+          "challenger_per_game": 16.9453125,
+          "challenger_total": 2169,
+          "difference_per_game": 0.046875,
+          "incumbent_per_game": 16.8984375,
+          "incumbent_total": 2163,
+          "paired_95": [
+            -0.3125,
+            0.3984375
+          ]
+        },
+        "purchases_after_deal": {
+          "challenger_per_game": 5.546875,
+          "challenger_total": 710,
+          "difference_per_game": -0.1328125,
+          "incumbent_per_game": 5.6796875,
+          "incumbent_total": 727,
+          "paired_95": [
+            -0.40625,
+            0.1328125
+          ]
+        },
+        "replies": {
+          "challenger_per_game": 27.0390625,
+          "challenger_total": 3461,
+          "difference_per_game": -0.6015625,
+          "incumbent_per_game": 27.640625,
+          "incumbent_total": 3538,
+          "paired_95": [
+            -1.9453125,
+            0.71875
+          ]
+        },
+        "unfilled_1_for_1_later_filled_same_ask": {
+          "challenger_per_game": 0.359375,
+          "challenger_total": 46,
+          "difference_per_game": 0.171875,
+          "incumbent_per_game": 0.1875,
+          "incumbent_total": 24,
+          "paired_95": [
+            0.0703125,
+            0.2734375
+          ]
+        },
+        "unfilled_1_for_1_raised_for_same_ask": {
+          "challenger_per_game": 0.7265625,
+          "challenger_total": 93,
+          "difference_per_game": 0.3828125,
+          "incumbent_per_game": 0.34375,
+          "incumbent_total": 44,
+          "paired_95": [
+            0.2578125,
+            0.515625
+          ]
+        },
+        "unfilled_1_for_1_settled_raise_for_same_ask": {
+          "challenger_per_game": 0.171875,
+          "challenger_total": 22,
+          "difference_per_game": 0.1171875,
+          "incumbent_per_game": 0.0546875,
+          "incumbent_total": 7,
+          "paired_95": [
+            0.046875,
+            0.1875
+          ]
+        },
+        "unfilled_1_for_1_with_a_retry": {
+          "challenger_per_game": 1.3046875,
+          "challenger_total": 167,
+          "difference_per_game": 0.359375,
+          "incumbent_per_game": 0.9453125,
+          "incumbent_total": 121,
+          "paired_95": [
+            0.1953125,
+            0.5234375
+          ]
+        },
+        "willing": {
+          "challenger_per_game": 13.6953125,
+          "challenger_total": 1753,
+          "difference_per_game": -0.6640625,
+          "incumbent_per_game": 14.359375,
+          "incumbent_total": 1838,
+          "paired_95": [
+            -1.3046875,
+            -0.0234375
+          ]
+        },
+        "win": {
+          "challenger_per_game": 0.5546875,
+          "challenger_total": 71,
+          "difference_per_game": 0.0234375,
+          "incumbent_per_game": 0.53125,
+          "incumbent_total": 68,
+          "paired_95": [
+            -0.0390625,
+            0.0859375
+          ]
+        }
+      },
+      "pairs": 128,
+      "ratios": {
+        "first_1_for_1_settled_per_first_1_for_1": {
+          "challenger": 0.7966601178781926,
+          "difference": -0.010555214703543592,
+          "incumbent": 0.8072153325817362,
+          "paired_95": [
+            -0.03316848832117487,
+            0.012712222906047932
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_per_offer_bearing_turns": {
+          "challenger": 0.10029717682020803,
+          "difference": -0.11983316351288392,
+          "incumbent": 0.22013034033309195,
+          "paired_95": [
+            -0.14005386180024426,
+            -0.09985356654683995
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_settled_per_first_2_for_1": {
+          "challenger": 0.43703703703703706,
+          "difference": -0.2340155945419103,
+          "incumbent": 0.6710526315789473,
+          "paired_95": [
+            -0.31718957910751183,
+            -0.15025445420741634
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "outgoing_cards_paid_per_outgoing_cards_acquired": {
+          "challenger": 1.060136391816491,
+          "difference": -0.07931533643142319,
+          "incumbent": 1.1394517282479142,
+          "paired_95": [
+            -0.10088749265257613,
+            -0.05803296524088828
+          ],
+          "resamples_with_positive_denominators": 20000
+        }
+      },
+      "win_difference_range_if_censored": [
+        0.0234375,
+        0.0234375
+      ]
+    },
+    "v9": {
+      "challenger_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 1.0,
+      "incumbent_censored": 0,
+      "latency": {
+        "challenger": {
+          "ordinary": {
+            "calls": 8317,
+            "mean_ms_per_call": 61.16029217879043,
+            "median_game_p95_ms": 209.3764585
+          },
+          "quote": {
+            "calls": 6128,
+            "mean_ms_per_call": 21.625109420691906,
+            "median_game_p95_ms": 82.629271
+          }
+        },
+        "incumbent": {
+          "ordinary": {
+            "calls": 8243,
+            "mean_ms_per_call": 80.15138747579765,
+            "median_game_p95_ms": 269.501833
+          },
+          "quote": {
+            "calls": 6054,
+            "mean_ms_per_call": 26.7868571374298,
+            "median_game_p95_ms": 83.324729
+          }
+        }
+      },
+      "matched_gains": 6,
+      "matched_losses": 5,
+      "metrics": {
+        "BUILD_CITY": {
+          "challenger_per_game": 1.65625,
+          "challenger_total": 212,
+          "difference_per_game": -0.0234375,
+          "incumbent_per_game": 1.6796875,
+          "incumbent_total": 215,
+          "paired_95": [
+            -0.109375,
+            0.0625
+          ]
+        },
+        "BUILD_ROAD": {
+          "challenger_per_game": 6.265625,
+          "challenger_total": 802,
+          "difference_per_game": 0.1171875,
+          "incumbent_per_game": 6.1484375,
+          "incumbent_total": 787,
+          "paired_95": [
+            -0.1015625,
+            0.34375
+          ]
+        },
+        "BUILD_SETTLEMENT": {
+          "challenger_per_game": 4.03125,
+          "challenger_total": 516,
+          "difference_per_game": 0.1015625,
+          "incumbent_per_game": 3.9296875,
+          "incumbent_total": 503,
+          "paired_95": [
+            -0.0078125,
+            0.2109375
+          ]
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "challenger_per_game": 4.8984375,
+          "challenger_total": 627,
+          "difference_per_game": 0.0859375,
+          "incumbent_per_game": 4.8125,
+          "incumbent_total": 616,
+          "paired_95": [
+            -0.1953125,
+            0.359375
+          ]
+        },
+        "accepted_followups": {
+          "challenger_per_game": 3.9921875,
+          "challenger_total": 511,
+          "difference_per_game": 0.75,
+          "incumbent_per_game": 3.2421875,
+          "incumbent_total": 415,
+          "paired_95": [
+            0.4921875,
+            1.0078125
+          ]
+        },
+        "bank_exchanges": {
+          "challenger_per_game": 3.4140625,
+          "challenger_total": 437,
+          "difference_per_game": -0.0703125,
+          "incumbent_per_game": 3.484375,
+          "incumbent_total": 446,
+          "paired_95": [
+            -0.3515625,
+            0.2109375
+          ]
+        },
+        "broadcast": {
+          "challenger_per_game": 2.75,
+          "challenger_total": 352,
+          "difference_per_game": -0.125,
+          "incumbent_per_game": 2.875,
+          "incumbent_total": 368,
+          "paired_95": [
+            -0.3671875,
+            0.109375
+          ]
+        },
+        "bundle_request": {
+          "challenger_per_game": 4.625,
+          "challenger_total": 592,
+          "difference_per_game": -0.25,
+          "incumbent_per_game": 4.875,
+          "incumbent_total": 624,
+          "paired_95": [
+            -0.671875,
+            0.1640625
+          ]
+        },
+        "deals": {
+          "challenger_per_game": 7.828125,
+          "challenger_total": 1002,
+          "difference_per_game": 0.078125,
+          "incumbent_per_game": 7.75,
+          "incumbent_total": 992,
+          "paired_95": [
+            -0.2421875,
+            0.3984375
+          ]
+        },
+        "deals_unlocking_purchase": {
+          "challenger_per_game": 4.5859375,
+          "challenger_total": 587,
+          "difference_per_game": 0.1640625,
+          "incumbent_per_game": 4.421875,
+          "incumbent_total": 566,
+          "paired_95": [
+            -0.0390625,
+            0.3671875
+          ]
+        },
+        "first_1_for_1": {
+          "challenger_per_game": 8.921875,
+          "challenger_total": 1142,
+          "difference_per_game": 1.84375,
+          "incumbent_per_game": 7.078125,
+          "incumbent_total": 906,
+          "paired_95": [
+            1.5234375,
+            2.171875
+          ]
+        },
+        "first_1_for_1_settled": {
+          "challenger_per_game": 3.09375,
+          "challenger_total": 396,
+          "difference_per_game": 0.578125,
+          "incumbent_per_game": 2.515625,
+          "incumbent_total": 322,
+          "paired_95": [
+            0.390625,
+            0.78125
+          ]
+        },
+        "first_1_for_1_unfilled": {
+          "challenger_per_game": 5.828125,
+          "challenger_total": 746,
+          "difference_per_game": 1.265625,
+          "incumbent_per_game": 4.5625,
+          "incumbent_total": 584,
+          "paired_95": [
+            0.9453125,
+            1.578125
+          ]
+        },
+        "first_1_for_1_unlock": {
+          "challenger_per_game": 1.5078125,
+          "challenger_total": 193,
+          "difference_per_game": 0.4453125,
+          "incumbent_per_game": 1.0625,
+          "incumbent_total": 136,
+          "paired_95": [
+            0.2890625,
+            0.609375
+          ]
+        },
+        "first_1_for_2": {
+          "challenger_per_game": 0.984375,
+          "challenger_total": 126,
+          "difference_per_game": -0.015625,
+          "incumbent_per_game": 1.0,
+          "incumbent_total": 128,
+          "paired_95": [
+            -0.125,
+            0.09375
+          ]
+        },
+        "first_1_for_2_settled": {
+          "challenger_per_game": 0.109375,
+          "challenger_total": 14,
+          "difference_per_game": -0.0078125,
+          "incumbent_per_game": 0.1171875,
+          "incumbent_total": 15,
+          "paired_95": [
+            -0.0390625,
+            0.0234375
+          ]
+        },
+        "first_1_for_2_unlock": {
+          "challenger_per_game": 0.109375,
+          "challenger_total": 14,
+          "difference_per_game": -0.0078125,
+          "incumbent_per_game": 0.1171875,
+          "incumbent_total": 15,
+          "paired_95": [
+            -0.0390625,
+            0.0234375
+          ]
+        },
+        "first_2_for_1": {
+          "challenger_per_game": 1.265625,
+          "challenger_total": 162,
+          "difference_per_game": -1.859375,
+          "incumbent_per_game": 3.125,
+          "incumbent_total": 400,
+          "paired_95": [
+            -2.1484375,
+            -1.5703125
+          ]
+        },
+        "first_2_for_1_settled": {
+          "challenger_per_game": 0.359375,
+          "challenger_total": 46,
+          "difference_per_game": -1.2890625,
+          "incumbent_per_game": 1.6484375,
+          "incumbent_total": 211,
+          "paired_95": [
+            -1.5,
+            -1.09375
+          ]
+        },
+        "first_2_for_1_unlock": {
+          "challenger_per_game": 0.2734375,
+          "challenger_total": 35,
+          "difference_per_game": -0.953125,
+          "incumbent_per_game": 1.2265625,
+          "incumbent_total": 157,
+          "paired_95": [
+            -1.1328125,
+            -0.7734375
+          ]
+        },
+        "first_2_for_2": {
+          "challenger_per_game": 0.8984375,
+          "challenger_total": 115,
+          "difference_per_game": -0.015625,
+          "incumbent_per_game": 0.9140625,
+          "incumbent_total": 117,
+          "paired_95": [
+            -0.1484375,
+            0.1171875
+          ]
+        },
+        "first_2_for_2_settled": {
+          "challenger_per_game": 0.2734375,
+          "challenger_total": 35,
+          "difference_per_game": 0.046875,
+          "incumbent_per_game": 0.2265625,
+          "incumbent_total": 29,
+          "paired_95": [
+            0.0078125,
+            0.0859375
+          ]
+        },
+        "first_2_for_2_unlock": {
+          "challenger_per_game": 0.2734375,
+          "challenger_total": 35,
+          "difference_per_game": 0.046875,
+          "incumbent_per_game": 0.2265625,
+          "incumbent_total": 29,
+          "paired_95": [
+            0.0078125,
+            0.0859375
+          ]
+        },
+        "followups": {
+          "challenger_per_game": 15.2421875,
+          "challenger_total": 1951,
+          "difference_per_game": 0.8359375,
+          "incumbent_per_game": 14.40625,
+          "incumbent_total": 1844,
+          "paired_95": [
+            0.3203125,
+            1.3671875
+          ]
+        },
+        "incoming_deals": {
+          "challenger_per_game": 4.1875,
+          "challenger_total": 536,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 4.21875,
+          "incumbent_total": 540,
+          "paired_95": [
+            -0.234375,
+            0.171875
+          ]
+        },
+        "incoming_replies": {
+          "challenger_per_game": 11.03125,
+          "challenger_total": 1412,
+          "difference_per_game": 0.1953125,
+          "incumbent_per_game": 10.8359375,
+          "incumbent_total": 1387,
+          "paired_95": [
+            -0.2265625,
+            0.625
+          ]
+        },
+        "incoming_willing": {
+          "challenger_per_game": 4.1875,
+          "challenger_total": 536,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 4.21875,
+          "incumbent_total": 540,
+          "paired_95": [
+            -0.234375,
+            0.171875
+          ]
+        },
+        "invited": {
+          "challenger_per_game": 42.4140625,
+          "challenger_total": 5429,
+          "difference_per_game": 0.578125,
+          "incumbent_per_game": 41.8359375,
+          "incumbent_total": 5355,
+          "paired_95": [
+            -0.65625,
+            1.8359375
+          ]
+        },
+        "multi_deal_turns": {
+          "challenger_per_game": 1.03125,
+          "challenger_total": 132,
+          "difference_per_game": 0.0234375,
+          "incumbent_per_game": 1.0078125,
+          "incumbent_total": 129,
+          "paired_95": [
+            -0.1015625,
+            0.1484375
+          ]
+        },
+        "multi_recipient": {
+          "challenger_per_game": 12.3515625,
+          "challenger_total": 1581,
+          "difference_per_game": -0.0859375,
+          "incumbent_per_game": 12.4375,
+          "incumbent_total": 1592,
+          "paired_95": [
+            -0.546875,
+            0.3828125
+          ]
+        },
+        "offer_bearing_turns": {
+          "challenger_per_game": 12.0703125,
+          "challenger_total": 1545,
+          "difference_per_game": -0.046875,
+          "incumbent_per_game": 12.1171875,
+          "incumbent_total": 1551,
+          "paired_95": [
+            -0.3671875,
+            0.265625
+          ]
+        },
+        "offers": {
+          "challenger_per_game": 27.3125,
+          "challenger_total": 3496,
+          "difference_per_game": 0.7890625,
+          "incumbent_per_game": 26.5234375,
+          "incumbent_total": 3395,
+          "paired_95": [
+            0.0390625,
+            1.5546875
+          ]
+        },
+        "outgoing_cards_acquired": {
+          "challenger_per_game": 8.3671875,
+          "challenger_total": 1071,
+          "difference_per_game": 0.0625,
+          "incumbent_per_game": 8.3046875,
+          "incumbent_total": 1063,
+          "paired_95": [
+            -0.28125,
+            0.4140625
+          ]
+        },
+        "outgoing_cards_paid": {
+          "challenger_per_game": 11.015625,
+          "challenger_total": 1410,
+          "difference_per_game": -0.4453125,
+          "incumbent_per_game": 11.4609375,
+          "incumbent_total": 1467,
+          "paired_95": [
+            -0.9453125,
+            0.03125
+          ]
+        },
+        "points": {
+          "challenger_per_game": 7.84375,
+          "challenger_total": 1004,
+          "difference_per_game": -0.03125,
+          "incumbent_per_game": 7.875,
+          "incumbent_total": 1008,
+          "paired_95": [
+            -0.25,
+            0.1796875
+          ]
+        },
+        "purchases": {
+          "challenger_per_game": 16.8515625,
+          "challenger_total": 2157,
+          "difference_per_game": 0.28125,
+          "incumbent_per_game": 16.5703125,
+          "incumbent_total": 2121,
+          "paired_95": [
+            -0.109375,
+            0.671875
+          ]
+        },
+        "purchases_after_deal": {
+          "challenger_per_game": 3.8359375,
+          "challenger_total": 491,
+          "difference_per_game": 0.140625,
+          "incumbent_per_game": 3.6953125,
+          "incumbent_total": 473,
+          "paired_95": [
+            -0.0546875,
+            0.34375
+          ]
+        },
+        "replies": {
+          "challenger_per_game": 40.1640625,
+          "challenger_total": 5141,
+          "difference_per_game": 0.640625,
+          "incumbent_per_game": 39.5234375,
+          "incumbent_total": 5059,
+          "paired_95": [
+            -0.5234375,
+            1.8203125
+          ]
+        },
+        "unfilled_1_for_1_later_filled_same_ask": {
+          "challenger_per_game": 2.1953125,
+          "challenger_total": 281,
+          "difference_per_game": 0.8828125,
+          "incumbent_per_game": 1.3125,
+          "incumbent_total": 168,
+          "paired_95": [
+            0.6875,
+            1.078125
+          ]
+        },
+        "unfilled_1_for_1_raised_for_same_ask": {
+          "challenger_per_game": 3.0,
+          "challenger_total": 384,
+          "difference_per_game": 1.3671875,
+          "incumbent_per_game": 1.6328125,
+          "incumbent_total": 209,
+          "paired_95": [
+            1.140625,
+            1.59375
+          ]
+        },
+        "unfilled_1_for_1_settled_raise_for_same_ask": {
+          "challenger_per_game": 1.8828125,
+          "challenger_total": 241,
+          "difference_per_game": 0.859375,
+          "incumbent_per_game": 1.0234375,
+          "incumbent_total": 131,
+          "paired_95": [
+            0.6796875,
+            1.0390625
+          ]
+        },
+        "unfilled_1_for_1_with_a_retry": {
+          "challenger_per_game": 4.96875,
+          "challenger_total": 636,
+          "difference_per_game": 1.328125,
+          "incumbent_per_game": 3.640625,
+          "incumbent_total": 466,
+          "paired_95": [
+            1.03125,
+            1.6328125
+          ]
+        },
+        "willing": {
+          "challenger_per_game": 8.8671875,
+          "challenger_total": 1135,
+          "difference_per_game": 0.0390625,
+          "incumbent_per_game": 8.828125,
+          "incumbent_total": 1130,
+          "paired_95": [
+            -0.3673828124999998,
+            0.453125
+          ]
+        },
+        "win": {
+          "challenger_per_game": 0.3515625,
+          "challenger_total": 45,
+          "difference_per_game": 0.0078125,
+          "incumbent_per_game": 0.34375,
+          "incumbent_total": 44,
+          "paired_95": [
+            -0.0390625,
+            0.0546875
+          ]
+        }
+      },
+      "pairs": 128,
+      "ratios": {
+        "first_1_for_1_settled_per_first_1_for_1": {
+          "challenger": 0.3467600700525394,
+          "difference": -0.008648318468431893,
+          "incumbent": 0.3554083885209713,
+          "paired_95": [
+            -0.0329791957603716,
+            0.01575015882883463
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_per_offer_bearing_turns": {
+          "challenger": 0.10485436893203884,
+          "difference": -0.15304376130651695,
+          "incumbent": 0.2578981302385558,
+          "paired_95": [
+            -0.1753187665124378,
+            -0.13127475309180064
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_settled_per_first_2_for_1": {
+          "challenger": 0.2839506172839506,
+          "difference": -0.24354938271604937,
+          "incumbent": 0.5275,
+          "paired_95": [
+            -0.30284149804475613,
+            -0.18289747086933292
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "outgoing_cards_paid_per_outgoing_cards_acquired": {
+          "challenger": 1.3165266106442577,
+          "difference": -0.06352983338208285,
+          "incumbent": 1.3800564440263405,
+          "paired_95": [
+            -0.09177504578038845,
+            -0.036299310168989955
+          ],
+          "resamples_with_positive_denominators": 20000
+        }
+      },
+      "win_difference_range_if_censored": [
+        0.0078125,
+        0.0078125
+      ]
+    }
+  },
+  "format": "negotiated-price-v2-v1-1",
+  "matched_boards": 512,
+  "matched_price_probes": {
+    "both_filled_one_card_saving": 307,
+    "both_filled_same_seller": 232,
+    "both_filled_same_seller_and_subset_payment": 232,
+    "cheaper_filled_reference_would_not": 5,
+    "cheaper_quote_settled": 312,
+    "cheaper_refused_reference_would_settle": 254,
+    "cheaper_refused_same_position_higher_retry": 514,
+    "cheaper_refused_same_position_higher_retry_settled": 278,
+    "first_one_for_one_audited": 4486,
+    "reference_quote_would_settle": 561,
+    "reference_two_for_same_card": 826,
+    "reference_would_fill_after_cheap_refusal_and_retry_recovered": 254
+  },
+  "matched_price_probes_omitting_five": {
+    "both_filled_one_card_saving": 303,
+    "both_filled_same_seller": 230,
+    "both_filled_same_seller_and_subset_payment": 230,
+    "cheaper_filled_reference_would_not": 5,
+    "cheaper_quote_settled": 308,
+    "cheaper_refused_reference_would_settle": 253,
+    "cheaper_refused_same_position_higher_retry": 510,
+    "cheaper_refused_same_position_higher_retry_settled": 277,
+    "first_one_for_one_audited": 4448,
+    "reference_quote_would_settle": 556,
+    "reference_two_for_same_card": 818,
+    "reference_would_fill_after_cheap_refusal_and_retry_recovered": 253
+  },
+  "matching_rolls": 31529,
+  "omitted_development_seeds": [
+    497620000,
+    497620001,
+    497620006,
+    497620016,
+    497620018
+  ],
+  "omitting_five": {
+    "challenger_censored": 0,
+    "exact_two_sided_p_on_resolved_pairs": 0.18485048241641847,
+    "incumbent_censored": 0,
+    "latency": {
+      "challenger": {
+        "ordinary": {
+          "calls": 32184,
+          "mean_ms_per_call": 61.22826217378201,
+          "median_game_p95_ms": 215.994583
+        },
+        "quote": {
+          "calls": 23538,
+          "mean_ms_per_call": 21.050455847523153,
+          "median_game_p95_ms": 78.406
+        }
+      },
+      "incumbent": {
+        "ordinary": {
+          "calls": 32235,
+          "mean_ms_per_call": 79.38612987128897,
+          "median_game_p95_ms": 245.839792
+        },
+        "quote": {
+          "calls": 23391,
+          "mean_ms_per_call": 26.74729208930785,
+          "median_game_p95_ms": 87.4825
+        }
+      }
+    },
+    "matched_gains": 34,
+    "matched_losses": 23,
+    "metrics": {
+      "BUILD_CITY": {
+        "challenger_per_game": 1.564102564102564,
+        "challenger_total": 793,
+        "difference_per_game": -0.021696252465483234,
+        "incumbent_per_game": 1.5857988165680474,
+        "incumbent_total": 804,
+        "paired_95": [
+          -0.08086785009861933,
+          0.03747534516765286
+        ]
+      },
+      "BUILD_ROAD": {
+        "challenger_per_game": 6.266272189349112,
+        "challenger_total": 3177,
+        "difference_per_game": 0.10059171597633136,
+        "incumbent_per_game": 6.165680473372781,
+        "incumbent_total": 3126,
+        "paired_95": [
+          -0.01775147928994083,
+          0.22287968441814596
+        ]
+      },
+      "BUILD_SETTLEMENT": {
+        "challenger_per_game": 3.978303747534517,
+        "challenger_total": 2017,
+        "difference_per_game": 0.0670611439842209,
+        "incumbent_per_game": 3.911242603550296,
+        "incumbent_total": 1983,
+        "paired_95": [
+          0.011834319526627219,
+          0.1222879684418146
+        ]
+      },
+      "BUY_DEVELOPMENT_CARD": {
+        "challenger_per_game": 5.074950690335306,
+        "challenger_total": 2573,
+        "difference_per_game": -0.03353057199211045,
+        "incumbent_per_game": 5.108481262327416,
+        "incumbent_total": 2590,
+        "paired_95": [
+          -0.16568047337278108,
+          0.09861932938856016
+        ]
+      },
+      "accepted_followups": {
+        "challenger_per_game": 3.8205128205128207,
+        "challenger_total": 1937,
+        "difference_per_game": 0.4378698224852071,
+        "incumbent_per_game": 3.3826429980276136,
+        "incumbent_total": 1715,
+        "paired_95": [
+          0.3037475345167653,
+          0.5700690335305677
+        ]
+      },
+      "bank_exchanges": {
+        "challenger_per_game": 2.948717948717949,
+        "challenger_total": 1495,
+        "difference_per_game": -0.05128205128205128,
+        "incumbent_per_game": 3.0,
+        "incumbent_total": 1521,
+        "paired_95": [
+          -0.1834319526627219,
+          0.08086785009861933
+        ]
+      },
+      "broadcast": {
+        "challenger_per_game": 2.3037475345167655,
+        "challenger_total": 1168,
+        "difference_per_game": -0.1913214990138067,
+        "incumbent_per_game": 2.495069033530572,
+        "incumbent_total": 1265,
+        "paired_95": [
+          -0.31952662721893493,
+          -0.0670611439842209
+        ]
+      },
+      "bundle_request": {
+        "challenger_per_game": 3.9388560157790926,
+        "challenger_total": 1997,
+        "difference_per_game": -0.0611439842209073,
+        "incumbent_per_game": 4.0,
+        "incumbent_total": 2028,
+        "paired_95": [
+          -0.23668639053254437,
+          0.11045364891518737
+        ]
+      },
+      "deals": {
+        "challenger_per_game": 8.88560157790927,
+        "challenger_total": 4505,
+        "difference_per_game": -0.1282051282051282,
+        "incumbent_per_game": 9.013806706114398,
+        "incumbent_total": 4570,
+        "paired_95": [
+          -0.3076923076923077,
+          0.04930966469428008
+        ]
+      },
+      "deals_unlocking_purchase": {
+        "challenger_per_game": 5.16370808678501,
+        "challenger_total": 2618,
+        "difference_per_game": -0.01775147928994083,
+        "incumbent_per_game": 5.181459566074951,
+        "incumbent_total": 2627,
+        "paired_95": [
+          -0.14398422090729784,
+          0.11045364891518737
+        ]
+      },
+      "first_1_for_1": {
+        "challenger_per_game": 8.773175542406312,
+        "challenger_total": 4448,
+        "difference_per_game": 1.5463510848126232,
+        "incumbent_per_game": 7.226824457593688,
+        "incumbent_total": 3664,
+        "paired_95": [
+          1.388560157790927,
+          1.7061637080867809
+        ]
+      },
+      "first_1_for_1_settled": {
+        "challenger_per_game": 4.22879684418146,
+        "challenger_total": 2144,
+        "difference_per_game": 0.5522682445759369,
+        "incumbent_per_game": 3.676528599605523,
+        "incumbent_total": 1864,
+        "paired_95": [
+          0.4319526627218935,
+          0.6765285996055227
+        ]
+      },
+      "first_1_for_1_unfilled": {
+        "challenger_per_game": 4.544378698224852,
+        "challenger_total": 2304,
+        "difference_per_game": 0.9940828402366864,
+        "incumbent_per_game": 3.5502958579881656,
+        "incumbent_total": 1800,
+        "paired_95": [
+          0.854043392504931,
+          1.136094674556213
+        ]
+      },
+      "first_1_for_1_unlock": {
+        "challenger_per_game": 2.2189349112426036,
+        "challenger_total": 1125,
+        "difference_per_game": 0.47337278106508873,
+        "incumbent_per_game": 1.7455621301775148,
+        "incumbent_total": 885,
+        "paired_95": [
+          0.38461538461538464,
+          0.5660749506903353
+        ]
+      },
+      "first_1_for_2": {
+        "challenger_per_game": 0.8422090729783037,
+        "challenger_total": 427,
+        "difference_per_game": 0.029585798816568046,
+        "incumbent_per_game": 0.8126232741617357,
+        "incumbent_total": 412,
+        "paired_95": [
+          -0.02564102564102564,
+          0.08678500986193294
+        ]
+      },
+      "first_1_for_2_settled": {
+        "challenger_per_game": 0.14595660749506903,
+        "challenger_total": 74,
+        "difference_per_game": -0.009861932938856016,
+        "incumbent_per_game": 0.15581854043392504,
+        "incumbent_total": 79,
+        "paired_95": [
+          -0.03747534516765286,
+          0.015779092702169626
+        ]
+      },
+      "first_1_for_2_unlock": {
+        "challenger_per_game": 0.14595660749506903,
+        "challenger_total": 74,
+        "difference_per_game": -0.009861932938856016,
+        "incumbent_per_game": 0.15581854043392504,
+        "incumbent_total": 79,
+        "paired_95": [
+          -0.03747534516765286,
+          0.015779092702169626
+        ]
+      },
+      "first_2_for_1": {
+        "challenger_per_game": 1.222879684418146,
+        "challenger_total": 620,
+        "difference_per_game": -1.6449704142011834,
+        "incumbent_per_game": 2.8678500986193294,
+        "incumbent_total": 1454,
+        "paired_95": [
+          -1.7751479289940828,
+          -1.514792899408284
+        ]
+      },
+      "first_2_for_1_settled": {
+        "challenger_per_game": 0.40039447731755423,
+        "challenger_total": 203,
+        "difference_per_game": -1.1124260355029585,
+        "incumbent_per_game": 1.5128205128205128,
+        "incumbent_total": 767,
+        "paired_95": [
+          -1.2110453648915187,
+          -1.0157790927021697
+        ]
+      },
+      "first_2_for_1_unlock": {
+        "challenger_per_game": 0.28994082840236685,
+        "challenger_total": 147,
+        "difference_per_game": -0.8303747534516766,
+        "incumbent_per_game": 1.1203155818540433,
+        "incumbent_total": 568,
+        "paired_95": [
+          -0.9132149901380671,
+          -0.7495069033530573
+        ]
+      },
+      "first_2_for_2": {
+        "challenger_per_game": 0.7396449704142012,
+        "challenger_total": 375,
+        "difference_per_game": -0.0039447731755424065,
+        "incumbent_per_game": 0.7435897435897436,
+        "incumbent_total": 377,
+        "paired_95": [
+          -0.0631163708086785,
+          0.05325443786982249
+        ]
+      },
+      "first_2_for_2_settled": {
+        "challenger_per_game": 0.28994082840236685,
+        "challenger_total": 147,
+        "difference_per_game": 0.0039447731755424065,
+        "incumbent_per_game": 0.2859960552268245,
+        "incumbent_total": 145,
+        "paired_95": [
+          -0.03155818540433925,
+          0.03944773175542406
+        ]
+      },
+      "first_2_for_2_unlock": {
+        "challenger_per_game": 0.28994082840236685,
+        "challenger_total": 147,
+        "difference_per_game": 0.0039447731755424065,
+        "incumbent_per_game": 0.2859960552268245,
+        "incumbent_total": 145,
+        "paired_95": [
+          -0.03155818540433925,
+          0.03944773175542406
+        ]
+      },
+      "followups": {
+        "challenger_per_game": 13.500986193293885,
+        "challenger_total": 6845,
+        "difference_per_game": 0.5542406311637081,
+        "incumbent_per_game": 12.946745562130177,
+        "incumbent_total": 6564,
+        "paired_95": [
+          0.2583826429980276,
+          0.8520710059171598
+        ]
+      },
+      "incoming_deals": {
+        "challenger_per_game": 3.6863905325443787,
+        "challenger_total": 1869,
+        "difference_per_game": -0.1873767258382643,
+        "incumbent_per_game": 3.873767258382643,
+        "incumbent_total": 1964,
+        "paired_95": [
+          -0.3057199211045365,
+          -0.07100591715976332
+        ]
+      },
+      "incoming_replies": {
+        "challenger_per_game": 15.745562130177515,
+        "challenger_total": 7983,
+        "difference_per_game": -0.3076923076923077,
+        "incumbent_per_game": 16.05325443786982,
+        "incumbent_total": 8139,
+        "paired_95": [
+          -0.6568047337278107,
+          0.02564102564102564
+        ]
+      },
+      "incoming_willing": {
+        "challenger_per_game": 3.911242603550296,
+        "challenger_total": 1983,
+        "difference_per_game": -0.22879684418145957,
+        "incumbent_per_game": 4.1400394477317555,
+        "incumbent_total": 2099,
+        "paired_95": [
+          -0.3530571992110454,
+          -0.10650887573964497
+        ]
+      },
+      "invited": {
+        "challenger_per_game": 38.19723865877712,
+        "challenger_total": 19366,
+        "difference_per_game": -0.009861932938856016,
+        "incumbent_per_game": 38.20710059171598,
+        "incumbent_total": 19371,
+        "paired_95": [
+          -0.7001972386587771,
+          0.6765285996055227
+        ]
+      },
+      "multi_deal_turns": {
+        "challenger_per_game": 1.4299802761341223,
+        "challenger_total": 725,
+        "difference_per_game": -0.021696252465483234,
+        "incumbent_per_game": 1.4516765285996056,
+        "incumbent_total": 736,
+        "paired_95": [
+          -0.09861932938856016,
+          0.05719921104536489
+        ]
+      },
+      "multi_recipient": {
+        "challenger_per_game": 10.814595660749507,
+        "challenger_total": 5483,
+        "difference_per_game": -0.29980276134122286,
+        "incumbent_per_game": 11.11439842209073,
+        "incumbent_total": 5635,
+        "paired_95": [
+          -0.5897435897435898,
+          -0.007889546351084813
+        ]
+      },
+      "offer_bearing_turns": {
+        "challenger_per_game": 11.577909270216962,
+        "challenger_total": 5870,
+        "difference_per_game": -0.07297830374753451,
+        "incumbent_per_game": 11.650887573964496,
+        "incumbent_total": 5907,
+        "paired_95": [
+          -0.21301775147928995,
+          0.0670611439842209
+        ]
+      },
+      "offers": {
+        "challenger_per_game": 25.078895463510847,
+        "challenger_total": 12715,
+        "difference_per_game": 0.4812623274161736,
+        "incumbent_per_game": 24.597633136094675,
+        "incumbent_total": 12471,
+        "paired_95": [
+          0.08481262327416174,
+          0.873767258382643
+        ]
+      },
+      "outgoing_cards_acquired": {
+        "challenger_per_game": 9.530571992110454,
+        "challenger_total": 4832,
+        "difference_per_game": -0.17751479289940827,
+        "incumbent_per_game": 9.708086785009861,
+        "incumbent_total": 4922,
+        "paired_95": [
+          -0.3767258382642998,
+          0.021696252465483234
+        ]
+      },
+      "outgoing_cards_paid": {
+        "challenger_per_game": 11.34319526627219,
+        "challenger_total": 5751,
+        "difference_per_game": -0.8224852071005917,
+        "incumbent_per_game": 12.165680473372781,
+        "incumbent_total": 6168,
+        "paired_95": [
+          -1.078895463510848,
+          -0.5641025641025641
+        ]
+      },
+      "points": {
+        "challenger_per_game": 7.954635108481263,
+        "challenger_total": 4033,
+        "difference_per_game": 0.03550295857988166,
+        "incumbent_per_game": 7.9191321499013805,
+        "incumbent_total": 4015,
+        "paired_95": [
+          -0.0650887573964497,
+          0.13806706114398423
+        ]
+      },
+      "purchases": {
+        "challenger_per_game": 16.8836291913215,
+        "challenger_total": 8560,
+        "difference_per_game": 0.11242603550295859,
+        "incumbent_per_game": 16.77120315581854,
+        "incumbent_total": 8503,
+        "paired_95": [
+          -0.0611439842209073,
+          0.28994082840236685
+        ]
+      },
+      "purchases_after_deal": {
+        "challenger_per_game": 4.193293885601578,
+        "challenger_total": 2126,
+        "difference_per_game": 0.007889546351084813,
+        "incumbent_per_game": 4.185404339250493,
+        "incumbent_total": 2122,
+        "paired_95": [
+          -0.10650887573964497,
+          0.1222879684418146
+        ]
+      },
+      "replies": {
+        "challenger_per_game": 35.96449704142012,
+        "challenger_total": 18234,
+        "difference_per_game": 0.15581854043392504,
+        "incumbent_per_game": 35.80867850098619,
+        "incumbent_total": 18155,
+        "paired_95": [
+          -0.504930966469428,
+          0.8106508875739645
+        ]
+      },
+      "unfilled_1_for_1_later_filled_same_ask": {
+        "challenger_per_game": 1.4516765285996056,
+        "challenger_total": 736,
+        "difference_per_game": 0.5641025641025641,
+        "incumbent_per_game": 0.8875739644970414,
+        "incumbent_total": 450,
+        "paired_95": [
+          0.47731755424063116,
+          0.650887573964497
+        ]
+      },
+      "unfilled_1_for_1_raised_for_same_ask": {
+        "challenger_per_game": 2.242603550295858,
+        "challenger_total": 1137,
+        "difference_per_game": 1.0118343195266273,
+        "incumbent_per_game": 1.2307692307692308,
+        "incumbent_total": 624,
+        "paired_95": [
+          0.9072978303747534,
+          1.1183431952662721
+        ]
+      },
+      "unfilled_1_for_1_settled_raise_for_same_ask": {
+        "challenger_per_game": 1.1617357001972386,
+        "challenger_total": 589,
+        "difference_per_game": 0.5562130177514792,
+        "incumbent_per_game": 0.6055226824457594,
+        "incumbent_total": 307,
+        "paired_95": [
+          0.47928994082840237,
+          0.6331360946745562
+        ]
+      },
+      "unfilled_1_for_1_with_a_retry": {
+        "challenger_per_game": 3.8500986193293887,
+        "challenger_total": 1952,
+        "difference_per_game": 1.0138067061143985,
+        "incumbent_per_game": 2.83629191321499,
+        "incumbent_total": 1438,
+        "paired_95": [
+          0.8816568047337278,
+          1.1479289940828403
+        ]
+      },
+      "willing": {
+        "challenger_per_game": 10.057199211045365,
+        "challenger_total": 5099,
+        "difference_per_game": -0.2781065088757396,
+        "incumbent_per_game": 10.335305719921104,
+        "incumbent_total": 5240,
+        "paired_95": [
+          -0.504930966469428,
+          -0.05128205128205128
+        ]
+      },
+      "win": {
+        "challenger_per_game": 0.38461538461538464,
+        "challenger_total": 195,
+        "difference_per_game": 0.021696252465483234,
+        "incumbent_per_game": 0.3629191321499014,
+        "incumbent_total": 184,
+        "paired_95": [
+          -0.005917159763313609,
+          0.04930966469428008
+        ]
+      }
+    },
+    "pairs": 507,
+    "ratios": {
+      "first_1_for_1_settled_per_first_1_for_1": {
+        "challenger": 0.48201438848920863,
+        "difference": -0.026719235964939858,
+        "incumbent": 0.5087336244541485,
+        "paired_95": [
+          -0.03987718666187986,
+          -0.013200211979466737
+        ],
+        "resamples_with_positive_denominators": 20000
+      },
+      "first_2_for_1_per_offer_bearing_turns": {
+        "challenger": 0.10562180579216354,
+        "difference": -0.14052683141792618,
+        "incumbent": 0.24614863721008973,
+        "paired_95": [
+          -0.15090565019882543,
+          -0.13011479874289053
+        ],
+        "resamples_with_positive_denominators": 20000
+      },
+      "first_2_for_1_settled_per_first_2_for_1": {
+        "challenger": 0.32741935483870965,
+        "difference": -0.20009096152992856,
+        "incumbent": 0.5275103163686382,
+        "paired_95": [
+          -0.23478786176277297,
+          -0.16488230088305358
+        ],
+        "resamples_with_positive_denominators": 20000
+      },
+      "outgoing_cards_paid_per_outgoing_cards_acquired": {
+        "challenger": 1.1901903973509933,
+        "difference": -0.06295872902040034,
+        "incumbent": 1.2531491263713936,
+        "paired_95": [
+          -0.07526096144744528,
+          -0.050979215021970975
+        ],
+        "resamples_with_positive_denominators": 20000
+      }
+    },
+    "win_difference_range_if_censored": [
+      0.021696252465483234,
+      0.021696252465483234
+    ]
+  },
+  "overall": {
+    "challenger_censored": 0,
+    "exact_two_sided_p_on_resolved_pairs": 0.14800580076020597,
+    "incumbent_censored": 0,
+    "latency": {
+      "challenger": {
+        "ordinary": {
+          "calls": 32492,
+          "mean_ms_per_call": 61.405991299396774,
+          "median_game_p95_ms": 217.6510835
+        },
+        "quote": {
+          "calls": 23755,
+          "mean_ms_per_call": 21.209165219153864,
+          "median_game_p95_ms": 78.7279165
+        }
+      },
+      "incumbent": {
+        "ordinary": {
+          "calls": 32561,
+          "mean_ms_per_call": 79.48046349854121,
+          "median_game_p95_ms": 246.0089995
+        },
+        "quote": {
+          "calls": 23611,
+          "mean_ms_per_call": 27.034683428613782,
+          "median_game_p95_ms": 87.509979
+        }
+      }
+    },
+    "matched_gains": 35,
+    "matched_losses": 23,
+    "metrics": {
+      "BUILD_CITY": {
+        "challenger_per_game": 1.568359375,
+        "challenger_total": 803,
+        "difference_per_game": -0.021484375,
+        "incumbent_per_game": 1.58984375,
+        "incumbent_total": 814,
+        "paired_95": [
+          -0.080078125,
+          0.037109375
+        ]
+      },
+      "BUILD_ROAD": {
+        "challenger_per_game": 6.26171875,
+        "challenger_total": 3206,
+        "difference_per_game": 0.09375,
+        "incumbent_per_game": 6.16796875,
+        "incumbent_total": 3158,
+        "paired_95": [
+          -0.0234375,
+          0.212890625
+        ]
+      },
+      "BUILD_SETTLEMENT": {
+        "challenger_per_game": 3.978515625,
+        "challenger_total": 2037,
+        "difference_per_game": 0.06640625,
+        "incumbent_per_game": 3.912109375,
+        "incumbent_total": 2003,
+        "paired_95": [
+          0.01171875,
+          0.123046875
+        ]
+      },
+      "BUY_DEVELOPMENT_CARD": {
+        "challenger_per_game": 5.07421875,
+        "challenger_total": 2598,
+        "difference_per_game": -0.033203125,
+        "incumbent_per_game": 5.107421875,
+        "incumbent_total": 2615,
+        "paired_95": [
+          -0.166015625,
+          0.09765625
+        ]
+      },
+      "accepted_followups": {
+        "challenger_per_game": 3.814453125,
+        "challenger_total": 1953,
+        "difference_per_game": 0.4375,
+        "incumbent_per_game": 3.376953125,
+        "incumbent_total": 1729,
+        "paired_95": [
+          0.306640625,
+          0.56640625
+        ]
+      },
+      "bank_exchanges": {
+        "challenger_per_game": 2.947265625,
+        "challenger_total": 1509,
+        "difference_per_game": -0.052734375,
+        "incumbent_per_game": 3.0,
+        "incumbent_total": 1536,
+        "paired_95": [
+          -0.18364257812499996,
+          0.080078125
+        ]
+      },
+      "broadcast": {
+        "challenger_per_game": 2.30859375,
+        "challenger_total": 1182,
+        "difference_per_game": -0.177734375,
+        "incumbent_per_game": 2.486328125,
+        "incumbent_total": 1273,
+        "paired_95": [
+          -0.3046875,
+          -0.052734375
+        ]
+      },
+      "bundle_request": {
+        "challenger_per_game": 3.939453125,
+        "challenger_total": 2017,
+        "difference_per_game": -0.046875,
+        "incumbent_per_game": 3.986328125,
+        "incumbent_total": 2041,
+        "paired_95": [
+          -0.22265625,
+          0.126953125
+        ]
+      },
+      "deals": {
+        "challenger_per_game": 8.890625,
+        "challenger_total": 4552,
+        "difference_per_game": -0.12890625,
+        "incumbent_per_game": 9.01953125,
+        "incumbent_total": 4618,
+        "paired_95": [
+          -0.30859375,
+          0.046875
+        ]
+      },
+      "deals_unlocking_purchase": {
+        "challenger_per_game": 5.169921875,
+        "challenger_total": 2647,
+        "difference_per_game": -0.017578125,
+        "incumbent_per_game": 5.1875,
+        "incumbent_total": 2656,
+        "paired_95": [
+          -0.14453125,
+          0.109375
+        ]
+      },
+      "first_1_for_1": {
+        "challenger_per_game": 8.76171875,
+        "challenger_total": 4486,
+        "difference_per_game": 1.533203125,
+        "incumbent_per_game": 7.228515625,
+        "incumbent_total": 3701,
+        "paired_95": [
+          1.375,
+          1.693359375
+        ]
+      },
+      "first_1_for_1_settled": {
+        "challenger_per_game": 4.234375,
+        "challenger_total": 2168,
+        "difference_per_game": 0.546875,
+        "incumbent_per_game": 3.6875,
+        "incumbent_total": 1888,
+        "paired_95": [
+          0.42578125,
+          0.669921875
+        ]
+      },
+      "first_1_for_1_unfilled": {
+        "challenger_per_game": 4.52734375,
+        "challenger_total": 2318,
+        "difference_per_game": 0.986328125,
+        "incumbent_per_game": 3.541015625,
+        "incumbent_total": 1813,
+        "paired_95": [
+          0.849609375,
+          1.123046875
+        ]
+      },
+      "first_1_for_1_unlock": {
+        "challenger_per_game": 2.224609375,
+        "challenger_total": 1139,
+        "difference_per_game": 0.470703125,
+        "incumbent_per_game": 1.75390625,
+        "incumbent_total": 898,
+        "paired_95": [
+          0.37890625,
+          0.5625
+        ]
+      },
+      "first_1_for_2": {
+        "challenger_per_game": 0.8515625,
+        "challenger_total": 436,
+        "difference_per_game": 0.0390625,
+        "incumbent_per_game": 0.8125,
+        "incumbent_total": 416,
+        "paired_95": [
+          -0.017578125,
+          0.09765625
+        ]
+      },
+      "first_1_for_2_settled": {
+        "challenger_per_game": 0.146484375,
+        "challenger_total": 75,
+        "difference_per_game": -0.0078125,
+        "incumbent_per_game": 0.154296875,
+        "incumbent_total": 79,
+        "paired_95": [
+          -0.03515625,
+          0.017578125
+        ]
+      },
+      "first_1_for_2_unlock": {
+        "challenger_per_game": 0.146484375,
+        "challenger_total": 75,
+        "difference_per_game": -0.0078125,
+        "incumbent_per_game": 0.154296875,
+        "incumbent_total": 79,
+        "paired_95": [
+          -0.03515625,
+          0.017578125
+        ]
+      },
+      "first_2_for_1": {
+        "challenger_per_game": 1.224609375,
+        "challenger_total": 627,
+        "difference_per_game": -1.642578125,
+        "incumbent_per_game": 2.8671875,
+        "incumbent_total": 1468,
+        "paired_95": [
+          -1.7734375,
+          -1.515625
+        ]
+      },
+      "first_2_for_1_settled": {
+        "challenger_per_game": 0.404296875,
+        "challenger_total": 207,
+        "difference_per_game": -1.109375,
+        "incumbent_per_game": 1.513671875,
+        "incumbent_total": 775,
+        "paired_95": [
+          -1.20703125,
+          -1.013671875
+        ]
+      },
+      "first_2_for_1_unlock": {
+        "challenger_per_game": 0.294921875,
+        "challenger_total": 151,
+        "difference_per_game": -0.828125,
+        "incumbent_per_game": 1.123046875,
+        "incumbent_total": 575,
+        "paired_95": [
+          -0.91015625,
+          -0.748046875
+        ]
+      },
+      "first_2_for_2": {
+        "challenger_per_game": 0.73828125,
+        "challenger_total": 378,
+        "difference_per_game": -0.00390625,
+        "incumbent_per_game": 0.7421875,
+        "incumbent_total": 380,
+        "paired_95": [
+          -0.0625,
+          0.0546875
+        ]
+      },
+      "first_2_for_2_settled": {
+        "challenger_per_game": 0.291015625,
+        "challenger_total": 149,
+        "difference_per_game": 0.00390625,
+        "incumbent_per_game": 0.287109375,
+        "incumbent_total": 147,
+        "paired_95": [
+          -0.029296875,
+          0.0390625
+        ]
+      },
+      "first_2_for_2_unlock": {
+        "challenger_per_game": 0.291015625,
+        "challenger_total": 149,
+        "difference_per_game": 0.00390625,
+        "incumbent_per_game": 0.287109375,
+        "incumbent_total": 147,
+        "paired_95": [
+          -0.029296875,
+          0.0390625
+        ]
+      },
+      "followups": {
+        "challenger_per_game": 13.48046875,
+        "challenger_total": 6902,
+        "difference_per_game": 0.55859375,
+        "incumbent_per_game": 12.921875,
+        "incumbent_total": 6616,
+        "paired_95": [
+          0.267578125,
+          0.85546875
+        ]
+      },
+      "incoming_deals": {
+        "challenger_per_game": 3.685546875,
+        "challenger_total": 1887,
+        "difference_per_game": -0.17578125,
+        "incumbent_per_game": 3.861328125,
+        "incumbent_total": 1977,
+        "paired_95": [
+          -0.29296875,
+          -0.05859375
+        ]
+      },
+      "incoming_replies": {
+        "challenger_per_game": 15.736328125,
+        "challenger_total": 8057,
+        "difference_per_game": -0.302734375,
+        "incumbent_per_game": 16.0390625,
+        "incumbent_total": 8212,
+        "paired_95": [
+          -0.642578125,
+          0.02734375
+        ]
+      },
+      "incoming_willing": {
+        "challenger_per_game": 3.908203125,
+        "challenger_total": 2001,
+        "difference_per_game": -0.216796875,
+        "incumbent_per_game": 4.125,
+        "incumbent_total": 2112,
+        "paired_95": [
+          -0.33984375,
+          -0.095703125
+        ]
+      },
+      "invited": {
+        "challenger_per_game": 38.185546875,
+        "challenger_total": 19551,
+        "difference_per_game": 0.013671875,
+        "incumbent_per_game": 38.171875,
+        "incumbent_total": 19544,
+        "paired_95": [
+          -0.66796875,
+          0.70703125
+        ]
+      },
+      "multi_deal_turns": {
+        "challenger_per_game": 1.4296875,
+        "challenger_total": 732,
+        "difference_per_game": -0.0234375,
+        "incumbent_per_game": 1.453125,
+        "incumbent_total": 744,
+        "paired_95": [
+          -0.1015625,
+          0.0546875
+        ]
+      },
+      "multi_recipient": {
+        "challenger_per_game": 10.8203125,
+        "challenger_total": 5540,
+        "difference_per_game": -0.29296875,
+        "incumbent_per_game": 11.11328125,
+        "incumbent_total": 5690,
+        "paired_95": [
+          -0.583984375,
+          0.001953125
+        ]
+      },
+      "offer_bearing_turns": {
+        "challenger_per_game": 11.576171875,
+        "challenger_total": 5927,
+        "difference_per_game": -0.07421875,
+        "incumbent_per_game": 11.650390625,
+        "incumbent_total": 5965,
+        "paired_95": [
+          -0.212890625,
+          0.060546875
+        ]
+      },
+      "offers": {
+        "challenger_per_game": 25.056640625,
+        "challenger_total": 12829,
+        "difference_per_game": 0.484375,
+        "incumbent_per_game": 24.572265625,
+        "incumbent_total": 12581,
+        "paired_95": [
+          0.09375,
+          0.87890625
+        ]
+      },
+      "outgoing_cards_acquired": {
+        "challenger_per_game": 9.53515625,
+        "challenger_total": 4882,
+        "difference_per_game": -0.177734375,
+        "incumbent_per_game": 9.712890625,
+        "incumbent_total": 4973,
+        "paired_95": [
+          -0.376953125,
+          0.017578125
+        ]
+      },
+      "outgoing_cards_paid": {
+        "challenger_per_game": 11.3515625,
+        "challenger_total": 5812,
+        "difference_per_game": -0.81640625,
+        "incumbent_per_game": 12.16796875,
+        "incumbent_total": 6230,
+        "paired_95": [
+          -1.076171875,
+          -0.568359375
+        ]
+      },
+      "points": {
+        "challenger_per_game": 7.9609375,
+        "challenger_total": 4076,
+        "difference_per_game": 0.0390625,
+        "incumbent_per_game": 7.921875,
+        "incumbent_total": 4056,
+        "paired_95": [
+          -0.0625,
+          0.140625
+        ]
+      },
+      "purchases": {
+        "challenger_per_game": 16.8828125,
+        "challenger_total": 8644,
+        "difference_per_game": 0.10546875,
+        "incumbent_per_game": 16.77734375,
+        "incumbent_total": 8590,
+        "paired_95": [
+          -0.0703125,
+          0.28125
+        ]
+      },
+      "purchases_after_deal": {
+        "challenger_per_game": 4.201171875,
+        "challenger_total": 2151,
+        "difference_per_game": 0.005859375,
+        "incumbent_per_game": 4.1953125,
+        "incumbent_total": 2148,
+        "paired_95": [
+          -0.109375,
+          0.12109375
+        ]
+      },
+      "replies": {
+        "challenger_per_game": 35.953125,
+        "challenger_total": 18408,
+        "difference_per_game": 0.177734375,
+        "incumbent_per_game": 35.775390625,
+        "incumbent_total": 18317,
+        "paired_95": [
+          -0.478515625,
+          0.841796875
+        ]
+      },
+      "unfilled_1_for_1_later_filled_same_ask": {
+        "challenger_per_game": 1.443359375,
+        "challenger_total": 739,
+        "difference_per_game": 0.5625,
+        "incumbent_per_game": 0.880859375,
+        "incumbent_total": 451,
+        "paired_95": [
+          0.4765625,
+          0.6484375
+        ]
+      },
+      "unfilled_1_for_1_raised_for_same_ask": {
+        "challenger_per_game": 2.236328125,
+        "challenger_total": 1145,
+        "difference_per_game": 1.009765625,
+        "incumbent_per_game": 1.2265625,
+        "incumbent_total": 628,
+        "paired_95": [
+          0.90625,
+          1.115234375
+        ]
+      },
+      "unfilled_1_for_1_settled_raise_for_same_ask": {
+        "challenger_per_game": 1.15625,
+        "challenger_total": 592,
+        "difference_per_game": 0.5546875,
+        "incumbent_per_game": 0.6015625,
+        "incumbent_total": 308,
+        "paired_95": [
+          0.478515625,
+          0.630859375
+        ]
+      },
+      "unfilled_1_for_1_with_a_retry": {
+        "challenger_per_game": 3.837890625,
+        "challenger_total": 1965,
+        "difference_per_game": 1.009765625,
+        "incumbent_per_game": 2.828125,
+        "incumbent_total": 1448,
+        "paired_95": [
+          0.880859375,
+          1.138671875
+        ]
+      },
+      "willing": {
+        "challenger_per_game": 10.068359375,
+        "challenger_total": 5155,
+        "difference_per_game": -0.27734375,
+        "incumbent_per_game": 10.345703125,
+        "incumbent_total": 5297,
+        "paired_95": [
+          -0.50390625,
+          -0.052734375
+        ]
+      },
+      "win": {
+        "challenger_per_game": 0.38671875,
+        "challenger_total": 198,
+        "difference_per_game": 0.0234375,
+        "incumbent_per_game": 0.36328125,
+        "incumbent_total": 186,
+        "paired_95": [
+          -0.005859375,
+          0.052734375
+        ]
+      }
+    },
+    "pairs": 512,
+    "ratios": {
+      "first_1_for_1_settled_per_first_1_for_1": {
+        "challenger": 0.48328131966116805,
+        "difference": -0.02685107698838607,
+        "incumbent": 0.5101323966495541,
+        "paired_95": [
+          -0.03989918543902946,
+          -0.013875662414836221
+        ],
+        "resamples_with_positive_denominators": 20000
+      },
+      "first_2_for_1_per_offer_bearing_turns": {
+        "challenger": 0.10578707609245824,
+        "difference": -0.14031518710955349,
+        "incumbent": 0.24610226320201173,
+        "paired_95": [
+          -0.15055238691608885,
+          -0.13026844443809354
+        ],
+        "resamples_with_positive_denominators": 20000
+      },
+      "first_2_for_1_settled_per_first_2_for_1": {
+        "challenger": 0.33014354066985646,
+        "difference": -0.19778561464349503,
+        "incumbent": 0.5279291553133515,
+        "paired_95": [
+          -0.23394514459637075,
+          -0.16294012584253553
+        ],
+        "resamples_with_positive_denominators": 20000
+      },
+      "outgoing_cards_paid_per_outgoing_cards_acquired": {
+        "challenger": 1.1904956984842279,
+        "difference": -0.0622692321411491,
+        "incumbent": 1.252764930625377,
+        "paired_95": [
+          -0.0744938697948565,
+          -0.05047613939696496
+        ],
+        "resamples_with_positive_denominators": 20000
+      }
+    },
+    "win_difference_range_if_censored": [
+      0.0234375,
+      0.0234375
+    ]
+  },
+  "parity_replays": [
+    {
+      "action_trace_sha256": "d322a86a9dbfbd99c9d6856a7b52700338248182792fa71bd59c56a18c4cb0b3",
+      "field": "v9",
+      "focal": 0,
+      "index": 32,
+      "matching_rolls": 53,
+      "profile": "first_accept",
+      "versions": 287
+    },
+    {
+      "action_trace_sha256": "d5bace7ccea0da93054dcdb80c818764ef534887a3edc207fc483626c892e970",
+      "field": "dynamic",
+      "focal": 1,
+      "index": 37,
+      "matching_rolls": 50,
+      "profile": "first_accept",
+      "versions": 233
+    },
+    {
+      "action_trace_sha256": "07627ab60bbe4f7c5e8797fbbb8ce8d69b03045fe2259f25d06cf9db74864c0e",
+      "field": "tournament",
+      "focal": 2,
+      "index": 42,
+      "matching_rolls": 43,
+      "profile": "first_accept",
+      "versions": 231
+    },
+    {
+      "action_trace_sha256": "0baecd0659ee548d6d976ad6600bc8ba2ef40fca53b1fc841b3d328cd883d1cf",
+      "field": "mixed",
+      "focal": 3,
+      "index": 47,
+      "matching_rolls": 74,
+      "profile": "first_accept",
+      "versions": 371
+    },
+    {
+      "action_trace_sha256": "0e4def957d8f6d7a26649d8196c9aff48d27799dd3de9131d8e61b545e488151",
+      "field": "v9",
+      "focal": 0,
+      "index": 48,
+      "matching_rolls": 62,
+      "profile": "proposer_selects",
+      "versions": 314
+    },
+    {
+      "action_trace_sha256": "f84f8de8e7f631e2e7487bb31650033f21ed915b02cde0b1e4c4342c2950beb6",
+      "field": "dynamic",
+      "focal": 1,
+      "index": 53,
+      "matching_rolls": 97,
+      "profile": "proposer_selects",
+      "versions": 457
+    },
+    {
+      "action_trace_sha256": "98087aa281258e2dfa0107140fe7426633c4fd42fe1a09817270d08b7c39f4f6",
+      "field": "tournament",
+      "focal": 2,
+      "index": 58,
+      "matching_rolls": 67,
+      "profile": "proposer_selects",
+      "versions": 357
+    },
+    {
+      "action_trace_sha256": "e95110e3196dd5e719f1d61acf2a166dbe1a109baafd775763fc1d1a2ca3fcdc",
+      "field": "mixed",
+      "focal": 3,
+      "index": 63,
+      "matching_rolls": 44,
+      "profile": "proposer_selects",
+      "versions": 228
+    }
+  ],
+  "profiles": {
+    "first_accept": {
+      "challenger_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.32693958282470703,
+      "incumbent_censored": 0,
+      "latency": {
+        "challenger": {
+          "ordinary": {
+            "calls": 16427,
+            "mean_ms_per_call": 64.55636550745723,
+            "median_game_p95_ms": 219.135708
+          },
+          "quote": {
+            "calls": 11967,
+            "mean_ms_per_call": 22.908733179159356,
+            "median_game_p95_ms": 81.1485835
+          }
+        },
+        "incumbent": {
+          "ordinary": {
+            "calls": 16181,
+            "mean_ms_per_call": 79.95668854335332,
+            "median_game_p95_ms": 257.9177085
+          },
+          "quote": {
+            "calls": 11788,
+            "mean_ms_per_call": 27.620429988123515,
+            "median_game_p95_ms": 89.775146
+          }
+        }
+      },
+      "matched_gains": 16,
+      "matched_losses": 10,
+      "metrics": {
+        "BUILD_CITY": {
+          "challenger_per_game": 1.58203125,
+          "challenger_total": 405,
+          "difference_per_game": -0.0234375,
+          "incumbent_per_game": 1.60546875,
+          "incumbent_total": 411,
+          "paired_95": [
+            -0.1015625,
+            0.0546875
+          ]
+        },
+        "BUILD_ROAD": {
+          "challenger_per_game": 6.31640625,
+          "challenger_total": 1617,
+          "difference_per_game": 0.171875,
+          "incumbent_per_game": 6.14453125,
+          "incumbent_total": 1573,
+          "paired_95": [
+            0.0078125,
+            0.33984375
+          ]
+        },
+        "BUILD_SETTLEMENT": {
+          "challenger_per_game": 4.01953125,
+          "challenger_total": 1029,
+          "difference_per_game": 0.08203125,
+          "incumbent_per_game": 3.9375,
+          "incumbent_total": 1008,
+          "paired_95": [
+            0.00390625,
+            0.1640625
+          ]
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "challenger_per_game": 5.21484375,
+          "challenger_total": 1335,
+          "difference_per_game": 0.0234375,
+          "incumbent_per_game": 5.19140625,
+          "incumbent_total": 1329,
+          "paired_95": [
+            -0.16796875,
+            0.21484375
+          ]
+        },
+        "accepted_followups": {
+          "challenger_per_game": 3.7578125,
+          "challenger_total": 962,
+          "difference_per_game": 0.4140625,
+          "incumbent_per_game": 3.34375,
+          "incumbent_total": 856,
+          "paired_95": [
+            0.22265625,
+            0.60546875
+          ]
+        },
+        "bank_exchanges": {
+          "challenger_per_game": 3.10546875,
+          "challenger_total": 795,
+          "difference_per_game": 0.03125,
+          "incumbent_per_game": 3.07421875,
+          "incumbent_total": 787,
+          "paired_95": [
+            -0.1640625,
+            0.22265625
+          ]
+        },
+        "broadcast": {
+          "challenger_per_game": 2.36328125,
+          "challenger_total": 605,
+          "difference_per_game": -0.07421875,
+          "incumbent_per_game": 2.4375,
+          "incumbent_total": 624,
+          "paired_95": [
+            -0.2421875,
+            0.08603515624999147
+          ]
+        },
+        "bundle_request": {
+          "challenger_per_game": 3.87109375,
+          "challenger_total": 991,
+          "difference_per_game": -0.05859375,
+          "incumbent_per_game": 3.9296875,
+          "incumbent_total": 1006,
+          "paired_95": [
+            -0.33984375,
+            0.2265625
+          ]
+        },
+        "deals": {
+          "challenger_per_game": 8.83984375,
+          "challenger_total": 2263,
+          "difference_per_game": -0.15234375,
+          "incumbent_per_game": 8.9921875,
+          "incumbent_total": 2302,
+          "paired_95": [
+            -0.4024414062499999,
+            0.10546875
+          ]
+        },
+        "deals_unlocking_purchase": {
+          "challenger_per_game": 5.08984375,
+          "challenger_total": 1303,
+          "difference_per_game": -0.07421875,
+          "incumbent_per_game": 5.1640625,
+          "incumbent_total": 1322,
+          "paired_95": [
+            -0.25390625,
+            0.10546875
+          ]
+        },
+        "first_1_for_1": {
+          "challenger_per_game": 8.80078125,
+          "challenger_total": 2253,
+          "difference_per_game": 1.671875,
+          "incumbent_per_game": 7.12890625,
+          "incumbent_total": 1825,
+          "paired_95": [
+            1.44921875,
+            1.90234375
+          ]
+        },
+        "first_1_for_1_settled": {
+          "challenger_per_game": 4.28125,
+          "challenger_total": 1096,
+          "difference_per_game": 0.58203125,
+          "incumbent_per_game": 3.69921875,
+          "incumbent_total": 947,
+          "paired_95": [
+            0.4100585937500001,
+            0.76171875
+          ]
+        },
+        "first_1_for_1_unfilled": {
+          "challenger_per_game": 4.51953125,
+          "challenger_total": 1157,
+          "difference_per_game": 1.08984375,
+          "incumbent_per_game": 3.4296875,
+          "incumbent_total": 878,
+          "paired_95": [
+            0.890625,
+            1.2890625
+          ]
+        },
+        "first_1_for_1_unlock": {
+          "challenger_per_game": 2.22265625,
+          "challenger_total": 569,
+          "difference_per_game": 0.5,
+          "incumbent_per_game": 1.72265625,
+          "incumbent_total": 441,
+          "paired_95": [
+            0.3749023437500001,
+            0.62890625
+          ]
+        },
+        "first_1_for_2": {
+          "challenger_per_game": 0.83984375,
+          "challenger_total": 215,
+          "difference_per_game": 0.04296875,
+          "incumbent_per_game": 0.796875,
+          "incumbent_total": 204,
+          "paired_95": [
+            -0.04296875,
+            0.1328125
+          ]
+        },
+        "first_1_for_2_settled": {
+          "challenger_per_game": 0.1171875,
+          "challenger_total": 30,
+          "difference_per_game": -0.02734375,
+          "incumbent_per_game": 0.14453125,
+          "incumbent_total": 37,
+          "paired_95": [
+            -0.06640625,
+            0.01171875
+          ]
+        },
+        "first_1_for_2_unlock": {
+          "challenger_per_game": 0.1171875,
+          "challenger_total": 30,
+          "difference_per_game": -0.02734375,
+          "incumbent_per_game": 0.14453125,
+          "incumbent_total": 37,
+          "paired_95": [
+            -0.06640625,
+            0.01171875
+          ]
+        },
+        "first_2_for_1": {
+          "challenger_per_game": 1.203125,
+          "challenger_total": 308,
+          "difference_per_game": -1.6953125,
+          "incumbent_per_game": 2.8984375,
+          "incumbent_total": 742,
+          "paired_95": [
+            -1.875,
+            -1.515625
+          ]
+        },
+        "first_2_for_1_settled": {
+          "challenger_per_game": 0.39453125,
+          "challenger_total": 101,
+          "difference_per_game": -1.1328125,
+          "incumbent_per_game": 1.52734375,
+          "incumbent_total": 391,
+          "paired_95": [
+            -1.2734375,
+            -0.99609375
+          ]
+        },
+        "first_2_for_1_unlock": {
+          "challenger_per_game": 0.29296875,
+          "challenger_total": 75,
+          "difference_per_game": -0.859375,
+          "incumbent_per_game": 1.15234375,
+          "incumbent_total": 295,
+          "paired_95": [
+            -0.98046875,
+            -0.7421875
+          ]
+        },
+        "first_2_for_2": {
+          "challenger_per_game": 0.734375,
+          "challenger_total": 188,
+          "difference_per_game": 0.0,
+          "incumbent_per_game": 0.734375,
+          "incumbent_total": 188,
+          "paired_95": [
+            -0.08984375,
+            0.08984375
+          ]
+        },
+        "first_2_for_2_settled": {
+          "challenger_per_game": 0.2890625,
+          "challenger_total": 74,
+          "difference_per_game": 0.01171875,
+          "incumbent_per_game": 0.27734375,
+          "incumbent_total": 71,
+          "paired_95": [
+            -0.03515625,
+            0.05859375
+          ]
+        },
+        "first_2_for_2_unlock": {
+          "challenger_per_game": 0.2890625,
+          "challenger_total": 74,
+          "difference_per_game": 0.01171875,
+          "incumbent_per_game": 0.27734375,
+          "incumbent_total": 71,
+          "paired_95": [
+            -0.03515625,
+            0.05859375
+          ]
+        },
+        "followups": {
+          "challenger_per_game": 13.46484375,
+          "challenger_total": 3447,
+          "difference_per_game": 0.78125,
+          "incumbent_per_game": 12.68359375,
+          "incumbent_total": 3247,
+          "paired_95": [
+            0.390625,
+            1.19140625
+          ]
+        },
+        "incoming_deals": {
+          "challenger_per_game": 3.68359375,
+          "challenger_total": 943,
+          "difference_per_game": -0.078125,
+          "incumbent_per_game": 3.76171875,
+          "incumbent_total": 963,
+          "paired_95": [
+            -0.2421875,
+            0.08984375
+          ]
+        },
+        "incoming_replies": {
+          "challenger_per_game": 14.96875,
+          "challenger_total": 3832,
+          "difference_per_game": -0.1640625,
+          "incumbent_per_game": 15.1328125,
+          "incumbent_total": 3874,
+          "paired_95": [
+            -0.54296875,
+            0.2265625
+          ]
+        },
+        "incoming_willing": {
+          "challenger_per_game": 3.68359375,
+          "challenger_total": 943,
+          "difference_per_game": -0.078125,
+          "incumbent_per_game": 3.76171875,
+          "incumbent_total": 963,
+          "paired_95": [
+            -0.2421875,
+            0.08984375
+          ]
+        },
+        "invited": {
+          "challenger_per_game": 38.1875,
+          "challenger_total": 9776,
+          "difference_per_game": 0.5859375,
+          "incumbent_per_game": 37.6015625,
+          "incumbent_total": 9626,
+          "paired_95": [
+            -0.328125,
+            1.546875
+          ]
+        },
+        "multi_deal_turns": {
+          "challenger_per_game": 1.40625,
+          "challenger_total": 360,
+          "difference_per_game": -0.05078125,
+          "incumbent_per_game": 1.45703125,
+          "incumbent_total": 373,
+          "paired_95": [
+            -0.16015625,
+            0.05859375
+          ]
+        },
+        "multi_recipient": {
+          "challenger_per_game": 10.78125,
+          "challenger_total": 2760,
+          "difference_per_game": -0.140625,
+          "incumbent_per_game": 10.921875,
+          "incumbent_total": 2796,
+          "paired_95": [
+            -0.55078125,
+            0.28125
+          ]
+        },
+        "offer_bearing_turns": {
+          "challenger_per_game": 11.578125,
+          "challenger_total": 2964,
+          "difference_per_game": 0.01953125,
+          "incumbent_per_game": 11.55859375,
+          "incumbent_total": 2959,
+          "paired_95": [
+            -0.16796875,
+            0.20703125
+          ]
+        },
+        "offers": {
+          "challenger_per_game": 25.04296875,
+          "challenger_total": 6411,
+          "difference_per_game": 0.80078125,
+          "incumbent_per_game": 24.2421875,
+          "incumbent_total": 6206,
+          "paired_95": [
+            0.2734375,
+            1.3515625
+          ]
+        },
+        "outgoing_cards_acquired": {
+          "challenger_per_game": 9.375,
+          "challenger_total": 2400,
+          "difference_per_game": -0.2265625,
+          "incumbent_per_game": 9.6015625,
+          "incumbent_total": 2458,
+          "paired_95": [
+            -0.5078125,
+            0.0546875
+          ]
+        },
+        "outgoing_cards_paid": {
+          "challenger_per_game": 11.25,
+          "challenger_total": 2880,
+          "difference_per_game": -0.8515625,
+          "incumbent_per_game": 12.1015625,
+          "incumbent_total": 3098,
+          "paired_95": [
+            -1.20703125,
+            -0.5
+          ]
+        },
+        "points": {
+          "challenger_per_game": 8.00390625,
+          "challenger_total": 2049,
+          "difference_per_game": 0.046875,
+          "incumbent_per_game": 7.95703125,
+          "incumbent_total": 2037,
+          "paired_95": [
+            -0.09375,
+            0.18359375
+          ]
+        },
+        "purchases": {
+          "challenger_per_game": 17.1328125,
+          "challenger_total": 4386,
+          "difference_per_game": 0.25390625,
+          "incumbent_per_game": 16.87890625,
+          "incumbent_total": 4321,
+          "paired_95": [
+            0.015625,
+            0.4921875
+          ]
+        },
+        "purchases_after_deal": {
+          "challenger_per_game": 4.0859375,
+          "challenger_total": 1046,
+          "difference_per_game": -0.06640625,
+          "incumbent_per_game": 4.15234375,
+          "incumbent_total": 1063,
+          "paired_95": [
+            -0.21875,
+            0.08984375
+          ]
+        },
+        "replies": {
+          "challenger_per_game": 33.72265625,
+          "challenger_total": 8633,
+          "difference_per_game": 0.9140625,
+          "incumbent_per_game": 32.80859375,
+          "incumbent_total": 8399,
+          "paired_95": [
+            0.0859375,
+            1.78515625
+          ]
+        },
+        "unfilled_1_for_1_later_filled_same_ask": {
+          "challenger_per_game": 1.47265625,
+          "challenger_total": 377,
+          "difference_per_game": 0.59765625,
+          "incumbent_per_game": 0.875,
+          "incumbent_total": 224,
+          "paired_95": [
+            0.47265625,
+            0.72265625
+          ]
+        },
+        "unfilled_1_for_1_raised_for_same_ask": {
+          "challenger_per_game": 2.23828125,
+          "challenger_total": 573,
+          "difference_per_game": 1.12109375,
+          "incumbent_per_game": 1.1171875,
+          "incumbent_total": 286,
+          "paired_95": [
+            0.98046875,
+            1.265625
+          ]
+        },
+        "unfilled_1_for_1_settled_raise_for_same_ask": {
+          "challenger_per_game": 1.16015625,
+          "challenger_total": 297,
+          "difference_per_game": 0.59765625,
+          "incumbent_per_game": 0.5625,
+          "incumbent_total": 144,
+          "paired_95": [
+            0.48828125,
+            0.70703125
+          ]
+        },
+        "unfilled_1_for_1_with_a_retry": {
+          "challenger_per_game": 3.88671875,
+          "challenger_total": 995,
+          "difference_per_game": 1.171875,
+          "incumbent_per_game": 2.71484375,
+          "incumbent_total": 695,
+          "paired_95": [
+            0.98828125,
+            1.359375
+          ]
+        },
+        "willing": {
+          "challenger_per_game": 8.83984375,
+          "challenger_total": 2263,
+          "difference_per_game": -0.15234375,
+          "incumbent_per_game": 8.9921875,
+          "incumbent_total": 2302,
+          "paired_95": [
+            -0.4024414062499999,
+            0.10546875
+          ]
+        },
+        "win": {
+          "challenger_per_game": 0.40234375,
+          "challenger_total": 103,
+          "difference_per_game": 0.0234375,
+          "incumbent_per_game": 0.37890625,
+          "incumbent_total": 97,
+          "paired_95": [
+            -0.01171875,
+            0.0625
+          ]
+        }
+      },
+      "pairs": 256,
+      "ratios": {
+        "first_1_for_1_settled_per_first_1_for_1": {
+          "challenger": 0.486462494451842,
+          "difference": -0.03244161513719912,
+          "incumbent": 0.5189041095890411,
+          "paired_95": [
+            -0.05175526569545889,
+            -0.012674881995840551
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_per_offer_bearing_turns": {
+          "challenger": 0.1039136302294197,
+          "difference": -0.14684676179491285,
+          "incumbent": 0.25076039202433253,
+          "paired_95": [
+            -0.161474091335958,
+            -0.13227497823232606
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_settled_per_first_2_for_1": {
+          "challenger": 0.32792207792207795,
+          "difference": -0.1990320999754962,
+          "incumbent": 0.5269541778975741,
+          "paired_95": [
+            -0.25048217227790853,
+            -0.14994335771384087
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "outgoing_cards_paid_per_outgoing_cards_acquired": {
+          "challenger": 1.2,
+          "difference": -0.06037428803905609,
+          "incumbent": 1.260374288039056,
+          "paired_95": [
+            -0.07672206663391003,
+            -0.04494391555505288
+          ],
+          "resamples_with_positive_denominators": 20000
+        }
+      },
+      "win_difference_range_if_censored": [
+        0.0234375,
+        0.0234375
+      ]
+    },
+    "proposer_selects": {
+      "challenger_censored": 0,
+      "exact_two_sided_p_on_resolved_pairs": 0.37708558747544885,
+      "incumbent_censored": 0,
+      "latency": {
+        "challenger": {
+          "ordinary": {
+            "calls": 16065,
+            "mean_ms_per_call": 58.184628266977896,
+            "median_game_p95_ms": 209.665146
+          },
+          "quote": {
+            "calls": 11788,
+            "mean_ms_per_call": 19.483789432134376,
+            "median_game_p95_ms": 76.153833
+          }
+        },
+        "incumbent": {
+          "ordinary": {
+            "calls": 16380,
+            "mean_ms_per_call": 79.01002409377288,
+            "median_game_p95_ms": 239.024646
+          },
+          "quote": {
+            "calls": 11823,
+            "mean_ms_per_call": 26.450670873128647,
+            "median_game_p95_ms": 83.643333
+          }
+        }
+      },
+      "matched_gains": 19,
+      "matched_losses": 13,
+      "metrics": {
+        "BUILD_CITY": {
+          "challenger_per_game": 1.5546875,
+          "challenger_total": 398,
+          "difference_per_game": -0.01953125,
+          "incumbent_per_game": 1.57421875,
+          "incumbent_total": 403,
+          "paired_95": [
+            -0.10546875,
+            0.0703125
+          ]
+        },
+        "BUILD_ROAD": {
+          "challenger_per_game": 6.20703125,
+          "challenger_total": 1589,
+          "difference_per_game": 0.015625,
+          "incumbent_per_game": 6.19140625,
+          "incumbent_total": 1585,
+          "paired_95": [
+            -0.15625,
+            0.18359375
+          ]
+        },
+        "BUILD_SETTLEMENT": {
+          "challenger_per_game": 3.9375,
+          "challenger_total": 1008,
+          "difference_per_game": 0.05078125,
+          "incumbent_per_game": 3.88671875,
+          "incumbent_total": 995,
+          "paired_95": [
+            -0.02734375,
+            0.12890625
+          ]
+        },
+        "BUY_DEVELOPMENT_CARD": {
+          "challenger_per_game": 4.93359375,
+          "challenger_total": 1263,
+          "difference_per_game": -0.08984375,
+          "incumbent_per_game": 5.0234375,
+          "incumbent_total": 1286,
+          "paired_95": [
+            -0.2734375,
+            0.08984375
+          ]
+        },
+        "accepted_followups": {
+          "challenger_per_game": 3.87109375,
+          "challenger_total": 991,
+          "difference_per_game": 0.4609375,
+          "incumbent_per_game": 3.41015625,
+          "incumbent_total": 873,
+          "paired_95": [
+            0.27734375,
+            0.640625
+          ]
+        },
+        "bank_exchanges": {
+          "challenger_per_game": 2.7890625,
+          "challenger_total": 714,
+          "difference_per_game": -0.13671875,
+          "incumbent_per_game": 2.92578125,
+          "incumbent_total": 749,
+          "paired_95": [
+            -0.3203125,
+            0.04296875
+          ]
+        },
+        "broadcast": {
+          "challenger_per_game": 2.25390625,
+          "challenger_total": 577,
+          "difference_per_game": -0.28125,
+          "incumbent_per_game": 2.53515625,
+          "incumbent_total": 649,
+          "paired_95": [
+            -0.4765625,
+            -0.08984375
+          ]
+        },
+        "bundle_request": {
+          "challenger_per_game": 4.0078125,
+          "challenger_total": 1026,
+          "difference_per_game": -0.03515625,
+          "incumbent_per_game": 4.04296875,
+          "incumbent_total": 1035,
+          "paired_95": [
+            -0.23828125,
+            0.171875
+          ]
+        },
+        "deals": {
+          "challenger_per_game": 8.94140625,
+          "challenger_total": 2289,
+          "difference_per_game": -0.10546875,
+          "incumbent_per_game": 9.046875,
+          "incumbent_total": 2316,
+          "paired_95": [
+            -0.3515625,
+            0.140625
+          ]
+        },
+        "deals_unlocking_purchase": {
+          "challenger_per_game": 5.25,
+          "challenger_total": 1344,
+          "difference_per_game": 0.0390625,
+          "incumbent_per_game": 5.2109375,
+          "incumbent_total": 1334,
+          "paired_95": [
+            -0.1368164062499999,
+            0.21875
+          ]
+        },
+        "first_1_for_1": {
+          "challenger_per_game": 8.72265625,
+          "challenger_total": 2233,
+          "difference_per_game": 1.39453125,
+          "incumbent_per_game": 7.328125,
+          "incumbent_total": 1876,
+          "paired_95": [
+            1.171875,
+            1.6171875
+          ]
+        },
+        "first_1_for_1_settled": {
+          "challenger_per_game": 4.1875,
+          "challenger_total": 1072,
+          "difference_per_game": 0.51171875,
+          "incumbent_per_game": 3.67578125,
+          "incumbent_total": 941,
+          "paired_95": [
+            0.34765625,
+            0.6796875
+          ]
+        },
+        "first_1_for_1_unfilled": {
+          "challenger_per_game": 4.53515625,
+          "challenger_total": 1161,
+          "difference_per_game": 0.8828125,
+          "incumbent_per_game": 3.65234375,
+          "incumbent_total": 935,
+          "paired_95": [
+            0.6875,
+            1.078125
+          ]
+        },
+        "first_1_for_1_unlock": {
+          "challenger_per_game": 2.2265625,
+          "challenger_total": 570,
+          "difference_per_game": 0.44140625,
+          "incumbent_per_game": 1.78515625,
+          "incumbent_total": 457,
+          "paired_95": [
+            0.3125,
+            0.57421875
+          ]
+        },
+        "first_1_for_2": {
+          "challenger_per_game": 0.86328125,
+          "challenger_total": 221,
+          "difference_per_game": 0.03515625,
+          "incumbent_per_game": 0.828125,
+          "incumbent_total": 212,
+          "paired_95": [
+            -0.0390625,
+            0.109375
+          ]
+        },
+        "first_1_for_2_settled": {
+          "challenger_per_game": 0.17578125,
+          "challenger_total": 45,
+          "difference_per_game": 0.01171875,
+          "incumbent_per_game": 0.1640625,
+          "incumbent_total": 42,
+          "paired_95": [
+            -0.0234375,
+            0.046875
+          ]
+        },
+        "first_1_for_2_unlock": {
+          "challenger_per_game": 0.17578125,
+          "challenger_total": 45,
+          "difference_per_game": 0.01171875,
+          "incumbent_per_game": 0.1640625,
+          "incumbent_total": 42,
+          "paired_95": [
+            -0.0234375,
+            0.046875
+          ]
+        },
+        "first_2_for_1": {
+          "challenger_per_game": 1.24609375,
+          "challenger_total": 319,
+          "difference_per_game": -1.58984375,
+          "incumbent_per_game": 2.8359375,
+          "incumbent_total": 726,
+          "paired_95": [
+            -1.7734375,
+            -1.41015625
+          ]
+        },
+        "first_2_for_1_settled": {
+          "challenger_per_game": 0.4140625,
+          "challenger_total": 106,
+          "difference_per_game": -1.0859375,
+          "incumbent_per_game": 1.5,
+          "incumbent_total": 384,
+          "paired_95": [
+            -1.22265625,
+            -0.953125
+          ]
+        },
+        "first_2_for_1_unlock": {
+          "challenger_per_game": 0.296875,
+          "challenger_total": 76,
+          "difference_per_game": -0.796875,
+          "incumbent_per_game": 1.09375,
+          "incumbent_total": 280,
+          "paired_95": [
+            -0.90234375,
+            -0.69140625
+          ]
+        },
+        "first_2_for_2": {
+          "challenger_per_game": 0.7421875,
+          "challenger_total": 190,
+          "difference_per_game": -0.0078125,
+          "incumbent_per_game": 0.75,
+          "incumbent_total": 192,
+          "paired_95": [
+            -0.078125,
+            0.06640625
+          ]
+        },
+        "first_2_for_2_settled": {
+          "challenger_per_game": 0.29296875,
+          "challenger_total": 75,
+          "difference_per_game": -0.00390625,
+          "incumbent_per_game": 0.296875,
+          "incumbent_total": 76,
+          "paired_95": [
+            -0.05078125,
+            0.04296875
+          ]
+        },
+        "first_2_for_2_unlock": {
+          "challenger_per_game": 0.29296875,
+          "challenger_total": 75,
+          "difference_per_game": -0.00390625,
+          "incumbent_per_game": 0.296875,
+          "incumbent_total": 76,
+          "paired_95": [
+            -0.05078125,
+            0.04296875
+          ]
+        },
+        "followups": {
+          "challenger_per_game": 13.49609375,
+          "challenger_total": 3455,
+          "difference_per_game": 0.3359375,
+          "incumbent_per_game": 13.16015625,
+          "incumbent_total": 3369,
+          "paired_95": [
+            -0.09765625,
+            0.7734375
+          ]
+        },
+        "incoming_deals": {
+          "challenger_per_game": 3.6875,
+          "challenger_total": 944,
+          "difference_per_game": -0.2734375,
+          "incumbent_per_game": 3.9609375,
+          "incumbent_total": 1014,
+          "paired_95": [
+            -0.4453125,
+            -0.11328125
+          ]
+        },
+        "incoming_replies": {
+          "challenger_per_game": 16.50390625,
+          "challenger_total": 4225,
+          "difference_per_game": -0.44140625,
+          "incumbent_per_game": 16.9453125,
+          "incumbent_total": 4338,
+          "paired_95": [
+            -0.99609375,
+            0.09765625
+          ]
+        },
+        "incoming_willing": {
+          "challenger_per_game": 4.1328125,
+          "challenger_total": 1058,
+          "difference_per_game": -0.35546875,
+          "incumbent_per_game": 4.48828125,
+          "incumbent_total": 1149,
+          "paired_95": [
+            -0.54296875,
+            -0.1796875
+          ]
+        },
+        "invited": {
+          "challenger_per_game": 38.18359375,
+          "challenger_total": 9775,
+          "difference_per_game": -0.55859375,
+          "incumbent_per_game": 38.7421875,
+          "incumbent_total": 9918,
+          "paired_95": [
+            -1.56640625,
+            0.45703125
+          ]
+        },
+        "multi_deal_turns": {
+          "challenger_per_game": 1.453125,
+          "challenger_total": 372,
+          "difference_per_game": 0.00390625,
+          "incumbent_per_game": 1.44921875,
+          "incumbent_total": 371,
+          "paired_95": [
+            -0.109375,
+            0.11328125
+          ]
+        },
+        "multi_recipient": {
+          "challenger_per_game": 10.859375,
+          "challenger_total": 2780,
+          "difference_per_game": -0.4453125,
+          "incumbent_per_game": 11.3046875,
+          "incumbent_total": 2894,
+          "paired_95": [
+            -0.859375,
+            -0.0390625
+          ]
+        },
+        "offer_bearing_turns": {
+          "challenger_per_game": 11.57421875,
+          "challenger_total": 2963,
+          "difference_per_game": -0.16796875,
+          "incumbent_per_game": 11.7421875,
+          "incumbent_total": 3006,
+          "paired_95": [
+            -0.375,
+            0.03515625
+          ]
+        },
+        "offers": {
+          "challenger_per_game": 25.0703125,
+          "challenger_total": 6418,
+          "difference_per_game": 0.16796875,
+          "incumbent_per_game": 24.90234375,
+          "incumbent_total": 6375,
+          "paired_95": [
+            -0.3984375,
+            0.7421875
+          ]
+        },
+        "outgoing_cards_acquired": {
+          "challenger_per_game": 9.6953125,
+          "challenger_total": 2482,
+          "difference_per_game": -0.12890625,
+          "incumbent_per_game": 9.82421875,
+          "incumbent_total": 2515,
+          "paired_95": [
+            -0.41015625,
+            0.1484375
+          ]
+        },
+        "outgoing_cards_paid": {
+          "challenger_per_game": 11.453125,
+          "challenger_total": 2932,
+          "difference_per_game": -0.78125,
+          "incumbent_per_game": 12.234375,
+          "incumbent_total": 3132,
+          "paired_95": [
+            -1.15625,
+            -0.421875
+          ]
+        },
+        "points": {
+          "challenger_per_game": 7.91796875,
+          "challenger_total": 2027,
+          "difference_per_game": 0.03125,
+          "incumbent_per_game": 7.88671875,
+          "incumbent_total": 2019,
+          "paired_95": [
+            -0.11328125,
+            0.17578125
+          ]
+        },
+        "purchases": {
+          "challenger_per_game": 16.6328125,
+          "challenger_total": 4258,
+          "difference_per_game": -0.04296875,
+          "incumbent_per_game": 16.67578125,
+          "incumbent_total": 4269,
+          "paired_95": [
+            -0.3046875,
+            0.21484375
+          ]
+        },
+        "purchases_after_deal": {
+          "challenger_per_game": 4.31640625,
+          "challenger_total": 1105,
+          "difference_per_game": 0.078125,
+          "incumbent_per_game": 4.23828125,
+          "incumbent_total": 1085,
+          "paired_95": [
+            -0.08984375,
+            0.24609375
+          ]
+        },
+        "replies": {
+          "challenger_per_game": 38.18359375,
+          "challenger_total": 9775,
+          "difference_per_game": -0.55859375,
+          "incumbent_per_game": 38.7421875,
+          "incumbent_total": 9918,
+          "paired_95": [
+            -1.56640625,
+            0.45703125
+          ]
+        },
+        "unfilled_1_for_1_later_filled_same_ask": {
+          "challenger_per_game": 1.4140625,
+          "challenger_total": 362,
+          "difference_per_game": 0.52734375,
+          "incumbent_per_game": 0.88671875,
+          "incumbent_total": 227,
+          "paired_95": [
+            0.40625,
+            0.6484375
+          ]
+        },
+        "unfilled_1_for_1_raised_for_same_ask": {
+          "challenger_per_game": 2.234375,
+          "challenger_total": 572,
+          "difference_per_game": 0.8984375,
+          "incumbent_per_game": 1.3359375,
+          "incumbent_total": 342,
+          "paired_95": [
+            0.74609375,
+            1.05078125
+          ]
+        },
+        "unfilled_1_for_1_settled_raise_for_same_ask": {
+          "challenger_per_game": 1.15234375,
+          "challenger_total": 295,
+          "difference_per_game": 0.51171875,
+          "incumbent_per_game": 0.640625,
+          "incumbent_total": 164,
+          "paired_95": [
+            0.40625,
+            0.6171875
+          ]
+        },
+        "unfilled_1_for_1_with_a_retry": {
+          "challenger_per_game": 3.7890625,
+          "challenger_total": 970,
+          "difference_per_game": 0.84765625,
+          "incumbent_per_game": 2.94140625,
+          "incumbent_total": 753,
+          "paired_95": [
+            0.6640625,
+            1.03125
+          ]
+        },
+        "willing": {
+          "challenger_per_game": 11.296875,
+          "challenger_total": 2892,
+          "difference_per_game": -0.40234375,
+          "incumbent_per_game": 11.69921875,
+          "incumbent_total": 2995,
+          "paired_95": [
+            -0.7657226562499999,
+            -0.03125
+          ]
+        },
+        "win": {
+          "challenger_per_game": 0.37109375,
+          "challenger_total": 95,
+          "difference_per_game": 0.0234375,
+          "incumbent_per_game": 0.34765625,
+          "incumbent_total": 89,
+          "paired_95": [
+            -0.01953125,
+            0.06640625
+          ]
+        }
+      },
+      "pairs": 256,
+      "ratios": {
+        "first_1_for_1_settled_per_first_1_for_1": {
+          "challenger": 0.4800716524854456,
+          "difference": -0.021527494636089606,
+          "incumbent": 0.5015991471215352,
+          "paired_95": [
+            -0.03916578741133034,
+            -0.003838681996779029
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_per_offer_bearing_turns": {
+          "challenger": 0.10766115423557206,
+          "difference": -0.13385581183229223,
+          "incumbent": 0.24151696606786427,
+          "paired_95": [
+            -0.14815253515627125,
+            -0.1198596754383826
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "first_2_for_1_settled_per_first_2_for_1": {
+          "challenger": 0.3322884012539185,
+          "difference": -0.19663721858079225,
+          "incumbent": 0.5289256198347108,
+          "paired_95": [
+            -0.24520719546265535,
+            -0.14630743032316543
+          ],
+          "resamples_with_positive_denominators": 20000
+        },
+        "outgoing_cards_paid_per_outgoing_cards_acquired": {
+          "challenger": 1.1813053988718776,
+          "difference": -0.06402263293726751,
+          "incumbent": 1.245328031809145,
+          "paired_95": [
+            -0.08229055028901877,
+            -0.04612678999137443
+          ],
+          "resamples_with_positive_denominators": 20000
+        }
+      },
+      "win_difference_range_if_censored": [
+        0.0234375,
+        0.0234375
+      ]
+    }
+  },
+  "source": {
+    "candidate_sha256": "bf2fd27310b9c40f05d9e1053562299e76698b0c375abe609e32422a610dd7c9",
+    "control": {
+      "engine": {
+        "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "distribution": "catanatron",
+        "number_placement": "official_spiral",
+        "seed_offset": 1,
+        "source_url": "https://github.com/bcollazo/catanatron.git",
+        "version": "3.3.0"
+      },
+      "files": {
+        "arena.py": "dc114a0cb7968a77987f3f2bb3c587df78fd70452a6fd91720804a841b03d966",
+        "dynamic_market.py": "4148b057366b8a1431093f4bd0de2d89ac4f2fd5fb01aa1199eb7d60ecbc2415",
+        "dynamic_trade_policy.py": "35d1bcfdbbcb02847cf38687a86290098fa20906399b66f110738d1cbd7861fa",
+        "e2e_game.py": "2f4668bbadc88c42cf68bbcf36f201cf98a581285843c0395ed4c6298f83c373",
+        "e2e_v9.py": "e229497f5aa21de1ed309537369094f1c751dc7120178bc29feb594ee8706fab"
+      },
+      "release": {
+        "files": 149,
+        "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+        "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21"
+      }
+    },
+    "control_archive_sha256": "48290aa5e74efafea4738bdb99a04cad51352fcf19cd281c510b7c1d147ecf66",
+    "evaluate_sha256": "3220dcc263723971c853e927a540595bf74aa09e66ffe0385f0d1db7a6c24762",
+    "protocol_sha256": "0f874d775c37f70465a1f917c93c9b75d18e0324c8fdada715bb56fa91ed2797",
+    "runtime": {
+      "engine": {
+        "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "distribution": "catanatron",
+        "number_placement": "official_spiral",
+        "seed_offset": 1,
+        "source_url": "https://github.com/bcollazo/catanatron.git",
+        "version": "3.3.0"
+      },
+      "files": {
+        "arena.py": "dc114a0cb7968a77987f3f2bb3c587df78fd70452a6fd91720804a841b03d966",
+        "dynamic_market.py": "03ee5899d0778adb6c65f4a543f6da17390d6b226aa66c24fa75af44b804a31e",
+        "dynamic_trade_policy.py": "35d1bcfdbbcb02847cf38687a86290098fa20906399b66f110738d1cbd7861fa",
+        "e2e_game.py": "2f4668bbadc88c42cf68bbcf36f201cf98a581285843c0395ed4c6298f83c373",
+        "e2e_v9.py": "e229497f5aa21de1ed309537369094f1c751dc7120178bc29feb594ee8706fab"
+      },
+      "release": {
+        "files": 149,
+        "revision": "6758396fa9cb913855cd64fba9c4027299f80205",
+        "source_sha256": "8654cbcc5ef9bd338e19c76ea6db69a8b35e30dfa2c6ee7f1a34aabfbd019d21"
+      }
+    }
+  }
+}

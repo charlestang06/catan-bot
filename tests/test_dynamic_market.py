@@ -133,7 +133,8 @@ def test_explicit_rejection_depends_on_price_seat_and_material_position(game):
     first = market.post(0, game.version, (1,), WOOD, WHEAT)
     market.respond(first, 1, reply(first, False))
     declined = market.history_for(game.observe())
-    assert declined == TurnHistory(3, frozenset({(1, WOOD, WHEAT)}))
+    sent = frozenset({(1, WOOD, WHEAT)})
+    assert declined == TurnHistory(3, declined=sent, attempted=sent)
     with pytest.raises(ValueError, match="already declined"):
         market.post(0, game.version, (1, 2), WOOD, WHEAT)
     # A different price to the same recipient remains available.
@@ -145,7 +146,7 @@ def test_explicit_rejection_depends_on_price_seat_and_material_position(game):
     market.respond(intervening, 2, reply(intervening, True))
     market.select(intervening, 0, 2)
     live = market.history_for(game.observe())
-    assert live.remaining == 1 and not live.declined
+    assert live.remaining == 1 and not live.declined and not live.attempted
     assert declined.declined  # A saved policy view is immutable.
     later = market.post(0, game.version, (1,), WOOD, WHEAT)
     assert later.quote_id != first.quote_id
@@ -174,6 +175,9 @@ def test_cancel_expiry_withdrawal_and_late_replies_move_no_cards(game):
     with pytest.raises(ValueError):
         market.response_view(second, 3)
     market.expire(second)
+    history = market.history_for(game.observe())
+    assert history.attempted == {(1, WOOD, BRICK), (2, WOOD, BRICK)}
+    assert not history.declined
     third = market.post(0, version, (1,), WOOD, BRICK)
     assert tuple(game.observe(p).hand for p in range(4)) == before
     game.step(Action("END_TURN"))

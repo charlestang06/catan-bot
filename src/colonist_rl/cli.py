@@ -71,7 +71,8 @@ def parser():
             choices=(*V9_PLAYERS, "v8", "planner", "heuristic", "random", "greedy_no_trade"),
             help=(
                 "v9 defaults to robber forecasting, neural spending and replies, and dynamic "
-                "outgoing trades. v9-dynamic-control plays the previous dynamic release. "
+                "outgoing trades. v9-dynamic-control and v9-direct-price use classic V9 "
+                "with direct pricing, and v9-negotiated uses classic V9 with negotiated pricing. "
                 "v9-directed, v9-robber, v9-neural-value, and v9-robber-neural-value "
                 "make single-recipient offers. "
                 "v8 and planner select the earlier planner"

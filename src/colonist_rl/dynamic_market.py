@@ -54,6 +54,7 @@ class TurnHistory:
     remaining: int
     declined: frozenset[DeclinedPrice] = frozenset()
     settled: tuple[TradeOffer, ...] = ()
+    attempted: frozenset[DeclinedPrice] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -81,6 +82,7 @@ class Submission:
     turn: int
     proposer: int
     position: tuple
+    terms: QuoteRequest | None = None
 
 
 class TurnLedger:
@@ -114,17 +116,25 @@ class TurnLedger:
 
     def history_for(self, view: Observation) -> TurnHistory:
         self._advance(view)
+        position = _material_position(view)
+        attempted = frozenset(
+            (seat, token.terms.give, token.terms.receive)
+            for token in self._submissions
+            if token.position == position and token.terms is not None
+            for seat in token.terms.audience
+        )
         return TurnHistory(
             self.max_offers - len(self._submissions),
-            frozenset(self._declined.get(_material_position(view), ())),
+            frozenset(self._declined.get(position, ())),
             tuple(self._settled.values()),
+            attempted,
         )
 
-    def submitted(self, view: Observation) -> Submission:
+    def submitted(self, view: Observation, terms: QuoteRequest | None = None) -> Submission:
         self._advance(view)
         if len(self._submissions) >= self.max_offers:
             raise ValueError("turn offer budget exhausted")
-        token = Submission(view.context.turn_number, view.player_id, _material_position(view))
+        token = Submission(view.context.turn_number, view.player_id, _material_position(view), terms)
         self._submissions.add(token)
         return token
 
@@ -231,7 +241,7 @@ class Market:
                 raise ValueError("invalid audience, terms, or proposer inventory")
             if (seat, quote.give, quote.receive) in history.declined:
                 raise ValueError("recipient already declined these terms in this position")
-        self._submission = self.ledger.submitted(view)
+        self._submission = self.ledger.submitted(view, terms)
         self.active = quote
         self.history.append(Event(quote, "posted", proposer))
         return quote
