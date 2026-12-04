@@ -4,6 +4,8 @@ The repaired opener won **19/64** against three stock v8 rivals on the independe
 
 The first learned openers lost all 32 games on the direct v8 panel. Their two settlements averaged 11.1 expected resource cards per 36 rolls with SSL and 15.3 without, against 20.1 for v8. The SSL opener chose a port on every first placement. The model without SSL had zero wheat production on every assignment. Only the two focal settlements varied. [Original comparison](v8-match.json)
 
+The later fixed epoch-180 SSL snapshot won 40/128 games against three v8 rivals, versus 37/128 for the fixed epoch-60 version on the same 32 boards. The snapshot page includes the checkpoint, loading example and paired results. [Epoch-180 snapshot](opening-ssl-180/README.md)
+
 ## Comparison against three v8 rivals
 
 Each row covers the same eight new boards played in all four focal seats. Each seat rotation starts a separate game with its own dice stream, so stock can win more or fewer than eight. Production is the expected number of cards from the two settlements over 36 fair rolls, before robber or bank effects. [Game-by-game results](opening-repair-match.json)
