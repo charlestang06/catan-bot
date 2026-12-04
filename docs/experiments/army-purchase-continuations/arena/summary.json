@@ -1,0 +1,413 @@
+{
+  "panels": {
+    "all": {
+      "boards": 128,
+      "eligible": 49,
+      "wins": {
+        "stock": 39,
+        "priced": 38,
+        "army": 38,
+        "continuation": 39
+      },
+      "buys": {
+        "stock": 0,
+        "priced": 3,
+        "army": 1,
+        "continuation": 0
+      },
+      "mean_capped_vp": {
+        "stock": 7.6171875,
+        "priced": 7.59375,
+        "army": 7.5859375,
+        "continuation": 7.6171875
+      },
+      "paired": {
+        "continuation_vs_stock": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 0,
+          "different_table_winner": 0
+        },
+        "continuation_vs_priced": {
+          "delta_pp": 0.78125,
+          "ci95_pp": [
+            0.0,
+            2.34375
+          ],
+          "gained": [
+            998731123
+          ],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 3,
+          "different_table_winner": 2
+        },
+        "continuation_vs_army": {
+          "delta_pp": 0.78125,
+          "ci95_pp": [
+            0.0,
+            2.34375
+          ],
+          "gained": [
+            998731123
+          ],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 1,
+          "different_table_winner": 1
+        },
+        "priced_vs_stock": {
+          "delta_pp": -0.78125,
+          "ci95_pp": [
+            -2.34375,
+            0.0
+          ],
+          "gained": [],
+          "lost": [
+            998731123
+          ],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 3,
+          "different_table_winner": 2
+        },
+        "army_vs_stock": {
+          "delta_pp": -0.78125,
+          "ci95_pp": [
+            -2.34375,
+            0.0
+          ],
+          "gained": [],
+          "lost": [
+            998731123
+          ],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 1,
+          "different_table_winner": 1
+        }
+      },
+      "eligible_mechanisms": {
+        "stock": {
+          "exact_site_eventually": 49,
+          "exact_site_by_four": 49,
+          "next_city_eventually": 38,
+          "next_city_by_four": 19,
+          "army_claim_eventually": 6,
+          "army_claim_by_four": 0,
+          "army_at_finish": 6,
+          "rival_finished_by_four": 6
+        },
+        "priced": {
+          "exact_site_eventually": 48,
+          "exact_site_by_four": 47,
+          "next_city_eventually": 36,
+          "next_city_by_four": 18,
+          "army_claim_eventually": 6,
+          "army_claim_by_four": 2,
+          "army_at_finish": 6,
+          "rival_finished_by_four": 6
+        },
+        "army": {
+          "exact_site_eventually": 48,
+          "exact_site_by_four": 48,
+          "next_city_eventually": 37,
+          "next_city_by_four": 19,
+          "army_claim_eventually": 5,
+          "army_claim_by_four": 0,
+          "army_at_finish": 5,
+          "rival_finished_by_four": 6
+        },
+        "continuation": {
+          "exact_site_eventually": 49,
+          "exact_site_by_four": 49,
+          "next_city_eventually": 38,
+          "next_city_by_four": 19,
+          "army_claim_eventually": 6,
+          "army_claim_by_four": 0,
+          "army_at_finish": 6,
+          "rival_finished_by_four": 6
+        }
+      }
+    },
+    "peers": {
+      "boards": 64,
+      "eligible": 23,
+      "wins": {
+        "stock": 15,
+        "priced": 15,
+        "army": 15,
+        "continuation": 15
+      },
+      "buys": {
+        "stock": 0,
+        "priced": 2,
+        "army": 0,
+        "continuation": 0
+      },
+      "mean_capped_vp": {
+        "stock": 7.34375,
+        "priced": 7.359375,
+        "army": 7.34375,
+        "continuation": 7.34375
+      },
+      "paired": {
+        "continuation_vs_stock": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 0,
+          "different_table_winner": 0
+        },
+        "continuation_vs_priced": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 2,
+          "different_table_winner": 1
+        },
+        "continuation_vs_army": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 0,
+          "different_table_winner": 0
+        },
+        "priced_vs_stock": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 2,
+          "different_table_winner": 1
+        },
+        "army_vs_stock": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 0,
+          "different_table_winner": 0
+        }
+      },
+      "eligible_mechanisms": {
+        "stock": {
+          "exact_site_eventually": 23,
+          "exact_site_by_four": 23,
+          "next_city_eventually": 19,
+          "next_city_by_four": 10,
+          "army_claim_eventually": 2,
+          "army_claim_by_four": 0,
+          "army_at_finish": 3,
+          "rival_finished_by_four": 4
+        },
+        "priced": {
+          "exact_site_eventually": 23,
+          "exact_site_by_four": 22,
+          "next_city_eventually": 18,
+          "next_city_by_four": 9,
+          "army_claim_eventually": 3,
+          "army_claim_by_four": 2,
+          "army_at_finish": 4,
+          "rival_finished_by_four": 4
+        },
+        "army": {
+          "exact_site_eventually": 23,
+          "exact_site_by_four": 23,
+          "next_city_eventually": 19,
+          "next_city_by_four": 10,
+          "army_claim_eventually": 2,
+          "army_claim_by_four": 0,
+          "army_at_finish": 3,
+          "rival_finished_by_four": 4
+        },
+        "continuation": {
+          "exact_site_eventually": 23,
+          "exact_site_by_four": 23,
+          "next_city_eventually": 19,
+          "next_city_by_four": 10,
+          "army_claim_eventually": 2,
+          "army_claim_by_four": 0,
+          "army_at_finish": 3,
+          "rival_finished_by_four": 4
+        }
+      }
+    },
+    "mixed": {
+      "boards": 64,
+      "eligible": 26,
+      "wins": {
+        "stock": 24,
+        "priced": 23,
+        "army": 23,
+        "continuation": 24
+      },
+      "buys": {
+        "stock": 0,
+        "priced": 1,
+        "army": 1,
+        "continuation": 0
+      },
+      "mean_capped_vp": {
+        "stock": 7.890625,
+        "priced": 7.828125,
+        "army": 7.828125,
+        "continuation": 7.890625
+      },
+      "paired": {
+        "continuation_vs_stock": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "gained": [],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 0,
+          "different_table_winner": 0
+        },
+        "continuation_vs_priced": {
+          "delta_pp": 1.5625,
+          "ci95_pp": [
+            0.0,
+            4.6875
+          ],
+          "gained": [
+            998731123
+          ],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 1,
+          "different_table_winner": 1
+        },
+        "continuation_vs_army": {
+          "delta_pp": 1.5625,
+          "ci95_pp": [
+            0.0,
+            4.6875
+          ],
+          "gained": [
+            998731123
+          ],
+          "lost": [],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 1,
+          "different_table_winner": 1
+        },
+        "priced_vs_stock": {
+          "delta_pp": -1.5625,
+          "ci95_pp": [
+            -4.6875,
+            0.0
+          ],
+          "gained": [],
+          "lost": [
+            998731123
+          ],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 1,
+          "different_table_winner": 1
+        },
+        "army_vs_stock": {
+          "delta_pp": -1.5625,
+          "ci95_pp": [
+            -4.6875,
+            0.0
+          ],
+          "gained": [],
+          "lost": [
+            998731123
+          ],
+          "exact_p_two_sided": 1.0,
+          "different_first_move": 1,
+          "different_table_winner": 1
+        }
+      },
+      "eligible_mechanisms": {
+        "stock": {
+          "exact_site_eventually": 26,
+          "exact_site_by_four": 26,
+          "next_city_eventually": 19,
+          "next_city_by_four": 9,
+          "army_claim_eventually": 4,
+          "army_claim_by_four": 0,
+          "army_at_finish": 3,
+          "rival_finished_by_four": 2
+        },
+        "priced": {
+          "exact_site_eventually": 25,
+          "exact_site_by_four": 25,
+          "next_city_eventually": 18,
+          "next_city_by_four": 9,
+          "army_claim_eventually": 3,
+          "army_claim_by_four": 0,
+          "army_at_finish": 2,
+          "rival_finished_by_four": 2
+        },
+        "army": {
+          "exact_site_eventually": 25,
+          "exact_site_by_four": 25,
+          "next_city_eventually": 18,
+          "next_city_by_four": 9,
+          "army_claim_eventually": 3,
+          "army_claim_by_four": 0,
+          "army_at_finish": 2,
+          "rival_finished_by_four": 2
+        },
+        "continuation": {
+          "exact_site_eventually": 26,
+          "exact_site_by_four": 26,
+          "next_city_eventually": 19,
+          "next_city_by_four": 9,
+          "army_claim_eventually": 4,
+          "army_claim_by_four": 0,
+          "army_at_finish": 3,
+          "rival_finished_by_four": 2
+        }
+      }
+    }
+  },
+  "gates": {
+    "at_least_two_pp_over_stock": false,
+    "positive_lower_bound": false,
+    "nonnegative_in_both_fields": true,
+    "matches_or_beats_both_pricers": true
+  },
+  "passed": false,
+  "examples": {
+    "priced_gained": 998731123,
+    "priced_first_change": 998731064,
+    "army_gained": 998731123,
+    "army_first_change": 998731123
+  },
+  "journal_sha256": "6f1da69f5f7ba84a7bb2bc5ea50313a42eaaacbacbbb9e88f3fd858622485a8e",
+  "freeze_sha256": "196075e2390e45db5a115a9078b86a3e50c648a3b8652e6a136c2351aaf986ce"
+}
