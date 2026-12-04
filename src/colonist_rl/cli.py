@@ -64,7 +64,7 @@ def parser():
         command.add_argument(
             "--baseline",
             choices=(*V9_PLAYERS, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
-            help="opponents default to the same dynamic V9 preset, or heuristic for other candidates",
+            help="opponents default to the same dynamic preset, or heuristic for other candidates",
         )
         command.add_argument(
             "--candidate",
@@ -139,7 +139,7 @@ def main(argv=None):
     args = command_parser.parse_args(argv)
     if args.command in ("simulate", "evaluate"):
         if args.candidate is None:
-            args.candidate = "heuristic" if getattr(args, "checkpoint", None) else "v9"
+            args.candidate = "heuristic" if getattr(args, "checkpoint", None) else "v10"
         elif args.candidate == "v8":
             args.candidate = "planner"
         if args.baseline is None:

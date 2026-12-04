@@ -10,6 +10,7 @@ from colonist_rl.contracts import TradeOffer
 from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
 from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
 from colonist_rl.negotiated_pricing import NegotiatedPricePolicy
+from colonist_rl.planner.v9_presets import v9_market_type
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)
@@ -105,6 +106,23 @@ def test_desktop_prices_up_after_an_unsuccessful_city_offer(receipts):
     second = first.copy()
     second[0], second[5], second[22] = None, 42, receipts
     assert negotiated.choose(second) == (-2, 1 << 0, *two_bricks, *ORE)
+
+
+@pytest.mark.parametrize("selector", ["v10", "v9-discard-value", "v10-pilot"])
+def test_release_ladder_quotes_the_two_stocked_native_seats_and_observes_refusals(selector):
+    ore_pair = (0, 0, 0, 0, 2)
+    bricks = (0, 2, 0, 0, 0)
+    first = packet(41, board=True, hand=ore_pair)
+    first[13] = [
+        [i, 3, sum(cards), 0 if i == 3 else 7, 0, 0, 3, 0, 0, False, False, cards]
+        for i, cards in enumerate((bricks, bricks, EMPTY, ore_pair))
+    ]
+    worker = DesktopMarketPolicy(_Session(selector), v9_market_type(selector))
+    expected = (-2, (1 << 0) | (1 << 1), *ORE, *bricks) if selector == "v10" else (0,)
+    assert worker.choose(first) == expected
+    second = first.copy()
+    second[0], second[5], second[22] = None, 42, [[41, 14, 0, 0], [41, 14, 1, 0]]
+    assert worker.choose(second) == (0,)
 
 
 def test_correlated_replies_from_grouped_quotes_and_multiple_sales(worker, monkeypatch):
