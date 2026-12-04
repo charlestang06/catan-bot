@@ -1,0 +1,176 @@
+{
+  "screen": {
+    "robber": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 24,
+        "variant_wins": 23,
+        "gained": 2,
+        "lost": 3,
+        "delta_pp": -1.5625,
+        "ci95_pp": [
+          -7.8125,
+          4.6875
+        ],
+        "changed_games": 44,
+        "interventions": {
+          "MOVE_ROBBER": 92
+        }
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 8,
+        "variant_wins": 5,
+        "gained": 0,
+        "lost": 3,
+        "delta_pp": -9.375,
+        "ci95_pp": [
+          -18.75,
+          0.0
+        ],
+        "changed_games": 25,
+        "interventions": {
+          "MOVE_ROBBER": 51
+        }
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 16,
+        "variant_wins": 18,
+        "gained": 2,
+        "lost": 0,
+        "delta_pp": 6.25,
+        "ci95_pp": [
+          0.0,
+          15.625
+        ],
+        "changed_games": 19,
+        "interventions": {
+          "MOVE_ROBBER": 41
+        }
+      }
+    },
+    "opening_cautious": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 24,
+        "variant_wins": 21,
+        "gained": 2,
+        "lost": 5,
+        "delta_pp": -4.6875,
+        "ci95_pp": [
+          -12.5,
+          3.125
+        ],
+        "changed_games": 49,
+        "interventions": {
+          "BUILD_SETTLEMENT": 10,
+          "MOVE_ROBBER": 93
+        }
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 8,
+        "variant_wins": 4,
+        "gained": 0,
+        "lost": 4,
+        "delta_pp": -12.5,
+        "ci95_pp": [
+          -25.0,
+          -3.125
+        ],
+        "changed_games": 27,
+        "interventions": {
+          "BUILD_SETTLEMENT": 6,
+          "MOVE_ROBBER": 50
+        }
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 16,
+        "variant_wins": 17,
+        "gained": 2,
+        "lost": 1,
+        "delta_pp": 3.125,
+        "ci95_pp": [
+          -6.25,
+          12.5
+        ],
+        "changed_games": 22,
+        "interventions": {
+          "MOVE_ROBBER": 43,
+          "BUILD_SETTLEMENT": 4
+        }
+      }
+    },
+    "opening_active": {
+      "all": {
+        "boards": 64,
+        "stock_wins": 24,
+        "variant_wins": 20,
+        "gained": 2,
+        "lost": 6,
+        "delta_pp": -6.25,
+        "ci95_pp": [
+          -14.0625,
+          1.5625
+        ],
+        "changed_games": 52,
+        "interventions": {
+          "BUILD_SETTLEMENT": 22,
+          "MOVE_ROBBER": 96
+        }
+      },
+      "peers": {
+        "boards": 32,
+        "stock_wins": 8,
+        "variant_wins": 3,
+        "gained": 0,
+        "lost": 5,
+        "delta_pp": -15.625,
+        "ci95_pp": [
+          -28.125,
+          -3.125
+        ],
+        "changed_games": 28,
+        "interventions": {
+          "BUILD_SETTLEMENT": 13,
+          "MOVE_ROBBER": 53
+        }
+      },
+      "mixed": {
+        "boards": 32,
+        "stock_wins": 16,
+        "variant_wins": 17,
+        "gained": 2,
+        "lost": 1,
+        "delta_pp": 3.125,
+        "ci95_pp": [
+          -6.25,
+          12.5
+        ],
+        "changed_games": 24,
+        "interventions": {
+          "MOVE_ROBBER": 43,
+          "BUILD_SETTLEMENT": 9
+        }
+      }
+    }
+  },
+  "selected": "robber",
+  "sha256": {
+    "expanded.pt": "96629c9cb8b621264afefcb8341bfdaace108a70202861321bc0de5328341a5d",
+    "opening.json": "63714f3f58f00c0a59a897d125d62e00bf05a14e4a4a60d7b363f39852750f54",
+    "controls.py": "f233273ceda3a896bc7fbb55e1304adbed203d17dfa01aec84e1980a682097db",
+    "replication-controls.jsonl.gz": "dcb38b102412db6126633912563a07ff5ff988cbfef415ce3d4e682c7a3bb880",
+    "opening.py": "b288b60ae2db2c5ede5dcce02a5709aa72ad6351eae743cf86dd3f1bc5b23986",
+    "policy.py": "433d2663eaa587b16dd3534fb937c88053f647391da65b51f9bc19625d34233c",
+    "capture.py": "ff449455dc706ab84eb3a2a2df00f5a43bc74346c44ea9d861fe1ba15c68f3d8",
+    "train.py": "f98e0c6e217ca9939a6bdeb84ab3a05708b69cd2fbc0e91c42dce20f437534ff",
+    "tournament.py": "f128c02e362c9edc01fed26c2de2dd86c2c2a0f000ab1a62139dcabe113a0d11",
+    "games.jsonl.gz": "e03523b99e7678e6e497c262dc6d87eefd2ea9b539918341dca1d338faf6e563",
+    "PROTOCOL.md": "0556d15edc01698bb4449ac311f3c38d8e54b9f4138b0ec98a47eafc24af402a",
+    "simulator_and_tools": "dfb7aa622001f06aeae7a78778c7cc6afbe938939a61b01093ada94932df3306",
+    "engine_commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00"
+  }
+}

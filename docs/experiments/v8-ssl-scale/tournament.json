@@ -1,0 +1,153 @@
+{
+  "selected": "robber",
+  "confirmation": {
+    "all": {
+      "boards": 256,
+      "stock_wins": 87,
+      "variant_wins": 90,
+      "gained": 29,
+      "lost": 26,
+      "delta_pp": 1.171875,
+      "ci95_pp": [
+        -4.296875,
+        6.640625
+      ],
+      "changed_games": 195,
+      "interventions": {
+        "MOVE_ROBBER": 368
+      }
+    },
+    "peers": {
+      "boards": 128,
+      "stock_wins": 35,
+      "variant_wins": 32,
+      "gained": 9,
+      "lost": 12,
+      "delta_pp": -2.34375,
+      "ci95_pp": [
+        -9.375,
+        4.6875
+      ],
+      "changed_games": 97,
+      "interventions": {
+        "MOVE_ROBBER": 174
+      }
+    },
+    "mixed": {
+      "boards": 128,
+      "stock_wins": 52,
+      "variant_wins": 58,
+      "gained": 20,
+      "lost": 14,
+      "delta_pp": 4.6875,
+      "ci95_pp": [
+        -3.90625,
+        13.28125
+      ],
+      "changed_games": 98,
+      "interventions": {
+        "MOVE_ROBBER": 194
+      }
+    }
+  },
+  "replication": {
+    "all": {
+      "boards": 512,
+      "stock_wins": 156,
+      "variant_wins": 158,
+      "gained": 45,
+      "lost": 43,
+      "delta_pp": 0.390625,
+      "ci95_pp": [
+        -3.125,
+        3.90625
+      ],
+      "changed_games": 387,
+      "interventions": {
+        "MOVE_ROBBER": 824
+      }
+    },
+    "peers": {
+      "boards": 256,
+      "stock_wins": 61,
+      "variant_wins": 62,
+      "gained": 23,
+      "lost": 22,
+      "delta_pp": 0.390625,
+      "ci95_pp": [
+        -4.6875,
+        5.46875
+      ],
+      "changed_games": 193,
+      "interventions": {
+        "MOVE_ROBBER": 414
+      }
+    },
+    "mixed": {
+      "boards": 256,
+      "stock_wins": 95,
+      "variant_wins": 96,
+      "gained": 22,
+      "lost": 21,
+      "delta_pp": 0.390625,
+      "ci95_pp": [
+        -4.6875,
+        5.46875
+      ],
+      "changed_games": 194,
+      "interventions": {
+        "MOVE_ROBBER": 410
+      }
+    }
+  },
+  "combined": {
+    "all": {
+      "boards": 768,
+      "stock_wins": 243,
+      "variant_wins": 248,
+      "gained": 74,
+      "lost": 69,
+      "delta_pp": 0.6510416666666666,
+      "ci95_pp": [
+        -2.34375,
+        3.6458333333333335
+      ],
+      "changed_games": 582,
+      "interventions": {
+        "MOVE_ROBBER": 1192
+      }
+    },
+    "peers": {
+      "boards": 384,
+      "stock_wins": 96,
+      "variant_wins": 94,
+      "gained": 32,
+      "lost": 34,
+      "delta_pp": -0.5208333333333334,
+      "ci95_pp": [
+        -4.6875,
+        3.6458333333333335
+      ],
+      "changed_games": 290,
+      "interventions": {
+        "MOVE_ROBBER": 588
+      }
+    },
+    "mixed": {
+      "boards": 384,
+      "stock_wins": 147,
+      "variant_wins": 154,
+      "gained": 42,
+      "lost": 35,
+      "delta_pp": 1.8229166666666667,
+      "ci95_pp": [
+        -2.6041666666666665,
+        6.25
+      ],
+      "changed_games": 292,
+      "interventions": {
+        "MOVE_ROBBER": 604
+      }
+    }
+  }
+}
