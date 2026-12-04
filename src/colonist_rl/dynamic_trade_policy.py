@@ -119,7 +119,7 @@ def _continuation_values(own, prices, after, values, supply):
     return upside
 
 
-def _partner_values(view, seat, hands, give, receive, buyer_gain):
+def _partner_values(view, seat, hands, give, receive, buyer_gain, *, weights=None, by_hand=False):
     """Estimate both willingness and what funding this particular opponent costs the buyer."""
     economy = _Purchases(view, seat)
     payable = (hands[None, :, :] >= receive[:, None, :]).all(-1)
@@ -133,39 +133,76 @@ def _partner_values(view, seat, hands, give, receive, buyer_gain):
     willingness = payable / (
         1 + np.exp(np.clip(-6 * (benefits - their_risk * buyer_gain[:, None]), -40, 40))
     )
-    odds = willingness.mean(axis=1)
+    # Keep the original equal-sample calculation for archived observations.
+    measure = willingness if weights is None else willingness * weights[None, :]
+    odds = measure.mean(axis=1) if weights is None else measure.sum(axis=1)
     risk = our_risk * np.maximum(benefits, 0)
     swing = buyer_gain[:, None] - risk
     # A known supplier who can finish on its next turn is a costly trading partner.
     newly_winning = economy.can_win(after) & ~economy.can_win(hands)
     swing -= 3.0 * newly_winning
-    utility = (willingness * swing).mean(axis=1) / np.maximum(odds, 1e-12)
-    remaining_supply = (willingness[..., None] * (after > 0)).sum(axis=1) / np.maximum(
-        willingness.sum(axis=1, keepdims=True), 1e-12
+    expected = (measure * swing).mean(axis=1) if weights is None else (measure * swing).sum(axis=1)
+    utility = expected / np.maximum(odds, 1e-12)
+    remaining_supply = (measure[..., None] * (after > 0)).sum(axis=1) / np.maximum(
+        measure.sum(axis=1, keepdims=True), 1e-12
     )
+    if by_hand:
+        return odds, utility, remaining_supply, willingness
     return odds, utility, remaining_supply
 
 
-def _best_quote(prices, partners, odds, utility):
+class _ForecastHands:
+    """Value each distinct hand once, preserving its index in every joint hypothesis."""
+
+    def __init__(self, posterior, partners):
+        self.weights = np.asarray(posterior.weights)
+        self.marginals = {}
+        self.world_indices = {}
+        for seat in partners:
+            index = posterior.player_ids.index(seat)
+            marginal = posterior.marginal(seat)
+            positions = {hand: i for i, (hand, _) in enumerate(marginal)}
+            self.marginals[seat] = (
+                np.array([hand for hand, _ in marginal]),
+                np.array([weight for _, weight in marginal]),
+            )
+            self.world_indices[seat] = [positions[state[index]] for state in posterior.states]
+
+    def evaluate(self, view, seat, give, receive, gain):
+        hands, weights = self.marginals[seat]
+        odds, utility, supply, willingness = _partner_values(
+            view, seat, hands, give, receive, gain, weights=weights, by_hand=True
+        )
+        return odds, utility, supply, willingness[:, self.world_indices[seat]]
+
+
+def _best_quote(prices, partners, odds, utility, *, by_world=None, weights=None):
     # Compute the value of each audience in preference order. A conservative
     # overlap estimate discounts adding recipients with correlated willingness.
     # Each extra invitee incurs a small cost even when someone else takes the deal.
     order = np.argsort(-utility, axis=0, kind="stable")
     probs = np.take_along_axis(odds, order, axis=0)
     gains = np.take_along_axis(utility, order, axis=0)
-    unfilled = np.ones(len(prices))
-    max_odds = np.zeros(len(prices))
+    # Mix independent and shared willingness thresholds conditional on the holdings
+    # in each world. Two sellers cannot simultaneously supply the same lone card.
+    if by_world is not None:
+        probs = np.take_along_axis(by_world, order[..., None], axis=0)
+    unfilled = np.ones_like(probs[0])
+    max_odds = np.zeros_like(probs[0])
     expected = np.zeros(len(prices))
     audiences = [[] for _ in prices]
     columns = np.arange(len(prices))
     for rank in range(len(partners)):
         p = probs[rank]
         incremental = 0.7 * unfilled * p + 0.3 * np.maximum(0, p - max_odds)
+        if by_world is not None:
+            incremental = incremental @ weights
         surplus = incremental * gains[rank] - 0.012
         include = surplus > 0
         expected += np.maximum(0, surplus)
-        unfilled *= np.where(include, 1 - p, 1)
-        max_odds = np.where(include, np.maximum(max_odds, p), max_odds)
+        selected = include if by_world is None else include[:, None]
+        unfilled *= np.where(selected, 1 - p, 1)
+        max_odds = np.where(selected, np.maximum(max_odds, p), max_odds)
         for i in columns[include]:
             audiences[i].append(partners[order[rank, i]])
     best = int(np.argmax(expected))
@@ -178,6 +215,7 @@ class DynamicTradePolicy:
     """Delegate ordinary moves and incoming replies to the seat's playing policy."""
 
     trade_identity = "purchase-market-v1"
+    uses_hand_forecast = False
 
     def __init__(self, stock):
         self.stock = stock
@@ -232,19 +270,31 @@ class DynamicTradePolicy:
         ]
         outside = own.evaluate(np.asarray([hand, *bank_hands])).max()
         partners = list(ctx.eligible_partners)
-        samples = {p: _public_hands(view, p) for p in partners}
-        if not any(len(h) for h in samples.values()):
+        forecast = self._forecast_hands(view, partners)
+        if forecast is None:
+            samples = {p: _public_hands(view, p) for p in partners}
+            stock = {p: (h > 0).mean(axis=0) for p, h in samples.items() if len(h)}
+        else:
+            stock = {p: w @ (h > 0) for p, (h, w) in forecast.marginals.items()}
+        if not stock:
             return None
         buyer_gain = value - outside
-        stock = {p: (h > 0).mean(axis=0) for p, h in samples.items() if len(h)}
         odds = np.zeros((len(partners), len(prices)))
         utility = np.zeros_like(odds)
+        by_world = []
         for i, seat in enumerate(partners):
-            if not len(samples[seat]):
+            if seat not in stock:
                 continue
-            odds[i], utility[i], remaining = _partner_values(
-                view, seat, samples[seat], give, receive, buyer_gain
-            )
+            if forecast is None:
+                odds[i], utility[i], remaining = _partner_values(
+                    view, seat, samples[seat], give, receive, buyer_gain
+                )
+            else:
+                odds[i], utility[i], remaining, rates = forecast.evaluate(
+                    view, seat, give, receive, buyer_gain
+                )
+                if len(forecast.weights) > 1:
+                    by_world.append(rates)
             if history.remaining >= 2:
                 # The first seller must still hold the card after taking this
                 # price. Other players retain their original public estimates.
@@ -255,7 +305,24 @@ class DynamicTradePolicy:
             for j, p in enumerate(prices):
                 if (seat, p.give, p.receive) in history.declined:
                     odds[i, j] = 0
+                    if by_world:
+                        by_world[i][j] = 0
+        if by_world:
+            return _best_quote(
+                prices,
+                partners,
+                odds,
+                utility,
+                by_world=np.array(by_world),
+                weights=forecast.weights,
+            )
         return _best_quote(prices, partners, odds, utility)
+
+    def _forecast_hands(self, view, partners):
+        posterior = view.hand_posterior if self.uses_hand_forecast else None
+        if posterior is None:
+            return None
+        return _ForecastHands(posterior, partners)
 
     @staticmethod
     def choose_partner(view: Observation, quote: Quote, willing) -> int | None:
@@ -263,3 +330,10 @@ class DynamicTradePolicy:
             return None
         eligible = set(willing)
         return next((p for p in quote.audience if p in eligible), None)
+
+
+class ForecastTradePolicy(DynamicTradePolicy):
+    """Price outgoing offers from the observer's weighted joint resource forecasts."""
+
+    uses_hand_forecast = True
+    trade_identity = "purchase-market-v1+hand-forecast"

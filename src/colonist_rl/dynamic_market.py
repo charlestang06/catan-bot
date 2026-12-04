@@ -244,6 +244,7 @@ class Market:
         self._submission = self.ledger.submitted(view, terms)
         self.active = quote
         self.history.append(Event(quote, "posted", proposer))
+        self.game.record_market_post(proposer, quote.give, quote.receive)
         return quote
 
     def _recipient_view(self, quote: Quote, seat: int) -> Observation:
@@ -263,12 +264,14 @@ class Market:
         return self._recipient_view(quote, seat)
 
     def respond(self, quote: Quote, seat: int, action: Action):
-        if action not in self.response_view(quote, seat).legal_actions:
+        reply_view = self.response_view(quote, seat)
+        if action not in reply_view.legal_actions:
             raise ValueError("illegal response to this quote")
         willing = action.kind == "ACCEPT_TRADE"
         kind = "willing" if willing else "declined"
         self._replies[seat] = kind
         self.history.append(Event(quote, kind, seat))
+        self.game.record_market_reply(seat, quote.give, quote.receive, willing, reply_view)
         if not willing:
             self.ledger.decline(self._submission, seat, quote.give, quote.receive)
         if willing and self.profile == "first_accept":
@@ -322,7 +325,7 @@ class Market:
         ):
             self._close("expired")
             raise ValueError("quote can no longer be funded")
-        self.game.offer_trade(offer)
+        self.game.offer_trade(offer, market_settlement=True)
         result = self.game.step(payment)
         self.ledger.settle(self._submission, offer)
         self._close("settled", seat)

@@ -118,6 +118,32 @@ class ResourceBelief:
 
 
 @dataclass(frozen=True)
+class HandPosterior:
+    """Weighted joint resource hypotheses derived from one observer's evidence."""
+
+    player_ids: tuple[int, ...]
+    states: tuple[tuple[ResourceVector, ...], ...]
+    weights: tuple[float, ...]
+
+    def marginal(self, player: int, required: ResourceVector = ZERO):
+        """Return the normalized distribution of distinct hands covering ``required``."""
+        index = self.player_ids.index(player)
+        probabilities: dict[ResourceVector, float] = {}
+        for state, weight in zip(self.states, self.weights):
+            hand = state[index]
+            if all(n >= cost for n, cost in zip(hand, required)):
+                probabilities[hand] = probabilities.get(hand, 0.0) + weight
+        total = sum(probabilities.values())
+        return tuple((hand, weight / total) for hand, weight in probabilities.items())
+
+    def supply_probability(self, players, basket: ResourceVector) -> float:
+        """Probability that at least one of the named players can fund this basket."""
+        indices = tuple(self.player_ids.index(p) for p in players)
+        return sum(weight for state, weight in zip(self.states, self.weights)
+                   if any(all(n >= cost for n, cost in zip(state[p], basket)) for p in indices))
+
+
+@dataclass(frozen=True)
 class VisibleEvent:
     sequence: int
     kind: str
@@ -149,6 +175,7 @@ class Observation:
 
     # Public supply; None supports older adapters and archived observations.
     development_cards_remaining: int | None = None
+    hand_posterior: HandPosterior | None = None
 
     @property
     def own_victory_points(self) -> int:

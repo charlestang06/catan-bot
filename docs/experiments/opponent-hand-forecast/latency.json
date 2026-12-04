@@ -1,0 +1,978 @@
+{
+  "units": "milliseconds",
+  "runtime": {
+    "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "numpy": "2.5.4"
+  },
+  "script_sha256": "bdb0762e8471f26ab3ae700117812324ceebd1c0dcd551cc664a45a5bf34525b",
+  "method": "One entire complete seat game per ordered confirmation board, cycling seats 0 to 3. All four observer streams, two repeats in opposite order, one serial process. Intra-game caches warm naturally. Timed updates include all public transitions. Timed queries use each sampled frame. The single workload uses one named player and one fixed basket. Batch queries all 25 fixed baskets, three named players, their union and resource means. Both arms rebuild hand representations; the stock sampler calls are verified against the saved tape. Amortized values charge initialization, all updates and formation of one common public belief summary per sampled observer, divided by that game\u2019s number of queries. Public game geometry, heuristic goals, view decoding, game actions and model inference are outside these measurements.",
+  "pooled": {
+    "production8": {
+      "init_four_observers": {
+        "count": 24,
+        "mean_ms": 4.141375041666667,
+        "p50_ms": 0.479688,
+        "p95_ms": 7.579614299999995,
+        "p99_ms": 59.83169924999997
+      },
+      "update": {
+        "count": 54760,
+        "mean_ms": 0.20515508606647187,
+        "p50_ms": 0.03575,
+        "p95_ms": 0.38221009999999983,
+        "p99_ms": 3.1357690299999676
+      },
+      "summaries": {
+        "count": 29992,
+        "mean_ms": 0.12581540864230462,
+        "p50_ms": 0.031,
+        "p95_ms": 0.213458,
+        "p99_ms": 0.9591149400000004
+      },
+      "batch": {
+        "count": 29992,
+        "mean_ms": 0.28119156801813816,
+        "p50_ms": 0.095667,
+        "p95_ms": 0.35623749999999926,
+        "p99_ms": 5.230332470000008
+      },
+      "single": {
+        "count": 29992,
+        "mean_ms": 0.05233371132301947,
+        "p50_ms": 0.004083,
+        "p95_ms": 0.07525,
+        "p99_ms": 0.23337144000000007
+      }
+    },
+    "all": {
+      "init_four_observers": {
+        "count": 24,
+        "mean_ms": 1.5375764583333333,
+        "p50_ms": 0.39837500000000003,
+        "p95_ms": 0.935683149999999,
+        "p99_ms": 20.89834658999999
+      },
+      "update": {
+        "count": 54760,
+        "mean_ms": 0.20562313522644265,
+        "p50_ms": 0.036334,
+        "p95_ms": 0.3866395999999987,
+        "p99_ms": 3.5045414699999844
+      },
+      "summaries": {
+        "count": 29992,
+        "mean_ms": 0.09237985129367832,
+        "p50_ms": 0.010125,
+        "p95_ms": 0.166375,
+        "p99_ms": 0.7414422500000013
+      },
+      "batch": {
+        "count": 29992,
+        "mean_ms": 0.12291787096559083,
+        "p50_ms": 0.028,
+        "p95_ms": 0.1838524499999999,
+        "p99_ms": 0.95739003
+      },
+      "single": {
+        "count": 29992,
+        "mean_ms": 0.01688015097359296,
+        "p50_ms": 0.0035,
+        "p95_ms": 0.027393899999999877,
+        "p99_ms": 0.09621269
+      }
+    }
+  },
+  "paired_board_differences_ms": {
+    "update": {
+      "difference": 0.00046338359441056135,
+      "bootstrap_ci95": [
+        -0.018541038786156108,
+        0.018957369624597344
+      ],
+      "boards": 12,
+      "board_differences": [
+        -0.031268776347068206,
+        0.021632140107212483,
+        0.03026993019005847,
+        -0.020681257518797,
+        0.03900466863001739,
+        0.007015782271241833,
+        0.026631901465028335,
+        -0.05845033188943899,
+        -0.013571947559366776,
+        -0.0399105711455332,
+        -0.00804285671221866,
+        0.05293192164179106
+      ]
+    },
+    "summaries": {
+      "difference": -0.0315026386420845,
+      "bootstrap_ci95": [
+        -0.05235673170341868,
+        -0.014856040685534292
+      ],
+      "boards": 12,
+      "board_differences": [
+        -0.020724504385964904,
+        0.0030952860000000026,
+        -0.00026024871134019967,
+        -0.021061095020325202,
+        -0.04232819353448275,
+        0.004661370912806537,
+        -0.030173453926282054,
+        -0.0522245328358209,
+        -0.006626188137755104,
+        -0.11926590404699738,
+        -0.06118467739273928,
+        -0.03193952262611277
+      ]
+    },
+    "single": {
+      "difference": -0.03263738332715913,
+      "bootstrap_ci95": [
+        -0.04453303252566272,
+        -0.020369612713824786
+      ],
+      "boards": 12,
+      "board_differences": [
+        -0.04460607309941521,
+        -0.0055924684999999995,
+        -0.028835707796391753,
+        -0.011896995426829267,
+        -0.04162921120689654,
+        -0.05378860183923706,
+        -0.0022373970352564075,
+        -0.0543299854477612,
+        -0.008615069515306124,
+        -0.06961949086161881,
+        -0.019850663366336632,
+        -0.05064693583086054
+      ]
+    },
+    "batch": {
+      "difference": -0.15497481261968285,
+      "bootstrap_ci95": [
+        -0.185289465703991,
+        -0.12520105950851126
+      ],
+      "boards": 12,
+      "board_differences": [
+        -0.07414497551169591,
+        -0.11947197200000001,
+        -0.1652812390463918,
+        -0.08980960264227641,
+        -0.21844865129310342,
+        -0.20032238692098092,
+        -0.17784044471153845,
+        -0.26733242052238804,
+        -0.1278402461734694,
+        -0.16111854340731074,
+        -0.10974329331683172,
+        -0.1483439758902077
+      ]
+    },
+    "amortized_single": {
+      "difference": -0.06474213239049663,
+      "bootstrap_ci95": [
+        -0.12264943844387026,
+        -0.013965335871777626
+      ],
+      "boards": 12,
+      "board_differences": [
+        -0.12311191593567261,
+        0.04190032300000002,
+        0.024317896585051457,
+        -0.06658852642276422,
+        0.004246952586206998,
+        -0.03738494448228891,
+        0.012525329727564039,
+        -0.24202158917910455,
+        -0.04157558673469386,
+        -0.2636323048302873,
+        -0.09766395297029695,
+        0.012082729970326445
+      ]
+    },
+    "amortized_batch": {
+      "difference": -0.18707956168302034,
+      "bootstrap_ci95": [
+        -0.251255832990984,
+        -0.1341018788465637
+      ],
+      "boards": 12,
+      "board_differences": [
+        -0.15265081834795324,
+        -0.07197918049999996,
+        -0.11212763466494857,
+        -0.14450113363821138,
+        -0.1725724875000001,
+        -0.18391872956403266,
+        -0.163077717948718,
+        -0.45502402425373134,
+        -0.16080076339285715,
+        -0.3551313573759791,
+        -0.18755658292079208,
+        -0.08561431008902076
+      ]
+    }
+  },
+  "boards": [
+    {
+      "board": 864201200,
+      "seat": 0,
+      "block": "9fcbb9ea102153db323529915a6341e1a62557f80e1c2896f88cf9e054755050",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.8657890116959064,
+              "batch": 1.0149064788011695
+            },
+            "mean_ms": {
+              "init_four_observers": 0.482709,
+              "update": 0.2982503486529319,
+              "summaries": 0.22232830555555555,
+              "batch": 0.24194470175438595,
+              "single": 0.0928272346491228
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.679440543128655,
+              "batch": 0.9550207828947369
+            },
+            "mean_ms": {
+              "init_four_observers": 0.5155,
+              "update": 0.25821726941362916,
+              "summaries": 0.15734529970760233,
+              "single": 0.04530000365497076,
+              "batch": 0.32088024342105265
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.663490635233918,
+              "batch": 0.8920390467836258
+            },
+            "mean_ms": {
+              "init_four_observers": 0.35,
+              "update": 0.25543514540412043,
+              "summaries": 0.17163286403508773,
+              "batch": 0.2488650226608187,
+              "single": 0.020316611111111108
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.6355150877192982,
+              "batch": 0.7725865782163742
+            },
+            "mean_ms": {
+              "init_four_observers": 0.40325,
+              "update": 0.23849491996830427,
+              "summaries": 0.16659173245614034,
+              "single": 0.028598480994152048,
+              "batch": 0.16566997149122806
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201201,
+      "seat": 1,
+      "block": "350181c96521fd09e93c1189a468895e9eb5cde9e3fdfd04c4904ed7904065b1",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.22838534400000002,
+              "batch": 0.380175164
+            },
+            "mean_ms": {
+              "init_four_observers": 0.476667,
+              "update": 0.0876009649122807,
+              "summaries": 0.038550957999999996,
+              "batch": 0.16139035899999998,
+              "single": 0.009600539
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.20630921700000002,
+              "batch": 0.360031859
+            },
+            "mean_ms": {
+              "init_four_observers": 0.461625,
+              "update": 0.08246413937621833,
+              "summaries": 0.021970112,
+              "single": 0.014661066,
+              "batch": 0.16838370800000002
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.29105553700000003,
+              "batch": 0.321912158
+            },
+            "mean_ms": {
+              "init_four_observers": 0.4915,
+              "update": 0.12483721003898635,
+              "summaries": 0.030878585,
+              "batch": 0.034376118000000004,
+              "single": 0.003519497
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.22743967,
+              "batch": 0.27433650400000004
+            },
+            "mean_ms": {
+              "init_four_observers": 0.4635,
+              "update": 0.08849217446393763,
+              "summaries": 0.035833057,
+              "single": 0.009557171,
+              "batch": 0.056454004999999995
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201202,
+      "seat": 2,
+      "block": "2964f22ed80ebec779606663a28b1a6ed22362c4fdf648331127dfa117294d5c",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.5122035251288659,
+              "batch": 0.7721873608247423
+            },
+            "mean_ms": {
+              "init_four_observers": 0.483792,
+              "update": 0.20844130592105264,
+              "summaries": 0.0875157280927835,
+              "batch": 0.3169015264175258,
+              "single": 0.05691769072164949
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.6406319271907216,
+              "batch": 0.9079985921391753
+            },
+            "mean_ms": {
+              "init_four_observers": 0.372375,
+              "update": 0.23135459649122805,
+              "summaries": 0.18812927706185567,
+              "single": 0.044410800257731954,
+              "batch": 0.3117774652061856
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.5701952326030928,
+              "batch": 0.6958796282216494
+            },
+            "mean_ms": {
+              "init_four_observers": 0.554459,
+              "update": 0.23367212244152047,
+              "summaries": 0.1375783556701031,
+              "batch": 0.1460065650773196,
+              "single": 0.02032216945876289
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.6312760128865978,
+              "batch": 0.7600510554123712
+            },
+            "mean_ms": {
+              "init_four_observers": 0.46125,
+              "update": 0.2666636403508772,
+              "summaries": 0.1375461520618557,
+              "single": 0.02333490592783505,
+              "batch": 0.15210994845360826
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201203,
+      "seat": 3,
+      "block": "e06677a1582f3faf0f8e670ab77af39376b2515cb42a71a847db241297ceafd9",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.2915245020325203,
+              "batch": 0.4421768831300813
+            },
+            "mean_ms": {
+              "init_four_observers": 0.390458,
+              "update": 0.1081066447368421,
+              "summaries": 0.09433170731707317,
+              "batch": 0.17210466463414634,
+              "single": 0.021452283536585365
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.27333580894308945,
+              "batch": 0.4453920569105691
+            },
+            "mean_ms": {
+              "init_four_observers": 0.57425,
+              "update": 0.13629496616541353,
+              "summaries": 0.03759691361788618,
+              "single": 0.014091521341463414,
+              "batch": 0.18614776930894308
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.2458433943089431,
+              "batch": 0.3045780975609756
+            },
+            "mean_ms": {
+              "init_four_observers": 0.446209,
+              "update": 0.1281008170426065,
+              "summaries": 0.03309192784552846,
+              "batch": 0.06325942886178862,
+              "single": 0.0045247256097560975
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.1858398638211382,
+              "batch": 0.293988575203252
+            },
+            "mean_ms": {
+              "init_four_observers": 0.348375,
+              "update": 0.07493827882205514,
+              "summaries": 0.05671450304878049,
+              "single": 0.007225088414634146,
+              "batch": 0.11537379979674796
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201204,
+      "seat": 0,
+      "block": "e55a9b37cb0de9488d3040731a9450e751de6c2931999fd10da482ca5f424dbb",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.9247635827586207,
+              "batch": 1.1770731931034482
+            },
+            "mean_ms": {
+              "init_four_observers": 1.021125,
+              "update": 0.3395648944153578,
+              "summaries": 0.17739278879310344,
+              "batch": 0.32786672931034483,
+              "single": 0.07555711896551723
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.7531500189655173,
+              "batch": 1.056655727586207
+            },
+            "mean_ms": {
+              "init_four_observers": 0.3495,
+              "update": 0.2713460479930192,
+              "summaries": 0.1723561879310345,
+              "single": 0.044350174137931034,
+              "batch": 0.34785588275862067
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.8479695870689655,
+              "batch": 0.9586833499999999
+            },
+            "mean_ms": {
+              "init_four_observers": 26.841125,
+              "update": 0.34373801527050607,
+              "summaries": 0.13200624913793105,
+              "batch": 0.12435929396551723,
+              "single": 0.01364553103448276
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.8384379198275862,
+              "batch": 0.9299005956896552
+            },
+            "mean_ms": {
+              "init_four_observers": 0.366208,
+              "update": 0.3451822643979057,
+              "summaries": 0.13308634051724139,
+              "single": 0.023003339655172414,
+              "batch": 0.11446601551724138
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201205,
+      "seat": 1,
+      "block": "2342019208f99355bcbef584afa9e630444c9a218a2e7e0cc175e3fad276c71d",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.44265110217983655,
+              "batch": 0.6923288698910082
+            },
+            "mean_ms": {
+              "init_four_observers": 0.395917,
+              "update": 0.1828451429738562,
+              "summaries": 0.07758345231607629,
+              "batch": 0.30956774250681196,
+              "single": 0.05988997479564033
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.5005087445504087,
+              "batch": 0.7269652486376021
+            },
+            "mean_ms": {
+              "init_four_observers": 0.343708,
+              "update": 0.20332778880718952,
+              "summaries": 0.09936711580381472,
+              "single": 0.06184317166212534,
+              "batch": 0.2882996757493188
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.3953883058583106,
+              "batch": 0.4635866505449591
+            },
+            "mean_ms": {
+              "init_four_observers": 0.3935,
+              "update": 0.18167492973856209,
+              "summaries": 0.08599393460490463,
+              "batch": 0.07436810558583105,
+              "single": 0.006169760899182561
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.47300165190735693,
+              "batch": 0.5878700088555858
+            },
+            "mean_ms": {
+              "init_four_observers": 0.472208,
+              "update": 0.2185295665849673,
+              "summaries": 0.10027937534059946,
+              "single": 0.007986181880108993,
+              "batch": 0.12285453882833787
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201206,
+      "seat": 2,
+      "block": "a140b0ddeb8713c13417dd95d600653099c7be75bad0dbaabcfbdf32c094dfb9",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.3999473044871795,
+              "batch": 0.6907635568910256
+            },
+            "mean_ms": {
+              "init_four_observers": 0.438625,
+              "update": 0.160698643194707,
+              "summaries": 0.1066900592948718,
+              "batch": 0.31125542548076923,
+              "single": 0.020439173076923077
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.41864760817307695,
+              "batch": 0.6310775641025641
+            },
+            "mean_ms": {
+              "init_four_observers": 0.78825,
+              "update": 0.16106154347826088,
+              "summaries": 0.11256739983974359,
+              "single": 0.032366685897435896,
+              "batch": 0.24479664182692307
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.45754887099358976,
+              "batch": 0.5321493020833333
+            },
+            "mean_ms": {
+              "init_four_observers": 0.335416,
+              "update": 0.20289153166351606,
+              "summaries": 0.08623821794871796,
+              "batch": 0.1016371282051282,
+              "single": 0.027036697115384617
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.3860967011217949,
+              "batch": 0.4635363830128205
+            },
+            "mean_ms": {
+              "init_four_observers": 0.345959,
+              "update": 0.17213245793950852,
+              "summaries": 0.07267233333333332,
+              "single": 0.02129436778846154,
+              "batch": 0.09873404967948718
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201207,
+      "seat": 3,
+      "block": "a16b91bca4f8a84fb91a309af2413e49abfbc903fab18e3fa3d5a9cbc395b277",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.6469390059701493,
+              "batch": 0.8769900850746268
+            },
+            "mean_ms": {
+              "init_four_observers": 5.687125,
+              "update": 0.22680366212871286,
+              "summaries": 0.15249691940298507,
+              "batch": 0.3099713731343283,
+              "single": 0.07992029402985075
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.8025121440298507,
+              "batch": 1.183585894029851
+            },
+            "mean_ms": {
+              "init_four_observers": 75.339708,
+              "update": 0.31852575,
+              "summaries": 0.11172507462686566,
+              "single": 0.05836458731343284,
+              "batch": 0.43943833731343285
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.35479524179104477,
+              "batch": 0.4148841932835821
+            },
+            "mean_ms": {
+              "init_four_observers": 0.339334,
+              "update": 0.15641063861386137,
+              "summaries": 0.06677734925373134,
+              "batch": 0.06491376791044777,
+              "single": 0.004824816417910448
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.6106127298507462,
+              "batch": 0.7356437373134328
+            },
+            "mean_ms": {
+              "init_four_observers": 1.002958,
+              "update": 0.27201810973597357,
+              "summaries": 0.09299557910447762,
+              "single": 0.024800094029850745,
+              "batch": 0.1498311014925373
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201208,
+      "seat": 0,
+      "block": "e04c207c59acc6ef48b65fea6b7a00033b733c21402e8dc01e28cad27f8c1797",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.251530868622449,
+              "batch": 0.4683665280612245
+            },
+            "mean_ms": {
+              "init_four_observers": 0.355875,
+              "update": 0.1035595085751979,
+              "summaries": 0.036042822704081635,
+              "batch": 0.23161950892857142,
+              "single": 0.014783849489795919
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.18651310841836732,
+              "batch": 0.32115994515306123
+            },
+            "mean_ms": {
+              "init_four_observers": 0.517792,
+              "update": 0.08387919920844328,
+              "summaries": 0.01521938137755102,
+              "single": 0.008438295918367346,
+              "batch": 0.14308513265306122
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.1437963418367347,
+              "batch": 0.2074013150510204
+            },
+            "mean_ms": {
+              "init_four_observers": 0.341917,
+              "update": 0.05901093073878628,
+              "summaries": 0.026401566326530613,
+              "batch": 0.06645575892857143,
+              "single": 0.002850785714285714
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.21109646173469387,
+              "batch": 0.260523631377551
+            },
+            "mean_ms": {
+              "init_four_observers": 0.389667,
+              "update": 0.10128388192612137,
+              "summaries": 0.011608261479591837,
+              "single": 0.003141220663265306,
+              "batch": 0.052568390306122446
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201209,
+      "seat": 1,
+      "block": "09310c9d70ab1fe648d4a37c678b35ed3b7065f0acf45522515d3f2ac59b5066",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 1.0219364654046998,
+              "batch": 1.3523401912532638
+            },
+            "mean_ms": {
+              "init_four_observers": 7.913583,
+              "update": 0.3773949149855908,
+              "summaries": 0.21367042036553524,
+              "batch": 0.4496607193211488,
+              "single": 0.11925699347258485
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.8502959947780679,
+              "batch": 1.0840965026109661
+            },
+            "mean_ms": {
+              "init_four_observers": 0.339667,
+              "update": 0.29938306736311243,
+              "summaries": 0.22709795822454307,
+              "single": 0.0804910770234987,
+              "batch": 0.3142915848563969
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.6930156246736293,
+              "batch": 0.8677685554830288
+            },
+            "mean_ms": {
+              "init_four_observers": 0.471042,
+              "update": 0.3064654805475504,
+              "summaries": 0.10733033812010444,
+              "batch": 0.20481209725848565,
+              "single": 0.030059166449086162
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.6519522258485639,
+              "batch": 0.8584054236292428
+            },
+            "mean_ms": {
+              "init_four_observers": 0.341167,
+              "update": 0.2904913595100865,
+              "summaries": 0.09490623237597912,
+              "single": 0.03044992232375979,
+              "batch": 0.23690312010443865
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201210,
+      "seat": 2,
+      "block": "5addad757edef7affb5e85ec66343df2f7ac639a5ee4f9a2f2339065aa792ae8",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.37582392821782173,
+              "batch": 0.5887881138613861
+            },
+            "mean_ms": {
+              "init_four_observers": 0.383417,
+              "update": 0.12578267845659163,
+              "summaries": 0.09284436303630364,
+              "batch": 0.23742005363036306,
+              "single": 0.02445586798679868
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.5325692301980197,
+              "batch": 0.6986170825082508
+            },
+            "mean_ms": {
+              "init_four_observers": 0.908,
+              "update": 0.1662120598874598,
+              "summaries": 0.15032890264026402,
+              "single": 0.04029015841584158,
+              "batch": 0.20633801072607263
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.3449930222772277,
+              "batch": 0.4239296617161716
+            },
+            "mean_ms": {
+              "init_four_observers": 0.495958,
+              "update": 0.1331432359324759,
+              "summaries": 0.0517787103960396,
+              "batch": 0.09842460726072608,
+              "single": 0.01948796782178218
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.3680722301980198,
+              "batch": 0.48836236881188116
+            },
+            "mean_ms": {
+              "init_four_observers": 0.508958,
+              "update": 0.14276578898713824,
+              "summaries": 0.0690252004950495,
+              "single": 0.005556731848184819,
+              "batch": 0.1258468704620462
+            }
+          }
+        ]
+      }
+    },
+    {
+      "board": 864201211,
+      "seat": 3,
+      "block": "a3c7058310e09bfd7bb67dd02c1201cc7fd9d26a3de67412737d768028e24396",
+      "repetitions": {
+        "production8": [
+          {
+            "amortized_ms": {
+              "single": 0.4767197158753709,
+              "batch": 0.5921251528189911
+            },
+            "mean_ms": {
+              "init_four_observers": 0.341625,
+              "update": 0.14356284411276948,
+              "summaries": 0.1575458850148368,
+              "batch": 0.17744632640949556,
+              "single": 0.06204088946587537
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.39544172329376853,
+              "batch": 0.6149453902077151
+            },
+            "mean_ms": {
+              "init_four_observers": 0.511708,
+              "update": 0.12583605928689884,
+              "summaries": 0.08918008902077151,
+              "single": 0.0807213649851632,
+              "batch": 0.30022503189910976
+            }
+          }
+        ],
+        "all": [
+          {
+            "amortized_ms": {
+              "single": 0.4066733397626113,
+              "batch": 0.4841984502967359
+            },
+            "mean_ms": {
+              "init_four_observers": 0.391209,
+              "update": 0.17131945024875622,
+              "summaries": 0.07096077151335312,
+              "batch": 0.10640257270029674,
+              "single": 0.028877462166172107
+            }
+          },
+          {
+            "amortized_ms": {
+              "single": 0.489653559347181,
+              "batch": 0.5516434725519288
+            },
+            "mean_ms": {
+              "init_four_observers": 0.346666,
+              "update": 0.20394329643449421,
+              "summaries": 0.11188615727002967,
+              "single": 0.0125909206231454,
+              "batch": 0.07458083382789318
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

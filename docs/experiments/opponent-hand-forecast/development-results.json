@@ -1,0 +1,4564 @@
+{
+  "binding": {
+    "panel": "f7808ae4a813c6fa1fd243adc50778535bceee92efa75add951235fb76add419",
+    "blocks": [
+      "a422253d07d88bf92167cdc1eb6343c8efbc7ea9334c7384ae826347fa8458ee",
+      "14b9b42706e201b5760621043bf2582be2bc2b9831b8a5dcc21185c71568cc90",
+      "e852e17371d4a69aee169322e9a3c2f41afdc3a2cf52c4d1221a55448cd5d4ab"
+    ],
+    "variants": [
+      "production8",
+      "joint",
+      "disclosure8",
+      "disclosure_joint",
+      "strategic_joint",
+      "behavior_joint",
+      "disclosure_strategic",
+      "disclosure_behavior",
+      "all"
+    ],
+    "sources": {
+      "hand_forecast.py": "9df745f1441c20df249a198373a32ebea7fce0c6724354e0cbf7dfa7a2dc289f",
+      "hand_forecast_collect.py": "87be4f17d35d4f6a12dc344ab66b185e2962f153c8b7302903825c90b1e5d408",
+      "hand_forecast_benchmark.py": "ac741836dcd611c1502b6c40a87e185a81445d0b79982f714a4f5507aae8efb6"
+    },
+    "baskets": [
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3
+      ],
+      [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        1
+      ]
+    ],
+    "bootstrap_seed": 482911
+  },
+  "games": 12,
+  "unresolved_games": 0,
+  "summary": {
+    "production8": {
+      "update_ms": 0.1995387727051564,
+      "predict_ms": 0.641069880544299,
+      "fixed_brier": 0.01906785508920267,
+      "any_opponent_brier": 0.021851686879279558,
+      "composition_mse_WOOD": 0.07442066293465849,
+      "composition_mse_BRICK": 0.03265407515924468,
+      "composition_mse_SHEEP": 0.1071502569959321,
+      "composition_mse_WHEAT": 0.06709105379808789,
+      "composition_mse_ORE": 0.03396638161424201,
+      "composition_mse": 0.06305648610043313,
+      "invited_any_brier": 0.02265676297472695,
+      "offer_brier": 0.027912072185492433,
+      "after_unsuccessful_offer_brier": 0.01834827466708829,
+      "after_hidden_discard_brier": 0.1050675253894373,
+      "rejuvenations": 0.5,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          915765.0,
+          0.0,
+          146.0
+        ],
+        [
+          17880.0,
+          3080.65119047634,
+          2655.0
+        ],
+        [
+          18047.0,
+          4519.57142857143,
+          4257.0
+        ],
+        [
+          29307.0,
+          10140.333333333345,
+          9540.0
+        ],
+        [
+          2997.0,
+          1228.8857142857123,
+          1381.0
+        ],
+        [
+          34576.0,
+          17375.71428571434,
+          18009.0
+        ],
+        [
+          17921.0,
+          11529.499999999925,
+          12985.0
+        ],
+        [
+          7405.0,
+          5548.000000000001,
+          6105.0
+        ],
+        [
+          4109.0,
+          3470.792857142858,
+          3627.0
+        ],
+        [
+          353593.0,
+          353593.0,
+          353552.0
+        ]
+      ],
+      "ece": 0.003160433144433703
+    },
+    "joint": {
+      "update_ms": 0.14348680002163508,
+      "predict_ms": 0.3608791803543065,
+      "fixed_brier": 0.015757193152178176,
+      "any_opponent_brier": 0.016540463380459766,
+      "composition_mse_WOOD": 0.07387380880501887,
+      "composition_mse_BRICK": 0.019646428636765925,
+      "composition_mse_SHEEP": 0.09041745824543547,
+      "composition_mse_WHEAT": 0.06538456065378853,
+      "composition_mse_ORE": 0.025584223219097427,
+      "composition_mse": 0.05498129591202125,
+      "invited_any_brier": 0.016441600336863798,
+      "offer_brier": 0.0220149442415976,
+      "after_unsuccessful_offer_brier": 0.015181705754833809,
+      "after_hidden_discard_brier": 0.07316662201593466,
+      "rejuvenations": 0.5,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          938397.0,
+          502.9031277640334,
+          1634.0
+        ],
+        [
+          12674.0,
+          1844.459388252906,
+          1835.0
+        ],
+        [
+          16388.0,
+          3929.612391495227,
+          3894.0
+        ],
+        [
+          13448.0,
+          4627.526194207426,
+          3696.0
+        ],
+        [
+          9386.0,
+          4134.315281559477,
+          4383.0
+        ],
+        [
+          14129.0,
+          7470.342928790281,
+          8873.0
+        ],
+        [
+          11962.0,
+          7784.240453260427,
+          9101.0
+        ],
+        [
+          10633.0,
+          7981.540544825854,
+          8126.0
+        ],
+        [
+          11980.0,
+          10091.624957948477,
+          9314.0
+        ],
+        [
+          362603.0,
+          362207.52105850144,
+          361401.0
+        ]
+      ],
+      "ece": 0.0048547386231488346
+    },
+    "disclosure8": {
+      "update_ms": 0.132636650815463,
+      "predict_ms": 1.0106022128270555,
+      "fixed_brier": 0.012515247051838384,
+      "any_opponent_brier": 0.014121536151095076,
+      "composition_mse_WOOD": 0.04356877616260058,
+      "composition_mse_BRICK": 0.01949431610573508,
+      "composition_mse_SHEEP": 0.07552419218495982,
+      "composition_mse_WHEAT": 0.052630042453506116,
+      "composition_mse_ORE": 0.02466733321438114,
+      "composition_mse": 0.04317693202423696,
+      "invited_any_brier": 0.014614139424628836,
+      "offer_brier": 0.019283127053759487,
+      "after_unsuccessful_offer_brier": 0.011739027961675655,
+      "after_hidden_discard_brier": 0.09684852948698278,
+      "rejuvenations": 0.5,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          944547.0,
+          0.0,
+          132.0
+        ],
+        [
+          11193.0,
+          2011.5714285714273,
+          1563.0
+        ],
+        [
+          10377.0,
+          2598.142857142857,
+          2516.0
+        ],
+        [
+          15956.0,
+          5502.166666666716,
+          5586.0
+        ],
+        [
+          2046.0,
+          847.14285714286,
+          720.0
+        ],
+        [
+          24305.0,
+          12189.499999999995,
+          13708.0
+        ],
+        [
+          13027.0,
+          8403.574999999993,
+          9473.0
+        ],
+        [
+          5803.0,
+          4347.92857142857,
+          4689.0
+        ],
+        [
+          2859.0,
+          2388.3119047619125,
+          2410.0
+        ],
+        [
+          371487.0,
+          371487.0,
+          371460.0
+        ]
+      ],
+      "ece": 0.002747841752283075
+    },
+    "disclosure_joint": {
+      "update_ms": 0.11897345109659933,
+      "predict_ms": 0.24152157700879412,
+      "fixed_brier": 0.010954045628792576,
+      "any_opponent_brier": 0.011279874414739188,
+      "composition_mse_WOOD": 0.03799513474910028,
+      "composition_mse_BRICK": 0.012733282793694673,
+      "composition_mse_SHEEP": 0.06622151473730034,
+      "composition_mse_WHEAT": 0.04901638859564059,
+      "composition_mse_ORE": 0.02173538074486874,
+      "composition_mse": 0.037540340324121416,
+      "invited_any_brier": 0.011835896303586205,
+      "offer_brier": 0.01596307746548758,
+      "after_unsuccessful_offer_brier": 0.01033924924706622,
+      "after_hidden_discard_brier": 0.07007358277078213,
+      "rejuvenations": 0.5,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          956664.0,
+          220.3184956277954,
+          706.0
+        ],
+        [
+          7910.0,
+          1158.957349601544,
+          1533.0
+        ],
+        [
+          8420.0,
+          2040.5071030248077,
+          2095.0
+        ],
+        [
+          9090.0,
+          3115.6463757294696,
+          2778.0
+        ],
+        [
+          5853.0,
+          2557.1089177648846,
+          2857.0
+        ],
+        [
+          11191.0,
+          5822.142399907064,
+          6802.0
+        ],
+        [
+          8319.0,
+          5388.968254214366,
+          6181.0
+        ],
+        [
+          7201.0,
+          5410.873181076567,
+          5439.0
+        ],
+        [
+          8475.0,
+          7148.53440876461,
+          6671.0
+        ],
+        [
+          378477.0,
+          378221.7343328579,
+          377195.0
+        ]
+      ],
+      "ece": 0.0034646399943885115
+    },
+    "strategic_joint": {
+      "update_ms": 0.13971727436107853,
+      "predict_ms": 0.28035321155832443,
+      "fixed_brier": 0.012979668094586875,
+      "any_opponent_brier": 0.012136518387742216,
+      "composition_mse_WOOD": 0.055939636781419146,
+      "composition_mse_BRICK": 0.016218164095476464,
+      "composition_mse_SHEEP": 0.06749552579528109,
+      "composition_mse_WHEAT": 0.05059222322178626,
+      "composition_mse_ORE": 0.018761918311185774,
+      "composition_mse": 0.04180149364103001,
+      "invited_any_brier": 0.014568276681505628,
+      "offer_brier": 0.020423953617693575,
+      "after_unsuccessful_offer_brier": 0.012747819656401886,
+      "after_hidden_discard_brier": 0.03719812372952064,
+      "rejuvenations": 0.0,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          946862.0,
+          619.4239490262503,
+          1504.0
+        ],
+        [
+          10866.0,
+          1622.4268427265936,
+          1554.0
+        ],
+        [
+          11997.0,
+          2887.106859781759,
+          2520.0
+        ],
+        [
+          9997.0,
+          3423.738078679775,
+          2314.0
+        ],
+        [
+          8424.0,
+          3730.519790847756,
+          4025.0
+        ],
+        [
+          12344.0,
+          6503.898522499964,
+          7173.0
+        ],
+        [
+          11467.0,
+          7466.20974514852,
+          8693.0
+        ],
+        [
+          8975.0,
+          6730.711959782486,
+          6941.0
+        ],
+        [
+          13597.0,
+          11513.035594037596,
+          10849.0
+        ],
+        [
+          367071.0,
+          366646.09732580604,
+          366684.0
+        ]
+      ],
+      "ece": 0.0039472360745681405
+    },
+    "behavior_joint": {
+      "update_ms": 0.16052389132590755,
+      "predict_ms": 0.2818514447544004,
+      "fixed_brier": 0.013615675988565367,
+      "any_opponent_brier": 0.01391735766438109,
+      "composition_mse_WOOD": 0.06096648476465355,
+      "composition_mse_BRICK": 0.017837822869254158,
+      "composition_mse_SHEEP": 0.0800919062943022,
+      "composition_mse_WHEAT": 0.055803416040085096,
+      "composition_mse_ORE": 0.02571687640802536,
+      "composition_mse": 0.048083301275264,
+      "invited_any_brier": 0.011623089841951808,
+      "offer_brier": 0.017074264016804407,
+      "after_unsuccessful_offer_brier": 0.013293557051798044,
+      "after_hidden_discard_brier": 0.07161595890481937,
+      "rejuvenations": 0.5833333333333334,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          943624.0,
+          728.1142175118076,
+          1012.0
+        ],
+        [
+          14728.0,
+          2230.399203576153,
+          2252.0
+        ],
+        [
+          14102.0,
+          3534.6700380174543,
+          3584.0
+        ],
+        [
+          11463.0,
+          3946.9305179594494,
+          3930.0
+        ],
+        [
+          8825.0,
+          3949.7324020300653,
+          4392.0
+        ],
+        [
+          9011.0,
+          4897.654996303285,
+          5601.0
+        ],
+        [
+          10811.0,
+          7063.7113671073685,
+          7837.0
+        ],
+        [
+          11850.0,
+          8886.214738936844,
+          9300.0
+        ],
+        [
+          11274.0,
+          9532.841977372449,
+          9274.0
+        ],
+        [
+          365912.0,
+          365436.748534728,
+          365075.0
+        ]
+      ],
+      "ece": 0.002372305983573728
+    },
+    "disclosure_strategic": {
+      "update_ms": 0.1085741320946311,
+      "predict_ms": 0.22765845038210725,
+      "fixed_brier": 0.008826937530869314,
+      "any_opponent_brier": 0.008846438343444356,
+      "composition_mse_WOOD": 0.029241092536605673,
+      "composition_mse_BRICK": 0.009483537656255736,
+      "composition_mse_SHEEP": 0.05087586035275404,
+      "composition_mse_WHEAT": 0.035054549741574965,
+      "composition_mse_ORE": 0.016478613128290697,
+      "composition_mse": 0.028226730683096533,
+      "invited_any_brier": 0.011225833145147749,
+      "offer_brier": 0.014557020236767202,
+      "after_unsuccessful_offer_brier": 0.008493447962330829,
+      "after_hidden_discard_brier": 0.03259439156097423,
+      "rejuvenations": 0.16666666666666666,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          960531.0,
+          345.4605977944792,
+          407.0
+        ],
+        [
+          7846.0,
+          1169.2912314204839,
+          1692.0
+        ],
+        [
+          7143.0,
+          1725.0724097006732,
+          1408.0
+        ],
+        [
+          6321.0,
+          2142.784527931367,
+          1273.0
+        ],
+        [
+          4832.0,
+          2103.819354239556,
+          2596.0
+        ],
+        [
+          9452.0,
+          4920.633205999316,
+          5378.0
+        ],
+        [
+          7998.0,
+          5214.950888288423,
+          5742.0
+        ],
+        [
+          6210.0,
+          4670.983558291806,
+          4681.0
+        ],
+        [
+          10179.0,
+          8648.915477858864,
+          8686.0
+        ],
+        [
+          381088.0,
+          380786.8627037797,
+          380394.0
+        ]
+      ],
+      "ece": 0.0026310397599306687
+    },
+    "disclosure_behavior": {
+      "update_ms": 0.11441954565275506,
+      "predict_ms": 0.218111731222563,
+      "fixed_brier": 0.010355355616151895,
+      "any_opponent_brier": 0.010782317405444126,
+      "composition_mse_WOOD": 0.043058275642326185,
+      "composition_mse_BRICK": 0.012363583948297072,
+      "composition_mse_SHEEP": 0.06008607062633767,
+      "composition_mse_WHEAT": 0.043922796415426395,
+      "composition_mse_ORE": 0.02270496685744629,
+      "composition_mse": 0.03642713869796687,
+      "invited_any_brier": 0.011871081927330501,
+      "offer_brier": 0.01538621493394042,
+      "after_unsuccessful_offer_brier": 0.010100374142253348,
+      "after_hidden_discard_brier": 0.07005469734080927,
+      "rejuvenations": 0.6666666666666666,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          959057.0,
+          328.83018408499214,
+          683.0
+        ],
+        [
+          8817.0,
+          1375.976104272956,
+          1877.0
+        ],
+        [
+          9257.0,
+          2311.6006463050985,
+          2966.0
+        ],
+        [
+          8249.0,
+          2837.521290178122,
+          2745.0
+        ],
+        [
+          6429.0,
+          2867.685526093303,
+          3408.0
+        ],
+        [
+          6984.0,
+          3753.5307452869647,
+          4297.0
+        ],
+        [
+          8190.0,
+          5354.679638065536,
+          5972.0
+        ],
+        [
+          8126.0,
+          6108.59283954723,
+          6137.0
+        ],
+        [
+          7434.0,
+          6279.478312932813,
+          5900.0
+        ],
+        [
+          379057.0,
+          378760.81936147425,
+          378272.0
+        ]
+      ],
+      "ece": 0.002996520605685719
+    },
+    "all": {
+      "update_ms": 0.157324981668443,
+      "predict_ms": 0.2912995713376254,
+      "fixed_brier": 0.007980442500711081,
+      "any_opponent_brier": 0.007690741475323884,
+      "composition_mse_WOOD": 0.026719531620902355,
+      "composition_mse_BRICK": 0.008881015164853222,
+      "composition_mse_SHEEP": 0.045474128658574975,
+      "composition_mse_WHEAT": 0.03325094653803008,
+      "composition_mse_ORE": 0.015978982929804774,
+      "composition_mse": 0.026060920982433074,
+      "invited_any_brier": 0.009299550815811464,
+      "offer_brier": 0.012797244073068112,
+      "after_unsuccessful_offer_brier": 0.007936798027632865,
+      "after_hidden_discard_brier": 0.0325668756338323,
+      "rejuvenations": 0.16666666666666666,
+      "counts": {
+        "update_ms": 32124,
+        "predict_ms": 18688,
+        "fixed_brier": 1401600,
+        "any_opponent_brier": 467200,
+        "composition_mse_WOOD": 56064,
+        "composition_mse_BRICK": 56064,
+        "composition_mse_SHEEP": 56064,
+        "composition_mse_WHEAT": 56064,
+        "composition_mse_ORE": 56064,
+        "composition_mse": 56064,
+        "invited_any_brier": 15257,
+        "offer_brier": 21330,
+        "after_unsuccessful_offer_brier": 302100,
+        "after_hidden_discard_brier": 9975,
+        "rejuvenations": 12
+      },
+      "calibration_bins": [
+        [
+          963222.0,
+          398.73915360163863,
+          409.0
+        ],
+        [
+          7087.0,
+          1099.5213934731478,
+          1243.0
+        ],
+        [
+          7204.0,
+          1796.084181796727,
+          1642.0
+        ],
+        [
+          6917.0,
+          2357.38972062444,
+          2235.0
+        ],
+        [
+          4683.0,
+          2124.7425226663954,
+          2499.0
+        ],
+        [
+          6019.0,
+          3225.8384307173424,
+          3406.0
+        ],
+        [
+          7457.0,
+          4879.282298778221,
+          5196.0
+        ],
+        [
+          7659.0,
+          5750.524539660804,
+          6009.0
+        ],
+        [
+          8238.0,
+          6993.806444218745,
+          6808.0
+        ],
+        [
+          383114.0,
+          382748.61931408476,
+          382810.0
+        ]
+      ],
+      "ece": 0.0012892499241278553
+    }
+  },
+  "boards": {
+    "864201100": {
+      "production8": {
+        "update_ms": 0.20413305922437422,
+        "predict_ms": 0.5993385487124977,
+        "fixed_brier": 0.015213926243613157,
+        "any_opponent_brier": 0.020468018084500494,
+        "composition_mse_WOOD": 0.06622439628578004,
+        "composition_mse_BRICK": 0.026061676385337153,
+        "composition_mse_SHEEP": 0.08298046285211479,
+        "composition_mse_WHEAT": 0.04133888483218849,
+        "composition_mse_ORE": 0.037638955194758864,
+        "composition_mse": 0.05084887511003539,
+        "invited_any_brier": 0.027609373739970983,
+        "offer_brier": 0.02821345862389964,
+        "after_unsuccessful_offer_brier": 0.014325186263042826,
+        "after_hidden_discard_brier": 0.10142897211038615,
+        "rejuvenations": 0.25,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            329305.0,
+            0.0,
+            39.0
+          ],
+          [
+            3060.0,
+            529.8749999999917,
+            294.0
+          ],
+          [
+            5814.0,
+            1454.8214285714303,
+            1531.0
+          ],
+          [
+            9114.0,
+            3109.666666666683,
+            2485.0
+          ],
+          [
+            338.0,
+            138.57142857142858,
+            180.0
+          ],
+          [
+            10704.0,
+            5378.714285714311,
+            5531.0
+          ],
+          [
+            4528.0,
+            2950.5666666666393,
+            3260.0
+          ],
+          [
+            1893.0,
+            1419.75,
+            1571.0
+          ],
+          [
+            1022.0,
+            875.3642857142886,
+            904.0
+          ],
+          [
+            122622.0,
+            122622.0,
+            122601.0
+          ]
+        ],
+        "ece": 0.003439298876798888
+      },
+      "joint": {
+        "update_ms": 0.1185648904985933,
+        "predict_ms": 0.29009501390277903,
+        "fixed_brier": 0.011643949804192774,
+        "any_opponent_brier": 0.012108109305636307,
+        "composition_mse_WOOD": 0.054965545912887874,
+        "composition_mse_BRICK": 0.01257295284134954,
+        "composition_mse_SHEEP": 0.06141979265679068,
+        "composition_mse_WHEAT": 0.037559055376263153,
+        "composition_mse_ORE": 0.027029966910002333,
+        "composition_mse": 0.0387094627394588,
+        "invited_any_brier": 0.019137303509822085,
+        "offer_brier": 0.022490475779677666,
+        "after_unsuccessful_offer_brier": 0.010760425062558102,
+        "after_hidden_discard_brier": 0.07072255402203077,
+        "rejuvenations": 0.25,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            334946.0,
+            179.92370315162904,
+            32.0
+          ],
+          [
+            3948.0,
+            550.5145513840922,
+            409.0
+          ],
+          [
+            5004.0,
+            1185.7646450469135,
+            1432.0
+          ],
+          [
+            3806.0,
+            1292.1823699058439,
+            923.0
+          ],
+          [
+            2142.0,
+            931.2625024301542,
+            1061.0
+          ],
+          [
+            4254.0,
+            2270.4364744778823,
+            2805.0
+          ],
+          [
+            3623.0,
+            2340.791308079186,
+            2785.0
+          ],
+          [
+            2743.0,
+            2080.824683205351,
+            1921.0
+          ],
+          [
+            3120.0,
+            2604.552240066784,
+            2281.0
+          ],
+          [
+            124814.0,
+            124690.68609291421,
+            124747.0
+          ]
+        ],
+        "ece": 0.005227388461845519
+      },
+      "disclosure8": {
+        "update_ms": 0.12433235192443921,
+        "predict_ms": 0.9168587076909777,
+        "fixed_brier": 0.009743565376600833,
+        "any_opponent_brier": 0.012499467677857564,
+        "composition_mse_WOOD": 0.027141661315768537,
+        "composition_mse_BRICK": 0.016018749863615987,
+        "composition_mse_SHEEP": 0.06821516089373238,
+        "composition_mse_WHEAT": 0.03315987434849051,
+        "composition_mse_ORE": 0.025667265421729712,
+        "composition_mse": 0.03404054236866715,
+        "invited_any_brier": 0.01687640538370764,
+        "offer_brier": 0.017533184661009036,
+        "after_unsuccessful_offer_brier": 0.008682374270749216,
+        "after_hidden_discard_brier": 0.09783203333487589,
+        "rejuvenations": 0.25,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            338184.0,
+            0.0,
+            19.0
+          ],
+          [
+            2253.0,
+            388.2749999999943,
+            253.0
+          ],
+          [
+            2125.0,
+            531.6785714285714,
+            622.0
+          ],
+          [
+            5354.0,
+            1826.2083333333248,
+            1584.0
+          ],
+          [
+            257.0,
+            103.79999999999984,
+            121.0
+          ],
+          [
+            7253.0,
+            3629.0,
+            4130.0
+          ],
+          [
+            3912.0,
+            2552.458333333303,
+            2866.0
+          ],
+          [
+            1485.0,
+            1113.75,
+            1354.0
+          ],
+          [
+            637.0,
+            540.0250000000008,
+            528.0
+          ],
+          [
+            126940.0,
+            126940.0,
+            126919.0
+          ]
+        ],
+        "ece": 0.0032592576342576687
+      },
+      "disclosure_joint": {
+        "update_ms": 0.1057882570238161,
+        "predict_ms": 0.21924838055153423,
+        "fixed_brier": 0.007427079770342897,
+        "any_opponent_brier": 0.008233582021491223,
+        "composition_mse_WOOD": 0.0233322068777573,
+        "composition_mse_BRICK": 0.009605501771227291,
+        "composition_mse_SHEEP": 0.04862109285243167,
+        "composition_mse_WHEAT": 0.026943875868266125,
+        "composition_mse_ORE": 0.019988345840293194,
+        "composition_mse": 0.025698204641995015,
+        "invited_any_brier": 0.011539850075685747,
+        "offer_brier": 0.013025267262763185,
+        "after_unsuccessful_offer_brier": 0.006407848708493628,
+        "after_hidden_discard_brier": 0.07063566941797675,
+        "rejuvenations": 0.25,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            340633.0,
+            60.504852563470436,
+            23.0
+          ],
+          [
+            1939.0,
+            265.5707336269338,
+            155.0
+          ],
+          [
+            2357.0,
+            559.9857081728003,
+            665.0
+          ],
+          [
+            3034.0,
+            1023.7282321160212,
+            497.0
+          ],
+          [
+            1437.0,
+            629.2361733183623,
+            733.0
+          ],
+          [
+            3590.0,
+            1879.729329136771,
+            2503.0
+          ],
+          [
+            3135.0,
+            2033.6785437317383,
+            2406.0
+          ],
+          [
+            1611.0,
+            1224.6030022297282,
+            1156.0
+          ],
+          [
+            1933.0,
+            1614.7172772294648,
+            1590.0
+          ],
+          [
+            128731.0,
+            128635.94475850923,
+            128668.0
+          ]
+        ],
+        "ece": 0.004104319379395412
+      },
+      "strategic_joint": {
+        "update_ms": 0.13936481190880884,
+        "predict_ms": 0.24419374410286135,
+        "fixed_brier": 0.009620747206711472,
+        "any_opponent_brier": 0.008846382070364318,
+        "composition_mse_WOOD": 0.04318298449541725,
+        "composition_mse_BRICK": 0.00944867475275136,
+        "composition_mse_SHEEP": 0.04797329996099342,
+        "composition_mse_WHEAT": 0.03254953430639161,
+        "composition_mse_ORE": 0.01639672082466637,
+        "composition_mse": 0.02991024286804406,
+        "invited_any_brier": 0.015483568509517966,
+        "offer_brier": 0.01908870682626157,
+        "after_unsuccessful_offer_brier": 0.009218461794193791,
+        "after_hidden_discard_brier": 0.028681289154471327,
+        "rejuvenations": 0.0,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            336915.0,
+            159.61705273321002,
+            16.0
+          ],
+          [
+            4147.0,
+            634.8196111320107,
+            463.0
+          ],
+          [
+            3721.0,
+            880.2778470152792,
+            982.0
+          ],
+          [
+            2763.0,
+            938.6788015594693,
+            630.0
+          ],
+          [
+            2119.0,
+            932.1552980590175,
+            1050.0
+          ],
+          [
+            2518.0,
+            1306.5226229375735,
+            1414.0
+          ],
+          [
+            3528.0,
+            2282.8705022589356,
+            2642.0
+          ],
+          [
+            2433.0,
+            1844.1593115620437,
+            1832.0
+          ],
+          [
+            4501.0,
+            3808.476059632534,
+            3636.0
+          ],
+          [
+            125755.0,
+            125646.73813024207,
+            125731.0
+          ]
+        ],
+        "ece": 0.0032333874613153005
+      },
+      "behavior_joint": {
+        "update_ms": 0.13842045541104797,
+        "predict_ms": 0.25116304275494117,
+        "fixed_brier": 0.011030636279826943,
+        "any_opponent_brier": 0.012355909610479195,
+        "composition_mse_WOOD": 0.050969247940850185,
+        "composition_mse_BRICK": 0.013480098519811752,
+        "composition_mse_SHEEP": 0.05852225364157083,
+        "composition_mse_WHEAT": 0.03280926837835087,
+        "composition_mse_ORE": 0.029869963714988207,
+        "composition_mse": 0.03713016643911445,
+        "invited_any_brier": 0.016327632355582947,
+        "offer_brier": 0.01984643117302921,
+        "after_unsuccessful_offer_brier": 0.010291356039035743,
+        "after_hidden_discard_brier": 0.07046383447994706,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            335815.0,
+            221.6097236016362,
+            30.0
+          ],
+          [
+            4375.0,
+            674.5672662759364,
+            382.0
+          ],
+          [
+            4549.0,
+            1153.3622890166403,
+            1388.0
+          ],
+          [
+            3740.0,
+            1280.5770264576447,
+            1200.0
+          ],
+          [
+            2496.0,
+            1119.4010178124618,
+            1355.0
+          ],
+          [
+            3103.0,
+            1684.7932665781975,
+            2023.0
+          ],
+          [
+            3484.0,
+            2266.9911506608055,
+            2725.0
+          ],
+          [
+            3063.0,
+            2290.3549881268755,
+            2220.0
+          ],
+          [
+            2904.0,
+            2438.5690161804873,
+            2277.0
+          ],
+          [
+            124871.0,
+            124755.98504080842,
+            124796.0
+          ]
+        ],
+        "ece": 0.004306194217375222
+      },
+      "disclosure_strategic": {
+        "update_ms": 0.10312877866980227,
+        "predict_ms": 0.2250234730602953,
+        "fixed_brier": 0.005639493755015182,
+        "any_opponent_brier": 0.005403366845726539,
+        "composition_mse_WOOD": 0.01749420539906573,
+        "composition_mse_BRICK": 0.006364551637855346,
+        "composition_mse_SHEEP": 0.037221498705796816,
+        "composition_mse_WHEAT": 0.021901487368065083,
+        "composition_mse_ORE": 0.011475482408040952,
+        "composition_mse": 0.018891445103764774,
+        "invited_any_brier": 0.008035562114811079,
+        "offer_brier": 0.009440706674560559,
+        "after_unsuccessful_offer_brier": 0.0050395335923499075,
+        "after_hidden_discard_brier": 0.028576832883333667,
+        "rejuvenations": 0.0,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            341902.0,
+            97.50908972652418,
+            10.0
+          ],
+          [
+            2056.0,
+            312.30086541514294,
+            114.0
+          ],
+          [
+            1730.0,
+            394.4881755394356,
+            360.0
+          ],
+          [
+            2165.0,
+            720.7161352673761,
+            315.0
+          ],
+          [
+            1023.0,
+            446.90461336636736,
+            549.0
+          ],
+          [
+            2561.0,
+            1310.0270349921225,
+            1474.0
+          ],
+          [
+            2763.0,
+            1798.774010752987,
+            2015.0
+          ],
+          [
+            1479.0,
+            1125.3572501149392,
+            1132.0
+          ],
+          [
+            3319.0,
+            2828.9460786854106,
+            3049.0
+          ],
+          [
+            129402.0,
+            129307.1929953501,
+            129378.0
+          ]
+        ],
+        "ece": 0.0030831537319544584
+      },
+      "disclosure_behavior": {
+        "update_ms": 0.1291127616365142,
+        "predict_ms": 0.24147860792837744,
+        "fixed_brier": 0.007737645582385444,
+        "any_opponent_brier": 0.009142491242933147,
+        "composition_mse_WOOD": 0.02500312707884343,
+        "composition_mse_BRICK": 0.00994499046107906,
+        "composition_mse_SHEEP": 0.046571210639359824,
+        "composition_mse_WHEAT": 0.026356233990238044,
+        "composition_mse_ORE": 0.022846447075452015,
+        "composition_mse": 0.026144401848994518,
+        "invited_any_brier": 0.012724550987667142,
+        "offer_brier": 0.014254433359437988,
+        "after_unsuccessful_offer_brier": 0.006987263300569091,
+        "after_hidden_discard_brier": 0.07024564608462838,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            341186.0,
+            106.10805181866415,
+            17.0
+          ],
+          [
+            2136.0,
+            328.4938693193417,
+            282.0
+          ],
+          [
+            2785.0,
+            711.2683313516251,
+            973.0
+          ],
+          [
+            2740.0,
+            939.1035096786186,
+            854.0
+          ],
+          [
+            1820.0,
+            813.8194533553553,
+            910.0
+          ],
+          [
+            2286.0,
+            1236.1179737504854,
+            1613.0
+          ],
+          [
+            2577.0,
+            1677.114436211689,
+            1910.0
+          ],
+          [
+            2216.0,
+            1665.667509812029,
+            1607.0
+          ],
+          [
+            1840.0,
+            1546.578165484113,
+            1473.0
+          ],
+          [
+            128814.0,
+            128717.236884877,
+            128757.0
+          ]
+        ],
+        "ece": 0.0027854095548046956
+      },
+      "all": {
+        "update_ms": 0.19876345858266123,
+        "predict_ms": 0.3682053040652147,
+        "fixed_brier": 0.005648236825289613,
+        "any_opponent_brier": 0.005499232308997958,
+        "composition_mse_WOOD": 0.017877827087281813,
+        "composition_mse_BRICK": 0.006340819938478075,
+        "composition_mse_SHEEP": 0.03436540662122341,
+        "composition_mse_WHEAT": 0.02067043192537344,
+        "composition_mse_ORE": 0.01432112871537247,
+        "composition_mse": 0.018715122857545795,
+        "invited_any_brier": 0.008442189717598022,
+        "offer_brier": 0.01009216228810396,
+        "after_unsuccessful_offer_brier": 0.00525065736461259,
+        "after_hidden_discard_brier": 0.028138023765439536,
+        "rejuvenations": 0.0,
+        "counts": {
+          "update_ms": 11132,
+          "predict_ms": 6512,
+          "fixed_brier": 488400,
+          "any_opponent_brier": 162800,
+          "composition_mse_WOOD": 19536,
+          "composition_mse_BRICK": 19536,
+          "composition_mse_SHEEP": 19536,
+          "composition_mse_WHEAT": 19536,
+          "composition_mse_ORE": 19536,
+          "composition_mse": 19536,
+          "invited_any_brier": 5372,
+          "offer_brier": 7644,
+          "after_unsuccessful_offer_brier": 104400,
+          "after_hidden_discard_brier": 3675,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            342304.0,
+            110.2096318021444,
+            3.0
+          ],
+          [
+            2147.0,
+            330.55980116050927,
+            182.0
+          ],
+          [
+            1877.0,
+            475.723513222443,
+            407.0
+          ],
+          [
+            1966.0,
+            670.7694835377724,
+            518.0
+          ],
+          [
+            1313.0,
+            587.7410223452589,
+            573.0
+          ],
+          [
+            1808.0,
+            971.2597367727478,
+            1206.0
+          ],
+          [
+            2285.0,
+            1489.4317275179785,
+            1625.0
+          ],
+          [
+            2558.0,
+            1921.0343622317791,
+            2032.0
+          ],
+          [
+            2403.0,
+            2046.9434502982956,
+            2126.0
+          ],
+          [
+            129739.0,
+            129624.29725925325,
+            129724.0
+          ]
+        ],
+        "ece": 0.0023587979442958253
+      }
+    },
+    "864201101": {
+      "production8": {
+        "update_ms": 0.26806710669465966,
+        "predict_ms": 0.8559085364567667,
+        "fixed_brier": 0.02627314802115534,
+        "any_opponent_brier": 0.028447465626211806,
+        "composition_mse_WOOD": 0.10279692701038284,
+        "composition_mse_BRICK": 0.0394513204400637,
+        "composition_mse_SHEEP": 0.1715058132679918,
+        "composition_mse_WHEAT": 0.12448224347733623,
+        "composition_mse_ORE": 0.03522185321095118,
+        "composition_mse": 0.09469163148134602,
+        "invited_any_brier": 0.02493360083057475,
+        "offer_brier": 0.03187272352049171,
+        "after_unsuccessful_offer_brier": 0.02542596078394978,
+        "after_hidden_discard_brier": 0.10395592403628116,
+        "rejuvenations": 0.75,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            305933.0,
+            0.0,
+            92.0
+          ],
+          [
+            12251.0,
+            2136.9250000001584,
+            1753.0
+          ],
+          [
+            8440.0,
+            2112.25,
+            1872.0
+          ],
+          [
+            14756.0,
+            5145.1249999999945,
+            5177.0
+          ],
+          [
+            1526.0,
+            610.7142857142857,
+            684.0
+          ],
+          [
+            14542.0,
+            7283.35714285714,
+            7189.0
+          ],
+          [
+            9784.0,
+            6240.47499999993,
+            7070.0
+          ],
+          [
+            3263.0,
+            2444.178571428572,
+            2704.0
+          ],
+          [
+            2082.0,
+            1759.242857142861,
+            1808.0
+          ],
+          [
+            129623.0,
+            129623.0,
+            129604.0
+          ]
+        ],
+        "ece": 0.0041274321556584136
+      },
+      "joint": {
+        "update_ms": 0.2124393703453828,
+        "predict_ms": 0.5151854495598771,
+        "fixed_brier": 0.022385551471511222,
+        "any_opponent_brier": 0.024325993208020584,
+        "composition_mse_WOOD": 0.12244570789929282,
+        "composition_mse_BRICK": 0.02202127837925922,
+        "composition_mse_SHEEP": 0.14711030285685248,
+        "composition_mse_WHEAT": 0.12448649564254483,
+        "composition_mse_ORE": 0.02396695837716493,
+        "composition_mse": 0.0880061486310227,
+        "invited_any_brier": 0.01804264826835219,
+        "offer_brier": 0.024014641844820044,
+        "after_unsuccessful_offer_brier": 0.021603738653624263,
+        "after_hidden_discard_brier": 0.07396749248045636,
+        "rejuvenations": 0.75,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            321319.0,
+            235.61121749290157,
+            1590.0
+          ],
+          [
+            5802.0,
+            869.2550096321195,
+            844.0
+          ],
+          [
+            7152.0,
+            1721.4224838153218,
+            1438.0
+          ],
+          [
+            5481.0,
+            1888.676228271875,
+            1574.0
+          ],
+          [
+            5056.0,
+            2230.077818109283,
+            2197.0
+          ],
+          [
+            5422.0,
+            2899.0002679164418,
+            3381.0
+          ],
+          [
+            5160.0,
+            3366.8939947711874,
+            3726.0
+          ],
+          [
+            5562.0,
+            4154.657554252993,
+            4389.0
+          ],
+          [
+            5799.0,
+            4910.637168893431,
+            4462.0
+          ],
+          [
+            135447.0,
+            135231.69705880756,
+            134352.0
+          ]
+        ],
+        "ece": 0.008790527146746458
+      },
+      "disclosure8": {
+        "update_ms": 0.19053118069808042,
+        "predict_ms": 1.329525854042573,
+        "fixed_brier": 0.017701509918151063,
+        "any_opponent_brier": 0.018974877309989455,
+        "composition_mse_WOOD": 0.06898753357957368,
+        "composition_mse_BRICK": 0.027146934440841385,
+        "composition_mse_SHEEP": 0.11426530112741985,
+        "composition_mse_WHEAT": 0.09759110727707314,
+        "composition_mse_ORE": 0.02745613927404219,
+        "composition_mse": 0.06708940313979152,
+        "invited_any_brier": 0.016278554339208613,
+        "offer_brier": 0.02321286280006359,
+        "after_unsuccessful_offer_brier": 0.017093027790135,
+        "after_hidden_discard_brier": 0.08950688246409673,
+        "rejuvenations": 0.75,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            320263.0,
+            0.0,
+            106.0
+          ],
+          [
+            7710.0,
+            1418.1773809523847,
+            1134.0
+          ],
+          [
+            4891.0,
+            1224.8571428571427,
+            966.0
+          ],
+          [
+            8028.0,
+            2788.1666666667243,
+            3028.0
+          ],
+          [
+            653.0,
+            262.34285714285875,
+            279.0
+          ],
+          [
+            12232.0,
+            6127.714285714284,
+            6626.0
+          ],
+          [
+            6243.0,
+            3986.4916666666886,
+            4420.0
+          ],
+          [
+            2030.0,
+            1519.6071428571436,
+            1467.0
+          ],
+          [
+            1368.0,
+            1141.06547619048,
+            1148.0
+          ],
+          [
+            138782.0,
+            138782.0,
+            138779.0
+          ]
+        ],
+        "ece": 0.0037830758946348765
+      },
+      "disclosure_joint": {
+        "update_ms": 0.1815054566306914,
+        "predict_ms": 0.3389200191456244,
+        "fixed_brier": 0.01662773981920588,
+        "any_opponent_brier": 0.016808325228524885,
+        "composition_mse_WOOD": 0.0657702539364308,
+        "composition_mse_BRICK": 0.01715018547757284,
+        "composition_mse_SHEEP": 0.10805460567001433,
+        "composition_mse_WHEAT": 0.09445055164570319,
+        "composition_mse_ORE": 0.024046126759363486,
+        "composition_mse": 0.061894344697818335,
+        "invited_any_brier": 0.01581544201089223,
+        "offer_brier": 0.020791101923733082,
+        "after_unsuccessful_offer_brier": 0.016142375835264042,
+        "after_hidden_discard_brier": 0.06718676560091823,
+        "rejuvenations": 0.75,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            328803.0,
+            96.74062332860537,
+            677.0
+          ],
+          [
+            4039.0,
+            591.5529018591619,
+            1126.0
+          ],
+          [
+            3871.0,
+            966.980720808991,
+            732.0
+          ],
+          [
+            3384.0,
+            1170.3328019270352,
+            1156.0
+          ],
+          [
+            3321.0,
+            1443.4876630128324,
+            1548.0
+          ],
+          [
+            4656.0,
+            2449.538117817846,
+            2761.0
+          ],
+          [
+            3438.0,
+            2215.4413335147146,
+            2499.0
+          ],
+          [
+            3727.0,
+            2784.676078514852,
+            2797.0
+          ],
+          [
+            4023.0,
+            3424.8167362054533,
+            2898.0
+          ],
+          [
+            142938.0,
+            142838.54541695744,
+            141759.0
+          ]
+        ],
+        "ece": 0.007332216164577666
+      },
+      "strategic_joint": {
+        "update_ms": 0.1814500134645823,
+        "predict_ms": 0.3723254988134099,
+        "fixed_brier": 0.01771200620983853,
+        "any_opponent_brier": 0.0172532551915264,
+        "composition_mse_WOOD": 0.08831501415250251,
+        "composition_mse_BRICK": 0.01612161640551697,
+        "composition_mse_SHEEP": 0.09901468279893737,
+        "composition_mse_WHEAT": 0.09097468601957158,
+        "composition_mse_ORE": 0.015233075253223831,
+        "composition_mse": 0.061931814925951,
+        "invited_any_brier": 0.018663450707256175,
+        "offer_brier": 0.02444344998813146,
+        "after_unsuccessful_offer_brier": 0.017364151814349107,
+        "after_hidden_discard_brier": 0.03996615974351227,
+        "rejuvenations": 0.0,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            326229.0,
+            325.82895703611416,
+            1480.0
+          ],
+          [
+            4443.0,
+            662.8761741033413,
+            896.0
+          ],
+          [
+            4886.0,
+            1208.9545323995158,
+            433.0
+          ],
+          [
+            4087.0,
+            1421.314708672665,
+            994.0
+          ],
+          [
+            4248.0,
+            1875.8759903553641,
+            1787.0
+          ],
+          [
+            5511.0,
+            2963.749726517838,
+            3320.0
+          ],
+          [
+            4641.0,
+            3017.42270533413,
+            3536.0
+          ],
+          [
+            4287.0,
+            3202.398887243366,
+            3378.0
+          ],
+          [
+            5986.0,
+            5086.343580330607,
+            4583.0
+          ],
+          [
+            137882.0,
+            137660.34773004026,
+            137546.0
+          ]
+        ],
+        "ece": 0.008657029254407849
+      },
+      "behavior_joint": {
+        "update_ms": 0.233253970764531,
+        "predict_ms": 0.3851117901732576,
+        "fixed_brier": 0.01816093699155455,
+        "any_opponent_brier": 0.017575472219866422,
+        "composition_mse_WOOD": 0.09292367185565896,
+        "composition_mse_BRICK": 0.020260002047367127,
+        "composition_mse_SHEEP": 0.12311534948439574,
+        "composition_mse_WHEAT": 0.1017666480235146,
+        "composition_mse_ORE": 0.024245257672216823,
+        "composition_mse": 0.07246218581663029,
+        "invited_any_brier": 0.011118457534999055,
+        "offer_brier": 0.016984868987119046,
+        "after_unsuccessful_offer_brier": 0.01775303860675595,
+        "after_hidden_discard_brier": 0.07077284993350857,
+        "rejuvenations": 0.75,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            323473.0,
+            329.0875721295623,
+            895.0
+          ],
+          [
+            7057.0,
+            1063.3687916032948,
+            1155.0
+          ],
+          [
+            6034.0,
+            1509.6923245346875,
+            1202.0
+          ],
+          [
+            4641.0,
+            1606.9507248425193,
+            1678.0
+          ],
+          [
+            4474.0,
+            2010.8725588450163,
+            2117.0
+          ],
+          [
+            3734.0,
+            2031.0507947450487,
+            2152.0
+          ],
+          [
+            4601.0,
+            3015.1097750655713,
+            3252.0
+          ],
+          [
+            5419.0,
+            4065.765601656994,
+            4341.0
+          ],
+          [
+            5545.0,
+            4694.346437127514,
+            4626.0
+          ],
+          [
+            137222.0,
+            136982.96769580536,
+            136535.0
+          ]
+        ],
+        "ece": 0.004563521781321297
+      },
+      "disclosure_strategic": {
+        "update_ms": 0.14740349948058604,
+        "predict_ms": 0.27886086050087194,
+        "fixed_brier": 0.013534345868680376,
+        "any_opponent_brier": 0.014193049624051376,
+        "composition_mse_WOOD": 0.04942165375201879,
+        "composition_mse_BRICK": 0.0122671014208605,
+        "composition_mse_SHEEP": 0.07994302736156156,
+        "composition_mse_WHEAT": 0.06340509581582718,
+        "composition_mse_ORE": 0.018291009862308975,
+        "composition_mse": 0.04466557764251629,
+        "invited_any_brier": 0.01950543178569536,
+        "offer_brier": 0.022196885710760113,
+        "after_unsuccessful_offer_brier": 0.013403126877935672,
+        "after_hidden_discard_brier": 0.030990233261076763,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            330051.0,
+            115.68336735353084,
+            397.0
+          ],
+          [
+            4187.0,
+            614.4460022196747,
+            1371.0
+          ],
+          [
+            3680.0,
+            923.4002733280435,
+            413.0
+          ],
+          [
+            2699.0,
+            930.191852178229,
+            498.0
+          ],
+          [
+            2989.0,
+            1287.8827071839255,
+            1639.0
+          ],
+          [
+            3765.0,
+            2025.9304742442318,
+            2228.0
+          ],
+          [
+            3712.0,
+            2419.4924629462457,
+            2636.0
+          ],
+          [
+            3165.0,
+            2360.648081283613,
+            2349.0
+          ],
+          [
+            3927.0,
+            3346.93492249953,
+            3040.0
+          ],
+          [
+            144025.0,
+            143901.02278816423,
+            143382.0
+          ]
+        ],
+        "ece": 0.007144091803078538
+      },
+      "disclosure_behavior": {
+        "update_ms": 0.13665085770208243,
+        "predict_ms": 0.23392446645094417,
+        "fixed_brier": 0.015175276996042562,
+        "any_opponent_brier": 0.014862310036089081,
+        "composition_mse_WOOD": 0.07888007327274577,
+        "composition_mse_BRICK": 0.016063359835951942,
+        "composition_mse_SHEEP": 0.0966733303585996,
+        "composition_mse_WHEAT": 0.08112803364492661,
+        "composition_mse_ORE": 0.0269605346225108,
+        "composition_mse": 0.059941066346947354,
+        "invited_any_brier": 0.01655817314247005,
+        "offer_brier": 0.020048504518599415,
+        "after_unsuccessful_offer_brier": 0.015212427683185707,
+        "after_hidden_discard_brier": 0.06715650597111399,
+        "rejuvenations": 1.0,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            329637.0,
+            130.3501648291736,
+            643.0
+          ],
+          [
+            4930.0,
+            783.5465147332102,
+            1249.0
+          ],
+          [
+            3866.0,
+            968.4791246824004,
+            1103.0
+          ],
+          [
+            3919.0,
+            1351.2839967202676,
+            1430.0
+          ],
+          [
+            2886.0,
+            1283.8037864733258,
+            1493.0
+          ],
+          [
+            3072.0,
+            1651.3370808811433,
+            1745.0
+          ],
+          [
+            3864.0,
+            2536.1751795411838,
+            2718.0
+          ],
+          [
+            3587.0,
+            2690.701886587577,
+            2710.0
+          ],
+          [
+            3796.0,
+            3200.7908852205437,
+            2872.0
+          ],
+          [
+            142643.0,
+            142531.37647218234,
+            141990.0
+          ]
+        ],
+        "ece": 0.005108501837822782
+      },
+      "all": {
+        "update_ms": 0.18624323133266316,
+        "predict_ms": 0.3283540122076587,
+        "fixed_brier": 0.011644303759073283,
+        "any_opponent_brier": 0.011320067070985977,
+        "composition_mse_WOOD": 0.042775459930778505,
+        "composition_mse_BRICK": 0.010734911751415605,
+        "composition_mse_SHEEP": 0.0709292609609097,
+        "composition_mse_WHEAT": 0.06093657155061458,
+        "composition_mse_ORE": 0.016411342020232422,
+        "composition_mse": 0.04035750924279023,
+        "invited_any_brier": 0.014296098059879782,
+        "offer_brier": 0.01752705688735894,
+        "after_unsuccessful_offer_brier": 0.011895922719650297,
+        "after_hidden_discard_brier": 0.031230160064366897,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 11276,
+          "predict_ms": 6696,
+          "fixed_brier": 502200,
+          "any_opponent_brier": 167400,
+          "composition_mse_WOOD": 20088,
+          "composition_mse_BRICK": 20088,
+          "composition_mse_SHEEP": 20088,
+          "composition_mse_WHEAT": 20088,
+          "composition_mse_ORE": 20088,
+          "composition_mse": 20088,
+          "invited_any_brier": 5455,
+          "offer_brier": 7734,
+          "after_unsuccessful_offer_brier": 110100,
+          "after_hidden_discard_brier": 3750,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            331681.0,
+            167.75499421230808,
+            389.0
+          ],
+          [
+            3690.0,
+            585.9549568972025,
+            871.0
+          ],
+          [
+            3286.0,
+            819.3749029235212,
+            603.0
+          ],
+          [
+            3679.0,
+            1252.4556914321429,
+            1377.0
+          ],
+          [
+            2104.0,
+            946.1482702682937,
+            1191.0
+          ],
+          [
+            2535.0,
+            1369.7448187739592,
+            1301.0
+          ],
+          [
+            3610.0,
+            2366.4635787647135,
+            2372.0
+          ],
+          [
+            2732.0,
+            2040.6007333361677,
+            2110.0
+          ],
+          [
+            4256.0,
+            3604.78877658449,
+            3339.0
+          ],
+          [
+            144627.0,
+            144501.11871632966,
+            144400.0
+          ]
+        ],
+        "ece": 0.003191256451017121
+      }
+    },
+    "864201102": {
+      "production8": {
+        "update_ms": 0.11474368299770774,
+        "predict_ms": 0.42814922231415425,
+        "fixed_brier": 0.014843428660393154,
+        "any_opponent_brier": 0.015436562189889601,
+        "composition_mse_WOOD": 0.04948756515481294,
+        "composition_mse_BRICK": 0.03218242304525227,
+        "composition_mse_SHEEP": 0.05723582171615594,
+        "composition_mse_WHEAT": 0.027566732304235616,
+        "composition_mse_ORE": 0.028068126693094143,
+        "composition_mse": 0.03890813378271,
+        "invited_any_brier": 0.01384737797821662,
+        "offer_brier": 0.022378558180104476,
+        "after_unsuccessful_offer_brier": 0.014247329323662444,
+        "after_hidden_discard_brier": 0.11194603063447595,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            280527.0,
+            0.0,
+            15.0
+          ],
+          [
+            2569.0,
+            413.8511904761896,
+            608.0
+          ],
+          [
+            3793.0,
+            952.4999999999993,
+            854.0
+          ],
+          [
+            5437.0,
+            1885.5416666666679,
+            1878.0
+          ],
+          [
+            1133.0,
+            479.599999999998,
+            517.0
+          ],
+          [
+            9330.0,
+            4713.642857142889,
+            5289.0
+          ],
+          [
+            3609.0,
+            2338.458333333354,
+            2655.0
+          ],
+          [
+            2249.0,
+            1684.0714285714291,
+            1830.0
+          ],
+          [
+            1005.0,
+            836.1857142857083,
+            915.0
+          ],
+          [
+            101348.0,
+            101348.0,
+            101347.0
+          ]
+        ],
+        "ece": 0.0035772071602362516
+      },
+      "joint": {
+        "update_ms": 0.09201721519659618,
+        "predict_ms": 0.2564470112542783,
+        "fixed_brier": 0.012545870775504248,
+        "any_opponent_brier": 0.012294401703434786,
+        "composition_mse_WOOD": 0.03699300070616826,
+        "composition_mse_BRICK": 0.02515016595501707,
+        "composition_mse_SHEEP": 0.0556031353978454,
+        "composition_mse_WHEAT": 0.026233672639652175,
+        "composition_mse_ORE": 0.025842347756762973,
+        "composition_mse": 0.03396446449108934,
+        "invited_any_brier": 0.01120118636137822,
+        "offer_brier": 0.018805833969351912,
+        "after_unsuccessful_offer_brier": 0.012379375642011381,
+        "after_hidden_discard_brier": 0.07551120461814657,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            282132.0,
+            87.3682071195028,
+            12.0
+          ],
+          [
+            2924.0,
+            424.68982723669404,
+            582.0
+          ],
+          [
+            4232.0,
+            1022.4252626329916,
+            1024.0
+          ],
+          [
+            4161.0,
+            1446.6675960297064,
+            1199.0
+          ],
+          [
+            2188.0,
+            972.9749610200395,
+            1125.0
+          ],
+          [
+            4453.0,
+            2300.906186395957,
+            2687.0
+          ],
+          [
+            3179.0,
+            2076.555150410052,
+            2590.0
+          ],
+          [
+            2328.0,
+            1746.0583073675107,
+            1816.0
+          ],
+          [
+            3061.0,
+            2576.4355489882614,
+            2571.0
+          ],
+          [
+            102342.0,
+            102285.13790677961,
+            102302.0
+          ]
+        ],
+        "ece": 0.003955532239159654
+      },
+      "disclosure8": {
+        "update_ms": 0.07496113993634432,
+        "predict_ms": 0.7323075055035216,
+        "fixed_brier": 0.009471811817589711,
+        "any_opponent_brier": 0.010118787519300535,
+        "composition_mse_WOOD": 0.032030340436052865,
+        "composition_mse_BRICK": 0.014273687455517523,
+        "composition_mse_SHEEP": 0.03687199260279931,
+        "composition_mse_WHEAT": 0.020829028701910668,
+        "composition_mse_ORE": 0.02007145658851537,
+        "composition_mse": 0.024815301156959124,
+        "invited_any_brier": 0.00982130057785593,
+        "offer_brier": 0.016424253295068046,
+        "after_unsuccessful_offer_brier": 0.008652718192490111,
+        "after_hidden_discard_brier": 0.10622766662220445,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            286100.0,
+            0.0,
+            7.0
+          ],
+          [
+            1230.0,
+            205.11904761904822,
+            176.0
+          ],
+          [
+            3361.0,
+            841.6071428571429,
+            928.0
+          ],
+          [
+            2574.0,
+            887.7916666666672,
+            974.0
+          ],
+          [
+            1136.0,
+            481.0000000000013,
+            320.0
+          ],
+          [
+            4820.0,
+            2432.7857142857133,
+            2952.0
+          ],
+          [
+            2872.0,
+            1864.6250000000025,
+            2187.0
+          ],
+          [
+            2288.0,
+            1714.5714285714266,
+            1868.0
+          ],
+          [
+            854.0,
+            707.221428571432,
+            734.0
+          ],
+          [
+            105765.0,
+            105765.0,
+            105762.0
+          ]
+        ],
+        "ece": 0.003392984590429842
+      },
+      "disclosure_joint": {
+        "update_ms": 0.06150810383597778,
+        "predict_ms": 0.14897834466964457,
+        "fixed_brier": 0.008212539309671554,
+        "any_opponent_brier": 0.008144646205929274,
+        "composition_mse_WOOD": 0.021481045008191577,
+        "composition_mse_BRICK": 0.011053087473814994,
+        "composition_mse_SHEEP": 0.03602070642139013,
+        "composition_mse_WHEAT": 0.019729718357947783,
+        "composition_mse_ORE": 0.02098792380792334,
+        "composition_mse": 0.021854496213853634,
+        "invited_any_brier": 0.0072945731665493875,
+        "offer_brier": 0.013462519674754148,
+        "after_unsuccessful_offer_brier": 0.007730961334582184,
+        "after_hidden_discard_brier": 0.0735088360878603,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            287228.0,
+            63.07301973571962,
+            6.0
+          ],
+          [
+            1932.0,
+            301.8337141154482,
+            252.0
+          ],
+          [
+            2192.0,
+            513.5406740430165,
+            698.0
+          ],
+          [
+            2672.0,
+            921.5853416864127,
+            1125.0
+          ],
+          [
+            1095.0,
+            484.3850814336893,
+            576.0
+          ],
+          [
+            2945.0,
+            1492.8749529524473,
+            1538.0
+          ],
+          [
+            1746.0,
+            1139.8483769679146,
+            1276.0
+          ],
+          [
+            1863.0,
+            1401.5941003319867,
+            1486.0
+          ],
+          [
+            2519.0,
+            2109.000395329692,
+            2183.0
+          ],
+          [
+            106808.0,
+            106747.2441573912,
+            106768.0
+          ]
+        ],
+        "ece": 0.0023037315175542966
+      },
+      "strategic_joint": {
+        "update_ms": 0.09168776076366782,
+        "predict_ms": 0.21094153575721558,
+        "fixed_brier": 0.01118871130665248,
+        "any_opponent_brier": 0.009794127522892939,
+        "composition_mse_WOOD": 0.031539234009461126,
+        "composition_mse_BRICK": 0.024380462988139714,
+        "composition_mse_SHEEP": 0.05218101107564592,
+        "composition_mse_WHEAT": 0.022689489521618273,
+        "composition_mse_ORE": 0.025884418155771097,
+        "composition_mse": 0.03133492315012738,
+        "invited_any_brier": 0.008415653202825819,
+        "offer_brier": 0.01691586247937697,
+        "after_unsuccessful_offer_brier": 0.011152006759421707,
+        "after_hidden_discard_brier": 0.04540174412592753,
+        "rejuvenations": 0.0,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            283718.0,
+            133.9779392569261,
+            8.0
+          ],
+          [
+            2276.0,
+            324.73105749124153,
+            195.0
+          ],
+          [
+            3390.0,
+            797.8744803669638,
+            1105.0
+          ],
+          [
+            3147.0,
+            1063.7445684476404,
+            690.0
+          ],
+          [
+            2057.0,
+            922.4885024333746,
+            1188.0
+          ],
+          [
+            4315.0,
+            2233.626173044553,
+            2439.0
+          ],
+          [
+            3298.0,
+            2165.916537555454,
+            2515.0
+          ],
+          [
+            2255.0,
+            1684.1537609770771,
+            1731.0
+          ],
+          [
+            3110.0,
+            2618.2159540744556,
+            2630.0
+          ],
+          [
+            103434.0,
+            103339.01146552371,
+            103407.0
+          ]
+        ],
+        "ece": 0.004581914090560141
+      },
+      "behavior_joint": {
+        "update_ms": 0.10144104579835493,
+        "predict_ms": 0.1921455325091102,
+        "fixed_brier": 0.011133688927851696,
+        "any_opponent_brier": 0.011303017274505061,
+        "composition_mse_WOOD": 0.033797995975462916,
+        "composition_mse_BRICK": 0.02005654352380244,
+        "composition_mse_SHEEP": 0.05315333010337522,
+        "composition_mse_WHEAT": 0.02696547593281671,
+        "composition_mse_ORE": 0.022579842559856,
+        "composition_mse": 0.031310637619062755,
+        "invited_any_brier": 0.0065395609144576336,
+        "offer_brier": 0.013630200746879043,
+        "after_unsuccessful_offer_brier": 0.011266626304440955,
+        "after_hidden_discard_brier": 0.07451623965141596,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            284336.0,
+            177.4169217806092,
+            87.0
+          ],
+          [
+            3296.0,
+            492.46314569692237,
+            715.0
+          ],
+          [
+            3519.0,
+            871.6154244661267,
+            994.0
+          ],
+          [
+            3082.0,
+            1059.4027666592856,
+            1052.0
+          ],
+          [
+            1855.0,
+            819.4588253725874,
+            920.0
+          ],
+          [
+            2174.0,
+            1181.8109349800386,
+            1426.0
+          ],
+          [
+            2726.0,
+            1781.6104413809915,
+            1860.0
+          ],
+          [
+            3368.0,
+            2530.094149152976,
+            2739.0
+          ],
+          [
+            2825.0,
+            2399.926524064447,
+            2371.0
+          ],
+          [
+            103819.0,
+            103697.7957981142,
+            103744.0
+          ]
+        ],
+        "ece": 0.002797804120049888
+      },
+      "disclosure_strategic": {
+        "update_ms": 0.06974927903587919,
+        "predict_ms": 0.168225536908456,
+        "fixed_brier": 0.006862672501376477,
+        "any_opponent_brier": 0.0064049004708519874,
+        "composition_mse_WOOD": 0.018541583620776077,
+        "composition_mse_BRICK": 0.009788664295677233,
+        "composition_mse_SHEEP": 0.031584519614434765,
+        "composition_mse_WHEAT": 0.01604314201586392,
+        "composition_mse_ORE": 0.02020937566830528,
+        "composition_mse": 0.019233457043011434,
+        "invited_any_brier": 0.004899179734488919,
+        "offer_brier": 0.011200565480995425,
+        "after_unsuccessful_offer_brier": 0.006439030286736244,
+        "after_hidden_discard_brier": 0.04074345891977602,
+        "rejuvenations": 0.0,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            288578.0,
+            132.26814071442422,
+            0.0
+          ],
+          [
+            1603.0,
+            242.54436378566623,
+            207.0
+          ],
+          [
+            1733.0,
+            407.1839608331943,
+            635.0
+          ],
+          [
+            1457.0,
+            491.8765404857618,
+            460.0
+          ],
+          [
+            820.0,
+            369.032033689263,
+            408.0
+          ],
+          [
+            3126.0,
+            1584.6756967629617,
+            1676.0
+          ],
+          [
+            1523.0,
+            996.6844145891899,
+            1091.0
+          ],
+          [
+            1566.0,
+            1184.978226893253,
+            1200.0
+          ],
+          [
+            2933.0,
+            2473.0344766739236,
+            2597.0
+          ],
+          [
+            107661.0,
+            107578.64692026534,
+            107634.0
+          ]
+        ],
+        "ece": 0.0020594971174664914
+      },
+      "disclosure_behavior": {
+        "update_ms": 0.07178418593688204,
+        "predict_ms": 0.17102283045659514,
+        "fixed_brier": 0.007576584481140801,
+        "any_opponent_brier": 0.0077456234849099855,
+        "composition_mse_WOOD": 0.020743014786871836,
+        "composition_mse_BRICK": 0.010716901730236254,
+        "composition_mse_SHEEP": 0.031440172281077414,
+        "composition_mse_WHEAT": 0.019336516492815634,
+        "composition_mse_ORE": 0.017336973986182554,
+        "composition_mse": 0.01991471585543668,
+        "invited_any_brier": 0.005064554078410712,
+        "offer_brier": 0.010781576275967288,
+        "after_unsuccessful_offer_brier": 0.007385438948362753,
+        "after_hidden_discard_brier": 0.07404155263603361,
+        "rejuvenations": 0.5,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            288234.0,
+            92.37196743715447,
+            23.0
+          ],
+          [
+            1751.0,
+            263.93572022040416,
+            346.0
+          ],
+          [
+            2606.0,
+            631.853190271073,
+            890.0
+          ],
+          [
+            1590.0,
+            547.1337837792357,
+            461.0
+          ],
+          [
+            1723.0,
+            770.0622862646218,
+            1005.0
+          ],
+          [
+            1626.0,
+            866.0756906553363,
+            939.0
+          ],
+          [
+            1749.0,
+            1141.3900223126639,
+            1344.0
+          ],
+          [
+            2323.0,
+            1752.223443147624,
+            1820.0
+          ],
+          [
+            1798.0,
+            1532.1092622281567,
+            1555.0
+          ],
+          [
+            107600.0,
+            107512.20600441495,
+            107525.0
+          ]
+        ],
+        "ece": 0.0026998786659405243
+      },
+      "all": {
+        "update_ms": 0.07628594212307205,
+        "predict_ms": 0.15463412104788013,
+        "fixed_brier": 0.006274987824132848,
+        "any_opponent_brier": 0.0058602932093678685,
+        "composition_mse_WOOD": 0.017607612635502024,
+        "composition_mse_BRICK": 0.009634310743417683,
+        "composition_mse_SHEEP": 0.0275712877846334,
+        "composition_mse_WHEAT": 0.014371633777693264,
+        "composition_mse_ORE": 0.017420747560257258,
+        "composition_mse": 0.017321118500300676,
+        "invited_any_brier": 0.004186588875226801,
+        "offer_brier": 0.010125414916236919,
+        "after_unsuccessful_offer_brier": 0.006162065797361146,
+        "after_hidden_discard_brier": 0.040915390928671004,
+        "rejuvenations": 0.0,
+        "counts": {
+          "update_ms": 9716,
+          "predict_ms": 5480,
+          "fixed_brier": 411000,
+          "any_opponent_brier": 137000,
+          "composition_mse_WOOD": 16440,
+          "composition_mse_BRICK": 16440,
+          "composition_mse_SHEEP": 16440,
+          "composition_mse_WHEAT": 16440,
+          "composition_mse_ORE": 16440,
+          "composition_mse": 16440,
+          "invited_any_brier": 4430,
+          "offer_brier": 5952,
+          "after_unsuccessful_offer_brier": 87600,
+          "after_hidden_discard_brier": 2550,
+          "rejuvenations": 4
+        },
+        "calibration_bins": [
+          [
+            289237.0,
+            120.77452758718616,
+            17.0
+          ],
+          [
+            1250.0,
+            183.00663541543622,
+            190.0
+          ],
+          [
+            2041.0,
+            500.9857656507628,
+            632.0
+          ],
+          [
+            1272.0,
+            434.1645456545248,
+            340.0
+          ],
+          [
+            1266.0,
+            590.8532300528425,
+            735.0
+          ],
+          [
+            1676.0,
+            884.8338751706349,
+            899.0
+          ],
+          [
+            1562.0,
+            1023.3869924955295,
+            1199.0
+          ],
+          [
+            2369.0,
+            1788.8894440928566,
+            1867.0
+          ],
+          [
+            1579.0,
+            1342.0742173359602,
+            1343.0
+          ],
+          [
+            108748.0,
+            108623.20333850189,
+            108686.0
+          ]
+        ],
+        "ece": 0.0019749527360725075
+      }
+    }
+  },
+  "paired_vs_production8": {
+    "joint": {
+      "fixed_brier": {
+        "difference": -0.0032517102913178025,
+        "bootstrap_ci95": [
+          -0.0038875965496441185,
+          -0.0022975578848889056
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.0035699764394203828,
+          -0.0038875965496441185,
+          -0.0022975578848889056
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.0052078472278367415,
+        "bootstrap_ci95": [
+          -0.008359908778864188,
+          -0.0031421604864548154
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.008359908778864188,
+          -0.004121472418191222,
+          -0.0031421604864548154
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.007922854837506856,
+        "bootstrap_ci95": [
+          -0.012139412370576592,
+          -0.004943669291620656
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.012139412370576592,
+          -0.006685482850323318,
+          -0.004943669291620656
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.005717929576882069,
+        "bootstrap_ci95": [
+          -0.007858081675671667,
+          -0.003572724210752564
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.005722982844221975,
+          -0.007858081675671667,
+          -0.003572724210752564
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.006003071469736621,
+        "bootstrap_ci95": [
+          -0.008472070230148898,
+          -0.0026461916168384007
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.008472070230148898,
+          -0.0068909525622225624,
+          -0.0026461916168384007
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.03237655855350318,
+        "bootstrap_ci95": [
+          -0.03643482601632937,
+          -0.0299884315558248
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.030706418088355378,
+          -0.0299884315558248,
+          -0.03643482601632937
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.003084979004153768,
+        "bootstrap_ci95": [
+          -0.003822222130325518,
+          -0.0018679536816510623
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.003564761200484724,
+          -0.003822222130325518,
+          -0.0018679536816510623
+        ]
+      }
+    },
+    "disclosure8": {
+      "fixed_brier": {
+        "difference": -0.006471205270940014,
+        "bootstrap_ci95": [
+          -0.008571638103004278,
+          -0.005371616842803443
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.0054703608670123235,
+          -0.008571638103004278,
+          -0.0053716168428034426
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.007586304464484783,
+        "bootstrap_ci95": [
+          -0.009472588316222351,
+          -0.005317774670589065
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.00796855040664293,
+          -0.009472588316222351,
+          -0.005317774670589066
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.019501131236224538,
+        "bootstrap_ci95": [
+          -0.0276022283415545,
+          -0.014092832625750874
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.01680833274136824,
+          -0.0276022283415545,
+          -0.014092832625750874
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.008431479856118385,
+        "bootstrap_ci95": [
+          -0.010680273962890605,
+          -0.00595430488503643
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.010680273962890605,
+          -0.008659860720428122,
+          -0.00595430488503643
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.007804697415996725,
+        "bootstrap_ci95": [
+          -0.010732968356263342,
+          -0.00402607740036069
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.010732968356263344,
+          -0.008655046491366138,
+          -0.00402607740036069
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.00792144811998873,
+        "bootstrap_ci95": [
+          -0.014449041572184435,
+          -0.003596938775510261
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.003596938775510261,
+          -0.014449041572184435,
+          -0.005718364012271493
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.006523452039093575,
+        "bootstrap_ci95": [
+          -0.008332932993814782,
+          -0.005594611131172333
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.0056428119922936094,
+          -0.008332932993814782,
+          -0.005594611131172333
+        ]
+      }
+    },
+    "disclosure_joint": {
+      "fixed_brier": {
+        "difference": -0.008021048008647107,
+        "bootstrap_ci95": [
+          -0.009645408201949462,
+          -0.006630889350721601
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.00778684647327026,
+          -0.009645408201949462,
+          -0.0066308893507216
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.010388497481552171,
+        "bootstrap_ci95": [
+          -0.012234436063009271,
+          -0.0072919159839603285
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.012234436063009271,
+          -0.01163914039768692,
+          -0.007291915983960328
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.02500053160680814,
+        "bootstrap_ci95": [
+          -0.03279728678352768,
+          -0.017053637568856365
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.025150670468040377,
+          -0.03279728678352768,
+          -0.017053637568856365
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.011728617154415139,
+        "bootstrap_ci95": [
+          -0.015188191361136456,
+          -0.008916038505350329
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.015188191361136456,
+          -0.011081621596758628,
+          -0.008916038505350329
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.010580162431878329,
+        "bootstrap_ci95": [
+          -0.016069523664285237,
+          -0.006552804811667232
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.016069523664285237,
+          -0.009118158819682521,
+          -0.006552804811667232
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.03533321855812933,
+        "bootstrap_ci95": [
+          -0.03843719454661565,
+          -0.030793302692409402
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.030793302692409402,
+          -0.036769158435362936,
+          -0.03843719454661565
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.0079057634974384,
+        "bootstrap_ci95": [
+          -0.009283584948685739,
+          -0.00651636798908026
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.007917337554549198,
+          -0.009283584948685739,
+          -0.00651636798908026
+        ]
+      }
+    },
+    "strategic_joint": {
+      "fixed_brier": {
+        "difference": -0.005936346067319724,
+        "bootstrap_ci95": [
+          -0.00856114181131681,
+          -0.003654717353740674
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.005593179036901685,
+          -0.00856114181131681,
+          -0.003654717353740674
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.00948609370527275,
+        "bootstrap_ci95": [
+          -0.011621636014136176,
+          -0.005642434666996664
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.011621636014136176,
+          -0.011194210434685405,
+          -0.005642434666996663
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.02042388647665632,
+        "bootstrap_ci95": [
+          -0.03275981655539502,
+          -0.007573210632582615
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.020938632241991332,
+          -0.03275981655539502,
+          -0.007573210632582615
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.007338907010241942,
+        "bootstrap_ci95": [
+          -0.00912475179763807,
+          -0.005462695700727507
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.00912475179763807,
+          -0.00742927353236025,
+          -0.005462695700727507
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.007942560043054131,
+        "bootstrap_ci95": [
+          -0.012125805230453016,
+          -0.005431724775390802
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.012125805230453018,
+          -0.006270150123318576,
+          -0.005431724775390801
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.06776057791907737,
+        "bootstrap_ci95": [
+          -0.07274768295591483,
+          -0.0639897642927689
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.07274768295591483,
+          -0.0639897642927689,
+          -0.0665442865085484
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.005421285334230148,
+        "bootstrap_ci95": [
+          -0.008061808969600674,
+          -0.0030953225642407368
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.005106724468849034,
+          -0.008061808969600674,
+          -0.0030953225642407368
+        ]
+      }
+    },
+    "behavior_joint": {
+      "fixed_brier": {
+        "difference": -0.005335080241976154,
+        "bootstrap_ci95": [
+          -0.008112211029600792,
+          -0.003709739732541458
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.004183289963786214,
+          -0.008112211029600792,
+          -0.003709739732541458
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.007705882265250409,
+        "bootstrap_ci95": [
+          -0.010871993406345384,
+          -0.00413354491538454
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.0081121084740213,
+          -0.010871993406345384,
+          -0.00413354491538454
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.014515216833094638,
+        "bootstrap_ci95": [
+          -0.022229445664715727,
+          -0.007597496163647244
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.01371870867092094,
+          -0.022229445664715727,
+          -0.007597496163647244
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.01066774647248951,
+        "bootstrap_ci95": [
+          -0.014887854533372664,
+          -0.00836702745087043
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.00836702745087043,
+          -0.014887854533372664,
+          -0.008748357433225433
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.010801567247907573,
+        "bootstrap_ci95": [
+          -0.013815143295575696,
+          -0.007307817063758986
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.011281741384388037,
+          -0.013815143295575696,
+          -0.007307817063758986
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.03385933423875722,
+        "bootstrap_ci95": [
+          -0.037429790983059985,
+          -0.030965137630439094
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.030965137630439094,
+          -0.03318307410277259,
+          -0.037429790983059985
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.004895818473474134,
+        "bootstrap_ci95": [
+          -0.007672922177193831,
+          -0.0029807030192214885
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.004033830224007082,
+          -0.007672922177193831,
+          -0.0029807030192214885
+        ]
+      }
+    },
+    "disclosure_strategic": {
+      "fixed_brier": {
+        "difference": -0.010097996933363206,
+        "bootstrap_ci95": [
+          -0.012738802152474965,
+          -0.007980756159016677
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.009574432488597975,
+          -0.012738802152474965,
+          -0.007980756159016677
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.012783576319990669,
+        "bootstrap_ci95": [
+          -0.015064651238773956,
+          -0.009031661719037614
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.015064651238773956,
+          -0.01425441600216043,
+          -0.009031661719037614
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.033886053528266305,
+        "bootstrap_ci95": [
+          -0.05002605383882972,
+          -0.019674676739698565
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.03195743000627062,
+          -0.05002605383882973,
+          -0.019674676739698565
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.013208860819393244,
+        "bootstrap_ci95": [
+          -0.018772751949339084,
+          -0.009675837809731597
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.018772751949339084,
+          -0.009675837809731597,
+          -0.011177992699109051
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.011316726304588999,
+        "bootstrap_ci95": [
+          -0.019573811625159906,
+          -0.005428169044879392
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.019573811625159906,
+          -0.005428169044879392,
+          -0.0089481982437277
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.07234013390565228,
+        "bootstrap_ci95": [
+          -0.0729656907752044,
+          -0.07120257171469993
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.07285213922705248,
+          -0.0729656907752044,
+          -0.07120257171469993
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.009705595204544408,
+        "bootstrap_ci95": [
+          -0.01202283390601411,
+          -0.007808299036926199
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.009285652670692918,
+          -0.01202283390601411,
+          -0.007808299036926199
+        ]
+      }
+    },
+    "disclosure_behavior": {
+      "fixed_brier": {
+        "difference": -0.008613665288530949,
+        "bootstrap_ci95": [
+          -0.011097871025112777,
+          -0.007266844179252353
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.007476280661227712,
+          -0.011097871025112779,
+          -0.007266844179252353
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.010867207045556562,
+        "bootstrap_ci95": [
+          -0.013585155590122725,
+          -0.007690938704979615
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.011325526841567348,
+          -0.013585155590122725,
+          -0.007690938704979616
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.026149485440904285,
+        "bootstrap_ci95": [
+          -0.03475056513439866,
+          -0.01899341792727332
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.024704473261040874,
+          -0.03475056513439866,
+          -0.01899341792727332
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.012460075390163713,
+        "bootstrap_ci95": [
+          -0.013959025264461652,
+          -0.011596981904137188
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.013959025264461652,
+          -0.011824219001892296,
+          -0.011596981904137188
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.010681024780071486,
+        "bootstrap_ci95": [
+          -0.014884822752303841,
+          -0.008375427688104703
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.014884822752303841,
+          -0.008375427688104703,
+          -0.008782823899805909
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.03529574069645576,
+        "bootstrap_ci95": [
+          -0.037904477998442335,
+          -0.031183326025757768
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.031183326025757768,
+          -0.03679941806516718,
+          -0.037904477998442335
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.008137782146179167,
+        "bootstrap_ci95": [
+          -0.010213533100764075,
+          -0.0068618903752996905
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.007337922962473735,
+          -0.010213533100764075,
+          -0.0068618903752996905
+        ]
+      }
+    },
+    "all": {
+      "fixed_brier": {
+        "difference": -0.010920991505555304,
+        "bootstrap_ci95": [
+          -0.014628844262082058,
+          -0.008568440836260306
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.009565689418323545,
+          -0.014628844262082058,
+          -0.008568440836260306
+        ]
+      },
+      "any_opponent_brier": {
+        "difference": -0.013890817770416697,
+        "bootstrap_ci95": [
+          -0.01712739855522583,
+          -0.009576268980521732
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.014968785775502536,
+          -0.01712739855522583,
+          -0.009576268980521732
+        ]
+      },
+      "composition_mse": {
+        "difference": -0.03601829659115157,
+        "bootstrap_ci95": [
+          -0.05433412223855579,
+          -0.021587015282409323
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.0321337522524896,
+          -0.054334122238555785,
+          -0.021587015282409323
+        ]
+      },
+      "offer_brier": {
+        "difference": -0.014906702077598671,
+        "bootstrap_ci95": [
+          -0.018121296335795678,
+          -0.012253143263867556
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.018121296335795678,
+          -0.014345666633132772,
+          -0.012253143263867557
+        ]
+      },
+      "invited_any_brier": {
+        "difference": -0.01315515863201925,
+        "bootstrap_ci95": [
+          -0.01916718402237296,
+          -0.009660789102989818
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.01916718402237296,
+          -0.01063750277069497,
+          -0.009660789102989818
+        ]
+      },
+      "after_hidden_discard_brier": {
+        "difference": -0.07234911734088861,
+        "bootstrap_ci95": [
+          -0.07329094834494662,
+          -0.07103063970580495
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.07329094834494662,
+          -0.07272576397191427,
+          -0.07103063970580495
+        ]
+      },
+      "after_unsuccessful_offer_brier": {
+        "difference": -0.010229943496343671,
+        "bootstrap_ci95": [
+          -0.013530038064299484,
+          -0.008085263526301296
+        ],
+        "boards": 3,
+        "board_differences": [
+          -0.009074528898430235,
+          -0.013530038064299484,
+          -0.008085263526301296
+        ]
+      }
+    }
+  },
+  "paired_primary_all_pairs": {
+    "joint_minus_production8": {
+      "difference": -0.0032517102913178025,
+      "bootstrap_ci95": [
+        -0.0038875965496441185,
+        -0.0022975578848889056
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0035699764394203828,
+        -0.0038875965496441185,
+        -0.0022975578848889056
+      ]
+    },
+    "disclosure8_minus_production8": {
+      "difference": -0.006471205270940014,
+      "bootstrap_ci95": [
+        -0.008571638103004278,
+        -0.005371616842803443
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0054703608670123235,
+        -0.008571638103004278,
+        -0.0053716168428034426
+      ]
+    },
+    "disclosure_joint_minus_production8": {
+      "difference": -0.008021048008647107,
+      "bootstrap_ci95": [
+        -0.009645408201949462,
+        -0.006630889350721601
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.00778684647327026,
+        -0.009645408201949462,
+        -0.0066308893507216
+      ]
+    },
+    "strategic_joint_minus_production8": {
+      "difference": -0.005936346067319724,
+      "bootstrap_ci95": [
+        -0.00856114181131681,
+        -0.003654717353740674
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.005593179036901685,
+        -0.00856114181131681,
+        -0.003654717353740674
+      ]
+    },
+    "behavior_joint_minus_production8": {
+      "difference": -0.005335080241976154,
+      "bootstrap_ci95": [
+        -0.008112211029600792,
+        -0.003709739732541458
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.004183289963786214,
+        -0.008112211029600792,
+        -0.003709739732541458
+      ]
+    },
+    "disclosure_strategic_minus_production8": {
+      "difference": -0.010097996933363206,
+      "bootstrap_ci95": [
+        -0.012738802152474965,
+        -0.007980756159016677
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.009574432488597975,
+        -0.012738802152474965,
+        -0.007980756159016677
+      ]
+    },
+    "disclosure_behavior_minus_production8": {
+      "difference": -0.008613665288530949,
+      "bootstrap_ci95": [
+        -0.011097871025112777,
+        -0.007266844179252353
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.007476280661227712,
+        -0.011097871025112779,
+        -0.007266844179252353
+      ]
+    },
+    "all_minus_production8": {
+      "difference": -0.010920991505555304,
+      "bootstrap_ci95": [
+        -0.014628844262082058,
+        -0.008568440836260306
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.009565689418323545,
+        -0.014628844262082058,
+        -0.008568440836260306
+      ]
+    },
+    "disclosure8_minus_joint": {
+      "difference": -0.0032194949796222126,
+      "bootstrap_ci95": [
+        -0.00468404155336016,
+        -0.0019003844275919408
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0019003844275919408,
+        -0.00468404155336016,
+        -0.003074058957914537
+      ]
+    },
+    "disclosure_joint_minus_joint": {
+      "difference": -0.004769337717329305,
+      "bootstrap_ci95": [
+        -0.005757811652305343,
+        -0.004216870033849877
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.004216870033849877,
+        -0.005757811652305343,
+        -0.004333331465832695
+      ]
+    },
+    "strategic_joint_minus_joint": {
+      "difference": -0.0026846357760019206,
+      "bootstrap_ci95": [
+        -0.004673545261672692,
+        -0.0013571594688517683
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0020232025974813023,
+        -0.004673545261672692,
+        -0.0013571594688517683
+      ]
+    },
+    "behavior_joint_minus_joint": {
+      "difference": -0.0020833699506583522,
+      "bootstrap_ci95": [
+        -0.004224614479956673,
+        -0.000613313524365831
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.000613313524365831,
+        -0.004224614479956673,
+        -0.0014121818476525525
+      ]
+    },
+    "disclosure_strategic_minus_joint": {
+      "difference": -0.006846286642045403,
+      "bootstrap_ci95": [
+        -0.008851205602830847,
+        -0.005683198274127772
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.006004456049177592,
+        -0.008851205602830847,
+        -0.005683198274127771
+      ]
+    },
+    "disclosure_behavior_minus_joint": {
+      "difference": -0.005361954997213145,
+      "bootstrap_ci95": [
+        -0.00721027447546866,
+        -0.00390630422180733
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.00390630422180733,
+        -0.00721027447546866,
+        -0.0049692862943634475
+      ]
+    },
+    "all_minus_joint": {
+      "difference": -0.0076692812142375,
+      "bootstrap_ci95": [
+        -0.01074124771243794,
+        -0.005995712978903161
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.005995712978903161,
+        -0.01074124771243794,
+        -0.0062708829513714
+      ]
+    },
+    "disclosure_joint_minus_disclosure8": {
+      "difference": -0.0015498427377070925,
+      "bootstrap_ci95": [
+        -0.0023164856062579363,
+        -0.0010737700989451836
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0023164856062579363,
+        -0.0010737700989451836,
+        -0.0012592725079181577
+      ]
+    },
+    "strategic_joint_minus_disclosure8": {
+      "difference": 0.0005348592036202917,
+      "bootstrap_ci95": [
+        -0.0001228181698893615,
+        0.0017168994890627686
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0001228181698893615,
+        1.0496291687468046e-05,
+        0.0017168994890627686
+      ]
+    },
+    "behavior_joint_minus_disclosure8": {
+      "difference": 0.0011361250289638602,
+      "bootstrap_ci95": [
+        0.0004594270734034865,
+        0.0016618771102619844
+      ],
+      "boards": 3,
+      "board_differences": [
+        0.0012870709032261098,
+        0.0004594270734034865,
+        0.0016618771102619844
+      ]
+    },
+    "disclosure_strategic_minus_disclosure8": {
+      "difference": -0.0036267916624231904,
+      "bootstrap_ci95": [
+        -0.004167164049470687,
+        -0.0026091393162132343
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.004104071621585651,
+        -0.004167164049470687,
+        -0.0026091393162132343
+      ]
+    },
+    "disclosure_behavior_minus_disclosure8": {
+      "difference": -0.002142460017590933,
+      "bootstrap_ci95": [
+        -0.0025262329221085005,
+        -0.0018952273364489106
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.002005919794215389,
+        -0.0025262329221085005,
+        -0.0018952273364489106
+      ]
+    },
+    "all_minus_disclosure8": {
+      "difference": -0.004449786234615287,
+      "bootstrap_ci95": [
+        -0.006057206159077779,
+        -0.0031968239934568633
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.00409532855131122,
+        -0.0060572061590777795,
+        -0.0031968239934568633
+      ]
+    },
+    "strategic_joint_minus_disclosure_joint": {
+      "difference": 0.002084701941327384,
+      "bootstrap_ci95": [
+        0.0010842663906326516,
+        0.0029761719969809263
+      ],
+      "boards": 3,
+      "board_differences": [
+        0.002193667436368575,
+        0.0010842663906326516,
+        0.0029761719969809263
+      ]
+    },
+    "behavior_joint_minus_disclosure_joint": {
+      "difference": 0.002685967766670953,
+      "bootstrap_ci95": [
+        0.00153319717234867,
+        0.003603556509484046
+      ],
+      "boards": 3,
+      "board_differences": [
+        0.003603556509484046,
+        0.00153319717234867,
+        0.002921149618180142
+      ]
+    },
+    "disclosure_strategic_minus_disclosure_joint": {
+      "difference": -0.0020769489247160983,
+      "bootstrap_ci95": [
+        -0.0030933939505255036,
+        -0.0013498668082950766
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0017875860153277147,
+        -0.0030933939505255036,
+        -0.0013498668082950766
+      ]
+    },
+    "disclosure_behavior_minus_disclosure_joint": {
+      "difference": -0.0005926172798838407,
+      "bootstrap_ci95": [
+        -0.0014524628231633169,
+        0.0003105658120425474
+      ],
+      "boards": 3,
+      "board_differences": [
+        0.0003105658120425474,
+        -0.0014524628231633169,
+        -0.0006359548285307529
+      ]
+    },
+    "all_minus_disclosure_joint": {
+      "difference": -0.002899943496908195,
+      "bootstrap_ci95": [
+        -0.004983436060132596,
+        -0.001778842945053284
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.001778842945053284,
+        -0.004983436060132596,
+        -0.0019375514855387056
+      ]
+    },
+    "behavior_joint_minus_strategic_joint": {
+      "difference": 0.0006012658253435685,
+      "bootstrap_ci95": [
+        -5.50223788007842e-05,
+        0.0014098890731154713
+      ],
+      "boards": 3,
+      "board_differences": [
+        0.0014098890731154713,
+        0.00044893078171601847,
+        -5.50223788007842e-05
+      ]
+    },
+    "disclosure_strategic_minus_strategic_joint": {
+      "difference": -0.004161650866043483,
+      "bootstrap_ci95": [
+        -0.004326038805276003,
+        -0.0039812534516962894
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0039812534516962894,
+        -0.004177660341158155,
+        -0.004326038805276003
+      ]
+    },
+    "disclosure_behavior_minus_strategic_joint": {
+      "difference": -0.002677319221211225,
+      "bootstrap_ci95": [
+        -0.0036121268255116788,
+        -0.0018831016243260274
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0018831016243260274,
+        -0.0025367292137959685,
+        -0.003612126825511679
+      ]
+    },
+    "all_minus_strategic_joint": {
+      "difference": -0.00498464543823558,
+      "bootstrap_ci95": [
+        -0.006067702450765248,
+        -0.003972510381421859
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.003972510381421859,
+        -0.0060677024507652475,
+        -0.004913723482519632
+      ]
+    },
+    "disclosure_strategic_minus_behavior_joint": {
+      "difference": -0.004762916691387051,
+      "bootstrap_ci95": [
+        -0.005391142524811761,
+        -0.004271016426475219
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.005391142524811761,
+        -0.004626591122874174,
+        -0.004271016426475219
+      ]
+    },
+    "disclosure_behavior_minus_behavior_joint": {
+      "difference": -0.0032785850465547935,
+      "bootstrap_ci95": [
+        -0.0035571044467108946,
+        -0.002985659995511987
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0032929906974414986,
+        -0.002985659995511987,
+        -0.003557104446710895
+      ]
+    },
+    "all_minus_behavior_joint": {
+      "difference": -0.005585911263579148,
+      "bootstrap_ci95": [
+        -0.006516633232481267,
+        -0.004858701103718848
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.00538239945453733,
+        -0.006516633232481266,
+        -0.004858701103718848
+      ]
+    },
+    "disclosure_behavior_minus_disclosure_strategic": {
+      "difference": 0.0014843316448322574,
+      "bootstrap_ci95": [
+        0.0007139119797643237,
+        0.002098151827370262
+      ],
+      "boards": 3,
+      "board_differences": [
+        0.002098151827370262,
+        0.0016409311273621868,
+        0.0007139119797643237
+      ]
+    },
+    "all_minus_disclosure_strategic": {
+      "difference": -0.0008229945721920968,
+      "bootstrap_ci95": [
+        -0.0018900421096070923,
+        8.743070274430664e-06
+      ],
+      "boards": 3,
+      "board_differences": [
+        8.743070274430664e-06,
+        -0.0018900421096070923,
+        -0.000587684677243629
+      ]
+    },
+    "all_minus_disclosure_behavior": {
+      "difference": -0.0023073262170243544,
+      "bootstrap_ci95": [
+        -0.003530973236969279,
+        -0.0013015966570079527
+      ],
+      "boards": 3,
+      "board_differences": [
+        -0.0020894087570958314,
+        -0.003530973236969279,
+        -0.0013015966570079527
+      ]
+    }
+  }
+}

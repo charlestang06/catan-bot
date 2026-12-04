@@ -112,6 +112,13 @@ class _Session:
     def __init__(self, opponent=None):
         if opponent is None:
             opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9")
+        from ..planner.v9_presets import HAND_FORECAST_PRESETS
+
+        self.forecast = None
+        if opponent in HAND_FORECAST_PRESETS:
+            from .jsettlers_forecast import NativeHandForecast
+
+            self.forecast = NativeHandForecast()
         opponent = _DYNAMIC_BASES.get(opponent, opponent)
         if opponent == "human-trained":
             from ..planner.human_opponent import HumanTournamentPolicy
@@ -258,6 +265,11 @@ class _Session:
             if type(remaining) is not int or remaining < 0:
                 raise ValueError("invalid public development deck count")
             view = replace(view, development_cards_remaining=remaining)
+        if self.forecast is not None:
+            if board is not None:
+                self.forecast = type(self.forecast)()
+            packet = trade_replies[2] if len(trade_replies) > 2 else None
+            view = self.forecast.attach(view, seats, packet)
         self._trace_hidden_vp(view, native)
         outgoing = self.policy.propose(view) if propose else None
         if outgoing is not None and validate_trade_offer(outgoing, view, view.context):
