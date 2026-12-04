@@ -26,7 +26,7 @@ def block(binding):
 def test_production_v9_presets_can_be_candidates_and_opponents():
     from colonist_rl.planner.v9_presets import V9_PLAYERS
 
-    assert {"v9-direct-price", "v9-negotiated"} <= set(V9_PLAYERS)
+    assert {"v9-direct-price", "v9-negotiated", "v9-discard-heuristic"} <= set(V9_PLAYERS)
     for name in V9_PLAYERS:
         manifest = spec()
         manifest["arms"] = {"champion": "v9", "challenger": name}
@@ -118,11 +118,14 @@ def test_invalid_manifest(field, value):
         research.validate(manifest)
 
 
-def test_worker_uses_production_v9_loop(monkeypatch):
+@pytest.mark.parametrize("policy", ["v9", "v9-discard-value", "v9-discard-search"])
+def test_worker_uses_production_v9_loop(monkeypatch, policy):
     monkeypatch.setenv("PYTHONHASHSEED", "917406")
     binding = {"identity": research.identity(), "board": 9071101,
-               "policy": "v9", "opponents": ["v9"] * 3,
+               "policy": policy, "opponents": ["v9", "v9-discard-value", "v9-discard-search"],
                "max_game_steps": 2}
     _, result = research._worker((research.digest(binding), binding))
     research.check_block(result, binding)
     assert all(r["truncated"] and r["won"] is None for r in result["rows"])
+    assert all(r["focal_multi_recipient_offers"] == 0 for r in result["rows"])
+    assert all(r["discard_latency_ms_mean"] == 0 for r in result["rows"])

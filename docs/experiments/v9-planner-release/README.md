@@ -2,7 +2,9 @@
 
 | Player | Trading | Decisions |
 | --- | --- | --- |
-| `v9` (default) | Dynamic invitations and follow-up offers | Robber forecast and neural valuation of spending and incoming trades |
+| `v9` (default), `v9-discard-value` | Dynamic invitations and follow-up offers | Robber forecast and neural valuation of retained hands, spending and incoming trades |
+| `v9-discard-search` | Same as `v9` | Also projects purchases for up to eight retained hands |
+| `v9-discard-heuristic` | Same as `v9` | Preceding default with sequential heuristic discards |
 | `v9-dynamic-control` | Dynamic invitations and follow-up offers | Previous default planner with the current public development-card supply rules |
 | `v9-directed` | One offer to one player per own turn | The control used in the V8 and challenger comparisons |
 | `v9-robber` | Same as `v9-directed` | Compares legal tile and victim pairs in 36 sampled futures, accounting for theft, blocked production and the purchases each player can fund |
@@ -20,15 +22,19 @@ uv run colonist-rl evaluate --candidate v9-robber --baseline v9-directed --games
 
 ## Default V9
 
+Current V9 selects the entire hand to keep when a seven forces a discard. The release evidence below used sequential heuristic discards. [Whole-hand discard comparison](../v9-discards/README.md)
+
 The combined planner uses the public count of remaining development cards. It values a card already held after the deck runs out and stops crediting resources for a future development purchase, including after it buys the last card. The same rule applies when the robber forecast evaluates prospective hands. [Development supply and public information](../../development-supply-audit.md)
 
 With that rule in place, the promoted default won **4 of 8 matched assignments** and the previous dynamic policy won **5 of 8**. The shared research runner played all four seats on each of two fresh boards against the same mixed lineup. The combined default completed 59 trades as proposer, sent 104 offers to multiple opponents and made 122 follow-up offers. Mean decision times were 24.3 ms for the combined default and 23.9 ms for the control. Two independent boards give insufficient precision to establish a win-rate improvement. [Frozen study and per-game records](results/supply-aware-default/) · [Wins, trades and timing](results/supply-aware-default/summary.json)
 
 In a desktop game started without flags, four combined bots finished on turn 59 at 10–5–9–5. They completed 29 trades, including 14 from multi-player offers, and had five turns with more than one completed trade. All four workers used the combined model throughout. Seven simulator games also finished from the installed wheel. [Native default game](results/supply-aware-default-native.json) · [Package contents and CLI games](results/supply-aware-wheel.json)
 
-Run the production comparison from the repository root. The committed cache reproduces the saved report on the recorded runtime. Use an empty cache directory to play the games again. [Research runner](../../v9-research.md)
+To reproduce this supply-aware release, run the following from its archived source. The `v9` alias in this frozen manifest used heuristic discards. The committed cache reproduces the saved report on the recorded runtime. Use an empty cache directory to play the games again. [Research runner](../../v9-research.md)
 
 ```sh
+git worktree add --detach ../v9-supply-aware-archive ffeff699
+cd ../v9-supply-aware-archive
 study=docs/experiments/v9-planner-release/results/supply-aware-default
 PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   uv run python -m colonist_rl.v9_research --manifest "$study/study.json" \

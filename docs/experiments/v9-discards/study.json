@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hypothesis": "Ranking whole retained hands with the production V9 economic value improves seat-paired wins over atomic heuristic discards. Looking ahead among the top hands may improve on value alone.",
+  "role": "development",
+  "boards": [729105700, 729105701, 729105702, 729105703, 729105704, 729105705, 729105706, 729105707],
+  "arms": {"baseline": "v9", "value": "v9-discard-value", "search": "v9-discard-search"},
+  "reference": "baseline",
+  "opponent_lineup": ["v9", "heuristic", "greedy_no_trade"],
+  "max_game_steps": 4000
+}

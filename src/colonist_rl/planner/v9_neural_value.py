@@ -6,7 +6,7 @@ from importlib.resources import files
 import numpy as np
 
 from .v9 import V9Policy
-from .v9_learned import COLUMNS, Inventory, LocalEconomy, model
+from .v9_learned import COLUMNS, Inventory, LocalEconomy, inventory_features, model
 
 
 @lru_cache(maxsize=1)
@@ -25,6 +25,11 @@ def score_features(design):
     z = np.clip((design - center) / scale, -4, 4)
     correction = np.tanh(np.tanh(z @ hidden + bias) @ out)
     return design @ model() + correction
+
+
+def inventory_values(state, hands):
+    """Score alternative hands using the production neural economic evaluator."""
+    return score_features(inventory_features(state, hands))
 
 
 class NeuralInventory(Inventory):

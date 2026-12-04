@@ -8,19 +8,25 @@ _DIRECTED = {
     "v9-neural-value": ("v9_neural_value", "NeuralValuePolicy"),
     "v9-robber-neural-value": ("v9_robber_neural_value", "RobberNeuralValuePolicy"),
 }
+_DISCARD = {
+    "v9-discard-value": ("v9_discard_policy", "DiscardValuePolicy"),
+    "v9-discard-search": ("v9_discard_policy", "DiscardSearchPolicy"),
+}
 CONTEST_PRESETS = {
     "v9-contested-site": ("v9_contests", "ContestedSitePolicy"),
     "v9-learned-contest": ("v9_contests", "LearnedContestPolicy"),
 }
-_POLICIES = {**_DIRECTED, **CONTEST_PRESETS}
+_POLICIES = {**_DIRECTED, **_DISCARD, **CONTEST_PRESETS}
 HUMAN_PROXY = "human-tournament-v2"
 V9_PRESETS = tuple(_DIRECTED)
-V9_DEFAULT_BASE = "v9-robber-neural-value"
+V9_DEFAULT_BASE = "v9-discard-value"
 DYNAMIC_V9_BASES = {
     "v9": V9_DEFAULT_BASE,
     "v9-dynamic-control": "v9-directed",
     "v9-direct-price": "v9-directed",
     "v9-negotiated": "v9-directed",
+    "v9-discard-heuristic": "v9-robber-neural-value",
+    **{name: name for name in _DISCARD},
     **{name: name for name in CONTEST_PRESETS},
 }
 V9_PLAYERS = (*DYNAMIC_V9_BASES, *V9_PRESETS)

@@ -14,7 +14,7 @@ from colonist_rl.cli import main
 def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
     assert main([command, "--games", "1", "--max-game-steps", "8"]) == 0
     report = json.loads(capsys.readouterr().out)
-    identity = "v9-neural-economic-value+robber-forecast+purchase-market-v1"
+    identity = "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1"
     assert report["candidate_identity"] == report["baseline_identity"] == identity
     assert report["candidate"] == report["baseline"] == "v9"
     assert report["truncations"] == 1
@@ -49,7 +49,7 @@ def test_mixed_lineup_selects_both_fixed_prices_and_the_promoted_default(capsys)
     report = json.loads(capsys.readouterr().out)
     assert report["opponent_lineup_identities"] == [
         "public-planner-v9+purchase-market-v2", "public-planner-v9+purchase-market-v1",
-        "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+        "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
     ]
 
 
@@ -78,7 +78,7 @@ def test_explicit_player_and_opponents_remain_selectable(options, candidate, bas
     assert (report["candidate"], report["baseline"]) == (candidate, baseline)
     if "--opponent-lineup" in options:
         assert report["opponent_lineup_identities"] == [
-            "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+            "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
             "plain-greedy-no-trade-v1",
             "public-planner-v9+purchase-market-v1",
         ]
@@ -110,7 +110,7 @@ def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
             (15, 1),
         ),
         (
-            "v9",
+            "v9-discard-heuristic",
             "v9-neural-economic-value+robber-forecast+purchase-market-v1",
             (2, 7, 325),
             (18, 8),
@@ -118,7 +118,7 @@ def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
             (9, 2),
         ),
     ],
-    ids=["previous-dynamic-control", "promoted-default"],
+    ids=["previous-dynamic-control", "previous-discard-heuristic"],
 )
 def test_supply_aware_v9_game_on_historical_board(
     tmp_path, preset, identity, outcome, offers, audiences, followups
@@ -130,7 +130,8 @@ def test_supply_aware_v9_game_on_historical_board(
             "-m",
             "colonist_rl",
             "simulate",
-            *(["--candidate", preset] if preset != "v9" else []),
+            "--candidate",
+            preset,
             "--games",
             "1",
             "--seed",

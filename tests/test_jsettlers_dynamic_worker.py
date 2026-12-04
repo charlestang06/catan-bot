@@ -57,14 +57,15 @@ def worker(monkeypatch):
     return DesktopMarketPolicy(session)
 
 
-def test_worker_v9_environment_alias_runs_the_combined_dynamic_protocol(monkeypatch, capsys):
+def test_worker_v9_environment_alias_uses_discard_value_and_dynamic_market(monkeypatch, capsys):
     monkeypatch.setenv("CATAN_PRACTICE_OPPONENT", "v9")
     monkeypatch.setattr("sys.stdin", StringIO(json.dumps(packet(41, board=True, propose=False))))
     main()
     streams = capsys.readouterr()
     assert streams.out.strip() == "0"
     assert (
-        "policy=DesktopMarketPolicy model=v9-neural-economic-value+robber-forecast+purchase-market-v1"
+        "policy=DesktopMarketPolicy "
+        "model=v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1"
         in streams.err
     )
 
