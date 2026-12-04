@@ -30,7 +30,11 @@ from ..trades import validate_trade_offer
 
 # The five producing terrain types share their numeric resource and port codes.
 _RESOURCES = {1: "BRICK", 2: "ORE", 3: "SHEEP", 4: "WHEAT", 5: "WOOD"}
-_DYNAMIC_BASES = {**DYNAMIC_V9_BASES, "v9-dynamic": DYNAMIC_V9_BASES["v9"]}
+_DYNAMIC_ALIASES = {"v9-dynamic": "v9", "v10-joke": "v9-dynamic-control"}
+_DYNAMIC_BASES = {
+    **DYNAMIC_V9_BASES,
+    **{alias: DYNAMIC_V9_BASES[preset] for alias, preset in _DYNAMIC_ALIASES.items()},
+}
 
 
 class _ClassicBoard:
@@ -284,8 +288,10 @@ def main():
     if opponent in _DYNAMIC_BASES:
         from .jsettlers_market import DesktopMarketPolicy
 
-        preset = "v9" if opponent == "v9-dynamic" else opponent
+        preset = _DYNAMIC_ALIASES.get(opponent, opponent)
         session = DesktopMarketPolicy(session, v9_market_type(preset))
+        if opponent == "v10-joke":
+            session.identity += "+v10-joke"
     for line in sys.stdin:
         print(*session.choose(json.loads(line)), flush=True)
 

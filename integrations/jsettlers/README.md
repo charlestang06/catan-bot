@@ -12,6 +12,14 @@ Choose `--v10-hand-forecast` for the pilot with marginal hand forecasts, `--v10-
 
 Choose `--v10-ladder-forecast` to give the ladder marginal forecasts of each seller’s hand. The plain ladder won 34 of 72 matched development assignments and the forecast ladder won 32. [Forecast-ladder comparison and release decision](../../docs/experiments/v10-pr34-compare/REPORT.md)
 
+For the 3-vs-1 challenge, launch `./integrations/jsettlers/play.sh --v10-joke`.
+Start a classic four-seat Practice game with player trading enabled and all three
+bot seats open. The bot that plays immediately after you is the carry. The other
+two funnel bundles of cards to it for one card at a time. The carry can also pull
+cards from both helpers on its turn before spending with the V9 planner. All
+three decline your trades and prioritize blocking your production with the robber.
+The terminal names the carry during setup.
+
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
 ```sh
@@ -72,8 +80,8 @@ available road, settlement, city, or development purchase. It pays with cards
 it can spare for that purchase. Two V8 bots can trade with each other when
 their public scores are tied and the exchange qualifies for each of them.
 
-Practice bots also check whether accepting an offer would give the active player
-the known resources for a winning city, settlement, or Longest Road build.
+Standard Practice opponents check whether accepting an offer would give the
+active player the known resources for a winning city, settlement, or Longest Road build.
 They decline if the public cards establish that finish only after the trade.
 They can also play Road Building before rolling to claim a winning Longest Road.
 
@@ -86,9 +94,10 @@ seat, its held card count, the chance a randomly chosen card is a VP, and the
 chance the hand contains at least one VP. These estimates use the public deck
 and the last two observable opportunities to play a held card. The trace uses
 only information available to every player.
-If a Python worker fails or stops responding, that seat logs the reason,
-declines further player trades, and continues building and trading with the
-bank using the built-in JSettlers strategy.
+If a Python worker fails or stops responding, that seat logs the reason and
+falls back to the built-in JSettlers strategy for its planner moves. Standard
+opponents decline further player trades. V10 Joke trades and robber moves run
+in the local JSettlers adapter.
 
 To review a match against the planners, start the desktop with public replay
 recording enabled. You can combine this with `CATAN_TRACE=true`.

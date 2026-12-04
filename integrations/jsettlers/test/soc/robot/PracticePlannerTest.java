@@ -3,6 +3,7 @@ package soc.robot;
 
 import colonist.jsettlers.PlannerClient;
 import java.lang.reflect.Field;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.Random;
 import soc.baseclient.ServerConnectInfo;
@@ -477,6 +478,75 @@ public final class PracticePlannerTest {
             throw new AssertionError("expected a legal four-card discard from nine");
     }
 
+    private static void settleTeamOffer(SOCGame game, SOCRobotBrain proposer, Loopback outbound,
+            int sender, SOCRobotBrain receiver, int recipient, int sent, int requested) {
+        SOCTradeOffer offer = outbound.sent;
+        boolean[] audience = new boolean[game.maxPlayers];
+        audience[recipient] = true;
+        if (offer == null || offer.getFrom() != sender || !Arrays.equals(offer.getTo(), audience)
+                || offer.getGiveSet().getTotal() != sent || offer.getGetSet().getTotal() != requested)
+            throw new AssertionError("unexpected team offer: " + offer);
+        if (receiver.considerOffer(offer) != SOCRobotNegotiator.ACCEPT_OFFER
+                || !game.canMakeTrade(sender, recipient))
+            throw new AssertionError("team offer must be accepted and legal in JSettlers");
+        game.makeTrade(sender, recipient);
+        proposer.handleTradeResponse(recipient, true);
+        game.getPlayer(sender).setCurrentOffer(null);
+        outbound.sent = null;
+    }
+
+    private static void coalitionCity() {
+        SOCGame game = newGame("V10 Joke city", 1);
+        game.isPractice = true;
+        game.setFirstPlayer(2);
+        game.setCurrentDice(6);
+        game.setNumDevCards(25);
+        Loopback[] clients = new Loopback[3];
+        SOCRobotBrain[] brains = new SOCRobotBrain[3];
+        for (int seat = 0; seat < brains.length; seat++)
+            game.getPlayer(seat).setRobotFlag(true, false);
+        for (int seat = 0; seat < brains.length; seat++) {
+            clients[seat] = new Loopback(game.getPlayer(seat).getName());
+            brains[seat] = newBrain(game, clients[seat]);
+        }
+        SOCPlayer carry = game.getPlayer(0); // The human is seat 3.
+        game.putPiece(new SOCSettlement(carry, 0x67, null));
+        carry.getResources().add(2, SOCResourceConstants.WOOD);
+        carry.getResources().add(1, SOCResourceConstants.WHEAT);
+        SOCResourceSet feeder = game.getPlayer(1).getResources();
+        feeder.add(2, SOCResourceConstants.ORE);
+        feeder.add(1, SOCResourceConstants.SHEEP);
+        game.getPlayer(2).getResources().add(2, SOCResourceConstants.WHEAT);
+
+        brains[1].planAndDoActionForPLAY1();
+        settleTeamOffer(game, brains[1], clients[1], 1, brains[0], 0, 3, 1);
+        brains[1].planAndDoActionForPLAY1();
+        if (clients[1].ends != 1 || clients[1].sent != null)
+            throw new AssertionError("the helper should end its turn after donating");
+
+        SOCResourceSet ore = new SOCResourceSet(0, 2, 0, 0, 0, 0);
+        SOCResourceSet wood = new SOCResourceSet(0, 0, 0, 0, 1, 0);
+        game.setCurrentPlayerNumber(3);
+        game.getPlayer(3).getResources().add(ore);
+        SOCTradeOffer humanOffer = new SOCTradeOffer(game.getName(), 3,
+                new boolean[] {true, false, false, false}, ore, wood);
+        game.getPlayer(3).setCurrentOffer(humanOffer);
+        if (!game.canMakeTrade(3, 0)
+                || brains[0].considerOffer(humanOffer) != SOCRobotNegotiator.REJECT_OFFER)
+            throw new AssertionError("the carry should decline a funded human offer");
+        game.getPlayer(3).setCurrentOffer(null);
+
+        feeder.add(2, SOCResourceConstants.ORE);
+        game.setCurrentPlayerNumber(0);
+        brains[0].planAndDoActionForPLAY1();
+        settleTeamOffer(game, brains[0], clients[0], 0, brains[1], 1, 1, 3);
+        brains[0].planAndDoActionForPLAY1();
+        settleTeamOffer(game, brains[0], clients[0], 0, brains[2], 2, 1, 2);
+        brains[0].planAndDoActionForPLAY1();
+        if (clients[0].citiesRequested != 1 || clients[0].sent != null)
+            throw new AssertionError("both helpers should fund a city for the carry");
+    }
+
     public static void main(String[] args) throws Exception {
         switch (args[0]) {
         case "three-openings": threeOpenings(); break;
@@ -485,6 +555,7 @@ public final class PracticePlannerTest {
         case "failed-worker-trades": failedWorkerTrades(); break;
         case "development-history": developmentHistory(); break;
         case "dynamic-city": dynamicCity(); break;
+        case "coalition-city": coalitionCity(); break;
         case "directed-reply": directedReply(); break;
         default: throw new IllegalArgumentException(args[0]);
         }

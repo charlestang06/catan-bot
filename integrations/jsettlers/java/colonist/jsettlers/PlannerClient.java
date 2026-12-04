@@ -13,6 +13,8 @@ import soc.util.SOCRobotParameters;
 
 /** Registers the public planner through JSettlers' third-party robot API. */
 public final class PlannerClient extends SOCRobotClient {
+    static final String JOKE_OPPONENT = "v10-joke";
+
     public static String opponentName() {
         String name = System.getenv().getOrDefault("CATAN_PRACTICE_OPPONENT", "v10");
         switch (name) {
@@ -25,6 +27,7 @@ public final class PlannerClient extends SOCRobotClient {
         case "v10-ladder-forecast":
         case "v10-ladder":
         case "v10":
+        case JOKE_OPPONENT:
         case "v8":
         case "v9-dynamic-control":
         case "v9-discard-heuristic":
@@ -46,7 +49,7 @@ public final class PlannerClient extends SOCRobotClient {
     }
 
     static boolean usesDynamicTrading(String name) {
-        return usesHandForecast(name) || "v10".equals(name) || "v10-stock-hands".equals(name)
+        return JOKE_OPPONENT.equals(name) || usesHandForecast(name) || "v10".equals(name) || "v10-stock-hands".equals(name)
                 || "v10-pilot".equals(name) || "v10-ladder".equals(name)
                 || "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name)
                 || "v9-learned-contest".equals(name) || "v9-negotiated".equals(name)
@@ -61,6 +64,7 @@ public final class PlannerClient extends SOCRobotClient {
         case "v10-joint-hand-forecast": return "V10 opponents with joint trade scoring";
         case "v10-ladder-forecast": return "V10 price ladder with hand forecasts";
         case "v10": return "V10 individualized price ladder opponents";
+        case JOKE_OPPONENT: return "V10 Joke (three bots vs. you)";
         case "v10-ladder": return "V10 plain price ladder opponents";
         case "v10-pilot":
         case "v10-stock-hands": return "V10 opponents with sampled hands";

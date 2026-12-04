@@ -18,6 +18,7 @@ import soc.game.SOCRoad;
 import soc.game.SOCSettlement;
 import soc.game.SOCTradeOffer;
 import soc.message.SOCDevCardAction;
+import soc.message.SOCMakeOffer;
 import soc.message.SOCMessage;
 import soc.message.SOCPutPiece;
 import soc.robot.RobberStrategy;
@@ -44,6 +45,9 @@ final class PlannerBrain extends SOCRobotBrain {
     private int offersThisTurn;
     private final boolean dynamicTrading = PlannerClient.usesDynamicTrading(PlannerClient.opponentName());
     private final boolean recordsTradeReplies = dynamicTrading || PlannerClient.opponentName().startsWith("v9");
+    private final boolean jokeMode = PlannerClient.JOKE_OPPONENT.equals(PlannerClient.opponentName());
+    private int coalitionInvited;
+    private boolean replyingAsCoalition;
     final MarketReplies tradeReplies = new MarketReplies(!dynamicTrading);
     private Integer robberPartner;
 
@@ -75,6 +79,10 @@ final class PlannerBrain extends SOCRobotBrain {
         return view;
     }
 
+    private PracticeCoalition coalition() {
+        return jokeMode ? PracticeCoalition.at(game) : null;
+    }
+
     private Choice choose(String phase, List<Choice> menu) {
         return choose(phase, menu, 0, 0, ourPlayerData.getResources(), false, null);
     }
@@ -85,8 +93,13 @@ final class PlannerBrain extends SOCRobotBrain {
             return null;
         try {
             boolean first = bridge == null;
-            if (first)
+            if (first) {
                 bridge = new PlannerBridge();
+                PracticeCoalition team = coalition();
+                if (team != null && ourPlayerNumber == team.carry)
+                    System.err.println("V10 Joke carry: " + ourPlayerName
+                            + " (seat " + ourPlayerNumber + ") vs " + game.getPlayer(team.human).getName());
+            }
             Object[] request = view().request(ourPlayerNumber, ++sequence, first,
                     phase, discards, freeRoads, menu, propose, offer, hand, developmentEvents);
             if (recordsTradeReplies) {
@@ -107,7 +120,7 @@ final class PlannerBrain extends SOCRobotBrain {
                 SOCTradeOffer outgoing = outgoingTrade(answer);
                 if (outgoing == null)
                     throw new IllegalArgumentException("Python planner returned an invalid trade");
-                sendOffer(outgoing);
+                sendOffer(outgoing, recordsTradeReplies);
                 log("OFFER_TRADE", outgoing);
                 return null;
             }
@@ -336,6 +349,25 @@ final class PlannerBrain extends SOCRobotBrain {
             return;
         boolean propose = robotParameters.getTradeFlag() == 1 && !game.isGameOptionSet("NT")
                 && (offeredTurn != game.getTurnCount() || (dynamicTrading && offersThisTurn < 3));
+        PracticeCoalition team = coalition();
+        if (team != null) {
+            if (offeredTurn != game.getTurnCount())
+                coalitionInvited = 0;
+            SOCTradeOffer offer = propose ? team.nextOffer(game, ourPlayerNumber, coalitionInvited) : null;
+            if (offer != null) {
+                for (int seat = 0; seat < game.maxPlayers; seat++)
+                    if (offer.getTo()[seat])
+                        coalitionInvited |= 1 << seat;
+                sendOffer(offer, false);
+                log("OFFER_TRADE", offer);
+                return;
+            }
+            if (ourPlayerNumber != team.carry) {
+                endPlannerTurn();
+                return;
+            }
+            propose = false;
+        }
         Choice action = workerFailed ? null
                 : choose("PLAY_TURN", normalMenu(), 0, 0, ourPlayerData.getResources(), propose, null);
         if (action == null) {
@@ -349,8 +381,7 @@ final class PlannerBrain extends SOCRobotBrain {
         }
         switch (action.kind) {
         case "END_TURN":
-            resetFieldsAtEndTurn();
-            client.endTurn(game);
+            endPlannerTurn();
             break;
         case "BUILD_ROAD":
             expectPLACING_ROAD = true;
@@ -395,6 +426,11 @@ final class PlannerBrain extends SOCRobotBrain {
         default:
             throw new IllegalStateException("Unexpected action " + action.kind);
         }
+    }
+
+    private void endPlannerTurn() {
+        resetFieldsAtEndTurn();
+        client.endTurn(game);
     }
 
     private void requestBuild(SOCPlayingPiece piece) {
@@ -468,12 +504,33 @@ final class PlannerBrain extends SOCRobotBrain {
             if (!victim)
                 menu.add(new Choice("MOVE_ROBBER", hex));
         }
-        Choice action = choose("MOVE_ROBBER", menu);
+        PracticeCoalition team = coalition();
+        Choice action = team == null ? choose("MOVE_ROBBER", menu) : team.robberMove(game, menu);
+        if (team != null && action != null)
+            log(action.kind, null);
         robberPartner = action == null ? null : action.partner;
         if (action == null)
             super.moveRobber();
         else
             client.moveRobber(game, ourPlayerData, action.target);
+    }
+
+    @Override
+    protected void handleMAKEOFFER(SOCMakeOffer message) {
+        // Keep JSettlers' current-offer checks and replies. The team has no
+        // reason to wait for a human response before deciding.
+        replyingAsCoalition = coalition() != null;
+        try {
+            super.handleMAKEOFFER(message);
+        } finally {
+            replyingAsCoalition = false;
+        }
+    }
+
+    @Override
+    public void pause(int milliseconds) {
+        if (!replyingAsCoalition)
+            super.pause(milliseconds);
     }
 
     private boolean bordersHex(SOCPlayer player, int hex) {
@@ -529,6 +586,12 @@ final class PlannerBrain extends SOCRobotBrain {
                 || offer.getGetSet().getTotal() == 0
                 || !ourPlayerData.getResources().contains(offer.getGetSet()))
             return SOCRobotNegotiator.REJECT_OFFER;
+        PracticeCoalition team = coalition();
+        if (team != null) {
+            boolean accept = team.accepts(offer, ourPlayerNumber);
+            log(accept ? "ACCEPT_TRADE" : "REJECT_TRADE", offer);
+            return accept ? SOCRobotNegotiator.ACCEPT_OFFER : SOCRobotNegotiator.REJECT_OFFER;
+        }
         List<Choice> menu = Arrays.asList(new Choice("REJECT_TRADE"), new Choice("ACCEPT_TRADE"));
         Choice action = choose("TRADE_RESPONSE", menu, 0, 0, ourPlayerData.getResources(), false, offer);
         return action != null && action.kind.equals("ACCEPT_TRADE")
@@ -567,7 +630,7 @@ final class PlannerBrain extends SOCRobotBrain {
         super.tradeStopWaitingClearOffer();
     }
 
-    private void sendOffer(SOCTradeOffer offer) {
+    private void sendOffer(SOCTradeOffer offer, boolean trackMarketReply) {
         if (offeredTurn != game.getTurnCount())
             offersThisTurn = 0;
         offeredTurn = game.getTurnCount();
@@ -580,7 +643,7 @@ final class PlannerBrain extends SOCRobotBrain {
             if (offer.getTo()[pn] && !game.getPlayer(pn).isRobot())
                 tradeResponseTimeoutSec = TRADE_RESPONSE_TIMEOUT_SEC_HUMANS;
         counter = 0;
-        if (recordsTradeReplies)
+        if (trackMarketReply)
             tradeReplies.submit(offer, sequence, offeredTurn);
         client.offerTrade(game, offer);
     }

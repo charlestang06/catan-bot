@@ -123,13 +123,16 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
         (("--v9-discard-value",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9-discard-search",), "v9-neural-economic-value+robber-forecast+discard-search", "v1"),
         (("--learned-contests",), "public-planner-v9+v9-learned-contest", "v1"),
+        (("--v10-joke",), "public-planner-v9", "v1+v10-joke"),
     ],
     ids=["explicit", "v9", "original", "direct-price", "negotiated",
-         "discard-heuristic", "discard-value", "discard-search", "learned-contests"],
+         "discard-heuristic", "discard-value", "discard-search", "learned-contests", "v10-joke"],
 )
-def test_dynamic_practice_trades_with_two_sellers_then_builds(
+def test_practice_trades_with_two_sellers_then_builds(
     practice_client, tmp_path, args, model, pricing
 ):
+    coalition = args == ("--v10-joke",)
+    case = "coalition-city" if coalition else "dynamic-city"
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
     adapter.mkdir(parents=True)
@@ -143,7 +146,7 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
         "args = sys.argv[1:]\n"
         "assert args[-1] == 'soc.client.PlannerPractice'\n"
         f"args[args.index('-cp') + 1] += {os.pathsep + classpath!r}\n"
-        "args[-1:] = ['soc.robot.PracticePlannerTest', 'dynamic-city']\n"
+        f"args[-1:] = ['soc.robot.PracticePlannerTest', {case!r}]\n"
         f"os.execv({shutil.which('java')!r}, ['java', *args])\n"
     )
     java.chmod(0o755)
@@ -164,9 +167,14 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
     assert result.returncode == 0, result.stdout + result.stderr
     assert "fell back" not in result.stderr
     assert f"policy=DesktopMarketPolicy model={model}+purchase-market-{pricing}" in result.stderr
-    assert result.stderr.count("OFFER_TRADE") == 2
+    assert result.stderr.count("OFFER_TRADE") == (3 if coalition else 2)
     assert "BUILD_CITY" in result.stderr
-    assert result.stderr.count("DISCARD_RESOURCE") == 4
+    if coalition:
+        assert "V10 Joke carry: focal (seat 0) vs opponent3" in result.stderr
+        assert result.stderr.count("ACCEPT_TRADE") == 3
+        assert "REJECT_TRADE" in result.stderr
+    else:
+        assert result.stderr.count("DISCARD_RESOURCE") == 4
 
 
 @pytest.mark.gameplay
