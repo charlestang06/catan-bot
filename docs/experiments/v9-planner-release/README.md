@@ -39,9 +39,15 @@ The three-for-one offer from the playtest is now a regression test. Red’s priv
 
 White builds the 8–3–4 settlement when its reconstructed hand can pay for it and builds the recorded road when missing wheat. Orange still chooses the port-side road in the reconstructed position. On the 56-board award panel, directed V9 took Longest Road at some point in 28 games versus 25 for V8. That difference was too small to establish an improvement. [Playtest reconstruction](results/playtest-reconstruction.json) · [Award outcomes](results/awards.json)
 
-All four desktop modes finished native four-player games with their selected workers. The directed modes match each explicit trade reply to its original proposer, recipient, quote version and turn. Before accepting an incoming offer, the player verifies that its hand can pay and that the acceptance belongs to the current offer. The installed wheel finished a simulator game with each directed policy. [Native game and worker receipts](results/native-smoke.json) · [Wheel contents, model fingerprints and CLI games](results/wheel-smoke.json)
+All four desktop modes finished native four-player games with their selected workers. The directed modes matched all 168 explicit trade replies to the original proposer, recipient, quote version and turn. Before accepting an incoming offer, the player verifies that its hand can pay and that the acceptance belongs to the current offer. The installed wheel finished a simulator game with each directed policy. [Native game and worker receipts](results/native-smoke.json) · [Wheel contents, model fingerprints and CLI games](results/wheel-smoke.json)
 
-The integrated robber and neural players reproduced the full action histories of 14 confirmation games, one per opponent field for each player. The integrated directed control matched both raw and guarded choices on 2,225 decision prompts from 42 archived human games. [Per-field game traces and human replay digest](results/integration-parity.json)
+The integrated robber and neural players reproduced the full action histories of 14 confirmation games, one per opponent field for each player. Replaying the directed controls on the same assignments brought the total to 28 games, 8,077 actions and 957 offers. The checker uses the original experiments’ opponent settings, including their opening policies. The integrated directed player also made the same choices as the archived reference planner on 2,225 decision prompts from 42 human games, before and after applying the trade safeguard. [Per-field game traces and human replay digest](results/integration-parity.json) · [Confirmation opponents](confirmation_opponents.py)
+
+Run the seven-field comparison from the repository root. Omit `--with-controls` to run just the 14 challenger games.
+
+```sh
+PYTHONHASHSEED=0 uv run python docs/experiments/v9-planner-release/check_challengers.py --with-controls
+```
 
 The dynamic default reproduced the parent’s eight games across all four focal seats against dynamic and mixed opponents. All 2,923 actions, 632 posted dynamic quotes, 168 settled dynamic trades, terminal scores and winners matched. The regression checks hashes of the ordered actions and market events, including recipients, replies and settlements. Run it from the repository root. [Eight reference games](parent-traces.json)
 
