@@ -117,7 +117,9 @@ def replay(selector, opportunities):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--selector", choices=["v10", "v10-ladder-market"], default="v10")
+    parser.add_argument(
+        "--selector", choices=["v10-ladder", "v10", "v10-ladder-market"], default="v10-ladder"
+    )
     parser.add_argument(
         "--compare",
         type=Path,

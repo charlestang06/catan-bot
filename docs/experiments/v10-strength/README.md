@@ -1,6 +1,6 @@
 # V10 strength study
 
-The sequential price ladder passed its frozen release test and became the default V10. It won 335 of 768 assignments versus 254 for pinned V9 (paired gain +10.55 percentage points, 95% interval +6.77 to +14.19). [Final qualification and original games](QUALIFICATION.md)
+The sequential price ladder passed its frozen release test. The qualified policy is available as `v10-ladder`. It won 335 of 768 assignments versus 254 for pinned V9 (paired gain +10.55 percentage points, 95% interval +6.77 to +14.19). [Final qualification and original games](QUALIFICATION.md)
 
 Pinned V9 is the reference for a stable V10. The first V10 prerelease won 16 of 48 confirmation games versus 22 for V9. Its release is labeled as a failed win-rate experiment. The qualification study requires an improvement of at least five percentage points on fresh boards, a positive lower 95% board-bootstrap bound, and a two-sided board-level sign-flip p-value at most 0.05. All games must finish, and both decision and offer latency must meet the limit. [Original pilot](../v10/README.md) · [Frozen protocol](PROTOCOL.md)
 

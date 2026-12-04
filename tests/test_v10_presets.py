@@ -9,13 +9,16 @@ from colonist_rl.planner.v9_discard_policy import DiscardValuePolicy
 from colonist_rl.planner.v9_presets import v9_market_type
 from colonist_rl.planner.v10 import V10Policy
 from colonist_rl.v10_market import ExchangeLadder
-from colonist_rl.v10_trade import ForecastV10TradePolicy, V10TradePolicy
+from colonist_rl.v10_trade import ForecastV10TradePolicy, MarginalV10TradePolicy, V10TradePolicy
 
 
 @pytest.mark.parametrize("selector, opening, race, rival, market", [
-    ("v10", None, False, False, ExchangeLadder),
+    ("v10-ladder", None, False, False, ExchangeLadder),
+    ("v10", "market", True, True, MarginalV10TradePolicy),
+    ("v10-joint-hand-forecast", "market", True, True, ForecastV10TradePolicy),
+    ("v10-stock-hands", "market", True, True, V10TradePolicy),
     ("v10-pilot", "market", True, True, V10TradePolicy),
-    ("v10-hand-forecast", "market", True, True, ForecastV10TradePolicy),
+    ("v10-hand-forecast", "market", True, True, MarginalV10TradePolicy),
     ("v9-hand-forecast", None, False, False, ForecastTradePolicy),
     ("v10-race", None, True, True, DynamicTradePolicy),
     ("v10-race-solo", None, True, False, DynamicTradePolicy),
@@ -36,7 +39,8 @@ def test_presets_share_v9_base_and_isolate_mechanisms(selector, opening, race, r
 
 
 @pytest.mark.parametrize("selector, stock", [
-    ("v10", DiscardValuePolicy), ("v10-pilot", V10Policy),
+    ("v10", V10Policy), ("v10-pilot", V10Policy), ("v10-ladder", DiscardValuePolicy),
+    ("v10-stock-hands", V10Policy), ("v10-joint-hand-forecast", V10Policy),
     ("v9-hand-forecast", DiscardValuePolicy), ("v10-hand-forecast", V10Policy),
 ])
 def test_native_worker_uses_same_combined_policy(selector, stock):

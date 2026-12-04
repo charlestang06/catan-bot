@@ -108,7 +108,7 @@ def test_desktop_prices_up_after_an_unsuccessful_city_offer(receipts):
     assert negotiated.choose(second) == (-2, 1 << 0, *two_bricks, *ORE)
 
 
-@pytest.mark.parametrize("selector", ["v10", "v9-discard-value", "v10-pilot"])
+@pytest.mark.parametrize("selector", ["v10-ladder", "v9-discard-value", "v10-pilot"])
 def test_release_ladder_quotes_the_two_stocked_native_seats_and_observes_refusals(selector):
     ore_pair = (0, 0, 0, 0, 2)
     bricks = (0, 2, 0, 0, 0)
@@ -118,7 +118,7 @@ def test_release_ladder_quotes_the_two_stocked_native_seats_and_observes_refusal
         for i, cards in enumerate((bricks, bricks, EMPTY, ore_pair))
     ]
     worker = DesktopMarketPolicy(_Session(selector), v9_market_type(selector))
-    expected = (-2, (1 << 0) | (1 << 1), *ORE, *bricks) if selector == "v10" else (0,)
+    expected = (-2, (1 << 0) | (1 << 1), *ORE, *bricks) if selector == "v10-ladder" else (0,)
     assert worker.choose(first) == expected
     second = first.copy()
     second[0], second[5], second[22] = None, 42, [[41, 14, 0, 0], [41, 14, 1, 0]]

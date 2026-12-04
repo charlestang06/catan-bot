@@ -113,15 +113,21 @@ def test_live_tracks_the_frozen_replay_after_hidden_card_events():
     assert hidden_discards and concealed_steals
 
 
-def test_production_worker_rotates_forecasting_opponent_and_focal_seats(monkeypatch):
+@pytest.mark.parametrize(("policy", "opponents", "forecast_offsets"), [
+    ("v9-hand-forecast", ["v9", "v10-hand-forecast", "v9"], (0, 2)),
+    ("v10", ["v10-stock-hands", "v10-joint-hand-forecast", "v9"], (0, 2)),
+    ("v10-ladder", ["v10-hand-forecast", "v10-pilot", "v9-hand-forecast"], (1, 3)),
+])
+def test_production_worker_rotates_forecasting_opponent_and_focal_seats(
+    monkeypatch, policy, opponents, forecast_offsets
+):
     from colonist_rl import v9_research as research
 
     monkeypatch.setenv('PYTHONHASHSEED', '917406')
     binding = {'identity': research.identity(), 'board': 873402395,
-               'policy': 'v9-hand-forecast',
-               'opponents': ['v9', 'v10-hand-forecast', 'v9'], 'max_game_steps': 4}
+               'policy': policy, 'opponents': opponents, 'max_game_steps': 4}
     _, block = research._worker((research.digest(binding), binding))
     for row in block['rows']:
         seat = row['seat']
-        assert row['hand_tracker']['observers'] == sorted((seat, (seat + 2) % 4))
+        assert row['hand_tracker']['observers'] == sorted((seat + offset) % 4 for offset in forecast_offsets)
         assert row['hand_tracker']['snapshots'] > 0

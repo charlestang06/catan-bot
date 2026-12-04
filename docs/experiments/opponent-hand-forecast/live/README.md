@@ -1,10 +1,12 @@
 # Resource-hand forecasts in live trades
 
-The simulator and JSettlers Practice support `v9-hand-forecast` and `v10-hand-forecast`. Each seated trader keeps its own estimate of the other hands. It uses weighted probabilities to choose a price and decide which opponents to invite, including cases where several invitees might hold the same scarce card. This adds no neural-network forward pass.
+This archived experiment used the selectors `v9-hand-forecast` and `v10-hand-forecast` at commit `2cd1162f`. On current main, select `v10-joint-hand-forecast` to play the V10 variant measured here. The current V10 default uses the improved estimates with its original scoring rules. [Current V10 results](../../v10-forecast-only/README.md)
+
+Each seated trader keeps its own estimate of the other hands. It uses weighted probabilities to choose a price and decide which opponents to invite, including cases where several invitees might hold the same scarce card. This adds no neural-network forward pass.
 
 The combined tracker reduced the held-out, named-opponent basket Brier score from 0.018188 to 0.008095 in stock V9 histories. [Forecast accuracy, ablations and calibration](../REPORT.md)
 
-The archived V10 results use the original pilot. Its control is available as `v10-pilot`, and `v10-hand-forecast` adds inferred hands to that same pilot. The released `v10` uses the sequential price ladder. [V10 qualification](../../v10-strength/QUALIFICATION.md)
+The V10 rows in this study compare the original pilot (`v10-pilot` or `v10-stock-hands`) with `v10-joint-hand-forecast`. The marginal-forecast pilot has its own study, and the qualified sequential price ladder is available as `v10-ladder`. [Marginal forecast study](../../v10-forecast-only/README.md) · [Ladder qualification](../../v10-strength/QUALIFICATION.md)
 
 ## Playing results
 
@@ -15,7 +17,7 @@ Each comparison rotated the focal trader through every seat on the same boards a
 | V9 | 12 | 9/48 | 7/48 | 3 / 5 | -4.2 [-18.8, +8.3] | 0 |
 | V10 | 8 | 6/32 | 4/32 | 1 / 3 | -6.2 [-21.9, +6.2] | 0 |
 
-Neither comparison met the predeclared threshold for changing its default. Use either forecast selector to play with it. The matched boards allow both playing-strength gains and losses within the reported intervals.
+Neither joint-scoring variant met the predeclared threshold for changing its default. The matched boards allow both playing-strength gains and losses within the reported intervals.
 
 On the two development boards all 32 games completed. Each forecast seat recorded hand updates and supplied them to its trader. Two historical stock V9 fixtures also reproduced their original outcomes, game lengths and offer counts after the planner seed compatibility fix. [Development records](records/development/results.json)
 
@@ -39,7 +41,7 @@ The machine-readable summary also gives call-weighted quote means, total calls, 
 
 ## Playing and reproduction
 
-In desktop Practice, run `./integrations/jsettlers/play.sh --v9-hand-forecast` or `./integrations/jsettlers/play.sh --v10-hand-forecast`. In the simulator, run `uv run colonist-rl simulate --candidate v9-hand-forecast --baseline v9-discard-value --games 4`, substituting `v10-hand-forecast` to select V10.
+In desktop Practice, run `./integrations/jsettlers/play.sh --v9-hand-forecast` or `./integrations/jsettlers/play.sh --v10-joint-hand-forecast`. In the simulator, run `uv run colonist-rl simulate --candidate v9-hand-forecast --baseline v9-discard-value --games 4`, substituting `v10-joint-hand-forecast` to select the V10 policy measured here.
 
 In two completed native Practice games, the verifier matched every submitted offer to a forecast trace (50 V9 and 96 V10). All eight workers used their selected policies, with zero worker fallbacks. A worker can rebuild its estimate from that seat’s known cards and public bounds when messages leave its accounting inconsistent. This can lose evidence. The largest cumulative counts observed at a submitted quote were four for V9 and seven for V10. The accuracy panel used simulator histories. [Native verifier, receipts and journals](NATIVE.md)
 
@@ -56,12 +58,14 @@ PYTHONPATH=src .venv/bin/python "$study/analyze.py" --cache "$out/cache" \
 cmp "$study/summary.json" "$out/summary.json"
 ```
 
-To replay the confirmation games from the merged checkout, use the following commands with the same locked environment and a fresh cache. The released package matches the frozen source commit `2cd1162f`. The runner binds the engine, Python environment, package sources, weights and seed. New timings vary. The development run differs from this source only in the offline training loader `scaling_study.py`, which was still at its `9be85a09` version during development.
+To replay the original confirmation games, use the frozen source at `2cd1162f` with the locked environment and a fresh cache. The runner binds the engine, Python environment, package sources, weights and seed. New timings vary. The development run differs from this source only in the offline training loader `scaling_study.py`, which was still at its `9be85a09` version during development.
 
 ```sh
 export PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+mkdir -p "$out/frozen"
+git archive 2cd1162f src pyproject.toml | tar -x -C "$out/frozen"
 for panel in confirmation v10-confirmation; do
-  PYTHONPATH=src .venv/bin/python -m colonist_rl.v9_research \
+  PYTHONPATH="$out/frozen/src" .venv/bin/python -m colonist_rl.v9_research \
     --manifest "$study/$panel.json" --output "$out/fresh-$panel" \
     --cache "$out/fresh-cache" --workers 3
 done

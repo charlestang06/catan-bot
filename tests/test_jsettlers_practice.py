@@ -14,6 +14,8 @@ from zipfile import ZipFile
 
 import pytest
 
+V10_PRACTICE_BASE = "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market"
+
 
 def test_published_native_source_and_game_receipts():
     studies = Path(__file__).resolve().parents[1] / "docs/experiments"
@@ -171,13 +173,14 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
 @pytest.mark.parametrize(
     ("args", "expected", "model"),
     [
-        ([], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
-        (["--v10"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
-        (
-            ["--v10-pilot"],
-            "DesktopMarketPolicy",
-            "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
-        ),
+        ([], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+forecast-hands"),
+        (["--v10-ladder"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
+        (["--v10-pilot"], "DesktopMarketPolicy", V10_PRACTICE_BASE),
+        (["--v9-hand-forecast"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast"),
+        (["--v10"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+forecast-hands"),
+        (["--v10-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+forecast-hands"),
+        (["--v10-joint-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+hand-forecast"),
+        (["--v10-stock-hands"], "DesktopMarketPolicy", V10_PRACTICE_BASE),
         (["--v8"], "PlannerPolicy", "public-planner-v8"),
         (["--human-trained"], "HumanTournamentPolicy", "human-tournament-v2"),
         (["--v9-directed"], "V9Policy", "public-planner-v9"),
@@ -215,6 +218,7 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     )
     java.chmod(0o755)
     python = sys.executable
+    check_stream = not args or args[0].startswith("--v10") or args == ["--v9-hand-forecast"]
     human_trained = args == ["--human-trained"]
     if human_trained:
         # Observe the real model's prediction on the worker's funded JSettlers
@@ -233,6 +237,26 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
             "        print('Practice fixture spending prediction', kind, file=sys.stderr)\n"
             "    return kind\n"
             "human_opponent.spending_kind = observe\n"
+            "jsettlers.main()\n"
+        )
+        python.chmod(0o755)
+    elif check_stream:
+        # The selected Python model and the Java evidence queue must agree.
+        # Missing packets make even a forecast-capable worker use its fallback hands.
+        expected_stream = not args or args[0] in {
+            "--v9-hand-forecast", "--v10", "--v10-hand-forecast", "--v10-joint-hand-forecast"
+        }
+        python = tmp_path / "check-forecast-stream"
+        python.write_text(
+            f"#!{sys.executable}\n"
+            "from colonist_rl.adapters import jsettlers, jsettlers_market\n"
+            "import sys\n"
+            "choose = jsettlers_market.DesktopMarketPolicy.choose\n"
+            "def observed(self, packet):\n"
+            f"    assert (len(packet) == 25) == (self.session.forecast is not None) == {expected_stream}\n"
+            "    print('Practice fixture verified forecast stream', file=sys.stderr)\n"
+            "    return choose(self, packet)\n"
+            "jsettlers_market.DesktopMarketPolicy.choose = observed\n"
             "jsettlers.main()\n"
         )
         python.chmod(0o755)
@@ -259,6 +283,9 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     )
     if human_trained:
         assert "Practice fixture spending prediction" in result.stderr
+    elif check_stream:
+        assert all(message.endswith(f"model={model}") for message in selected)
+        assert "Practice fixture verified forecast stream" in result.stderr
 
 
 def test_launcher_rejects_unrecognized_options_before_startup():

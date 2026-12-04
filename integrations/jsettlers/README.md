@@ -1,14 +1,14 @@
 # Catan Agent for JSettlers2
 
-Launch three V10 opponents with the sequential price ladder and the V9 economic planner from the repository root.
+Launch three V10 opponents using the pilot’s marginal hand forecasts from the repository root.
 
 ```sh
 ./integrations/jsettlers/play.sh
 ```
 
-Use `--v10` to select the default explicitly or `--v10-pilot` to replay the first V10 experiment. The four-bot native price ladder game finished in 46 turns with 36 settled trades. All four seats reported the ladder model and the winner reached 10 points. [Native ladder game receipt](../../docs/experiments/v10-strength/ladder/native/receipt.json)
+Use `--v10` or `--v10-hand-forecast` to select the marginal forecast pilot, or `--v10-joint-hand-forecast` for the joint forecast pilot. Choose `--v10-pilot` or `--v10-stock-hands` for the original sampled-hand pilot. The separate `--v10-ladder` option selects the qualified price ladder. Its four-bot native game finished in 46 turns with 36 settled trades. [Native ladder game receipt](../../docs/experiments/v10-strength/ladder/native/receipt.json)
 
-For opponents that use resource-hand forecasts to choose outgoing offers, launch `./integrations/jsettlers/play.sh --v9-hand-forecast` or `./integrations/jsettlers/play.sh --v10-hand-forecast`. Each seated worker tracks the resource and trade messages it receives from JSettlers. `CATAN_TRACE=true` includes forecast diagnostics for submitted offers. [Playing results and timings](../../docs/experiments/opponent-hand-forecast/live/README.md)
+`--v9-hand-forecast` selects the V9 forecast baseline. Each forecast-enabled worker tracks the resource and trade messages it receives from JSettlers. `CATAN_TRACE=true` includes forecast diagnostics for submitted offers. [Marginal forecast results](../../docs/experiments/v10-forecast-only/README.md) · [Joint forecast results](../../docs/experiments/opponent-hand-forecast/live/README.md)
 
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
@@ -39,7 +39,7 @@ Practice server fills the open seats with Catan Agent players, shown as
 you want fewer opponents.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
-terminal. For the default game, look for `model=v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder` on three separate seats. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
+terminal. The default game reports an identity ending in `+v10-contingent-market+forecast-hands`. With `--v10-ladder` the three seats report `model=v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder`. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
 
 Human-trained opponents learn opening settlements and roads from championship
 games. Their post-roll spending decisions use tournament purchases and recorded
