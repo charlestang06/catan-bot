@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+case "$#:${1:-}" in
+    0:) export CATAN_PRACTICE_OPPONENT=v8 ;;
+    1:--human-trained) export CATAN_PRACTICE_OPPONENT=human-trained ;;
+    1:--help) echo "Usage: $0 [--human-trained]"; exit 0 ;;
+    *) echo "Usage: $0 [--human-trained]" >&2; exit 2 ;;
+esac
+
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 runtime="$root/runs/jsettlers"

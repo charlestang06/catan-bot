@@ -3,10 +3,11 @@ from dataclasses import replace
 import pytest
 
 from colonist_rl.board import Port
-from colonist_rl.contracts import RESOURCES, ZERO, Action, Building, ResourceBelief
+from colonist_rl.contracts import RESOURCES, ZERO, Action, Building, ResourceBelief, VisibleEvent
 from colonist_rl.joint_strategy import GuardedStrategy
 from colonist_rl.multi_plan_policy import MultiPlanPolicy
 from colonist_rl.planner import PlannerPolicy
+from colonist_rl.planner.monopoly_policy import _development_points
 from colonist_rl.simulator import corrected_game
 
 
@@ -111,3 +112,21 @@ def test_existing_immediate_win_takes_priority_over_monopoly():
     view = replace(view, legal_actions=(win, *view.legal_actions))
     assert GuardedStrategy("raw").act(view) is win
     assert PlannerPolicy().act(view) is win
+
+
+def test_timing_prices_one_hidden_card_as_either_a_vp_or_a_possible_army_knight():
+    view = _position(ZERO, (ZERO, ZERO, ZERO))
+    rival = replace(view.players[(view.player_id + 1) % 4], played_knights=2, development_count=1)
+    view = replace(
+        view,
+        events=(
+            VisibleEvent(1, "END_TURN", view.player_id),
+            VisibleEvent(2, "END_TURN", rival.player_id),
+        ),
+    )
+    baseline = _development_points(view, rival, (1, 1, 0))
+    timed = _development_points(view, rival, (1, 1, 0), holding_time=True)
+    assert baseline == {1: 0.5, 2: 0.5}
+    assert set(timed) == {1, 2}
+    assert timed[1] > baseline[1] and timed[2] < baseline[2]
+    assert sum(timed.values()) == pytest.approx(1.0)

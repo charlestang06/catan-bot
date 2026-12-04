@@ -12,6 +12,10 @@ import soc.util.SOCRobotParameters;
 
 /** Registers the public planner through JSettlers' third-party robot API. */
 public final class PlannerClient extends SOCRobotClient {
+    public static boolean usesHumanTraining() {
+        return "human-trained".equals(System.getenv("CATAN_PRACTICE_OPPONENT"));
+    }
+
     public PlannerClient(ServerConnectInfo server, String nickname, String password) {
         super(server, nickname, password);
         rbclass = getClass().getName();

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from dataclasses import replace
 
 from ..board import BoardSpec, Port, RulesConfig
+from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import (
     RESOURCES,
     ZERO,
@@ -21,6 +23,7 @@ from ..contracts import (
     VisibleEvent,
 )
 from ..incoming_trade_risk import protect_against_winning_trade
+from ..planner.hidden_vp import estimate_hidden_vp
 from ..planner.policy import PlannerPolicy
 from ..trades import validate_trade_offer
 
@@ -105,8 +108,42 @@ def _belief(player, cards, resource_count):
 
 class _Session:
     def __init__(self):
-        self.policy = PlannerPolicy()
+        opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v8")
+        if opponent == "human-trained":
+            from ..planner.human_opponent import HumanTournamentPolicy
+
+            self.policy = HumanTournamentPolicy()
+        elif opponent == "v8":
+            self.policy = PlannerPolicy()
+        else:
+            raise ValueError(f"Unknown Practice opponent {opponent!r}")
         self.board = None
+        self.trace = os.environ.get("CATAN_TRACE", "").lower() == "true"
+        self.last_traced_turn = None
+
+    def _trace_hidden_vp(self, view, native):
+        if (
+            not self.trace
+            or view.context.kind != "PLAY_TURN"
+            or view.context.actor != view.context.turn_owner
+            or view.context.turn_number == self.last_traced_turn
+        ):
+            return
+        self.last_traced_turn = view.context.turn_number
+        for player in view.players:
+            if player.development_count:
+                try:
+                    estimate = estimate_hidden_vp(view, player, public_only=True)
+                except ValueError:
+                    # An inconsistent public inventory has no finite-deck estimate.
+                    continue
+                print(
+                    f"Catan public VP estimate turn={view.context.turn_number} "
+                    f"seat={native[player.player_id]} held={estimate.held} "
+                    f"VP_per_card={estimate.probability_per_card:.1%} "
+                    f"at_least_one_VP={estimate.probability_any:.1%}",
+                    file=sys.stderr,
+                )
 
     def choose(self, request):
         (
@@ -135,6 +172,12 @@ class _Session:
         ) = request
         if board is not None:
             self.board = _ClassicBoard(*board)
+            self.last_traced_turn = None
+            print(
+                f"Catan Practice seat={seat} policy={type(self.policy).__name__} "
+                f"model={self.policy.identity}",
+                file=sys.stderr,
+            )
         if self.board is None:
             raise ValueError("JSettlers did not send the board")
 
@@ -177,8 +220,19 @@ class _Session:
             self.board.tiles[robber],
             actions,
             tuple(_belief(seats[pn], cards, count) for pn, _, count, *_, cards in players),
-            tuple(VisibleEvent(n, kind, seats[pn]) for n, kind, pn in events if pn in seats),
+            tuple(
+                VisibleEvent(
+                    n,
+                    kind,
+                    seats[pn],
+                    recipient=seats[pn] if kind in PUBLIC_BUILD_COSTS else None,
+                    give=PUBLIC_BUILD_COSTS.get(kind, ZERO),
+                )
+                for n, kind, pn in events
+                if pn in seats
+            ),
         )
+        self._trace_hidden_vp(view, native)
         outgoing = self.policy.propose(view) if propose else None
         if outgoing is not None and validate_trade_offer(outgoing, view, view.context):
             return (-1, native[outgoing.recipient], *outgoing.give, *outgoing.receive)

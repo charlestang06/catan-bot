@@ -26,9 +26,12 @@ _LEARNED_PRICING = "protected-pricing+conditional-logit-road-dev-v1"
 
 
 class _PlannerEconomy:
-    def __init__(self, config: TurnPlannerConfig | None, *, draft_opening: bool):
+    def __init__(
+        self, config: TurnPlannerConfig | None, *, draft_opening: bool, hidden_vp_timing: bool
+    ):
         self.raw = PublicTurnPlannerPolicy() if config is None else PublicTurnPlannerPolicy(config)
         self._placement = draft_placement if draft_opening else recipe_placement
+        self._hidden_vp_timing = hidden_vp_timing
 
     def _ordinary(self, view: Observation) -> Action:
         if len(view.legal_actions) == 1:
@@ -36,7 +39,9 @@ class _PlannerEconomy:
         return self._placement(view, self.raw.act(view))
 
     def act(self, view: Observation) -> Action:
-        return choose_monopoly(view, self._ordinary(view), self._ordinary)
+        return choose_monopoly(
+            view, self._ordinary(view), self._ordinary, holding_time=self._hidden_vp_timing
+        )
 
 
 class PlannerPolicy:
@@ -51,6 +56,7 @@ class PlannerPolicy:
     identity = "public-planner-v8+fourth-seat-road-grant"
     trade_identity = _LEARNED_PRICING
     _learned_on_older_presets = False
+    _economy_type = _PlannerEconomy
 
     def __init__(
         self,
@@ -67,6 +73,7 @@ class PlannerPolicy:
         exact_trades: bool | None = None,
         fourth_seat_road_grant: bool | None = None,
         waiting_cost: bool = False,
+        hidden_vp_timing: bool = False,
     ):
         self._unblock_before_roll = unblock_before_roll
         self._selective_robber = selective_robber
@@ -139,7 +146,9 @@ class PlannerPolicy:
         if enable_grant:
             self.identity += "+fourth-seat-road-grant"
         self._city_saving = EarlyCitySaving() if draft_opening else None
-        self._economy = _PlannerEconomy(config, draft_opening=draft_opening)
+        self._economy = self._economy_type(
+            config, draft_opening=draft_opening, hidden_vp_timing=hidden_vp_timing
+        )
         if funding:
             self._economy = FundingPolicy(self._economy)
         self._finisher = TurnWinPolicy(self._economy)
