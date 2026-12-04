@@ -1,6 +1,7 @@
 """Play the promoted V9 policy through the shared simulator evaluation loop."""
 
 import random
+import time
 from collections import Counter
 
 from .contracts import Action
@@ -24,6 +25,10 @@ class V9MatchDriver(_MatchDriver):
         deck.sort()
         random.Random(_key(self.chance_seed, 2)).shuffle(deck)
         self.steals = Counter()
+        self.focal_quote_seconds = []
+        self.last_focal_deal_turn = None
+        self.purchase_after_deal_turns = set()
+        self.first_focal_city_turn = None
 
     @property
     def view(self):
@@ -56,7 +61,12 @@ class V9MatchDriver(_MatchDriver):
         history = self.market.history_for(view)
         if not history.remaining:
             return
-        request = policy.propose_quote(view, history)
+        if actor == self.learner:
+            start = time.perf_counter()
+            request = policy.propose_quote(view, history)
+            self.focal_quote_seconds.append(time.perf_counter() - start)
+        else:
+            request = policy.propose_quote(view, history)
         if request is None or _expired(deadline):
             return
         ordinal = self.market.ledger.max_offers - history.remaining + 1
@@ -79,6 +89,7 @@ class V9MatchDriver(_MatchDriver):
             if group.done:
                 if group.quote.proposer == self.learner and group.paid is not None:
                     self.focal_offers_accepted += 1
+                    self.last_focal_deal_turn = group.quote.turn
                 self.negotiation = None
             if result is not None:
                 return result
@@ -97,19 +108,39 @@ class V9MatchDriver(_MatchDriver):
                 seed = _key(self.chance_seed, 1, turn, self.steals[turn])
                 self.steals[turn] += 1
             self.env._rng_state = random.Random(seed).getstate()
-        return super().step(action, context=context)
+        purchase_turn = None
+        if self.env.current_player == self.learner and action.kind in {
+            "BUILD_CITY", "BUILD_SETTLEMENT", "BUILD_ROAD", "BUY_DEVELOPMENT_CARD"
+        }:
+            ctx = context or self.view.context
+            if ctx.kind == "PLAY_TURN" and ctx.has_rolled and not ctx.free_roads:
+                purchase_turn = ctx.turn_number
+        result = super().step(action, context=context)
+        if purchase_turn is not None:
+            if action.kind == "BUILD_CITY" and self.first_focal_city_turn is None:
+                self.first_focal_city_turn = purchase_turn
+            if purchase_turn == self.last_focal_deal_turn:
+                self.purchase_after_deal_turns.add(purchase_turn)
+        return result
 
     def market_metrics(self):
         posted = [event.quote for event in self.market.history if event.kind == "posted"]
         own = [quote for quote in posted if quote.proposer == self.learner]
-        deals = Counter(
-            event.quote.turn
+        settled = [
+            event.quote
             for event in self.market.history
             if event.kind == "settled" and event.quote.proposer == self.learner
-        )
+        ]
+        deals = Counter(quote.turn for quote in settled)
         return {
             "focal_multi_recipient_offers": sum(len(quote.audience) > 1 for quote in own),
             "focal_broadcast_offers": sum(len(quote.audience) == 3 for quote in own),
             "focal_followup_offers": len(own) - len({quote.turn for quote in own}),
             "focal_multi_deal_turns": sum(count > 1 for count in deals.values()),
+            "focal_deal_turns": len(deals),
+            "focal_deal_turns_with_later_purchase": len(self.purchase_after_deal_turns),
+            "focal_cards_paid": sum(sum(quote.give) for quote in settled),
+            "focal_cards_acquired": sum(sum(quote.receive) for quote in settled),
+            "first_focal_city_turn": self.first_focal_city_turn,
+            "focal_quote_calls": len(self.focal_quote_seconds),
         }

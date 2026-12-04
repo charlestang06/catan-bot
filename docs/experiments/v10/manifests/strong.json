@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "hypothesis": "The frozen combined V10 increases the focal win rate against the tagged V9 reference.",
+  "role": "confirmation",
+  "boards": [
+    610403201,
+    610403202,
+    610403203,
+    610403204
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "combined": "v10"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

@@ -166,6 +166,11 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
 @pytest.mark.parametrize(
     ("args", "expected", "model"),
     [
+        (
+            ["--v10"],
+            "DesktopMarketPolicy",
+            "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+        ),
         (["--v8"], "PlannerPolicy", "public-planner-v8"),
         (["--human-trained"], "HumanTournamentPolicy", "human-tournament-v2"),
         (["--v9-directed"], "V9Policy", "public-planner-v9"),
@@ -261,6 +266,7 @@ def test_launcher_rejects_unrecognized_options_before_startup():
     [
         None,
         "v9-dynamic",
+        "v10",
         "v9-dynamic-control",
         "v9-negotiated",
         "v9-learned-contest",

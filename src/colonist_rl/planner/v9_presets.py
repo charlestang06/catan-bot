@@ -16,7 +16,14 @@ CONTEST_PRESETS = {
     "v9-contested-site": ("v9_contests", "ContestedSitePolicy"),
     "v9-learned-contest": ("v9_contests", "LearnedContestPolicy"),
 }
-_POLICIES = {**_DIRECTED, **_DISCARD, **CONTEST_PRESETS}
+_V10_MOVES = {
+    "v10": ("v10", "V10Policy"),
+    "v10-race": ("v10", "RacePolicy"),
+    "v10-race-solo": ("v10", "SoloRacePolicy"),
+    "v10-opening": ("v10", "MarketOpeningPolicy"),
+    "v10-opening-economy": ("v10", "EconomyOpeningPolicy"),
+}
+_POLICIES = {**_DIRECTED, **_DISCARD, **CONTEST_PRESETS, **_V10_MOVES}
 HUMAN_PROXY = "human-tournament-v2"
 V9_PRESETS = tuple(_DIRECTED)
 V9_DEFAULT_BASE = "v9-discard-value"
@@ -28,6 +35,9 @@ DYNAMIC_V9_BASES = {
     "v9-discard-heuristic": "v9-robber-neural-value",
     **{name: name for name in _DISCARD},
     **{name: name for name in CONTEST_PRESETS},
+    **{name: name for name in _V10_MOVES},
+    "v10-trade": V9_DEFAULT_BASE,
+    "v10-trade-cheap": V9_DEFAULT_BASE,
 }
 V9_PLAYERS = (*DYNAMIC_V9_BASES, *V9_PRESETS)
 
@@ -41,7 +51,11 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
-    if name == "v9-negotiated":
+    if name in {"v10", "v10-trade"}:
+        from ..v10_trade import V10TradePolicy
+
+        return V10TradePolicy
+    if name in {"v9-negotiated", "v10-trade-cheap"}:
         from ..negotiated_pricing import NegotiatedPricePolicy
 
         return NegotiatedPricePolicy

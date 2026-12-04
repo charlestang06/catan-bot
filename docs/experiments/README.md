@@ -4,6 +4,7 @@ Use this index to find a study. Each row uses its own opponents and boards. For 
 
 | Area | Finding | Evidence |
 | --- | --- | --- |
+| V10 combined research player | Paid 9.9% less per card acquired and won 16/48 against pinned V9’s 22/48 across the three benchmark fields. Available as `v10`. | [V10 pilot and receipts](v10/README.md) |
 | Contested V9 settlements | On the V9 release tested (`b4551f7e`), learned site priority claimed three more contested sites and won 48/192 versus 49/192. A second policy trained on paired spending choices tied V9 at 38/128 on fresh assignments. Both missed promotion. | [Site priority](v9-default-contest-comparison/README.md) · [Spending choices](v9-contest-win-training/README.md) |
 | V9 discards | Value and finalist search tied in development. On 24 fresh boards, the value default gained four matched wins and lost one against the former heuristic, with a mean of 0.47 ms per discard action. | [Development](v9-discards/README.md) · [Confirmation](v9-discards/confirmation/README.md) |
 | V9 planner speed and variants | The directed player used 13.2% less decision CPU on 28 matched boards with identical game traces. On separate 336-board tests, robber won 181 games to the directed control's 173 and neural spending won 166 to 171. With directed trading, combining them tied robber alone at 31 wins on 56 fresh seat assignments. The default V9 pairs the combined planner with dynamic trading. | [Planner release results](v9-planner-release/README.md) |

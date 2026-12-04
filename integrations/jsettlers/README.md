@@ -6,6 +6,8 @@ Launch three V9 opponents with the robber forecast, neural economic planner and 
 ./integrations/jsettlers/play.sh
 ```
 
+Launch the combined V10 research player with `./integrations/jsettlers/play.sh --v10`. Four V10 workers finished an official JSettlers2 game with 24 trades. [Native V10 game and receipt](../../docs/experiments/v10/native/README.md)
+
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
 ```sh

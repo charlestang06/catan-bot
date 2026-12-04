@@ -42,7 +42,7 @@ final class PlannerBrain extends SOCRobotBrain {
     private int offeredTurn = -1;
     private int offersThisTurn;
     private final boolean dynamicTrading = PlannerClient.usesDynamicTrading(PlannerClient.opponentName());
-    private final boolean recordsTradeReplies = PlannerClient.opponentName().startsWith("v9");
+    private final boolean recordsTradeReplies = dynamicTrading || PlannerClient.opponentName().startsWith("v9");
     final MarketReplies tradeReplies = new MarketReplies(!dynamicTrading);
     private Integer robberPartner;
 

@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "hypothesis": "Compare three policy interventions, their combined player and matched controls on the same production games.",
+  "role": "development",
+  "boards": [
+    610402101,
+    610402102,
+    610402103
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "race": "v10-race",
+    "solo": "v10-race-solo",
+    "cheap": "v10-trade-cheap",
+    "trade": "v10-trade",
+    "economy": "v10-opening-economy",
+    "opening": "v10-opening",
+    "combined": "v10"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

@@ -17,6 +17,7 @@ public final class PlannerClient extends SOCRobotClient {
         String name = System.getenv().getOrDefault("CATAN_PRACTICE_OPPONENT", "v9-dynamic");
         switch (name) {
         case "human-trained":
+        case "v10":
         case "v8":
         case "v9-dynamic-control":
         case "v9-discard-heuristic":
@@ -33,7 +34,7 @@ public final class PlannerClient extends SOCRobotClient {
     }
 
     static boolean usesDynamicTrading(String name) {
-        return "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name)
+        return "v10".equals(name) || "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name)
                 || "v9-learned-contest".equals(name) || "v9-negotiated".equals(name)
                 || "v9-discard-value".equals(name) || "v9-discard-search".equals(name)
                 || "v9-discard-heuristic".equals(name);
@@ -41,6 +42,7 @@ public final class PlannerClient extends SOCRobotClient {
 
     public static String opponentLabel() {
         switch (opponentName()) {
+        case "v10": return "V10 research opponents";
         case "v9-dynamic":
         case "v9-discard-value": return "V9 whole-hand discards and dynamic trading";
         case "v9-dynamic-control": return "V9 original dynamic trading opponents";
