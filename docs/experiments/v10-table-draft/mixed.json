@@ -1,0 +1,45 @@
+{
+  "added_setup_decision_ms": {
+    "p50": 57.4,
+    "p95": 425.0
+  },
+  "changes": {
+    "changed_stage_1": 3,
+    "changed_stage_2": 4,
+    "menus_stage_1": 12,
+    "menus_stage_2": 12
+  },
+  "forecast": {
+    "greedy_pips": {
+      "future_placements": 336,
+      "future_placements_exact": 102,
+      "next_placements": 84,
+      "next_placements_exact": 42,
+      "own_return_placements": 48,
+      "own_return_placements_exact": 12
+    },
+    "pinned_neural": {
+      "future_placements": 336,
+      "future_placements_exact": 142,
+      "next_placements": 84,
+      "next_placements_exact": 52,
+      "own_return_placements": 48,
+      "own_return_placements_exact": 19
+    }
+  },
+  "rules": "corrected_game, 16 setup actions per board, mixed opponents, focal seat rotating. Forecast on every menu; policy changes for focal only.",
+  "seeds": [
+    740395121,
+    740395122,
+    740395123,
+    740395124,
+    740395125,
+    740395126,
+    740395127,
+    740395128,
+    740395129,
+    740395130,
+    740395131,
+    740395132
+  ]
+}

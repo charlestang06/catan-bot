@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen3: matched win-rate test in the strong field",
+  "boards": [
+    1670314246,
+    1923631276,
+    1637492002,
+    1582419929,
+    1497178382
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "table": "v10-table",
+    "frontier": "v10-frontier",
+    "adaptive": "v10-adaptive-market",
+    "table-adaptive": "v10-table-adaptive",
+    "table-frontier-army": "v10-table-frontier-army",
+    "combined": "v10-table-frontier-army-adaptive"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}
