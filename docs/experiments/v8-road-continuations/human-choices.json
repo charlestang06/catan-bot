@@ -1,0 +1,2407 @@
+{
+  "selection_sha256": "4acd9aa493543f641cc3a14284f76b047d9bd7abc6357939916a97dc10bacf3d",
+  "counts": {
+    "purchase/all": {
+      "decisions": 11,
+      "single_action_labels": 10,
+      "games": 8,
+      "exact_matches": {
+        "stock": 4,
+        "purchases": 4
+      },
+      "deviations_from_stock": {
+        "purchases": 0
+      }
+    },
+    "purchase/development": {
+      "decisions": 6,
+      "single_action_labels": 5,
+      "games": 5,
+      "exact_matches": {
+        "stock": 4,
+        "purchases": 4
+      },
+      "deviations_from_stock": {
+        "purchases": 0
+      }
+    },
+    "purchase/holdout": {
+      "decisions": 5,
+      "single_action_labels": 5,
+      "games": 3,
+      "exact_matches": {
+        "stock": 0,
+        "purchases": 0
+      },
+      "deviations_from_stock": {
+        "purchases": 0
+      }
+    },
+    "award/all": {
+      "decisions": 15,
+      "single_action_labels": 15,
+      "games": 9,
+      "exact_matches": {
+        "stock": 1,
+        "award": 1,
+        "ledger": 1
+      },
+      "deviations_from_stock": {
+        "award": 0,
+        "ledger": 0
+      }
+    },
+    "award/development": {
+      "decisions": 2,
+      "single_action_labels": 2,
+      "games": 2,
+      "exact_matches": {
+        "stock": 0,
+        "award": 0,
+        "ledger": 0
+      },
+      "deviations_from_stock": {
+        "award": 0,
+        "ledger": 0
+      }
+    },
+    "award/holdout": {
+      "decisions": 13,
+      "single_action_labels": 13,
+      "games": 7,
+      "exact_matches": {
+        "stock": 1,
+        "award": 1,
+        "ledger": 1
+      },
+      "deviations_from_stock": {
+        "award": 0,
+        "ledger": 0
+      }
+    }
+  },
+  "decisions": [
+    {
+      "group": "purchase",
+      "split": "development",
+      "game": "s2-league5-game1",
+      "turn": 59,
+      "version": 219,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 60
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "exact_road_then_site"
+    },
+    {
+      "group": "award",
+      "split": "development",
+      "game": "s2-league5-game2",
+      "turn": 21,
+      "version": 65,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 31
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 1,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_ROAD",
+          "target": 1,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_ROAD",
+          "target": 1,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "purchase",
+      "split": "development",
+      "game": "s2-league5-game2",
+      "turn": 56,
+      "version": 218,
+      "strict": false,
+      "human": null,
+      "human_action_kind": "COMPOUND_MARITIME_TRADE",
+      "actions": {
+        "stock": {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "city"
+    },
+    {
+      "group": "purchase",
+      "split": "development",
+      "game": "s2-league5-game3",
+      "turn": 51,
+      "version": 173,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_CITY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 24
+      },
+      "human_action_kind": "BUILD_CITY",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_CITY",
+          "target": 24,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUILD_CITY",
+          "target": 24,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "city"
+    },
+    {
+      "group": "purchase",
+      "split": "development",
+      "game": "s2-league5-game4",
+      "turn": 73,
+      "version": 291,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_CITY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 37
+      },
+      "human_action_kind": "BUILD_CITY",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_CITY",
+          "target": 37,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUILD_CITY",
+          "target": 37,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "city"
+    },
+    {
+      "group": "purchase",
+      "split": "development",
+      "game": "s2-league5-game5",
+      "turn": 37,
+      "version": 134,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_CITY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 9
+      },
+      "human_action_kind": "BUILD_CITY",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_CITY",
+          "target": 9,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUILD_CITY",
+          "target": 9,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "city"
+    },
+    {
+      "group": "award",
+      "split": "development",
+      "game": "s2-league5-game5",
+      "turn": 62,
+      "version": 239,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 44
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 43,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_ROAD",
+          "target": 43,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_ROAD",
+          "target": 43,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "purchase",
+      "split": "development",
+      "game": "s2-league5-game5",
+      "turn": 72,
+      "version": 277,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_CITY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 3
+      },
+      "human_action_kind": "BUILD_CITY",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_CITY",
+          "target": 3,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUILD_CITY",
+          "target": 3,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "city"
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s1-league2-game2",
+      "turn": 28,
+      "version": 89,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 67
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 51,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 51,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 51,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s1-league2-game2",
+      "turn": 34,
+      "version": 117,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 45
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "purchase",
+      "split": "holdout",
+      "game": "s1-league2-game2",
+      "turn": 43,
+      "version": 151,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "kind": "MARITIME_TRADE",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "human_action_kind": "MARITIME_TRADE",
+      "actions": {
+        "stock": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "city"
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s1-league2-game2",
+      "turn": 45,
+      "version": 162,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 54
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 46,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_ROAD",
+          "target": 46,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_ROAD",
+          "target": 46,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s1-league2-game2",
+      "turn": 50,
+      "version": 180,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 37
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "BRICK",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "BRICK",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "BRICK",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "purchase",
+      "split": "holdout",
+      "game": "s1-league3-game3",
+      "turn": 58,
+      "version": 192,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 49
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_CITY",
+          "target": 2,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUILD_CITY",
+          "target": 2,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "city"
+    },
+    {
+      "group": "purchase",
+      "split": "holdout",
+      "game": "s1-league3-game3",
+      "turn": 73,
+      "version": 255,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 20
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "neither"
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s1-league3-game3",
+      "turn": 89,
+      "version": 324,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 6
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 16,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_ROAD",
+          "target": 16,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_ROAD",
+          "target": 16,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-league1-game1",
+      "turn": 40,
+      "version": 123,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 63
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "WHEAT",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "purchase",
+      "split": "holdout",
+      "game": "s2-league1-game1",
+      "turn": 67,
+      "version": 221,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_SETTLEMENT",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 23
+      },
+      "human_action_kind": "BUILD_SETTLEMENT",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 8,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "BUILD_ROAD",
+          "target": 8,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "other_settlement"
+    },
+    {
+      "group": "purchase",
+      "split": "holdout",
+      "game": "s2-league1-game1",
+      "turn": 71,
+      "version": 239,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 4
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "purchases": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      },
+      "observed_purchase": "neither"
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-league1-game1",
+      "turn": 71,
+      "version": 242,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 10
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 0,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 0,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_SETTLEMENT",
+          "target": 0,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-league3-game1",
+      "turn": 41,
+      "version": 133,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 44
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-league3-game5",
+      "turn": 35,
+      "version": 126,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 48
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "BRICK",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "BRICK",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "PLAY_MONOPOLY",
+          "target": null,
+          "resource": "BRICK",
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-league3-game5",
+      "turn": 41,
+      "version": 152,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 58
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 58,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_ROAD",
+          "target": 58,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_ROAD",
+          "target": 58,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-leagueM-game2",
+      "turn": 73,
+      "version": 253,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 36
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 23,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_ROAD",
+          "target": 23,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_ROAD",
+          "target": 23,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-leagueM-game3",
+      "turn": 24,
+      "version": 76,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 62
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUILD_ROAD",
+          "target": 58,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUILD_ROAD",
+          "target": 58,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUILD_ROAD",
+          "target": 58,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    },
+    {
+      "group": "award",
+      "split": "holdout",
+      "game": "s2-leagueM-game3",
+      "turn": 66,
+      "version": 234,
+      "strict": false,
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 9
+      },
+      "human_action_kind": "BUILD_ROAD",
+      "actions": {
+        "stock": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "award": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        "ledger": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      }
+    }
+  ]
+}

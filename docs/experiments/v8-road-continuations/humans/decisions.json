@@ -1,0 +1,5640 @@
+{
+  "development": {
+    "source_sha256": {
+      "decisions.jsonl.gz": "25861e569fd81581e654dd4430996ee4a0419c2fc2363bd9c7febee320ba68f1",
+      "labels.jsonl.gz": "748632204aa49a5655e422a4f514a388ba65bf6f34ae93581733fac6ec55968d"
+    },
+    "counts": {
+      "observed_rolled_menus": 697,
+      "observed_paid_roads": 89,
+      "menus_with_both_purchases": 6,
+      "turns_with_both_purchases": 6,
+      "turn_choice_exact_road_then_site": 1,
+      "strict_turns_with_both_purchases": 0,
+      "roads_claiming_award": 5,
+      "roads_as_holder": 9,
+      "turn_choice_city": 5,
+      "claim_multiple_equal_edges": 2,
+      "claim_unequal_next_extensions": 2,
+      "claim_human_maximized_extensions": 2,
+      "holder_multiple_equal_edges": 7,
+      "holder_unequal_next_extensions": 6,
+      "holder_human_maximized_extensions": 4,
+      "games_with_both_purchases": 5,
+      "games": 5
+    },
+    "purchases": [
+      {
+        "game": "s2-league5-game1",
+        "turn": 59,
+        "seat": 1,
+        "index": 204,
+        "version": 219,
+        "strict": false,
+        "hand": [
+          4,
+          2,
+          4,
+          2,
+          1
+        ],
+        "own_points": 4,
+        "cities": [
+          24,
+          37,
+          44,
+          51
+        ],
+        "road_sites_and_gain": [
+          [
+            60,
+            46,
+            1
+          ],
+          [
+            71,
+            53,
+            1
+          ]
+        ],
+        "city_exchanges": 2,
+        "site_exchanges": 0,
+        "port_rates": [
+          2,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bank_lower": [
+          1,
+          3,
+          1,
+          3,
+          4
+        ],
+        "marginal_production_pips": [
+          [
+            24,
+            11
+          ],
+          [
+            37,
+            7
+          ],
+          [
+            44,
+            10
+          ],
+          [
+            46,
+            7
+          ],
+          [
+            51,
+            1
+          ],
+          [
+            53,
+            5
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "exact_road_then_site",
+        "observed_actions": [
+          {
+            "index": 204,
+            "kind": "BUILD_ROAD",
+            "target": 60,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 3,
+            "road_holder_before": 3
+          },
+          {
+            "index": 205,
+            "kind": "BUILD_SETTLEMENT",
+            "target": 46,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 4,
+            "road_holder_before": 3
+          },
+          {
+            "index": 206,
+            "kind": "BUY_DEVELOPMENT_CARD",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 5,
+            "trail_before": 4,
+            "road_holder_before": 3
+          },
+          {
+            "index": 207,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 5,
+            "trail_before": 4,
+            "road_holder_before": 3
+          }
+        ]
+      },
+      {
+        "game": "s2-league5-game2",
+        "turn": 56,
+        "seat": 2,
+        "index": 210,
+        "version": 218,
+        "strict": false,
+        "hand": [
+          0,
+          6,
+          3,
+          6,
+          0
+        ],
+        "own_points": 6,
+        "cities": [
+          44,
+          46
+        ],
+        "road_sites_and_gain": [
+          [
+            67,
+            51,
+            1
+          ],
+          [
+            71,
+            53,
+            1
+          ]
+        ],
+        "city_exchanges": 3,
+        "site_exchanges": 2,
+        "port_rates": [
+          4,
+          2,
+          4,
+          4,
+          4
+        ],
+        "bank_lower": [
+          6,
+          1,
+          3,
+          1,
+          6
+        ],
+        "marginal_production_pips": [
+          [
+            44,
+            5
+          ],
+          [
+            46,
+            5
+          ],
+          [
+            51,
+            1
+          ],
+          [
+            53,
+            0
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "MARITIME_TRADE",
+          "target": null,
+          "give": [
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "city",
+        "observed_actions": [
+          {
+            "index": 210,
+            "kind": "COMPOUND_MARITIME_TRADE",
+            "target": null,
+            "verified_native_action": false,
+            "free_roads_before": 0,
+            "public_points_before": 6,
+            "trail_before": 4,
+            "road_holder_before": 3
+          },
+          {
+            "index": 211,
+            "kind": "BUILD_CITY",
+            "target": 46,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 6,
+            "trail_before": 4,
+            "road_holder_before": 3
+          },
+          {
+            "index": 212,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 7,
+            "trail_before": 4,
+            "road_holder_before": 3
+          }
+        ]
+      },
+      {
+        "game": "s2-league5-game3",
+        "turn": 51,
+        "seat": 1,
+        "index": 178,
+        "version": 173,
+        "strict": false,
+        "hand": [
+          1,
+          3,
+          0,
+          4,
+          3
+        ],
+        "own_points": 3,
+        "cities": [
+          18,
+          24,
+          35
+        ],
+        "road_sites_and_gain": [
+          [
+            28,
+            22,
+            1
+          ],
+          [
+            59,
+            45,
+            1
+          ]
+        ],
+        "city_exchanges": 0,
+        "site_exchanges": 2,
+        "port_rates": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "bank_lower": [
+          5,
+          3,
+          6,
+          2,
+          3
+        ],
+        "marginal_production_pips": [
+          [
+            18,
+            11
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            24,
+            11
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            45,
+            2
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUILD_CITY",
+          "target": 24,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "city",
+        "observed_actions": [
+          {
+            "index": 178,
+            "kind": "BUILD_CITY",
+            "target": 24,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 3,
+            "trail_before": 4,
+            "road_holder_before": 3
+          },
+          {
+            "index": 179,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 4,
+            "road_holder_before": 3
+          }
+        ]
+      },
+      {
+        "game": "s2-league5-game4",
+        "turn": 73,
+        "seat": 3,
+        "index": 273,
+        "version": 291,
+        "strict": false,
+        "hand": [
+          4,
+          2,
+          0,
+          2,
+          4
+        ],
+        "own_points": 7,
+        "cities": [
+          37
+        ],
+        "road_sites_and_gain": [
+          [
+            33,
+            27,
+            1
+          ],
+          [
+            69,
+            52,
+            1
+          ]
+        ],
+        "city_exchanges": 0,
+        "site_exchanges": 1,
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bank_lower": [
+          1,
+          3,
+          5,
+          3,
+          1
+        ],
+        "marginal_production_pips": [
+          [
+            27,
+            5
+          ],
+          [
+            37,
+            7
+          ],
+          [
+            52,
+            5
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUILD_CITY",
+          "target": 37,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "city",
+        "observed_actions": [
+          {
+            "index": 273,
+            "kind": "BUILD_CITY",
+            "target": 37,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 7,
+            "trail_before": 3,
+            "road_holder_before": 0
+          },
+          {
+            "index": 274,
+            "kind": "BUILD_ROAD",
+            "target": 33,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 8,
+            "trail_before": 3,
+            "road_holder_before": 0
+          },
+          {
+            "index": 275,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 8,
+            "trail_before": 3,
+            "road_holder_before": 0
+          }
+        ]
+      },
+      {
+        "game": "s2-league5-game5",
+        "turn": 37,
+        "seat": 3,
+        "index": 138,
+        "version": 134,
+        "strict": false,
+        "hand": [
+          1,
+          0,
+          1,
+          2,
+          6
+        ],
+        "own_points": 3,
+        "cities": [
+          9,
+          16,
+          25
+        ],
+        "road_sites_and_gain": [
+          [
+            7,
+            7,
+            1
+          ]
+        ],
+        "city_exchanges": 0,
+        "site_exchanges": 3,
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          2
+        ],
+        "bank_lower": [
+          8,
+          9,
+          8,
+          7,
+          3
+        ],
+        "marginal_production_pips": [
+          [
+            7,
+            7
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            25,
+            10
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUILD_CITY",
+          "target": 9,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "city",
+        "observed_actions": [
+          {
+            "index": 138,
+            "kind": "BUILD_CITY",
+            "target": 9,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 3,
+            "trail_before": 2,
+            "road_holder_before": null
+          },
+          {
+            "index": 139,
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 2,
+            "road_holder_before": null
+          },
+          {
+            "index": 140,
+            "kind": "BUILD_ROAD",
+            "target": 7,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 2,
+            "road_holder_before": null
+          },
+          {
+            "index": 141,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 2,
+            "road_holder_before": null
+          }
+        ]
+      },
+      {
+        "game": "s2-league5-game5",
+        "turn": 72,
+        "seat": 2,
+        "index": 273,
+        "version": 277,
+        "strict": false,
+        "hand": [
+          2,
+          0,
+          0,
+          2,
+          9
+        ],
+        "own_points": 5,
+        "cities": [
+          3,
+          40,
+          47
+        ],
+        "road_sites_and_gain": [
+          [
+            4,
+            5,
+            1
+          ],
+          [
+            65,
+            49,
+            1
+          ]
+        ],
+        "city_exchanges": 0,
+        "site_exchanges": 3,
+        "port_rates": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "bank_lower": [
+          1,
+          2,
+          2,
+          1,
+          0
+        ],
+        "marginal_production_pips": [
+          [
+            3,
+            8
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            40,
+            5
+          ],
+          [
+            47,
+            4
+          ],
+          [
+            49,
+            4
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUILD_CITY",
+          "target": 3,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "city",
+        "observed_actions": [
+          {
+            "index": 273,
+            "kind": "BUILD_CITY",
+            "target": 3,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 5,
+            "trail_before": 4,
+            "road_holder_before": 0
+          },
+          {
+            "index": 274,
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 6,
+            "trail_before": 4,
+            "road_holder_before": 0
+          },
+          {
+            "index": 275,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 6,
+            "trail_before": 4,
+            "road_holder_before": 0
+          }
+        ]
+      }
+    ],
+    "roads": [
+      {
+        "game": "s2-league5-game2",
+        "turn": 21,
+        "seat": 3,
+        "index": 71,
+        "version": 65,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 9,
+        "old_length": 4,
+        "new_length": 5,
+        "best_current_length": 6,
+        "human_edge": 31,
+        "next_extensions": [
+          [
+            21,
+            3
+          ],
+          [
+            26,
+            3
+          ],
+          [
+            31,
+            5
+          ],
+          [
+            32,
+            5
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game2",
+        "turn": 25,
+        "seat": 3,
+        "index": 84,
+        "version": 76,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 8,
+        "old_length": 5,
+        "new_length": 8,
+        "best_current_length": 8,
+        "human_edge": 17,
+        "next_extensions": [
+          [
+            17,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game2",
+        "turn": 45,
+        "seat": 3,
+        "index": 163,
+        "version": 162,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 7,
+        "old_length": 8,
+        "new_length": 9,
+        "best_current_length": 9,
+        "human_edge": 1,
+        "next_extensions": [
+          [
+            1,
+            4
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            26,
+            2
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game2",
+        "turn": 45,
+        "seat": 3,
+        "index": 164,
+        "version": 163,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 6,
+        "old_length": 9,
+        "new_length": 10,
+        "best_current_length": 10,
+        "human_edge": 0,
+        "next_extensions": [
+          [
+            0,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            21,
+            2
+          ],
+          [
+            26,
+            2
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game2",
+        "turn": 65,
+        "seat": 3,
+        "index": 250,
+        "version": 266,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 5,
+        "old_length": 10,
+        "new_length": 11,
+        "best_current_length": 11,
+        "human_edge": 5,
+        "next_extensions": [
+          [
+            5,
+            3
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            26,
+            1
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game3",
+        "turn": 37,
+        "seat": 3,
+        "index": 131,
+        "version": 125,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 11,
+        "old_length": 2,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 36,
+        "next_extensions": [
+          [
+            36,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game3",
+        "turn": 49,
+        "seat": 3,
+        "index": 173,
+        "version": 168,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 10,
+        "old_length": 5,
+        "new_length": 6,
+        "best_current_length": 6,
+        "human_edge": 18,
+        "next_extensions": [
+          [
+            18,
+            4
+          ],
+          [
+            31,
+            4
+          ],
+          [
+            39,
+            4
+          ],
+          [
+            44,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game3",
+        "turn": 53,
+        "seat": 3,
+        "index": 189,
+        "version": 189,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 9,
+        "old_length": 6,
+        "new_length": 7,
+        "best_current_length": 7,
+        "human_edge": 35,
+        "next_extensions": [
+          [
+            19,
+            2
+          ],
+          [
+            35,
+            3
+          ],
+          [
+            39,
+            4
+          ],
+          [
+            44,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game4",
+        "turn": 55,
+        "seat": 1,
+        "index": 200,
+        "version": 219,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 10,
+        "old_length": 3,
+        "new_length": 6,
+        "best_current_length": 6,
+        "human_edge": 36,
+        "next_extensions": [
+          [
+            36,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 70,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game4",
+        "turn": 70,
+        "seat": 0,
+        "index": 259,
+        "version": 277,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 7,
+        "old_length": 6,
+        "new_length": 9,
+        "best_current_length": 9,
+        "human_edge": 6,
+        "next_extensions": [
+          [
+            6,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game4",
+        "turn": 78,
+        "seat": 0,
+        "index": 296,
+        "version": 312,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 6,
+        "old_length": 9,
+        "new_length": 10,
+        "best_current_length": 10,
+        "human_edge": 13,
+        "next_extensions": [
+          [
+            13,
+            4
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            24,
+            4
+          ],
+          [
+            35,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game4",
+        "turn": 78,
+        "seat": 0,
+        "index": 298,
+        "version": 314,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 5,
+        "old_length": 10,
+        "new_length": 11,
+        "best_current_length": 11,
+        "human_edge": 12,
+        "next_extensions": [
+          [
+            12,
+            3
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            35,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game5",
+        "turn": 62,
+        "seat": 0,
+        "index": 235,
+        "version": 239,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 10,
+        "old_length": 4,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 44,
+        "next_extensions": [
+          [
+            43,
+            3
+          ],
+          [
+            44,
+            4
+          ],
+          [
+            47,
+            3
+          ],
+          [
+            48,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league5-game5",
+        "turn": 66,
+        "seat": 0,
+        "index": 250,
+        "version": 254,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 9,
+        "old_length": 5,
+        "new_length": 7,
+        "best_current_length": 7,
+        "human_edge": 40,
+        "next_extensions": [
+          [
+            40,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      }
+    ]
+  },
+  "holdout": {
+    "source_sha256": {
+      "decisions.jsonl.gz": "3c1812d71cd5547c6d830ebc70d35e5a43892d3cdf05482dc629a7162e217c2b",
+      "labels.jsonl.gz": "14bb91343363997de9040a6ff40cdfddef3d298a0a40f4ddc77da2bfd44f4df8"
+    },
+    "counts": {
+      "observed_rolled_menus": 900,
+      "observed_paid_roads": 150,
+      "roads_claiming_award": 16,
+      "roads_as_holder": 11,
+      "menus_with_both_purchases": 7,
+      "turns_with_both_purchases": 5,
+      "turn_choice_city": 2,
+      "strict_turns_with_both_purchases": 0,
+      "turn_choice_neither": 2,
+      "turn_choice_other_settlement": 1,
+      "claim_multiple_equal_edges": 13,
+      "claim_unequal_next_extensions": 10,
+      "claim_human_maximized_extensions": 4,
+      "holder_multiple_equal_edges": 8,
+      "holder_unequal_next_extensions": 6,
+      "holder_human_maximized_extensions": 4,
+      "games_with_both_purchases": 3,
+      "games": 7
+    },
+    "purchases": [
+      {
+        "game": "s1-league2-game2",
+        "turn": 43,
+        "seat": 1,
+        "index": 150,
+        "version": 151,
+        "strict": false,
+        "hand": [
+          2,
+          0,
+          7,
+          2,
+          2
+        ],
+        "own_points": 4,
+        "cities": [
+          9,
+          16
+        ],
+        "road_sites_and_gain": [
+          [
+            7,
+            7,
+            1
+          ]
+        ],
+        "city_exchanges": 1,
+        "site_exchanges": 2,
+        "port_rates": [
+          4,
+          4,
+          2,
+          4,
+          4
+        ],
+        "bank_lower": [
+          6,
+          8,
+          1,
+          6,
+          6
+        ],
+        "marginal_production_pips": [
+          [
+            7,
+            4
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            16,
+            5
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "city",
+        "observed_actions": [
+          {
+            "index": 150,
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 2,
+            "road_holder_before": 0
+          },
+          {
+            "index": 151,
+            "kind": "BUILD_CITY",
+            "target": 9,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 2,
+            "road_holder_before": 0
+          },
+          {
+            "index": 152,
+            "kind": "COMPOUND_MARITIME_TRADE",
+            "target": null,
+            "verified_native_action": false,
+            "free_roads_before": 0,
+            "public_points_before": 5,
+            "trail_before": 2,
+            "road_holder_before": 0
+          },
+          {
+            "index": 153,
+            "kind": "BUILD_SETTLEMENT",
+            "target": 13,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 5,
+            "trail_before": 2,
+            "road_holder_before": 0
+          },
+          {
+            "index": 154,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 6,
+            "trail_before": 2,
+            "road_holder_before": 0
+          }
+        ]
+      },
+      {
+        "game": "s1-league3-game3",
+        "turn": 58,
+        "seat": 0,
+        "index": 193,
+        "version": 192,
+        "strict": false,
+        "hand": [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        "own_points": 2,
+        "cities": [
+          2,
+          39
+        ],
+        "road_sites_and_gain": [
+          [
+            8,
+            8,
+            1
+          ]
+        ],
+        "city_exchanges": 0,
+        "site_exchanges": 0,
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bank_lower": [
+          1,
+          2,
+          3,
+          0,
+          1
+        ],
+        "marginal_production_pips": [
+          [
+            2,
+            10
+          ],
+          [
+            8,
+            11
+          ],
+          [
+            39,
+            9
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUILD_CITY",
+          "target": 2,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "city",
+        "observed_actions": [
+          {
+            "index": 193,
+            "kind": "BUILD_ROAD",
+            "target": 49,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 2,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 194,
+            "kind": "BUILD_ROAD",
+            "target": 51,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 2,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 195,
+            "kind": "BUILD_CITY",
+            "target": 2,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 2,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 196,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 3,
+            "trail_before": 3,
+            "road_holder_before": 2
+          }
+        ]
+      },
+      {
+        "game": "s1-league3-game3",
+        "turn": 73,
+        "seat": 3,
+        "index": 250,
+        "version": 255,
+        "strict": false,
+        "hand": [
+          3,
+          4,
+          1,
+          2,
+          2
+        ],
+        "own_points": 5,
+        "cities": [
+          16,
+          42
+        ],
+        "road_sites_and_gain": [
+          [
+            20,
+            4,
+            1
+          ],
+          [
+            31,
+            25,
+            1
+          ],
+          [
+            63,
+            48,
+            1
+          ],
+          [
+            68,
+            51,
+            1
+          ]
+        ],
+        "city_exchanges": 1,
+        "site_exchanges": 0,
+        "port_rates": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "bank_lower": [
+          4,
+          3,
+          6,
+          5,
+          5
+        ],
+        "marginal_production_pips": [
+          [
+            4,
+            3
+          ],
+          [
+            16,
+            5
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            42,
+            8
+          ],
+          [
+            48,
+            4
+          ],
+          [
+            51,
+            1
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "neither",
+        "observed_actions": [
+          {
+            "index": 250,
+            "kind": "BUILD_ROAD",
+            "target": 20,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 251,
+            "kind": "BUILD_ROAD",
+            "target": 4,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 4,
+            "road_holder_before": 2
+          },
+          {
+            "index": 252,
+            "kind": "BUILD_ROAD",
+            "target": 5,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 5,
+            "road_holder_before": 2
+          },
+          {
+            "index": 253,
+            "kind": "BUY_DEVELOPMENT_CARD",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 6,
+            "road_holder_before": 2
+          },
+          {
+            "index": 254,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 4,
+            "trail_before": 6,
+            "road_holder_before": 2
+          }
+        ]
+      },
+      {
+        "game": "s2-league1-game1",
+        "turn": 67,
+        "seat": 1,
+        "index": 233,
+        "version": 221,
+        "strict": false,
+        "hand": [
+          4,
+          2,
+          3,
+          3,
+          2
+        ],
+        "own_points": 5,
+        "cities": [
+          4
+        ],
+        "road_sites_and_gain": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            28,
+            22,
+            1
+          ],
+          [
+            45,
+            35,
+            1
+          ]
+        ],
+        "city_exchanges": 1,
+        "site_exchanges": 0,
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bank_lower": [
+          1,
+          3,
+          2,
+          2,
+          3
+        ],
+        "marginal_production_pips": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            22,
+            3
+          ],
+          [
+            35,
+            5
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "BUILD_ROAD",
+          "target": 8,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "other_settlement",
+        "observed_actions": [
+          {
+            "index": 233,
+            "kind": "BUILD_SETTLEMENT",
+            "target": 23,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 5,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 234,
+            "kind": "DOMESTIC_TRADE",
+            "target": null,
+            "verified_native_action": false,
+            "free_roads_before": 0,
+            "public_points_before": 6,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 235,
+            "kind": "BUILD_CITY",
+            "target": 23,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 6,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 236,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 7,
+            "trail_before": 3,
+            "road_holder_before": 2
+          }
+        ]
+      },
+      {
+        "game": "s2-league1-game1",
+        "turn": 71,
+        "seat": 1,
+        "index": 249,
+        "version": 239,
+        "strict": false,
+        "hand": [
+          4,
+          5,
+          4,
+          2,
+          0
+        ],
+        "own_points": 7,
+        "cities": [
+          4
+        ],
+        "road_sites_and_gain": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "city_exchanges": 3,
+        "site_exchanges": 0,
+        "port_rates": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "bank_lower": [
+          5,
+          4,
+          5,
+          7,
+          9
+        ],
+        "marginal_production_pips": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "stock_snapshot": {
+          "kind": "PLAY_KNIGHT_CARD",
+          "target": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "choice": "neither",
+        "observed_actions": [
+          {
+            "index": 249,
+            "kind": "BUILD_ROAD",
+            "target": 4,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 7,
+            "trail_before": 3,
+            "road_holder_before": 2
+          },
+          {
+            "index": 250,
+            "kind": "BUILD_ROAD",
+            "target": 5,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 7,
+            "trail_before": 4,
+            "road_holder_before": 2
+          },
+          {
+            "index": 251,
+            "kind": "BUILD_ROAD",
+            "target": 0,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 7,
+            "trail_before": 5,
+            "road_holder_before": 2
+          },
+          {
+            "index": 252,
+            "kind": "BUILD_ROAD",
+            "target": 10,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 7,
+            "trail_before": 6,
+            "road_holder_before": 2
+          },
+          {
+            "index": 253,
+            "kind": "MARITIME_TRADE",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 9,
+            "trail_before": 7,
+            "road_holder_before": 1
+          },
+          {
+            "index": 254,
+            "kind": "BUILD_ROAD",
+            "target": 6,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 9,
+            "trail_before": 7,
+            "road_holder_before": 1
+          },
+          {
+            "index": 255,
+            "kind": "END_TURN",
+            "target": null,
+            "verified_native_action": true,
+            "free_roads_before": 0,
+            "public_points_before": 9,
+            "trail_before": 8,
+            "road_holder_before": 1
+          }
+        ]
+      }
+    ],
+    "roads": [
+      {
+        "game": "s1-league2-game2",
+        "turn": 28,
+        "seat": 2,
+        "index": 94,
+        "version": 89,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 9,
+        "old_length": 4,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 67,
+        "next_extensions": [
+          [
+            37,
+            3
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            67,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 34,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s1-league2-game2",
+        "turn": 34,
+        "seat": 0,
+        "index": 117,
+        "version": 117,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 10,
+        "old_length": 5,
+        "new_length": 6,
+        "best_current_length": 6,
+        "human_edge": 45,
+        "next_extensions": [
+          [
+            28,
+            3
+          ],
+          [
+            41,
+            4
+          ],
+          [
+            45,
+            3
+          ],
+          [
+            53,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 45,
+        "first_observed_recovery_turn": 50
+      },
+      {
+        "game": "s1-league2-game2",
+        "turn": 42,
+        "seat": 0,
+        "index": 145,
+        "version": 146,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 9,
+        "old_length": 6,
+        "new_length": 6,
+        "best_current_length": 7,
+        "human_edge": 28,
+        "next_extensions": [
+          [
+            24,
+            3
+          ],
+          [
+            28,
+            4
+          ],
+          [
+            42,
+            3
+          ],
+          [
+            44,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 45,
+        "first_observed_recovery_turn": 50
+      },
+      {
+        "game": "s1-league2-game2",
+        "turn": 45,
+        "seat": 3,
+        "index": 160,
+        "version": 162,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 7,
+        "old_length": 6,
+        "new_length": 7,
+        "best_current_length": 7,
+        "human_edge": 54,
+        "next_extensions": [
+          [
+            46,
+            2
+          ],
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            1
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 50,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s1-league2-game2",
+        "turn": 50,
+        "seat": 0,
+        "index": 178,
+        "version": 180,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 7,
+        "old_length": 7,
+        "new_length": 8,
+        "best_current_length": 8,
+        "human_edge": 37,
+        "next_extensions": [
+          [
+            27,
+            3
+          ],
+          [
+            37,
+            3
+          ],
+          [
+            46,
+            1
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s1-league3-game3",
+        "turn": 60,
+        "seat": 2,
+        "index": 201,
+        "version": 200,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 9,
+        "old_length": 5,
+        "new_length": 5,
+        "best_current_length": 7,
+        "human_edge": 38,
+        "next_extensions": [
+          [
+            36,
+            4
+          ],
+          [
+            38,
+            4
+          ],
+          [
+            54,
+            4
+          ],
+          [
+            66,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s1-league3-game3",
+        "turn": 72,
+        "seat": 2,
+        "index": 247,
+        "version": 252,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 8,
+        "old_length": 5,
+        "new_length": 8,
+        "best_current_length": 8,
+        "human_edge": 41,
+        "next_extensions": [
+          [
+            41,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s1-league3-game3",
+        "turn": 89,
+        "seat": 3,
+        "index": 315,
+        "version": 324,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 6,
+        "old_length": 8,
+        "new_length": 9,
+        "best_current_length": 9,
+        "human_edge": 6,
+        "next_extensions": [
+          [
+            6,
+            3
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            23,
+            2
+          ]
+        ],
+        "verified_next_snapshot": false,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league1-game1",
+        "turn": 40,
+        "seat": 2,
+        "index": 134,
+        "version": 123,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 10,
+        "old_length": 4,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 63,
+        "next_extensions": [
+          [
+            53,
+            4
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            62,
+            3
+          ],
+          [
+            63,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 71,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league1-game1",
+        "turn": 68,
+        "seat": 2,
+        "index": 238,
+        "version": 227,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 9,
+        "old_length": 5,
+        "new_length": 6,
+        "best_current_length": 6,
+        "human_edge": 64,
+        "next_extensions": [
+          [
+            53,
+            1
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            64,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 71,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league1-game1",
+        "turn": 71,
+        "seat": 1,
+        "index": 252,
+        "version": 242,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 7,
+        "old_length": 6,
+        "new_length": 7,
+        "best_current_length": 7,
+        "human_edge": 10,
+        "next_extensions": [
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            21,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league1-game1",
+        "turn": 71,
+        "seat": 1,
+        "index": 254,
+        "version": 244,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 6,
+        "old_length": 7,
+        "new_length": 8,
+        "best_current_length": 8,
+        "human_edge": 6,
+        "next_extensions": [
+          [
+            6,
+            4
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            21,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league3-game1",
+        "turn": 41,
+        "seat": 3,
+        "index": 146,
+        "version": 133,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 8,
+        "old_length": 4,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 44,
+        "next_extensions": [
+          [
+            36,
+            2
+          ],
+          [
+            37,
+            2
+          ],
+          [
+            39,
+            2
+          ],
+          [
+            44,
+            3
+          ],
+          [
+            67,
+            5
+          ],
+          [
+            71,
+            5
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 46,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league3-game1",
+        "turn": 41,
+        "seat": 3,
+        "index": 147,
+        "version": 134,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 7,
+        "old_length": 5,
+        "new_length": 6,
+        "best_current_length": 6,
+        "human_edge": 43,
+        "next_extensions": [
+          [
+            43,
+            4
+          ],
+          [
+            67,
+            2
+          ],
+          [
+            71,
+            2
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 46,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league3-game1",
+        "turn": 45,
+        "seat": 3,
+        "index": 165,
+        "version": 150,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 6,
+        "old_length": 6,
+        "new_length": 6,
+        "best_current_length": 8,
+        "human_edge": 45,
+        "next_extensions": [
+          [
+            28,
+            4
+          ],
+          [
+            30,
+            4
+          ],
+          [
+            36,
+            4
+          ],
+          [
+            37,
+            4
+          ],
+          [
+            39,
+            4
+          ],
+          [
+            45,
+            4
+          ],
+          [
+            57,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 46,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league3-game1",
+        "turn": 46,
+        "seat": 0,
+        "index": 170,
+        "version": 155,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 8,
+        "old_length": 5,
+        "new_length": 8,
+        "best_current_length": 8,
+        "human_edge": 24,
+        "next_extensions": [
+          [
+            24,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league3-game5",
+        "turn": 33,
+        "seat": 3,
+        "index": 122,
+        "version": 118,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 11,
+        "old_length": 3,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 37,
+        "next_extensions": [
+          [
+            37,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 35,
+        "first_observed_recovery_turn": 41
+      },
+      {
+        "game": "s2-league3-game5",
+        "turn": 35,
+        "seat": 1,
+        "index": 130,
+        "version": 126,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 8,
+        "old_length": 5,
+        "new_length": 6,
+        "best_current_length": 6,
+        "human_edge": 48,
+        "next_extensions": [
+          [
+            6,
+            3
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            43,
+            2
+          ],
+          [
+            48,
+            4
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 41,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-league3-game5",
+        "turn": 41,
+        "seat": 3,
+        "index": 156,
+        "version": 152,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 9,
+        "old_length": 6,
+        "new_length": 7,
+        "best_current_length": 7,
+        "human_edge": 58,
+        "next_extensions": [
+          [
+            54,
+            3
+          ],
+          [
+            58,
+            3
+          ],
+          [
+            64,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-leagueM-game2",
+        "turn": 73,
+        "seat": 3,
+        "index": 259,
+        "version": 253,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 8,
+        "old_length": 4,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 36,
+        "next_extensions": [
+          [
+            23,
+            1
+          ],
+          [
+            36,
+            1
+          ]
+        ],
+        "verified_next_snapshot": false,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "turn": 24,
+        "seat": 2,
+        "index": 81,
+        "version": 76,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 10,
+        "old_length": 4,
+        "new_length": 5,
+        "best_current_length": 5,
+        "human_edge": 62,
+        "next_extensions": [
+          [
+            52,
+            4
+          ],
+          [
+            62,
+            3
+          ],
+          [
+            68,
+            2
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 66,
+        "first_observed_recovery_turn": 72
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "turn": 36,
+        "seat": 2,
+        "index": 124,
+        "version": 117,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 9,
+        "old_length": 5,
+        "new_length": 6,
+        "best_current_length": 6,
+        "human_edge": 54,
+        "next_extensions": [
+          [
+            52,
+            4
+          ],
+          [
+            54,
+            3
+          ],
+          [
+            55,
+            1
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 66,
+        "first_observed_recovery_turn": 72
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "turn": 36,
+        "seat": 2,
+        "index": 126,
+        "version": 120,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 8,
+        "old_length": 6,
+        "new_length": 8,
+        "best_current_length": 8,
+        "human_edge": 58,
+        "next_extensions": [
+          [
+            58,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 66,
+        "first_observed_recovery_turn": 72
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "turn": 48,
+        "seat": 2,
+        "index": 163,
+        "version": 157,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 7,
+        "old_length": 8,
+        "new_length": 9,
+        "best_current_length": 9,
+        "human_edge": 61,
+        "next_extensions": [
+          [
+            52,
+            4
+          ],
+          [
+            56,
+            3
+          ],
+          [
+            61,
+            3
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 66,
+        "first_observed_recovery_turn": 72
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "turn": 60,
+        "seat": 2,
+        "index": 212,
+        "version": 209,
+        "strict": false,
+        "already_holder": true,
+        "roads_left_before": 6,
+        "old_length": 6,
+        "new_length": 7,
+        "best_current_length": 7,
+        "human_edge": 52,
+        "next_extensions": [
+          [
+            52,
+            2
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 66,
+        "first_observed_recovery_turn": 72
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "turn": 66,
+        "seat": 0,
+        "index": 234,
+        "version": 234,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 7,
+        "old_length": 7,
+        "new_length": 8,
+        "best_current_length": 8,
+        "human_edge": 9,
+        "next_extensions": [
+          [
+            8,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            50,
+            2
+          ],
+          [
+            55,
+            2
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": 72,
+        "first_observed_recovery_turn": null
+      },
+      {
+        "game": "s2-leagueM-game3",
+        "turn": 72,
+        "seat": 2,
+        "index": 255,
+        "version": 256,
+        "strict": false,
+        "already_holder": false,
+        "roads_left_before": 4,
+        "old_length": 8,
+        "new_length": 9,
+        "best_current_length": 9,
+        "human_edge": 34,
+        "next_extensions": [
+          [
+            34,
+            1
+          ]
+        ],
+        "verified_next_snapshot": true,
+        "first_observed_loss_turn": null,
+        "first_observed_recovery_turn": null
+      }
+    ]
+  },
+  "championship": {
+    "source_sha256": "f4e15611e78000b63bc552d438c9e0c2aa09aff3c77dc6cb942f19863cc36d9d",
+    "counts": {
+      "games": 105,
+      "games_with_announced_claim": 103,
+      "games_with_transfer": 44,
+      "announced_claims": 170,
+      "first_announced_claimant_won": 27,
+      "last_announced_claimant_won": 51,
+      "transfers": 67,
+      "transfers_after_road": 66,
+      "new_claimant_won": 38,
+      "former_claimant_won": 14,
+      "third_seat_won": 15,
+      "eventually_reclaimed": 22,
+      "former_had_another_turn": 47,
+      "former_next_built_road": 23,
+      "former_next_built_city": 5,
+      "former_next_built_settlement": 5,
+      "former_next_reclaimed": 14,
+      "transfers_after_settlement": 1
+    },
+    "boards": [
+      {
+        "game": "-NrqMyIjUkStdkp6r89N",
+        "winner": 3,
+        "turns": 63,
+        "awards": [
+          [
+            58,
+            366,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nrq9cVho-e9C795F0Qz",
+        "winner": 3,
+        "turns": 83,
+        "awards": [
+          [
+            53,
+            338,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nrq5QvInlhKlTi19OhR",
+        "winner": 3,
+        "turns": 59,
+        "awards": [
+          [
+            39,
+            240,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nrpl67ySLUn9s04Dpk0",
+        "winner": 4,
+        "turns": 76,
+        "awards": [
+          [
+            55,
+            336,
+            3,
+            "road"
+          ],
+          [
+            56,
+            347,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 56,
+            "event": 347,
+            "prior_announced": 3,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 59,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrpbeN1yJeK35h4oxez",
+        "winner": 2,
+        "turns": 58,
+        "awards": [
+          [
+            47,
+            301,
+            3,
+            "road"
+          ],
+          [
+            58,
+            391,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 58,
+            "event": 391,
+            "prior_announced": 3,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrpPa-bIkxIsZkWbC3W",
+        "winner": 4,
+        "turns": 60,
+        "awards": [
+          [
+            22,
+            159,
+            2,
+            "road"
+          ],
+          [
+            31,
+            227,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 31,
+            "event": 227,
+            "prior_announced": 2,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 34,
+            "former_next_actions": [
+              [
+                "build",
+                "settlement"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nrm7BoVvcNpjphoWSgU",
+        "winner": 3,
+        "turns": 55,
+        "awards": [],
+        "transfers": []
+      },
+      {
+        "game": "-Nrlhz5E1o82WPQqh7uE",
+        "winner": 4,
+        "turns": 68,
+        "awards": [
+          [
+            54,
+            370,
+            2,
+            "road"
+          ],
+          [
+            55,
+            385,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 55,
+            "event": 385,
+            "prior_announced": 2,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 58,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "knight"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrlQhPEIm4IKuAuxHfj",
+        "winner": 3,
+        "turns": 79,
+        "awards": [
+          [
+            46,
+            261,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nrl9IGm8gdp2fkT0Fbk",
+        "winner": 1,
+        "turns": 73,
+        "awards": [
+          [
+            54,
+            320,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrkyvJCEXgQRVXuH9Bv",
+        "winner": 2,
+        "turns": 54,
+        "awards": [
+          [
+            39,
+            248,
+            3,
+            "road"
+          ],
+          [
+            54,
+            343,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 54,
+            "event": 343,
+            "prior_announced": 3,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrhJjUusyFp2Z04fzwE",
+        "winner": 1,
+        "turns": 57,
+        "awards": [
+          [
+            48,
+            310,
+            4,
+            "road"
+          ],
+          [
+            57,
+            384,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 57,
+            "event": 384,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nrh7A9kxQSt88rq1DCn",
+        "winner": 2,
+        "turns": 66,
+        "awards": [
+          [
+            60,
+            381,
+            4,
+            "road"
+          ],
+          [
+            66,
+            431,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 66,
+            "event": 431,
+            "prior_announced": 4,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrgglH1uzwU8jLewndv",
+        "winner": 4,
+        "turns": 56,
+        "awards": [
+          [
+            56,
+            339,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nrg5w_CLC55Jqn-CeoZ",
+        "winner": 1,
+        "turns": 65,
+        "awards": [
+          [
+            60,
+            357,
+            4,
+            "road"
+          ],
+          [
+            65,
+            399,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 65,
+            "event": 399,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nrfu0PmDTQTzKdwslMS",
+        "winner": 4,
+        "turns": 80,
+        "awards": [
+          [
+            64,
+            373,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrfZV_RjqpO1ShRGx-f",
+        "winner": 3,
+        "turns": 91,
+        "awards": [
+          [
+            42,
+            246,
+            2,
+            "road"
+          ],
+          [
+            55,
+            325,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 55,
+            "event": 325,
+            "prior_announced": 2,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 58,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nrf2_83-XEMO0VnoaMl",
+        "winner": 2,
+        "turns": 58,
+        "awards": [
+          [
+            37,
+            224,
+            1,
+            "road"
+          ],
+          [
+            47,
+            302,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 47,
+            "event": 302,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 49,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "knight"
+              ],
+              [
+                "buy_dev"
+              ],
+              [
+                "build",
+                "city"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nre3M98DGvnNIb6mHhm",
+        "winner": 1,
+        "turns": 61,
+        "awards": [
+          [
+            61,
+            357,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrdvChWHnQMGQ3PFL0S",
+        "winner": 3,
+        "turns": 51,
+        "awards": [
+          [
+            48,
+            302,
+            4,
+            "road"
+          ],
+          [
+            51,
+            324,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 51,
+            "event": 324,
+            "prior_announced": 4,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nrbuf5w6c0bxaxKjd2Z",
+        "winner": 4,
+        "turns": 76,
+        "awards": [
+          [
+            29,
+            192,
+            1,
+            "road"
+          ],
+          [
+            76,
+            536,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 76,
+            "event": 536,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NraBl_WV9O-ReiEsAND",
+        "winner": 4,
+        "turns": 64,
+        "awards": [
+          [
+            48,
+            307,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nr_xmG0RCtHDqNt3jkL",
+        "winner": 2,
+        "turns": 46,
+        "awards": [
+          [
+            44,
+            264,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrWgCX5-EYt67vsGaWr",
+        "winner": 4,
+        "turns": 68,
+        "awards": [
+          [
+            52,
+            319,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrWBy8NldMTJ5a1rgsh",
+        "winner": 3,
+        "turns": 83,
+        "awards": [
+          [
+            40,
+            274,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrWAdjDhpnQuaKqlSts",
+        "winner": 4,
+        "turns": 52,
+        "awards": [
+          [
+            47,
+            291,
+            3,
+            "road"
+          ],
+          [
+            52,
+            331,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 52,
+            "event": 331,
+            "prior_announced": 3,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrVqGMzYPqVBroNGo6H",
+        "winner": 3,
+        "turns": 71,
+        "awards": [
+          [
+            57,
+            384,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrTPeGImfvU0bI-OWkn",
+        "winner": 1,
+        "turns": 73,
+        "awards": [
+          [
+            44,
+            283,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrSbciRkdG7T6YpD87r",
+        "winner": 3,
+        "turns": 67,
+        "awards": [
+          [
+            24,
+            163,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrSQaBFNe86FncOguaT",
+        "winner": 3,
+        "turns": 43,
+        "awards": [
+          [
+            43,
+            315,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrRieP95pQGYOkIcnH8",
+        "winner": 1,
+        "turns": 69,
+        "awards": [
+          [
+            52,
+            332,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrRF8irYaivQS4e7NMD",
+        "winner": 1,
+        "turns": 57,
+        "awards": [
+          [
+            49,
+            346,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrRCF8c_yYZAxkZq3Dj",
+        "winner": 1,
+        "turns": 61,
+        "awards": [
+          [
+            59,
+            372,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrQz-Rr3f4Xpj0DhyEt",
+        "winner": 2,
+        "turns": 78,
+        "awards": [
+          [
+            40,
+            246,
+            4,
+            "road"
+          ],
+          [
+            54,
+            334,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 54,
+            "event": 334,
+            "prior_announced": 4,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": 56,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrQYbGhbFOEhMebKx2k",
+        "winner": 4,
+        "turns": 80,
+        "awards": [
+          [
+            42,
+            278,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrNdOqwYs727FUa8f-T",
+        "winner": 1,
+        "turns": 89,
+        "awards": [
+          [
+            52,
+            358,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrNLX-m0C2bbcAe-VrE",
+        "winner": 3,
+        "turns": 63,
+        "awards": [
+          [
+            47,
+            290,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrMp9Sux4By24FhCl8F",
+        "winner": 4,
+        "turns": 84,
+        "awards": [
+          [
+            66,
+            423,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrMKIivBtMFK4uqta04",
+        "winner": 2,
+        "turns": 54,
+        "awards": [
+          [
+            50,
+            363,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrLjULJ9Nd74HVBv4zO",
+        "winner": 3,
+        "turns": 59,
+        "awards": [
+          [
+            58,
+            365,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrLX6sICy7AkD2CxSZ4",
+        "winner": 2,
+        "turns": 66,
+        "awards": [
+          [
+            60,
+            396,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrL5JqIW-yv45jg8Jy8",
+        "winner": 3,
+        "turns": 83,
+        "awards": [
+          [
+            55,
+            329,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrJ17KJi02YiDj80YvP",
+        "winner": 1,
+        "turns": 61,
+        "awards": [
+          [
+            45,
+            269,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrIon5gDrLsP0O3IoT7",
+        "winner": 2,
+        "turns": 62,
+        "awards": [
+          [
+            49,
+            308,
+            1,
+            "road"
+          ],
+          [
+            62,
+            412,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 62,
+            "event": 412,
+            "prior_announced": 1,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrHjL2nTOtYkyY9goy7",
+        "winner": 1,
+        "turns": 65,
+        "awards": [
+          [
+            43,
+            290,
+            3,
+            "road"
+          ],
+          [
+            49,
+            331,
+            1,
+            "road"
+          ],
+          [
+            51,
+            352,
+            3,
+            "road"
+          ],
+          [
+            57,
+            399,
+            1,
+            "road"
+          ],
+          [
+            59,
+            415,
+            3,
+            "road"
+          ],
+          [
+            61,
+            434,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 49,
+            "event": 331,
+            "prior_announced": 3,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 51,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 51
+          },
+          {
+            "turn": 51,
+            "event": 352,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 53,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": 57
+          },
+          {
+            "turn": 57,
+            "event": 399,
+            "prior_announced": 3,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 59,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "knight"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 59
+          },
+          {
+            "turn": 59,
+            "event": 415,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 61,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 61
+          },
+          {
+            "turn": 61,
+            "event": 434,
+            "prior_announced": 3,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 63,
+            "former_next_actions": [
+              [
+                "buy_dev"
+              ],
+              [
+                "buy_dev"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrGNInVPjCdGCWBOfIN",
+        "winner": 2,
+        "turns": 78,
+        "awards": [
+          [
+            68,
+            403,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrE1I7-e6nTNz5OLrKk",
+        "winner": 2,
+        "turns": 94,
+        "awards": [
+          [
+            41,
+            250,
+            1,
+            "road"
+          ],
+          [
+            91,
+            592,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 91,
+            "event": 592,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 93,
+            "former_next_actions": [
+              [
+                "build",
+                "city"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrDooiAjkOinF-8I-3D",
+        "winner": 4,
+        "turns": 48,
+        "awards": [
+          [
+            48,
+            331,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrDWdHcIbvPbJDT-qsW",
+        "winner": 1,
+        "turns": 61,
+        "awards": [
+          [
+            53,
+            319,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NrCu6BP-yhxodXNDKVA",
+        "winner": 4,
+        "turns": 80,
+        "awards": [
+          [
+            47,
+            300,
+            3,
+            "road"
+          ],
+          [
+            56,
+            361,
+            4,
+            "road"
+          ],
+          [
+            59,
+            384,
+            3,
+            "road"
+          ],
+          [
+            68,
+            456,
+            4,
+            "road"
+          ],
+          [
+            71,
+            483,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 56,
+            "event": 361,
+            "prior_announced": 3,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 59,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 59
+          },
+          {
+            "turn": 59,
+            "event": 384,
+            "prior_announced": 4,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 60,
+            "former_next_actions": [
+              [
+                "build",
+                "city"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 68
+          },
+          {
+            "turn": 68,
+            "event": 456,
+            "prior_announced": 3,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 71,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 71
+          },
+          {
+            "turn": 71,
+            "event": 483,
+            "prior_announced": 4,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 72,
+            "former_next_actions": [
+              [
+                "buy_dev"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrC455MV-e6frLnMeBd",
+        "winner": 1,
+        "turns": 77,
+        "awards": [
+          [
+            40,
+            267,
+            4,
+            "road"
+          ],
+          [
+            50,
+            337,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 50,
+            "event": 337,
+            "prior_announced": 4,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": 52,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NrBNJMZxtMB2m8DI7G5",
+        "winner": 4,
+        "turns": 64,
+        "awards": [
+          [
+            60,
+            366,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nr9Byz8fgB1D_gms_HH",
+        "winner": 4,
+        "turns": 56,
+        "awards": [
+          [
+            50,
+            315,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nr8xeIX4IzjqCVp12my",
+        "winner": 1,
+        "turns": 77,
+        "awards": [
+          [
+            57,
+            346,
+            1,
+            "road"
+          ],
+          [
+            64,
+            403,
+            4,
+            "road"
+          ],
+          [
+            69,
+            436,
+            1,
+            "road"
+          ],
+          [
+            72,
+            463,
+            4,
+            "road"
+          ],
+          [
+            73,
+            474,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 64,
+            "event": 403,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 65,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 69
+          },
+          {
+            "turn": 69,
+            "event": 436,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 72,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 72
+          },
+          {
+            "turn": 72,
+            "event": 463,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 73,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "knight"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 73
+          },
+          {
+            "turn": 73,
+            "event": 474,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 76,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nr8rFWEm7PJWoc7vhmD",
+        "winner": 2,
+        "turns": 70,
+        "awards": [
+          [
+            52,
+            308,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nr8Yzfy0ZR39HXbCifS",
+        "winner": 1,
+        "turns": 85,
+        "awards": [
+          [
+            65,
+            353,
+            1,
+            "road"
+          ],
+          [
+            83,
+            487,
+            3,
+            "road"
+          ],
+          [
+            85,
+            507,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 83,
+            "event": 487,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 85,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "year_of_plenty"
+              ],
+              [
+                "buy_dev"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 85
+          },
+          {
+            "turn": 85,
+            "event": 507,
+            "prior_announced": 3,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nr6azu-FY0D5LlHBWWo",
+        "winner": 4,
+        "turns": 48,
+        "awards": [
+          [
+            48,
+            305,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nr34OKakBFqwBkSD0OJ",
+        "winner": 2,
+        "turns": 62,
+        "awards": [
+          [
+            44,
+            250,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nr2h3mie8oOEtGPChp8",
+        "winner": 3,
+        "turns": 59,
+        "awards": [
+          [
+            54,
+            333,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nr23QCrTZ3y8d5YByHS",
+        "winner": 3,
+        "turns": 67,
+        "awards": [
+          [
+            46,
+            306,
+            2,
+            "road"
+          ],
+          [
+            67,
+            456,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 67,
+            "event": 456,
+            "prior_announced": 2,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nr1oinwiiEpg8EUTuOj",
+        "winner": 3,
+        "turns": 63,
+        "awards": [
+          [
+            29,
+            180,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NqxliVoDcDTepCsS9GB",
+        "winner": 4,
+        "turns": 64,
+        "awards": [
+          [
+            42,
+            301,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NqxXFVBSaJKaFNK-nOA",
+        "winner": 4,
+        "turns": 52,
+        "awards": [
+          [
+            32,
+            211,
+            4,
+            "road"
+          ],
+          [
+            37,
+            252,
+            1,
+            "road"
+          ],
+          [
+            40,
+            273,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 37,
+            "event": 252,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 40,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 40
+          },
+          {
+            "turn": 40,
+            "event": 273,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 41,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nqu2wy77L6KcC6qAfqx",
+        "winner": 1,
+        "turns": 69,
+        "awards": [
+          [
+            55,
+            339,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NqrZKyoklzVe2JorsXD",
+        "winner": 2,
+        "turns": 78,
+        "awards": [
+          [
+            56,
+            357,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nqon2tAEIvyltM2__-n",
+        "winner": 2,
+        "turns": 82,
+        "awards": [
+          [
+            64,
+            371,
+            4,
+            "road"
+          ],
+          [
+            66,
+            387,
+            2,
+            "road"
+          ],
+          [
+            76,
+            472,
+            4,
+            "road"
+          ],
+          [
+            82,
+            519,
+            2,
+            "settlement"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 66,
+            "event": 387,
+            "prior_announced": 4,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": 68,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 76
+          },
+          {
+            "turn": 76,
+            "event": 472,
+            "prior_announced": 2,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 78,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": 82
+          },
+          {
+            "turn": 82,
+            "event": 519,
+            "prior_announced": 4,
+            "awarded": 2,
+            "preceding_build": "settlement",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nqn1lWBqSbZjIWC8FDe",
+        "winner": 4,
+        "turns": 72,
+        "awards": [
+          [
+            61,
+            374,
+            1,
+            "road"
+          ],
+          [
+            72,
+            451,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 72,
+            "event": 451,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nqmd1kpedcB72hs5tMU",
+        "winner": 1,
+        "turns": 109,
+        "awards": [
+          [
+            37,
+            210,
+            1,
+            "road"
+          ],
+          [
+            62,
+            337,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 62,
+            "event": 337,
+            "prior_announced": 1,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": 65,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NqdsjORYB-f-suLs2Sv",
+        "winner": 3,
+        "turns": 91,
+        "awards": [
+          [
+            42,
+            244,
+            2,
+            "road"
+          ],
+          [
+            80,
+            481,
+            4,
+            "road"
+          ],
+          [
+            91,
+            555,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 80,
+            "event": 481,
+            "prior_announced": 2,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 82,
+            "former_next_actions": [
+              [
+                "buy_dev"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          },
+          {
+            "turn": 91,
+            "event": 555,
+            "prior_announced": 4,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NqZljzUaXdlPB6EkQu9",
+        "winner": 2,
+        "turns": 82,
+        "awards": [
+          [
+            51,
+            319,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NqVHn6Xympd3j-zK_kc",
+        "winner": 1,
+        "turns": 61,
+        "awards": [
+          [
+            38,
+            272,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NqG48zwIJlUSkQHPFvB",
+        "winner": 4,
+        "turns": 68,
+        "awards": [
+          [
+            41,
+            274,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NqFrsFVcrPsiQ5L6Mv_",
+        "winner": 1,
+        "turns": 73,
+        "awards": [
+          [
+            40,
+            233,
+            4,
+            "road"
+          ],
+          [
+            67,
+            443,
+            3,
+            "road"
+          ],
+          [
+            68,
+            450,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 67,
+            "event": 443,
+            "prior_announced": 4,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 68,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 68
+          },
+          {
+            "turn": 68,
+            "event": 450,
+            "prior_announced": 3,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 71,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NqEHPfbmeG6RXnMDX8z",
+        "winner": 2,
+        "turns": 46,
+        "awards": [],
+        "transfers": []
+      },
+      {
+        "game": "-Nq9FF5cuYLF_Bun7XDV",
+        "winner": 1,
+        "turns": 61,
+        "awards": [
+          [
+            55,
+            342,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nq5Ge3L69J-23dNxd2y",
+        "winner": 3,
+        "turns": 75,
+        "awards": [
+          [
+            54,
+            373,
+            2,
+            "road"
+          ],
+          [
+            55,
+            383,
+            3,
+            "road"
+          ],
+          [
+            58,
+            415,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 55,
+            "event": 383,
+            "prior_announced": 2,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 58,
+            "former_next_actions": [
+              [
+                "buy_dev"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 58
+          },
+          {
+            "turn": 58,
+            "event": 415,
+            "prior_announced": 3,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": 59,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nq4lksew1fcqkXTmPPf",
+        "winner": 2,
+        "turns": 70,
+        "awards": [
+          [
+            29,
+            187,
+            1,
+            "road"
+          ],
+          [
+            48,
+            333,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 48,
+            "event": 333,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 49,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nq4GWhTsM8IDIKGKsrh",
+        "winner": 4,
+        "turns": 60,
+        "awards": [
+          [
+            60,
+            345,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Nq40IFZ3ltLhxTdmyuk",
+        "winner": 1,
+        "turns": 61,
+        "awards": [
+          [
+            32,
+            225,
+            4,
+            "road"
+          ],
+          [
+            51,
+            362,
+            3,
+            "road"
+          ],
+          [
+            60,
+            424,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 51,
+            "event": 362,
+            "prior_announced": 4,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 52,
+            "former_next_actions": [
+              [
+                "build",
+                "settlement"
+              ]
+            ],
+            "former_next_reacquisition_turn": 60
+          },
+          {
+            "turn": 60,
+            "event": 424,
+            "prior_announced": 3,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nq3eVqdODvjX_YVd5-m",
+        "winner": 4,
+        "turns": 64,
+        "awards": [
+          [
+            41,
+            255,
+            1,
+            "road"
+          ],
+          [
+            52,
+            351,
+            4,
+            "road"
+          ],
+          [
+            53,
+            360,
+            1,
+            "road"
+          ],
+          [
+            64,
+            451,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 52,
+            "event": 351,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 53,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 53
+          },
+          {
+            "turn": 53,
+            "event": 360,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 56,
+            "former_next_actions": [
+              [
+                "buy_dev"
+              ]
+            ],
+            "former_next_reacquisition_turn": 64
+          },
+          {
+            "turn": 64,
+            "event": 451,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Nq-GcGWC464TbZJX3A0",
+        "winner": 2,
+        "turns": 74,
+        "awards": [
+          [
+            68,
+            390,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NpvpXC5EvJKrvMyvphI",
+        "winner": 4,
+        "turns": 60,
+        "awards": [
+          [
+            43,
+            285,
+            3,
+            "road"
+          ],
+          [
+            60,
+            414,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 60,
+            "event": 414,
+            "prior_announced": 3,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpvZwCr5t0bOJd-HTUE",
+        "winner": 2,
+        "turns": 58,
+        "awards": [
+          [
+            47,
+            313,
+            3,
+            "road"
+          ],
+          [
+            58,
+            408,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 58,
+            "event": 408,
+            "prior_announced": 3,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Npq15030-hYUphBBN64",
+        "winner": 2,
+        "turns": 58,
+        "awards": [
+          [
+            45,
+            279,
+            1,
+            "road"
+          ],
+          [
+            56,
+            345,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 56,
+            "event": 345,
+            "prior_announced": 1,
+            "awarded": 4,
+            "preceding_build": "road",
+            "former_next_own_turn": 57,
+            "former_next_actions": [],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpooXLPdnnkB3DnOTD3",
+        "winner": 1,
+        "turns": 65,
+        "awards": [
+          [
+            51,
+            307,
+            3,
+            "road"
+          ],
+          [
+            57,
+            354,
+            1,
+            "road"
+          ],
+          [
+            59,
+            373,
+            3,
+            "road"
+          ],
+          [
+            65,
+            420,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 57,
+            "event": 354,
+            "prior_announced": 3,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 59,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 59
+          },
+          {
+            "turn": 59,
+            "event": 373,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 61,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "knight"
+              ],
+              [
+                "build",
+                "settlement"
+              ]
+            ],
+            "former_next_reacquisition_turn": 65
+          },
+          {
+            "turn": 65,
+            "event": 420,
+            "prior_announced": 3,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpofqnSBPJY1Mb3PV93",
+        "winner": 3,
+        "turns": 31,
+        "awards": [
+          [
+            22,
+            176,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NpnuxRVvNfbqz41U6Tp",
+        "winner": 4,
+        "turns": 64,
+        "awards": [
+          [
+            56,
+            331,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Npmbj5Ds5WmdG8Qr3FY",
+        "winner": 3,
+        "turns": 71,
+        "awards": [
+          [
+            38,
+            235,
+            2,
+            "road"
+          ],
+          [
+            39,
+            243,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 39,
+            "event": 243,
+            "prior_announced": 2,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 42,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "knight"
+              ],
+              [
+                "buy_dev"
+              ],
+              [
+                "buy_dev"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpmLOrGRHXfO3Ai_giq",
+        "winner": 3,
+        "turns": 67,
+        "awards": [
+          [
+            63,
+            413,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Npm50DkvEIHNkxgTbAQ",
+        "winner": 1,
+        "turns": 73,
+        "awards": [
+          [
+            48,
+            291,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NplnFyAqTYsoJyrd0PV",
+        "winner": 3,
+        "turns": 91,
+        "awards": [
+          [
+            58,
+            335,
+            2,
+            "road"
+          ],
+          [
+            63,
+            366,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 63,
+            "event": 366,
+            "prior_announced": 2,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 66,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "monopoly"
+              ],
+              [
+                "build",
+                "settlement"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NplY2FV1IsOYqf1SdJp",
+        "winner": 4,
+        "turns": 56,
+        "awards": [
+          [
+            48,
+            311,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NplKRxD_JeajiKo7I-h",
+        "winner": 2,
+        "turns": 62,
+        "awards": [
+          [
+            51,
+            323,
+            3,
+            "road"
+          ],
+          [
+            53,
+            339,
+            1,
+            "road"
+          ],
+          [
+            55,
+            352,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 53,
+            "event": 339,
+            "prior_announced": 3,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 55,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": 55
+          },
+          {
+            "turn": 55,
+            "event": 352,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 57,
+            "former_next_actions": [
+              [
+                "build",
+                "city"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpkwPgPb_1W9_eOtHg7",
+        "winner": 3,
+        "turns": 55,
+        "awards": [
+          [
+            28,
+            182,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NpkYIYPhmUSZHXOCDFE",
+        "winner": 4,
+        "turns": 76,
+        "awards": [
+          [
+            47,
+            293,
+            3,
+            "road"
+          ],
+          [
+            50,
+            322,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 50,
+            "event": 322,
+            "prior_announced": 3,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": 51,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-Npjs_p15hAK52Cxs0jv",
+        "winner": 2,
+        "turns": 50,
+        "awards": [
+          [
+            50,
+            313,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Npio1Ms9TE_pBkVJa8F",
+        "winner": 3,
+        "turns": 55,
+        "awards": [
+          [
+            25,
+            154,
+            1,
+            "road"
+          ],
+          [
+            39,
+            244,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 39,
+            "event": 244,
+            "prior_announced": 1,
+            "awarded": 3,
+            "preceding_build": "road",
+            "former_next_own_turn": 41,
+            "former_next_actions": [
+              [
+                "build",
+                "road"
+              ],
+              [
+                "build",
+                "settlement"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpfJb65TkRXoYawaYHk",
+        "winner": 1,
+        "turns": 73,
+        "awards": [
+          [
+            36,
+            226,
+            4,
+            "road"
+          ],
+          [
+            69,
+            437,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 69,
+            "event": 437,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": 72,
+            "former_next_actions": [
+              [
+                "build",
+                "city"
+              ],
+              [
+                "build",
+                "road"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpeqJghmSQiMe2HkQTQ",
+        "winner": 3,
+        "turns": 75,
+        "awards": [
+          [
+            24,
+            166,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NpelQY9zKWS-yqcggFd",
+        "winner": 1,
+        "turns": 41,
+        "awards": [
+          [
+            32,
+            236,
+            4,
+            "road"
+          ],
+          [
+            41,
+            302,
+            1,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 41,
+            "event": 302,
+            "prior_announced": 4,
+            "awarded": 1,
+            "preceding_build": "road",
+            "former_next_own_turn": null,
+            "former_next_actions": null,
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpeXTWGx56jrbyeDTsL",
+        "winner": 1,
+        "turns": 53,
+        "awards": [
+          [
+            44,
+            288,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NpeJh5SlpGUKi3rQKWl",
+        "winner": 2,
+        "turns": 46,
+        "awards": [
+          [
+            42,
+            279,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-Npe5QNXHVSWhT2Mj-KF",
+        "winner": 1,
+        "turns": 57,
+        "awards": [
+          [
+            49,
+            319,
+            1,
+            "road"
+          ],
+          [
+            50,
+            330,
+            2,
+            "road"
+          ]
+        ],
+        "transfers": [
+          {
+            "turn": 50,
+            "event": 330,
+            "prior_announced": 1,
+            "awarded": 2,
+            "preceding_build": "road",
+            "former_next_own_turn": 53,
+            "former_next_actions": [
+              [
+                "play_dev",
+                "knight"
+              ],
+              [
+                "buy_dev"
+              ]
+            ],
+            "former_next_reacquisition_turn": null
+          }
+        ]
+      },
+      {
+        "game": "-NpdrsORNAEtrk7ckbD7",
+        "winner": 2,
+        "turns": 82,
+        "awards": [
+          [
+            44,
+            257,
+            4,
+            "road"
+          ]
+        ],
+        "transfers": []
+      },
+      {
+        "game": "-NpTFqTdU7ffMRx-T8dU",
+        "winner": 2,
+        "turns": 70,
+        "awards": [
+          [
+            67,
+            393,
+            3,
+            "road"
+          ]
+        ],
+        "transfers": []
+      }
+    ]
+  },
+  "public_projection_sources": {
+    "src/colonist_rl/planner/race_to_ten.py": "d79349519493994a917448f460938253ab991b2fb51bf937393a306172511b5f",
+    "src/colonist_rl/planner/public_turn_planner.py": "1e680cc0fe78696997eb97454b7e0041680b0f8a3d98bc3310dfa6f0ba3c0f04",
+    "src/colonist_rl/planner/road_award_defense.py": "a3e75febe50a3cd34b52ef3c9f398a52fe9854d022e9aafb3fefcf728f7eba47",
+    "src/colonist_rl/planner/opening_portfolios.py": "df6ef20b3cbe2234327aaa6c2969b553c34ac11837005dee316a12bc0cb3fcac",
+    "src/colonist_rl/settlement_sites.py": "42b68c6a82234667c57a8d279dee5346402a24f7a9330a6846ef70c85bcf15d5",
+    "src/colonist_rl/planner/policy.py": "830541b968ad33fcde9bf1838944cda52a1a8707414d7823cd1f6dd8514fae3d",
+    "src/colonist_rl/adapters/observation_io.py": "89cee6cbdcc71731675b4df35c08fd5742f880ad85bc9d19e6051afd2c731a22"
+  }
+}

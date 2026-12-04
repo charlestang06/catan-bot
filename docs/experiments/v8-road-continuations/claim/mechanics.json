@@ -1,0 +1,479 @@
+{
+  "league_counts": {
+    "development": {
+      "counts": {
+        "normal_snapshots": 697,
+        "raw_pair_roots": 2,
+        "search_insufficient": 2
+      },
+      "proven": []
+    },
+    "holdout": {
+      "counts": {
+        "normal_snapshots": 900,
+        "raw_pair_roots": 3,
+        "search_proved": 3
+      },
+      "proven": [
+        {
+          "id": "s2-league1-game1:ordinary:249",
+          "turn": 71,
+          "seat": 1,
+          "human": "BUILD_ROAD",
+          "stock_or_candidate": [
+            "PLAY_KNIGHT_CARD",
+            null
+          ],
+          "changed": false,
+          "shortest": [
+            1,
+            0,
+            4,
+            5
+          ],
+          "nodes": 402,
+          "guards": {
+            "raw_three_pairs": 1,
+            "protect_card_or_win": 1
+          },
+          "strict_public_prefix": false
+        },
+        {
+          "id": "s2-league1-game1:ordinary:250",
+          "turn": 71,
+          "seat": 1,
+          "human": "BUILD_ROAD",
+          "stock_or_candidate": [
+            "PLAY_KNIGHT_CARD",
+            null
+          ],
+          "changed": false,
+          "shortest": [
+            1,
+            0,
+            5
+          ],
+          "nodes": 81,
+          "guards": {
+            "raw_three_pairs": 1,
+            "protect_card_or_win": 1
+          },
+          "strict_public_prefix": false
+        },
+        {
+          "id": "s2-leagueM-game2:ordinary:257",
+          "turn": 73,
+          "seat": 3,
+          "human": "BUILD_ROAD",
+          "stock_or_candidate": [
+            "BUILD_ROAD",
+            26
+          ],
+          "changed": false,
+          "shortest": [
+            26,
+            22,
+            23
+          ],
+          "nodes": 75,
+          "guards": {
+            "raw_three_pairs": 1,
+            "protect_card_or_win": 1
+          },
+          "strict_public_prefix": false
+        }
+      ]
+    }
+  },
+  "human_example": {
+    "game": "s2-league1-game1",
+    "seat": 1,
+    "turn": 71,
+    "native_purchases": [
+      {
+        "index": 249,
+        "kind": "BUILD_ROAD",
+        "edge": 4,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          4,
+          5,
+          4,
+          2,
+          0
+        ],
+        "trail": 3,
+        "points": 7,
+        "free_roads": 0,
+        "award": false
+      },
+      {
+        "index": 250,
+        "kind": "BUILD_ROAD",
+        "edge": 5,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          3,
+          4,
+          4,
+          2,
+          0
+        ],
+        "trail": 4,
+        "points": 7,
+        "free_roads": 0,
+        "award": false
+      },
+      {
+        "index": 251,
+        "kind": "BUILD_ROAD",
+        "edge": 0,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          2,
+          3,
+          4,
+          2,
+          0
+        ],
+        "trail": 5,
+        "points": 7,
+        "free_roads": 0,
+        "award": false
+      },
+      {
+        "index": 252,
+        "kind": "BUILD_ROAD",
+        "edge": 10,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          1,
+          2,
+          4,
+          2,
+          0
+        ],
+        "trail": 6,
+        "points": 7,
+        "free_roads": 0,
+        "award": false
+      },
+      {
+        "index": 253,
+        "kind": "MARITIME_TRADE",
+        "edge": null,
+        "give": [
+          0,
+          0,
+          4,
+          0,
+          0
+        ],
+        "receive": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          1,
+          4,
+          2,
+          0
+        ],
+        "trail": 7,
+        "points": 9,
+        "free_roads": 0,
+        "award": true
+      },
+      {
+        "index": 254,
+        "kind": "BUILD_ROAD",
+        "edge": 6,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          1,
+          1,
+          0,
+          2,
+          0
+        ],
+        "trail": 7,
+        "points": 9,
+        "free_roads": 0,
+        "award": true
+      },
+      {
+        "index": 255,
+        "kind": "END_TURN",
+        "edge": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand": [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        "trail": 8,
+        "points": 9,
+        "free_roads": 0,
+        "award": true
+      }
+    ],
+    "checked_routes": {
+      "human": {
+        "edges": [
+          4,
+          5,
+          0,
+          10
+        ],
+        "points": 9,
+        "hand_after": [
+          0,
+          1,
+          4,
+          2,
+          0
+        ]
+      },
+      "search": {
+        "edges": [
+          1,
+          0,
+          4,
+          5
+        ],
+        "points": 9,
+        "hand_after": [
+          0,
+          1,
+          4,
+          2,
+          0
+        ]
+      }
+    },
+    "explored_edge_sets": 402,
+    "snapshot_action": "PLAY_KNIGHT_CARD",
+    "stock_decision_guards": {
+      "raw_three_pairs": 1,
+      "protect_card_or_win": 1
+    }
+  },
+  "winning_three_road_example": {
+    "game": "s2-leagueM-game2",
+    "turn": 73,
+    "seat": 3,
+    "terminal_source": true,
+    "ordinary_pass_control": {
+      "actual_purchases": [
+        26,
+        22,
+        23
+      ],
+      "reached": 10,
+      "intervened": 1
+    },
+    "snapshots": [
+      {
+        "index": 257,
+        "own_points_before": 8,
+        "hand_before": [
+          6,
+          3,
+          0,
+          2,
+          0
+        ],
+        "human_edge": 26,
+        "snapshot_action": [
+          "BUILD_ROAD",
+          26
+        ],
+        "stock_from_first_decision": [
+          "BUILD_ROAD",
+          26
+        ],
+        "stock_certified": true,
+        "guard": {
+          "raw_three_pairs": 1,
+          "protect_card_or_win": 1
+        }
+      },
+      {
+        "index": 258,
+        "own_points_before": 8,
+        "hand_before": [
+          5,
+          2,
+          0,
+          2,
+          0
+        ],
+        "human_edge": 22,
+        "snapshot_action": [
+          "BUILD_ROAD",
+          22
+        ],
+        "stock_from_first_decision": [
+          "BUILD_ROAD",
+          22
+        ],
+        "stock_certified": true,
+        "guard": {}
+      },
+      {
+        "index": 259,
+        "own_points_before": 8,
+        "hand_before": [
+          4,
+          1,
+          0,
+          2,
+          0
+        ],
+        "human_edge": 36,
+        "snapshot_action": [
+          "BUILD_ROAD",
+          23
+        ],
+        "stock_from_first_decision": [
+          "BUILD_ROAD",
+          23
+        ],
+        "stock_certified": false,
+        "guard": {}
+      }
+    ],
+    "checked_routes": {
+      "human": {
+        "edges": [
+          26,
+          22,
+          36
+        ],
+        "points_after": 10,
+        "hand_after": [
+          3,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      "search": {
+        "edges": [
+          26,
+          22,
+          23
+        ],
+        "points_after": 10,
+        "hand_after": [
+          3,
+          0,
+          0,
+          2,
+          0
+        ]
+      }
+    }
+  },
+  "previous_road_roots": {
+    "screen-games.jsonl.gz": {
+      "boards": 96,
+      "boards_with_menus": 35,
+      "observed_equal_award_roots": 37,
+      "require_at_least_three": 0,
+      "sha256": "ec2f555d91378cef311da9c86ba8ea289ce337fdd31cd7305ca6e4a69d859c81"
+    },
+    "funding-independent-games.jsonl.gz": {
+      "boards": 64,
+      "boards_with_menus": 21,
+      "observed_equal_award_roots": 22,
+      "require_at_least_three": 0,
+      "sha256": "c2d4bcc25f4137c49be7a1bb0df6acbfe0ba106da5196c6a13cc79761f226c8f"
+    }
+  }
+}

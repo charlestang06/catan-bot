@@ -1,0 +1,131 @@
+{
+  "development": {
+    "menus": 0,
+    "turns": 0,
+    "games": 0,
+    "direct_menus": 0,
+    "direct_turns": 0,
+    "additional_turns": 0,
+    "decisions": []
+  },
+  "holdout": {
+    "menus": 4,
+    "turns": 3,
+    "games": 3,
+    "direct_menus": 3,
+    "direct_turns": 2,
+    "additional_turns": 1,
+    "decisions": [
+      {
+        "game": "s1-league3-game3",
+        "index": 280,
+        "seat": 3,
+        "turn": 81,
+        "hand": [
+          2,
+          5,
+          2,
+          3,
+          0
+        ],
+        "human_kind": "BUILD_SETTLEMENT",
+        "strict": false,
+        "edges": [
+          0,
+          1,
+          16
+        ],
+        "exchanges": [
+          [
+            [
+              0,
+              0,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        "direct_affordable": false,
+        "nodes": 67
+      },
+      {
+        "game": "s2-league1-game1",
+        "index": 249,
+        "seat": 1,
+        "turn": 71,
+        "hand": [
+          4,
+          5,
+          4,
+          2,
+          0
+        ],
+        "human_kind": "BUILD_ROAD",
+        "strict": false,
+        "edges": [
+          1,
+          0,
+          4,
+          5
+        ],
+        "exchanges": [],
+        "direct_affordable": true,
+        "nodes": 402
+      },
+      {
+        "game": "s2-league1-game1",
+        "index": 250,
+        "seat": 1,
+        "turn": 71,
+        "hand": [
+          3,
+          4,
+          4,
+          2,
+          0
+        ],
+        "human_kind": "BUILD_ROAD",
+        "strict": false,
+        "edges": [
+          1,
+          0,
+          5
+        ],
+        "exchanges": [],
+        "direct_affordable": true,
+        "nodes": 81
+      },
+      {
+        "game": "s2-leagueM-game2",
+        "index": 257,
+        "seat": 3,
+        "turn": 73,
+        "hand": [
+          6,
+          3,
+          0,
+          2,
+          0
+        ],
+        "human_kind": "BUILD_ROAD",
+        "strict": false,
+        "edges": [
+          26,
+          22,
+          23
+        ],
+        "exchanges": [],
+        "direct_affordable": true,
+        "nodes": 75
+      }
+    ]
+  }
+}

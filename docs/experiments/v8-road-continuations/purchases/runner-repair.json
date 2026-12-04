@@ -1,0 +1,11 @@
+{
+  "before_sha256": "befcb08ae927889fd0e72f38b71b510c1dd6d284fae71014f3a811779fb2e098",
+  "after_sha256": "711072aef11bf319e32f488210b0e926238bde7bc983d6cbd6c59cbc43b6674a",
+  "original_driver_sha256": "edd66e30e01279d6d1d78306b3197a20ac86405b791aeb477c53345cda9c6ab0",
+  "corrected_driver_sha256": "d7d907f2565a5772f21b1be94abd953b06e492053ceec0a2f490fd53f6da8a62",
+  "changed_line": {
+    "before": "[move[\"kind\"], move[\"target\"], move[\"give\"], move[\"receive\"]]",
+    "after": "[move[\"kind\"], move[\"target\"], list(move[\"give\"]), list(move[\"receive\"])]"
+  },
+  "reason": "Normalize native tuple give/receive to lists for comparison with decision receipts. Original first-difference verifier stopped without a completed panel or a game journal. The registration, player, boards and advancement gate are otherwise identical."
+}

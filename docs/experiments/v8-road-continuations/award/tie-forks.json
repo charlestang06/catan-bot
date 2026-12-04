@@ -1,0 +1,682 @@
+{
+  "stock_root": {
+    "continuations": [
+      {
+        "award_fraction": [
+          0.59375,
+          0.5625
+        ],
+        "edge": 40,
+        "fundable_displacing_replies": 2,
+        "projected_settlement": 13,
+        "settlement_choices": 29,
+        "value": 1.7100694444444446
+      },
+      {
+        "award_fraction": [
+          0.875,
+          0.75
+        ],
+        "edge": 42,
+        "fundable_displacing_replies": 2,
+        "projected_settlement": 13,
+        "settlement_choices": 27,
+        "value": 2.140625
+      },
+      {
+        "award_fraction": [
+          0.875,
+          0.75
+        ],
+        "edge": 43,
+        "fundable_displacing_replies": 2,
+        "projected_settlement": 13,
+        "settlement_choices": 27,
+        "value": 2.140625
+      },
+      {
+        "award_fraction": [
+          0.59375,
+          0.5625
+        ],
+        "edge": 45,
+        "fundable_displacing_replies": 2,
+        "projected_settlement": 13,
+        "settlement_choices": 29,
+        "value": 1.7100694444444446
+      }
+    ],
+    "equal_roads": [
+      40,
+      42,
+      43,
+      45
+    ],
+    "funded_points": [
+      {
+        "actor_owns_award": true,
+        "edge": 40,
+        "points_after_funded_builds": 6,
+        "points_immediately": 6
+      },
+      {
+        "actor_owns_award": true,
+        "edge": 42,
+        "points_after_funded_builds": 6,
+        "points_immediately": 6
+      },
+      {
+        "actor_owns_award": true,
+        "edge": 43,
+        "points_after_funded_builds": 6,
+        "points_immediately": 6
+      },
+      {
+        "actor_owns_award": true,
+        "edge": 45,
+        "points_after_funded_builds": 6,
+        "points_immediately": 6
+      }
+    ],
+    "funding_committed": true,
+    "length": 5,
+    "options": [
+      {
+        "edge": 40,
+        "site_plan": {
+          "funded_by_five": 1.0,
+          "mean_own_turns_capped": 1.59375,
+          "path": [
+            40
+          ],
+          "site": 31,
+          "value": 18.78125
+        }
+      },
+      {
+        "edge": 42,
+        "site_plan": {
+          "funded_by_five": 1.0,
+          "mean_own_turns_capped": 1.59375,
+          "path": [
+            42
+          ],
+          "site": 33,
+          "value": 19.25
+        }
+      },
+      {
+        "edge": 43,
+        "site_plan": {
+          "funded_by_five": 1.0,
+          "mean_own_turns_capped": 1.59375,
+          "path": [
+            43
+          ],
+          "site": 33,
+          "value": 19.25
+        }
+      },
+      {
+        "edge": 45,
+        "site_plan": {
+          "funded_by_five": 1.0,
+          "mean_own_turns_capped": 1.59375,
+          "path": [
+            45
+          ],
+          "site": 35,
+          "value": 18.71875
+        }
+      }
+    ],
+    "own": 4,
+    "pending_funding_steps": 0,
+    "rival_max": 6,
+    "selected": 40,
+    "site_only_edge": 40,
+    "status": "insufficient_advantage",
+    "stock": 40,
+    "turn": 42,
+    "version": 154
+  },
+  "branches": [
+    {
+      "board": 811350025,
+      "seat": 0,
+      "root_version": 154,
+      "root_turn": 42,
+      "ordinary_edge": 40,
+      "chosen_edge": 42,
+      "projected_site": 13,
+      "future": 0,
+      "seed": null,
+      "deck": "39c4882959f95ba66547b377a571c014a869cb215003005eb445bed637075083",
+      "stock": {
+        "turn": 57,
+        "points": [
+          6,
+          4,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "d62627c03f64145842589c501dddb62a5a66ca33f7269fe3f612d82ab726c5d2"
+      },
+      "alternative": {
+        "turn": 57,
+        "points": [
+          6,
+          6,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "48cc63a288163bb468875de3a9333dc927ba6f087264a1ec295218d42b72db0e"
+      },
+      "stock_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 40,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": null,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 57,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ]
+        ]
+      },
+      "alternative_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 42,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": null,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 57,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "board": 811350025,
+      "seat": 0,
+      "root_version": 154,
+      "root_turn": 42,
+      "ordinary_edge": 40,
+      "chosen_edge": 42,
+      "projected_site": 13,
+      "future": 1,
+      "seed": 8086189397611205695,
+      "deck": "39c4882959f95ba66547b377a571c014a869cb215003005eb445bed637075083",
+      "stock": {
+        "turn": 61,
+        "points": [
+          7,
+          7,
+          5,
+          10
+        ],
+        "winner": 3,
+        "trace": "c99a7643efba1785b82e1282ae31a7a3dcb1fb6b398a5d73c46b10a20f27f144"
+      },
+      "alternative": {
+        "turn": 57,
+        "points": [
+          7,
+          7,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "a5dec38890006d995a8c120c00b5f84d7c760a882c0fded859c0591f455ce6f0"
+      },
+      "stock_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 40,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": 54,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 45,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            54,
+            13
+          ],
+          [
+            58,
+            40
+          ]
+        ]
+      },
+      "alternative_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 42,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": 54,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 45,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            54,
+            13
+          ]
+        ]
+      }
+    },
+    {
+      "board": 811350025,
+      "seat": 0,
+      "root_version": 154,
+      "root_turn": 42,
+      "ordinary_edge": 40,
+      "chosen_edge": 42,
+      "projected_site": 13,
+      "future": 2,
+      "seed": 3667936539698873358,
+      "deck": "39c4882959f95ba66547b377a571c014a869cb215003005eb445bed637075083",
+      "stock": {
+        "turn": 57,
+        "points": [
+          7,
+          6,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "83db3dcce35bf8f27777f6b7419e3e400782425a79644dc282a46fb03341579a"
+      },
+      "alternative": {
+        "turn": 57,
+        "points": [
+          7,
+          6,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "7258d725944fe97326e7d42d2a62a5e43a5121bdb4ca8a763c31e7af4d2c4482"
+      },
+      "stock_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 40,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": 50,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 57,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            50,
+            13
+          ],
+          [
+            54,
+            40
+          ]
+        ]
+      },
+      "alternative_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 42,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": 50,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 57,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            50,
+            13
+          ],
+          [
+            54,
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "board": 811350025,
+      "seat": 0,
+      "root_version": 154,
+      "root_turn": 42,
+      "ordinary_edge": 40,
+      "chosen_edge": 43,
+      "projected_site": 13,
+      "future": 0,
+      "seed": null,
+      "deck": "39c4882959f95ba66547b377a571c014a869cb215003005eb445bed637075083",
+      "stock": {
+        "turn": 57,
+        "points": [
+          6,
+          4,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "d62627c03f64145842589c501dddb62a5a66ca33f7269fe3f612d82ab726c5d2"
+      },
+      "alternative": {
+        "turn": 57,
+        "points": [
+          6,
+          4,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "b29a55e32ff53dc8511ea4a4f42743ea9ce1cfae1dc19694976d862210e217ff"
+      },
+      "stock_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 40,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": null,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 57,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ]
+        ]
+      },
+      "alternative_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 43,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": null,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 57,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "board": 811350025,
+      "seat": 0,
+      "root_version": 154,
+      "root_turn": 42,
+      "ordinary_edge": 40,
+      "chosen_edge": 43,
+      "projected_site": 13,
+      "future": 1,
+      "seed": 8086189397611205695,
+      "deck": "39c4882959f95ba66547b377a571c014a869cb215003005eb445bed637075083",
+      "stock": {
+        "turn": 61,
+        "points": [
+          7,
+          7,
+          5,
+          10
+        ],
+        "winner": 3,
+        "trace": "c99a7643efba1785b82e1282ae31a7a3dcb1fb6b398a5d73c46b10a20f27f144"
+      },
+      "alternative": {
+        "turn": 61,
+        "points": [
+          6,
+          8,
+          6,
+          10
+        ],
+        "winner": 3,
+        "trace": "2e711aa09816cc5ee3bc8c609480722d41e172520257633c2c3bf345dd13a774"
+      },
+      "stock_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 40,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": 54,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 45,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            54,
+            13
+          ],
+          [
+            58,
+            40
+          ]
+        ]
+      },
+      "alternative_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 43,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": null,
+        "first_site_or_neighbor_closed_by": {
+          "version": 198,
+          "turn": 52,
+          "actor": 2,
+          "move": "BUILD_SETTLEMENT",
+          "target": 13,
+          "focal_trail": 6,
+          "focal_points": 7,
+          "holder": 0
+        },
+        "award_lost_turn": 45,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            54,
+            40
+          ]
+        ]
+      }
+    },
+    {
+      "board": 811350025,
+      "seat": 0,
+      "root_version": 154,
+      "root_turn": 42,
+      "ordinary_edge": 40,
+      "chosen_edge": 43,
+      "projected_site": 13,
+      "future": 2,
+      "seed": 3667936539698873358,
+      "deck": "39c4882959f95ba66547b377a571c014a869cb215003005eb445bed637075083",
+      "stock": {
+        "turn": 57,
+        "points": [
+          7,
+          6,
+          4,
+          10
+        ],
+        "winner": 3,
+        "trace": "83db3dcce35bf8f27777f6b7419e3e400782425a79644dc282a46fb03341579a"
+      },
+      "alternative": {
+        "turn": 58,
+        "points": [
+          10,
+          6,
+          4,
+          8
+        ],
+        "winner": 0,
+        "trace": "865318fc4a12676c04450b96f262afab5ec4cbbade2e642e498b2f9ef637f6df"
+      },
+      "stock_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 40,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": 50,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 57,
+        "award_at_end": false,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            50,
+            13
+          ],
+          [
+            54,
+            40
+          ]
+        ]
+      },
+      "alternative_receipt": {
+        "after_edge": {
+          "version": 154,
+          "turn": 42,
+          "actor": 0,
+          "move": "BUILD_ROAD",
+          "target": 43,
+          "focal_trail": 5,
+          "focal_points": 6,
+          "holder": 0
+        },
+        "acquired_turn": 50,
+        "first_site_or_neighbor_closed_by": null,
+        "award_lost_turn": 53,
+        "award_at_end": true,
+        "subsequent_settlements": [
+          [
+            46,
+            32
+          ],
+          [
+            50,
+            13
+          ],
+          [
+            54,
+            40
+          ],
+          [
+            58,
+            35
+          ]
+        ]
+      }
+    }
+  ]
+}

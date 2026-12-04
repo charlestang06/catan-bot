@@ -1,0 +1,650 @@
+{
+  "board": {
+    "board": 811303033,
+    "chance": 12457078653103205406,
+    "layout": "80f4bc1057c24d37628cdd54d6d5d6c111658210ded41b74b1ae814273ee1307",
+    "seat": 0,
+    "field": "mixed"
+  },
+  "source": "45393b268debc93c828cf8abef4a9a1e8c3578516d3acb43900162bd200c2cbe",
+  "forecasts": {
+    "city": {
+      "value": 8.243056,
+      "points_this_turn": 7,
+      "hand_after_turn": [
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "points_next_two_turns": [
+        7.41667,
+        7.83333
+      ],
+      "winning_fraction": [
+        0.0,
+        0.0
+      ],
+      "income_per_roll": 1.38889,
+      "one_road_exposure": 0.0
+    },
+    "settlement": {
+      "family": "road_settlement",
+      "route": [
+        [
+          "BUILD_ROAD",
+          65
+        ],
+        [
+          "BUILD_SETTLEMENT",
+          48
+        ]
+      ],
+      "value": 8.184722,
+      "points_this_turn": 7,
+      "hand_after_turn": [
+        0,
+        2,
+        0,
+        0,
+        3
+      ],
+      "points_next_two_turns": [
+        7.58333,
+        7.91667
+      ],
+      "winning_fraction": [
+        0.0,
+        0.0
+      ],
+      "income_per_roll": 1.13889,
+      "one_road_exposure": 0.0
+    }
+  },
+  "replayed": [
+    {
+      "future": 0,
+      "city": {
+        "end": {
+          "turn": 86,
+          "points": [
+            10,
+            9,
+            7,
+            8
+          ],
+          "winner": 0,
+          "trace": "12eb2cba7111d55b98ec4871ad89ac84da46293cdf1586e8b5ba11be19058479"
+        },
+        "end_of_own_turn": [
+          {
+            "turn": 58,
+            "points": 7,
+            "award": true,
+            "hand": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 62,
+            "points": 8,
+            "award": true,
+            "hand": [
+              2,
+              0,
+              2,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 66,
+            "points": 9,
+            "award": true,
+            "hand": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        ],
+        "purchases": [
+          {
+            "turn": 58,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "turn": 58,
+            "action": "BUILD_CITY",
+            "target": 19,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_SETTLEMENT",
+            "target": 52,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_ROAD",
+            "target": 59,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 66,
+            "action": "BUILD_SETTLEMENT",
+            "target": 45,
+            "give": null,
+            "receive": null
+          }
+        ]
+      },
+      "settlement": {
+        "end": {
+          "turn": 80,
+          "points": [
+            9,
+            8,
+            10,
+            7
+          ],
+          "winner": 2,
+          "trace": "6a4ea6feaeb575e3db4b46716a570ea205e23f58df5db0a8f5b4d8b54037ecca"
+        },
+        "end_of_own_turn": [
+          {
+            "turn": 58,
+            "points": 7,
+            "award": true,
+            "hand": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ]
+          },
+          {
+            "turn": 62,
+            "points": 8,
+            "award": true,
+            "hand": [
+              0,
+              1,
+              0,
+              0,
+              2
+            ]
+          },
+          {
+            "turn": 66,
+            "points": 8,
+            "award": true,
+            "hand": [
+              0,
+              2,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        "purchases": [
+          {
+            "turn": 58,
+            "action": "BUILD_ROAD",
+            "target": 65,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 58,
+            "action": "BUILD_SETTLEMENT",
+            "target": 48,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_SETTLEMENT",
+            "target": 52,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_ROAD",
+            "target": 59,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_ROAD",
+            "target": 62,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 66,
+            "action": "BUILD_ROAD",
+            "target": 67,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 66,
+            "action": "BUILD_ROAD",
+            "target": 66,
+            "give": null,
+            "receive": null
+          }
+        ]
+      }
+    },
+    {
+      "future": 1,
+      "city": {
+        "end": {
+          "turn": 74,
+          "points": [
+            10,
+            7,
+            7,
+            5
+          ],
+          "winner": 0,
+          "trace": "60aac617b95edec1981a407df1a2e879104c370edfccdce26956b0a8c464913b"
+        },
+        "end_of_own_turn": [
+          {
+            "turn": 58,
+            "points": 7,
+            "award": true,
+            "hand": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 62,
+            "points": 7,
+            "award": true,
+            "hand": [
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 66,
+            "points": 7,
+            "award": true,
+            "hand": [
+              3,
+              0,
+              0,
+              2,
+              0
+            ]
+          }
+        ],
+        "purchases": [
+          {
+            "turn": 58,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "turn": 58,
+            "action": "BUILD_CITY",
+            "target": 19,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_ROAD",
+            "target": 67,
+            "give": null,
+            "receive": null
+          }
+        ]
+      },
+      "settlement": {
+        "end": {
+          "turn": 82,
+          "points": [
+            10,
+            7,
+            9,
+            7
+          ],
+          "winner": 0,
+          "trace": "af921bc49b4d05f645dffeb2581de4d09a3fc2916f792d6ddecf46a93bec084a"
+        },
+        "end_of_own_turn": [
+          {
+            "turn": 58,
+            "points": 7,
+            "award": true,
+            "hand": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ]
+          },
+          {
+            "turn": 62,
+            "points": 8,
+            "award": true,
+            "hand": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 66,
+            "points": 8,
+            "award": true,
+            "hand": [
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "purchases": [
+          {
+            "turn": 58,
+            "action": "BUILD_ROAD",
+            "target": 65,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 58,
+            "action": "BUILD_SETTLEMENT",
+            "target": 48,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              3,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 62,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              3
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_SETTLEMENT",
+            "target": 52,
+            "give": null,
+            "receive": null
+          }
+        ]
+      }
+    },
+    {
+      "future": 2,
+      "city": {
+        "end": {
+          "turn": 72,
+          "points": [
+            9,
+            6,
+            10,
+            5
+          ],
+          "winner": 2,
+          "trace": "70df0e1351e810008109d2c49dd77177a1f24e3357dbba17fcbd7272a4bccf7c"
+        },
+        "end_of_own_turn": [
+          {
+            "turn": 58,
+            "points": 7,
+            "award": true,
+            "hand": [
+              2,
+              0,
+              1,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 62,
+            "points": 8,
+            "award": true,
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "turn": 66,
+            "points": 8,
+            "award": true,
+            "hand": [
+              0,
+              1,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        "purchases": [
+          {
+            "turn": 58,
+            "action": "MARITIME_TRADE",
+            "target": null,
+            "give": [
+              0,
+              4,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "turn": 58,
+            "action": "BUILD_CITY",
+            "target": 19,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_SETTLEMENT",
+            "target": 52,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 66,
+            "action": "BUILD_ROAD",
+            "target": 62,
+            "give": null,
+            "receive": null
+          }
+        ]
+      },
+      "settlement": {
+        "end": {
+          "turn": 84,
+          "points": [
+            9,
+            8,
+            10,
+            7
+          ],
+          "winner": 2,
+          "trace": "03e428413db833344bca83df92c8dfebd7cd9ae341f3746466f82ed8bd1f996b"
+        },
+        "end_of_own_turn": [
+          {
+            "turn": 58,
+            "points": 7,
+            "award": true,
+            "hand": [
+              0,
+              2,
+              0,
+              0,
+              3
+            ]
+          },
+          {
+            "turn": 62,
+            "points": 7,
+            "award": true,
+            "hand": [
+              0,
+              1,
+              0,
+              0,
+              4
+            ]
+          },
+          {
+            "turn": 66,
+            "points": 8,
+            "award": true,
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              2
+            ]
+          }
+        ],
+        "purchases": [
+          {
+            "turn": 58,
+            "action": "BUILD_ROAD",
+            "target": 65,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 58,
+            "action": "BUILD_SETTLEMENT",
+            "target": 48,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 62,
+            "action": "BUILD_ROAD",
+            "target": 67,
+            "give": null,
+            "receive": null
+          },
+          {
+            "turn": 66,
+            "action": "BUILD_CITY",
+            "target": 19,
+            "give": null,
+            "receive": null
+          }
+        ]
+      }
+    }
+  ]
+}

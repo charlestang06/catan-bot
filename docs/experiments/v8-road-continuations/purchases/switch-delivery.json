@@ -1,0 +1,969 @@
+{
+  "panel_sha256": "6562394820c99265c419da545b785115e67c474ef6b6118698f10e0e24c91e37",
+  "changed_games": [
+    {
+      "board": 811352001,
+      "chance": 344586156217290367,
+      "layout": "3870fec7b25d1c061ef588147bc566aff1e9f7e697ebd208a865afb11fbbc62b",
+      "seat": 0,
+      "field": "mixed",
+      "root": 196,
+      "stock": {
+        "end": {
+          "points": [
+            11,
+            7,
+            8,
+            3
+          ],
+          "trace": "0f8d05fdc23a8c762f4449a41a1fa8f8ceeaf9111fc78537a1fff6105ddb26a6",
+          "turn": 86,
+          "winner": 0
+        },
+        "end_of_own_turns": [
+          {
+            "turn": 54,
+            "points": 6,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              1
+            ],
+            "award": false
+          },
+          {
+            "turn": 58,
+            "points": 6,
+            "hand": [
+              1,
+              0,
+              0,
+              2,
+              1
+            ],
+            "award": false
+          },
+          {
+            "turn": 62,
+            "points": 6,
+            "hand": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "award": false
+          }
+        ],
+        "purchases": [
+          [
+            54,
+            "BUILD_SETTLEMENT",
+            47
+          ],
+          [
+            58,
+            "BUILD_ROAD",
+            43
+          ],
+          [
+            62,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            62,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            66,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            70,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            78,
+            "BUILD_ROAD",
+            39
+          ],
+          [
+            86,
+            "BUILD_ROAD",
+            16
+          ],
+          [
+            86,
+            "BUILD_ROAD",
+            17
+          ]
+        ],
+        "starting_award": null,
+        "award_transfers": [
+          {
+            "turn": 63,
+            "actor": 1,
+            "action": "BUILD_ROAD",
+            "target": 27,
+            "from": null,
+            "to": 1
+          },
+          {
+            "turn": 86,
+            "actor": 0,
+            "action": "BUILD_ROAD",
+            "target": 17,
+            "from": 1,
+            "to": 0
+          }
+        ],
+        "final_holder": 0,
+        "settlements_after_decision": [
+          [
+            54,
+            47
+          ]
+        ],
+        "winning_action": [
+          338,
+          86,
+          0,
+          "act",
+          {
+            "kind": "BUILD_ROAD",
+            "target": 17,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      },
+      "candidate": {
+        "end": {
+          "points": [
+            9,
+            10,
+            8,
+            3
+          ],
+          "trace": "0649fdec24c2a3744bd458a57082d6a70620f650ac303c76d1fa3e313c396b03",
+          "turn": 83,
+          "winner": 1
+        },
+        "end_of_own_turns": [
+          {
+            "turn": 54,
+            "points": 6,
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            "award": false
+          },
+          {
+            "turn": 58,
+            "points": 8,
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "award": true
+          },
+          {
+            "turn": 62,
+            "points": 8,
+            "hand": [
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "award": true
+          }
+        ],
+        "purchases": [
+          [
+            54,
+            "BUILD_ROAD",
+            62
+          ],
+          [
+            54,
+            "BUILD_SETTLEMENT",
+            45
+          ],
+          [
+            58,
+            "BUILD_ROAD",
+            23
+          ],
+          [
+            62,
+            "BUILD_ROAD",
+            43
+          ],
+          [
+            66,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            66,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            74,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            78,
+            "BUILD_ROAD",
+            57
+          ],
+          [
+            82,
+            "BUILD_ROAD",
+            55
+          ]
+        ],
+        "starting_award": null,
+        "award_transfers": [
+          {
+            "turn": 58,
+            "actor": 0,
+            "action": "BUILD_ROAD",
+            "target": 23,
+            "from": null,
+            "to": 0
+          },
+          {
+            "turn": 63,
+            "actor": 1,
+            "action": "BUILD_ROAD",
+            "target": 27,
+            "from": 0,
+            "to": 1
+          }
+        ],
+        "final_holder": 1,
+        "settlements_after_decision": [
+          [
+            54,
+            45
+          ]
+        ],
+        "winning_action": [
+          327,
+          83,
+          1,
+          "act",
+          {
+            "kind": "BUILD_CITY",
+            "target": 15,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      }
+    },
+    {
+      "board": 811352004,
+      "chance": 12421278659467276315,
+      "layout": "4c8caf349ec751c60504268336fec3501ae9fb89ea7a36c965bbd89b0cea67ca",
+      "seat": 2,
+      "field": "peers",
+      "root": 176,
+      "stock": {
+        "end": {
+          "points": [
+            9,
+            9,
+            10,
+            9
+          ],
+          "trace": "8c100c38b9dbf4130aacfc5abb38502d6f07595af535c9290d7577aa35b0cb9f",
+          "turn": 72,
+          "winner": 2
+        },
+        "end_of_own_turns": [
+          {
+            "turn": 44,
+            "points": 6,
+            "hand": [
+              0,
+              0,
+              0,
+              2,
+              2
+            ],
+            "award": false
+          },
+          {
+            "turn": 48,
+            "points": 7,
+            "hand": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "award": false
+          },
+          {
+            "turn": 52,
+            "points": 8,
+            "hand": [
+              0,
+              3,
+              0,
+              0,
+              0
+            ],
+            "award": false
+          }
+        ],
+        "purchases": [
+          [
+            44,
+            "BUILD_SETTLEMENT",
+            30
+          ],
+          [
+            44,
+            "BUILD_ROAD",
+            55
+          ],
+          [
+            48,
+            "BUILD_CITY",
+            10
+          ],
+          [
+            48,
+            "BUILD_ROAD",
+            54
+          ],
+          [
+            52,
+            "BUILD_SETTLEMENT",
+            41
+          ],
+          [
+            60,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            60,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            60,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            64,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            64,
+            "BUILD_ROAD",
+            9
+          ],
+          [
+            72,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ]
+        ],
+        "starting_award": 3,
+        "award_transfers": [],
+        "final_holder": 3,
+        "settlements_after_decision": [
+          [
+            44,
+            30
+          ],
+          [
+            52,
+            41
+          ]
+        ],
+        "winning_action": [
+          321,
+          72,
+          2,
+          "act",
+          {
+            "kind": "BUY_DEVELOPMENT_CARD",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      },
+      "candidate": {
+        "end": {
+          "points": [
+            9,
+            9,
+            9,
+            10
+          ],
+          "trace": "016c539a8728fbc51fbc442bc2e5dba6ed1b74b0bbf25f289731d9a9f56f6cdc",
+          "turn": 69,
+          "winner": 3
+        },
+        "end_of_own_turns": [
+          {
+            "turn": 44,
+            "points": 8,
+            "hand": [
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            "award": true
+          },
+          {
+            "turn": 48,
+            "points": 7,
+            "hand": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "award": false
+          },
+          {
+            "turn": 52,
+            "points": 7,
+            "hand": [
+              0,
+              2,
+              1,
+              0,
+              0
+            ],
+            "award": false
+          }
+        ],
+        "purchases": [
+          [
+            44,
+            "BUILD_CITY",
+            10
+          ],
+          [
+            44,
+            "BUILD_ROAD",
+            39
+          ],
+          [
+            44,
+            "BUILD_ROAD",
+            40
+          ],
+          [
+            48,
+            "BUILD_SETTLEMENT",
+            30
+          ],
+          [
+            52,
+            "BUILD_ROAD",
+            55
+          ],
+          [
+            52,
+            "BUILD_ROAD",
+            54
+          ],
+          [
+            56,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            60,
+            "BUILD_SETTLEMENT",
+            41
+          ],
+          [
+            60,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            60,
+            "BUILD_ROAD",
+            8
+          ],
+          [
+            64,
+            "BUILD_ROAD",
+            9
+          ]
+        ],
+        "starting_award": 3,
+        "award_transfers": [
+          {
+            "turn": 44,
+            "actor": 2,
+            "action": "BUILD_ROAD",
+            "target": 40,
+            "from": 3,
+            "to": 2
+          },
+          {
+            "turn": 45,
+            "actor": 3,
+            "action": "BUILD_ROAD",
+            "target": 1,
+            "from": 2,
+            "to": 3
+          }
+        ],
+        "final_holder": 3,
+        "settlements_after_decision": [
+          [
+            48,
+            30
+          ],
+          [
+            60,
+            41
+          ]
+        ],
+        "winning_action": [
+          301,
+          69,
+          3,
+          "act",
+          {
+            "kind": "BUILD_SETTLEMENT",
+            "target": 50,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      }
+    },
+    {
+      "board": 811352005,
+      "chance": 14926485496620128581,
+      "layout": "4e7ccd86efc9ba577750329e0e39898e9c860a5ccdca5ebb0d250b473f8479a8",
+      "seat": 2,
+      "field": "mixed",
+      "root": 199,
+      "stock": {
+        "end": {
+          "points": [
+            9,
+            6,
+            10,
+            7
+          ],
+          "trace": "ca1198e26c9aed1fd3b199d093ae10da9e5cea267ad089311dc0912711290a01",
+          "turn": 96,
+          "winner": 2
+        },
+        "end_of_own_turns": [
+          {
+            "turn": 52,
+            "points": 5,
+            "hand": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "award": false
+          },
+          {
+            "turn": 56,
+            "points": 5,
+            "hand": [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "award": false
+          },
+          {
+            "turn": 60,
+            "points": 7,
+            "hand": [
+              0,
+              0,
+              2,
+              1,
+              0
+            ],
+            "award": true
+          }
+        ],
+        "purchases": [
+          [
+            52,
+            "BUILD_ROAD",
+            9
+          ],
+          [
+            52,
+            "BUILD_SETTLEMENT",
+            23
+          ],
+          [
+            52,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            60,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            64,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            68,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            68,
+            "BUILD_ROAD",
+            14
+          ],
+          [
+            72,
+            "BUILD_ROAD",
+            15
+          ],
+          [
+            72,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            76,
+            "BUILD_ROAD",
+            13
+          ],
+          [
+            80,
+            "BUILD_ROAD",
+            41
+          ],
+          [
+            88,
+            "BUILD_ROAD",
+            42
+          ],
+          [
+            88,
+            "BUILD_ROAD",
+            40
+          ],
+          [
+            92,
+            "BUILD_ROAD",
+            0
+          ],
+          [
+            96,
+            "BUILD_CITY",
+            1
+          ]
+        ],
+        "starting_award": null,
+        "award_transfers": [
+          {
+            "turn": 60,
+            "actor": 2,
+            "action": "BUILD_ROAD",
+            "target": 11,
+            "from": null,
+            "to": 2
+          }
+        ],
+        "final_holder": 2,
+        "settlements_after_decision": [
+          [
+            52,
+            23
+          ],
+          [
+            68,
+            10
+          ]
+        ],
+        "winning_action": [
+          417,
+          96,
+          2,
+          "act",
+          {
+            "kind": "BUILD_CITY",
+            "target": 1,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      },
+      "candidate": {
+        "end": {
+          "points": [
+            10,
+            4,
+            8,
+            6
+          ],
+          "trace": "06f9562682d1f640d6d93f0ecf1fb9bb478bf5310f29a2fb47f2b56dd1e5d5ad",
+          "turn": 70,
+          "winner": 0
+        },
+        "end_of_own_turns": [
+          {
+            "turn": 52,
+            "points": 6,
+            "hand": [
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            "award": true
+          },
+          {
+            "turn": 56,
+            "points": 6,
+            "hand": [
+              0,
+              0,
+              2,
+              2,
+              0
+            ],
+            "award": true
+          },
+          {
+            "turn": 60,
+            "points": 7,
+            "hand": [
+              1,
+              0,
+              2,
+              1,
+              0
+            ],
+            "award": true
+          }
+        ],
+        "purchases": [
+          [
+            52,
+            "BUILD_ROAD",
+            9
+          ],
+          [
+            52,
+            "BUILD_ROAD",
+            3
+          ],
+          [
+            52,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            60,
+            "BUILD_SETTLEMENT",
+            23
+          ],
+          [
+            64,
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          [
+            64,
+            "BUILD_ROAD",
+            11
+          ],
+          [
+            68,
+            "BUILD_SETTLEMENT",
+            10
+          ],
+          [
+            68,
+            "BUILD_ROAD",
+            14
+          ]
+        ],
+        "starting_award": null,
+        "award_transfers": [
+          {
+            "turn": 52,
+            "actor": 2,
+            "action": "BUILD_ROAD",
+            "target": 3,
+            "from": null,
+            "to": 2
+          }
+        ],
+        "final_holder": 2,
+        "settlements_after_decision": [
+          [
+            60,
+            23
+          ],
+          [
+            68,
+            10
+          ]
+        ],
+        "winning_action": [
+          291,
+          70,
+          0,
+          "act",
+          {
+            "kind": "BUY_DEVELOPMENT_CARD",
+            "target": null,
+            "resource": null,
+            "second_resource": null,
+            "partner": null,
+            "give": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "receive": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "offer_id": null
+          }
+        ]
+      }
+    }
+  ]
+}
