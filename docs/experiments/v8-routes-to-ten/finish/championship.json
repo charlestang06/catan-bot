@@ -1,0 +1,1536 @@
+{
+  "groups": {
+    "other_five_plus": {
+      "turns": 2052,
+      "cards": {
+        "knight": {
+          "plays": 353,
+          "before_last_public_score": 83,
+          "subsequent_scoring_building": 49,
+          "postroll_before_score": 25,
+          "subsequent_bank_before_last_score": 29,
+          "army_then_another_score": 7
+        },
+        "road_building": {
+          "plays": 52,
+          "before_last_public_score": 28,
+          "postroll_before_score": 28,
+          "subsequent_scoring_building": 23,
+          "subsequent_bank_before_last_score": 7
+        },
+        "year_of_plenty": {
+          "plays": 50,
+          "before_last_public_score": 29,
+          "postroll_before_score": 29,
+          "subsequent_scoring_building": 28,
+          "subsequent_bank_before_last_score": 6
+        },
+        "monopoly": {
+          "plays": 51,
+          "before_last_public_score": 31,
+          "postroll_before_score": 31,
+          "subsequent_bank_before_last_score": 24,
+          "subsequent_scoring_building": 29
+        }
+      }
+    },
+    "winning": {
+      "turns": 105,
+      "cards": {
+        "road_building": {
+          "plays": 8,
+          "before_last_public_score": 8,
+          "postroll_before_score": 8,
+          "subsequent_scoring_building": 6,
+          "subsequent_bank_before_last_score": 3
+        },
+        "monopoly": {
+          "plays": 17,
+          "before_last_public_score": 17,
+          "postroll_before_score": 17,
+          "subsequent_bank_before_last_score": 15,
+          "subsequent_scoring_building": 15
+        },
+        "knight": {
+          "plays": 16,
+          "before_last_public_score": 15,
+          "postroll_before_score": 11,
+          "subsequent_scoring_building": 10,
+          "subsequent_bank_before_last_score": 6,
+          "army_then_another_score": 4
+        },
+        "year_of_plenty": {
+          "plays": 13,
+          "before_last_public_score": 13,
+          "postroll_before_score": 12,
+          "subsequent_scoring_building": 11,
+          "subsequent_bank_before_last_score": 5
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "game": "-NrpPa-bIkxIsZkWbC3W",
+      "seat": 4,
+      "start_visible": 8,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          4,
+          "monopoly"
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood",
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "brick",
+            "sheep"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NrlQhPEIm4IKuAuxHfj",
+      "seat": 3,
+      "start_visible": 8,
+      "card": "knight",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "knight"
+        ],
+        [
+          "move_robber",
+          3
+        ],
+        [
+          "rob",
+          3,
+          1
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood",
+            "ore",
+            "ore",
+            "ore"
+          ],
+          [
+            "wheat",
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NrhJjUusyFp2Z04fzwE",
+      "seat": 1,
+      "start_visible": 6,
+      "card": "road_building",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          1,
+          "road_building"
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "longest_road",
+          1
+        ],
+        [
+          "trade",
+          1,
+          "bank",
+          [
+            "brick",
+            "brick",
+            "brick"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          1,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-Nrh7A9kxQSt88rq1DCn",
+      "seat": 2,
+      "start_visible": 5,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "monopoly"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat"
+          ],
+          [
+            "wood",
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "road"
+        ],
+        [
+          "build",
+          2,
+          "road"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat"
+          ],
+          [
+            "wood",
+            "brick"
+          ]
+        ],
+        [
+          "buy_dev",
+          2
+        ],
+        [
+          "build",
+          2,
+          "road"
+        ],
+        [
+          "longest_road",
+          2
+        ]
+      ]
+    },
+    {
+      "game": "-NrfZV_RjqpO1ShRGx-f",
+      "seat": 3,
+      "start_visible": 8,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "monopoly"
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat"
+          ],
+          [
+            "ore",
+            "ore"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "city"
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "wheat",
+            "wheat",
+            "wheat"
+          ],
+          [
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "build",
+          3,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-Nre3M98DGvnNIb6mHhm",
+      "seat": 1,
+      "start_visible": 5,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          1,
+          "monopoly"
+        ],
+        [
+          "build",
+          1,
+          "city"
+        ],
+        [
+          "trade",
+          1,
+          "bank",
+          [
+            "sheep",
+            "sheep",
+            "sheep"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "buy_dev",
+          1
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "longest_road",
+          1
+        ]
+      ]
+    },
+    {
+      "game": "-NrdvChWHnQMGQ3PFL0S",
+      "seat": 3,
+      "start_visible": 8,
+      "card": "road_building",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "road_building"
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "wood",
+            "wood"
+          ],
+          [
+            "ore"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "city"
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "longest_road",
+          3
+        ]
+      ]
+    },
+    {
+      "game": "-Nrbuf5w6c0bxaxKjd2Z",
+      "seat": 4,
+      "start_visible": 7,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          4,
+          "monopoly"
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "wheat",
+            "wheat",
+            "wheat"
+          ],
+          [
+            "wood",
+            "wood",
+            "wood",
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "longest_road",
+          4
+        ]
+      ]
+    },
+    {
+      "game": "-Nr_xmG0RCtHDqNt3jkL",
+      "seat": 2,
+      "start_visible": 5,
+      "card": "year_of_plenty",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "year_of_plenty"
+        ],
+        [
+          "production_or_grant",
+          2,
+          "brick",
+          "wheat"
+        ],
+        [
+          "build",
+          2,
+          "settlement"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NrRieP95pQGYOkIcnH8",
+      "seat": 1,
+      "start_visible": 9,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          1,
+          "monopoly"
+        ],
+        [
+          "trade",
+          1,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood",
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "sheep",
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          1,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NrQYbGhbFOEhMebKx2k",
+      "seat": 4,
+      "start_visible": 7,
+      "card": "road_building",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          4,
+          "road_building"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "sheep",
+            "sheep",
+            "sheep"
+          ],
+          [
+            "brick"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NrGNInVPjCdGCWBOfIN",
+      "seat": 2,
+      "start_visible": 5,
+      "card": "knight",
+      "postroll": false,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "knight"
+        ],
+        [
+          "largest_army",
+          2
+        ],
+        [
+          "move_robber",
+          2
+        ],
+        [
+          "rob",
+          2,
+          4
+        ],
+        [
+          "roll",
+          2,
+          2,
+          4
+        ],
+        [
+          "production_or_grant",
+          2,
+          "wheat",
+          "wheat",
+          "wheat",
+          "ore",
+          "ore"
+        ],
+        [
+          "production_or_grant",
+          3,
+          "ore",
+          "ore"
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "wheat",
+            "wheat",
+            "wheat"
+          ],
+          [
+            "brick"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-Nr8Yzfy0ZR39HXbCifS",
+      "seat": 1,
+      "start_visible": 7,
+      "card": "year_of_plenty",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          1,
+          "year_of_plenty"
+        ],
+        [
+          "production_or_grant",
+          1,
+          "wood",
+          "ore"
+        ],
+        [
+          "buy_dev",
+          1
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "trade",
+          1,
+          "bank",
+          [
+            "sheep",
+            "sheep",
+            "sheep"
+          ],
+          [
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "longest_road",
+          1
+        ]
+      ]
+    },
+    {
+      "game": "-Nr2h3mie8oOEtGPChp8",
+      "seat": 3,
+      "start_visible": 9,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "monopoly"
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "build",
+          3,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NqdsjORYB-f-suLs2Sv",
+      "seat": 3,
+      "start_visible": 6,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "monopoly"
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "brick",
+            "brick",
+            "brick",
+            "brick",
+            "brick",
+            "brick",
+            "brick",
+            "brick",
+            "brick",
+            "ore",
+            "ore"
+          ],
+          [
+            "wood",
+            "wood",
+            "wood",
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "longest_road",
+          3
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "ore",
+            "ore",
+            "ore",
+            "ore"
+          ],
+          [
+            "wood",
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NqZljzUaXdlPB6EkQu9",
+      "seat": 2,
+      "start_visible": 7,
+      "card": "year_of_plenty",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "year_of_plenty"
+        ],
+        [
+          "production_or_grant",
+          2,
+          "ore",
+          "ore"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "brick",
+            "brick",
+            "brick"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NqVHn6Xympd3j-zK_kc",
+      "seat": 1,
+      "start_visible": 9,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          1,
+          "monopoly"
+        ],
+        [
+          "trade",
+          1,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "sheep"
+          ]
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "build",
+          1,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-Nq5Ge3L69J-23dNxd2y",
+      "seat": 3,
+      "start_visible": 7,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "monopoly"
+        ],
+        [
+          "build",
+          3,
+          "city"
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood",
+            "sheep",
+            "sheep"
+          ],
+          [
+            "wheat",
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-Nq4lksew1fcqkXTmPPf",
+      "seat": 2,
+      "start_visible": 7,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "monopoly"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "ore"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-Nq4GWhTsM8IDIKGKsrh",
+      "seat": 4,
+      "start_visible": 6,
+      "card": "knight",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          4,
+          "knight"
+        ],
+        [
+          "move_robber",
+          4
+        ],
+        [
+          "rob",
+          4,
+          2
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "brick",
+            "brick",
+            "sheep",
+            "sheep",
+            "sheep"
+          ],
+          [
+            "ore",
+            "ore"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-Nq-GcGWC464TbZJX3A0",
+      "seat": 2,
+      "start_visible": 7,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "monopoly"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep"
+          ],
+          [
+            "wood",
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "road"
+        ],
+        [
+          "build",
+          2,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NpvpXC5EvJKrvMyvphI",
+      "seat": 4,
+      "start_visible": 6,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          4,
+          "monopoly"
+        ],
+        [
+          "build",
+          4,
+          "settlement"
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "brick"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "build",
+          4,
+          "road"
+        ],
+        [
+          "longest_road",
+          4
+        ]
+      ]
+    },
+    {
+      "game": "-Npq15030-hYUphBBN64",
+      "seat": 2,
+      "start_visible": 5,
+      "card": "knight",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "knight"
+        ],
+        [
+          "largest_army",
+          2
+        ],
+        [
+          "move_robber",
+          2
+        ],
+        [
+          "rob",
+          2,
+          3
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "brick",
+            "brick",
+            "sheep",
+            "sheep",
+            "sheep",
+            "sheep"
+          ],
+          [
+            "ore",
+            "ore",
+            "ore"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NpnuxRVvNfbqz41U6Tp",
+      "seat": 4,
+      "start_visible": 8,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          4,
+          "monopoly"
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "ore",
+            "ore",
+            "ore",
+            "ore"
+          ],
+          [
+            "wood"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "settlement"
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "sheep",
+            "sheep",
+            "sheep",
+            "ore",
+            "ore",
+            "ore"
+          ],
+          [
+            "wheat",
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          4,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NpmLOrGRHXfO3Ai_giq",
+      "seat": 3,
+      "start_visible": 6,
+      "card": "monopoly",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "monopoly"
+        ],
+        [
+          "trade",
+          3,
+          "bank",
+          [
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat",
+            "wheat"
+          ],
+          [
+            "wood",
+            "brick"
+          ]
+        ],
+        [
+          "build",
+          3,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NpkwPgPb_1W9_eOtHg7",
+      "seat": 3,
+      "start_visible": 6,
+      "card": "knight",
+      "postroll": false,
+      "phase_events": [
+        [
+          "play_dev",
+          3,
+          "knight"
+        ],
+        [
+          "largest_army",
+          3
+        ],
+        [
+          "move_robber",
+          3
+        ],
+        [
+          "rob",
+          3,
+          4
+        ],
+        [
+          "roll",
+          3,
+          5,
+          2
+        ],
+        [
+          "move_robber",
+          3
+        ],
+        [
+          "rob",
+          3,
+          4
+        ],
+        [
+          "build",
+          3,
+          "road"
+        ],
+        [
+          "build",
+          3,
+          "settlement"
+        ]
+      ]
+    },
+    {
+      "game": "-NpkYIYPhmUSZHXOCDFE",
+      "seat": 4,
+      "start_visible": 8,
+      "card": "knight",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          4,
+          "knight"
+        ],
+        [
+          "move_robber",
+          4
+        ],
+        [
+          "rob",
+          4,
+          1
+        ],
+        [
+          "trade",
+          4,
+          "bank",
+          [
+            "wheat",
+            "wheat"
+          ],
+          [
+            "sheep"
+          ]
+        ],
+        [
+          "buy_dev",
+          4
+        ],
+        [
+          "build",
+          4,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NpfJb65TkRXoYawaYHk",
+      "seat": 1,
+      "start_visible": 9,
+      "card": "year_of_plenty",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          1,
+          "year_of_plenty"
+        ],
+        [
+          "production_or_grant",
+          1,
+          "ore",
+          "ore"
+        ],
+        [
+          "trade",
+          1,
+          "bank",
+          [
+            "wheat",
+            "wheat"
+          ],
+          [
+            "ore"
+          ]
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "build",
+          1,
+          "road"
+        ],
+        [
+          "build",
+          1,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NpeXTWGx56jrbyeDTsL",
+      "seat": 1,
+      "start_visible": 6,
+      "card": "knight",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          1,
+          "knight"
+        ],
+        [
+          "largest_army",
+          1
+        ],
+        [
+          "move_robber",
+          1
+        ],
+        [
+          "rob",
+          1,
+          4
+        ],
+        [
+          "trade",
+          1,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "wheat"
+          ]
+        ],
+        [
+          "build",
+          1,
+          "city"
+        ]
+      ]
+    },
+    {
+      "game": "-NpdrsORNAEtrk7ckbD7",
+      "seat": 2,
+      "start_visible": 6,
+      "card": "year_of_plenty",
+      "postroll": true,
+      "phase_events": [
+        [
+          "play_dev",
+          2,
+          "year_of_plenty"
+        ],
+        [
+          "production_or_grant",
+          2,
+          "ore",
+          "ore"
+        ],
+        [
+          "trade",
+          2,
+          "bank",
+          [
+            "wood",
+            "wood",
+            "wood"
+          ],
+          [
+            "ore"
+          ]
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ],
+        [
+          "build",
+          2,
+          "city"
+        ]
+      ]
+    }
+  ]
+}

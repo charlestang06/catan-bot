@@ -1,0 +1,296 @@
+{
+  "sha256": "922e2ee135aa9f830e93ef5da3853dbf61135d615edad91832d070ea60202c2d",
+  "groups": {
+    "all": {
+      "boards": 96,
+      "arms": {
+        "stock": {
+          "wins": 39,
+          "mean_final_points": 7.90625,
+          "same_trace_as_stock": 96,
+          "named": 16,
+          "can_pay_after_discard": 13,
+          "can_pay_first_window": 14,
+          "scored_named_target": 12,
+          "suppressed_offers": 0,
+          "target_kinds": {
+            "BUILD_CITY": 6,
+            "BUILD_SETTLEMENT": 7,
+            "BUILD_ROAD": 3
+          },
+          "stops": {
+            "scoring_build": 12,
+            "no_own_window": 1,
+            "ended_turn": 3
+          }
+        },
+        "hand": {
+          "wins": 38,
+          "mean_final_points": 7.885416666666667,
+          "same_trace_as_stock": 87,
+          "named": 16,
+          "can_pay_after_discard": 16,
+          "can_pay_first_window": 16,
+          "scored_named_target": 14,
+          "suppressed_offers": 0,
+          "target_kinds": {
+            "BUILD_CITY": 6,
+            "BUILD_SETTLEMENT": 7,
+            "BUILD_ROAD": 3
+          },
+          "stops": {
+            "scoring_build": 14,
+            "no_own_window": 1,
+            "ended_turn": 1
+          }
+        },
+        "follow": {
+          "wins": 38,
+          "mean_final_points": 7.895833333333333,
+          "same_trace_as_stock": 86,
+          "named": 16,
+          "can_pay_after_discard": 16,
+          "can_pay_first_window": 16,
+          "scored_named_target": 15,
+          "suppressed_offers": 2,
+          "target_kinds": {
+            "BUILD_CITY": 6,
+            "BUILD_SETTLEMENT": 7,
+            "BUILD_ROAD": 3
+          },
+          "stops": {
+            "scoring_build": 15,
+            "stock_finish": 1
+          }
+        }
+      },
+      "comparisons": {
+        "hand_vs_stock": {
+          "gains": 0,
+          "losses": 1,
+          "difference_pp": -1.0416666666666665,
+          "board_bootstrap_95_pp": [
+            -3.125,
+            0.0
+          ],
+          "newly_preserved": 3,
+          "additional_exact_builds": 2
+        },
+        "follow_vs_hand": {
+          "gains": 0,
+          "losses": 0,
+          "difference_pp": 0.0,
+          "board_bootstrap_95_pp": [
+            0.0,
+            0.0
+          ],
+          "newly_preserved": 0,
+          "additional_exact_builds": 1
+        },
+        "follow_vs_stock": {
+          "gains": 0,
+          "losses": 1,
+          "difference_pp": -1.0416666666666665,
+          "board_bootstrap_95_pp": [
+            -3.125,
+            0.0
+          ],
+          "newly_preserved": 3,
+          "additional_exact_builds": 3
+        }
+      }
+    },
+    "peers": {
+      "boards": 48,
+      "arms": {
+        "stock": {
+          "wins": 14,
+          "mean_final_points": 7.458333333333333,
+          "same_trace_as_stock": 48,
+          "named": 4,
+          "can_pay_after_discard": 3,
+          "can_pay_first_window": 3,
+          "scored_named_target": 3,
+          "suppressed_offers": 0,
+          "target_kinds": {
+            "BUILD_CITY": 2,
+            "BUILD_SETTLEMENT": 2
+          },
+          "stops": {
+            "scoring_build": 3,
+            "ended_turn": 1
+          }
+        },
+        "hand": {
+          "wins": 14,
+          "mean_final_points": 7.458333333333333,
+          "same_trace_as_stock": 47,
+          "named": 4,
+          "can_pay_after_discard": 4,
+          "can_pay_first_window": 4,
+          "scored_named_target": 4,
+          "suppressed_offers": 0,
+          "target_kinds": {
+            "BUILD_CITY": 2,
+            "BUILD_SETTLEMENT": 2
+          },
+          "stops": {
+            "scoring_build": 4
+          }
+        },
+        "follow": {
+          "wins": 14,
+          "mean_final_points": 7.458333333333333,
+          "same_trace_as_stock": 47,
+          "named": 4,
+          "can_pay_after_discard": 4,
+          "can_pay_first_window": 4,
+          "scored_named_target": 4,
+          "suppressed_offers": 0,
+          "target_kinds": {
+            "BUILD_CITY": 2,
+            "BUILD_SETTLEMENT": 2
+          },
+          "stops": {
+            "scoring_build": 4
+          }
+        }
+      },
+      "comparisons": {
+        "hand_vs_stock": {
+          "gains": 0,
+          "losses": 0,
+          "difference_pp": 0.0,
+          "board_bootstrap_95_pp": [
+            0.0,
+            0.0
+          ],
+          "newly_preserved": 1,
+          "additional_exact_builds": 1
+        },
+        "follow_vs_hand": {
+          "gains": 0,
+          "losses": 0,
+          "difference_pp": 0.0,
+          "board_bootstrap_95_pp": [
+            0.0,
+            0.0
+          ],
+          "newly_preserved": 0,
+          "additional_exact_builds": 0
+        },
+        "follow_vs_stock": {
+          "gains": 0,
+          "losses": 0,
+          "difference_pp": 0.0,
+          "board_bootstrap_95_pp": [
+            0.0,
+            0.0
+          ],
+          "newly_preserved": 1,
+          "additional_exact_builds": 1
+        }
+      }
+    },
+    "mixed": {
+      "boards": 48,
+      "arms": {
+        "stock": {
+          "wins": 25,
+          "mean_final_points": 8.354166666666666,
+          "same_trace_as_stock": 48,
+          "named": 12,
+          "can_pay_after_discard": 10,
+          "can_pay_first_window": 11,
+          "scored_named_target": 9,
+          "suppressed_offers": 0,
+          "target_kinds": {
+            "BUILD_CITY": 4,
+            "BUILD_SETTLEMENT": 5,
+            "BUILD_ROAD": 3
+          },
+          "stops": {
+            "scoring_build": 9,
+            "no_own_window": 1,
+            "ended_turn": 2
+          }
+        },
+        "hand": {
+          "wins": 24,
+          "mean_final_points": 8.3125,
+          "same_trace_as_stock": 40,
+          "named": 12,
+          "can_pay_after_discard": 12,
+          "can_pay_first_window": 12,
+          "scored_named_target": 10,
+          "suppressed_offers": 0,
+          "target_kinds": {
+            "BUILD_CITY": 4,
+            "BUILD_SETTLEMENT": 5,
+            "BUILD_ROAD": 3
+          },
+          "stops": {
+            "scoring_build": 10,
+            "no_own_window": 1,
+            "ended_turn": 1
+          }
+        },
+        "follow": {
+          "wins": 24,
+          "mean_final_points": 8.333333333333334,
+          "same_trace_as_stock": 39,
+          "named": 12,
+          "can_pay_after_discard": 12,
+          "can_pay_first_window": 12,
+          "scored_named_target": 11,
+          "suppressed_offers": 2,
+          "target_kinds": {
+            "BUILD_CITY": 4,
+            "BUILD_SETTLEMENT": 5,
+            "BUILD_ROAD": 3
+          },
+          "stops": {
+            "scoring_build": 11,
+            "stock_finish": 1
+          }
+        }
+      },
+      "comparisons": {
+        "hand_vs_stock": {
+          "gains": 0,
+          "losses": 1,
+          "difference_pp": -2.083333333333333,
+          "board_bootstrap_95_pp": [
+            -6.25,
+            0.0
+          ],
+          "newly_preserved": 2,
+          "additional_exact_builds": 1
+        },
+        "follow_vs_hand": {
+          "gains": 0,
+          "losses": 0,
+          "difference_pp": 0.0,
+          "board_bootstrap_95_pp": [
+            0.0,
+            0.0
+          ],
+          "newly_preserved": 0,
+          "additional_exact_builds": 1
+        },
+        "follow_vs_stock": {
+          "gains": 0,
+          "losses": 1,
+          "difference_pp": -2.083333333333333,
+          "board_bootstrap_95_pp": [
+            -6.25,
+            0.0
+          ],
+          "newly_preserved": 2,
+          "additional_exact_builds": 2
+        }
+      }
+    }
+  },
+  "advance": []
+}

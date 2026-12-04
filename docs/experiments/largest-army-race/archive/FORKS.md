@@ -1,0 +1,5 @@
+# Additional continuations at disagreements
+
+The new 128-board position screen produced two disagreements among 54 eligible purchases. To see more of the decisions that distinguish the Army rule, reprice all 177 eligible player observations on the previous 384-board waiting-cost position panel. Include all disagreements up to eight, ordered by the SHA-256 of `998618 <board>` if a cap is needed. Selection reads only the public position and frozen policy choices.
+
+Generate 16 new paired futures per selected position from domain 998618. Both branches retain the original hidden hands and planning history, reshuffle the remaining deck, share turn-indexed rolls and indexed steals, and use stock v8 after the forced purchase. The candidate is frozen. Compare its action with the released pricer for eventual wins, Army claims and holding after four own turns, cities, and the rival finishing within the horizon. Report the earlier screen separately from the new primary board experiment. Historical layouts may have helped motivate the policy. These are new continuations targeted at disagreements, so the resulting win fraction applies to those boards.

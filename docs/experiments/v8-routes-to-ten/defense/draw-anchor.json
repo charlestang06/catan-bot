@@ -1,0 +1,300 @@
+{
+  "board": 811210084,
+  "seat": 2,
+  "root_version": 294,
+  "stock": {
+    "winner": 2,
+    "turn": 72,
+    "points": [
+      7,
+      7,
+      10,
+      9
+    ],
+    "trace": "8bc2c1ab229b045876defef822b83fa8d1b21a7d5d3018bd882f5f6e9a7f3d03",
+    "deck": "f47a1ada2b746a677bb6d6dce09b1acded107e346de468c77f237bc0e959bc56",
+    "offers": 4,
+    "accepted": 2
+  },
+  "treatment": {
+    "winner": 3,
+    "turn": 69,
+    "points": [
+      6,
+      7,
+      9,
+      10
+    ],
+    "trace": "f335df6eb71ed623ca0dd8a60db283b55c923637eb384c5eb398ddca45c75858",
+    "deck": "f47a1ada2b746a677bb6d6dce09b1acded107e346de468c77f237bc0e959bc56",
+    "offers": 4,
+    "accepted": 2,
+    "root": {
+      "origin": "robber",
+      "version": 294,
+      "turn": 68,
+      "turn_owner": 2,
+      "own_points": 9,
+      "points": [
+        6,
+        7,
+        8,
+        7
+      ],
+      "resources": [
+        6,
+        0,
+        2,
+        5
+      ],
+      "held_development": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "offer": null,
+      "stock": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 3
+        },
+        "attempted_draws": [
+          0,
+          0,
+          10,
+          2
+        ],
+        "winning_draws": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "wins": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "port_wins": 9,
+        "card_wins": 1
+      },
+      "selected": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 15
+        },
+        "attempted_draws": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "winning_draws": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "wins": [
+          0,
+          0,
+          12,
+          2
+        ],
+        "port_wins": 12,
+        "card_wins": 0
+      },
+      "changed": true
+    },
+    "counts": {
+      "robber_late": 1,
+      "robber_evaluated": 1
+    },
+    "responses": [
+      null,
+      null
+    ]
+  },
+  "comparisons": {
+    "stock": {
+      "primary": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 3
+        },
+        "wins": [
+          0,
+          0,
+          7,
+          0
+        ],
+        "port_wins": 7,
+        "card_wins": 0
+      },
+      "draw": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 3,
+          "target": 3
+        },
+        "attempted_draws": [
+          0,
+          0,
+          10,
+          2
+        ],
+        "winning_draws": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "wins": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "port_wins": 9,
+        "card_wins": 1
+      }
+    },
+    "former_prior": {
+      "primary": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 16
+        },
+        "wins": [
+          0,
+          0,
+          10,
+          0
+        ],
+        "port_wins": 9,
+        "card_wins": 0
+      },
+      "draw": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 16
+        },
+        "attempted_draws": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "winning_draws": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "wins": [
+          0,
+          0,
+          12,
+          2
+        ],
+        "port_wins": 12,
+        "card_wins": 0
+      }
+    },
+    "primary": {
+      "primary": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 15
+        },
+        "wins": [
+          0,
+          0,
+          10,
+          0
+        ],
+        "port_wins": 9,
+        "card_wins": 0
+      },
+      "draw": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 15
+        },
+        "attempted_draws": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "winning_draws": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "wins": [
+          0,
+          0,
+          12,
+          2
+        ],
+        "port_wins": 12,
+        "card_wins": 0
+      }
+    },
+    "followup": {
+      "primary": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 15
+        },
+        "wins": [
+          0,
+          0,
+          10,
+          0
+        ],
+        "port_wins": 9,
+        "card_wins": 0
+      },
+      "draw": {
+        "decision": {
+          "kind": "MOVE_ROBBER",
+          "partner": 0,
+          "target": 15
+        },
+        "attempted_draws": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "winning_draws": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "wins": [
+          0,
+          0,
+          12,
+          2
+        ],
+        "port_wins": 12,
+        "card_wins": 0
+      }
+    }
+  }
+}

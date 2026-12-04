@@ -1,0 +1,175 @@
+{
+  "journal_sha256": "93771b41ba1ab5a337acbc7e895ad2ce9674e1fa428beda186fa6e95565d2a1a",
+  "panels": {
+    "robber": {
+      "all": {
+        "counts": {
+          "boards": 96,
+          "stock_wins": 26,
+          "arm_wins": 25,
+          "gained": 0,
+          "lost": 1,
+          "changed": 8
+        },
+        "origins": {
+          "robber": 8
+        },
+        "trade_responses": {},
+        "eligible_menus": {
+          "robber_menus": 410,
+          "robber_late": 135,
+          "robber_evaluated": 135
+        },
+        "delta_pp": -1.0416666666666667,
+        "ci95_pp": [
+          -3.125,
+          0.0
+        ]
+      },
+      "peers": {
+        "counts": {
+          "boards": 48,
+          "stock_wins": 5,
+          "arm_wins": 4,
+          "gained": 0,
+          "lost": 1,
+          "changed": 6
+        },
+        "origins": {
+          "robber": 6
+        },
+        "trade_responses": {},
+        "eligible_menus": {
+          "robber_menus": 210,
+          "robber_late": 61,
+          "robber_evaluated": 61
+        },
+        "delta_pp": -2.0833333333333335,
+        "ci95_pp": [
+          -6.25,
+          0.0
+        ]
+      },
+      "mixed": {
+        "counts": {
+          "boards": 48,
+          "stock_wins": 21,
+          "arm_wins": 21,
+          "gained": 0,
+          "lost": 0,
+          "changed": 2
+        },
+        "origins": {
+          "robber": 2
+        },
+        "trade_responses": {},
+        "eligible_menus": {
+          "robber_menus": 200,
+          "robber_late": 74,
+          "robber_evaluated": 74
+        },
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "trade": {
+      "all": {
+        "counts": {
+          "boards": 96,
+          "stock_wins": 26,
+          "arm_wins": 25,
+          "gained": 0,
+          "lost": 1,
+          "changed": 29
+        },
+        "origins": {
+          "incoming": 26,
+          "outgoing": 3
+        },
+        "trade_responses": {
+          "ACCEPT_TRADE to REJECT_TRADE": 26,
+          "REJECT_TRADE to no_offer": 2,
+          "ACCEPT_TRADE to ACCEPT_TRADE": 1
+        },
+        "eligible_menus": {
+          "outgoing_menus": 647,
+          "incoming_menus": 479,
+          "outgoing_late": 145,
+          "outgoing_evaluated": 145,
+          "incoming_late": 90,
+          "incoming_evaluated": 90
+        },
+        "delta_pp": -1.0416666666666667,
+        "ci95_pp": [
+          -3.125,
+          0.0
+        ]
+      },
+      "peers": {
+        "counts": {
+          "boards": 48,
+          "stock_wins": 5,
+          "arm_wins": 5,
+          "gained": 0,
+          "lost": 0,
+          "changed": 16
+        },
+        "origins": {
+          "incoming": 15,
+          "outgoing": 1
+        },
+        "trade_responses": {
+          "ACCEPT_TRADE to REJECT_TRADE": 15,
+          "ACCEPT_TRADE to ACCEPT_TRADE": 1
+        },
+        "eligible_menus": {
+          "outgoing_menus": 317,
+          "incoming_menus": 322,
+          "outgoing_late": 66,
+          "outgoing_evaluated": 66,
+          "incoming_late": 52,
+          "incoming_evaluated": 52
+        },
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "mixed": {
+        "counts": {
+          "boards": 48,
+          "stock_wins": 21,
+          "arm_wins": 20,
+          "gained": 0,
+          "lost": 1,
+          "changed": 13
+        },
+        "origins": {
+          "outgoing": 2,
+          "incoming": 11
+        },
+        "trade_responses": {
+          "REJECT_TRADE to no_offer": 2,
+          "ACCEPT_TRADE to REJECT_TRADE": 11
+        },
+        "eligible_menus": {
+          "incoming_menus": 157,
+          "outgoing_menus": 330,
+          "outgoing_late": 79,
+          "outgoing_evaluated": 79,
+          "incoming_late": 38,
+          "incoming_evaluated": 38
+        },
+        "delta_pp": -2.0833333333333335,
+        "ci95_pp": [
+          -6.25,
+          0.0
+        ]
+      }
+    }
+  }
+}

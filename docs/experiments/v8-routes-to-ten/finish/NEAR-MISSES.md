@@ -1,0 +1,3 @@
+# Which observed nine-point losses contained a provable card finish?
+
+This supplementary cohort intentionally uses the terminal stock outcome to find opportunities. From the 512 archived assignments take every focal loss that finished at exactly nine actual points, excluding both the previous Year of Plenty archive (indices 64–159) and the primary broader-card archive (192–287). Use the unchanged, already registered card policies. Reproduce each original full stock trace. Compare gains in this selected set with old Year of Plenty, and record any new proof only if the simulator completes the claimed winning turn. This cohort cannot estimate a win rate on unselected boards. It has no role in triggering the independent advancement panel.

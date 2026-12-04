@@ -1,0 +1,809 @@
+{
+  "cohorts": {
+    "development": {
+      "postroll": 697,
+      "at_six_to_nine": 183,
+      "eligible": 2,
+      "PLAY_MONOPOLY": 1,
+      "PLAY_YEAR_OF_PLENTY": 2,
+      "no_proof": 2
+    },
+    "holdout": {
+      "postroll": 900,
+      "at_six_to_nine": 162,
+      "eligible": 12,
+      "PLAY_KNIGHT_CARD": 4,
+      "PLAY_MONOPOLY": 7,
+      "no_proof": 12,
+      "PLAY_YEAR_OF_PLENTY": 2
+    }
+  },
+  "eligible": [
+    {
+      "game": "s2-league5-game4",
+      "frame": "s2-league5-game4:ordinary:248",
+      "split": "development",
+      "points": 7,
+      "kinds": [
+        "PLAY_MONOPOLY",
+        "PLAY_YEAR_OF_PLENTY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "PLAY_MONOPOLY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": "ORE",
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resource": "BRICK",
+        "second_resource": "SHEEP",
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "no_proof",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league5-game4",
+      "frame": "s2-league5-game4:ordinary:282",
+      "split": "development",
+      "points": 7,
+      "kinds": [
+        "PLAY_YEAR_OF_PLENTY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": "WOOD",
+        "second_resource": "ORE",
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resource": "BRICK",
+        "second_resource": "SHEEP",
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "no_proof",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s1-league2-game2",
+      "frame": "s1-league2-game2:ordinary:179",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_KNIGHT_CARD",
+        "PLAY_MONOPOLY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "PLAY_KNIGHT_CARD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_MONOPOLY",
+        "target": null,
+        "resource": "BRICK",
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:191",
+      "split": "holdout",
+      "points": 6,
+      "kinds": [
+        "PLAY_MONOPOLY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "END_TURN",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_MONOPOLY",
+        "target": null,
+        "resource": "WOOD",
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:210",
+      "split": "holdout",
+      "points": 6,
+      "kinds": [
+        "PLAY_MONOPOLY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_SETTLEMENT",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 47
+      },
+      "stock": {
+        "kind": "BUILD_SETTLEMENT",
+        "target": 47,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:211",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_MONOPOLY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "END_TURN",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_MONOPOLY",
+        "target": null,
+        "resource": "WOOD",
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:221",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_MONOPOLY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "END_TURN",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_MONOPOLY",
+        "target": null,
+        "resource": "WOOD",
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:238",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_MONOPOLY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 64
+      },
+      "stock": {
+        "kind": "PLAY_MONOPOLY",
+        "target": null,
+        "resource": "WOOD",
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:239",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_MONOPOLY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "END_TURN",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_MONOPOLY",
+        "target": null,
+        "resource": "WHEAT",
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:276",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_YEAR_OF_PLENTY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": "BRICK",
+        "second_resource": "ORE",
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resource": "WOOD",
+        "second_resource": "BRICK",
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "no_proof",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league1-game1",
+      "frame": "s2-league1-game1:ordinary:295",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_YEAR_OF_PLENTY"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": "ORE",
+        "second_resource": "ORE",
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_YEAR_OF_PLENTY",
+        "target": null,
+        "resource": "ORE",
+        "second_resource": "ORE",
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "no_proof",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league3-game1",
+      "frame": "s2-league3-game1:ordinary:147",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_KNIGHT_CARD"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "BUILD_ROAD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": 43
+      },
+      "stock": {
+        "kind": "PLAY_KNIGHT_CARD",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-league3-game1",
+      "frame": "s2-league3-game1:ordinary:148",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_KNIGHT_CARD"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "END_TURN",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_KNIGHT_CARD",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    },
+    {
+      "game": "s2-leagueM-game3",
+      "frame": "s2-leagueM-game3:ordinary:265",
+      "split": "holdout",
+      "points": 7,
+      "kinds": [
+        "PLAY_KNIGHT_CARD"
+      ],
+      "human": {
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "kind": "PLAY_KNIGHT_CARD",
+        "offer_id": null,
+        "partner": null,
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "resource": null,
+        "second_resource": null,
+        "target": null
+      },
+      "stock": {
+        "kind": "PLAY_KNIGHT_CARD",
+        "target": null,
+        "resource": null,
+        "second_resource": null,
+        "partner": null,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "offer_id": null
+      },
+      "previous": "ineligible",
+      "extended": "no_proof",
+      "proof": null
+    }
+  ]
+}

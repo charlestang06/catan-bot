@@ -1,0 +1,1043 @@
+[
+  {
+    "board": 811220000,
+    "seat": 0,
+    "field": "peers",
+    "layout": "fa16617809bcdd5aff718d8cda4f142c800cc20a58833cfc062a69d7fd179b34",
+    "chance": 4941695334244135311,
+    "arm": "single",
+    "root": {
+      "after": 2.1171875,
+      "before": 4.09375,
+      "family_prices": {
+        "road_award": 2.1171875,
+        "settle_city": 4.09375
+      },
+      "hand": [
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "own": 4,
+      "peak": 6,
+      "route": "road_award",
+      "selected": [
+        "BUILD_ROAD",
+        2
+      ],
+      "steps": [
+        [
+          "BUILD_ROAD",
+          2
+        ],
+        [
+          "BUILD_ROAD",
+          1
+        ]
+      ],
+      "stock": [
+        "BUILD_ROAD",
+        57
+      ],
+      "stock_route": "settle_city",
+      "turn": 62,
+      "version": 302
+    },
+    "stock": {
+      "winner": 3,
+      "terminal_score": 7,
+      "terminal_turn": 93,
+      "point_boundaries": [
+        [
+          62,
+          4
+        ],
+        [
+          66,
+          4
+        ],
+        [
+          70,
+          5
+        ],
+        [
+          74,
+          7
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 74,
+          "from": null,
+          "to": 0,
+          "actor": 0,
+          "action": "BUILD_ROAD",
+          "target": 56
+        },
+        {
+          "turn": 76,
+          "from": 0,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 11
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [
+        [
+          "BUILD_ROAD",
+          2
+        ],
+        [
+          "BUILD_ROAD",
+          1
+        ]
+      ],
+      "first_actions": [
+        {
+          "turn": 62,
+          "action": "BUILD_ROAD",
+          "target": 57,
+          "own_after": 4
+        },
+        {
+          "turn": 62,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 70,
+          "action": "BUILD_CITY",
+          "target": 18,
+          "own_after": 5
+        },
+        {
+          "turn": 70,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 5
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_ROAD",
+          "target": 58,
+          "own_after": 5
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_ROAD",
+          "target": 56,
+          "own_after": 7
+        },
+        {
+          "turn": 74,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        }
+      ]
+    },
+    "candidate": {
+      "winner": 3,
+      "terminal_score": 5,
+      "terminal_turn": 85,
+      "point_boundaries": [
+        [
+          62,
+          4
+        ],
+        [
+          66,
+          6
+        ],
+        [
+          70,
+          6
+        ],
+        [
+          74,
+          7
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 66,
+          "from": null,
+          "to": 0,
+          "actor": 0,
+          "action": "BUILD_ROAD",
+          "target": 1
+        },
+        {
+          "turn": 76,
+          "from": 0,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 11
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [],
+      "first_actions": [
+        {
+          "turn": 62,
+          "action": "BUILD_ROAD",
+          "target": 2,
+          "own_after": 4
+        },
+        {
+          "turn": 62,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "BUILD_ROAD",
+          "target": 1,
+          "own_after": 6
+        },
+        {
+          "turn": 66,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 70,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_ROAD",
+          "target": 55,
+          "own_after": 6
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_SETTLEMENT",
+          "target": 42,
+          "own_after": 7
+        },
+        {
+          "turn": 74,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        }
+      ]
+    }
+  },
+  {
+    "board": 811220013,
+    "seat": 2,
+    "field": "mixed",
+    "layout": "80e0283ab1fa43ffcc86c3230d9a95dec449c2749619aa16db7c335ced62685b",
+    "chance": 14681984196825176055,
+    "arm": "single",
+    "root": {
+      "after": 2.4296875,
+      "before": 4.203125,
+      "family_prices": {
+        "road_award": 2.4296875,
+        "settle_city": 4.203125
+      },
+      "hand": [
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "own": 5,
+      "peak": 3,
+      "route": "road_award",
+      "selected": [
+        "BUILD_ROAD",
+        28
+      ],
+      "steps": [
+        [
+          "BUILD_ROAD",
+          28
+        ],
+        [
+          "BUILD_ROAD",
+          6
+        ]
+      ],
+      "stock": [
+        "BUILD_ROAD",
+        69
+      ],
+      "stock_route": "settle_city",
+      "turn": 40,
+      "version": 140
+    },
+    "stock": {
+      "winner": 2,
+      "terminal_score": 10,
+      "terminal_turn": 80,
+      "point_boundaries": [
+        [
+          40,
+          5
+        ],
+        [
+          44,
+          6
+        ],
+        [
+          48,
+          6
+        ],
+        [
+          52,
+          8
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 52,
+          "from": null,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 9
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [
+        [
+          "BUILD_ROAD",
+          28
+        ],
+        [
+          "BUILD_ROAD",
+          6
+        ]
+      ],
+      "first_actions": [
+        {
+          "turn": 40,
+          "action": "BUILD_ROAD",
+          "target": 69,
+          "own_after": 5
+        },
+        {
+          "turn": 40,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 5
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_SETTLEMENT",
+          "target": 50,
+          "own_after": 6
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_ROAD",
+          "target": 13,
+          "own_after": 6
+        },
+        {
+          "turn": 44,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 48,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 48,
+          "action": "BUILD_ROAD",
+          "target": 15,
+          "own_after": 6
+        },
+        {
+          "turn": 48,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 52,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 52,
+          "action": "BUILD_ROAD",
+          "target": 9,
+          "own_after": 8
+        },
+        {
+          "turn": 52,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 8
+        }
+      ]
+    },
+    "candidate": {
+      "winner": 0,
+      "terminal_score": 8,
+      "terminal_turn": 70,
+      "point_boundaries": [
+        [
+          40,
+          5
+        ],
+        [
+          44,
+          7
+        ],
+        [
+          48,
+          7
+        ],
+        [
+          52,
+          8
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 44,
+          "from": null,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 66
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [
+        [
+          "BUILD_ROAD",
+          6
+        ]
+      ],
+      "first_actions": [
+        {
+          "turn": 40,
+          "action": "BUILD_ROAD",
+          "target": 28,
+          "own_after": 5
+        },
+        {
+          "turn": 40,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 5
+        },
+        {
+          "turn": 44,
+          "action": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "own_after": 5
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_ROAD",
+          "target": 69,
+          "own_after": 5
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_ROAD",
+          "target": 66,
+          "own_after": 7
+        },
+        {
+          "turn": 44,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "PLAY_ROAD_BUILDING",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "BUILD_ROAD",
+          "target": 13,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "BUILD_ROAD",
+          "target": 15,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 52,
+          "action": "BUILD_SETTLEMENT",
+          "target": 13,
+          "own_after": 8
+        },
+        {
+          "turn": 52,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 8
+        }
+      ]
+    }
+  },
+  {
+    "board": 811220000,
+    "seat": 0,
+    "field": "peers",
+    "layout": "fa16617809bcdd5aff718d8cda4f142c800cc20a58833cfc062a69d7fd179b34",
+    "chance": 4941695334244135311,
+    "arm": "follow",
+    "root": {
+      "after": 2.1171875,
+      "before": 4.09375,
+      "family_prices": {
+        "road_award": 2.1171875,
+        "settle_city": 4.09375
+      },
+      "hand": [
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "own": 4,
+      "peak": 6,
+      "route": "road_award",
+      "selected": [
+        "BUILD_ROAD",
+        2
+      ],
+      "steps": [
+        [
+          "BUILD_ROAD",
+          2
+        ],
+        [
+          "BUILD_ROAD",
+          1
+        ]
+      ],
+      "stock": [
+        "BUILD_ROAD",
+        57
+      ],
+      "stock_route": "settle_city",
+      "turn": 62,
+      "version": 302
+    },
+    "stock": {
+      "winner": 3,
+      "terminal_score": 7,
+      "terminal_turn": 93,
+      "point_boundaries": [
+        [
+          62,
+          4
+        ],
+        [
+          66,
+          4
+        ],
+        [
+          70,
+          5
+        ],
+        [
+          74,
+          7
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 74,
+          "from": null,
+          "to": 0,
+          "actor": 0,
+          "action": "BUILD_ROAD",
+          "target": 56
+        },
+        {
+          "turn": 76,
+          "from": 0,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 11
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [
+        [
+          "BUILD_ROAD",
+          2
+        ],
+        [
+          "BUILD_ROAD",
+          1
+        ]
+      ],
+      "first_actions": [
+        {
+          "turn": 62,
+          "action": "BUILD_ROAD",
+          "target": 57,
+          "own_after": 4
+        },
+        {
+          "turn": 62,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 70,
+          "action": "BUILD_CITY",
+          "target": 18,
+          "own_after": 5
+        },
+        {
+          "turn": 70,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 5
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_ROAD",
+          "target": 58,
+          "own_after": 5
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_ROAD",
+          "target": 56,
+          "own_after": 7
+        },
+        {
+          "turn": 74,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        }
+      ]
+    },
+    "candidate": {
+      "winner": 3,
+      "terminal_score": 5,
+      "terminal_turn": 85,
+      "point_boundaries": [
+        [
+          62,
+          4
+        ],
+        [
+          66,
+          6
+        ],
+        [
+          70,
+          6
+        ],
+        [
+          74,
+          7
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 66,
+          "from": null,
+          "to": 0,
+          "actor": 0,
+          "action": "BUILD_ROAD",
+          "target": 1
+        },
+        {
+          "turn": 76,
+          "from": 0,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 11
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [],
+      "first_actions": [
+        {
+          "turn": 62,
+          "action": "BUILD_ROAD",
+          "target": 2,
+          "own_after": 4
+        },
+        {
+          "turn": 62,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 4
+        },
+        {
+          "turn": 66,
+          "action": "BUILD_ROAD",
+          "target": 1,
+          "own_after": 6
+        },
+        {
+          "turn": 66,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 70,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_ROAD",
+          "target": 55,
+          "own_after": 6
+        },
+        {
+          "turn": 74,
+          "action": "BUILD_SETTLEMENT",
+          "target": 42,
+          "own_after": 7
+        },
+        {
+          "turn": 74,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        }
+      ]
+    }
+  },
+  {
+    "board": 811220013,
+    "seat": 2,
+    "field": "mixed",
+    "layout": "80e0283ab1fa43ffcc86c3230d9a95dec449c2749619aa16db7c335ced62685b",
+    "chance": 14681984196825176055,
+    "arm": "follow",
+    "root": {
+      "after": 2.4296875,
+      "before": 4.203125,
+      "family_prices": {
+        "road_award": 2.4296875,
+        "settle_city": 4.203125
+      },
+      "hand": [
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "own": 5,
+      "peak": 3,
+      "route": "road_award",
+      "selected": [
+        "BUILD_ROAD",
+        28
+      ],
+      "steps": [
+        [
+          "BUILD_ROAD",
+          28
+        ],
+        [
+          "BUILD_ROAD",
+          6
+        ]
+      ],
+      "stock": [
+        "BUILD_ROAD",
+        69
+      ],
+      "stock_route": "settle_city",
+      "turn": 40,
+      "version": 140
+    },
+    "stock": {
+      "winner": 2,
+      "terminal_score": 10,
+      "terminal_turn": 80,
+      "point_boundaries": [
+        [
+          40,
+          5
+        ],
+        [
+          44,
+          6
+        ],
+        [
+          48,
+          6
+        ],
+        [
+          52,
+          8
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 52,
+          "from": null,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 9
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [
+        [
+          "BUILD_ROAD",
+          28
+        ],
+        [
+          "BUILD_ROAD",
+          6
+        ]
+      ],
+      "first_actions": [
+        {
+          "turn": 40,
+          "action": "BUILD_ROAD",
+          "target": 69,
+          "own_after": 5
+        },
+        {
+          "turn": 40,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 5
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_SETTLEMENT",
+          "target": 50,
+          "own_after": 6
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_ROAD",
+          "target": 13,
+          "own_after": 6
+        },
+        {
+          "turn": 44,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 48,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 48,
+          "action": "BUILD_ROAD",
+          "target": 15,
+          "own_after": 6
+        },
+        {
+          "turn": 48,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 52,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 6
+        },
+        {
+          "turn": 52,
+          "action": "BUILD_ROAD",
+          "target": 9,
+          "own_after": 8
+        },
+        {
+          "turn": 52,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 8
+        }
+      ]
+    },
+    "candidate": {
+      "winner": 0,
+      "terminal_score": 9,
+      "terminal_turn": 70,
+      "point_boundaries": [
+        [
+          40,
+          5
+        ],
+        [
+          44,
+          7
+        ],
+        [
+          48,
+          7
+        ],
+        [
+          52,
+          7
+        ]
+      ],
+      "road_award_changes_through_terminal": [
+        {
+          "turn": 44,
+          "from": null,
+          "to": 2,
+          "actor": 2,
+          "action": "BUILD_ROAD",
+          "target": 6
+        }
+      ],
+      "remaining_exact_steps_in_original_order": [],
+      "first_actions": [
+        {
+          "turn": 40,
+          "action": "BUILD_ROAD",
+          "target": 28,
+          "own_after": 5
+        },
+        {
+          "turn": 40,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 5
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_ROAD",
+          "target": 6,
+          "own_after": 7
+        },
+        {
+          "turn": 44,
+          "action": "BUY_DEVELOPMENT_CARD",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 44,
+          "action": "BUILD_ROAD",
+          "target": 69,
+          "own_after": 7
+        },
+        {
+          "turn": 44,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "PLAY_ROAD_BUILDING",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "BUILD_ROAD",
+          "target": 66,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "BUILD_ROAD",
+          "target": 13,
+          "own_after": 7
+        },
+        {
+          "turn": 48,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 52,
+          "action": "MARITIME_TRADE",
+          "target": null,
+          "own_after": 7
+        },
+        {
+          "turn": 52,
+          "action": "END_TURN",
+          "target": null,
+          "own_after": 7
+        }
+      ]
+    }
+  }
+]

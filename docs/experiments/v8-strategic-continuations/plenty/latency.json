@@ -1,0 +1,1136 @@
+{
+  "rule_sha256": "530637fa7af7b56fb86aeba26786f0d7e98ddbcbb27250d72af06c341c966a6b",
+  "python": "3.13.2",
+  "macos": "27.2.1",
+  "architecture": "arm64",
+  "logical_cpus": 8,
+  "load_before_1_5_15m": [
+    334.4521484375,
+    288.95458984375,
+    256.3369140625
+  ],
+  "load_after_1_5_15m": [
+    322.83837890625,
+    288.66552734375,
+    256.80615234375
+  ],
+  "rounds": 11,
+  "totals": {
+    "outside_score": 1379,
+    "late_no_legal_card": 214,
+    "late_with_card": 4
+  },
+  "splits": {
+    "development": {
+      "outside_score": {
+        "menus": 570,
+        "games": 5
+      },
+      "late_no_legal_card": {
+        "menus": 125,
+        "games": 5
+      },
+      "late_with_card": {
+        "menus": 2,
+        "games": 1
+      }
+    },
+    "holdout": {
+      "outside_score": {
+        "menus": 809,
+        "games": 7
+      },
+      "late_no_legal_card": {
+        "menus": 89,
+        "games": 7
+      },
+      "late_with_card": {
+        "menus": 2,
+        "games": 1
+      }
+    }
+  },
+  "groups": {
+    "outside_score": {
+      "sampled": 32,
+      "dispositions": {
+        "ineligible": 32
+      },
+      "per_menu_extra_wall_median_p95_us": [
+        0.5467109375,
+        1.00191953125
+      ],
+      "per_menu_extra_cpu_median_us": 0.55078125
+    },
+    "late_no_legal_card": {
+      "sampled": 32,
+      "dispositions": {
+        "ineligible": 32
+      },
+      "per_menu_extra_wall_median_p95_us": [
+        0.8239765625,
+        1.5746847656249996
+      ],
+      "per_menu_extra_cpu_median_us": 0.822265625
+    },
+    "late_with_card": {
+      "sampled": 4,
+      "dispositions": {
+        "no_proof": 4
+      },
+      "per_menu_extra_wall_median_p95_us": [
+        37317.479,
+        399570.11429999984
+      ],
+      "per_menu_extra_cpu_median_us": 9845.0
+    },
+    "archived_win": {
+      "sampled": 1,
+      "dispositions": {
+        "proven_finish": 1
+      },
+      "per_menu_extra_wall_median_p95_us": [
+        336600.541,
+        336600.541
+      ],
+      "per_menu_extra_cpu_median_us": 72017.0
+    }
+  },
+  "menus": [
+    {
+      "id": "s2-league1-game1:ordinary:252",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 19,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02718359375,
+      "rule_median_us": 1.1466484375,
+      "extra_wall_median_p95_us": [
+        1.11669921875,
+        1.13598828125
+      ],
+      "extra_cpu_median_us": 1.11328125
+    },
+    {
+      "id": "s2-league5-game4:ordinary:252",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 5,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0260390625,
+      "rule_median_us": 0.56787109375,
+      "extra_wall_median_p95_us": [
+        0.54183203125,
+        1.135169921875
+      ],
+      "extra_cpu_median_us": 0.53515625
+    },
+    {
+      "id": "s2-league3-game5:ordinary:179",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 14,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02587890625,
+      "rule_median_us": 0.54410546875,
+      "extra_wall_median_p95_us": [
+        0.5205078125,
+        24.675537109375
+      ],
+      "extra_cpu_median_us": 0.51953125
+    },
+    {
+      "id": "s1-league3-game3:ordinary:297",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.024578125,
+      "rule_median_us": 0.74951171875,
+      "extra_wall_median_p95_us": [
+        0.72591015625,
+        0.74959375
+      ],
+      "extra_cpu_median_us": 0.72265625
+    },
+    {
+      "id": "s2-league5-game4:ordinary:282",
+      "group": "late_with_card",
+      "disposition": "no_proof",
+      "legal_menu": 25,
+      "card_options": 15,
+      "batch": 1,
+      "base_median_us": 0.416,
+      "rule_median_us": 457786.75,
+      "extra_wall_median_p95_us": [
+        457786.458,
+        590714.0835
+      ],
+      "extra_cpu_median_us": 98467.0
+    },
+    {
+      "id": "s2-league5-game1:ordinary:25",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02783203125,
+      "rule_median_us": 0.5703125,
+      "extra_wall_median_p95_us": [
+        0.54248046875,
+        0.952880859375
+      ],
+      "extra_cpu_median_us": 0.546875
+    },
+    {
+      "id": "s2-league5-game2:ordinary:241",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 12,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02783203125,
+      "rule_median_us": 1.05533984375,
+      "extra_wall_median_p95_us": [
+        1.02473828125,
+        29.112873046875
+      ],
+      "extra_cpu_median_us": 1.01953125
+    },
+    {
+      "id": "s1-league3-game3:ordinary:284",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 10,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0271796875,
+      "rule_median_us": 0.55517578125,
+      "extra_wall_median_p95_us": [
+        0.5279921875,
+        0.78466796875
+      ],
+      "extra_cpu_median_us": 0.52734375
+    },
+    {
+      "id": "s2-league3-game5:ordinary:30",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.025390625,
+      "rule_median_us": 0.54703515625,
+      "extra_wall_median_p95_us": [
+        0.52148046875,
+        4.393392578125
+      ],
+      "extra_cpu_median_us": 0.5234375
+    },
+    {
+      "id": "s2-league3-game5:ordinary:103",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 5,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02506640625,
+      "rule_median_us": 0.5716171875,
+      "extra_wall_median_p95_us": [
+        0.5447578125,
+        0.556474609375
+      ],
+      "extra_cpu_median_us": 0.54296875
+    },
+    {
+      "id": "s2-league5-game4:ordinary:319",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0475234375,
+      "rule_median_us": 1.33121484375,
+      "extra_wall_median_p95_us": [
+        1.2814140625,
+        34.741212890625
+      ],
+      "extra_cpu_median_us": 1.27734375
+    },
+    {
+      "id": "s2-league5-game5:ordinary:262",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 11,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.029296875,
+      "rule_median_us": 1.05598828125,
+      "extra_wall_median_p95_us": [
+        1.00846484375,
+        96.1915703125
+      ],
+      "extra_cpu_median_us": 1.01953125
+    },
+    {
+      "id": "s2-league5-game5:ordinary:246",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 5,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02669140625,
+      "rule_median_us": 0.90266796875,
+      "extra_wall_median_p95_us": [
+        0.8771171875,
+        0.88444140625
+      ],
+      "extra_cpu_median_us": 0.875
+    },
+    {
+      "id": "s2-league5-game4:ordinary:85",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0271796875,
+      "rule_median_us": 0.54671484375,
+      "extra_wall_median_p95_us": [
+        0.52132421875,
+        48.949056640625
+      ],
+      "extra_cpu_median_us": 0.51953125
+    },
+    {
+      "id": "s2-league5-game3:ordinary:43",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 13,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02766796875,
+      "rule_median_us": 0.60807421875,
+      "extra_wall_median_p95_us": [
+        0.580078125,
+        0.62158203125
+      ],
+      "extra_cpu_median_us": 0.578125
+    },
+    {
+      "id": "s2-league5-game2:ordinary:165",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 2,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02653125,
+      "rule_median_us": 0.6393203125,
+      "extra_wall_median_p95_us": [
+        0.61279296875,
+        68.520021484375
+      ],
+      "extra_cpu_median_us": 0.61328125
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:263",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02962109375,
+      "rule_median_us": 1.08821484375,
+      "extra_wall_median_p95_us": [
+        1.0649375,
+        64.065671875
+      ],
+      "extra_cpu_median_us": 1.0234375
+    },
+    {
+      "id": "s2-league5-game1:ordinary:202",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02701953125,
+      "rule_median_us": 0.7130546875,
+      "extra_wall_median_p95_us": [
+        0.6881484375,
+        1.90494921875
+      ],
+      "extra_cpu_median_us": 0.6875
+    },
+    {
+      "id": "s2-league5-game1:ordinary:98",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0294609375,
+      "rule_median_us": 0.62044140625,
+      "extra_wall_median_p95_us": [
+        0.59130859375,
+        2.085205078125
+      ],
+      "extra_cpu_median_us": 0.58984375
+    },
+    {
+      "id": "s2-league5-game2:ordinary:217",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 16,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.04752734375,
+      "rule_median_us": 2.03841015625,
+      "extra_wall_median_p95_us": [
+        1.98860546875,
+        157.924802734375
+      ],
+      "extra_cpu_median_us": 1.93359375
+    },
+    {
+      "id": "s2-league3-game1:ordinary:100",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.04931640625,
+      "rule_median_us": 0.4851875,
+      "extra_wall_median_p95_us": [
+        0.43619921875,
+        8.197751953125
+      ],
+      "extra_cpu_median_us": 0.4296875
+    },
+    {
+      "id": "s2-league5-game5:ordinary:177",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 3,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02587890625,
+      "rule_median_us": 0.61767578125,
+      "extra_wall_median_p95_us": [
+        0.59147265625,
+        0.803466796875
+      ],
+      "extra_cpu_median_us": 0.59375
+    },
+    {
+      "id": "s1-league2-game2:ordinary:183",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 8,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0263671875,
+      "rule_median_us": 0.2877578125,
+      "extra_wall_median_p95_us": [
+        0.2626953125,
+        0.457763671875
+      ],
+      "extra_cpu_median_us": 0.265625
+    },
+    {
+      "id": "s1-league2-game2:ordinary:178",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 26,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0252265625,
+      "rule_median_us": 0.52392578125,
+      "extra_wall_median_p95_us": [
+        0.4991875,
+        0.751708984375
+      ],
+      "extra_cpu_median_us": 0.5
+    },
+    {
+      "id": "s1-league3-game3:ordinary:194",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 18,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02555078125,
+      "rule_median_us": 0.27083203125,
+      "extra_wall_median_p95_us": [
+        0.245765625,
+        0.380126953125
+      ],
+      "extra_cpu_median_us": 0.24609375
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:259",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 14,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02653125,
+      "rule_median_us": 1.0791015625,
+      "extra_wall_median_p95_us": [
+        1.0525703125,
+        1.170736328125
+      ],
+      "extra_cpu_median_us": 1.0546875
+    },
+    {
+      "id": "s2-league5-game2:ordinary:226",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 14,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02880859375,
+      "rule_median_us": 1.92529296875,
+      "extra_wall_median_p95_us": [
+        1.873046875,
+        48.335369140625
+      ],
+      "extra_cpu_median_us": 1.125
+    },
+    {
+      "id": "s2-league5-game3:ordinary:125",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 5,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0260390625,
+      "rule_median_us": 0.608234375,
+      "extra_wall_median_p95_us": [
+        0.5815390625,
+        51.761474609375
+      ],
+      "extra_cpu_median_us": 0.578125
+    },
+    {
+      "id": "s2-league5-game3:ordinary:202",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 15,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02587890625,
+      "rule_median_us": 0.54915625,
+      "extra_wall_median_p95_us": [
+        0.52294921875,
+        0.7517109375
+      ],
+      "extra_cpu_median_us": 0.51953125
+    },
+    {
+      "id": "s2-league5-game4:ordinary:271",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02783203125,
+      "rule_median_us": 0.7657890625,
+      "extra_wall_median_p95_us": [
+        0.73698046875,
+        1.42936328125
+      ],
+      "extra_cpu_median_us": 0.7421875
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:267",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 2,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02652734375,
+      "rule_median_us": 0.28433984375,
+      "extra_wall_median_p95_us": [
+        0.25699609375,
+        0.5314921875
+      ],
+      "extra_cpu_median_us": 0.2578125
+    },
+    {
+      "id": "s2-league1-game1:ordinary:226",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 2,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0271796875,
+      "rule_median_us": 0.8221015625,
+      "extra_wall_median_p95_us": [
+        0.79459375,
+        1.653564453125
+      ],
+      "extra_cpu_median_us": 0.79296875
+    },
+    {
+      "id": "s2-league5-game4:ordinary:160",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 5,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.04817578125,
+      "rule_median_us": 0.9716796875,
+      "extra_wall_median_p95_us": [
+        0.92301171875,
+        2.3931484375
+      ],
+      "extra_cpu_median_us": 0.921875
+    },
+    {
+      "id": "s2-league5-game4:ordinary:241",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 2,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02669140625,
+      "rule_median_us": 0.8318671875,
+      "extra_wall_median_p95_us": [
+        0.80517578125,
+        1.5349921875
+      ],
+      "extra_cpu_median_us": 0.80859375
+    },
+    {
+      "id": "s2-league1-game1:ordinary:295",
+      "group": "late_with_card",
+      "disposition": "no_proof",
+      "legal_menu": 20,
+      "card_options": 15,
+      "batch": 1,
+      "base_median_us": 0.458,
+      "rule_median_us": 69678.25,
+      "extra_wall_median_p95_us": [
+        69677.5,
+        117052.7295
+      ],
+      "extra_cpu_median_us": 15632.0
+    },
+    {
+      "id": "s2-league5-game5:ordinary:217",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0271796875,
+      "rule_median_us": 0.85498046875,
+      "extra_wall_median_p95_us": [
+        0.826171875,
+        1.415203125
+      ],
+      "extra_cpu_median_us": 0.82421875
+    },
+    {
+      "id": "s2-league5-game1:ordinary:161",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 10,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0271796875,
+      "rule_median_us": 0.284015625,
+      "extra_wall_median_p95_us": [
+        0.25634765625,
+        0.45890234375
+      ],
+      "extra_cpu_median_us": 0.2578125
+    },
+    {
+      "id": "s2-league5-game4:ordinary:248",
+      "group": "late_with_card",
+      "disposition": "no_proof",
+      "legal_menu": 22,
+      "card_options": 15,
+      "batch": 1,
+      "base_median_us": 0.208,
+      "rule_median_us": 500.375,
+      "extra_wall_median_p95_us": [
+        500.25,
+        906.8535
+      ],
+      "extra_cpu_median_us": 502.0
+    },
+    {
+      "id": "s2-league5-game5:ordinary:88",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 15,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02750390625,
+      "rule_median_us": 0.60107421875,
+      "extra_wall_median_p95_us": [
+        0.572265625,
+        1.47819140625
+      ],
+      "extra_cpu_median_us": 0.5703125
+    },
+    {
+      "id": "s2-league5-game2:ordinary:278",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 14,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02620703125,
+      "rule_median_us": 1.06591796875,
+      "extra_wall_median_p95_us": [
+        1.03759765625,
+        23.84928515625
+      ],
+      "extra_cpu_median_us": 1.03515625
+    },
+    {
+      "id": "s2-league5-game4:ordinary:284",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 9,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02571484375,
+      "rule_median_us": 0.279296875,
+      "extra_wall_median_p95_us": [
+        0.2545546875,
+        0.2607421875
+      ],
+      "extra_cpu_median_us": 0.25390625
+    },
+    {
+      "id": "s2-league5-game4:ordinary:307",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 12,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.025390625,
+      "rule_median_us": 0.9650078125,
+      "extra_wall_median_p95_us": [
+        0.94026953125,
+        3.266763671875
+      ],
+      "extra_cpu_median_us": 0.94140625
+    },
+    {
+      "id": "s2-league5-game5:ordinary:279",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 9,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02620703125,
+      "rule_median_us": 0.9593125,
+      "extra_wall_median_p95_us": [
+        0.93131640625,
+        0.9455546875
+      ],
+      "extra_cpu_median_us": 0.9296875
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:113",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 15,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.04801171875,
+      "rule_median_us": 1.09619140625,
+      "extra_wall_median_p95_us": [
+        1.06526953125,
+        13.89754296875
+      ],
+      "extra_cpu_median_us": 0.9296875
+    },
+    {
+      "id": "s2-league1-game1:ordinary:281",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.028484375,
+      "rule_median_us": 0.5501328125,
+      "extra_wall_median_p95_us": [
+        0.52392578125,
+        0.96134375
+      ],
+      "extra_cpu_median_us": 0.52734375
+    },
+    {
+      "id": "s2-league3-game5:ordinary:171",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 6,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02880859375,
+      "rule_median_us": 1.41796875,
+      "extra_wall_median_p95_us": [
+        1.15576171875,
+        33.7205390625
+      ],
+      "extra_cpu_median_us": 1.08203125
+    },
+    {
+      "id": "s2-league3-game1:ordinary:181",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 6,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02571484375,
+      "rule_median_us": 0.87044140625,
+      "extra_wall_median_p95_us": [
+        0.84586328125,
+        36.464029296875
+      ],
+      "extra_cpu_median_us": 0.84375
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:183",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 16,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02685546875,
+      "rule_median_us": 0.63427734375,
+      "extra_wall_median_p95_us": [
+        0.60872265625,
+        0.8568515625
+      ],
+      "extra_cpu_median_us": 0.61328125
+    },
+    {
+      "id": "s2-league1-game1:ordinary:263",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02734375,
+      "rule_median_us": 0.80110546875,
+      "extra_wall_median_p95_us": [
+        0.77327734375,
+        0.8806171875
+      ],
+      "extra_cpu_median_us": 0.7734375
+    },
+    {
+      "id": "s1-league2-game2:ordinary:39",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 9,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02571484375,
+      "rule_median_us": 0.6015625,
+      "extra_wall_median_p95_us": [
+        0.57503515625,
+        1.548826171875
+      ],
+      "extra_cpu_median_us": 0.5703125
+    },
+    {
+      "id": "s2-league5-game1:ordinary:187",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.027015625,
+      "rule_median_us": 0.7146796875,
+      "extra_wall_median_p95_us": [
+        0.68880078125,
+        0.7068671875
+      ],
+      "extra_cpu_median_us": 0.6875
+    },
+    {
+      "id": "s2-league5-game2:ordinary:267",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 9,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02620703125,
+      "rule_median_us": 0.84554296875,
+      "extra_wall_median_p95_us": [
+        0.82178125,
+        6.90356640625
+      ],
+      "extra_cpu_median_us": 0.8203125
+    },
+    {
+      "id": "s2-league5-game2:ordinary:94",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0250625,
+      "rule_median_us": 0.5486640625,
+      "extra_wall_median_p95_us": [
+        0.5247421875,
+        0.81737890625
+      ],
+      "extra_cpu_median_us": 0.52734375
+    },
+    {
+      "id": "s1-league3-game3:ordinary:103",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 2,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02490234375,
+      "rule_median_us": 0.57258984375,
+      "extra_wall_median_p95_us": [
+        0.5486640625,
+        0.638669921875
+      ],
+      "extra_cpu_median_us": 0.5546875
+    },
+    {
+      "id": "s2-league5-game4:ordinary:221",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 2,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02587890625,
+      "rule_median_us": 0.725421875,
+      "extra_wall_median_p95_us": [
+        0.69742578125,
+        0.79679296875
+      ],
+      "extra_cpu_median_us": 0.703125
+    },
+    {
+      "id": "s2-league1-game1:ordinary:171",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 15,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02815625,
+      "rule_median_us": 0.5861015625,
+      "extra_wall_median_p95_us": [
+        0.55729296875,
+        0.5999375
+      ],
+      "extra_cpu_median_us": 0.55859375
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:179",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 5,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02669140625,
+      "rule_median_us": 0.59016796875,
+      "extra_wall_median_p95_us": [
+        0.5634765625,
+        0.864666015625
+      ],
+      "extra_cpu_median_us": 0.5625
+    },
+    {
+      "id": "s1-league2-game2:ordinary:108",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 6,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02685546875,
+      "rule_median_us": 0.6513671875,
+      "extra_wall_median_p95_us": [
+        0.62190625,
+        0.630125
+      ],
+      "extra_cpu_median_us": 0.62109375
+    },
+    {
+      "id": "s2-leagueM-game3:ordinary:28",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0489921875,
+      "rule_median_us": 1.00081640625,
+      "extra_wall_median_p95_us": [
+        0.950359375,
+        53.029703125
+      ],
+      "extra_cpu_median_us": 0.94921875
+    },
+    {
+      "id": "s2-league1-game1:ordinary:297",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0247421875,
+      "rule_median_us": 0.2838515625,
+      "extra_wall_median_p95_us": [
+        0.2573203125,
+        0.26180078125
+      ],
+      "extra_cpu_median_us": 0.25390625
+    },
+    {
+      "id": "s2-league5-game4:ordinary:298",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 9,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0263671875,
+      "rule_median_us": 0.27001953125,
+      "extra_wall_median_p95_us": [
+        0.24528125,
+        0.373208984375
+      ],
+      "extra_cpu_median_us": 0.24609375
+    },
+    {
+      "id": "s1-league3-game3:ordinary:278",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 1,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.04752734375,
+      "rule_median_us": 1.37809375,
+      "extra_wall_median_p95_us": [
+        1.3305703125,
+        1.58016015625
+      ],
+      "extra_cpu_median_us": 1.328125
+    },
+    {
+      "id": "s2-league1-game1:ordinary:276",
+      "group": "late_with_card",
+      "disposition": "no_proof",
+      "legal_menu": 20,
+      "card_options": 15,
+      "batch": 1,
+      "base_median_us": 0.292,
+      "rule_median_us": 4957.75,
+      "extra_wall_median_p95_us": [
+        4957.458,
+        62314.125
+      ],
+      "extra_cpu_median_us": 4058.0
+    },
+    {
+      "id": "999342111:349",
+      "group": "archived_win",
+      "disposition": "proven_finish",
+      "legal_menu": 20,
+      "card_options": 15,
+      "batch": 1,
+      "base_median_us": 0.375,
+      "rule_median_us": 336601.375,
+      "extra_wall_median_p95_us": [
+        336600.541,
+        428932.8325
+      ],
+      "extra_cpu_median_us": 72017.0
+    },
+    {
+      "id": "s2-league1-game1:ordinary:243",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 10,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0325546875,
+      "rule_median_us": 1.07666015625,
+      "extra_wall_median_p95_us": [
+        1.04426953125,
+        26.073322265625
+      ],
+      "extra_cpu_median_us": 1.046875
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:223",
+      "group": "late_no_legal_card",
+      "disposition": "ineligible",
+      "legal_menu": 2,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02669140625,
+      "rule_median_us": 0.79166796875,
+      "extra_wall_median_p95_us": [
+        0.7664375,
+        1.43994140625
+      ],
+      "extra_cpu_median_us": 0.7734375
+    },
+    {
+      "id": "s2-league5-game1:ordinary:205",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 21,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.026203125,
+      "rule_median_us": 0.55126953125,
+      "extra_wall_median_p95_us": [
+        0.52441015625,
+        0.562908203125
+      ],
+      "extra_cpu_median_us": 0.5234375
+    },
+    {
+      "id": "s2-league1-game1:ordinary:87",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 5,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.0283203125,
+      "rule_median_us": 0.57177734375,
+      "extra_wall_median_p95_us": [
+        0.5428046875,
+        12.8303203125
+      ],
+      "extra_cpu_median_us": 0.54296875
+    },
+    {
+      "id": "s2-leagueM-game2:ordinary:91",
+      "group": "outside_score",
+      "disposition": "ineligible",
+      "legal_menu": 11,
+      "card_options": 0,
+      "batch": 256,
+      "base_median_us": 0.02718359375,
+      "rule_median_us": 0.56591796875,
+      "extra_wall_median_p95_us": [
+        0.53905859375,
+        0.633951171875
+      ],
+      "extra_cpu_median_us": 0.5390625
+    }
+  ]
+}
