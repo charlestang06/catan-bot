@@ -13,6 +13,10 @@ Each assignment pairs a board, physical seat and opponent lineup across policies
 
 The initial opening-and-spending screen stopped when the quote contract rejected NumPy integer card counts from an experimental seller. The repaired nine-arm manifest reused valid blocks at the same frozen source. The corrected seller was evaluated on separate second-screen boards. Each linked report includes uncertainty, all fields, unresolved-game counts, timings and original checksummed records.
 
+## Sequential price ladder candidate
+
+The alternative release candidate uses V9’s move policy with the sequential price ladder. Its offline audit compares every proposed price and ordered audience on 370 archived opportunities. The existing native and matched-game implementation receipts in this directory belong to the adaptive-market candidate at `51e690b`. [Price ladder implementation audit](ladder/README.md) · [Adaptive-market native receipt](native/receipt.json)
+
 ## Reproduce a panel
 
 Use the implementation linked for the stage. Start Python with the declared hash seed and one BLAS thread per process. The runner also binds the engine, packages, Python runtime, checkpoints and hash probe in each receipt. The existing runner can resume the simulation and reuse complete compatible blocks. [Runner documentation](../../v9-research.md)

@@ -165,8 +165,8 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
 @pytest.mark.parametrize(
     ("args", "expected", "model"),
     [
-        ([], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+v10-adaptive-market"),
-        (["--v10"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+v10-adaptive-market"),
+        ([], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
+        (["--v10"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
         (
             ["--v10-pilot"],
             "DesktopMarketPolicy",

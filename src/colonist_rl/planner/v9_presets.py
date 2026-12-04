@@ -53,9 +53,9 @@ def v9_market_type(name):
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
     if name == "v10":
-        from ..v10_market import V10MarketPolicy
+        from ..v10_market import ExchangeLadder
 
-        return V10MarketPolicy
+        return ExchangeLadder
     if name in {"v10-pilot", "v10-trade"}:
         from ..v10_trade import V10TradePolicy
 

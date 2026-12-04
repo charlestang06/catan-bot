@@ -1,12 +1,12 @@
 # Catan Agent for JSettlers2
 
-Launch three V10 opponents with adaptive trading and the V9 economic planner from the repository root.
+Launch three V10 release-candidate opponents with the sequential price ladder and the V9 economic planner from the repository root.
 
 ```sh
 ./integrations/jsettlers/play.sh
 ```
 
-Use `--v10` to select the default explicitly or `--v10-pilot` to replay the first V10 experiment. The V10 adaptive market finished an official four-bot game in 70 turns, with 27 settled trades. [Native game receipt](../../docs/experiments/v10-strength/native/receipt.json)
+Use `--v10` to select the default explicitly or `--v10-pilot` to replay the first V10 experiment. The candidate uses the same price ladder as the simulator. [Price ladder checks](../../docs/experiments/v10-strength/ladder/README.md)
 
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
@@ -37,7 +37,7 @@ Practice server fills the open seats with Catan Agent players, shown as
 you want fewer opponents.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
-terminal. For the default game, look for `model=v9-neural-economic-value+robber-forecast+discard-value+v10-adaptive-market` on three separate seats. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
+terminal. For the default game, look for `model=v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder` on three separate seats. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
 
 Human-trained opponents learn opening settlements and roads from championship
 games. Their post-roll spending decisions use tournament purchases and recorded

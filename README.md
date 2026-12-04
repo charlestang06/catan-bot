@@ -16,7 +16,7 @@ For an offline match against three V10 opponents, run `./integrations/jsettlers/
 
 ## Current planner
 
-The default **V10** can ask for a second card when it expects a seller to accept. It estimates each seller’s holdings from public information, compares the deal with a direct offer or a port trade, and updates its estimate after a reply. It reserves an invitation for direct terms. Run `uv run colonist-rl simulate --games 4` or `./integrations/jsettlers/play.sh` for desktop Practice. [V10 qualification and game records](docs/experiments/v10-strength/README.md)
+In this release candidate, **V10** can offer one card for two over successive invitations. It weighs each price against the resources it can produce, its ports and the purchases each seller could make. After a refusal it can change terms or invite other sellers. On the last invitation it uses V9’s direct price whenever one is available. [Price ladder checks](docs/experiments/v10-strength/ladder/README.md)
 
 V10 uses V9’s opening, spending, robber, discard and incoming-trade policies. On a seven it scores every hand it could keep and discards toward the best one. Select `v9-discard-value` for the pinned V9 benchmark, `v9-discard-search` for optional search among the highest-scoring hands or `v9-discard-heuristic` for the earlier one-card choices. [Discard comparison](docs/experiments/v9-discards/README.md)
 

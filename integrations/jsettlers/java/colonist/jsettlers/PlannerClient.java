@@ -45,7 +45,7 @@ public final class PlannerClient extends SOCRobotClient {
 
     public static String opponentLabel() {
         switch (opponentName()) {
-        case "v10": return "V10 adaptive trading opponents";
+        case "v10": return "V10 price ladder opponents";
         case "v10-pilot": return "V10 pilot opponents";
         case "v9-dynamic":
         case "v9-discard-value": return "V9 whole-hand discards and dynamic trading";
