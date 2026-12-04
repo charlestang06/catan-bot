@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength funded-opening: matched win-rate test in the mixed field",
+  "boards": [
+    1756149377,
+    1890673966,
+    1852170543
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "funded": "v10-funded-opening",
+    "funded-market": "v10-funded-market"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
