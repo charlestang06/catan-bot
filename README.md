@@ -16,11 +16,34 @@ For an offline match against three V10 opponents, run `./integrations/jsettlers/
 
 ## Current planner
 
-The simulator and desktop Practice default to `v10`, also available as `v10-ladder`. This player can offer one card for two, change terms after a refusal and use an available V9 direct price on its final invitation. On 768 held-out assignments it won 335 games versus 254 for pinned V9, a gain of 10.55 percentage points (95% interval +6.77 to +14.19). [Qualification and game records](docs/experiments/v10-strength/QUALIFICATION.md)
+**V10 uses the plain sequential price ladder** in the simulator, evaluator and JSettlers Practice. Select it with `v10` or `v10-ladder`. Within three submissions per turn, it can offer one card for two, change the price or invited players after a refusal, and take V9’s direct price on the last invitation when one is available. It keeps V9’s opening, spending, robber, incoming-trade and discard policies. [V10 release](https://github.com/charlestang06/colonist-rl/releases/tag/v10.0.0) · [Price ladder implementation](src/colonist_rl/v10_market.py)
 
-`v10-ladder-forecast` uses public hand forecasts to price the same ladder’s offers. In a separate screen of 72 matched seat assignments per player, the plain ladder won 34, the forecast ladder and marginal-forecast pilot each won 32, and pinned V9 won 29. The forecast ladder missed the predeclared threshold for advancing to confirmation. [Four-player comparison and release decision](docs/experiments/v10-pr34-compare/REPORT.md)
+V10 won **335/768 (43.6%)** versus **254/768 (33.1%)** for the pinned benchmark, `v9-discard-value`. Both policies played every seat on 192 held-out boards across three simulated opponent groups. V10 gained 158 wins and lost 77 on matched seats, a **10.55 percentage-point improvement** (95% board-bootstrap interval +6.77 to +14.19). All 1,536 games finished. [Qualification criteria, field results and game records](docs/experiments/v10-strength/QUALIFICATION.md)
 
-The ladder uses V9’s opening, spending, robber, discard and incoming-trade policies. On a seven it scores every hand it could keep. Select `v9-discard-value` for the pinned V9 benchmark, `v9-discard-search` for optional search among the highest-scoring hands or `v9-discard-heuristic` for the earlier one-card choices. [Discard comparison](docs/experiments/v9-discards/README.md)
+### What forecast hands changed
+
+The forecast ladder estimates which cards each seller could hold from the proposing player’s observable history. It uses those estimates to price both direct offers and one-for-two offers. In a separate comparison, each policy played all four seats on the same 18 fresh boards. All 288 games finished.
+
+| Policy | Simulator selector | Wins out of 72 | Outgoing offer p95 |
+| --- | --- | ---: | ---: |
+| Plain ladder (default) | `v10` | 34 | 35.52 ms |
+| Ladder with forecast hands | `v10-ladder-forecast` | 32 | 22.06 ms |
+| Original pilot with forecast hands | `v10-hand-forecast` | 32 | 29.26 ms |
+| Pinned V9 | `v9-discard-value` | 29 | 25.49 ms |
+
+Offer timing is the median of each game’s 95th-percentile decision time for outgoing offers. Switching to the forecast ladder gained nine wins and lost eleven against the plain ladder (−2.78 percentage points, 95% interval −16.67 to +11.11). It missed the five-point gain required to advance. [Four-policy comparison](docs/experiments/v10-pr34-compare/REPORT.md) · [Predeclared release rule](docs/experiments/v10-pr34-compare/RELEASE-RULE.md)
+
+Try the forecast ladder against three plain V10 opponents with `uv run colonist-rl simulate --candidate v10-ladder-forecast --baseline v10 --games 4`. To play against the forecast ladder yourself, run `./integrations/jsettlers/play.sh --v10-ladder-forecast` and choose **Practice**.
+
+### Does remembering a trading partner help?
+
+A separate experiment used each opponent’s past settlements and explicit refusals to estimate their willingness to trade. Silence on a group offer provided no evidence about a silent player. On 60 matched bot assignments, the personalized ladder won 27 games, the plain ladder 28 and pinned V9 23. Personalization gained four wins and lost five versus the plain ladder (−1.67 percentage points, 95% interval −10.00 to +6.67). All opponents in these win-rate tests were simulated, including the tournament-trained proxy. [Personalized pricing study and game records](https://github.com/charlestang06/colonist-rl/blob/5bee08b0d229591449f304374b8248bdb6150ee3/docs/experiments/v10-opponent-ladder/REPORT.md)
+
+In 240 recorded human replies from 23 held-out STAC games, feedback improved predictions of whether an offer would settle. Log loss (lower is better) was **0.4668** with fixed odds, **0.4612** using the proposer’s history with that recipient, and **0.4574** using the proposer’s history with everyone at the table. Only one held-out one-for-two offer had a verified proposer state, and it came before the proposer had received any feedback. Whether personalizing V10 increases wins against people remains open. [Human gameplay corpus](datasets/stac-gameplay-v1/README.md)
+
+### Other planner options
+
+On a seven, V10 scores every hand it could keep. Select `v9-discard-search` to also search the highest-scoring hands or `v9-discard-heuristic` for the earlier one-card choices. [Discard comparison](docs/experiments/v9-discards/README.md)
 
 Select `v10-pilot` or `v10-stock-hands` to replay the first V10 experiment. Its market-aware second settlement, contingent trading and late-game race forecast won 16/48 confirmation assignments versus 22/48 for V9. [Pilot results and game records](docs/experiments/v10/README.md)
 
