@@ -1,0 +1,2344 @@
+{
+  "method": "Frozen imitation plus production-SSL versus imitation alone on a prospectively fixed independent panel. Three v8 opponents, stock roads and continuation, no domestic trades. Both terminal games played independently per board and focal seat, and actual dice streams were checked on the shared prefix.",
+  "seed": 20261203,
+  "boards": [
+    426157000,
+    426157001,
+    426157002,
+    426157003,
+    426157004,
+    426157005,
+    426157006,
+    426157007,
+    426157008,
+    426157009,
+    426157010,
+    426157011,
+    426157012,
+    426157013,
+    426157014,
+    426157015
+  ],
+  "resources": [
+    "WOOD",
+    "BRICK",
+    "SHEEP",
+    "WHEAT",
+    "ORE"
+  ],
+  "model_identities": {
+    "ssl_on": {
+      "checkpoint": "docs/experiments/hexn-reproduction/opening-models/model.pt",
+      "training_receipt": "opening-repair-training",
+      "file_sha256": "2061b6886b63bd2872a3401d400fdb8a518b58f98f85081778f67a74ab6510a7",
+      "tensor_sha256": "b8a834d53c8b6a8cf0b8bf54882d9350309b4aa262e0717b217db84f0491b37e"
+    },
+    "imitation_only": {
+      "checkpoint": "runs/hexn-reproduction/opening-repair-ablation/imitation-only.pt",
+      "training_receipt": "opening-repair-imitation-only",
+      "file_sha256": "e617b27b6760ce795158436d75ea77bb169aa8ae5f54f93ca1d2106cc783e4bc",
+      "tensor_sha256": "a84c26da09c1821f162bdeddc466006503a46bae0a2572435eb23de6a3b281ea"
+    }
+  },
+  "runtime": {
+    "python": "3.13.2",
+    "torch": "2.15.0",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "corrected_road_topology": true
+  },
+  "control_source_sha256": "1f65e5330a0204f781b4a11ff2e912b86b954c8e2ae255b86191babbf9b61d22",
+  "candidate_source_sha256": "20f5bd83824c7d1162c4e189a0281d478c598997c14d2b724d864d52f1e8e317",
+  "experiment_runner_sha256": "c6a5b593c59099f1237534ba691f65b310a5c2df937a9a0179dd95a59a1401ae",
+  "verified_disjoint_preceding_board_count": 228,
+  "summary": {
+    "arms": {
+      "ssl_on": {
+        "wins": 14,
+        "gross_production_cards_per_36": 19.71875,
+        "without_wheat": 1
+      },
+      "imitation_only": {
+        "wins": 15,
+        "gross_production_cards_per_36": 19.765625,
+        "without_wheat": 1
+      }
+    },
+    "games_per_arm": 64,
+    "both_sites_identical": 61,
+    "ssl_wins_gained": 0,
+    "ssl_wins_lost": 1,
+    "ssl_minus_imitation_win_rate_pp": -1.5625,
+    "whole_board_bootstrap_95_pp": [
+      -4.6875,
+      0.0
+    ],
+    "board_net_wins": {
+      "426157000": -1,
+      "426157001": 0,
+      "426157002": 0,
+      "426157003": 0,
+      "426157004": 0,
+      "426157005": 0,
+      "426157006": 0,
+      "426157007": 0,
+      "426157008": 0,
+      "426157009": 0,
+      "426157010": 0,
+      "426157011": 0,
+      "426157012": 0,
+      "426157013": 0,
+      "426157014": 0,
+      "426157015": 0
+    }
+  },
+  "assignments": [
+    {
+      "board": 426157000,
+      "seat": 0,
+      "chance_tape_seed": 14354420624388725327,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          21,
+          8
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          7,
+          3
+        ],
+        "roll_count": 105
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          21,
+          8
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          7,
+          3
+        ],
+        "roll_count": 105
+      }
+    },
+    {
+      "board": 426157000,
+      "seat": 1,
+      "chance_tape_seed": 8140451049222403442,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          10,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          1,
+          3,
+          5
+        ],
+        "roll_count": 55
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          10,
+          6
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          1,
+          3,
+          5
+        ],
+        "roll_count": 55
+      }
+    },
+    {
+      "board": 426157000,
+      "seat": 2,
+      "chance_tape_seed": 14903279605455566967,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          22,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          5,
+          3,
+          3
+        ],
+        "roll_count": 75
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          22,
+          29
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          5,
+          3,
+          3
+        ],
+        "roll_count": 75
+      }
+    },
+    {
+      "board": 426157000,
+      "seat": 3,
+      "chance_tape_seed": 1753201053619948715,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          3,
+          0
+        ],
+        "resource_cards_per_36": [
+          0,
+          4,
+          4,
+          5,
+          5
+        ],
+        "roll_count": 54
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          3,
+          40
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          4,
+          5,
+          5
+        ],
+        "roll_count": 52
+      }
+    },
+    {
+      "board": 426157001,
+      "seat": 0,
+      "chance_tape_seed": 14480979048416576843,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          18,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          5,
+          4,
+          4
+        ],
+        "roll_count": 90
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          18,
+          2
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          5,
+          4,
+          4
+        ],
+        "roll_count": 90
+      }
+    },
+    {
+      "board": 426157001,
+      "seat": 1,
+      "chance_tape_seed": 4924334735089370681,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          8,
+          0
+        ],
+        "resource_cards_per_36": [
+          2,
+          7,
+          3,
+          5,
+          4
+        ],
+        "roll_count": 67
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          8,
+          0
+        ],
+        "resource_cards_per_36": [
+          2,
+          7,
+          3,
+          5,
+          4
+        ],
+        "roll_count": 67
+      }
+    },
+    {
+      "board": 426157001,
+      "seat": 2,
+      "chance_tape_seed": 3242949146550717509,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          4,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          5,
+          4
+        ],
+        "roll_count": 48
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          4,
+          19
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          5,
+          4
+        ],
+        "roll_count": 48
+      }
+    },
+    {
+      "board": 426157001,
+      "seat": 3,
+      "chance_tape_seed": 14004194070160359944,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          22,
+          12
+        ],
+        "resource_cards_per_36": [
+          7,
+          9,
+          2,
+          3,
+          0
+        ],
+        "roll_count": 60
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          22,
+          12
+        ],
+        "resource_cards_per_36": [
+          7,
+          9,
+          2,
+          3,
+          0
+        ],
+        "roll_count": 60
+      }
+    },
+    {
+      "board": 426157002,
+      "seat": 0,
+      "chance_tape_seed": 7458613760476967868,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          16,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          7,
+          5,
+          0
+        ],
+        "roll_count": 85
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          16,
+          6
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          7,
+          5,
+          0
+        ],
+        "roll_count": 85
+      }
+    },
+    {
+      "board": 426157002,
+      "seat": 1,
+      "chance_tape_seed": 11426224962247672061,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          19,
+          8
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          2,
+          7
+        ],
+        "roll_count": 128
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          19,
+          8
+        ],
+        "resource_cards_per_36": [
+          5,
+          4,
+          4,
+          2,
+          7
+        ],
+        "roll_count": 128
+      }
+    },
+    {
+      "board": 426157002,
+      "seat": 2,
+      "chance_tape_seed": 11919852214857362150,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          17,
+          29
+        ],
+        "resource_cards_per_36": [
+          1,
+          0,
+          5,
+          5,
+          7
+        ],
+        "roll_count": 84
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          17,
+          29
+        ],
+        "resource_cards_per_36": [
+          1,
+          0,
+          5,
+          5,
+          7
+        ],
+        "roll_count": 84
+      }
+    },
+    {
+      "board": 426157002,
+      "seat": 3,
+      "chance_tape_seed": 5048731000233538406,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          22,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          3,
+          2,
+          4
+        ],
+        "roll_count": 87
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          22,
+          40
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          3,
+          2,
+          4
+        ],
+        "roll_count": 87
+      }
+    },
+    {
+      "board": 426157003,
+      "seat": 0,
+      "chance_tape_seed": 9874482130440154978,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          13,
+          16
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          2,
+          3,
+          7
+        ],
+        "roll_count": 53
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          13,
+          16
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          2,
+          3,
+          7
+        ],
+        "roll_count": 53
+      }
+    },
+    {
+      "board": 426157003,
+      "seat": 1,
+      "chance_tape_seed": 16480208397459661702,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          22,
+          11
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          5,
+          2,
+          5
+        ],
+        "roll_count": 52
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          22,
+          11
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          5,
+          2,
+          5
+        ],
+        "roll_count": 52
+      }
+    },
+    {
+      "board": 426157003,
+      "seat": 2,
+      "chance_tape_seed": 2469763780521368909,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          22,
+          11
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          5,
+          2,
+          5
+        ],
+        "roll_count": 76
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          22,
+          11
+        ],
+        "resource_cards_per_36": [
+          7,
+          2,
+          5,
+          2,
+          5
+        ],
+        "roll_count": 76
+      }
+    },
+    {
+      "board": 426157003,
+      "seat": 3,
+      "chance_tape_seed": 3386290542318433727,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          19,
+          29
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          5,
+          5,
+          3
+        ],
+        "roll_count": 82
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          19,
+          29
+        ],
+        "resource_cards_per_36": [
+          3,
+          2,
+          5,
+          5,
+          3
+        ],
+        "roll_count": 82
+      }
+    },
+    {
+      "board": 426157004,
+      "seat": 0,
+      "chance_tape_seed": 4004098431468111979,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          21,
+          15
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          3,
+          6,
+          5
+        ],
+        "roll_count": 31
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          21,
+          15
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          3,
+          6,
+          5
+        ],
+        "roll_count": 31
+      }
+    },
+    {
+      "board": 426157004,
+      "seat": 1,
+      "chance_tape_seed": 728383704818731578,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          10,
+          52
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          0,
+          1,
+          3
+        ],
+        "roll_count": 67
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          10,
+          23
+        ],
+        "resource_cards_per_36": [
+          10,
+          5,
+          0,
+          1,
+          3
+        ],
+        "roll_count": 65
+      }
+    },
+    {
+      "board": 426157004,
+      "seat": 2,
+      "chance_tape_seed": 9528220546323694991,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          7,
+          12
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          3,
+          4
+        ],
+        "roll_count": 59
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          7,
+          12
+        ],
+        "resource_cards_per_36": [
+          2,
+          3,
+          4,
+          3,
+          4
+        ],
+        "roll_count": 59
+      }
+    },
+    {
+      "board": 426157004,
+      "seat": 3,
+      "chance_tape_seed": 2993219782780345766,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          18,
+          20
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          9,
+          4,
+          0
+        ],
+        "roll_count": 69
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          18,
+          20
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          9,
+          4,
+          0
+        ],
+        "roll_count": 69
+      }
+    },
+    {
+      "board": 426157005,
+      "seat": 0,
+      "chance_tape_seed": 8616412529067054821,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          8,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          3,
+          5,
+          3,
+          4
+        ],
+        "roll_count": 92
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          8,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          3,
+          5,
+          3,
+          4
+        ],
+        "roll_count": 92
+      }
+    },
+    {
+      "board": 426157005,
+      "seat": 1,
+      "chance_tape_seed": 10034956252999056765,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          8,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          3,
+          5,
+          3,
+          4
+        ],
+        "roll_count": 70
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          8,
+          0
+        ],
+        "resource_cards_per_36": [
+          6,
+          3,
+          5,
+          3,
+          4
+        ],
+        "roll_count": 70
+      }
+    },
+    {
+      "board": 426157005,
+      "seat": 2,
+      "chance_tape_seed": 11451617025271101375,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          19,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          4,
+          3,
+          5
+        ],
+        "roll_count": 63
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          19,
+          12
+        ],
+        "resource_cards_per_36": [
+          5,
+          2,
+          4,
+          3,
+          5
+        ],
+        "roll_count": 63
+      }
+    },
+    {
+      "board": 426157005,
+      "seat": 3,
+      "chance_tape_seed": 4717191975009722295,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          18,
+          29
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          3
+        ],
+        "roll_count": 77
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          18,
+          29
+        ],
+        "resource_cards_per_36": [
+          4,
+          3,
+          5,
+          4,
+          3
+        ],
+        "roll_count": 77
+      }
+    },
+    {
+      "board": 426157006,
+      "seat": 0,
+      "chance_tape_seed": 3236469793507294795,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          15,
+          24
+        ],
+        "resource_cards_per_36": [
+          4,
+          1,
+          4,
+          4,
+          5
+        ],
+        "roll_count": 83
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          15,
+          24
+        ],
+        "resource_cards_per_36": [
+          4,
+          1,
+          4,
+          4,
+          5
+        ],
+        "roll_count": 83
+      }
+    },
+    {
+      "board": 426157006,
+      "seat": 1,
+      "chance_tape_seed": 10295433647541141030,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          8,
+          21
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          5,
+          3,
+          3
+        ],
+        "roll_count": 76
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          8,
+          21
+        ],
+        "resource_cards_per_36": [
+          7,
+          5,
+          5,
+          3,
+          3
+        ],
+        "roll_count": 76
+      }
+    },
+    {
+      "board": 426157006,
+      "seat": 2,
+      "chance_tape_seed": 6197990604466631557,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          8,
+          5,
+          2,
+          2,
+          3
+        ],
+        "roll_count": 75
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          22,
+          1
+        ],
+        "resource_cards_per_36": [
+          8,
+          5,
+          2,
+          2,
+          3
+        ],
+        "roll_count": 75
+      }
+    },
+    {
+      "board": 426157006,
+      "seat": 3,
+      "chance_tape_seed": 599344594098992180,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          2,
+          3,
+          3
+        ],
+        "roll_count": 83
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          10,
+          1
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          2,
+          3,
+          3
+        ],
+        "roll_count": 83
+      }
+    },
+    {
+      "board": 426157007,
+      "seat": 0,
+      "chance_tape_seed": 11311737026944379208,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          17,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          13,
+          2,
+          0,
+          3
+        ],
+        "roll_count": 54
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          17,
+          4
+        ],
+        "resource_cards_per_36": [
+          4,
+          13,
+          2,
+          0,
+          3
+        ],
+        "roll_count": 54
+      }
+    },
+    {
+      "board": 426157007,
+      "seat": 1,
+      "chance_tape_seed": 13314076144807569590,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          16,
+          6
+        ],
+        "resource_cards_per_36": [
+          7,
+          4,
+          3,
+          4,
+          5
+        ],
+        "roll_count": 79
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          16,
+          6
+        ],
+        "resource_cards_per_36": [
+          7,
+          4,
+          3,
+          4,
+          5
+        ],
+        "roll_count": 79
+      }
+    },
+    {
+      "board": 426157007,
+      "seat": 2,
+      "chance_tape_seed": 7712211982499993552,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          14,
+          10
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          6,
+          3,
+          0
+        ],
+        "roll_count": 74
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          14,
+          10
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          6,
+          3,
+          0
+        ],
+        "roll_count": 74
+      }
+    },
+    {
+      "board": 426157007,
+      "seat": 3,
+      "chance_tape_seed": 18086414333796142408,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          12,
+          20
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          3,
+          5,
+          2
+        ],
+        "roll_count": 63
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          12,
+          20
+        ],
+        "resource_cards_per_36": [
+          6,
+          5,
+          3,
+          5,
+          2
+        ],
+        "roll_count": 63
+      }
+    },
+    {
+      "board": 426157008,
+      "seat": 0,
+      "chance_tape_seed": 10112194218075072861,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          5,
+          4,
+          2
+        ],
+        "roll_count": 52
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          1,
+          5,
+          5,
+          4,
+          2
+        ],
+        "roll_count": 52
+      }
+    },
+    {
+      "board": 426157008,
+      "seat": 1,
+      "chance_tape_seed": 2193532003552326456,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          22,
+          14
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          7,
+          4,
+          0
+        ],
+        "roll_count": 63
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          22,
+          14
+        ],
+        "resource_cards_per_36": [
+          5,
+          5,
+          7,
+          4,
+          0
+        ],
+        "roll_count": 63
+      }
+    },
+    {
+      "board": 426157008,
+      "seat": 2,
+      "chance_tape_seed": 13432568904150825520,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          8,
+          10
+        ],
+        "resource_cards_per_36": [
+          10,
+          3,
+          2,
+          4,
+          3
+        ],
+        "roll_count": 58
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          8,
+          10
+        ],
+        "resource_cards_per_36": [
+          10,
+          3,
+          2,
+          4,
+          3
+        ],
+        "roll_count": 58
+      }
+    },
+    {
+      "board": 426157008,
+      "seat": 3,
+      "chance_tape_seed": 10786855699250278125,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          0,
+          16
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          4,
+          2
+        ],
+        "roll_count": 56
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          0,
+          16
+        ],
+        "resource_cards_per_36": [
+          4,
+          6,
+          5,
+          4,
+          2
+        ],
+        "roll_count": 56
+      }
+    },
+    {
+      "board": 426157009,
+      "seat": 0,
+      "chance_tape_seed": 7796885681569513907,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          21,
+          9
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          4,
+          3,
+          6
+        ],
+        "roll_count": 54
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          21,
+          9
+        ],
+        "resource_cards_per_36": [
+          3,
+          5,
+          4,
+          3,
+          6
+        ],
+        "roll_count": 54
+      }
+    },
+    {
+      "board": 426157009,
+      "seat": 1,
+      "chance_tape_seed": 10371431083561818346,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          8,
+          15
+        ],
+        "resource_cards_per_36": [
+          3,
+          1,
+          4,
+          5,
+          4
+        ],
+        "roll_count": 97
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          8,
+          15
+        ],
+        "resource_cards_per_36": [
+          3,
+          1,
+          4,
+          5,
+          4
+        ],
+        "roll_count": 97
+      }
+    },
+    {
+      "board": 426157009,
+      "seat": 2,
+      "chance_tape_seed": 14977680685458380290,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          5,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          9,
+          5,
+          5
+        ],
+        "roll_count": 52
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          5,
+          11
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          9,
+          5,
+          5
+        ],
+        "roll_count": 52
+      }
+    },
+    {
+      "board": 426157009,
+      "seat": 3,
+      "chance_tape_seed": 12686951957256463135,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          7,
+          46
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          4,
+          1,
+          4
+        ],
+        "roll_count": 79
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          7,
+          46
+        ],
+        "resource_cards_per_36": [
+          2,
+          5,
+          4,
+          1,
+          4
+        ],
+        "roll_count": 79
+      }
+    },
+    {
+      "board": 426157010,
+      "seat": 0,
+      "chance_tape_seed": 6758762018848601875,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          3,
+          5,
+          8
+        ],
+        "roll_count": 60
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          8,
+          39
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          3,
+          5,
+          8
+        ],
+        "roll_count": 60
+      }
+    },
+    {
+      "board": 426157010,
+      "seat": 1,
+      "chance_tape_seed": 9834609647865224852,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          18,
+          20
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          5,
+          5,
+          4
+        ],
+        "roll_count": 72
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          18,
+          20
+        ],
+        "resource_cards_per_36": [
+          7,
+          3,
+          5,
+          5,
+          4
+        ],
+        "roll_count": 72
+      }
+    },
+    {
+      "board": 426157010,
+      "seat": 2,
+      "chance_tape_seed": 7986557702420853555,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          15,
+          21
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          5,
+          5,
+          8
+        ],
+        "roll_count": 74
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          15,
+          21
+        ],
+        "resource_cards_per_36": [
+          5,
+          0,
+          5,
+          5,
+          8
+        ],
+        "roll_count": 74
+      }
+    },
+    {
+      "board": 426157010,
+      "seat": 3,
+      "chance_tape_seed": 13789719033958791169,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          5,
+          10
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          7,
+          4
+        ],
+        "roll_count": 104
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          5,
+          10
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          2,
+          7,
+          4
+        ],
+        "roll_count": 104
+      }
+    },
+    {
+      "board": 426157011,
+      "seat": 0,
+      "chance_tape_seed": 3621033545511078717,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          18,
+          2
+        ],
+        "resource_cards_per_36": [
+          3,
+          7,
+          3,
+          2,
+          4
+        ],
+        "roll_count": 80
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          18,
+          2
+        ],
+        "resource_cards_per_36": [
+          3,
+          7,
+          3,
+          2,
+          4
+        ],
+        "roll_count": 80
+      }
+    },
+    {
+      "board": 426157011,
+      "seat": 1,
+      "chance_tape_seed": 15870522388430361661,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          6,
+          12
+        ],
+        "resource_cards_per_36": [
+          11,
+          4,
+          3,
+          2,
+          0
+        ],
+        "roll_count": 79
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          6,
+          12
+        ],
+        "resource_cards_per_36": [
+          11,
+          4,
+          3,
+          2,
+          0
+        ],
+        "roll_count": 79
+      }
+    },
+    {
+      "board": 426157011,
+      "seat": 2,
+      "chance_tape_seed": 17440886066737864235,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          19,
+          0
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          6,
+          2
+        ],
+        "roll_count": 76
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          19,
+          0
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          6,
+          2
+        ],
+        "roll_count": 76
+      }
+    },
+    {
+      "board": 426157011,
+      "seat": 3,
+      "chance_tape_seed": 7656370272102215632,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          19,
+          0
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          6,
+          2
+        ],
+        "roll_count": 65
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          19,
+          0
+        ],
+        "resource_cards_per_36": [
+          4,
+          2,
+          5,
+          6,
+          2
+        ],
+        "roll_count": 65
+      }
+    },
+    {
+      "board": 426157012,
+      "seat": 0,
+      "chance_tape_seed": 7957325639115767357,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          21,
+          49
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          0,
+          4,
+          2
+        ],
+        "roll_count": 82
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          21,
+          49
+        ],
+        "resource_cards_per_36": [
+          5,
+          8,
+          0,
+          4,
+          2
+        ],
+        "roll_count": 82
+      }
+    },
+    {
+      "board": 426157012,
+      "seat": 1,
+      "chance_tape_seed": 6095122039525564148,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          18,
+          32
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          4,
+          5,
+          5
+        ],
+        "roll_count": 82
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          18,
+          32
+        ],
+        "resource_cards_per_36": [
+          3,
+          3,
+          4,
+          5,
+          5
+        ],
+        "roll_count": 82
+      }
+    },
+    {
+      "board": 426157012,
+      "seat": 2,
+      "chance_tape_seed": 3848784497375088516,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          20,
+          6
+        ],
+        "resource_cards_per_36": [
+          1,
+          0,
+          4,
+          4,
+          8
+        ],
+        "roll_count": 73
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          20,
+          6
+        ],
+        "resource_cards_per_36": [
+          1,
+          0,
+          4,
+          4,
+          8
+        ],
+        "roll_count": 73
+      }
+    },
+    {
+      "board": 426157012,
+      "seat": 3,
+      "chance_tape_seed": 1388374642475410625,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          5,
+          8
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          4,
+          5
+        ],
+        "roll_count": 70
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          5,
+          8
+        ],
+        "resource_cards_per_36": [
+          0,
+          3,
+          8,
+          4,
+          5
+        ],
+        "roll_count": 70
+      }
+    },
+    {
+      "board": 426157013,
+      "seat": 0,
+      "chance_tape_seed": 2625021098317616066,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          22,
+          2
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          2,
+          3,
+          5
+        ],
+        "roll_count": 47
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          22,
+          2
+        ],
+        "resource_cards_per_36": [
+          4,
+          4,
+          2,
+          3,
+          5
+        ],
+        "roll_count": 47
+      }
+    },
+    {
+      "board": 426157013,
+      "seat": 1,
+      "chance_tape_seed": 7038791536256147477,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          16,
+          32
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          3,
+          5
+        ],
+        "roll_count": 61
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          16,
+          32
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          3,
+          3,
+          5
+        ],
+        "roll_count": 61
+      }
+    },
+    {
+      "board": 426157013,
+      "seat": 2,
+      "chance_tape_seed": 12426612167480324352,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          10,
+          19
+        ],
+        "resource_cards_per_36": [
+          7,
+          7,
+          2,
+          5,
+          0
+        ],
+        "roll_count": 54
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          10,
+          19
+        ],
+        "resource_cards_per_36": [
+          7,
+          7,
+          2,
+          5,
+          0
+        ],
+        "roll_count": 54
+      }
+    },
+    {
+      "board": 426157013,
+      "seat": 3,
+      "chance_tape_seed": 4995871931797115599,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          19,
+          32
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          5,
+          0
+        ],
+        "roll_count": 94
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          19,
+          17
+        ],
+        "resource_cards_per_36": [
+          4,
+          0,
+          3,
+          5,
+          9
+        ],
+        "roll_count": 70
+      }
+    },
+    {
+      "board": 426157014,
+      "seat": 0,
+      "chance_tape_seed": 8385103191585024591,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          5,
+          5
+        ],
+        "roll_count": 82
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          5,
+          5
+        ],
+        "roll_count": 82
+      }
+    },
+    {
+      "board": 426157014,
+      "seat": 1,
+      "chance_tape_seed": 3175496436278340203,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          5,
+          5
+        ],
+        "roll_count": 49
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          4,
+          52
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          5,
+          5
+        ],
+        "roll_count": 49
+      }
+    },
+    {
+      "board": 426157014,
+      "seat": 2,
+      "chance_tape_seed": 11807487246376997330,
+      "ssl_on": {
+        "winner": 3,
+        "sites": [
+          12,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          5
+        ],
+        "roll_count": 76
+      },
+      "imitation_only": {
+        "winner": 3,
+        "sites": [
+          12,
+          1
+        ],
+        "resource_cards_per_36": [
+          2,
+          0,
+          5,
+          6,
+          5
+        ],
+        "roll_count": 76
+      }
+    },
+    {
+      "board": 426157014,
+      "seat": 3,
+      "chance_tape_seed": 17747770606670574739,
+      "ssl_on": {
+        "winner": 2,
+        "sites": [
+          12,
+          22
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          7,
+          6,
+          5
+        ],
+        "roll_count": 63
+      },
+      "imitation_only": {
+        "winner": 2,
+        "sites": [
+          12,
+          22
+        ],
+        "resource_cards_per_36": [
+          0,
+          2,
+          7,
+          6,
+          5
+        ],
+        "roll_count": 63
+      }
+    },
+    {
+      "board": 426157015,
+      "seat": 0,
+      "chance_tape_seed": 9819235621065260057,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          20,
+          1
+        ],
+        "resource_cards_per_36": [
+          8,
+          5,
+          2,
+          3,
+          3
+        ],
+        "roll_count": 58
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          20,
+          1
+        ],
+        "resource_cards_per_36": [
+          8,
+          5,
+          2,
+          3,
+          3
+        ],
+        "roll_count": 58
+      }
+    },
+    {
+      "board": 426157015,
+      "seat": 1,
+      "chance_tape_seed": 6588551323080222460,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          20,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          3,
+          8
+        ],
+        "roll_count": 86
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          20,
+          8
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          4,
+          3,
+          8
+        ],
+        "roll_count": 86
+      }
+    },
+    {
+      "board": 426157015,
+      "seat": 2,
+      "chance_tape_seed": 9878236577477247470,
+      "ssl_on": {
+        "winner": 1,
+        "sites": [
+          15,
+          46
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          2,
+          4
+        ],
+        "roll_count": 62
+      },
+      "imitation_only": {
+        "winner": 1,
+        "sites": [
+          15,
+          46
+        ],
+        "resource_cards_per_36": [
+          4,
+          5,
+          5,
+          2,
+          4
+        ],
+        "roll_count": 62
+      }
+    },
+    {
+      "board": 426157015,
+      "seat": 3,
+      "chance_tape_seed": 3876247782601425844,
+      "ssl_on": {
+        "winner": 0,
+        "sites": [
+          10,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          3,
+          2,
+          3,
+          5
+        ],
+        "roll_count": 45
+      },
+      "imitation_only": {
+        "winner": 0,
+        "sites": [
+          10,
+          5
+        ],
+        "resource_cards_per_36": [
+          6,
+          3,
+          2,
+          3,
+          5
+        ],
+        "roll_count": 45
+      }
+    }
+  ]
+}
