@@ -1,0 +1,21 @@
+# Experiment results at a glance
+
+This is a starting point for the research archive. The [decision log](DECISION-LOG.md)
+records individual decisions and their evidence; linked reports contain methods,
+uncertainty, model files and game records. Results below describe the policies and
+opponents used in each study, and should not be compared as one leaderboard.
+
+| Area | Finding | Evidence |
+| --- | --- | --- |
+| Funding scoring builds | Funding improved mean capped VP by 0.115 over v5 across 768 paired assignments; the win-rate interval included zero. The maintainer promoted it to the default. | [Funding](funding-default/README.md) |
+| Destination planning | V7 reached its first-road target in 54/128 games versus 22/128 for v6. Both won 50/128; the maintainer made destination planning the default. | [Destination promotion](destination-policy-promotion-2026-12-03/RESULT.md) |
+| Learned trade pricing | Learned pricing won 559/1,536 versus 449/1,536 for protected v7 in the primary confirmation. It became the default; a later v8 panel won 88/256 versus 82/256, with an interval spanning zero. | [V7 confirmation](v7-trade-promotion/RESULT.md) · [V8 panel](v8-pricing-at-scale/README.md) |
+| Rival purchase planning | The opt-in planner and stock v8 each won 26/96 independent games. The forecast improved purchase prediction, but changed decisions did not add a focal win. | [Rival purchases](v8-rival-purchase/README.md) |
+| Waiting to settle | The opt-in waiting-cost pricer and stock v8 each won 126/384 fresh games; the same player won each pair. | [Extended evaluation](waiting-cost-pricer/extended/README.md) |
+| Opening models | The fixed epoch-180 settlement model won 40/128 against three v8 rivals versus 34/128 for stock; the paired interval included zero and the model remains experimental. | [Settlement snapshot](hexn-reproduction/opening-ssl-180/README.md) |
+| Self-supervised forecasting | The expanded model reduced fresh-board point-gain log loss by 16.1% versus the pilot. Its robber policy won 248/768 versus 243/768 for stock, with a win-rate interval spanning zero. | [Forecast and games](v8-ssl-scale/README.md) |
+| Tactical and strategic variants | Many road, card, robber and route changes failed to establish a win improvement; the released v8 choices were retained. | [Tactical decisions](v8-tactical-decisions/README.md) · [Routes to ten](v8-routes-to-ten/README.md) · [Strategic continuations](v8-strategic-continuations/README.md) |
+
+For new studies, follow the [experiment quickstart](../experiment-quickstart.md):
+freeze the comparison, use fresh matched games, report uncertainty, and save
+the configuration and supporting evidence.
