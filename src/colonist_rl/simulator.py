@@ -86,7 +86,19 @@ class FourPlayerGame:
         self._used_offer_ids: set[str] = set()
         self._terminated = self._truncated = False
 
-    def reset(self, seed: int = 0) -> Observation:
+    def reset(self, seed: int = 0, *, forecast_seats=()) -> Observation:
+        """Start a game and optionally track trade forecasts for the selected observers."""
+        seats = tuple(forecast_seats)
+        if any(type(seat) is not int or seat not in range(4) for seat in seats):
+            raise ValueError("forecast seats must be valid player ids")
+        if len(set(seats)) != len(seats):
+            raise ValueError("duplicate forecast seat")
+        self._hand_forecasts = None
+        self._pending_market_settlement = False
+        if seats:
+            from .live_hand_forecast import LiveHandForecast
+
+            self._hand_forecasts = LiveHandForecast(seed, seats)
         self._observations.clear()
         # Backend treats zero as absent; shift all seeds consistently.
         self.game = Game(
@@ -307,12 +319,35 @@ class FourPlayerGame:
         }
         if "bank" in Observation.__dataclass_fields__:
             kwargs["bank"] = None
+        forecasts = self._hand_forecasts
+        if forecasts is not None and p in forecasts.ledgers:
+            kwargs["hand_posterior"] = forecasts.snapshot(p, [q.resource_count for q in players], own)
         observation = Observation(**kwargs)
         if self.cache_observations:
             self._observations[p] = observation
         return observation
 
-    def offer_trade(self, offer: TradeOffer) -> Observation:
+    def forecast_metrics(self):
+        """Time and event counts for the optional observer ledgers, including reconciliation."""
+        return self._hand_forecasts.metrics() if self._hand_forecasts is not None else {}
+
+    def record_market_post(self, proposer, give, receive, *, visible_to=None):
+        if self._hand_forecasts is not None:
+            self._hand_forecasts.record_post(proposer, give, receive, visible_to)
+            for p in self._hand_forecasts.ledgers:
+                self._observations.pop(p, None)
+
+    def record_market_reply(self, player, give, receive, willing, view=None, *, visible_to=None):
+        if self._hand_forecasts is not None:
+            if view is None:
+                view = self.observe(player)
+            self._hand_forecasts.record_reply(
+                player, give, receive, willing, view.players, view.buildings, visible_to
+            )
+            for p in self._hand_forecasts.ledgers:
+                self._observations.pop(p, None)
+
+    def offer_trade(self, offer: TradeOffer, *, market_settlement: bool = False) -> Observation:
         if self._terminated or self._truncated or self._pending:
             raise ValueError("a trade cannot be proposed in this state")
         state = self.game.state
@@ -337,6 +372,9 @@ class FourPlayerGame:
             raise ValueError("trade must exchange distinct nonempty resource sets")
         if not all(h >= n for h, n in zip(self._hand(offer.proposer), offer.give)):
             raise ValueError("proposer cannot afford offer")
+        if not market_settlement:
+            self.record_market_post(offer.proposer, offer.give, offer.receive)
+        self._pending_market_settlement = market_settlement
         self._pending = offer
         self._used_offer_ids.add(offer.offer_id)
         self._observations.clear()
@@ -349,6 +387,9 @@ class FourPlayerGame:
         view = self.observe()
         if action not in view.legal_actions:
             raise ValueError("action is not legal in the current decision context")
+        forecasts = self._hand_forecasts
+        if forecasts is not None:
+            cursors = {p: len(self._events[p]) for p in forecasts.ledgers}
         before = [self._hand(p) for p in range(4)]
         previous_vp = self._actual_vp()
         actor = self.current_player
@@ -356,6 +397,9 @@ class FourPlayerGame:
         self.version += 1
         if self._pending:
             offer = self._pending
+            if not self._pending_market_settlement:
+                self.record_market_reply(actor, offer.give, offer.receive,
+                                         action.kind == "ACCEPT_TRADE", view)
             if action.kind == "ACCEPT_TRADE":
                 if not all(h >= n for h, n in zip(before[offer.proposer], offer.give)) or not all(
                     h >= n for h, n in zip(before[offer.recipient], offer.receive)
@@ -407,6 +451,10 @@ class FourPlayerGame:
             else:
                 self._record_known_changes(before, action.kind, actor)
             self._refresh_actions()
+        if forecasts is not None:
+            for observer, cursor in cursors.items():
+                forecasts.record_events(observer, self._events[observer][cursor:],
+                                        view.players, view.buildings)
         self.assert_resource_conservation()
         self._terminated = self.winner is not None
         self._truncated = self.version >= self.max_steps and not self._terminated

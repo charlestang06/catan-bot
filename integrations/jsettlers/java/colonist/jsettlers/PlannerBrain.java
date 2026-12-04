@@ -32,6 +32,7 @@ import static colonist.jsettlers.PlannerView.cards;
 final class PlannerBrain extends SOCRobotBrain {
     private PlannerBridge bridge;
     private PlannerView view;
+    private final ForecastMessages forecastMessages;
     private boolean workerFailed;
     private boolean plannerRoadBuilding;
     private final boolean trace = Boolean.getBoolean("catan.trace");
@@ -48,7 +49,14 @@ final class PlannerBrain extends SOCRobotBrain {
 
     PlannerBrain(PlannerClient client, SOCRobotParameters params, SOCGame game,
             CappedQueue<SOCMessage> messages) {
-        super(client, params, game, messages);
+        this(client, params, game, messages, PlannerClient.opponentName().endsWith("-hand-forecast")
+                ? new ForecastMessages(messages) : null);
+    }
+
+    private PlannerBrain(PlannerClient client, SOCRobotParameters params, SOCGame game,
+            CappedQueue<SOCMessage> messages, ForecastMessages forecast) {
+        super(client, params, game, forecast == null ? messages : forecast);
+        forecastMessages = forecast;
     }
 
     @Override
@@ -89,6 +97,10 @@ final class PlannerBrain extends SOCRobotBrain {
             if (!bridge.archivedWorker) {
                 request = Arrays.copyOf(request, 24);
                 request[23] = game.getNumDevCards();
+            }
+            if (forecastMessages != null) {
+                request = Arrays.copyOf(request, 25);
+                request[24] = forecastMessages.take(ourPlayerData.getResources());
             }
             int[] answer = bridge.choose(request);
             if (answer.length == 12 && answer[0] == (dynamicTrading ? -2 : -1) && propose) {

@@ -12,7 +12,12 @@ from .e2e_game import EndToEndGame
 from .planner.human_opponent import HumanTournamentPolicy
 from .planner.policy import V9PlannerBase
 from .planner.v9 import V9Policy
-from .planner.v9_presets import DYNAMIC_V9_BASES, v9_market_type, v9_policy_type
+from .planner.v9_presets import (
+    DYNAMIC_V9_BASES,
+    HAND_FORECAST_PRESETS,
+    v9_market_type,
+    v9_policy_type,
+)
 from .race_action_effects import _key
 
 OPPONENT_FIELDS = {
@@ -133,6 +138,11 @@ def play_market_game(
     """Play the four-seat market game with the study's matched board, dice, deck and steals."""
     if len(roster) != 4:
         raise ValueError("market games require four seats")
+    if HAND_FORECAST_PRESETS.intersection(roster):
+        raise ValueError(
+            "This historical runner cannot supply live hand posteriors. Use "
+            "python -m colonist_rl.v9_research with a forecast player in its manifest."
+        )
     players = [_player(role) for role in roster]
     chance_seed = board_seed * 4 if chance_seed is None else chance_seed
     game = EndToEndGame(board_seed, chance_seed=chance_seed, max_steps=max_steps, trading=False)

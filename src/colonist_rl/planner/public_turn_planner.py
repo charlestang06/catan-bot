@@ -144,7 +144,12 @@ class TurnPlan:
 
 
 def _json_fields(record):
-    return {f.name: getattr(record, f.name) for f in fields(record)}
+    data = {f.name: getattr(record, f.name) for f in fields(record)}
+    if isinstance(record, Observation):
+        # Keep historical decision seeds stable. Optional trade forecasts only
+        # influence the outgoing offer scorer, never ordinary action tie breaks.
+        del data["hand_posterior"]
+    return data
 
 
 def _seed(view: Observation, seed: int, domain: str) -> int:

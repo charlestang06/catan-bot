@@ -6,7 +6,7 @@ import json
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict, fields
 from itertools import pairwise
-from math import isfinite
+from math import isclose, isfinite
 from typing import Any
 
 from ..board import BoardSpec, Port, RulesConfig, Tile
@@ -16,6 +16,7 @@ from ..contracts import (
     Action,
     Building,
     DecisionContext,
+    HandPosterior,
     Observation,
     PublicPlayer,
     ResourceBelief,
@@ -102,7 +103,10 @@ def observation_to_dict(view: Observation) -> dict[str, Any]:
     if not isinstance(view, Observation) or view.schema_version != 1:
         raise PerceptionError("unsupported observation schema")
     try:
-        payload = json.loads(json.dumps(asdict(view), allow_nan=False))
+        record = asdict(view)
+        if view.hand_posterior is None:
+            del record["hand_posterior"]
+        payload = json.loads(json.dumps(record, allow_nan=False))
     except (TypeError, ValueError) as error:
         raise PerceptionError("observation is not finite JSON data") from error
     return {"format": "colonist-rl.observation", "version": 1, "observation": payload}
@@ -134,6 +138,36 @@ def _events(data: Sequence[Mapping[str, Any]]) -> tuple[VisibleEvent, ...]:
     if any(a.sequence > b.sequence for a, b in pairwise(events)):
         raise PerceptionError("visible events must be in sequence order")
     return events
+
+
+def _hand_posterior(raw, players, observer, own):
+    if raw is None:
+        return None
+    if not isinstance(raw, Mapping) or set(raw) != {"player_ids", "states", "weights"}:
+        raise PerceptionError("invalid hand posterior fields")
+    if any(not isinstance(raw[key], (tuple, list)) for key in raw):
+        raise PerceptionError("invalid hand posterior array")
+    ids = tuple(raw["player_ids"])
+    totals = {p.player_id: p.resource_count for p in players}
+    if len(ids) != len(totals) or any(not _integer(p) for p in ids) or set(ids) != set(totals):
+        raise PerceptionError("hand posterior must cover each seat once")
+    weights = tuple(raw["weights"])
+    if (
+        not weights
+        or len(weights) != len(raw["states"])
+        or any(type(w) not in (int, float) or not 0 < w <= 1 for w in weights)
+        or not isclose(sum(weights), 1.0, rel_tol=1e-9)
+    ):
+        raise PerceptionError("invalid hand posterior probability weights")
+    states = []
+    for state in raw["states"]:
+        if not isinstance(state, (tuple, list)) or len(state) != len(ids):
+            raise PerceptionError("invalid hand posterior state")
+        hands = tuple(resource_vector(h) for h in state)
+        if any(sum(h) != totals[p] or (p == observer and h != own) for p, h in zip(ids, hands)):
+            raise PerceptionError("hand posterior contradicts visible hands or totals")
+        states.append(hands)
+    return HandPosterior(ids, tuple(states), weights)
 
 
 def view_from_dict(data: Mapping[str, Any]) -> Observation:
@@ -217,6 +251,7 @@ def view_from_dict(data: Mapping[str, Any]) -> Observation:
             raise PerceptionError("invalid road")
         if not _integer(body["robber_tile"]) or body["robber_tile"] >= len(board.tiles):
             raise PerceptionError("invalid robber tile")
+        own = resource_vector(body["hand"])
         view = _record(
             Observation,
             body,
@@ -224,7 +259,10 @@ def view_from_dict(data: Mapping[str, Any]) -> Observation:
             rules=rules,
             context=context,
             players=players,
-            hand=resource_vector(body["hand"]),
+            hand=own,
+            hand_posterior=_hand_posterior(
+                body.get("hand_posterior"), players, body["player_id"], own
+            ),
             development=resource_vector(body["development"]),
             buildings=buildings,
             roads=roads,

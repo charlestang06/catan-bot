@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import sys
 from dataclasses import dataclass
 
 from ..contracts import Action
@@ -93,7 +95,7 @@ class DesktopMarketPolicy:
                 self.ledger.decline(sent.token, seat, sent.quote.give, sent.quote.receive)
 
     def choose(self, request):
-        if len(request) not in (23, 24):
+        if len(request) not in (23, 24, 25):
             raise ValueError("expected 22 Practice fields and a list of market receipts")
         first, turn = request[2], request[6]
         if request[0] is not None:
@@ -105,7 +107,7 @@ class DesktopMarketPolicy:
         self._observe(request[22])
         self._selection = None
         answer = self.session.choose(
-            request[:22] if len(request) == 23 else [*request[:22], None, request[23]]
+            request[:22] if len(request) == 23 else [*request[:22], None, *request[23:]]
         )
         if answer[0] != -1:
             return answer
@@ -118,5 +120,13 @@ class DesktopMarketPolicy:
         invited = {native[seat]: seat for seat in quote.audience}
         token = self.ledger.submitted(view, QuoteRequest(quote.audience, quote.give, quote.receive))
         self.sent[(quote.turn, quote.version)] = _Sent(quote, token, invited)
+        posterior = getattr(view, "hand_posterior", None)
+        if posterior is not None and self.session.trace:
+            print("HAND_FORECAST_QUOTE " + json.dumps({
+                "observer": view.player_id, "turn": quote.turn, "particles": len(posterior.states),
+                "invited": quote.audience,
+                "supply": posterior.supply_probability(quote.audience, quote.receive),
+                "resyncs": self.session.forecast.resyncs,
+            }), file=sys.stderr)
         mask = sum(1 << seat for seat in invited)
         return (-2, mask, *quote.give, *quote.receive)

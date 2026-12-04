@@ -35,20 +35,47 @@ class _Offer:
     odds: tuple
     gains: tuple
     followup: tuple
+    world_odds: np.ndarray | None = None
 
 
-def _choose_sequence(options, remaining, refusals):
+def _joint_round(option, gains, prior, weights):
+    """Price the next round within each possible deal of cards, then average."""
+    thresholds = np.array(prior, copy=True)
+    independent = np.prod(1 - thresholds, axis=0)
+    highest = thresholds.max(axis=0)
+    still_open = (0.7 * independent + 0.3 * (1 - highest)) @ weights
+    if still_open < 1e-9:
+        return 0.0, 0.0, thresholds
+    value = filled = 0.0
+    for i in option.order:
+        chance = option.world_odds[i]
+        marginal = np.maximum(0.0, chance - thresholds[i])
+        independent = np.prod(1 - np.delete(thresholds, i, axis=0), axis=0)
+        shared = np.maximum(0.0, chance - highest)
+        probability = (0.7 * marginal * independent + 0.3 * shared) @ weights
+        value += probability * gains[i]
+        filled += probability
+        thresholds[i] = np.maximum(thresholds[i], chance)
+        highest = np.maximum(highest, chance)
+    return value / still_open - _quote_cost(option.order), min(1.0, filled / still_open), thresholds
+
+
+def _choose_sequence(options, remaining, refusals, weights=None):
     """Reconsider price, requested basket and audience when the preceding offer fails."""
-    zero = (0.0,) * len(options[0].odds)
+    zero = (
+        (0.0,) * len(options[0].odds) if weights is None else np.zeros_like(options[0].world_odds)
+    )
 
     def evaluate(option, budget, memory):
         prior = memory.get(option.group, zero)
-        still_open = 0.7 * prod(1 - p for p in prior) + 0.3 * (1 - max(prior))
-        if still_open < 1e-9:
-            return 0.0, 0.0, prior
         gains = option.gains
         if budget > 1:
             gains = tuple(a + b for a, b in zip(gains, option.followup, strict=True))
+        if weights is not None:
+            return _joint_round(option, gains, prior, weights)
+        still_open = 0.7 * prod(1 - p for p in prior) + 0.3 * (1 - max(prior))
+        if still_open < 1e-9:
+            return 0.0, 0.0, prior
         filled, value, thresholds = _round(option.odds, gains, option.order, prior)
         return (
             (value / still_open) - _quote_cost(option.order),
@@ -111,7 +138,7 @@ def _second_deals(own, prices, after, values, outside, odds, gains):
     return extra
 
 
-def _contingent_quote(view, history):
+def _contingent_quote(view, history, forecast=None):
     own = _Purchases(view, view.player_id)
     inverse = {(t.receive, t.give) for t in history.settled}
     prices = [
@@ -127,7 +154,17 @@ def _contingent_quote(view, history):
     partners = tuple(view.context.eligible_partners)
     odds = np.zeros((len(prices), len(partners)))
     gains = np.zeros_like(odds)
+    world_odds = None
+    if forecast is not None and len(forecast.weights) > 1:
+        world_odds = np.zeros((*odds.shape, len(forecast.weights)))
     for seat_index, seat in enumerate(partners):
+        if forecast is not None:
+            odds[:, seat_index], gains[:, seat_index], _, rates = forecast.evaluate(
+                view, seat, give, receive, values - outside
+            )
+            if world_odds is not None:
+                world_odds[:, seat_index] = rates
+            continue
         hands = _public_hands(view, seat)
         if len(hands):
             odds[:, seat_index], gains[:, seat_index], _ = _partner_values(
@@ -142,10 +179,16 @@ def _contingent_quote(view, history):
         for i, seat in enumerate(partners):
             terms = (seat, p.give, p.receive)
             if terms in history.declined:
-                thresholds = refusals.setdefault(groups[j], [0.0] * len(partners))
-                thresholds[i] = max(thresholds[i], odds[j, i])
+                if world_odds is None:
+                    thresholds = refusals.setdefault(groups[j], [0.0] * len(partners))
+                    thresholds[i] = max(thresholds[i], odds[j, i])
+                else:
+                    thresholds = refusals.setdefault(groups[j], np.zeros_like(world_odds[j]))
+                    np.maximum(thresholds[i], world_odds[j, i], out=thresholds[i])
             if terms in history.attempted or terms in history.declined:
                 odds[j, i] = 0.0
+                if world_odds is not None:
+                    world_odds[j, i] = 0.0
 
     extra = (
         _second_deals(own, prices, after, values, outside, odds, gains)
@@ -168,9 +211,13 @@ def _contingent_quote(view, history):
                     tuple(odds[j]),
                     tuple(gains[j]),
                     tuple(extra[j]),
+                    world_odds[j] if world_odds is not None else None,
                 )
             )
-    choice = _choose_sequence(options, history.remaining, refusals) if options else None
+    if not options:
+        return None
+    weights = forecast.weights if world_odds is not None else None
+    choice = _choose_sequence(options, history.remaining, refusals, weights)
     return choice.request if choice else None
 
 
@@ -233,7 +280,9 @@ class V10TradePolicy(DynamicTradePolicy):
         if incumbent is None:
             return None
         self.research_changes["outgoing_evaluated"] += 1
-        request = _contingent_quote(view, history)
+        request = _contingent_quote(
+            view, history, self._forecast_hands(view, view.context.eligible_partners)
+        )
         self.research_changes["outgoing_changed"] += request != incumbent
         return request
 
@@ -249,3 +298,10 @@ class V10TradePolicy(DynamicTradePolicy):
             self.research_changes["seller_rejections_changed"] += 1
             return accept
         return incumbent
+
+
+class ForecastV10TradePolicy(V10TradePolicy):
+    """Apply V10's contingent pricing to observer-specific joint hand forecasts."""
+
+    uses_hand_forecast = True
+    trade_identity = "v10-contingent-market+hand-forecast"
