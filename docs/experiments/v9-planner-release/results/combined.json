@@ -1,0 +1,229 @@
+{
+  "seed_range": [
+    947030000,
+    947030013
+  ],
+  "physical_boards": 14,
+  "assignments_per_arm": 56,
+  "terminal_games": 224,
+  "raw_sha256": "d88ceeb8beb35fb126de0d70396b1f4be34927785393a09f54f0f14f52c839e4",
+  "archive_sha256": "d1145289728b2499010b6859b6f835eb17ef7dc5ef7318f283260c8c13aef993",
+  "chance_pairing": "Matched board, opponent seeds, deck and turn/index dice and steal randomness within each quartet. Steals can draw different resources from different hands.",
+  "verified_chance_overlap": {
+    "quartets": 56,
+    "shared_dice_turns": 3428,
+    "shared_steal_rng_coordinates": 736
+  },
+  "uncertainty": "Unadjusted, two-sided 95% paired t interval over 14 board win-rate differences. Each board contains all four seats; two boards per field.",
+  "wins": {
+    "v9-directed": 29,
+    "v9-robber": 31,
+    "v9-neural-value": 25,
+    "v9-robber-neural-value": 31
+  },
+  "per_field_wins_of_8": {
+    "peers": {
+      "v9-directed": 3,
+      "v9-robber": 4,
+      "v9-neural-value": 3,
+      "v9-robber-neural-value": 4
+    },
+    "tournament": {
+      "v9-directed": 4,
+      "v9-robber": 1,
+      "v9-neural-value": 3,
+      "v9-robber-neural-value": 3
+    },
+    "trading": {
+      "v9-directed": 4,
+      "v9-robber": 4,
+      "v9-neural-value": 3,
+      "v9-robber-neural-value": 4
+    },
+    "specialists": {
+      "v9-directed": 8,
+      "v9-robber": 8,
+      "v9-neural-value": 8,
+      "v9-robber-neural-value": 8
+    },
+    "novice": {
+      "v9-directed": 6,
+      "v9-robber": 7,
+      "v9-neural-value": 5,
+      "v9-robber-neural-value": 6
+    },
+    "competitive": {
+      "v9-directed": 3,
+      "v9-robber": 4,
+      "v9-neural-value": 2,
+      "v9-robber-neural-value": 3
+    },
+    "v9_peers": {
+      "v9-directed": 1,
+      "v9-robber": 3,
+      "v9-neural-value": 1,
+      "v9-robber-neural-value": 3
+    }
+  },
+  "assignments_differing_from_both_single_components": 44,
+  "combined_minus_control": {
+    "v9-directed": {
+      "gain_seats": 8,
+      "loss_seats": 6,
+      "difference_pp": 3.57,
+      "paired_board_t95_pp": [
+        -7.55,
+        14.69
+      ],
+      "first_divergence_phases": {
+        "MOVE_ROBBER": 36,
+        "TRADE_RESPONSE": 8,
+        "PLAY_TURN": 9,
+        "identical_game": 3
+      }
+    },
+    "v9-robber": {
+      "gain_seats": 5,
+      "loss_seats": 5,
+      "difference_pp": 0.0,
+      "paired_board_t95_pp": [
+        -9.81,
+        9.81
+      ],
+      "first_divergence_phases": {
+        "PLAY_TURN": 34,
+        "TRADE_RESPONSE": 13,
+        "identical_game": 9
+      }
+    },
+    "v9-neural-value": {
+      "gain_seats": 10,
+      "loss_seats": 4,
+      "difference_pp": 10.71,
+      "paired_board_t95_pp": [
+        1.39,
+        20.04
+      ],
+      "first_divergence_phases": {
+        "MOVE_ROBBER": 50,
+        "identical_game": 6
+      }
+    }
+  },
+  "focal_activity": {
+    "v9-directed": {
+      "search_counts": {
+        "compared": 1103,
+        "disagreements": 500,
+        "overrides": 153
+      },
+      "learned_counts": {
+        "BUILD_CITY": 13,
+        "BUILD_ROAD": 51,
+        "END_TURN": 118,
+        "changed": 316,
+        "menus": 1776,
+        "trade_changed": 85,
+        "MARITIME_TRADE": 84,
+        "BUY_DEVELOPMENT_CARD": 46,
+        "BUILD_SETTLEMENT": 4
+      },
+      "trade_counts": {
+        "accepted": 94,
+        "observed_replies": 760,
+        "proposal_decisions": 1115,
+        "proposed": 760,
+        "protected_finish": 22,
+        "responses": 381
+      }
+    },
+    "v9-robber": {
+      "search_counts": {
+        "compared": 1133,
+        "disagreements": 493,
+        "overrides": 138,
+        "robber_changed": 166,
+        "robber_compared": 333,
+        "robber_menus": 333,
+        "robber_tile_changed": 139,
+        "robber_victim_changed": 137
+      },
+      "learned_counts": {
+        "BUILD_ROAD": 49,
+        "BUY_DEVELOPMENT_CARD": 57,
+        "END_TURN": 129,
+        "MARITIME_TRADE": 96,
+        "changed": 350,
+        "menus": 1814,
+        "trade_changed": 73,
+        "BUILD_CITY": 12,
+        "BUILD_SETTLEMENT": 7
+      },
+      "trade_counts": {
+        "accepted": 99,
+        "observed_replies": 788,
+        "proposal_decisions": 1141,
+        "proposed": 788,
+        "responses": 402,
+        "protected_finish": 18
+      }
+    },
+    "v9-neural-value": {
+      "search_counts": {
+        "compared": 1102,
+        "disagreements": 516,
+        "overrides": 175
+      },
+      "learned_counts": {
+        "BUILD_ROAD": 31,
+        "BUILD_SETTLEMENT": 3,
+        "BUY_DEVELOPMENT_CARD": 65,
+        "END_TURN": 161,
+        "MARITIME_TRADE": 100,
+        "changed": 374,
+        "menus": 1769,
+        "trade_changed": 84,
+        "BUILD_CITY": 14
+      },
+      "trade_counts": {
+        "observed_replies": 775,
+        "proposal_decisions": 1122,
+        "proposed": 775,
+        "protected_finish": 24,
+        "responses": 389,
+        "accepted": 88
+      }
+    },
+    "v9-robber-neural-value": {
+      "search_counts": {
+        "compared": 1125,
+        "disagreements": 514,
+        "overrides": 161,
+        "robber_changed": 181,
+        "robber_compared": 340,
+        "robber_menus": 340,
+        "robber_tile_changed": 148,
+        "robber_victim_changed": 147
+      },
+      "learned_counts": {
+        "BUILD_CITY": 14,
+        "BUILD_ROAD": 37,
+        "BUILD_SETTLEMENT": 7,
+        "END_TURN": 161,
+        "MARITIME_TRADE": 111,
+        "changed": 386,
+        "menus": 1828,
+        "trade_changed": 79,
+        "BUY_DEVELOPMENT_CARD": 56
+      },
+      "trade_counts": {
+        "accepted": 89,
+        "observed_replies": 784,
+        "proposal_decisions": 1164,
+        "proposed": 784,
+        "protected_finish": 25,
+        "responses": 391
+      }
+    }
+  }
+}

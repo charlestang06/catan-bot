@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "hypothesis": "Both dynamic V9 presets complete every assigned seat under the public development-deck supply rules and use the multi-offer market. Record paired wins descriptively.",
+  "role": "smoke",
+  "boards": [947050000, 947050001],
+  "arms": {"control": "v9-dynamic-control", "promoted": "v9"},
+  "reference": "control",
+  "opponent_lineup": ["v9-dynamic-control", "heuristic", "greedy_no_trade"],
+  "max_game_steps": 4000
+}

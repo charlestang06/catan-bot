@@ -15,6 +15,7 @@ from colonist_rl.planner import PlannerPolicy
 from colonist_rl.planner.immediate_turn_win import immediate_win_action
 from colonist_rl.planner.road_building_finish import find_road_building_finish
 from colonist_rl.planner.turn_win_search import search_turn_win
+from colonist_rl.planner.v9 import V9Policy
 from colonist_rl.race_action_effects import _key
 from colonist_rl.simulator import corrected_game
 from tools.joint_strategy_match import ChanceTape, new_match
@@ -43,6 +44,7 @@ def test_production_act_finds_both_observed_pre_roll_finishes(historical_roots, 
     assert route == (Action("PLAY_ROAD_BUILDING"), *(Action("BUILD_ROAD", target=i) for i in edges))
     assert PlannerPolicy(road_building_finish=False).act(view).kind == "ROLL"
     assert PlannerPolicy().act(view) is route[0]
+    assert V9Policy().act(view) is route[0]
     retry = replace(view, legal_actions=tuple(replace(a) for a in view.legal_actions))
     assert PlannerPolicy().act(retry) is next(a for a in retry.legal_actions if a == route[0])
 
@@ -56,20 +58,48 @@ def test_earlier_presets_keep_their_actions_unless_explicitly_enabled(historical
     assert opt_in.act(view).kind == "PLAY_ROAD_BUILDING"
 
 
+def _replay_peer_prefix(driver, tape, root):
+    # Recovered with the v7-improvements reproduction guide from v7 release 8a9f10fb and the
+    # original v8 policy. The full hash comes from v7-improvements/finish/result.json.
+    # Current v5 peers use a later opening model and can diverge at the first settlement.
+    archive = FIXTURES / "road-building-peer-history.json.gz"
+    events = json.loads(gzip.decompress(archive.read_bytes()))
+    trace = hashlib.sha256()
+    for event in events:
+        trace.update(json.dumps(event, sort_keys=True, separators=(",", ":")).encode())
+    assert trace.hexdigest() == "0a3f4a3e9bcb2d922903170bf632c5226bff4c1613e71e19d8c288f82a7c40f0"
+
+    for version, actor, payload in events:
+        view = driver.view
+        if view.context.version == root.context.version:
+            break
+        if version == "offer":
+            assert actor == view.context.version
+            driver.env.offer_trade(TradeOffer(**payload))
+        else:
+            assert (version, actor) == (view.context.version, view.player_id)
+            move = Action(**payload)
+            assert move in view.legal_actions
+            result = tape.step(driver, view, move)
+            assert not result.terminated and not result.truncated
+    assert driver.view == root
+
+
 @pytest.mark.gameplay
 @pytest.mark.parametrize(
     ("board", "seat", "field", "turn", "edges"),
     [(917673001, 0, "hybrid", 78, (6, 30)), (917673003, 3, "peer", 81, (35, 36))],
 )
 def test_native_agent_executes_both_free_edges_on_the_observed_winning_turn(
-    board, seat, field, turn, edges
+    board, seat, field, turn, edges, historical_roots
 ):
     driver = new_match(board, seat, "heuristics" if field == "peer" else field)
-    if field == "peer":
-        driver.policies = {p: PlannerPolicy(funding=False) for p in driver.policies}
     tape = ChanceTape(_key(board, 917673, seat), driver, reuse_observations=True)
+    if field == "peer":
+        _replay_peer_prefix(driver, tape, historical_roots[1])
     # Replay the protected pricing and acceptance rules used by the recorded games.
     policy = PlannerPolicy(learned_trades=False, exact_trades=False)
+    released = V9Policy()
     winning_turn = []
     while driver.view.context.turn_number <= turn:
         driver.maybe_offer(focal_policy=policy)
@@ -77,12 +107,15 @@ def test_native_agent_executes_both_free_edges_on_the_observed_winning_turn(
         move = policy.act(view) if view.player_id == seat else driver.opponent_action()
         assert any(move is legal for legal in view.legal_actions)
         if view.context.turn_number == turn:
+            assert released.act(view) is move
             winning_turn.append(move)
         result = tape.step(driver, view, move)
         assert not result.truncated
         if result.terminated:
             break
     assert result.terminated and result.winner == seat
+    if field == "peer":
+        assert tuple(driver.env.observe(p).own_victory_points for p in range(4)) == (6, 4, 6, 11)
     assert winning_turn == [
         Action("PLAY_ROAD_BUILDING"),
         *(Action("BUILD_ROAD", target=i) for i in edges),

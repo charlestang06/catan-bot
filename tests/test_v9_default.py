@@ -14,7 +14,7 @@ from colonist_rl.cli import main
 def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
     assert main([command, "--games", "1", "--max-game-steps", "8"]) == 0
     report = json.loads(capsys.readouterr().out)
-    identity = "public-planner-v9+purchase-market-v1"
+    identity = "v9-neural-economic-value+robber-forecast+purchase-market-v1"
     assert report["candidate_identity"] == report["baseline_identity"] == identity
     assert report["candidate"] == report["baseline"] == "v9"
     assert report["truncations"] == 1
@@ -26,7 +26,14 @@ def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
         (["--candidate", "v8"], "planner", "heuristic"),
         (["--candidate", "random", "--baseline", "v9"], "random", "v9"),
         (
-            ["--candidate", "heuristic", "--opponent-lineup", "v9", "greedy_no_trade", "v9"],
+            [
+                "--candidate",
+                "heuristic",
+                "--opponent-lineup",
+                "v9",
+                "greedy_no_trade",
+                "v9-dynamic-control",
+            ],
             "heuristic",
             "heuristic",
         ),
@@ -38,7 +45,7 @@ def test_explicit_player_and_opponents_remain_selectable(options, candidate, bas
     assert (report["candidate"], report["baseline"]) == (candidate, baseline)
     if "--opponent-lineup" in options:
         assert report["opponent_lineup_identities"] == [
-            "public-planner-v9+purchase-market-v1",
+            "v9-neural-economic-value+robber-forecast+purchase-market-v1",
             "plain-greedy-no-trade-v1",
             "public-planner-v9+purchase-market-v1",
         ]
@@ -58,9 +65,31 @@ def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
 
 
 @pytest.mark.gameplay
-def test_default_completes_supply_aware_game_with_multi_deal_turns(tmp_path):
-    # Same board as the published game; current supply-aware policy trajectory.
-    # The archived policy still reproduces its original 249-step receipt.
+@pytest.mark.parametrize(
+    ("preset", "identity", "outcome", "offers", "audiences", "followups"),
+    [
+        (
+            "v9-dynamic-control",
+            "public-planner-v9+purchase-market-v1",
+            (3, 7, 337),
+            (27, 5),
+            (6, 3),
+            (15, 1),
+        ),
+        (
+            "v9",
+            "v9-neural-economic-value+robber-forecast+purchase-market-v1",
+            (2, 7, 325),
+            (18, 8),
+            (10, 2),
+            (9, 2),
+        ),
+    ],
+    ids=["previous-dynamic-control", "promoted-default"],
+)
+def test_supply_aware_v9_game_on_historical_board(
+    tmp_path, preset, identity, outcome, offers, audiences, followups
+):
     path = tmp_path / "game.json"
     subprocess.run(
         [
@@ -68,6 +97,7 @@ def test_default_completes_supply_aware_game_with_multi_deal_turns(tmp_path):
             "-m",
             "colonist_rl",
             "simulate",
+            *(["--candidate", preset] if preset != "v9" else []),
             "--games",
             "1",
             "--seed",
@@ -82,9 +112,11 @@ def test_default_completes_supply_aware_game_with_multi_deal_turns(tmp_path):
         timeout=120,
     )
     report = json.loads(path.read_text())
+    assert report["candidate"] == report["baseline"] == preset
+    assert report["candidate_identity"] == report["baseline_identity"] == identity
     assert report["resolved_games"] == 1 and report["truncations"] == 0
     (row,) = report["outcomes"]
-    assert (row["winner"], row["victory_points"], row["steps"]) == (3, 7, 337)
-    assert (row["focal_offers"], row["focal_offers_accepted"]) == (27, 5)
-    assert (row["focal_multi_recipient_offers"], row["focal_broadcast_offers"]) == (6, 3)
-    assert (row["focal_followup_offers"], row["focal_multi_deal_turns"]) == (15, 1)
+    assert (row["winner"], row["victory_points"], row["steps"]) == outcome
+    assert (row["focal_offers"], row["focal_offers_accepted"]) == offers
+    assert (row["focal_multi_recipient_offers"], row["focal_broadcast_offers"]) == audiences
+    assert (row["focal_followup_offers"], row["focal_multi_deal_turns"]) == followups

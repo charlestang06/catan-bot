@@ -1,0 +1,120 @@
+{
+  "engine": "JSettlers2 2.6.10",
+  "jar_sha256": "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844",
+  "board": "classic four-player",
+  "target_vp": 10,
+  "focal_human_games": 0,
+  "raw_digest_algorithm": "SHA-256 of original uncompressed file bytes",
+  "regression_command": "python -m pytest -q tests/test_jsettlers_practice.py -k 'launcher_selects_the_policy_for_each_practice_opponent or directed_v9_learns_a_native_recipient_reply_once or dynamic_practice_trades_with_two_sellers_then_builds'",
+  "games": {
+    "v9-dynamic": {
+      "opponent": "v9-dynamic",
+      "policy_class": "DesktopMarketPolicy",
+      "policy_identity": "public-planner-v9+purchase-market-v1",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 3,
+      "final_scores_by_native_seat": [
+        9,
+        6,
+        9,
+        10
+      ],
+      "final_turn": 66,
+      "offers": 120,
+      "multi_recipient_offers": 54,
+      "settled_offers": 35,
+      "explicit_recipient_refusals": 141,
+      "offers_without_an_explicit_reply": 3,
+      "public_journal_sha256": "af99692527f3e8d9ee3d68dd9d289e3d944f21ddd654e2e85c3b383afd90ce98",
+      "worker_transcript_sha256": "0ebd72fa48e0af8fecfc8793582cd6a5dcacd24ffe83b6c5a0d6be44082617ed"
+    },
+    "v9-directed": {
+      "opponent": "v9-directed",
+      "policy_class": "V9Policy",
+      "policy_identity": "public-planner-v9",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 3,
+      "final_scores_by_native_seat": [
+        5,
+        7,
+        3,
+        10
+      ],
+      "final_turn": 62,
+      "offers": 53,
+      "multi_recipient_offers": 0,
+      "settled_offers": 20,
+      "explicit_recipient_refusals": 33,
+      "offers_without_an_explicit_reply": 0,
+      "public_journal_sha256": "918c4043e953100a8f98fbc4677bbb3081489234f62fe0a0109201478a29b25c",
+      "worker_transcript_sha256": "b51a0252a9190073a91c12d362ad846f0c5fcd9bcfe44afb294a7aad2215d5fd",
+      "explicit_replies_joined_to_proposer_by_version_and_turn": 53
+    },
+    "v9-robber": {
+      "opponent": "v9-robber",
+      "policy_class": "RobberPolicy",
+      "policy_identity": "public-planner-v9+robber-forecast",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 3,
+      "final_scores_by_native_seat": [
+        4,
+        6,
+        6,
+        10
+      ],
+      "final_turn": 54,
+      "offers": 45,
+      "multi_recipient_offers": 0,
+      "settled_offers": 10,
+      "explicit_recipient_refusals": 35,
+      "offers_without_an_explicit_reply": 0,
+      "public_journal_sha256": "7be903ca3e9cf34c74fef3d97cb7f626df3c58f58584c76f8bf11bc4f671f0e7",
+      "worker_transcript_sha256": "7201a82dd8506795ae5784f4a32723d01bdcccdf6f90daa28805f5f216df0633",
+      "explicit_replies_joined_to_proposer_by_version_and_turn": 45
+    },
+    "v9-neural-value": {
+      "opponent": "v9-neural-value",
+      "policy_class": "NeuralValuePolicy",
+      "policy_identity": "v9-neural-economic-value",
+      "policy_seats": 4,
+      "worker_fallbacks": 0,
+      "winning_seat": 3,
+      "final_scores_by_native_seat": [
+        9,
+        7,
+        7,
+        10
+      ],
+      "final_turn": 79,
+      "offers": 70,
+      "multi_recipient_offers": 0,
+      "settled_offers": 26,
+      "explicit_recipient_refusals": 44,
+      "offers_without_an_explicit_reply": 0,
+      "public_journal_sha256": "b1652b0751d48857074ddc28bd3ef61fb6a4b25c17b57d1d5dbbad48432f66f8",
+      "worker_transcript_sha256": "e56f85b18562a14575483d4ad7a8987a6b6085b786d90646fcffb06db1c491f4",
+      "explicit_replies_joined_to_proposer_by_version_and_turn": 70
+    }
+  },
+  "production_sources_sha256": {
+    "src/colonist_rl/planner/v9.py": "258f32e3b9ab3938cc9abfc3bf4bf54b4c6f507b14784fc6a32ba4f64f1ff12d",
+    "src/colonist_rl/planner/v9_draft.py": "51b8113603e12071ca68dc8268c335ecb7d1d244a8f5f72e64d851851d23aec9",
+    "src/colonist_rl/planner/v9_learned.py": "7d12a4655f2c928de61d49cc8abcf3009a610d4a6cc2b88631b5a0d1df83b69a",
+    "src/colonist_rl/planner/v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
+    "src/colonist_rl/planner/v9_neural_value.py": "927b89a4416c4ac84a0b5b203a106c1a09af79be53de6325b3c510499ad5cbd9",
+    "src/colonist_rl/planner/v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
+    "src/colonist_rl/planner/v9_opening_weights.pt": "42d8fe183cde39aa8aae8cc42fbe2bf612b8dc9b9501b36cda167d3f6fbced46",
+    "src/colonist_rl/planner/v9_planning.py": "241c0463203c128a80249f25cbb0820d3cd03a70804ff95ef6e180a99336f8de",
+    "src/colonist_rl/planner/v9_presets.py": "3a0f6eedbd476e06024aeb00af7fcb746589b61ae9fee022842807197082f240",
+    "src/colonist_rl/planner/v9_robber.py": "444e6bca71deac2efdbf58d3ae133d033d6b4c4029bf8399afcc3277e8f80797",
+    "src/colonist_rl/planner/v9_search.py": "1d53eaf3cffdbffe3b1e3af11bb9d11807dbf1c873cbf7f9e988d435fa29b82f",
+    "src/colonist_rl/planner/v9_trade.py": "2ca0d97227cfa0dd888670a15cc87243b0267eef9696ae4fe52e639a85fa87e2",
+    "src/colonist_rl/planner/policy.py": "d55731d2793574904b6efc5dac88a028b5f3ac0091d8eef712a60657a11cfdb3",
+    "src/colonist_rl/adapters/jsettlers.py": "419ba6f561bf2ecc29e675b97315115c5da77c23f03cc6fe3daea6957b845ced",
+    "src/colonist_rl/adapters/jsettlers_market.py": "b37e7c5ba0a85d3286eac6a27f7c52d066d06c3fc7475d544cc80633b5ac6dcf"
+  },
+  "runtime_code_commit": "87469a91ccb81649964e21e891b11d348563f179"
+}

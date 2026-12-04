@@ -876,3 +876,26 @@ def test_heuristic_seed_retains_original_canonical_encoding():
             sha256(canonical.encode("utf-8")).digest(), "big"
         )
         env.step(observation.legal_actions[0])
+
+
+def test_shared_maritime_intentions_preserve_every_price_and_tiebreak_order():
+    from itertools import product
+
+    p = planner()
+    for ratios in product((2, 3, 4), repeat=5):
+        expected = sorted(
+            (
+                p.PlannedStep(
+                    "MARITIME_TRADE",
+                    give=tuple(ratios[i] if k == i else 0 for k in range(5)),
+                    receive=tuple(int(k == j) for k in range(5)),
+                )
+                for i in range(5)
+                for j in range(5)
+                if i != j
+            ),
+            key=p._step_key,
+        )
+        assert p._maritime_steps(ratios) == tuple(expected)
+        assert p._maritime_steps(ratios) is p._maritime_steps(ratios)
+    assert p._maritime_steps.cache_info().currsize <= 64

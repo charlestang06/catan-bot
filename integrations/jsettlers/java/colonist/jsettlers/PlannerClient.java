@@ -14,13 +14,31 @@ import soc.util.SOCRobotParameters;
 /** Registers the public planner through JSettlers' third-party robot API. */
 public final class PlannerClient extends SOCRobotClient {
     public static String opponentName() {
-        String name = System.getenv("CATAN_PRACTICE_OPPONENT");
-        return "human-trained".equals(name) || "v8".equals(name) ? name : "v9-dynamic";
+        String name = System.getenv().getOrDefault("CATAN_PRACTICE_OPPONENT", "v9-dynamic");
+        switch (name) {
+        case "human-trained":
+        case "v8":
+        case "v9-dynamic-control":
+        case "v9-directed":
+        case "v9-robber":
+        case "v9-neural-value":
+        case "v9-robber-neural-value": return name;
+        default: return "v9-dynamic";
+        }
+    }
+
+    static boolean usesDynamicTrading(String name) {
+        return "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name);
     }
 
     public static String opponentLabel() {
         switch (opponentName()) {
-        case "v9-dynamic": return "V9 dynamic trading opponents";
+        case "v9-dynamic": return "V9 robber planner, neural economy and dynamic trading";
+        case "v9-dynamic-control": return "V9 original dynamic trading opponents";
+        case "v9-directed": return "V9 directed trading opponents";
+        case "v9-robber": return "V9 experimental robber planner";
+        case "v9-neural-value": return "V9 experimental neural economy";
+        case "v9-robber-neural-value": return "V9 experimental robber planner and neural economy";
         case "human-trained": return "Human-trained opponents";
         default: return "V8 opponents";
         }
@@ -28,7 +46,7 @@ public final class PlannerClient extends SOCRobotClient {
 
     @Override
     public void treat(SOCMessage message) {
-        if (message instanceof SOCMessageForGame && "v9-dynamic".equals(opponentName())) {
+        if (message instanceof SOCMessageForGame) {
             String game = ((SOCMessageForGame) message).getGame();
             SOCRobotBrain brain = game == null ? null : robotBrains.get(game);
             if (brain instanceof PlannerBrain)

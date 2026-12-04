@@ -44,8 +44,49 @@ def test_dynamic_quote_native_receipts(practice_client):
 
 
 @pytest.mark.gameplay
-@pytest.mark.parametrize("args", [(), ("--dynamic-trading",)], ids=["default", "explicit"])
-def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, tmp_path, args):
+@pytest.mark.parametrize("opponent", ["v9-directed", "v9-robber-neural-value"])
+def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, opponent):
+    root, classpath = practice_client
+    result = subprocess.run(
+        [
+            "java",
+            f"-Dcatan.python={sys.executable}",
+            "-cp",
+            classpath,
+            "soc.robot.PracticePlannerTest",
+            "directed-reply",
+        ],
+        cwd=root,
+        env={
+            **os.environ,
+            "PYTHONPATH": str(root / "src"),
+            "CATAN_PRACTICE_OPPONENT": opponent,
+            "CATAN_TRACE": "true",
+        },
+        capture_output=True,
+        text=True,
+        timeout=120,
+        check=True,
+    )
+    assert "fell back" not in result.stderr
+    replies = [s for s in result.stderr.splitlines() if s.startswith("Catan Practice trade reply")]
+    assert len(replies) == 1 and replies[0].endswith("proposer=0 recipient=1 outcome=reject")
+
+
+@pytest.mark.gameplay
+@pytest.mark.parametrize(
+    ("args", "model"),
+    [
+        ((), "v9-neural-economic-value+robber-forecast"),
+        (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast"),
+        (("--v9",), "v9-neural-economic-value+robber-forecast"),
+        (("--v9-dynamic-control",), "public-planner-v9"),
+    ],
+    ids=["default", "explicit", "v9", "original"],
+)
+def test_dynamic_practice_trades_with_two_sellers_then_builds(
+    practice_client, tmp_path, args, model
+):
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
     adapter.mkdir(parents=True)
@@ -79,18 +120,29 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, t
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "fell back" not in result.stderr
-    assert "policy=DesktopMarketPolicy model=public-planner-v9+purchase-market-v1" in result.stderr
+    assert f"policy=DesktopMarketPolicy model={model}+purchase-market-v1" in result.stderr
     assert result.stderr.count("OFFER_TRADE") == 2
     assert "BUILD_CITY" in result.stderr
 
 
 @pytest.mark.gameplay
 @pytest.mark.parametrize(
-    ("args", "expected"),
-    [(["--v8"], "PlannerPolicy"), (["--human-trained"], "HumanTournamentPolicy")],
+    ("args", "expected", "model"),
+    [
+        (["--v8"], "PlannerPolicy", "public-planner-v8"),
+        (["--human-trained"], "HumanTournamentPolicy", "human-tournament-v2"),
+        (["--v9-directed"], "V9Policy", "public-planner-v9"),
+        (["--v9-robber"], "RobberPolicy", "public-planner-v9+robber-forecast"),
+        (["--v9-neural-value"], "NeuralValuePolicy", "v9-neural-economic-value"),
+        (
+            ["--v9-robber-neural-value"],
+            "RobberNeuralValuePolicy",
+            "v9-neural-economic-value+robber-forecast",
+        ),
+    ],
 )
 def test_launcher_selects_the_policy_for_each_practice_opponent(
-    practice_client, tmp_path, args, expected
+    practice_client, tmp_path, args, expected, model
 ):
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
@@ -151,7 +203,6 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     assert result.returncode == 0, result.stderr
     assert "fell back to JSettlers" not in result.stderr
     selected = [s for s in result.stderr.splitlines() if s.startswith("Catan Practice seat=")]
-    model = "human-tournament-v2" if human_trained else "public-planner-v8"
     assert len(selected) == 3
     assert all(
         message.startswith(f"Catan Practice seat={seat} policy={expected} model={model}")
@@ -168,7 +219,19 @@ def test_launcher_rejects_unrecognized_options_before_startup():
 
 
 @pytest.mark.gameplay
-@pytest.mark.parametrize("opponent", [None, "human-trained", "v8"])
+@pytest.mark.parametrize(
+    "opponent",
+    [
+        None,
+        "v9-dynamic-control",
+        "human-trained",
+        "v8",
+        "v9-directed",
+        "v9-robber",
+        "v9-neural-value",
+        "v9-robber-neural-value",
+    ],
+)
 def test_public_replay_records_completed_human_trade(practice_client, tmp_path, opponent):
     root, classpath = practice_client
     env = os.environ.copy()
@@ -230,7 +293,18 @@ def test_practice_decision(practice_client, case, tmp_path):
 
 
 @pytest.mark.gameplay
-def test_practice_worker_receives_public_card_and_spending_history(practice_client, tmp_path):
+@pytest.mark.parametrize(
+    ("opponent", "pinned", "expected_remaining"),
+    [
+        ("v8", False, 0),
+        ("v9-dynamic", False, 0),
+        ("v9-dynamic-control", True, 0),
+        ("v9-dynamic", True, None),
+    ],
+)
+def test_practice_worker_receives_public_card_and_spending_history(
+    practice_client, tmp_path, opponent, pinned, expected_remaining
+):
     root, classpath = practice_client
     capture = tmp_path / "view.json"
     worker = tmp_path / "observed-worker"
@@ -239,13 +313,13 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         "import json, os\n"
         "from dataclasses import asdict\n"
         "from colonist_rl.adapters import jsettlers\n"
-        "act = jsettlers.PlannerPolicy.act\n"
-        "def observe(self, view):\n"
+        "trace = jsettlers._Session._trace_hidden_vp\n"
+        "def observe(self, view, native):\n"
         "    with open(os.environ['PRACTICE_TEST_CAPTURE'], 'w') as out:\n"
         "        json.dump([view.player_id, view.development, [asdict(e) for e in view.events], "
         "view.development_cards_remaining], out)\n"
-        "    return act(self, view)\n"
-        "jsettlers.PlannerPolicy.act = observe\n"
+        "    return trace(self, view, native)\n"
+        "jsettlers._Session._trace_hidden_vp = observe\n"
         "jsettlers.main()\n"
     )
     worker.chmod(0o755)
@@ -253,6 +327,7 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         [
             "java",
             f"-Dcatan.python={worker}",
+            *(["-Dcatan.dynamicWorker=archived-worker.py"] if pinned else []),
             "-cp",
             classpath,
             "soc.robot.PracticePlannerTest",
@@ -262,7 +337,7 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         env={
             **os.environ,
             "PYTHONPATH": str(root / "src"),
-            "CATAN_PRACTICE_OPPONENT": "v8",
+            "CATAN_PRACTICE_OPPONENT": opponent,
             "PRACTICE_TEST_CAPTURE": str(capture),
             "CATAN_TRACE": "true",
         },
@@ -275,7 +350,7 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
     assert "seat=0 held=1 VP_per_card=" in run.stderr
     assert "at_least_one_VP=" in run.stderr
     actor, own, events, remaining = json.loads(capture.read_text())
-    assert remaining == 0
+    assert remaining == expected_remaining
     assert (actor, own) == (2, [0, 0, 0, 0, 1])
     assert [e["actor"] for e in events if e["kind"] == "END_TURN"] == [2, 3, 0, 1] * 4
     relevant = [e for e in events if e["kind"] != "END_TURN"]

@@ -28,7 +28,6 @@ from .opening_portfolios import _port_ratios
 from .policy import V9PlannerBase
 from .priced_trade import _prices
 from .road_building_finish import find_road_building_finish
-from .turn_win_search import search_turn_win
 
 
 @dataclass(frozen=True)
@@ -41,6 +40,20 @@ class TradeQuote:
     expected_delta: float
     strict_acceptance: float
     flexible_acceptance: float
+
+
+def _current_accept_action(view):
+    offer = view.context.offer
+    if offer is None or not validate_trade_offer(offer, view, view.context):
+        return None
+    return next(
+        (
+            action
+            for action in view.legal_actions
+            if action.kind == "ACCEPT_TRADE" and action.offer_id in (None, offer.offer_id)
+        ),
+        None,
+    )
 
 
 def _sample_hands(view, player, required=ZERO):
@@ -212,10 +225,10 @@ class TradeMixin:
             return super().act(view)
         self.trade_counts["responses"] += 1
         reject = next(a for a in view.legal_actions if a.kind == "REJECT_TRADE")
-        accept = next((a for a in view.legal_actions if a.kind == "ACCEPT_TRADE"), None)
+        accept = _current_accept_action(view)
         offer = view.context.offer
         self.trade_quote = None
-        if not accept or not offer or not validate_trade_offer(offer, view, view.context):
+        if accept is None:
             return reject
         if protect_against_winning_trade(view, accept).kind == "REJECT_TRADE":
             self.trade_counts["certain_win_veto"] += 1
@@ -284,7 +297,7 @@ class TradeMixin:
         if (
             immediate_win_action(view) is not None
             or self._finisher.pending_proof(view) is not None
-            or search_turn_win(view).proof is not None
+            or self._finisher.has_winning_route(view)
             or (self._road_building_finish and find_road_building_finish(view))
         ):
             self.trade_counts["protected_finish"] += 1

@@ -1,0 +1,441 @@
+{
+  "boards": 576,
+  "complete": true,
+  "policies": {
+    "v8": {
+      "activity": {
+        "focal_moves": {
+          "ACCEPT_TRADE": 259,
+          "BUILD_CITY": 852,
+          "BUILD_ROAD": 4552,
+          "BUILD_SETTLEMENT": 2536,
+          "BUY_DEVELOPMENT_CARD": 2035,
+          "DISCARD_RESOURCE": 2685,
+          "END_TURN": 9922,
+          "MARITIME_TRADE": 2491,
+          "MOVE_ROBBER": 2740,
+          "PLAY_KNIGHT_CARD": 1025,
+          "PLAY_MONOPOLY": 160,
+          "PLAY_ROAD_BUILDING": 149,
+          "PLAY_YEAR_OF_PLENTY": 160,
+          "REJECT_TRADE": 3562,
+          "ROLL": 10131
+        },
+        "games": 576,
+        "latency_bin_counts": {
+          "0": 16839,
+          "1": 1028,
+          "2": 3795,
+          "3": 12343,
+          "4": 6996,
+          "5": 3083,
+          "6": 2720,
+          "7": 1656,
+          "8": 1279,
+          "9": 2597,
+          "10": 2799,
+          "11": 1787,
+          "12": 1576,
+          "13": 954,
+          "14": 270,
+          "15": 12
+        },
+        "latency_calls": 59734,
+        "latency_p50_ms_upper_bin": 1,
+        "latency_p95_ms_upper_bin": 60,
+        "market": {
+          "accepted": 4654,
+          "focal_deals": 2209,
+          "focal_offers": 5831,
+          "offers": 17694
+        },
+        "mean_final_points": 7.779513888888889,
+        "trade_diagnostics": {}
+      },
+      "common_rolls_verified": 40390,
+      "fields": {
+        "competitive": {
+          "baseline_wins": 24,
+          "boards": 96,
+          "candidate_wins": 24,
+          "changed_game_traces": 0,
+          "conservative_sensitivity_95": [
+            -0.04461999894153923,
+            0.04461999894153923
+          ],
+          "difference": 0.0,
+          "exact_sign_p": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "wins_by_role": {
+            "combined": 33,
+            "focal": 24,
+            "native_vf": 4,
+            "v8": 35
+          }
+        },
+        "novice": {
+          "baseline_wins": 58,
+          "boards": 96,
+          "candidate_wins": 58,
+          "changed_game_traces": 0,
+          "conservative_sensitivity_95": [
+            -0.04461999894153923,
+            0.04461999894153923
+          ],
+          "difference": 0.0,
+          "exact_sign_p": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "wins_by_role": {
+            "fallible": 15,
+            "focal": 58,
+            "simple": 23
+          }
+        },
+        "peers": {
+          "baseline_wins": 22,
+          "boards": 96,
+          "candidate_wins": 22,
+          "changed_game_traces": 0,
+          "conservative_sensitivity_95": [
+            -0.04461999894153923,
+            0.04461999894153923
+          ],
+          "difference": 0.0,
+          "exact_sign_p": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "wins_by_role": {
+            "focal": 22,
+            "v8": 74
+          }
+        },
+        "specialists": {
+          "baseline_wins": 63,
+          "boards": 96,
+          "candidate_wins": 63,
+          "changed_game_traces": 0,
+          "conservative_sensitivity_95": [
+            -0.04461999894153923,
+            0.04461999894153923
+          ],
+          "difference": 0.0,
+          "exact_sign_p": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "wins_by_role": {
+            "focal": 63,
+            "ore_wheat_sheep": 19,
+            "port": 10,
+            "wood_brick": 4
+          }
+        },
+        "tournament": {
+          "baseline_wins": 38,
+          "boards": 96,
+          "candidate_wins": 38,
+          "changed_game_traces": 0,
+          "conservative_sensitivity_95": [
+            -0.04461999894153923,
+            0.04461999894153923
+          ],
+          "difference": 0.0,
+          "exact_sign_p": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "wins_by_role": {
+            "focal": 38,
+            "human": 58
+          }
+        },
+        "trading": {
+          "baseline_wins": 22,
+          "boards": 96,
+          "candidate_wins": 22,
+          "changed_game_traces": 0,
+          "conservative_sensitivity_95": [
+            -0.04461999894153923,
+            0.04461999894153923
+          ],
+          "difference": 0.0,
+          "exact_sign_p": 1.0,
+          "gains": 0,
+          "losses": 0,
+          "paired_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "wins_by_role": {
+            "focal": 22,
+            "human": 28,
+            "loose": 20,
+            "shopper": 26
+          }
+        }
+      },
+      "overall": {
+        "baseline_wins": 227,
+        "boards": 576,
+        "candidate_wins": 227,
+        "changed_game_traces": 0,
+        "conservative_sensitivity_95": [
+          -0.007578819938603765,
+          0.007578819938603765
+        ],
+        "difference": 0.0,
+        "exact_sign_p": 1.0,
+        "gains": 0,
+        "losses": 0,
+        "paired_bootstrap_95": [
+          0.0,
+          0.0
+        ]
+      },
+      "source": "508a6073ed21bac7d736a050d632b84620ff4fdd11189498b79ab1352b237ada"
+    },
+    "v9": {
+      "activity": {
+        "focal_moves": {
+          "ACCEPT_TRADE": 726,
+          "BUILD_CITY": 943,
+          "BUILD_ROAD": 3612,
+          "BUILD_SETTLEMENT": 2222,
+          "BUY_DEVELOPMENT_CARD": 3096,
+          "DISCARD_RESOURCE": 2514,
+          "END_TURN": 9446,
+          "MARITIME_TRADE": 2241,
+          "MOVE_ROBBER": 3180,
+          "PLAY_KNIGHT_CARD": 1568,
+          "PLAY_MONOPOLY": 233,
+          "PLAY_ROAD_BUILDING": 222,
+          "PLAY_YEAR_OF_PLENTY": 232,
+          "REJECT_TRADE": 2685,
+          "ROLL": 9712
+        },
+        "games": 576,
+        "latency_bin_counts": {
+          "0": 8645,
+          "1": 166,
+          "2": 2116,
+          "3": 10013,
+          "4": 10099,
+          "5": 3615,
+          "6": 3116,
+          "7": 1735,
+          "8": 1550,
+          "9": 2855,
+          "10": 3504,
+          "11": 2491,
+          "12": 2393,
+          "13": 1306,
+          "14": 796,
+          "15": 143,
+          "16": 26
+        },
+        "latency_calls": 54569,
+        "latency_p50_ms_upper_bin": 2,
+        "latency_p95_ms_upper_bin": 100,
+        "market": {
+          "accepted": 6890,
+          "focal_deals": 4688,
+          "focal_offers": 7947,
+          "offers": 18731
+        },
+        "mean_final_points": 8.364583333333334,
+        "trade_diagnostics": {
+          "accepted": 766,
+          "certain_win_veto": 4,
+          "observed_replies": 7947,
+          "proposal_decisions": 11709,
+          "proposed": 7947,
+          "protected_finish": 200,
+          "responses": 3411
+        }
+      },
+      "common_rolls_verified": 35977,
+      "fields": {
+        "competitive": {
+          "baseline_wins": 24,
+          "boards": 96,
+          "candidate_wins": 41,
+          "changed_game_traces": 96,
+          "conservative_sensitivity_95": [
+            0.014092857595833742,
+            0.38591392504412325
+          ],
+          "difference": 0.17708333333333334,
+          "exact_sign_p": 0.011507789735333063,
+          "gains": 29,
+          "losses": 12,
+          "paired_bootstrap_95": [
+            0.052083333333333336,
+            0.3020833333333333
+          ],
+          "wins_by_role": {
+            "combined": 23,
+            "focal": 41,
+            "native_vf": 2,
+            "v8": 30
+          }
+        },
+        "novice": {
+          "baseline_wins": 58,
+          "boards": 96,
+          "candidate_wins": 68,
+          "changed_game_traces": 96,
+          "conservative_sensitivity_95": [
+            -0.04600886007227997,
+            0.2957674113613526
+          ],
+          "difference": 0.10416666666666667,
+          "exact_sign_p": 0.09873714670538902,
+          "gains": 20,
+          "losses": 10,
+          "paired_bootstrap_95": [
+            0.0,
+            0.21875
+          ],
+          "wins_by_role": {
+            "fallible": 12,
+            "focal": 68,
+            "simple": 16
+          }
+        },
+        "peers": {
+          "baseline_wins": 22,
+          "boards": 96,
+          "candidate_wins": 34,
+          "changed_game_traces": 96,
+          "conservative_sensitivity_95": [
+            -0.010899622688402912,
+            0.312304574943248
+          ],
+          "difference": 0.125,
+          "exact_sign_p": 0.03569813817739487,
+          "gains": 20,
+          "losses": 8,
+          "paired_bootstrap_95": [
+            0.020833333333333332,
+            0.22916666666666666
+          ],
+          "wins_by_role": {
+            "focal": 34,
+            "v8": 62
+          }
+        },
+        "specialists": {
+          "baseline_wins": 63,
+          "boards": 96,
+          "candidate_wins": 75,
+          "changed_game_traces": 96,
+          "conservative_sensitivity_95": [
+            -0.004358391406408949,
+            0.3075069539433953
+          ],
+          "difference": 0.125,
+          "exact_sign_p": 0.028959274291992188,
+          "gains": 19,
+          "losses": 7,
+          "paired_bootstrap_95": [
+            0.03125,
+            0.21875
+          ],
+          "wins_by_role": {
+            "focal": 75,
+            "ore_wheat_sheep": 11,
+            "port": 4,
+            "wood_brick": 6
+          }
+        },
+        "tournament": {
+          "baseline_wins": 38,
+          "boards": 96,
+          "candidate_wins": 45,
+          "changed_game_traces": 96,
+          "conservative_sensitivity_95": [
+            -0.09848449266977544,
+            0.27069402932172343
+          ],
+          "difference": 0.07291666666666667,
+          "exact_sign_p": 0.31050465907901525,
+          "gains": 21,
+          "losses": 14,
+          "paired_bootstrap_95": [
+            -0.041666666666666664,
+            0.1875
+          ],
+          "wins_by_role": {
+            "focal": 45,
+            "human": 51
+          }
+        },
+        "trading": {
+          "baseline_wins": 22,
+          "boards": 96,
+          "candidate_wins": 31,
+          "changed_game_traces": 96,
+          "conservative_sensitivity_95": [
+            -0.04695517754464063,
+            0.27515410185077815
+          ],
+          "difference": 0.09375,
+          "exact_sign_p": 0.10775214433670044,
+          "gains": 17,
+          "losses": 8,
+          "paired_bootstrap_95": [
+            0.0,
+            0.19791666666666666
+          ],
+          "wins_by_role": {
+            "focal": 31,
+            "human": 21,
+            "loose": 18,
+            "shopper": 26
+          }
+        }
+      },
+      "overall": {
+        "baseline_wins": 227,
+        "boards": 576,
+        "candidate_wins": 294,
+        "changed_game_traces": 576,
+        "conservative_sensitivity_95": [
+          0.054744944988269345,
+          0.1879227268784752
+        ],
+        "difference": 0.11631944444444445,
+        "exact_sign_p": 9.38460238219329e-07,
+        "gains": 126,
+        "losses": 59,
+        "paired_bootstrap_95": [
+          0.07118055555555555,
+          0.16145833333333334
+        ]
+      },
+      "source": "70532c0f06763a22480ae895deedb4f8d7d597e2a09a66ad873c11a8892d1ac9"
+    }
+  },
+  "raw_sha256": "172f0d0c328d068694122ef303ce86e157782c1c7dc5a87be7e159716df83824",
+  "stage": "confirm"
+}

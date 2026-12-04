@@ -28,7 +28,7 @@ def identity():
     root = Path(__file__).resolve().parent
     files = {
         str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in sorted(root.rglob("*")) if p.suffix in {".py", ".json", ".pt"}
+        for p in sorted(root.rglob("*")) if p.suffix in {".py", ".json", ".pt", ".npz"}
     }
     files["pyproject.toml"] = hashlib.sha256(
         (root.parents[1] / "pyproject.toml").read_bytes()
@@ -45,12 +45,7 @@ def identity():
 
 
 def validate(spec):
-    from importlib.util import find_spec
-
-    if find_spec("colonist_rl.v9_presets") is not None:
-        from .v9_presets import V9_PLAYERS
-    else:
-        V9_PLAYERS = ("v9",)
+    from .planner.v9_presets import V9_PLAYERS
 
     required = {"version", "hypothesis", "role", "boards", "arms", "reference",
                 "opponent_lineup", "max_game_steps"}

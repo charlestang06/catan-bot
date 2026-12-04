@@ -1,6 +1,6 @@
 # Catan Agent for JSettlers2
 
-Launch three V9 opponents with dynamic trading from the repository root.
+Launch three V9 opponents with the robber forecast, neural economic planner and dynamic trading from the repository root.
 
 ```sh
 ./integrations/jsettlers/play.sh
@@ -13,7 +13,13 @@ For V8 opponents or tournament-trained opponents, select the corresponding mode.
 ./integrations/jsettlers/play.sh --human-trained
 ```
 
-The launcher loads V9 and its model weights from the Python package. The explicit `--dynamic-trading` flag selects the same default. Dynamic opponents can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal. [Trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
+The launcher loads V9 and its model weights from the Python package. The explicit `--v9` and `--dynamic-trading` flags select the same default. The robber forecast guides blocking and victim choices. The neural model values purchases and incoming offers. The dynamic trader can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal.
+
+Use `--v9-dynamic-control` to play the original dynamic market with its original spending and robber decisions. [Original trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
+
+To play against the planner from the matched V8 comparison, launch `./integrations/jsettlers/play.sh --v9-directed`. This V9 can make one offer to one player per turn. Its spending planner evaluates purchases and savings, and its trader considers what each side could buy after a deal.
+
+Three variants use the same directed trading rules. Choose `--v9-robber` for the robber placement and victim planner, `--v9-neural-value` for neural spending and trade valuation, or `--v9-robber-neural-value` for the default's combined planner with directed offers. The window title and public replay identify which mode played.
 
 In the JSettlers window, choose **Practice Game (against robots)**, keep the classic
 board, and click **Create Game**. Sit in a seat and click **Start Game**. The
@@ -22,8 +28,8 @@ Practice server fills the open seats with Catan Agent players, shown as
 you want fewer opponents.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
-terminal. Look for `model=public-planner-v9+purchase-market-v1`, `model=human-tournament-v2` or `model=public-planner-v8`
-on three separate seats. The V8 identity also lists enabled planner extensions.
+terminal. For the default game, look for `model=v9-neural-economic-value+robber-forecast+purchase-market-v1`
+on three separate seats. The original dynamic control prints `model=public-planner-v9+purchase-market-v1`.
 
 Human-trained opponents learn opening settlements and roads from championship
 games. Their post-roll spending decisions use tournament purchases and recorded
