@@ -15,7 +15,9 @@ For V8 opponents or tournament-trained opponents, select the corresponding mode.
 
 The launcher loads V9 and its model weights from the Python package. The explicit `--v9` and `--dynamic-trading` flags select the same default. Dynamic opponents can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal. [Trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
 
-To play against the planner from the matched V8 comparison, launch `./integrations/jsettlers/play.sh --v9-directed`. This V9 can make one offer to one player per turn. Its spending planner evaluates purchases and savings, and its trader considers what each side could buy after a deal. You can also play two experimental variants with the same trading rules. Use `--v9-robber` for the robber placement and victim planner or `--v9-neural-value` for neural spending and trade valuation. The window title and public replay identify which variant played.
+To play against the planner from the matched V8 comparison, launch `./integrations/jsettlers/play.sh --v9-directed`. This V9 can make one offer to one player per turn. Its spending planner evaluates purchases and savings, and its trader considers what each side could buy after a deal.
+
+Three experimental variants use the same directed trading rules. Choose `--v9-robber` for the robber placement and victim planner, `--v9-neural-value` for neural spending and trade valuation, or `--v9-robber-neural-value` to play with both changes together. The window title and public replay identify which variant played.
 
 In the JSettlers window, choose **Practice Game (against robots)**, keep the classic
 board, and click **Create Game**. Sit in a seat and click **Start Game**. The

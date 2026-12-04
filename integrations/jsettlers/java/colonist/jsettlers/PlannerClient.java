@@ -20,7 +20,8 @@ public final class PlannerClient extends SOCRobotClient {
         case "v8":
         case "v9-directed":
         case "v9-robber":
-        case "v9-neural-value": return name;
+        case "v9-neural-value":
+        case "v9-robber-neural-value": return name;
         default: return "v9-dynamic";
         }
     }
@@ -31,6 +32,7 @@ public final class PlannerClient extends SOCRobotClient {
         case "v9-directed": return "V9 directed trading opponents";
         case "v9-robber": return "V9 experimental robber planner";
         case "v9-neural-value": return "V9 experimental neural economy";
+        case "v9-robber-neural-value": return "V9 experimental robber planner and neural economy";
         case "human-trained": return "Human-trained opponents";
         default: return "V8 opponents";
         }

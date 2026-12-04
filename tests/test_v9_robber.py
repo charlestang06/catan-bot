@@ -1,6 +1,7 @@
 from dataclasses import replace
 
 import numpy as np
+import pytest
 
 from colonist_rl.board import BoardSpec
 from colonist_rl.contracts import Action, Building, ResourceBelief
@@ -13,6 +14,7 @@ from colonist_rl.planner.v9_robber import (
     _income_by_tile,
     robber_values,
 )
+from colonist_rl.planner.v9_robber_neural_value import RobberNeuralValuePolicy
 from colonist_rl.simulator import corrected_game
 
 
@@ -77,7 +79,8 @@ def test_tile_denial_uses_actual_number_blockages_and_all_seats():
     assert costs[v.legal_actions[2]] > costs[v.legal_actions[0]]
 
 
-def test_inconsistent_exact_victim_hand_preserves_the_incumbent_move():
+@pytest.mark.parametrize("policy_type", [RobberPolicy, RobberNeuralValuePolicy])
+def test_inconsistent_exact_victim_hand_preserves_the_incumbent_move(policy_type):
     view = menu()
     victim = view.legal_actions[0].partner
     players = tuple(
@@ -85,7 +88,7 @@ def test_inconsistent_exact_victim_hand_preserves_the_incumbent_move():
     )
     view = replace(view, players=players)
     assert not robber_values(view)
-    assert RobberPolicy().act(view) is V9Policy().act(view)
+    assert policy_type().act(view) is V9Policy().act(view)
 
 
 def test_bank_projection_reserves_the_recipe_and_respects_resource_supply():

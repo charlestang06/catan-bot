@@ -1,4 +1,4 @@
-"""Run the directed V9 control and both challengers through the public game commands."""
+"""Run directed V9 variants through the public game commands."""
 
 import json
 
@@ -16,6 +16,7 @@ from colonist_rl.training import evaluate
         ("evaluate", "v9-directed", "public-planner-v9"),
         ("simulate", "v9-robber", "public-planner-v9+robber-forecast"),
         ("simulate", "v9-neural-value", "v9-neural-economic-value"),
+        ("evaluate", "v9-robber-neural-value", "v9-neural-economic-value+robber-forecast"),
     ],
 )
 def test_directed_v9_presets_use_the_selected_policy_at_each_seat(

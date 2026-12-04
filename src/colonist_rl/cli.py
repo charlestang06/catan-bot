@@ -71,7 +71,8 @@ def parser():
             choices=("v9", *V9_PRESETS, "v8", "planner", "heuristic", "random", "greedy_no_trade"),
             help=(
                 "defaults to dynamic V9. v9-directed uses the released directed market. "
-                "v9-robber and v9-neural-value select experimental players. "
+                "v9-robber changes robber decisions, v9-neural-value changes spending and "
+                "incoming trades, and v9-robber-neural-value combines both. "
                 "v8 and planner select the earlier planner"
             ),
         )

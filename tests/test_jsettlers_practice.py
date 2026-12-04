@@ -44,7 +44,8 @@ def test_dynamic_quote_native_receipts(practice_client):
 
 
 @pytest.mark.gameplay
-def test_directed_v9_learns_a_native_recipient_reply_once(practice_client):
+@pytest.mark.parametrize("opponent", ["v9-directed", "v9-robber-neural-value"])
+def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, opponent):
     root, classpath = practice_client
     result = subprocess.run(
         [
@@ -59,7 +60,7 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client):
         env={
             **os.environ,
             "PYTHONPATH": str(root / "src"),
-            "CATAN_PRACTICE_OPPONENT": "v9-directed",
+            "CATAN_PRACTICE_OPPONENT": opponent,
             "CATAN_TRACE": "true",
         },
         capture_output=True,
@@ -124,6 +125,11 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, t
         (["--v9-directed"], "V9Policy", "public-planner-v9"),
         (["--v9-robber"], "RobberPolicy", "public-planner-v9+robber-forecast"),
         (["--v9-neural-value"], "NeuralValuePolicy", "v9-neural-economic-value"),
+        (
+            ["--v9-robber-neural-value"],
+            "RobberNeuralValuePolicy",
+            "v9-neural-economic-value+robber-forecast",
+        ),
     ],
 )
 def test_launcher_selects_the_policy_for_each_practice_opponent(
@@ -205,7 +211,16 @@ def test_launcher_rejects_unrecognized_options_before_startup():
 
 @pytest.mark.gameplay
 @pytest.mark.parametrize(
-    "opponent", [None, "human-trained", "v8", "v9-directed", "v9-robber", "v9-neural-value"]
+    "opponent",
+    [
+        None,
+        "human-trained",
+        "v8",
+        "v9-directed",
+        "v9-robber",
+        "v9-neural-value",
+        "v9-robber-neural-value",
+    ],
 )
 def test_public_replay_records_completed_human_trade(practice_client, tmp_path, opponent):
     root, classpath = practice_client

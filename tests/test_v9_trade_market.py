@@ -14,6 +14,7 @@ from colonist_rl.planner import PlannerPolicy, V9Policy
 from colonist_rl.planner.turn_win_search import search_turn_win
 from colonist_rl.planner.v9_neural_value import NeuralValuePolicy
 from colonist_rl.planner.v9_robber import RobberPolicy
+from colonist_rl.planner.v9_robber_neural_value import RobberNeuralValuePolicy
 from colonist_rl.simulator import corrected_game
 from colonist_rl.trades import validate_trade_offer
 
@@ -43,7 +44,9 @@ def test_surplus_three_for_one_is_accepted_on_the_recorded_recipient_views(red_t
         assert V9Policy().act(view).kind == "ACCEPT_TRADE"
 
 
-@pytest.mark.parametrize("policy_type", [V9Policy, NeuralValuePolicy, RobberPolicy])
+@pytest.mark.parametrize(
+    "policy_type", [V9Policy, NeuralValuePolicy, RobberPolicy, RobberNeuralValuePolicy]
+)
 def test_stale_accept_menu_cannot_override_an_invalid_trade(policy_type, red_trade_views):
     view = red_trade_views[0]
     for stale in (
@@ -55,7 +58,9 @@ def test_stale_accept_menu_cannot_override_an_invalid_trade(policy_type, red_tra
         assert policy_type().act(stale).kind == "REJECT_TRADE"
 
 
-@pytest.mark.parametrize("policy_type", [V9Policy, NeuralValuePolicy, RobberPolicy])
+@pytest.mark.parametrize(
+    "policy_type", [V9Policy, NeuralValuePolicy, RobberPolicy, RobberNeuralValuePolicy]
+)
 def test_accept_must_match_the_current_quote_when_its_id_is_present(policy_type, red_trade_views):
     view = red_trade_views[0]
     reject, accept = view.legal_actions
@@ -66,16 +71,18 @@ def test_accept_must_match_the_current_quote_when_its_id_is_present(policy_type,
     assert policy_type().act(replace(view, legal_actions=(reject, anonymous))) is anonymous
 
 
-def test_no_offer_replaces_certain_winning_bank_road_sequence():
+@pytest.mark.parametrize("policy_type", [V9Policy, RobberNeuralValuePolicy])
+def test_no_offer_replaces_certain_winning_bank_road_sequence(policy_type):
     view = _root("winning")
     proof = search_turn_win(view).proof
     assert [a.kind for a in proof.route] == ["MARITIME_TRADE", "BUILD_ROAD"]
-    policy = V9Policy()
+    policy = policy_type()
     assert policy.propose(view) is None
     assert policy.act(view) == proof.action
 
 
-def test_known_proposer_winning_city_is_declined_before_the_quote():
+@pytest.mark.parametrize("policy_type", [V9Policy, RobberNeuralValuePolicy])
+def test_known_proposer_winning_city_is_declined_before_the_quote(policy_type):
     game = corrected_game(cache_observations=True)
     game.reset(875020)
     seats = [HeuristicPolicy(i) for i in range(4)]
@@ -84,7 +91,7 @@ def test_known_proposer_winning_city_is_declined_before_the_quote():
         game.step(seats[view.player_id].act(view))
     offer = TradeOffer("public-win", 1, 0, (1, 0, 0, 0, 0), (0, 0, 0, 1, 0))
     incoming = game.offer_trade(offer)
-    policy = V9Policy()
+    policy = policy_type()
     reply = policy.act(incoming)
     assert {"ACCEPT_TRADE", "REJECT_TRADE"} == {a.kind for a in incoming.legal_actions}
     assert reply.kind == "REJECT_TRADE" and policy.trade_counts["certain_win_veto"] == 1

@@ -6,6 +6,7 @@ _POLICIES = {
     "v9-directed": ("v9", "V9Policy"),
     "v9-robber": ("v9_robber", "RobberPolicy"),
     "v9-neural-value": ("v9_neural_value", "NeuralValuePolicy"),
+    "v9-robber-neural-value": ("v9_robber_neural_value", "RobberNeuralValuePolicy"),
 }
 V9_PRESETS = tuple(_POLICIES)
 
