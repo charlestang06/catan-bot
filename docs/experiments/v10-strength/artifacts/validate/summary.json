@@ -1,0 +1,781 @@
+{
+  "army": {
+    "overall": {
+      "n": 120,
+      "wins": 41,
+      "unresolved": 0,
+      "vp": 7.983333333333333,
+      "median_p95_ms": 21.414739476313116,
+      "median_quote_p95_ms": 4.284958398784511,
+      "changes": {
+        "army_MARITIME_TRADE_to_BUILD_CITY": 4,
+        "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 45,
+        "army_MARITIME_TRADE_to_MARITIME_TRADE": 57,
+        "army_ROLL_to_PLAY_KNIGHT_CARD": 164,
+        "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 2,
+        "army_END_TURN_to_MARITIME_TRADE": 18,
+        "army_BUILD_CITY_to_BUILD_CITY": 25,
+        "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 36,
+        "army_BUILD_ROAD_to_MARITIME_TRADE": 38,
+        "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 56,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 9,
+        "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 54,
+        "army_END_TURN_to_BUILD_SETTLEMENT": 14,
+        "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 4,
+        "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 15,
+        "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 18,
+        "army_BUILD_ROAD_to_BUILD_CITY": 5,
+        "army_BUILD_SETTLEMENT_to_BUILD_CITY": 1,
+        "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 2,
+        "army_BUILD_SETTLEMENT_to_BUILD_ROAD": 1,
+        "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 3,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 2
+      }
+    },
+    "paired": {
+      "gained": 13,
+      "lost": 14,
+      "difference_pp": -0.8333333333333334,
+      "board_bootstrap_95_pp": [
+        -5.833333333333333,
+        4.166666666666667
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 40,
+        "wins": 11,
+        "unresolved": 0,
+        "vp": 7.55,
+        "median_p95_ms": 21.94638622477214,
+        "median_quote_p95_ms": 4.072699802054554,
+        "changes": {
+          "army_MARITIME_TRADE_to_BUILD_CITY": 3,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 14,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 19,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 57,
+          "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 2,
+          "army_END_TURN_to_MARITIME_TRADE": 6,
+          "army_BUILD_CITY_to_BUILD_CITY": 11,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 14,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 9,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 17,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 3,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 19,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 7,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 3,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 4,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 2,
+          "army_BUILD_ROAD_to_BUILD_CITY": 2,
+          "army_BUILD_SETTLEMENT_to_BUILD_CITY": 1,
+          "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 1
+        }
+      },
+      "mixed": {
+        "n": 40,
+        "wins": 18,
+        "unresolved": 0,
+        "vp": 8.525,
+        "median_p95_ms": 19.110203276431996,
+        "median_quote_p95_ms": 4.1958706022342085,
+        "changes": {
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 21,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 55,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 18,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 5,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 25,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 5,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 4,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 25,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 18,
+          "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 1,
+          "army_BUILD_ROAD_to_BUILD_CITY": 1,
+          "army_END_TURN_to_MARITIME_TRADE": 6,
+          "army_BUILD_SETTLEMENT_to_BUILD_ROAD": 1,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 9,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 2,
+          "army_BUILD_CITY_to_BUILD_CITY": 4,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 1
+        }
+      },
+      "human-style": {
+        "n": 40,
+        "wins": 12,
+        "unresolved": 0,
+        "vp": 7.875,
+        "median_p95_ms": 23.335361672798165,
+        "median_quote_p95_ms": 4.879202698793959,
+        "changes": {
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 14,
+          "army_END_TURN_to_MARITIME_TRADE": 6,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 13,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 52,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 14,
+          "army_BUILD_CITY_to_BUILD_CITY": 10,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 6,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 13,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 11,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 3,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 5,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 11,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 13,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "army_BUILD_ROAD_to_BUILD_CITY": 2,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1,
+          "army_MARITIME_TRADE_to_BUILD_CITY": 1
+        }
+      }
+    }
+  },
+  "next-seller": {
+    "overall": {
+      "n": 120,
+      "wins": 42,
+      "unresolved": 0,
+      "vp": 7.833333333333333,
+      "median_p95_ms": 23.56470294962491,
+      "median_quote_p95_ms": 4.872650427932967,
+      "changes": {
+        "seller_to_ACCEPT_TRADE": 140,
+        "seller_to_REJECT_TRADE": 479
+      }
+    },
+    "paired": {
+      "gained": 14,
+      "lost": 14,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        -7.499999999999999,
+        7.5
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 40,
+        "wins": 10,
+        "unresolved": 0,
+        "vp": 7.85,
+        "median_p95_ms": 26.64541694975922,
+        "median_quote_p95_ms": 6.748565776251779,
+        "changes": {
+          "seller_to_ACCEPT_TRADE": 69,
+          "seller_to_REJECT_TRADE": 246
+        }
+      },
+      "mixed": {
+        "n": 40,
+        "wins": 20,
+        "unresolved": 0,
+        "vp": 8.325,
+        "median_p95_ms": 22.67242062680451,
+        "median_quote_p95_ms": 4.786770747159608,
+        "changes": {
+          "seller_to_REJECT_TRADE": 80,
+          "seller_to_ACCEPT_TRADE": 20
+        }
+      },
+      "human-style": {
+        "n": 40,
+        "wins": 12,
+        "unresolved": 0,
+        "vp": 7.325,
+        "median_p95_ms": 22.683465478621642,
+        "median_quote_p95_ms": 4.318008749578437,
+        "changes": {
+          "seller_to_REJECT_TRADE": 153,
+          "seller_to_ACCEPT_TRADE": 51
+        }
+      }
+    }
+  },
+  "recipe-all": {
+    "overall": {
+      "n": 120,
+      "wins": 40,
+      "unresolved": 0,
+      "vp": 7.775,
+      "median_p95_ms": 20.12669005180213,
+      "median_quote_p95_ms": 4.371830646778106,
+      "changes": {
+        "spend_MARITIME_TRADE_to_MARITIME_TRADE": 3,
+        "funded_build_followed": 96,
+        "opening_replaced": 21,
+        "offer_redirected_to_build": 125,
+        "spend_BUILD_CITY_to_BUILD_CITY": 16,
+        "spend_END_TURN_to_BUILD_SETTLEMENT": 15,
+        "leading_buyer_denied_point": 13,
+        "funded_build_committed": 7,
+        "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 3,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 6,
+        "spend_MARITIME_TRADE_to_BUILD_SETTLEMENT": 1,
+        "spend_MARITIME_TRADE_to_BUILD_CITY": 2,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+        "spend_END_TURN_to_MARITIME_TRADE": 2,
+        "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1,
+        "spend_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 1
+      }
+    },
+    "paired": {
+      "gained": 12,
+      "lost": 14,
+      "difference_pp": -1.6666666666666667,
+      "board_bootstrap_95_pp": [
+        -10.833333333333334,
+        6.666666666666667
+      ],
+      "board_sign_flip_p": 0.8600540161132812,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 40,
+        "wins": 10,
+        "unresolved": 0,
+        "vp": 7.425,
+        "median_p95_ms": 19.11918129862897,
+        "median_quote_p95_ms": 4.256581250956517,
+        "changes": {
+          "spend_MARITIME_TRADE_to_MARITIME_TRADE": 1,
+          "funded_build_followed": 26,
+          "opening_replaced": 8,
+          "offer_redirected_to_build": 48,
+          "spend_BUILD_CITY_to_BUILD_CITY": 7,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 5,
+          "leading_buyer_denied_point": 3,
+          "funded_build_committed": 6,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 3,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 2,
+          "spend_MARITIME_TRADE_to_BUILD_SETTLEMENT": 1
+        }
+      },
+      "mixed": {
+        "n": 40,
+        "wins": 16,
+        "unresolved": 0,
+        "vp": 8.275,
+        "median_p95_ms": 20.57793762651272,
+        "median_quote_p95_ms": 4.701479528375784,
+        "changes": {
+          "opening_replaced": 10,
+          "funded_build_followed": 37,
+          "offer_redirected_to_build": 38,
+          "spend_BUILD_CITY_to_BUILD_CITY": 5,
+          "spend_MARITIME_TRADE_to_BUILD_CITY": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 3,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "spend_MARITIME_TRADE_to_MARITIME_TRADE": 1,
+          "spend_END_TURN_to_MARITIME_TRADE": 1,
+          "leading_buyer_denied_point": 3,
+          "funded_build_committed": 1
+        }
+      },
+      "human-style": {
+        "n": 40,
+        "wins": 14,
+        "unresolved": 0,
+        "vp": 7.625,
+        "median_p95_ms": 20.852394652320065,
+        "median_quote_p95_ms": 4.170503720160921,
+        "changes": {
+          "spend_MARITIME_TRADE_to_BUILD_CITY": 1,
+          "offer_redirected_to_build": 39,
+          "leading_buyer_denied_point": 7,
+          "funded_build_followed": 33,
+          "spend_BUILD_CITY_to_BUILD_CITY": 4,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 7,
+          "opening_replaced": 3,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 3,
+          "spend_END_TURN_to_MARITIME_TRADE": 1,
+          "spend_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 1,
+          "spend_MARITIME_TRADE_to_MARITIME_TRADE": 1
+        }
+      }
+    }
+  },
+  "recipe-army": {
+    "overall": {
+      "n": 120,
+      "wins": 41,
+      "unresolved": 0,
+      "vp": 7.925,
+      "median_p95_ms": 26.818908275708942,
+      "median_quote_p95_ms": 6.0315644474030705,
+      "changes": {
+        "army_MARITIME_TRADE_to_BUILD_CITY": 4,
+        "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 37,
+        "army_MARITIME_TRADE_to_MARITIME_TRADE": 47,
+        "army_ROLL_to_PLAY_KNIGHT_CARD": 169,
+        "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 52,
+        "army_BUILD_ROAD_to_MARITIME_TRADE": 35,
+        "expert_opening": 21,
+        "army_BUILD_CITY_to_BUILD_CITY": 26,
+        "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 36,
+        "army_BUILD_ROAD_to_BUILD_CITY": 6,
+        "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 57,
+        "army_END_TURN_to_BUILD_SETTLEMENT": 14,
+        "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 5,
+        "army_END_TURN_to_MARITIME_TRADE": 18,
+        "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 13,
+        "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 19,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 10,
+        "army_BUILD_SETTLEMENT_to_BUILD_CITY": 1,
+        "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 1,
+        "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 2,
+        "army_BUILD_SETTLEMENT_to_BUILD_ROAD": 1,
+        "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 3,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1
+      }
+    },
+    "paired": {
+      "gained": 16,
+      "lost": 17,
+      "difference_pp": -0.8333333333333334,
+      "board_bootstrap_95_pp": [
+        -7.499999999999999,
+        5.000000000000001
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 40,
+        "wins": 9,
+        "unresolved": 0,
+        "vp": 7.3,
+        "median_p95_ms": 24.87125405168625,
+        "median_quote_p95_ms": 5.98714785191987,
+        "changes": {
+          "army_MARITIME_TRADE_to_BUILD_CITY": 3,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 11,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 15,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 60,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 21,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 8,
+          "expert_opening": 8,
+          "army_BUILD_CITY_to_BUILD_CITY": 10,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 17,
+          "army_BUILD_ROAD_to_BUILD_CITY": 3,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 23,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 6,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 3,
+          "army_END_TURN_to_MARITIME_TRADE": 6,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 3,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 2,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 2,
+          "army_BUILD_SETTLEMENT_to_BUILD_CITY": 1,
+          "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 1,
+          "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 1
+        }
+      },
+      "mixed": {
+        "n": 40,
+        "wins": 19,
+        "unresolved": 0,
+        "vp": 8.5,
+        "median_p95_ms": 24.312687298515804,
+        "median_quote_p95_ms": 5.1830790735039045,
+        "changes": {
+          "expert_opening": 10,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 14,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 5,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 20,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 57,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 17,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 4,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 5,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 20,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 16,
+          "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 1,
+          "army_BUILD_ROAD_to_BUILD_CITY": 1,
+          "army_END_TURN_to_MARITIME_TRADE": 8,
+          "army_BUILD_SETTLEMENT_to_BUILD_ROAD": 1,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 6,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 2,
+          "army_BUILD_CITY_to_BUILD_CITY": 6,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 3,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 2
+        }
+      },
+      "human-style": {
+        "n": 40,
+        "wins": 13,
+        "unresolved": 0,
+        "vp": 7.975,
+        "median_p95_ms": 31.737263424111013,
+        "median_quote_p95_ms": 8.606797376160102,
+        "changes": {
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 14,
+          "army_END_TURN_to_MARITIME_TRADE": 4,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 12,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 52,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 14,
+          "army_BUILD_CITY_to_BUILD_CITY": 10,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 6,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 13,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 13,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 3,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 5,
+          "expert_opening": 3,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 12,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 10,
+          "army_BUILD_ROAD_to_BUILD_CITY": 2,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1,
+          "army_MARITIME_TRADE_to_BUILD_CITY": 1
+        }
+      }
+    }
+  },
+  "recipe-army-seller": {
+    "overall": {
+      "n": 120,
+      "wins": 32,
+      "unresolved": 0,
+      "vp": 7.6,
+      "median_p95_ms": 31.491451697729637,
+      "median_quote_p95_ms": 7.984926923018057,
+      "changes": {
+        "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 26,
+        "army_END_TURN_to_BUILD_SETTLEMENT": 15,
+        "seller_to_ACCEPT_TRADE": 125,
+        "seller_to_REJECT_TRADE": 457,
+        "army_BUILD_ROAD_to_MARITIME_TRADE": 33,
+        "army_END_TURN_to_MARITIME_TRADE": 30,
+        "army_ROLL_to_PLAY_KNIGHT_CARD": 166,
+        "expert_opening": 21,
+        "army_BUILD_CITY_to_BUILD_CITY": 26,
+        "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 56,
+        "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 50,
+        "army_MARITIME_TRADE_to_MARITIME_TRADE": 40,
+        "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 48,
+        "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 10,
+        "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 4,
+        "army_BUILD_ROAD_to_BUILD_CITY": 3,
+        "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 9,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 6,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 2,
+        "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 6,
+        "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 2,
+        "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 7,
+        "army_BUILD_SETTLEMENT_to_BUILD_CITY": 2
+      }
+    },
+    "paired": {
+      "gained": 12,
+      "lost": 22,
+      "difference_pp": -8.333333333333334,
+      "board_bootstrap_95_pp": [
+        -16.666666666666668,
+        0.0
+      ],
+      "board_sign_flip_p": 0.11086082458496094,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 40,
+        "wins": 8,
+        "unresolved": 0,
+        "vp": 7.325,
+        "median_p95_ms": 30.036053949879715,
+        "median_quote_p95_ms": 5.930322773019723,
+        "changes": {
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 9,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 6,
+          "seller_to_ACCEPT_TRADE": 59,
+          "seller_to_REJECT_TRADE": 234,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 16,
+          "army_END_TURN_to_MARITIME_TRADE": 11,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 54,
+          "expert_opening": 8,
+          "army_BUILD_CITY_to_BUILD_CITY": 8,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 16,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 16,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 11,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 22,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 3,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 1,
+          "army_BUILD_ROAD_to_BUILD_CITY": 1,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 1,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 2,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1
+        }
+      },
+      "mixed": {
+        "n": 40,
+        "wins": 16,
+        "unresolved": 0,
+        "vp": 8.325,
+        "median_p95_ms": 34.852039874022,
+        "median_quote_p95_ms": 8.102136224078997,
+        "changes": {
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 4,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 6,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 3,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 1,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 15,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 53,
+          "expert_opening": 10,
+          "seller_to_ACCEPT_TRADE": 22,
+          "seller_to_REJECT_TRADE": 79,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 21,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 17,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 11,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 7,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 13,
+          "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 2,
+          "army_BUILD_ROAD_to_BUILD_CITY": 2,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 4,
+          "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 3,
+          "army_END_TURN_to_MARITIME_TRADE": 9,
+          "army_BUILD_SETTLEMENT_to_BUILD_CITY": 1,
+          "army_BUILD_CITY_to_BUILD_CITY": 5,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1
+        }
+      },
+      "human-style": {
+        "n": 40,
+        "wins": 8,
+        "unresolved": 0,
+        "vp": 7.15,
+        "median_p95_ms": 28.355774097326492,
+        "median_quote_p95_ms": 7.852576723962555,
+        "changes": {
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 19,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 59,
+          "seller_to_REJECT_TRADE": 144,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 9,
+          "seller_to_ACCEPT_TRADE": 44,
+          "army_BUILD_CITY_to_BUILD_CITY": 13,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 21,
+          "army_END_TURN_to_MARITIME_TRADE": 10,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 14,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 11,
+          "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 4,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 6,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 4,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 2,
+          "expert_opening": 3,
+          "army_BUILD_SETTLEMENT_to_BUILD_CITY": 1,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 4,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 2,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 3
+        }
+      }
+    }
+  },
+  "recipe-army-tempo": {
+    "overall": {
+      "n": 120,
+      "wins": 43,
+      "unresolved": 0,
+      "vp": 8.075,
+      "median_p95_ms": 27.234912626590813,
+      "median_quote_p95_ms": 7.214099750672174,
+      "changes": {
+        "army_MARITIME_TRADE_to_BUILD_CITY": 7,
+        "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 42,
+        "army_MARITIME_TRADE_to_MARITIME_TRADE": 48,
+        "army_ROLL_to_PLAY_KNIGHT_CARD": 168,
+        "funded_build_followed": 89,
+        "army_BUILD_ROAD_to_BUILD_CITY": 7,
+        "army_BUILD_ROAD_to_MARITIME_TRADE": 39,
+        "expert_opening": 21,
+        "leading_buyer_denied_point": 9,
+        "army_BUILD_CITY_to_BUILD_CITY": 30,
+        "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 36,
+        "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 57,
+        "offer_redirected_to_build": 137,
+        "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 51,
+        "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 1,
+        "army_END_TURN_to_BUILD_SETTLEMENT": 15,
+        "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 7,
+        "army_END_TURN_to_MARITIME_TRADE": 16,
+        "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 8,
+        "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 20,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 14,
+        "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 3,
+        "funded_build_committed": 3,
+        "army_BUILD_SETTLEMENT_to_BUILD_ROAD": 1,
+        "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 3,
+        "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1
+      }
+    },
+    "paired": {
+      "gained": 17,
+      "lost": 16,
+      "difference_pp": 0.8333333333333334,
+      "board_bootstrap_95_pp": [
+        -6.666666666666667,
+        8.333333333333334
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 40,
+        "wins": 10,
+        "unresolved": 0,
+        "vp": 7.65,
+        "median_p95_ms": 30.00422515215176,
+        "median_quote_p95_ms": 7.882594801594674,
+        "changes": {
+          "army_MARITIME_TRADE_to_BUILD_CITY": 4,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 12,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 14,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 51,
+          "funded_build_followed": 22,
+          "army_BUILD_ROAD_to_BUILD_CITY": 2,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 12,
+          "expert_opening": 8,
+          "leading_buyer_denied_point": 5,
+          "army_BUILD_CITY_to_BUILD_CITY": 12,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 17,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 19,
+          "offer_redirected_to_build": 54,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 22,
+          "army_BUILD_ROAD_to_BUILD_SETTLEMENT": 1,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 5,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 4,
+          "army_END_TURN_to_MARITIME_TRADE": 3,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 2,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 2,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 3,
+          "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 2,
+          "funded_build_committed": 1
+        }
+      },
+      "mixed": {
+        "n": 40,
+        "wins": 23,
+        "unresolved": 0,
+        "vp": 8.85,
+        "median_p95_ms": 23.86012485148965,
+        "median_quote_p95_ms": 7.99409574992751,
+        "changes": {
+          "expert_opening": 10,
+          "funded_build_followed": 31,
+          "offer_redirected_to_build": 45,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 13,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 6,
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 22,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 59,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 16,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 3,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 5,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 18,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 20,
+          "army_BUILD_CITY_to_BUY_DEVELOPMENT_CARD": 1,
+          "army_BUILD_ROAD_to_BUILD_CITY": 2,
+          "army_BUILD_CITY_to_BUILD_CITY": 8,
+          "army_END_TURN_to_MARITIME_TRADE": 8,
+          "army_BUILD_SETTLEMENT_to_BUILD_ROAD": 1,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 5,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 2,
+          "funded_build_committed": 1,
+          "leading_buyer_denied_point": 1,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 5,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 2,
+          "army_MARITIME_TRADE_to_BUILD_CITY": 1
+        }
+      },
+      "human-style": {
+        "n": 40,
+        "wins": 10,
+        "unresolved": 0,
+        "vp": 7.725,
+        "median_p95_ms": 27.092671853097272,
+        "median_quote_p95_ms": 6.053515773419344,
+        "changes": {
+          "army_END_TURN_to_BUY_DEVELOPMENT_CARD": 16,
+          "army_END_TURN_to_MARITIME_TRADE": 5,
+          "army_MARITIME_TRADE_to_MARITIME_TRADE": 16,
+          "army_ROLL_to_PLAY_KNIGHT_CARD": 58,
+          "offer_redirected_to_build": 38,
+          "army_BUILD_ROAD_to_BUY_DEVELOPMENT_CARD": 13,
+          "army_BUILD_CITY_to_BUILD_CITY": 10,
+          "army_BUILD_ROAD_to_BUILD_CITY": 3,
+          "army_BUILD_ROAD_to_MARITIME_TRADE": 14,
+          "army_BUILD_SETTLEMENT_to_MARITIME_TRADE": 12,
+          "funded_build_followed": 36,
+          "army_END_TURN_to_BUILD_SETTLEMENT": 5,
+          "army_BUILD_SETTLEMENT_to_BUY_DEVELOPMENT_CARD": 14,
+          "army_MARITIME_TRADE_to_BUY_DEVELOPMENT_CARD": 10,
+          "army_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 6,
+          "expert_opening": 3,
+          "army_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1,
+          "leading_buyer_denied_point": 3,
+          "army_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 3,
+          "funded_build_committed": 1,
+          "army_MARITIME_TRADE_to_BUILD_CITY": 2,
+          "army_MARITIME_TRADE_to_BUILD_SETTLEMENT": 1
+        }
+      }
+    }
+  },
+  "reference": {
+    "overall": {
+      "n": 120,
+      "wins": 42,
+      "unresolved": 0,
+      "vp": 7.808333333333334,
+      "median_p95_ms": 18.090950249097645,
+      "median_quote_p95_ms": 3.3051020993298144,
+      "changes": {}
+    },
+    "paired": {
+      "gained": 0,
+      "lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 40,
+        "wins": 11,
+        "unresolved": 0,
+        "vp": 7.5,
+        "median_p95_ms": 18.601375251819263,
+        "median_quote_p95_ms": 2.95593867504067,
+        "changes": {}
+      },
+      "mixed": {
+        "n": 40,
+        "wins": 17,
+        "unresolved": 0,
+        "vp": 8.225,
+        "median_p95_ms": 17.447268725845774,
+        "median_quote_p95_ms": 3.4982144483365105,
+        "changes": {}
+      },
+      "human-style": {
+        "n": 40,
+        "wins": 14,
+        "unresolved": 0,
+        "vp": 7.7,
+        "median_p95_ms": 18.27048017512425,
+        "median_quote_p95_ms": 3.3564639241376426,
+        "changes": {}
+      }
+    }
+  }
+}

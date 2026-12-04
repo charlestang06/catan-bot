@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen4: matched win-rate test in the human-style field",
+  "boards": [
+    1338210291,
+    1893262685,
+    1702121270,
+    1463023397,
+    1809874493
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "stratified": "v10-stratified",
+    "rush": "v10-rush",
+    "city": "v10-city-first",
+    "opening": "v10-rush-draft",
+    "combined": "v10-stratified-rush",
+    "seller": "v10-competitive-seller",
+    "full": "v10-rush-seller"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

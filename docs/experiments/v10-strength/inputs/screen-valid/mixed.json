@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen: matched win-rate test in the mixed field. Complete the other arms after the surplus market produced an invalid integer type.",
+  "boards": [
+    1340280626,
+    1359262679,
+    1692394221
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "growth": "v10-growth",
+    "recipe": "v10-recipe",
+    "spend": "v10-production",
+    "tempo": "v10-tempo",
+    "reserved": "v10-reserved",
+    "growth-all": "v10-growth-all",
+    "recipe-all": "v10-recipe-all",
+    "production-tempo": "v10-production-tempo"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

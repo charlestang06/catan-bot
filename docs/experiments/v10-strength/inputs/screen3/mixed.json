@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen3: matched win-rate test in the mixed field",
+  "boards": [
+    1799599922,
+    1534623255,
+    1674887091,
+    1488545143,
+    1733470555
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "table": "v10-table",
+    "frontier": "v10-frontier",
+    "adaptive": "v10-adaptive-market",
+    "table-adaptive": "v10-table-adaptive",
+    "table-frontier-army": "v10-table-frontier-army",
+    "combined": "v10-table-frontier-army-adaptive"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
