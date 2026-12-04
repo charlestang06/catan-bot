@@ -545,10 +545,13 @@ def legacy_component_bytes(data):
     payload = deepcopy(data)
     for episode in payload["episodes"]:
         for sample in episode["samples"]:
+            observation = asdict(sample["observation"])
+            # These historical v1 samples predate the optional forecast field.
+            assert observation.pop("hand_posterior", None) is None
             sample["observation"] = {
                 "format": "colonist-rl.observation",
                 "version": 1,
-                "observation": asdict(sample["observation"]),
+                "observation": observation,
             }
     return gzip.compress(
         json.dumps(payload, allow_nan=False, sort_keys=True, separators=(",", ":")).encode(),
