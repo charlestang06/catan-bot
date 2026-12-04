@@ -1,0 +1,79 @@
+{
+  "source_commit": "b7ba843e822a42874f4cac659d0cd567f10f5d39",
+  "case": "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent",
+  "test_source_sha256": "351a0ba424534f8e1d75425f089adedc03e5fc94cc50c37f1d6e9f72061b4d33",
+  "native_jar_sha256": "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844",
+  "selector_cases": [
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args0-DesktopMarketPolicy-v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args1-DesktopMarketPolicy-v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args2-DesktopMarketPolicy-model2]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args3-DesktopMarketPolicy-v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args4-DesktopMarketPolicy-v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args5-DesktopMarketPolicy-model5]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args6-DesktopMarketPolicy-model6]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args7-DesktopMarketPolicy-model7]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args8-DesktopMarketPolicy-v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder+forecast-hands]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args9-PlannerPolicy-public-planner-v8]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args10-HumanTournamentPolicy-human-tournament-v2]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args11-V9Policy-public-planner-v9]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args12-RobberPolicy-public-planner-v9+robber-forecast]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args13-NeuralValuePolicy-v9-neural-economic-value]",
+    "tests/test_jsettlers_practice.py::test_launcher_selects_the_policy_for_each_practice_opponent[args14-RobberNeuralValuePolicy-v9-neural-economic-value+robber-forecast]"
+  ],
+  "native_cases_passed": 15,
+  "seated_workers_per_case": 3,
+  "fallbacks": 0,
+  "new_full_game_blocks": 12,
+  "games_per_block": 4,
+  "quote_actions_checked_per_policy": 370,
+  "quote_baseline_bytes_sha256": {
+    "research": "83310fcafda189b231d4f30d339ad9a390f9afbef12f852663dd3aa8fdf59700",
+    "release": "15f28cc00a4ee02647e24257aa7e76bb7a133baeb0f0ad59cbb3aac59045a222"
+  },
+  "quotes": {
+    "production": {
+      "opportunities": 195,
+      "games": 2,
+      "slots_remaining": {
+        "1": 36,
+        "2": 63,
+        "3": 96
+      },
+      "with_refusals": 50,
+      "with_settlements": 56,
+      "decisions": {
+        "ladder_quotes": 142,
+        "v9_quotes": 100,
+        "different_quotes": 72,
+        "different_with_refusal": 19,
+        "different_after_settlement": 10,
+        "final_v9_quote_retained": 20
+      },
+      "action_sha256": {
+        "ladder": "43521fb81baecd1ebac4a637e78b3faec96ebf55a7625ecf3cd3ebce0ee5af11",
+        "v9": "d4362b4a090953ccf313b6d53941fdbe7614ed9b205a2ae5a982c89f12193eba"
+      }
+    },
+    "human_development": {
+      "opportunities": 175,
+      "games": 5,
+      "slots_remaining": {
+        "3": 175
+      },
+      "with_refusals": 0,
+      "with_settlements": 0,
+      "decisions": {
+        "ladder_quotes": 161,
+        "v9_quotes": 118,
+        "different_quotes": 107,
+        "different_with_refusal": 0,
+        "different_after_settlement": 0
+      },
+      "action_sha256": {
+        "ladder": "b9614c8b92c1ac20deb07b670086a1d3d2fab3cb02eea55aadea6ceea57f09f4",
+        "v9": "839f800884d71ba89fe7085762a45760f886ec277bf11c4a6daed56875e6291a"
+      }
+    }
+  },
+  "forecast_family_descriptors": "protocol.json"
+}
