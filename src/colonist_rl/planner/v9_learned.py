@@ -158,6 +158,31 @@ class Inventory:
         return float(design @ model())
 
 
+def inventory_features(state, hands):
+    """Encode a batch of alternative hands on one V9 inventory, preserving leading axes."""
+    shape = hands.shape[:-1]
+    scalars = (
+        state.points,
+        state.cards,
+        state.knights,
+        state.army,
+        state.road_award,
+        state.length,
+        bool(state.sites),
+        len(state.homes),
+        state.cities,
+    )
+    cols = [np.broadcast_to(x, shape) for x in scalars]
+    return features(
+        *cols,
+        hands,
+        np.broadcast_to(state.income, hands.shape),
+        state.ratios,
+        state.turn,
+        development_available=state.development_available,
+    )
+
+
 class LocalEconomy:
     """Price an immediate purchase or a bank/market-funded purchase on the same board."""
 

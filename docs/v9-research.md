@@ -54,11 +54,17 @@ significance test. Roles label intent; they do not enforce disjoint seed splits.
 
 The runner accepts the default dynamic V9 (`v9`), classic V9 with direct pricing
 (`v9-direct-price` or `v9-dynamic-control`), classic V9 with negotiated pricing
-(`v9-negotiated`), all four directed V9 presets, `planner`, `heuristic`, and
+(`v9-negotiated`), the experimental `v9-discard-value` and `v9-discard-search` policies,
+all four directed V9 presets, `planner`, `heuristic`, and
 `greedy_no_trade`. To isolate pricing, use `v9-direct-price` and `v9-negotiated`
 as the two arms with the same opponent lineup. Both use classic V9's ordinary
 moves and incoming replies. The default uses the robber forecast and neural
 economic model with direct pricing.
 Opponents support the same list except `planner`.
+The two experimental discard presets use the production V9 market. Both score retained
+hands using V9's neural economic value. The search preset also compares finalists over
+shared future rolls. Per-game rows for dynamic focal players report
+`discard_latency_ms_mean` and `discard_latency_ms_p95` across the focal player's
+individual discard actions. The sample count is `phase_counts.DISCARD` (zero if absent).
 Neural checkpoints, decision-fork screening, confidence intervals, shared-prefix
 simulation, and automatic advancement are not implemented by this runner.

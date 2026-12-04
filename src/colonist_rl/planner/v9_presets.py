@@ -7,15 +7,20 @@ _POLICIES = {
     "v9-robber": ("v9_robber", "RobberPolicy"),
     "v9-neural-value": ("v9_neural_value", "NeuralValuePolicy"),
     "v9-robber-neural-value": ("v9_robber_neural_value", "RobberNeuralValuePolicy"),
+    "v9-discard-value": ("v9_discard_policy", "DiscardValuePolicy"),
+    "v9-discard-search": ("v9_discard_policy", "DiscardSearchPolicy"),
 }
-V9_PRESETS = tuple(_POLICIES)
 V9_DEFAULT_BASE = "v9-robber-neural-value"
 DYNAMIC_V9_BASES = {
     "v9": V9_DEFAULT_BASE,
     "v9-dynamic-control": "v9-directed",
     "v9-direct-price": "v9-directed",
     "v9-negotiated": "v9-directed",
+    "v9-discard-value": "v9-discard-value",
+    "v9-discard-search": "v9-discard-search",
 }
+# These selectors use directed offers. Each dynamic selector wraps its base in the market.
+V9_PRESETS = tuple(name for name in _POLICIES if name not in DYNAMIC_V9_BASES)
 V9_PLAYERS = (*DYNAMIC_V9_BASES, *V9_PRESETS)
 
 

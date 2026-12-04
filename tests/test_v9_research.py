@@ -118,11 +118,14 @@ def test_invalid_manifest(field, value):
         research.validate(manifest)
 
 
-def test_worker_uses_production_v9_loop(monkeypatch):
+@pytest.mark.parametrize("policy", ["v9", "v9-discard-value", "v9-discard-search"])
+def test_worker_uses_production_v9_loop(monkeypatch, policy):
     monkeypatch.setenv("PYTHONHASHSEED", "917406")
     binding = {"identity": research.identity(), "board": 9071101,
-               "policy": "v9", "opponents": ["v9"] * 3,
+               "policy": policy, "opponents": ["v9", "v9-discard-value", "v9-discard-search"],
                "max_game_steps": 2}
     _, result = research._worker((research.digest(binding), binding))
     research.check_block(result, binding)
     assert all(r["truncated"] and r["won"] is None for r in result["rows"])
+    assert all(r["focal_multi_recipient_offers"] == 0 for r in result["rows"])
+    assert all(r["discard_latency_ms_mean"] == 0 for r in result["rows"])

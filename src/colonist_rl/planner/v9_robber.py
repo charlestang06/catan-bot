@@ -13,7 +13,7 @@ from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import DEVELOPMENT_CARDS, RESOURCES
 from ..incoming_trade_risk import point_build_options
 from .v9 import V9Policy
-from .v9_learned import LocalEconomy, features, model
+from .v9_learned import LocalEconomy, inventory_features, model
 from .v9_trade import _sample_hands
 
 WORLDS = 36
@@ -89,29 +89,7 @@ def _forecast_income(view, moves, income):
 
 
 def _score_inventory(state, hands):
-    """Use the archived four-seat terminal logit on entire alternative-hand batches."""
-    shape = hands.shape[:-1]
-    scalars = (
-        state.points,
-        state.cards,
-        state.knights,
-        state.army,
-        state.road_award,
-        state.length,
-        bool(state.sites),
-        len(state.homes),
-        state.cities,
-    )
-    cols = [np.broadcast_to(x, shape) for x in scalars]
-    coded = features(
-        *cols,
-        hands,
-        np.broadcast_to(state.income, hands.shape),
-        state.ratios,
-        state.turn,
-        development_available=state.development_available,
-    )
-    return coded @ model()
+    return inventory_features(state, hands) @ model()
 
 
 def _buy(hands, cost, ratios, bank):

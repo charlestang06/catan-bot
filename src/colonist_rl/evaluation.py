@@ -420,6 +420,7 @@ def _evaluate_matches(
             memory = None
             phases, kinds = Counter(), Counter()
             latency = []
+            discard_latency = []
             decisions = non_forced = 0
             result = None
             while result is None or not (result.terminated or result.truncated):
@@ -468,6 +469,8 @@ def _evaluate_matches(
                             break
                         action = actor.select_action(view) if greedy_candidate else actor.act(view)
                     latency.append(time.perf_counter() - start)
+                    if v9_candidate and view.context.kind == "DISCARD":
+                        discard_latency.append(latency[-1])
                     decisions += 1
                     non_forced += int(len(view.legal_actions) > 1)
                     phases[view.context.kind] += 1
@@ -552,6 +555,7 @@ def _evaluate_matches(
                 "phase_counts": dict(phases),
                 "action_kind_counts": dict(kinds),
                 **_latency_summary(latency),
+                **(_latency_summary(discard_latency, phase="discard") if v9_candidate else {}),
                 **_native_game_metrics(driver, native_focal),
             }
             finished.append((row, latency))
@@ -741,10 +745,10 @@ def _native_game_metrics(driver, native_focal=None):
     return result
 
 
-def _latency_summary(seconds):
+def _latency_summary(seconds, *, phase="decision"):
     return {
-        "decision_latency_ms_mean": 1000 * float(np.mean(seconds)) if seconds else 0.0,
-        "decision_latency_ms_p95": 1000 * float(np.percentile(seconds, 95)) if seconds else 0.0,
+        f"{phase}_latency_ms_mean": 1000 * float(np.mean(seconds)) if seconds else 0.0,
+        f"{phase}_latency_ms_p95": 1000 * float(np.percentile(seconds, 95)) if seconds else 0.0,
     }
 
 
