@@ -34,7 +34,13 @@ def view_for(hands, version):
         BoardSpec.standard(7),
         RulesConfig.standard(),
         DecisionContext(
-            "PLAY_TURN", 0, 0, 24, version, has_rolled=True, eligible_partners=(1, 2, 3)
+            "PLAY_TURN",
+            0,
+            0,
+            version=version,
+            turn_number=24,
+            has_rolled=True,
+            eligible_partners=(1, 2, 3),
         ),
         players,
         hands[0],
@@ -54,7 +60,9 @@ def run(policy_type, missing, spare, supply, prices):
     ledger, paid, requests, trades = TurnLedger(), 0, 0, 0
     for _ in range(3):
         view = view_for(hands, trades)
-        request = policy.propose_quote(view, ledger.history_for(view))
+        history = ledger.history_for(view)
+        assert history.remaining == 3 - requests
+        request = policy.propose_quote(view, history)
         if request is None:
             break
         requests += 1

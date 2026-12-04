@@ -1,0 +1,687 @@
+{
+  "development": {
+    "cheap": {
+      "games": 12,
+      "wins": 5,
+      "unresolved": 0,
+      "mean_final_vp": 7.75,
+      "paid_per_acquired": 1.1734693877551021,
+      "deal_turns": 79,
+      "deal_turns_with_purchase": 50,
+      "purchase_fraction": 0.6329113924050633,
+      "games_with_city": 10,
+      "mean_first_city_turn": 23.8,
+      "decision_median_game_p95_ms": 39.278815400757566,
+      "quote_median_game_p95_ms": 14.642740426461387,
+      "changes": {}
+    },
+    "combined": {
+      "games": 12,
+      "wins": 7,
+      "unresolved": 0,
+      "mean_final_vp": 8.25,
+      "paid_per_acquired": 1.1061946902654867,
+      "deal_turns": 90,
+      "deal_turns_with_purchase": 62,
+      "purchase_fraction": 0.6888888888888889,
+      "games_with_city": 10,
+      "mean_first_city_turn": 28.3,
+      "decision_median_game_p95_ms": 51.103562250864314,
+      "quote_median_game_p95_ms": 22.011494201069578,
+      "changes": {
+        "outgoing_changed": 130,
+        "outgoing_evaluated": 338,
+        "seller_rejections_evaluated": 94
+      }
+    },
+    "economy": {
+      "games": 12,
+      "wins": 5,
+      "unresolved": 0,
+      "mean_final_vp": 7.833333333333333,
+      "paid_per_acquired": 1.2621359223300972,
+      "deal_turns": 84,
+      "deal_turns_with_purchase": 50,
+      "purchase_fraction": 0.5952380952380952,
+      "games_with_city": 9,
+      "mean_first_city_turn": 22.666666666666668,
+      "decision_median_game_p95_ms": 40.56310692430996,
+      "quote_median_game_p95_ms": 14.930149773863358,
+      "changes": {
+        "second_settlement_switched": 1
+      }
+    },
+    "opening": {
+      "games": 12,
+      "wins": 5,
+      "unresolved": 0,
+      "mean_final_vp": 7.833333333333333,
+      "paid_per_acquired": 1.2843137254901962,
+      "deal_turns": 82,
+      "deal_turns_with_purchase": 51,
+      "purchase_fraction": 0.6219512195121951,
+      "games_with_city": 9,
+      "mean_first_city_turn": 22.666666666666668,
+      "decision_median_game_p95_ms": 50.235566527226155,
+      "quote_median_game_p95_ms": 15.391494023060659,
+      "changes": {}
+    },
+    "race": {
+      "games": 12,
+      "wins": 5,
+      "unresolved": 0,
+      "mean_final_vp": 7.833333333333333,
+      "paid_per_acquired": 1.2843137254901962,
+      "deal_turns": 82,
+      "deal_turns_with_purchase": 51,
+      "purchase_fraction": 0.6219512195121951,
+      "games_with_city": 9,
+      "mean_first_city_turn": 22.666666666666668,
+      "decision_median_game_p95_ms": 40.85213837497576,
+      "quote_median_game_p95_ms": 15.71671977308142,
+      "changes": {}
+    },
+    "reference": {
+      "games": 12,
+      "wins": 5,
+      "unresolved": 0,
+      "mean_final_vp": 7.833333333333333,
+      "paid_per_acquired": 1.2843137254901962,
+      "deal_turns": 82,
+      "deal_turns_with_purchase": 51,
+      "purchase_fraction": 0.6219512195121951,
+      "games_with_city": 9,
+      "mean_first_city_turn": 22.666666666666668,
+      "decision_median_game_p95_ms": 41.40726785080918,
+      "quote_median_game_p95_ms": 13.728893573534151,
+      "changes": {}
+    },
+    "solo": {
+      "games": 12,
+      "wins": 5,
+      "unresolved": 0,
+      "mean_final_vp": 7.833333333333333,
+      "paid_per_acquired": 1.2843137254901962,
+      "deal_turns": 82,
+      "deal_turns_with_purchase": 51,
+      "purchase_fraction": 0.6219512195121951,
+      "games_with_city": 9,
+      "mean_first_city_turn": 22.666666666666668,
+      "decision_median_game_p95_ms": 43.002411625093316,
+      "quote_median_game_p95_ms": 14.342454000325231,
+      "changes": {}
+    },
+    "trade": {
+      "games": 12,
+      "wins": 7,
+      "unresolved": 0,
+      "mean_final_vp": 8.25,
+      "paid_per_acquired": 1.1061946902654867,
+      "deal_turns": 90,
+      "deal_turns_with_purchase": 62,
+      "purchase_fraction": 0.6888888888888889,
+      "games_with_city": 10,
+      "mean_first_city_turn": 28.3,
+      "decision_median_game_p95_ms": 47.76439922698044,
+      "quote_median_game_p95_ms": 20.86013345178798,
+      "changes": {
+        "outgoing_changed": 130,
+        "outgoing_evaluated": 338,
+        "seller_rejections_evaluated": 94
+      }
+    }
+  },
+  "exploratory_followup": {
+    "arms": {
+      "combined": {
+        "games": 12,
+        "wins": 5,
+        "unresolved": 0,
+        "mean_final_vp": 8.166666666666666,
+        "paid_per_acquired": 1.26,
+        "deal_turns": 78,
+        "deal_turns_with_purchase": 54,
+        "purchase_fraction": 0.6923076923076923,
+        "games_with_city": 11,
+        "mean_first_city_turn": 40.27272727272727,
+        "decision_median_game_p95_ms": 34.091629024987924,
+        "quote_median_game_p95_ms": 15.422244074397888,
+        "changes": {
+          "outgoing_changed": 132,
+          "outgoing_evaluated": 326,
+          "second_settlement_switched": 3,
+          "seller_rejections_evaluated": 266
+        }
+      },
+      "opening": {
+        "games": 12,
+        "wins": 5,
+        "unresolved": 0,
+        "mean_final_vp": 8,
+        "paid_per_acquired": 1.4455445544554455,
+        "deal_turns": 84,
+        "deal_turns_with_purchase": 56,
+        "purchase_fraction": 0.6666666666666666,
+        "games_with_city": 10,
+        "mean_first_city_turn": 38.5,
+        "decision_median_game_p95_ms": 38.466765528210075,
+        "quote_median_game_p95_ms": 8.81819542555604,
+        "changes": {
+          "second_settlement_switched": 3
+        }
+      },
+      "reference": {
+        "games": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "mean_final_vp": 8,
+        "paid_per_acquired": 1.396039603960396,
+        "deal_turns": 82,
+        "deal_turns_with_purchase": 53,
+        "purchase_fraction": 0.6463414634146342,
+        "games_with_city": 10,
+        "mean_first_city_turn": 39.7,
+        "decision_median_game_p95_ms": 32.28830204825499,
+        "quote_median_game_p95_ms": 11.299414451059427,
+        "changes": {}
+      },
+      "trade": {
+        "games": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "mean_final_vp": 7.583333333333333,
+        "paid_per_acquired": 1.3608247422680413,
+        "deal_turns": 76,
+        "deal_turns_with_purchase": 52,
+        "purchase_fraction": 0.6842105263157895,
+        "games_with_city": 10,
+        "mean_first_city_turn": 33.5,
+        "decision_median_game_p95_ms": 30.982648151621085,
+        "quote_median_game_p95_ms": 13.388895898242476,
+        "changes": {
+          "outgoing_changed": 117,
+          "outgoing_evaluated": 299,
+          "seller_rejections_evaluated": 275
+        }
+      }
+    },
+    "paired": {
+      "combined": {
+        "assignments": 12,
+        "unresolved_pairs": 0,
+        "wins_gained": 3,
+        "wins_lost": 2,
+        "difference_pp": 8.333333333333334,
+        "board_bootstrap_95_pp": [
+          -25.0,
+          25.0
+        ],
+        "board_sign_flip_p": 1.0,
+        "net_wins_by_board": {
+          "610405101": 1,
+          "610405102": 1,
+          "610405103": -1
+        }
+      },
+      "opening": {
+        "assignments": 12,
+        "unresolved_pairs": 0,
+        "wins_gained": 1,
+        "wins_lost": 0,
+        "difference_pp": 8.333333333333334,
+        "board_bootstrap_95_pp": [
+          0.0,
+          25.0
+        ],
+        "board_sign_flip_p": 1.0,
+        "net_wins_by_board": {
+          "610405101": 0,
+          "610405102": 1,
+          "610405103": 0
+        }
+      },
+      "trade": {
+        "assignments": 12,
+        "unresolved_pairs": 0,
+        "wins_gained": 2,
+        "wins_lost": 2,
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          -25.0,
+          25.0
+        ],
+        "board_sign_flip_p": 1.0,
+        "net_wins_by_board": {
+          "610405101": 1,
+          "610405102": 0,
+          "610405103": -1
+        }
+      }
+    },
+    "combined_vs_trade": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 1,
+      "wins_lost": 0,
+      "difference_pp": 8.333333333333334,
+      "board_bootstrap_95_pp": [
+        0.0,
+        25.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610405101": 0,
+        "610405102": 1,
+        "610405103": 0
+      }
+    }
+  },
+  "development_comparisons": {
+    "cheap": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 1,
+      "wins_lost": 1,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610402101": 0,
+        "610402102": 0,
+        "610402103": 0
+      }
+    },
+    "combined": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 3,
+      "wins_lost": 1,
+      "difference_pp": 16.666666666666668,
+      "board_bootstrap_95_pp": [
+        -25.0,
+        50.0
+      ],
+      "board_sign_flip_p": 0.75,
+      "net_wins_by_board": {
+        "610402101": 2,
+        "610402102": -1,
+        "610402103": 1
+      }
+    },
+    "economy": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610402101": 0,
+        "610402102": 0,
+        "610402103": 0
+      }
+    },
+    "opening": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610402101": 0,
+        "610402102": 0,
+        "610402103": 0
+      }
+    },
+    "race": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610402101": 0,
+        "610402102": 0,
+        "610402103": 0
+      }
+    },
+    "solo": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610402101": 0,
+        "610402102": 0,
+        "610402103": 0
+      }
+    },
+    "trade": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 3,
+      "wins_lost": 1,
+      "difference_pp": 16.666666666666668,
+      "board_bootstrap_95_pp": [
+        -25.0,
+        50.0
+      ],
+      "board_sign_flip_p": 0.75,
+      "net_wins_by_board": {
+        "610402101": 2,
+        "610402102": -1,
+        "610402103": 1
+      }
+    }
+  },
+  "mechanism_controls": {
+    "race_vs_solo": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610402101": 0,
+        "610402102": 0,
+        "610402103": 0
+      }
+    },
+    "trade_vs_cheap": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 3,
+      "wins_lost": 1,
+      "difference_pp": 16.666666666666668,
+      "board_bootstrap_95_pp": [
+        -25.0,
+        50.0
+      ],
+      "board_sign_flip_p": 0.75,
+      "net_wins_by_board": {
+        "610402101": 2,
+        "610402102": -1,
+        "610402103": 1
+      }
+    },
+    "opening_vs_economy": {
+      "assignments": 12,
+      "unresolved_pairs": 0,
+      "wins_gained": 0,
+      "wins_lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "net_wins_by_board": {
+        "610402101": 0,
+        "610402102": 0,
+        "610402103": 0
+      }
+    }
+  },
+  "confirmation": {
+    "reference": {
+      "games": 48,
+      "wins": 22,
+      "unresolved": 0,
+      "mean_final_vp": 8.166666666666666,
+      "paid_per_acquired": 1.3019271948608138,
+      "deal_turns": 370,
+      "deal_turns_with_purchase": 214,
+      "purchase_fraction": 0.5783783783783784,
+      "games_with_city": 35,
+      "mean_first_city_turn": 37.05714285714286,
+      "decision_median_game_p95_ms": 43.95086389704375,
+      "quote_median_game_p95_ms": 15.531895800995695,
+      "changes": {}
+    },
+    "combined": {
+      "games": 48,
+      "wins": 16,
+      "unresolved": 0,
+      "mean_final_vp": 7.8125,
+      "paid_per_acquired": 1.1736111111111112,
+      "deal_turns": 346,
+      "deal_turns_with_purchase": 223,
+      "purchase_fraction": 0.6445086705202312,
+      "games_with_city": 39,
+      "mean_first_city_turn": 42.15384615384615,
+      "decision_median_game_p95_ms": 33.62425835111931,
+      "quote_median_game_p95_ms": 14.106937177166396,
+      "changes": {
+        "outgoing_changed": 498,
+        "outgoing_evaluated": 1289,
+        "second_settlement_switched": 8,
+        "seller_rejections_evaluated": 861
+      }
+    }
+  },
+  "primary": {
+    "assignments": 48,
+    "unresolved_pairs": 0,
+    "wins_gained": 4,
+    "wins_lost": 10,
+    "difference_pp": -12.5,
+    "board_bootstrap_95_pp": [
+      -20.833333333333332,
+      0.0
+    ],
+    "board_sign_flip_p": 0.15625,
+    "net_wins_by_board": {
+      "610403101": -1,
+      "610403102": -1,
+      "610403103": 1,
+      "610403104": -1,
+      "610403201": 0,
+      "610403202": -2,
+      "610403203": -2,
+      "610403204": 0,
+      "610403301": 0,
+      "610403302": 0,
+      "610403303": 0,
+      "610403304": 0
+    }
+  },
+  "exploratory_price_difference_board_bootstrap_95": [
+    -0.1649103079260284,
+    -0.09327692616537649
+  ],
+  "fields": {
+    "mixed": {
+      "reference": {
+        "games": 16,
+        "wins": 8,
+        "unresolved": 0,
+        "mean_final_vp": 8.3125,
+        "paid_per_acquired": 1.2331288343558282,
+        "deal_turns": 124,
+        "deal_turns_with_purchase": 74,
+        "purchase_fraction": 0.5967741935483871,
+        "games_with_city": 13,
+        "mean_first_city_turn": 31.846153846153847,
+        "decision_median_game_p95_ms": 46.27444799953081,
+        "quote_median_game_p95_ms": 19.271283625494107,
+        "changes": {}
+      },
+      "combined": {
+        "games": 16,
+        "wins": 6,
+        "unresolved": 0,
+        "mean_final_vp": 8.1875,
+        "paid_per_acquired": 1.0927152317880795,
+        "deal_turns": 117,
+        "deal_turns_with_purchase": 82,
+        "purchase_fraction": 0.7008547008547008,
+        "games_with_city": 15,
+        "mean_first_city_turn": 41.266666666666666,
+        "decision_median_game_p95_ms": 34.01466069881276,
+        "quote_median_game_p95_ms": 16.105935000814497,
+        "changes": {
+          "outgoing_changed": 161,
+          "outgoing_evaluated": 448,
+          "second_settlement_switched": 3,
+          "seller_rejections_evaluated": 119
+        }
+      },
+      "paired": {
+        "assignments": 16,
+        "unresolved_pairs": 0,
+        "wins_gained": 1,
+        "wins_lost": 3,
+        "difference_pp": -12.5,
+        "board_bootstrap_95_pp": [
+          -25.0,
+          12.5
+        ],
+        "board_sign_flip_p": 0.625,
+        "net_wins_by_board": {
+          "610403101": -1,
+          "610403102": -1,
+          "610403103": 1,
+          "610403104": -1
+        }
+      }
+    },
+    "strong": {
+      "reference": {
+        "games": 16,
+        "wins": 8,
+        "unresolved": 0,
+        "mean_final_vp": 8.5625,
+        "paid_per_acquired": 1.3576642335766422,
+        "deal_turns": 118,
+        "deal_turns_with_purchase": 68,
+        "purchase_fraction": 0.576271186440678,
+        "games_with_city": 12,
+        "mean_first_city_turn": 42.5,
+        "decision_median_game_p95_ms": 44.19628677169384,
+        "quote_median_game_p95_ms": 15.295756099658313,
+        "changes": {}
+      },
+      "combined": {
+        "games": 16,
+        "wins": 4,
+        "unresolved": 0,
+        "mean_final_vp": 7.5,
+        "paid_per_acquired": 1.2518518518518518,
+        "deal_turns": 108,
+        "deal_turns_with_purchase": 65,
+        "purchase_fraction": 0.6018518518518519,
+        "games_with_city": 13,
+        "mean_first_city_turn": 44.15384615384615,
+        "decision_median_game_p95_ms": 31.873625928346854,
+        "quote_median_game_p95_ms": 12.447827025425788,
+        "changes": {
+          "outgoing_changed": 208,
+          "outgoing_evaluated": 476,
+          "second_settlement_switched": 3,
+          "seller_rejections_evaluated": 415
+        }
+      },
+      "paired": {
+        "assignments": 16,
+        "unresolved_pairs": 0,
+        "wins_gained": 2,
+        "wins_lost": 6,
+        "difference_pp": -25.0,
+        "board_bootstrap_95_pp": [
+          -50.0,
+          0.0
+        ],
+        "board_sign_flip_p": 0.5,
+        "net_wins_by_board": {
+          "610403201": 0,
+          "610403202": -2,
+          "610403203": -2,
+          "610403204": 0
+        }
+      }
+    },
+    "human-style": {
+      "reference": {
+        "games": 16,
+        "wins": 6,
+        "unresolved": 0,
+        "mean_final_vp": 7.625,
+        "paid_per_acquired": 1.3233532934131738,
+        "deal_turns": 128,
+        "deal_turns_with_purchase": 72,
+        "purchase_fraction": 0.5625,
+        "games_with_city": 10,
+        "mean_first_city_turn": 37.3,
+        "decision_median_game_p95_ms": 42.66808734719234,
+        "quote_median_game_p95_ms": 11.544512303589718,
+        "changes": {}
+      },
+      "combined": {
+        "games": 16,
+        "wins": 6,
+        "unresolved": 0,
+        "mean_final_vp": 7.75,
+        "paid_per_acquired": 1.1849315068493151,
+        "deal_turns": 121,
+        "deal_turns_with_purchase": 76,
+        "purchase_fraction": 0.628099173553719,
+        "games_with_city": 11,
+        "mean_first_city_turn": 41,
+        "decision_median_game_p95_ms": 35.15935460090986,
+        "quote_median_game_p95_ms": 12.192307951772818,
+        "changes": {
+          "outgoing_changed": 129,
+          "outgoing_evaluated": 365,
+          "second_settlement_switched": 2,
+          "seller_rejections_evaluated": 327
+        }
+      },
+      "paired": {
+        "assignments": 16,
+        "unresolved_pairs": 0,
+        "wins_gained": 1,
+        "wins_lost": 1,
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          0.0,
+          0.0
+        ],
+        "board_sign_flip_p": 1.0,
+        "net_wins_by_board": {
+          "610403301": 0,
+          "610403302": 0,
+          "610403303": 0,
+          "610403304": 0
+        }
+      }
+    }
+  }
+}

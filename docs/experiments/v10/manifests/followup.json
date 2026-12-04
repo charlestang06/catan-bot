@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hypothesis": "Exploratory follow-up on three unused strong-field boards after confirmation. Compare the effect of opening and trading in isolation and together. This panel is excluded from the primary estimate and promotion decision.",
+  "role": "development",
+  "boards": [
+    610405101,
+    610405102,
+    610405103
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "trade": "v10-trade",
+    "opening": "v10-opening",
+    "combined": "v10"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}
