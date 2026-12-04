@@ -1,7 +1,7 @@
 {
   "tag": "v9-reference-2026-12-04",
   "reference_commit": "4ea6e5e5caf9c2b89f0d855589e8ce4fb1f644bb",
-  "candidate_commit": "51e690b954b9cc6f4c2a6763999ad4252caad70f",
+  "candidate_commit": "74e17516983067c91104d77507a91b71b777578a",
   "verified_sha256": {
     "src/colonist_rl/planner/contested_site_weights.json": "e803e7d59fdf600c4189d3c503fa5f98d1504c8399b643749f7a5ca07f3520ca",
     "src/colonist_rl/planner/human_opening_v1.json": "0e3de8bd7f6f975875303a80488d247cc1512a766d118aa8e0427783de86fe27",
@@ -12,7 +12,7 @@
     "uv.lock": "6f46faa978b8d1bb0ff695f67314a4e1df877270e04da8c28ef13347742d8f49"
   },
   "reference_source": "8b298b58c22d867c2591d1d61ab165b9b9a9e1e642c9c1ae154756154ffdc49c",
-  "candidate_source": "982209b0ceffdaac372ad6416bbca0946c9794623d8d1dd245c0d3530de10402",
+  "candidate_source": "5567777606726ab42fd255256b31c5644ad119d023409de54bb4398a54d57697",
   "focal_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
   "opponents": {
     "strong": [
@@ -89,6 +89,31 @@
     ]
   },
   "uncertainty_audit": {
+    "funded-opening": {
+      "boards": 9,
+      "arms": 4,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "implementation-check": {
+      "boards": 6,
+      "arms": 2,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0
+    },
+    "ladder-implementation-check": {
+      "boards": 6,
+      "arms": 2,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0
+    },
+    "rebid": {
+      "boards": 18,
+      "arms": 3,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "repeat-offers": {
+      "boards": 18,
+      "arms": 4,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 1.388889
+    },
     "screen-valid": {
       "boards": 9,
       "arms": 9,
@@ -109,9 +134,19 @@
       "arms": 8,
       "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
     },
+    "screen5": {
+      "boards": 15,
+      "arms": 8,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 1.666667
+    },
     "validate": {
       "boards": 30,
       "arms": 7,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "validate-market": {
+      "boards": 36,
+      "arms": 4,
       "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
     }
   }

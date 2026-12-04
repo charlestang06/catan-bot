@@ -5,6 +5,7 @@ import importlib
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 
@@ -15,6 +16,15 @@ def study(monkeypatch):
     return tuple(
         importlib.import_module(name) for name in ("freeze", "qualify", "buyer_replication")
     )
+
+
+def test_json_receipt_keeps_frozen_gate_booleans(study):
+    export = importlib.import_module("qualification_receipt")
+    original = {"qualified": False, "checks": {"interval": np.bool_(True), "sign_flip": False}}
+    assert json.loads(json.dumps(export.receipt(original))) == {
+        "qualified": False,
+        "checks": {"interval": True, "sign_flip": False},
+    }
 
 
 def test_reference_checks_actual_package_tag_runtime_and_lock(study, monkeypatch, tmp_path):

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "role": "smoke",
+  "hypothesis": "Verify release runtime behavior against development traces from the adaptive-market screen",
+  "boards": [
+    1799599922,
+    1534623255
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "candidate": "v10"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

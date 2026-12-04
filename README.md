@@ -12,15 +12,15 @@ uv run colonist-rl simulate --games 4
 uv run pytest -q
 ```
 
-For an offline match against three dynamic V9 opponents, run `./integrations/jsettlers/play.sh` and choose **Practice**. Select `--human-trained` for tournament-trained opponents or `--v8` for the earlier planner. [JSettlers2 setup](integrations/jsettlers/README.md)
+For an offline match against three V10 opponents, run `./integrations/jsettlers/play.sh` and choose **Practice**. Select `--human-trained` for tournament-trained opponents or `--v8` for the earlier planner. [JSettlers2 setup](integrations/jsettlers/README.md)
 
 ## Current planner
 
-The default **V9** uses a neural economic model to choose which hand to keep when discarding and to value purchases and incoming trades. It forecasts robber placement and victim choices and uses direct pricing for outgoing offers. It can invite several opponents, then trade again after a deal or build in the same turn. Run `uv run colonist-rl simulate --games 1` for a simulator game or `./integrations/jsettlers/play.sh` for desktop Practice. [Planner and trading comparisons](docs/experiments/v9-planner-release/README.md)
+In this release candidate, **V10** can offer one card for two over successive invitations. It weighs each price against the resources it can produce, its ports and the purchases each seller could make. After a refusal it can change terms or invite other sellers. On the last invitation it uses V9’s direct price whenever one is available. [Price ladder checks](docs/experiments/v10-strength/ladder/README.md)
 
-The first V10 prerelease failed its win-rate comparison. It combines a market-aware second settlement, contingent trading, and a late-game race forecast. It won 16/48 confirmation assignments versus pinned V9’s 22/48 and paid 9.9% less per card acquired. Run `uv run colonist-rl simulate --candidate v10 --baseline v9-discard-value --games 4` or `./integrations/jsettlers/play.sh --v10`. [First V10 results](docs/experiments/v10/README.md) · [Qualification results and release criteria](docs/experiments/v10-strength/README.md)
+V10 uses V9’s opening, spending, robber, discard and incoming-trade policies. On a seven it scores every hand it could keep and discards toward the best one. Select `v9-discard-value` for the pinned V9 benchmark, `v9-discard-search` for optional search among the highest-scoring hands or `v9-discard-heuristic` for the earlier one-card choices. [Discard comparison](docs/experiments/v9-discards/README.md)
 
-Select `v9-discard-value` to name the default explicitly. On a seven, it scores every hand it could legally keep and discards toward the best one. Select `v9-discard-search` to also evaluate purchases for up to eight finalists, or `v9-discard-heuristic` for the preceding default’s one-card-at-a-time choices. [Discard comparison](docs/experiments/v9-discards/README.md)
+Select `v10-pilot` to replay the first V10 experiment. Its market-aware second settlement, contingent trading and late-game race forecast won 16/48 confirmation assignments versus 22/48 for V9. [Pilot results and game records](docs/experiments/v10/README.md)
 
 Two simulator presets isolate the price decision. `v9-direct-price` and `v9-negotiated` use the same classic V9 planner for opening, robber moves, spending and incoming trades. The first selects the best immediate offer. The second can try a cheaper price and raise after a refusal. `v9-dynamic-control` also selects classic V9 with direct pricing. [Price comparison](docs/experiments/negotiated-pricing/README.md)
 

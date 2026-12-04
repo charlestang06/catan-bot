@@ -17,7 +17,7 @@ CONTEST_PRESETS = {
     "v9-learned-contest": ("v9_contests", "LearnedContestPolicy"),
 }
 _V10_MOVES = {
-    "v10": ("v10", "V10Policy"),
+    "v10-pilot": ("v10", "V10Policy"),
     "v10-race": ("v10", "RacePolicy"),
     "v10-race-solo": ("v10", "SoloRacePolicy"),
     "v10-opening": ("v10", "MarketOpeningPolicy"),
@@ -29,6 +29,7 @@ V9_PRESETS = tuple(_DIRECTED)
 V9_DEFAULT_BASE = "v9-discard-value"
 DYNAMIC_V9_BASES = {
     "v9": V9_DEFAULT_BASE,
+    "v10": V9_DEFAULT_BASE,
     "v9-dynamic-control": "v9-directed",
     "v9-direct-price": "v9-directed",
     "v9-negotiated": "v9-directed",
@@ -51,7 +52,11 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
-    if name in {"v10", "v10-trade"}:
+    if name == "v10":
+        from ..v10_market import ExchangeLadder
+
+        return ExchangeLadder
+    if name in {"v10-pilot", "v10-trade"}:
         from ..v10_trade import V10TradePolicy
 
         return V10TradePolicy

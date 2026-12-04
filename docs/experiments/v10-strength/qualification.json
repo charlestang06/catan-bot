@@ -1,0 +1,31 @@
+{
+  "qualified": true,
+  "checks": {
+    "complete": true,
+    "effect_size": true,
+    "interval": true,
+    "sign_flip": true,
+    "decision_time": true,
+    "quote_time": true
+  },
+  "source": "5567777606726ab42fd255256b31c5644ad119d023409de54bb4398a54d57697",
+  "freeze_commit": "e087139edbf6aa8e5f8be842e551afc3a741a778",
+  "assignments_per_arm": 768,
+  "reference_wins": 254,
+  "candidate_wins": 335,
+  "paired": {
+    "gained": 158,
+    "lost": 77,
+    "difference_pp": 10.546875,
+    "board_bootstrap_95_pp": [
+      6.770833333333333,
+      14.192708333333334
+    ],
+    "board_sign_flip_p": 1.5938861586570463e-07,
+    "unresolved": 0
+  },
+  "latency_ratios": {
+    "decision": 1.096210079215893,
+    "quote": 1.3921868377432818
+  }
+}
