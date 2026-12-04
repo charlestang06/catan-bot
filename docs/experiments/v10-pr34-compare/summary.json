@@ -1,0 +1,1248 @@
+{
+  "freeze_commit": "0000d28e90a8ca6e63d7010dcd32a673fe2db0a5",
+  "source_commit": "a557dbf9654178d6b7f5edf34b9dd8a517d32a20",
+  "package_source": "04768ac6902b835a7d2f85976f970cb91843b0a95f72a3d9b062b8f0978e59f1",
+  "gates": {
+    "cluster": "physical board, all 4 focal seats paired",
+    "bootstrap": "20000 draws, seed 12041934, resample boards within each field independently and inclusively; percentile 95%. Equal weights by assignment; six boards per field.",
+    "test": "Exact two-sided sign reversal of each whole-board net win delta; zeros included, all assignments paired.",
+    "unresolved": "Report counts per arm and pair. Suppress incomplete paired estimates.",
+    "latency": "Median per-game focal p95 action and outgoing quote milliseconds; also median gameplay duration and forecast tracking counters.",
+    "inference": "Descriptive development intervals, no repeated-look claim. No interactions or tuning after reveals."
+  },
+  "fields": {
+    "strong": {
+      "arms": {
+        "reference": {
+          "games": 24,
+          "wins": 7,
+          "unresolved": 0,
+          "mean_final_vp": 7.666666666666667,
+          "median_game_p95_decision_ms": 75.26812740397872,
+          "median_game_p95_quote_ms": 24.190210321103216,
+          "median_gameplay_seconds": 11.35838477100333,
+          "tracker_games": 0,
+          "median_tracker_ms_per_game": null,
+          "median_tracker_game_time_pct": null,
+          "tracker_totals": {
+            "observer_card_updates": 0,
+            "public_posts": 0,
+            "explicit_replies": 0,
+            "snapshots": 0
+          },
+          "policy_counters": {},
+          "focal_quote_calls": 1270,
+          "focal_offers": 652,
+          "focal_offers_accepted": 198,
+          "focal_cards_paid": 293,
+          "focal_cards_acquired": 219,
+          "focal_deal_turns": 176,
+          "focal_deal_turns_with_later_purchase": 116,
+          "offers_filled_pct": 30.368098159509202,
+          "cards_paid_per_acquired": 1.3378995433789955,
+          "net_cards_per_game": -3.0833333333333335
+        },
+        "ladder": {
+          "games": 24,
+          "wins": 6,
+          "unresolved": 0,
+          "mean_final_vp": 7.833333333333333,
+          "median_game_p95_decision_ms": 83.95530167654213,
+          "median_game_p95_quote_ms": 35.75059859686006,
+          "median_gameplay_seconds": 13.364039895503083,
+          "tracker_games": 0,
+          "median_tracker_ms_per_game": null,
+          "median_tracker_game_time_pct": null,
+          "tracker_totals": {
+            "observer_card_updates": 0,
+            "public_posts": 0,
+            "explicit_replies": 0,
+            "snapshots": 0
+          },
+          "policy_counters": {
+            "premium_sale": 457
+          },
+          "focal_quote_calls": 1467,
+          "focal_offers": 1037,
+          "focal_offers_accepted": 259,
+          "focal_cards_paid": 329,
+          "focal_cards_acquired": 387,
+          "focal_deal_turns": 215,
+          "focal_deal_turns_with_later_purchase": 134,
+          "offers_filled_pct": 24.97589199614272,
+          "cards_paid_per_acquired": 0.8501291989664083,
+          "net_cards_per_game": 2.4166666666666665
+        },
+        "forecast": {
+          "games": 24,
+          "wins": 12,
+          "unresolved": 0,
+          "mean_final_vp": 8.166666666666666,
+          "median_game_p95_decision_ms": 43.0880989493744,
+          "median_game_p95_quote_ms": 22.35879178078902,
+          "median_gameplay_seconds": 7.122110624506604,
+          "tracker_games": 24,
+          "median_tracker_ms_per_game": 104.82746300112922,
+          "median_tracker_game_time_pct": 1.5598297970599113,
+          "tracker_totals": {
+            "observer_card_updates": 7722,
+            "public_posts": 2530,
+            "explicit_replies": 3960,
+            "snapshots": 3924
+          },
+          "policy_counters": {
+            "outgoing_changed": 260,
+            "outgoing_evaluated": 663,
+            "seller_rejections_evaluated": 669
+          },
+          "focal_quote_calls": 1242,
+          "focal_offers": 627,
+          "focal_offers_accepted": 187,
+          "focal_cards_paid": 261,
+          "focal_cards_acquired": 207,
+          "focal_deal_turns": 171,
+          "focal_deal_turns_with_later_purchase": 108,
+          "offers_filled_pct": 29.82456140350877,
+          "cards_paid_per_acquired": 1.2608695652173914,
+          "net_cards_per_game": -2.25
+        },
+        "forecast_ladder": {
+          "games": 24,
+          "wins": 8,
+          "unresolved": 0,
+          "mean_final_vp": 8.083333333333334,
+          "median_game_p95_decision_ms": 35.3236893992289,
+          "median_game_p95_quote_ms": 14.161264748327083,
+          "median_gameplay_seconds": 5.878948750003474,
+          "tracker_games": 24,
+          "median_tracker_ms_per_game": 79.03374102897942,
+          "median_tracker_game_time_pct": 1.2584292735769544,
+          "tracker_totals": {
+            "observer_card_updates": 8529,
+            "public_posts": 3009,
+            "explicit_replies": 4461,
+            "snapshots": 4674
+          },
+          "policy_counters": {
+            "premium_sale": 427
+          },
+          "focal_quote_calls": 1433,
+          "focal_offers": 1004,
+          "focal_offers_accepted": 262,
+          "focal_cards_paid": 338,
+          "focal_cards_acquired": 391,
+          "focal_deal_turns": 223,
+          "focal_deal_turns_with_later_purchase": 134,
+          "offers_filled_pct": 26.095617529880478,
+          "cards_paid_per_acquired": 0.8644501278772379,
+          "net_cards_per_game": 2.2083333333333335
+        }
+      },
+      "paired": {
+        "forecast_ladder_minus_ladder": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 4,
+          "lost": 2,
+          "difference_pp": 8.333333333333334,
+          "board_bootstrap_95_pp": [
+            -12.5,
+            29.166666666666668
+          ],
+          "board_sign_flip_p": 0.75,
+          "board_deltas": [
+            [
+              0,
+              2,
+              -1,
+              1,
+              -1,
+              1
+            ]
+          ]
+        },
+        "forecast_ladder_minus_forecast": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 2,
+          "lost": 6,
+          "difference_pp": -16.666666666666668,
+          "board_bootstrap_95_pp": [
+            -37.5,
+            4.166666666666667
+          ],
+          "board_sign_flip_p": 0.375,
+          "board_deltas": [
+            [
+              -1,
+              1,
+              0,
+              -2,
+              -2,
+              0
+            ]
+          ]
+        },
+        "forecast_ladder_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 6,
+          "lost": 5,
+          "difference_pp": 4.166666666666667,
+          "board_bootstrap_95_pp": [
+            -16.666666666666668,
+            29.166666666666668
+          ],
+          "board_sign_flip_p": 1.0,
+          "board_deltas": [
+            [
+              1,
+              2,
+              -1,
+              -1,
+              -1,
+              1
+            ]
+          ]
+        },
+        "ladder_minus_forecast": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 2,
+          "lost": 8,
+          "difference_pp": -25.0,
+          "board_bootstrap_95_pp": [
+            -50.0,
+            0.0
+          ],
+          "board_sign_flip_p": 0.1875,
+          "board_deltas": [
+            [
+              -1,
+              -1,
+              1,
+              -3,
+              -1,
+              -1
+            ]
+          ]
+        },
+        "ladder_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 5,
+          "lost": 6,
+          "difference_pp": -4.166666666666667,
+          "board_bootstrap_95_pp": [
+            -25.0,
+            12.5
+          ],
+          "board_sign_flip_p": 1.0,
+          "board_deltas": [
+            [
+              1,
+              0,
+              0,
+              -2,
+              0,
+              0
+            ]
+          ]
+        },
+        "forecast_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 8,
+          "lost": 3,
+          "difference_pp": 20.833333333333332,
+          "board_bootstrap_95_pp": [
+            0.0,
+            37.5
+          ],
+          "board_sign_flip_p": 0.1875,
+          "board_deltas": [
+            [
+              2,
+              1,
+              -1,
+              1,
+              1,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "arms": {
+        "reference": {
+          "games": 24,
+          "wins": 15,
+          "unresolved": 0,
+          "mean_final_vp": 8.875,
+          "median_game_p95_decision_ms": 79.27285859586839,
+          "median_game_p95_quote_ms": 27.986339596100148,
+          "median_gameplay_seconds": 5.643436500504322,
+          "tracker_games": 0,
+          "median_tracker_ms_per_game": null,
+          "median_tracker_game_time_pct": null,
+          "tracker_totals": {
+            "observer_card_updates": 0,
+            "public_posts": 0,
+            "explicit_replies": 0,
+            "snapshots": 0
+          },
+          "policy_counters": {},
+          "focal_quote_calls": 1252,
+          "focal_offers": 723,
+          "focal_offers_accepted": 230,
+          "focal_cards_paid": 304,
+          "focal_cards_acquired": 247,
+          "focal_deal_turns": 183,
+          "focal_deal_turns_with_later_purchase": 116,
+          "offers_filled_pct": 31.811894882434302,
+          "cards_paid_per_acquired": 1.2307692307692308,
+          "net_cards_per_game": -2.375
+        },
+        "ladder": {
+          "games": 24,
+          "wins": 19,
+          "unresolved": 0,
+          "mean_final_vp": 9.333333333333334,
+          "median_game_p95_decision_ms": 85.96056175701958,
+          "median_game_p95_quote_ms": 35.97274759958963,
+          "median_gameplay_seconds": 5.752896854493883,
+          "tracker_games": 0,
+          "median_tracker_ms_per_game": null,
+          "median_tracker_game_time_pct": null,
+          "tracker_totals": {
+            "observer_card_updates": 0,
+            "public_posts": 0,
+            "explicit_replies": 0,
+            "snapshots": 0
+          },
+          "policy_counters": {
+            "premium_sale": 498
+          },
+          "focal_quote_calls": 1175,
+          "focal_offers": 955,
+          "focal_offers_accepted": 225,
+          "focal_cards_paid": 273,
+          "focal_cards_acquired": 339,
+          "focal_deal_turns": 189,
+          "focal_deal_turns_with_later_purchase": 134,
+          "offers_filled_pct": 23.56020942408377,
+          "cards_paid_per_acquired": 0.8053097345132744,
+          "net_cards_per_game": 2.75
+        },
+        "forecast": {
+          "games": 24,
+          "wins": 14,
+          "unresolved": 0,
+          "mean_final_vp": 9,
+          "median_game_p95_decision_ms": 93.85659664694685,
+          "median_game_p95_quote_ms": 36.442709326001925,
+          "median_gameplay_seconds": 6.482032624997373,
+          "tracker_games": 24,
+          "median_tracker_ms_per_game": 338.40074591716984,
+          "median_tracker_game_time_pct": 4.529920007505493,
+          "tracker_totals": {
+            "observer_card_updates": 6555,
+            "public_posts": 1402,
+            "explicit_replies": 2097,
+            "snapshots": 2903
+          },
+          "policy_counters": {
+            "outgoing_changed": 310,
+            "outgoing_evaluated": 727,
+            "seller_rejections_evaluated": 170
+          },
+          "focal_quote_calls": 1221,
+          "focal_offers": 676,
+          "focal_offers_accepted": 230,
+          "focal_cards_paid": 275,
+          "focal_cards_acquired": 250,
+          "focal_deal_turns": 182,
+          "focal_deal_turns_with_later_purchase": 124,
+          "offers_filled_pct": 34.023668639053255,
+          "cards_paid_per_acquired": 1.1,
+          "net_cards_per_game": -1.0416666666666667
+        },
+        "forecast_ladder": {
+          "games": 24,
+          "wins": 14,
+          "unresolved": 0,
+          "mean_final_vp": 8.625,
+          "median_game_p95_decision_ms": 84.00695229647675,
+          "median_game_p95_quote_ms": 36.52933290104556,
+          "median_gameplay_seconds": 6.252725061996898,
+          "tracker_games": 24,
+          "median_tracker_ms_per_game": 218.81016799306963,
+          "median_tracker_game_time_pct": 3.5387828715853704,
+          "tracker_totals": {
+            "observer_card_updates": 6323,
+            "public_posts": 1604,
+            "explicit_replies": 2304,
+            "snapshots": 3163
+          },
+          "policy_counters": {
+            "premium_sale": 534
+          },
+          "focal_quote_calls": 1160,
+          "focal_offers": 957,
+          "focal_offers_accepted": 226,
+          "focal_cards_paid": 271,
+          "focal_cards_acquired": 345,
+          "focal_deal_turns": 187,
+          "focal_deal_turns_with_later_purchase": 131,
+          "offers_filled_pct": 23.61546499477534,
+          "cards_paid_per_acquired": 0.7855072463768116,
+          "net_cards_per_game": 3.0833333333333335
+        }
+      },
+      "paired": {
+        "forecast_ladder_minus_ladder": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 2,
+          "lost": 7,
+          "difference_pp": -20.833333333333332,
+          "board_bootstrap_95_pp": [
+            -50.0,
+            4.166666666666667
+          ],
+          "board_sign_flip_p": 0.375,
+          "board_deltas": [
+            [
+              -2,
+              0,
+              -3,
+              0,
+              -1,
+              1
+            ]
+          ]
+        },
+        "forecast_ladder_minus_forecast": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 4,
+          "lost": 4,
+          "difference_pp": 0.0,
+          "board_bootstrap_95_pp": [
+            -16.666666666666668,
+            16.666666666666668
+          ],
+          "board_sign_flip_p": 1.0,
+          "board_deltas": [
+            [
+              -1,
+              1,
+              -1,
+              1,
+              -1,
+              1
+            ]
+          ]
+        },
+        "forecast_ladder_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 4,
+          "lost": 5,
+          "difference_pp": -4.166666666666667,
+          "board_bootstrap_95_pp": [
+            -29.166666666666668,
+            20.833333333333332
+          ],
+          "board_sign_flip_p": 1.0,
+          "board_deltas": [
+            [
+              -2,
+              0,
+              -2,
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        "ladder_minus_forecast": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 7,
+          "lost": 2,
+          "difference_pp": 20.833333333333332,
+          "board_bootstrap_95_pp": [
+            8.333333333333334,
+            33.333333333333336
+          ],
+          "board_sign_flip_p": 0.125,
+          "board_deltas": [
+            [
+              1,
+              1,
+              2,
+              1,
+              0,
+              0
+            ]
+          ]
+        },
+        "ladder_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 5,
+          "lost": 1,
+          "difference_pp": 16.666666666666668,
+          "board_bootstrap_95_pp": [
+            4.166666666666667,
+            33.333333333333336
+          ],
+          "board_sign_flip_p": 0.25,
+          "board_deltas": [
+            [
+              0,
+              0,
+              1,
+              1,
+              2,
+              0
+            ]
+          ]
+        },
+        "forecast_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 5,
+          "lost": 6,
+          "difference_pp": -4.166666666666667,
+          "board_bootstrap_95_pp": [
+            -20.833333333333332,
+            20.833333333333332
+          ],
+          "board_sign_flip_p": 1.0,
+          "board_deltas": [
+            [
+              -1,
+              -1,
+              -1,
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "human-style": {
+      "arms": {
+        "reference": {
+          "games": 24,
+          "wins": 7,
+          "unresolved": 0,
+          "mean_final_vp": 7.166666666666667,
+          "median_game_p95_decision_ms": 74.27516479219774,
+          "median_game_p95_quote_ms": 25.741778024530497,
+          "median_gameplay_seconds": 8.750182146002771,
+          "tracker_games": 0,
+          "median_tracker_ms_per_game": null,
+          "median_tracker_game_time_pct": null,
+          "tracker_totals": {
+            "observer_card_updates": 0,
+            "public_posts": 0,
+            "explicit_replies": 0,
+            "snapshots": 0
+          },
+          "policy_counters": {},
+          "focal_quote_calls": 1152,
+          "focal_offers": 577,
+          "focal_offers_accepted": 231,
+          "focal_cards_paid": 306,
+          "focal_cards_acquired": 246,
+          "focal_deal_turns": 198,
+          "focal_deal_turns_with_later_purchase": 120,
+          "offers_filled_pct": 40.03466204506066,
+          "cards_paid_per_acquired": 1.2439024390243902,
+          "net_cards_per_game": -2.5
+        },
+        "ladder": {
+          "games": 24,
+          "wins": 9,
+          "unresolved": 0,
+          "mean_final_vp": 7.875,
+          "median_game_p95_decision_ms": 81.11609033112465,
+          "median_game_p95_quote_ms": 34.73013360344338,
+          "median_gameplay_seconds": 8.88652014600666,
+          "tracker_games": 0,
+          "median_tracker_ms_per_game": null,
+          "median_tracker_game_time_pct": null,
+          "tracker_totals": {
+            "observer_card_updates": 0,
+            "public_posts": 0,
+            "explicit_replies": 0,
+            "snapshots": 0
+          },
+          "policy_counters": {
+            "premium_sale": 370
+          },
+          "focal_quote_calls": 1153,
+          "focal_offers": 782,
+          "focal_offers_accepted": 292,
+          "focal_cards_paid": 362,
+          "focal_cards_acquired": 443,
+          "focal_deal_turns": 227,
+          "focal_deal_turns_with_later_purchase": 141,
+          "offers_filled_pct": 37.34015345268542,
+          "cards_paid_per_acquired": 0.8171557562076749,
+          "net_cards_per_game": 3.375
+        },
+        "forecast": {
+          "games": 24,
+          "wins": 6,
+          "unresolved": 0,
+          "mean_final_vp": 7.458333333333333,
+          "median_game_p95_decision_ms": 71.65396467389655,
+          "median_game_p95_quote_ms": 28.037531596783076,
+          "median_gameplay_seconds": 8.758779854499153,
+          "tracker_games": 24,
+          "median_tracker_ms_per_game": 145.02258684660774,
+          "median_tracker_game_time_pct": 1.6171257028725277,
+          "tracker_totals": {
+            "observer_card_updates": 7205,
+            "public_posts": 1918,
+            "explicit_replies": 2918,
+            "snapshots": 3312
+          },
+          "policy_counters": {
+            "outgoing_changed": 253,
+            "outgoing_evaluated": 611,
+            "seller_rejections_evaluated": 476
+          },
+          "focal_quote_calls": 1153,
+          "focal_offers": 575,
+          "focal_offers_accepted": 221,
+          "focal_cards_paid": 265,
+          "focal_cards_acquired": 245,
+          "focal_deal_turns": 182,
+          "focal_deal_turns_with_later_purchase": 117,
+          "offers_filled_pct": 38.43478260869565,
+          "cards_paid_per_acquired": 1.0816326530612246,
+          "net_cards_per_game": -0.8333333333333334
+        },
+        "forecast_ladder": {
+          "games": 24,
+          "wins": 10,
+          "unresolved": 0,
+          "mean_final_vp": 7.791666666666667,
+          "median_game_p95_decision_ms": 46.743784396312535,
+          "median_game_p95_quote_ms": 19.853627395787036,
+          "median_gameplay_seconds": 5.3282602290055365,
+          "tracker_games": 24,
+          "median_tracker_ms_per_game": 87.7410581233562,
+          "median_tracker_game_time_pct": 1.234319722013093,
+          "tracker_totals": {
+            "observer_card_updates": 6852,
+            "public_posts": 1966,
+            "explicit_replies": 2905,
+            "snapshots": 3493
+          },
+          "policy_counters": {
+            "premium_sale": 383
+          },
+          "focal_quote_calls": 1154,
+          "focal_offers": 776,
+          "focal_offers_accepted": 296,
+          "focal_cards_paid": 361,
+          "focal_cards_acquired": 453,
+          "focal_deal_turns": 230,
+          "focal_deal_turns_with_later_purchase": 141,
+          "offers_filled_pct": 38.144329896907216,
+          "cards_paid_per_acquired": 0.7969094922737306,
+          "net_cards_per_game": 3.8333333333333335
+        }
+      },
+      "paired": {
+        "forecast_ladder_minus_ladder": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 3,
+          "lost": 2,
+          "difference_pp": 4.166666666666667,
+          "board_bootstrap_95_pp": [
+            -16.666666666666668,
+            25.0
+          ],
+          "board_sign_flip_p": 1.0,
+          "board_deltas": [
+            [
+              0,
+              2,
+              -1,
+              -1,
+              0,
+              1
+            ]
+          ]
+        },
+        "forecast_ladder_minus_forecast": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 6,
+          "lost": 2,
+          "difference_pp": 16.666666666666668,
+          "board_bootstrap_95_pp": [
+            -4.166666666666667,
+            41.666666666666664
+          ],
+          "board_sign_flip_p": 0.5,
+          "board_deltas": [
+            [
+              0,
+              3,
+              -1,
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        "forecast_ladder_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 8,
+          "lost": 5,
+          "difference_pp": 12.5,
+          "board_bootstrap_95_pp": [
+            -25.0,
+            37.5
+          ],
+          "board_sign_flip_p": 0.65625,
+          "board_deltas": [
+            [
+              1,
+              2,
+              1,
+              1,
+              -3,
+              1
+            ]
+          ]
+        },
+        "ladder_minus_forecast": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 4,
+          "lost": 1,
+          "difference_pp": 12.5,
+          "board_bootstrap_95_pp": [
+            0.0,
+            29.166666666666668
+          ],
+          "board_sign_flip_p": 0.5,
+          "board_deltas": [
+            [
+              0,
+              1,
+              0,
+              2,
+              0,
+              0
+            ]
+          ]
+        },
+        "ladder_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 7,
+          "lost": 5,
+          "difference_pp": 8.333333333333334,
+          "board_bootstrap_95_pp": [
+            -29.166666666666668,
+            37.5
+          ],
+          "board_sign_flip_p": 0.875,
+          "board_deltas": [
+            [
+              1,
+              0,
+              2,
+              2,
+              -3,
+              0
+            ]
+          ]
+        },
+        "forecast_minus_reference": {
+          "assignments": 24,
+          "unresolved": 0,
+          "gained": 5,
+          "lost": 6,
+          "difference_pp": -4.166666666666667,
+          "board_bootstrap_95_pp": [
+            -37.5,
+            25.0
+          ],
+          "board_sign_flip_p": 1.0,
+          "board_deltas": [
+            [
+              1,
+              -1,
+              2,
+              0,
+              -3,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "overall": {
+    "arms": {
+      "reference": {
+        "games": 72,
+        "wins": 29,
+        "unresolved": 0,
+        "mean_final_vp": 7.902777777777778,
+        "median_game_p95_decision_ms": 74.92973754924604,
+        "median_game_p95_quote_ms": 25.494597950455493,
+        "median_gameplay_seconds": 8.551986541504448,
+        "tracker_games": 0,
+        "median_tracker_ms_per_game": null,
+        "median_tracker_game_time_pct": null,
+        "tracker_totals": {
+          "observer_card_updates": 0,
+          "public_posts": 0,
+          "explicit_replies": 0,
+          "snapshots": 0
+        },
+        "policy_counters": {},
+        "focal_quote_calls": 3674,
+        "focal_offers": 1952,
+        "focal_offers_accepted": 659,
+        "focal_cards_paid": 903,
+        "focal_cards_acquired": 712,
+        "focal_deal_turns": 557,
+        "focal_deal_turns_with_later_purchase": 352,
+        "offers_filled_pct": 33.760245901639344,
+        "cards_paid_per_acquired": 1.2682584269662922,
+        "net_cards_per_game": -2.6527777777777777
+      },
+      "ladder": {
+        "games": 72,
+        "wins": 34,
+        "unresolved": 0,
+        "mean_final_vp": 8.347222222222221,
+        "median_game_p95_decision_ms": 84.2241791557171,
+        "median_game_p95_quote_ms": 35.51710089923289,
+        "median_gameplay_seconds": 8.88652014600666,
+        "tracker_games": 0,
+        "median_tracker_ms_per_game": null,
+        "median_tracker_game_time_pct": null,
+        "tracker_totals": {
+          "observer_card_updates": 0,
+          "public_posts": 0,
+          "explicit_replies": 0,
+          "snapshots": 0
+        },
+        "policy_counters": {
+          "premium_sale": 1325
+        },
+        "focal_quote_calls": 3795,
+        "focal_offers": 2774,
+        "focal_offers_accepted": 776,
+        "focal_cards_paid": 964,
+        "focal_cards_acquired": 1169,
+        "focal_deal_turns": 631,
+        "focal_deal_turns_with_later_purchase": 409,
+        "offers_filled_pct": 27.97404470079308,
+        "cards_paid_per_acquired": 0.8246364414029085,
+        "net_cards_per_game": 2.8472222222222223
+      },
+      "forecast": {
+        "games": 72,
+        "wins": 32,
+        "unresolved": 0,
+        "mean_final_vp": 8.208333333333334,
+        "median_game_p95_decision_ms": 69.4001314263005,
+        "median_game_p95_quote_ms": 29.256891653130875,
+        "median_gameplay_seconds": 6.916877020506945,
+        "tracker_games": 72,
+        "median_tracker_ms_per_game": 145.1696174844983,
+        "median_tracker_game_time_pct": 1.990705525385927,
+        "tracker_totals": {
+          "observer_card_updates": 21482,
+          "public_posts": 5850,
+          "explicit_replies": 8975,
+          "snapshots": 10139
+        },
+        "policy_counters": {
+          "outgoing_changed": 823,
+          "outgoing_evaluated": 2001,
+          "seller_rejections_evaluated": 1315
+        },
+        "focal_quote_calls": 3616,
+        "focal_offers": 1878,
+        "focal_offers_accepted": 638,
+        "focal_cards_paid": 801,
+        "focal_cards_acquired": 702,
+        "focal_deal_turns": 535,
+        "focal_deal_turns_with_later_purchase": 349,
+        "offers_filled_pct": 33.97231096911608,
+        "cards_paid_per_acquired": 1.141025641025641,
+        "net_cards_per_game": -1.375
+      },
+      "forecast_ladder": {
+        "games": 72,
+        "wins": 32,
+        "unresolved": 0,
+        "mean_final_vp": 8.166666666666666,
+        "median_game_p95_decision_ms": 48.541256604949,
+        "median_game_p95_quote_ms": 22.064301051796058,
+        "median_gameplay_seconds": 5.693557854501705,
+        "tracker_games": 72,
+        "median_tracker_ms_per_game": 108.12716542568523,
+        "median_tracker_game_time_pct": 1.755385519593824,
+        "tracker_totals": {
+          "observer_card_updates": 21704,
+          "public_posts": 6579,
+          "explicit_replies": 9670,
+          "snapshots": 11330
+        },
+        "policy_counters": {
+          "premium_sale": 1344
+        },
+        "focal_quote_calls": 3747,
+        "focal_offers": 2737,
+        "focal_offers_accepted": 784,
+        "focal_cards_paid": 970,
+        "focal_cards_acquired": 1189,
+        "focal_deal_turns": 640,
+        "focal_deal_turns_with_later_purchase": 406,
+        "offers_filled_pct": 28.644501278772378,
+        "cards_paid_per_acquired": 0.815811606391926,
+        "net_cards_per_game": 3.0416666666666665
+      }
+    },
+    "paired": {
+      "forecast_ladder_minus_ladder": {
+        "assignments": 72,
+        "unresolved": 0,
+        "gained": 9,
+        "lost": 11,
+        "difference_pp": -2.7777777777777777,
+        "board_bootstrap_95_pp": [
+          -16.666666666666668,
+          11.11111111111111
+        ],
+        "board_sign_flip_p": 0.860595703125,
+        "board_deltas": [
+          [
+            0,
+            2,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          [
+            -2,
+            0,
+            -3,
+            0,
+            -1,
+            1
+          ],
+          [
+            0,
+            2,
+            -1,
+            -1,
+            0,
+            1
+          ]
+        ]
+      },
+      "forecast_ladder_minus_forecast": {
+        "assignments": 72,
+        "unresolved": 0,
+        "gained": 12,
+        "lost": 12,
+        "difference_pp": 0.0,
+        "board_bootstrap_95_pp": [
+          -12.5,
+          13.88888888888889
+        ],
+        "board_sign_flip_p": 1.0,
+        "board_deltas": [
+          [
+            -1,
+            1,
+            0,
+            -2,
+            -2,
+            0
+          ],
+          [
+            -1,
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          [
+            0,
+            3,
+            -1,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "forecast_ladder_minus_reference": {
+        "assignments": 72,
+        "unresolved": 0,
+        "gained": 18,
+        "lost": 15,
+        "difference_pp": 4.166666666666667,
+        "board_bootstrap_95_pp": [
+          -12.5,
+          19.444444444444443
+        ],
+        "board_sign_flip_p": 0.748870849609375,
+        "board_deltas": [
+          [
+            1,
+            2,
+            -1,
+            -1,
+            -1,
+            1
+          ],
+          [
+            -2,
+            0,
+            -2,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            2,
+            1,
+            1,
+            -3,
+            1
+          ]
+        ]
+      },
+      "ladder_minus_forecast": {
+        "assignments": 72,
+        "unresolved": 0,
+        "gained": 13,
+        "lost": 11,
+        "difference_pp": 2.7777777777777777,
+        "board_bootstrap_95_pp": [
+          -6.944444444444445,
+          13.88888888888889
+        ],
+        "board_sign_flip_p": 0.85205078125,
+        "board_deltas": [
+          [
+            -1,
+            -1,
+            1,
+            -3,
+            -1,
+            -1
+          ],
+          [
+            1,
+            1,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      },
+      "ladder_minus_reference": {
+        "assignments": 72,
+        "unresolved": 0,
+        "gained": 17,
+        "lost": 12,
+        "difference_pp": 6.944444444444445,
+        "board_bootstrap_95_pp": [
+          -8.333333333333334,
+          19.444444444444443
+        ],
+        "board_sign_flip_p": 0.47265625,
+        "board_deltas": [
+          [
+            1,
+            0,
+            0,
+            -2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            2,
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            2,
+            -3,
+            0
+          ]
+        ]
+      },
+      "forecast_minus_reference": {
+        "assignments": 72,
+        "unresolved": 0,
+        "gained": 18,
+        "lost": 15,
+        "difference_pp": 4.166666666666667,
+        "board_bootstrap_95_pp": [
+          -9.722222222222221,
+          18.055555555555557
+        ],
+        "board_sign_flip_p": 0.728759765625,
+        "board_deltas": [
+          [
+            2,
+            1,
+            -1,
+            1,
+            1,
+            1
+          ],
+          [
+            -1,
+            -1,
+            -1,
+            0,
+            2,
+            0
+          ],
+          [
+            1,
+            -1,
+            2,
+            0,
+            -3,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "screen_checks": {
+    "completed_every_arm": true,
+    "primary_gain": false,
+    "pilot_win_floor": true,
+    "v9_win_floor": true,
+    "decision_latency": true,
+    "quote_latency": true
+  },
+  "advance_to_confirmation": false,
+  "receipt_sha256": {
+    "cache/04b84762cb862882bc797c64213e8e39f9e4bc3a2a2ddaadefb9cb567325c7a5.json": "14920e2ec18f4a61ebf39692b70e55e2890a90dfb87cbfdaa18919c87adecc87",
+    "cache/0bc816019ee542fbb7d12d0a51d53a5e2de7cf0864a1cd050a64ef88bb7af105.json": "29bebe0bc40ec36c8c642b7397527e81b26c9cca6d03dc739a4fb9385f38d7ed",
+    "cache/0ffb4422a174f0e74069f3902e145b7811a45510df40d75cd36e4b43a7675c4b.json": "3d0460aaf4c841ecc195053a3317ae98352ab087470e258af5dc122e55be7ce5",
+    "cache/12b62261a1c11756007a4da6cf954e713b99421a078d1395b5d1b2d147328afb.json": "16221ad2ad1567868c21ce2aff2961438d92f9d3c62ea6e9cbf8207a88992c7d",
+    "cache/133f5be9baa80b10f3e856c0e1d6c28b500d8126a12e36f28ab2b79a55938881.json": "5f302681c20a52deb52342b318253bdd94f277f1cc62988d7b3c47e4f20bafd1",
+    "cache/147a896107d1ce6dddb5023b02cf2fa93c484326b4b9572584e75a7bbd8ddf84.json": "1222f0eca59e7aa678218c14bda664710e52a6f9447fe6938124444eeea9230f",
+    "cache/17c4f2906c2dd633c2f06b9e6e824e429d97e4624b3948bed891ea515c5d5fc8.json": "64e81bcaf93a7ca6e3d4139cb4ff1460d4ddb157aff0aac05a19fdc4c74ec6d6",
+    "cache/1d760b0c249657f84f442d9110dd700edc7a99882b1b04d6b6778169bff4357b.json": "625f8523d9b19f58b48b361882cd29ee2986b5864d3e19bd11c17eee69be56e0",
+    "cache/1e5ff3be42452f5f73db339fa54e0cf1623780388c9ae04dacb231700178fb5c.json": "9d05047268e682f8154ee9b9248ef95dc75611c65172013909f6d4b205749ff2",
+    "cache/1f58990bac91019d4a06c543c1bf5c7399f4cc2f7b36a0eb1eebbc7e2ad2fa81.json": "02a263ffd7370af1837af639be1ceaffdf0cc08fed0728f3538c357556000522",
+    "cache/21f74fb76d8d75648819efacf41f3a7ec17947424505c1bf790d21f3ae224ce6.json": "ea10ea988554ed459eb26682e17ec71b2722ce494e416f4dd5bbd88ca363bbc3",
+    "cache/25ae40dfb599c0f0ce86b0bd80ae36756a01ce9eae92f385733adacaabe8a225.json": "3851661ce96c75e87aad84b91b5c41b692b429dae406a042b4dace35d2a54531",
+    "cache/2841e55322cc9fb331b3692ec4994a5de65962b6066e6f0e37850b87e86e81b5.json": "52ee8117e20c12bf738e66c4ff0358eae3a0f21a0ce992c5d64154d06ec2ea9c",
+    "cache/2842003be437dbe2feaee470a8da0212ec7d9ec499bf5a106f385cc069cd5343.json": "f2c82c81c1eee424abacc5fb0f883d89a44066e4696cc436e787118905b8806c",
+    "cache/29d7a5d3b66db0d973af15bfe6fc763d46ff7e7454ddb59b0751fcaac9e7ea66.json": "3dedde38e7a9d37c87791c410a8fe8224a1c90942e3d7689a8d6015c97fa21c7",
+    "cache/2b3d463a4dbb39ec60f099960afca1f819dfdb52f4b2c02ae032dfe9815f657c.json": "defdcb043670776fd8e04507947ac6018329996a3cc04769979a1ebfd0cdb841",
+    "cache/35747d8638844635f778955367d3616603a3dc192c8b4f74cc02965aec1880e1.json": "d646abf727a4ea8f90a2a2af58447ebbf9101fae3e75aa93a7b60fda8420da50",
+    "cache/37a4366e99b82e0d88917b0b1d86640be311fbb1acf75d06af13543c097c7309.json": "df7fbd383df321599fdfd4ad0c96f8e0f5188f94e220079fd48e2d5f999a0ce6",
+    "cache/3af45c155d782a79d7c03a90455610165ac584e2c201a5827786e923ed585171.json": "e834283ea9e0777ad84c3cc63cb25562983a2475854dd59b21d5fd389e1fe1bc",
+    "cache/3f0f61349460665980c116598aab3c790e3ed6e13759a9157b5ff7717609df1f.json": "dcffc478619eddd7c7347cc0ccaf3aea8285415a64931cfa3e47622e2923f2e4",
+    "cache/509ad5a279524f4a11ac155c12262e5ce131c224db5cce840a3f0e0c3a01a3ff.json": "ba5d00f687b5fcbfe1019d9e77da921a911bb1ca662d48e3cbdfe95628bba6f4",
+    "cache/524ddddd6eeaa9511f2d8de0d94abbf7a5f6c481ebf311d568ddb57804abeb68.json": "ab58c03c460fbeee9b89bfa85806bd52dd789fc36f649b610e66ebb464aa37cb",
+    "cache/536ee1dec1a2c86e57063c01764c90d79e1eb92730d618716379827f871c9222.json": "839afb7c75284d19a03c6a4a9e41589b9b172c9211b8ca09ac7d7d9918b95e57",
+    "cache/55f4c6f89044c5962cde7b4835ee88f7e084a7b62c909bfd48d1de53aacbc6a9.json": "caab607a620f345e5cf881944753c44e8006dbf35feed60463a1b2f0dd7d6996",
+    "cache/57227bd4d66de3379ef585ca51d39550d8c764bf266e9e1845fccad9862a04b2.json": "45c9359ba0a1d673a14aeb763fb8d823ccf7b185e1ec9ce392d67034ef3b64f8",
+    "cache/59af2b9fec445987d9cbec0639ea9e348902377b63e1368a63f00b3cc94eced9.json": "734ad7efb96b1ea3921dadf967314c95e845bbb7d1edef92dac02240f6bffdd2",
+    "cache/5e98887afe675bcae73140554b78b2001268151c4c8acacfc38fc26d6bdbfc23.json": "75539215802b9c97cf47b620a1039724abfb1e75f1dd3e75f5bce29fd9a8211a",
+    "cache/5f29bd960ce1640dc231469edc3b5e620a85d4d2433a53bf8dfa1e3d890b7dfe.json": "30e52bce38b81a8d744ec37477a45a0138518bfd9d7fc98e0ee2e56cb1d3cd86",
+    "cache/603682477383cdc898cd9f6c6910b5f6b042d4dc5e16d1841e07d0c604405b61.json": "387b9665b0310dc834f5d96d343a2b08e06c80d26ef5b9d30f2a16e2913c6f58",
+    "cache/62dce90f68eba9797b9324528c46cb2f8542344ffb706e0634c6b156cd54c238.json": "d05224b93d31adec917d1aa62131977197b0eaf3da9d057646a29f7f96cf656f",
+    "cache/6406466585f7026b786de01d46911ddceca1b72b2ec59d3017371dd6a2dc6161.json": "9f35687895e2e09dc175c6b29eb69969643a81b16d3e329ae15067b110c0a3e9",
+    "cache/6e632ae944f3232fa37ea05d98abd4e59fbd6f3333dae94a7dd17dac25e452f9.json": "dc7ec840b48a1344ce91b1fd4aa7b4243fe0332d5cb886b01a792b7178b75cb3",
+    "cache/6f219e8bd89a5b021c73003a513343d127f85b2b9ee49e24619d320b5e85af65.json": "32e4b5d2e6becc3b09b5f1698ce23b1a2d3b2c57576c9e2b615d222ea62104ac",
+    "cache/715b4bfc61151ef680a95fd68d04c171a61674f2d91a3424d9fdd8f273beb464.json": "d430e50ce4e0e5a57fd9051623aae9ea0c2a1494dfb1e815e4141780368fb554",
+    "cache/73529b08bed0dee72a88bd15c90b725f77442c3bf5999e2423772b88396d07ea.json": "b7b7bba1abbac12adae166d135b17b166251a25ab530d1319ea269c76dd728f9",
+    "cache/763d024668a268c064045f45baf1ee3c169e28c36b3d3539b30ce30a6c995733.json": "14a37add042bed6e4e42aa08b602234636fe1aa8053f5b8aa3f672da6235ad20",
+    "cache/7a4e16f93e5dd465a80a55f9d208e2d64dc9758993abb255405e356750460b2c.json": "772ca2685452ddfbded03c40cdb7b45d535ea15ebe13b9389f1766a72b6d83f9",
+    "cache/835017a6436202bba9f5b5e14f0165836a50a42090e626d951ef6a32a689c0eb.json": "e2e461b244aaca7e758367e22d7b2d5011f7f9cca5effeb03c767661474dffb3",
+    "cache/8359e011c4b3cd706256b7e79842e2b86a9f03d1c39fe47d66adbe2d500fde2c.json": "28d60efbb43541db80e78944dea8e10376023e95cf9aec9f258f4d1e4f24660e",
+    "cache/8415730c7dd132022c458e3f3ca743ca958d2c4303373f32318827e7430156d5.json": "bbb0163515aab66d351bc6a01d412ce67c2c066e773ccc30a771a3adfff6bbe5",
+    "cache/8b3e3dbe5687570aa0eab1b643d18bf675ca998fcf37447d471dab9427d1a20b.json": "20d37c5b083c8804d192b529b6f31adf94db0378724735bec0cf78a09ae6824d",
+    "cache/907ada238ffef3e48bbadf1d8c205719bd61757d12fa1d4d0f7d78bd9291aadc.json": "c60f15ba4fd7173c0eda6738390693ec189412d3fe3df3f70dbfc881b6b7e652",
+    "cache/920e33f558d5254c2cfd4a4b68a6572cd46bc1a73d80458d5ff9848ee18403e5.json": "deee7b8ecea1c828c7d4272a268fba00bd899ef582f80bc4dc03b0e33b47300b",
+    "cache/9edb98779223edd8eea20a203ec3e55baa5e879243842b5892d8b298a9b72db4.json": "d877f7b7361ca23fd8ef60dbf0a097dd010aa879191c73a19bfe7be3ab0b4101",
+    "cache/9f89ea5b7d04efaef942315dd951e323abb0586cf664fb2013350c617eefe445.json": "ad7ea85cac5a3b6ce624145a6d8e0170691ea3c37735330556d1e89643a81606",
+    "cache/a29ebd28aa05373f6b11be6af549da550c4ee42599f84a5541e0b04bdadaa875.json": "b078ae94f2df36e4a409663177966d499009e9043fc55eb94060935984509496",
+    "cache/a341616a172f5c45c7f54d85d20e60cada2b02662ddaaacd39daef97335a6876.json": "c7185e79e16ca1ba7148862ca4d739d2a889160e5c55990f8411ed5df6b07452",
+    "cache/a4ce00446f696c913c550d40f600d217d296eaf4d0899f266d6fbf873f36721d.json": "7af2c766722f702f77543a4520f3984716cb1d9a7da446395599ba49f65d4cff",
+    "cache/aee9a428f724d23cb9b3734297830a0f9e58ab4528980f6d4eaee114269462d9.json": "6ec8ccab849a3a37421dbca4112ae53847ff484128def42da0a6a39c48dd7f1f",
+    "cache/af68cc64ed8334e27ca9116a7da9e73079749f98f455012877275a21a3ecdba7.json": "e704844f208ccf2b6a0ad3fd470a4da0a6af2550995fc9dfe202d5278ef7f08d",
+    "cache/affb5f24a1a03d18eb5cb0cc7c456a0ad1e67293a3ddd036f0e484bfac34715e.json": "8ea5e187bce1536159403314d5ca59026fd92ce84029215075e8de2a9af2931c",
+    "cache/b4494c862a9712e915f3de7b72c2b9de2c5ae2ec96adb1141f8942981cf32a2a.json": "15fd2e78d18c158dc3f97e6c644962bbf9b49e862ef357ac3af80e5061c3a984",
+    "cache/b55aee3c9b38f814f0ac4f4dac100d6d5fe33908707ee6d09958d12a09c57cc1.json": "c4a8e6b513c007748078233f433c43c2e3a0d68bddd8390ace2d73884b344788",
+    "cache/b60698d566d4a4a6b787ddd504357f557447363e353fd1fedd6b3ee824d6bd0f.json": "fc472ec300429d9e16819f1eee6aa675eba52a904712884b87e3d7818a081703",
+    "cache/bac639234909727202fb8c7a838cd9d4e952ffe4482cde329d7a5c6628d8291c.json": "cb5cb05b81c5e312207b246837b23bad933a13a1ff236f41b892ebba5e5db83d",
+    "cache/bb74e1c0cd7260440b8b841225eca8194a4d0a935bca06f96e69fd54de7b6a99.json": "ed3c61dce0ef5f93bf82de59599e6ebae5b4e795ee8beb9730ec44100c5e1e17",
+    "cache/be74d5bde00d92b9df07a30a949d81c9b3900ab93c0829f525e1c7701ff8cf1d.json": "ef450b251c5a54a9edf46b3ac657dabc041e19ac4210e76db7fc21eed551a321",
+    "cache/bf7788ffd8baa48d57b7e7aa67607eb8d332b33688b5f1fa7dae6473cb0c50c6.json": "e7a8fb158ca6c429821f4c026597723f7ce763949c010558f07f9aa2bdeedeeb",
+    "cache/c934477e936f422016e5bb71ac29dde9226d70198dba79f8e67201ba3e78e74b.json": "918beda598dd3b2da34c6587db18a39bfb7c61e6251297df47e7b8796e4576e6",
+    "cache/ca289421d1cd8a1c8e2cfc37b13c73ed80fe969cdbd62ddb5a89ab04ebbb2226.json": "7cd3b1221d0624e11d6e995b2055210e79d9c51fb1e56d2a5e7fbbb02138367b",
+    "cache/cd4814a4761ca792db84ff11e0d97490d9a27159f499919cf1f4df65f400e8c0.json": "5a4d49b17d287d16656d9394fc0159c8419d692efa985606779ef1db4e9d41b9",
+    "cache/dd9866b5bf5bbcc7640e48c7abd9d7c9543fcc3562c6bbe421834bd00cf0d93b.json": "7cd609d70bef046f331f3bccd5e8d64172c1db2288e5df4aec941bff32f9b4ef",
+    "cache/e261d641581d6c7f3d6f50cbdcf3ad15ef651ea4cc2cbbca18bf0950b91e10d5.json": "0e28bd9d8d539a32da82a07c752f83e7d034b5078aa152b932003315662711df",
+    "cache/e44530ca8ccb7978a64ff2eab9418025b510ab68f8c717191425ff2f161042a3.json": "88362c405d6ce7d5bb1d56c6229640ef2002b9a1ca710fb34f4ec507cd3f5cc1",
+    "cache/e7386571780bfe98915d3dd0d7e925f128deca7fbf3da220d80e31d2fce0e82b.json": "009e8d5a1bfe3704b1c659104b59c10eff7d065dd65f6451d8bcb538cf53a13b",
+    "cache/ed4d1eb405356f7dba3f3ae18f6fc758fd9571a05f33e1f00a179a21f8592a1d.json": "fa059e8b3c881a04e2133cffa2151c83a2cb4ece74b419b7c9e4232ba0becfd8",
+    "cache/f568f4fc73b30c7d90ce9e15ccba2d1407d1652398d1bd25db762f502e73cb35.json": "b5d9ce10e048401f7bc2c0bd47988482ec55212c2ad06d8bd493801f50ec6600",
+    "cache/f73b56b0dd9981818fbe3217d8a11ff7de5bc9c94d864e2a1c80365785a4f36e.json": "719bd276d3260e2fc5c62cc20e3db63a50a8e33b9cf554bc08086cc238a8a026",
+    "cache/f8f4d76bacdb71d770d883f543afcc52adef7f1e09d34c309d092f4227bc9d40.json": "4e8237ca4ca15840078834ee1198f4390eee8f887862cefac07e9f19813b8295",
+    "cache/fe598ce6973be0b4b5a7f03527963589b446fd002d8ea591f6451393f6a552d0.json": "8a751f2a3dd9d991269c18abbbaf2e988a6bc1ab3927f57685e0317905aa7534",
+    "cache/fe66da4d2e97ee85fd8764cfe286250d74b76a76b0df8fba4204b630880949a8.json": "c6ece4e0bbb091795c183a843f3b30bde4c410c808b414235d1678515596d3f6",
+    "cache/ffff2945b672529071b8b48b00f99d1d4f8a2b60ddf3f99887ce005394894b7f.json": "2b768fc5eb10ecbb1b728968e35a7894bec36d21d3efc1e05a5a409e78e424f7",
+    "records/human-style/manifest.json": "23be2cbe5e28a3e5340c77cd7db55a0568c54413ea4087c20bf9746fe8b419aa",
+    "records/human-style/results.json": "009184163d6bbda81545b1a2b56b5b068702951d7c8a28c856a4c85a2e2ddac4",
+    "records/mixed/manifest.json": "96bd2a13d3842505f45babe27ad89cfb2d9f78866a6ec48e9f749d1b181177db",
+    "records/mixed/results.json": "5bc54c4f0b3fef461f6a6ae500447f743edd03b3a2e356a7f40997a6002c5841",
+    "records/strong/manifest.json": "3064f718ab8740ab1c2f005596baefeb1deb79bc224d39edb23453535d550d9b",
+    "records/strong/results.json": "26d075d52a288c248c16782340f71d6edd94f229e979f91cb3654bbcc63d71ac"
+  }
+}
