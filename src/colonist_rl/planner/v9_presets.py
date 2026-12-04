@@ -28,10 +28,11 @@ HUMAN_PROXY = "human-tournament-v2"
 V9_PRESETS = tuple(_DIRECTED)
 V9_DEFAULT_BASE = "v9-discard-value"
 HAND_FORECAST_PRESETS = frozenset(
-    {"v9-hand-forecast", "v10", "v10-hand-forecast", "v10-joint-hand-forecast"}
+    {"v9-hand-forecast", "v10", "v10-hand-forecast", "v10-joint-hand-forecast", "v10-ladder-forecast"}
 )
 DYNAMIC_V9_BASES = {
     "v10-ladder": V9_DEFAULT_BASE,
+    "v10-ladder-forecast": V9_DEFAULT_BASE,
     "v9-hand-forecast": V9_DEFAULT_BASE,
     "v10-hand-forecast": "v10",
     "v10-stock-hands": "v10",
@@ -59,6 +60,10 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
+    if name == "v10-ladder-forecast":
+        from ..v10_market import ForecastExchangeLadder
+
+        return ForecastExchangeLadder
     if name == "v10-ladder":
         from ..v10_market import ExchangeLadder
 
