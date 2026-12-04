@@ -1272,6 +1272,7 @@ def evaluate(
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
     waiting_cost: bool = False,
+    fourth_seat_road_grant: bool | None = None,
 ):
     """Legacy game-count evaluation; explicit board seeds select complete blocks.
 
@@ -1308,4 +1309,5 @@ def evaluate(
         planner_trade_timing=planner_trade_timing,
         planner_pricing=planner_pricing,
         waiting_cost=waiting_cost,
+        fourth_seat_road_grant=fourth_seat_road_grant,
     )
