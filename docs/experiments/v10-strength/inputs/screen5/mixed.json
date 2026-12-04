@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen5: matched win-rate test in the mixed field",
+  "boards": [
+    1477903276,
+    1331737442,
+    1731800634,
+    1562079175,
+    1458244421
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "finish": "v10-finish-economy",
+    "rollouts": "v10-public-rollouts",
+    "portfolio": "v10-portfolio-market",
+    "ladder": "v10-ladder-market",
+    "fast-finish": "v10-fast-finish",
+    "fast-rollouts": "v10-fast-rollouts"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

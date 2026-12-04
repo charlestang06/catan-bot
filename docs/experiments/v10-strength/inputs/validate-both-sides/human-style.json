@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate-both-sides: matched win-rate test in the human-style field",
+  "boards": [
+    1707579916,
+    1531760336,
+    1904776960,
+    1677983917,
+    1588960020,
+    1476827982,
+    1738490444,
+    1338999616
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "seller": "v10-competitive-seller",
+    "fast-seller": "v10-fast-seller",
+    "stratified-market": "v10-stratified-market",
+    "combined": "v10-stratified-seller-market"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}
