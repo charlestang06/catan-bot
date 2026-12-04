@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "hypothesis": "After integrating the contest preset, both discard players reproduce every recorded non-timing confirmation field on the first two boards.",
+  "role": "smoke",
+  "boards": [
+    729107300,
+    729107301
+  ],
+  "arms": {
+    "previous": "v9-discard-heuristic",
+    "default": "v9"
+  },
+  "reference": "previous",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

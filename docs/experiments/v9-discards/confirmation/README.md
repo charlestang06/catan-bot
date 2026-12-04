@@ -15,7 +15,7 @@ All 192 games finished. Whole-hand value won 54/96 and the previous policy won 5
 
 Discard timing includes the first prompt that selects the target hand and each subsequent prompt that follows it. The workload and concurrency affect wall-clock timing. The two focal policies made 1,371 and 1,337 multi-recipient offers, respectively.
 
-The package sources and weights in commit `87bf0944` match the [frozen runtime manifest](manifest.json). The report commit also contains those same package sources. To reproduce using this report checkout on the recorded runtime, unpack the [48 cache blocks](cache.tar.gz) from this report into a cache directory and run the shared harness. To replay the games, use an empty cache.
+The package sources and weights in commit `87bf0944` match the [frozen runtime manifest](manifest.json). For exact reproduction, check out the report commit `377592ef`, which contains those sources and the cache. On the recorded runtime, unpack the [48 cache blocks](cache.tar.gz) from this report into a cache directory and run the shared harness. To replay the games, use an empty cache.
 
 ```sh
 study=docs/experiments/v9-discards/confirmation
@@ -25,3 +25,5 @@ PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   python -m colonist_rl.v9_research --manifest "$study/study.json" \
   --output runs/discard-confirm-replay --cache runs/discard-confirm-cache --workers 6
 ```
+
+After integrating the settlement contest presets from PR #29, we replayed the first two confirmation boards in all four seats with each discard policy at `c8903926`. All 16 games finished and matched every original non-timing field, including winners, points, step counts, focal action counts and market activity. [Integration smoke manifest](integration-smoke.json)
