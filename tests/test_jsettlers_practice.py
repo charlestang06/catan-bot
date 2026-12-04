@@ -181,6 +181,7 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
         (["--v10-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+forecast-hands"),
         (["--v10-joint-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+hand-forecast"),
         (["--v10-stock-hands"], "DesktopMarketPolicy", V10_PRACTICE_BASE),
+        (["--v10-ladder-forecast"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder+forecast-hands"),
         (["--v8"], "PlannerPolicy", "public-planner-v8"),
         (["--human-trained"], "HumanTournamentPolicy", "human-tournament-v2"),
         (["--v9-directed"], "V9Policy", "public-planner-v9"),
@@ -244,7 +245,8 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
         # The selected Python model and the Java evidence queue must agree.
         # Missing packets make even a forecast-capable worker use its fallback hands.
         expected_stream = not args or args[0] in {
-            "--v9-hand-forecast", "--v10", "--v10-hand-forecast", "--v10-joint-hand-forecast"
+            "--v9-hand-forecast", "--v10", "--v10-hand-forecast", "--v10-joint-hand-forecast",
+            "--v10-ladder-forecast",
         }
         python = tmp_path / "check-forecast-stream"
         python.write_text(

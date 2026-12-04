@@ -36,7 +36,7 @@ def _goods_value(marginal, hand):
     return (marginal * units).sum(axis=-1)
 
 
-def _premium_quote(view, history, direct):
+def _premium_quote(view, history, direct, forecast=None):
     hand = np.asarray(view.hand)
     rows = np.flatnonzero((_GIVE <= hand).all(axis=1))
     if not len(rows):
@@ -61,10 +61,16 @@ def _premium_quote(view, history, direct):
     probabilities, utilities = {}, {}
     expected = np.zeros(len(rows))
     for seat in view.context.eligible_partners:
-        samples = _public_hands(view, seat)
+        if forecast is None:
+            samples = _public_hands(view, seat)
+            weights = None
+        else:
+            samples, weights = forecast.marginals[seat]
         if not len(samples):
             continue
         payable = (samples[None, :, :] >= receive[:, None, :]).all(axis=2)
+        if weights is not None:
+            payable &= weights > 0
         if not payable.any():
             continue
         seller = _Purchases(view, seat)
@@ -73,9 +79,14 @@ def _premium_quote(view, history, direct):
         lead = points[view.player_id] - points[seat]
         threat = float(np.clip(np.exp(0.35 * lead) / 3, 0.1, 1))
         acceptance = payable / (1 + np.exp(np.clip(-12 * (gain - 0.18 * threat), -40, 40)))
-        odds = acceptance.mean(axis=1)
-        aid = (acceptance * np.maximum(gain, 0)).sum(axis=1) / np.maximum(
-            acceptance.sum(axis=1), 1e-8
+        if weights is None:
+            odds = acceptance.mean(axis=1)
+            conditional_mass = acceptance
+        else:
+            conditional_mass = acceptance * weights
+            odds = conditional_mass.sum(axis=1)
+        aid = (conditional_mass * np.maximum(gain, 0)).sum(axis=1) / np.maximum(
+            conditional_mass.sum(axis=1), 1e-8
         )
         utility = benefit - min(1.0, 1.0 / (9 * threat)) * aid
         gives_win = (seller.can_win(seller_after) & ~seller.can_win(samples) & payable).any(axis=1)
@@ -120,8 +131,16 @@ class ExchangeLadder(DynamicTradePolicy):
             return None
         if direct is not None and history.remaining == 1:
             return direct
-        premium = _premium_quote(view, history, direct)
+        forecast = self._forecast_hands(view, view.context.eligible_partners)
+        premium = _premium_quote(view, history, direct, forecast)
         if premium is None or premium == direct:
             return direct
         self.research_changes["premium_sale"] += 1
         return premium
+
+
+class ForecastExchangeLadder(ExchangeLadder):
+    """Use observer-specific hand marginals to score both direct and premium offers."""
+
+    trade_identity = "multi-offer-premium-ladder+forecast-hands"
+    uses_hand_forecast = True

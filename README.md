@@ -18,6 +18,8 @@ For an offline match against three V10 opponents, run `./integrations/jsettlers/
 
 Select `v10-ladder` for the qualified sequential price ladder. It can offer one card for two, change terms after a refusal and use an available V9 direct price on its final invitation. On 768 held-out assignments it won 335 games versus 254 for pinned V9, a gain of 10.55 percentage points (95% interval +6.77 to +14.19). [Qualification and game records](docs/experiments/v10-strength/QUALIFICATION.md)
 
+Compare `v10-ladder-forecast` with `v10-ladder` to test how marginal hand forecasts affect the ladder’s direct and premium offers. Both use the same V9 move policy.
+
 The ladder uses V9’s opening, spending, robber, discard and incoming-trade policies. On a seven it scores every hand it could keep. Select `v9-discard-value` for the pinned V9 benchmark, `v9-discard-search` for optional search among the highest-scoring hands or `v9-discard-heuristic` for the earlier one-card choices. [Discard comparison](docs/experiments/v9-discards/README.md)
 
 Select `v10-pilot` or `v10-stock-hands` to replay the first V10 experiment. Its market-aware second settlement, contingent trading and late-game race forecast won 16/48 confirmation assignments versus 22/48 for V9. [Pilot results and game records](docs/experiments/v10/README.md)

@@ -28,7 +28,7 @@ HUMAN_PROXY = "human-tournament-v2"
 V9_PRESETS = tuple(_DIRECTED)
 V9_DEFAULT_BASE = "v9-discard-value"
 HAND_FORECAST_PRESETS = frozenset(
-    {"v9-hand-forecast", "v10", "v10-hand-forecast", "v10-joint-hand-forecast"}
+    {"v9-hand-forecast", "v10", "v10-hand-forecast", "v10-joint-hand-forecast", "v10-ladder-forecast"}
 )
 DYNAMIC_V9_BASES = {
     "v9-hand-forecast": V9_DEFAULT_BASE,
@@ -36,6 +36,7 @@ DYNAMIC_V9_BASES = {
     "v10-joint-hand-forecast": "v10-pilot",
     "v10-stock-hands": "v10-pilot",
     "v10-ladder": V9_DEFAULT_BASE,
+    "v10-ladder-forecast": V9_DEFAULT_BASE,
     "v9": V9_DEFAULT_BASE,
     "v10": "v10-pilot",
     "v9-dynamic-control": "v9-directed",
@@ -72,6 +73,10 @@ def v9_market_type(name):
         from ..v10_trade import ForecastV10TradePolicy
 
         return ForecastV10TradePolicy
+    if name == "v10-ladder-forecast":
+        from ..v10_market import ForecastExchangeLadder
+
+        return ForecastExchangeLadder
     if name == "v10-ladder":
         from ..v10_market import ExchangeLadder
 

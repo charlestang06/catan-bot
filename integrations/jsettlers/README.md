@@ -10,6 +10,8 @@ Use `--v10` or `--v10-hand-forecast` to select the marginal forecast pilot, or `
 
 `--v9-hand-forecast` selects the V9 forecast baseline. Each forecast-enabled worker tracks the resource and trade messages it receives from JSettlers. `CATAN_TRACE=true` includes forecast diagnostics for submitted offers. [Marginal forecast results](../../docs/experiments/v10-forecast-only/README.md) · [Joint forecast results](../../docs/experiments/opponent-hand-forecast/live/README.md)
 
+Compare `v10-ladder-forecast` with `v10-ladder` to test how marginal hand forecasts affect the ladder’s direct and premium offers. Both use the same V9 move policy.
+
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
 ```sh

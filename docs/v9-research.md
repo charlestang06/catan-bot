@@ -82,6 +82,8 @@ settlement in `settlement_claims`. [Study](experiments/v9-learned-contests/READM
 
 Select `v10-ladder` for the qualified sequential price ladder and `v9-discard-value` for the pinned benchmark. Their named selectors also work as opponents. [V10 qualification and frozen games](experiments/v10-strength/QUALIFICATION.md)
 
+Compare `v10-ladder-forecast` with `v10-ladder` to test how marginal hand forecasts affect the ladder’s direct and premium offers. Both use the same V9 move policy.
+
 The archived V10 pilot plays through this same evaluator. Select `v10-pilot` or `v10-stock-hands` for its three interventions, `v10-race` or `v10-race-solo` for late purchases, `v10-trade` or `v10-trade-cheap` for trading, and `v10-opening` or `v10-opening-economy` for second settlements. Each uses the pinned V9 base. Quote timing measures focal outgoing evaluations, including decisions to make no offer. A purchase after a settled deal counts at most once per focal proposer turn. [Matched manifests, data and results](experiments/v10/README.md)
 
 An optional `"forecast": {"stride": 20}` field records separate observer replay tapes and evaluation labels in the shared cache. The archived study includes the original digest-checked blocks as `replay-cache.tar.gz`. [Forecast accuracy and original protocol](experiments/opponent-hand-forecast/REPORT.md)
