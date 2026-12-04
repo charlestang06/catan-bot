@@ -129,3 +129,22 @@ def test_worker_uses_production_v9_loop(monkeypatch, policy):
     assert all(r["truncated"] and r["won"] is None for r in result["rows"])
     assert all(r["focal_multi_recipient_offers"] == 0 for r in result["rows"])
     assert all(r["discard_latency_ms_mean"] == 0 for r in result["rows"])
+
+
+def test_board_blocks_interleave_and_rotate_arms(tmp_path, monkeypatch):
+    monkeypatch.setattr(research, "identity", dict)
+    calls = []
+
+    def worker(task):
+        key, binding = task
+        calls.append((binding["board"], binding["policy"]))
+        return key, block(binding)
+
+    monkeypatch.setattr(research, "_worker", worker)
+    manifest = {**spec(), "boards": [901, 902, 903]}
+    out = research.run(manifest, tmp_path / "out", cache=tmp_path / "cache")
+    assert calls == [
+        (901, "v9"), (901, "planner"), (902, "planner"), (902, "v9"),
+        (903, "v9"), (903, "planner"),
+    ]
+    assert out["comparisons"]["challenger"]["assignments"] == 12

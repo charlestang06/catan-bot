@@ -178,8 +178,12 @@ def run(spec, output, *, cache, workers=1):
         publish(output / "manifest.json", {"spec": spec, "identity": frozen})
         tasks, aliases, blocks = {}, {}, {}
         reused = 0
-        for arm, policy in spec["arms"].items():
-            for board in spec["boards"]:
+        # Pair the board blocks in wall time and rotate which policy starts first.
+        # An arm-sized run of cold or busy workers would bias latency comparisons.
+        arms = list(spec["arms"].items())
+        for i, board in enumerate(spec["boards"]):
+            offset = i % len(arms)
+            for arm, policy in arms[offset:] + arms[:offset]:
                 binding = {"identity": frozen, "board": board, "policy": policy,
                            "opponents": spec["opponent_lineup"],
                            "max_game_steps": spec["max_game_steps"]}

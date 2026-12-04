@@ -24,6 +24,8 @@ _V10_MOVES = {
     "v10-opening-economy": ("v10", "EconomyOpeningPolicy"),
 }
 _STRENGTH_MOVES = {
+    "v10-finish-economy": ("v10_finish_economy", "FinishEconomyPlanner"),
+    "v10-public-rollouts": ("v10_rollout_player", "RolloutPlayer"),
     "v10-stratified": ("v10_stratified_search", "StratifiedSearchPlanner"),
     "v10-rush": ("v10_rush_strategy", "RushPlanner"),
     "v10-city-first": ("v10_rush_strategy", "CityPlanner"),
@@ -44,6 +46,12 @@ _STRENGTH_MOVES = {
     "v10-recipe-production": ("v10_strength", "RecipeEconomy"),
 }
 _STRENGTH_MARKETS = {
+    "v10-fast-market": "v9-discard-value",
+    "v10-fast-finish": "v10-finish-economy",
+    "v10-fast-rollouts": "v10-public-rollouts",
+    "v10-fast-table-army": "v10-table-frontier-army",
+    "v10-portfolio-market": "v9-discard-value",
+    "v10-ladder-market": "v9-discard-value",
     "v10-competitive-seller": "v9-discard-value",
     "v10-rush-seller": "v10-stratified-rush",
     "v10-adaptive-market": "v9-discard-value",
@@ -96,6 +104,18 @@ def v9_market_type(name):
     """Return the outgoing offer policy for a named dynamic player."""
     if name not in DYNAMIC_V9_BASES:
         raise ValueError(f"unknown dynamic V9 preset {name!r}")
+    if name in {"v10-fast-market", "v10-fast-finish", "v10-fast-rollouts", "v10-fast-table-army"}:
+        from ..v10_fast_market import FastAdaptiveMarket
+
+        return FastAdaptiveMarket
+    if name == "v10-portfolio-market":
+        from ..v10_portfolio_market import PortfolioMarket
+
+        return PortfolioMarket
+    if name == "v10-ladder-market":
+        from ..v10_exchange_ladder import ExchangeLadder
+
+        return ExchangeLadder
     if name in {"v10-competitive-seller", "v10-rush-seller"}:
         from ..v10_competing_sellers import CompetitiveSeller
 

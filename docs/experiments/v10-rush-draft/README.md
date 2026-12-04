@@ -19,6 +19,10 @@ The 105 completed Season 35 Division 1 games have exact terrain, port endpoints,
 
 The fitted model performed worse than both gross pips and the uniform prediction on held-out log loss. Coefficients stayed frozen after that result. The archived winner is an observational label and supplies no causal outcome for an unchosen opening. A playing-strength claim requires fresh, paired production games. [Full fit and diagnostics](fit.json)
 
+## Development setup diagnostic
+
+Across eight fresh stock V9 setups, the rush draft disagreed with the recipe policy on 25 of 32 first picks and 20 of 32 return picks. It disagreed with the table-aware policy on 19 first picks and 21 return picks, and with stock V9 on 24 first picks and 21 return picks. All four choices at each menu came from the same public position. Added time after receiving V9’s incumbent was 7.0 ms at the median and 218.6 ms at the 95th percentile. The board’s paired economic scores are computed once and reused on later picks. The game stopped after setup. [Per-choice trace](choices.json)
+
 Reproduce from the project root using the project Python environment.
 
 ```sh
