@@ -1,4 +1,4 @@
-"""Audit adaptive outgoing quotes against matched V9 game receipts for one development stage."""
+"""Audit a named outgoing policy's trades against matched V9 production game receipts."""
 
 import argparse
 import json
@@ -67,7 +67,7 @@ def finite(value):
     return float(value) if np.isfinite(value) else None
 
 
-def describe(groups):
+def describe(groups, arm="adaptive"):
     rng = np.random.default_rng(SEED)
     totals = np.zeros((2, len(METRICS), 2))
     block_stats, game_stats, resampled = [], [], None
@@ -113,7 +113,7 @@ def describe(groups):
         finite_draws = bs[np.isfinite(bs)]
         metrics[k] = {
             "reference": finite(baseline[0, i]),
-            "adaptive": finite(baseline[1, i]),
+            arm: finite(baseline[1, i]),
             "difference": finite(baseline[1, i] - baseline[0, i]),
             "paired_board_bootstrap_95": np.quantile(finite_draws, [0.025, 0.975]).tolist()
             if len(finite_draws)
@@ -128,7 +128,7 @@ def describe(groups):
             else None,
             "paired_games_with_defined_difference": int(np.isfinite(game_diff).sum()),
             "reference_sum_and_denominator": totals[0, i].astype(int).tolist(),
-            "adaptive_sum_and_denominator": totals[1, i].astype(int).tolist(),
+            f"{arm}_sum_and_denominator": totals[1, i].astype(int).tolist(),
         }
     counts = Counter()
     for _, right in groups:
@@ -137,32 +137,31 @@ def describe(groups):
     return {
         "metrics": metrics,
         "paired_wins": paired(groups),
-        "adaptive_quote_counters": dict(sorted(counts.items())),
+        f"{arm}_quote_counters": dict(sorted(counts.items())),
     }
 
 
-def analyze(records, cache):
+def analyze(records, cache, *, arm="adaptive", selector="v10-adaptive-market", role="development"):
     stages = {f: read(records / f / "manifest.json")["spec"] for f in FIELDS}
     groups = {}
     all_boards = set()
     for field, spec in stages.items():
         if (
-            spec["role"] != "development"
-            or spec["arms"].get("adaptive") != "v10-adaptive-market"
+            spec["role"] != role
+            or arm == "reference"
+            or spec["arms"].get(arm) != selector
             or spec["arms"].get("reference") != "v9-discard-value"
         ):
-            raise ValueError(
-                "Expected development receipts for the locked adaptive and V9 treatments"
-            )
+            raise ValueError(f"Expected {role} receipts for {arm} ({selector}) and pinned V9")
         if all_boards.intersection(spec["boards"]):
             raise ValueError("Fields share boards; stratified analysis requires distinct fields")
         all_boards.update(spec["boards"])
         arms = panel(records / field, cache)
-        groups[field] = arms["reference"], arms["adaptive"]
+        groups[field] = arms["reference"], arms[arm]
     return {
         "stage": records.name,
         "method": {
-            "population": "Resolved games in verified production receipts; reference and adaptive share board and focal seat within each field.",
+            "population": f"Resolved games in verified production receipts; reference and {arm} share board and focal seat within each field.",
             "metrics": "Counts are per-game means. Ratios pool numerators and denominators. Wins and fractions are 0–1. Price counts resource cards paid per acquired card on settled focal outgoing offers only.",
             "market": "A quote evaluation can return no offer. A later purchase counts once per settled focal proposer turn and can also use resources from other sources.",
             "city": "Inclusive table turn 40 fixes a common early landmark. Conditional first-city means omit nonbuilders; paired-city means use only game pairs where both built a city.",
@@ -172,8 +171,8 @@ def analyze(records, cache):
             f: {"boards": stages[f]["boards"], "opponents": stages[f]["opponent_lineup"]}
             for f in FIELDS
         },
-        "overall": describe(list(groups.values())),
-        "fields": {f: describe([g]) for f, g in groups.items()},
+        "overall": describe(list(groups.values()), arm),
+        "fields": {f: describe([g], arm) for f, g in groups.items()},
     }
 
 
@@ -182,6 +181,9 @@ if __name__ == "__main__":
     parser.add_argument("records", type=Path)
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--arm", default="adaptive")
+    parser.add_argument("--selector", default="v10-adaptive-market")
+    parser.add_argument("--role", choices=("development", "confirmation"), default="development")
     args = parser.parse_args()
-    answer = analyze(args.records, args.cache)
+    answer = analyze(args.records, args.cache, arm=args.arm, selector=args.selector, role=args.role)
     args.output.write_text(json.dumps(answer, indent=2, allow_nan=False) + "\n")
