@@ -1,0 +1,92 @@
+{
+  "eligible_turns": 159,
+  "roots": 127,
+  "roots_by_field": {
+    "human-proxy": 50,
+    "all-v9": 77
+  },
+  "action_lines": {
+    "claim": 127,
+    "BUY_DEVELOPMENT_CARD": 46,
+    "BUILD_SETTLEMENT": 16,
+    "END_TURN": 63,
+    "BUILD_ROAD": 48,
+    "BUILD_CITY": 8,
+    "MARITIME_TRADE": 47
+  },
+  "claim_first_actions": {
+    "BUILD_SETTLEMENT": 79,
+    "BUILD_ROAD": 20,
+    "MARITIME_TRADE": 28
+  },
+  "win_difference_counts": {
+    "-1": 53,
+    "0": 343,
+    "1": 56
+  },
+  "paired_win_outcomes_by_alternative": {
+    "BUY_DEVELOPMENT_CARD": {
+      "action_lines": 46,
+      "claim_lost_win": 14,
+      "same_win_outcome": 68,
+      "claim_gained_win": 10
+    },
+    "BUILD_SETTLEMENT": {
+      "action_lines": 16,
+      "same_win_outcome": 24,
+      "claim_gained_win": 3,
+      "claim_lost_win": 5
+    },
+    "END_TURN": {
+      "action_lines": 63,
+      "claim_lost_win": 12,
+      "claim_gained_win": 22,
+      "same_win_outcome": 92
+    },
+    "BUILD_ROAD": {
+      "action_lines": 48,
+      "claim_gained_win": 12,
+      "same_win_outcome": 74,
+      "claim_lost_win": 10
+    },
+    "BUILD_CITY": {
+      "action_lines": 8,
+      "same_win_outcome": 11,
+      "claim_lost_win": 3,
+      "claim_gained_win": 2
+    },
+    "MARITIME_TRADE": {
+      "action_lines": 47,
+      "same_win_outcome": 74,
+      "claim_lost_win": 9,
+      "claim_gained_win": 7
+    }
+  },
+  "continuations": 710,
+  "unresolved": 0,
+  "unfulfilled": 2,
+  "paired_action_comparisons": 226,
+  "development_boards": [
+    973695100,
+    973695101,
+    973695102,
+    973695103,
+    973695104,
+    973695105,
+    973695106,
+    973695107,
+    973695200,
+    973695201,
+    973695202,
+    973695203,
+    973695204,
+    973695205,
+    973695206,
+    973695207
+  ],
+  "ridge": 4.0,
+  "switch_margin": 0.045,
+  "oof_weighted_rmse": 0.3618159212347299,
+  "zero_difference_rmse": 0.35773760003135047,
+  "weights_sha256": "50e20358b304f523009f4e67a75abc15413fb7934c3eccecb4d9c5e02d654231"
+}

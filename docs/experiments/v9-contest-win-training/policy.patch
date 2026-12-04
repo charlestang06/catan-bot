@@ -1,0 +1,553 @@
+diff --git a/src/colonist_rl/contest_forks.py b/src/colonist_rl/contest_forks.py
+new file mode 100644
+--- /dev/null
++++ b/src/colonist_rl/contest_forks.py
+@@ -0,0 +1,58 @@
++"""Local development snapshots from the production evaluator after offers and before execution."""
++
++import base64
++import gzip
++import pickle
++from dataclasses import asdict
++
++from .dynamic_trade_policy import DynamicTradePolicy
++from .planner.contest_win_value import menu
++from .race_action_effects import _key
++
++
++class ForkCollector:
++    def __init__(self, board, focal):
++        self.board = board
++        self.focal = focal
++        self.eligible = 0
++        self.seen = set()
++        self.roots = []
++
++    def observe(self, driver, focal_policy, view, stock):
++        key = (view.player_id, view.context.turn_number)
++        if key in self.seen or driver.negotiation is not None:
++            return
++        policy = focal_policy if view.player_id == self.focal else driver.policies[view.player_id]
++        if not isinstance(policy, DynamicTradePolicy):
++            return
++        choices = menu(view, stock)
++        if (
++            not choices
++            or policy.stock._finisher.certified_action is stock
++            or policy.stock._safe(view)
++        ):
++            return
++        self.seen.add(key)
++        self.eligible += 1
++        # Sample positions independently of future rolls, winner and action advantage.
++        priority = _key(self.board, self.focal, view.player_id, view.context.version)
++        if len(self.roots) == 3 and priority >= max(r["priority"] for r in self.roots):
++            return
++        root = {
++            "board": self.board,
++            "focal": self.focal,
++            "actor": view.player_id,
++            "turn": view.context.turn_number,
++            "version": view.context.version,
++            "priority": priority,
++            "stock": asdict(stock),
++            "choices": [asdict(c) for c in choices],
++            "state": base64.b85encode(
++                gzip.compress(
++                    pickle.dumps((driver, focal_policy), protocol=5), compresslevel=1, mtime=0
++                )
++            ).decode("ascii"),
++        }
++        self.roots.append(root)
++        self.roots.sort(key=lambda r: r["priority"])
++        del self.roots[3:]
+diff --git a/src/colonist_rl/evaluation.py b/src/colonist_rl/evaluation.py
+--- a/src/colonist_rl/evaluation.py
++++ b/src/colonist_rl/evaluation.py
+@@ -423,6 +423,10 @@
+             memory = None
+             phases, kinds = Counter(), Counter()
+             settlement_claims = []
++            collector = None
++            if candidate == "v9-contest-fork-source":
++                from .contest_forks import ForkCollector
++                collector = ForkCollector(board_seed, seat)
+             latency = []
+             decisions = non_forced = 0
+             result = None
+@@ -489,6 +493,8 @@
+                         })
+                 else:
+                     action = driver.opponent_action(deadline=deadline)
++                if collector is not None:
++                    collector.observe(driver, actor, view, action)
+                 if deadline is not None and time.monotonic() >= deadline:
+                     expired = True
+                     break
+@@ -541,6 +547,8 @@
+                 "steps": env.version,
+                 "trade_responses": driver.trade_responses,
+                 "offers": driver.offers,
++                **({"fork_roots": collector.roots, "eligible_contest_turns": collector.eligible}
++                   if collector is not None else {}),
+                 **(driver.market_metrics() if v9_candidate else {}),
+                 **({"settlement_claims": settlement_claims} if v9_candidate else {}),
+                 **({"research_changes": dict(actor.stock.research_changes)}
+diff --git a/src/colonist_rl/planner/contest_win_value.py b/src/colonist_rl/planner/contest_win_value.py
+new file mode 100644
+--- /dev/null
++++ b/src/colonist_rl/planner/contest_win_value.py
+@@ -0,0 +1,198 @@
++"""Public actions and paired win features for a settlement spending decision."""
++
++from dataclasses import dataclass
++from functools import lru_cache
++from importlib.resources import files
++import json
++
++from .contested_sites import (
++    BANK,
++    ROAD,
++    SETTLE,
++    contests,
++    denial_probability,
++    funded_claims,
++    site_quality,
++)
++from .road_plan_value import board_production
++from .v9_robber_neural_value import RobberNeuralValuePolicy
++from .v9_search import CARD, CITY, KINDS, WAIT, search_values
++
++COLUMNS = (
++    "claim",
++    "claim_risk",
++    "claim_quality",
++    "claim_late",
++    "claim_funding",
++    "city",
++    "card",
++    "other_site",
++    "economic_search",
++    "build_quality",
++    "city_late",
++    "card_army_proximity",
++    "incumbent",
++)
++PRESET = "v9-paired-contest"
++MARGIN = 0.045
++
++
++@dataclass(frozen=True)
++class Choice:
++    action: object
++    follow: int | None
++    kind: str
++    features: tuple
++
++
++def menu(view, incumbent):
++    ctx = view.context
++    if (
++        ctx.kind != "PLAY_TURN"
++        or not ctx.has_rolled
++        or ctx.free_roads
++        or ctx.actor != ctx.turn_owner
++        or incumbent.kind not in KINDS
++    ):
++        return ()
++    first = funded_claims(view, incumbent)
++    if not first:
++        return ()
++    available = [
++        c
++        for c in contests(view, first.keys())
++        if site_quality(view, c.site) >= 3 and (first[c.site].kind != ROAD or c.roads_needed)
++    ]
++    if not available:
++        return ()
++
++    def priority(c):
++        quality = site_quality(view, c.site)
++        return (
++            quality * (1 + 2 * denial_probability(c.features)) - 2 * (first[c.site].kind != SETTLE),
++            first[c.site] == incumbent,
++            -c.site,
++        )
++
++    race = max(available, key=priority)
++    claim = first[race.site]
++    scores = search_values(view)
++    if incumbent not in scores or claim not in scores:
++        return ()
++    # V9's public economic search ranks alternatives within each legal class.
++    choices = [(claim, race.site if claim.kind != SETTLE else None, "claim")]
++
++    def add(action, kind):
++        if not any(a == action and follow is None for a, follow, _ in choices):
++            choices.append((action, None, kind))
++
++    add(incumbent, incumbent.kind)
++    for kind in (CITY, CARD, SETTLE):
++        legal = [a for a in scores if a.kind == kind and a != claim]
++        if legal:
++            add(max(legal, key=lambda a: (scores[a], a == incumbent)), kind)
++    other = [a for a in scores if a.kind in (BANK, ROAD, WAIT) and a != claim]
++    if other:
++        best = max(other, key=lambda a: (scores[a], a == incumbent))
++        add(best, best.kind)
++    if len(choices) < 2:
++        return ()
++    layout = board_production(view.board)
++    late = min(1.0, max(0.0, (view.own_victory_points - 3) / 6))
++    player = next(p for p in view.players if p.player_id == view.player_id)
++    lead = max(p.played_knights for p in view.players if p.player_id != view.player_id)
++    army = float(
++        not player.has_largest_army
++        and player.played_knights + view.development[0] + 1 >= max(3, lead + 1)
++    )
++    result = []
++    for action, follow, kind in choices:
++        primary = kind == "claim"
++        value = site_quality(view, race.site) / 12 if primary else 0.0
++        if not primary and action.kind in (SETTLE, CITY):
++            value = int(layout.pips[action.target].sum()) / 12
++        features = (
++            float(primary),
++            denial_probability(race.features) if primary else 0.0,
++            value if primary else 0.0,
++            late * primary,
++            float(primary and follow is not None),
++            float(action.kind == CITY),
++            float(action.kind == CARD),
++            float(not primary and action.kind == SETTLE),
++            max(-2.0, min(2.0, scores[action] - scores[incumbent])),
++            value,
++            late * (action.kind == CITY),
++            army * (action.kind == CARD),
++            float(action == incumbent and follow is None),
++        )
++        result.append(Choice(action, follow, kind, features))
++    return tuple(result)
++
++
++@lru_cache(maxsize=1)
++def weights():
++    packet = json.loads(files(__package__).joinpath("contest_win_weights.json").read_text())
++    if packet["schema"] != "paired-contest-win/1" or tuple(packet["columns"]) != COLUMNS:
++        raise ValueError("incompatible contest win model")
++    return packet["weights"]
++
++
++class PairedContestPolicy(RobberNeuralValuePolicy):
++    def __init__(self):
++        super().__init__()
++        from collections import Counter
++
++        self.identity += "+" + PRESET
++        self.research_changes = Counter()
++        self.pending = None
++
++    def act(self, view):
++        stock = super().act(view)
++        ctx = view.context
++        if (
++            ctx.kind != "PLAY_TURN"
++            or not ctx.has_rolled
++            or ctx.free_roads
++            or stock.kind not in KINDS
++        ):
++            return stock
++        move = stock
++        if self.pending is not None:
++            turn, site = self.pending
++            self.pending = None
++            if ctx.turn_number == turn:
++                move = next(
++                    (a for a in view.legal_actions if a.kind == SETTLE and a.target == site), stock
++                )
++                if move.kind == SETTLE and move.target == site:
++                    if move != stock and (
++                        self._finisher.certified_action is stock or self._safe(view)
++                    ):
++                        return stock
++                    if move != stock:
++                        self.research_changes[f"{stock.kind}->{move.kind}"] += 1
++                    return move
++        options = menu(view, stock)
++        if not options or self._finisher.certified_action is stock or self._safe(view):
++            return stock
++        values = [
++            sum(w * x for w, x in zip(weights(), opt.features, strict=True)) for opt in options
++        ]
++        best_alt = max(range(1, len(values)), key=lambda i: (values[i], options[i].action == stock))
++        candidate = None
++        if values[0] > values[best_alt] + MARGIN:
++            candidate = options[0]
++        elif (
++            options[0].action == stock
++            and options[0].follow is None
++            and values[best_alt] > values[0] + MARGIN
++        ):
++            candidate = options[best_alt]
++        if candidate:
++            move = candidate.action
++            if candidate.follow is not None:
++                self.pending = (ctx.turn_number, candidate.follow)
++            if move != stock:
++                self.research_changes[f"{stock.kind}->{move.kind}"] += 1
++        return move
+diff --git a/src/colonist_rl/planner/contest_win_weights.json b/src/colonist_rl/planner/contest_win_weights.json
+new file mode 100644
+--- /dev/null
++++ b/src/colonist_rl/planner/contest_win_weights.json
+@@ -0,0 +1,33 @@
++{
++  "schema": "paired-contest-win/1",
++  "columns": [
++    "claim",
++    "claim_risk",
++    "claim_quality",
++    "claim_late",
++    "claim_funding",
++    "city",
++    "card",
++    "other_site",
++    "economic_search",
++    "build_quality",
++    "city_late",
++    "card_army_proximity",
++    "incumbent"
++  ],
++  "weights": [
++    0.006438602096872808,
++    0.07702725798675471,
++    -0.01753238865658265,
++    0.035070441693049605,
++    -0.008080914291293616,
++    0.008992563898593224,
++    0.03873894750219098,
++    0.047486054418754295,
++    -0.1041267654909481,
++    0.0597535442752481,
++    0.03442740980946197,
++    0.06215329661720921,
++    0.04801088038971651
++  ]
++}
+diff --git a/src/colonist_rl/planner/v9_contests.py b/src/colonist_rl/planner/v9_contests.py
+--- a/src/colonist_rl/planner/v9_contests.py
++++ b/src/colonist_rl/planner/v9_contests.py
+@@ -7,6 +7,7 @@
+ from .contested_sites import BANK, SETTLE, LearnedContest
+ from .road_plan_value import board_production
+ from .v9 import V9Policy
++from .v9_robber_neural_value import RobberNeuralValuePolicy
+ 
+ CARD = "BUY_DEVELOPMENT_CARD"
+ 
+@@ -97,3 +98,9 @@
+     def __init__(self):
+         super().__init__()
+         self.contest = LearnedContest()
++
++
++class RobberNeuralLearnedContestPolicy(LearnedContestPolicy, RobberNeuralValuePolicy):
++    """Apply the learned contest decision after the released robber and economic policy acts."""
++
++    preset = "v9-robber-neural-learned-contest"
+diff --git a/src/colonist_rl/planner/v9_presets.py b/src/colonist_rl/planner/v9_presets.py
+--- a/src/colonist_rl/planner/v9_presets.py
++++ b/src/colonist_rl/planner/v9_presets.py
+@@ -9,8 +9,10 @@
+     "v9-robber-neural-value": ("v9_robber_neural_value", "RobberNeuralValuePolicy"),
+ }
+ CONTEST_PRESETS = {
++    "v9-paired-contest": ("contest_win_value", "PairedContestPolicy"),
+     "v9-contested-site": ("v9_contests", "ContestedSitePolicy"),
+     "v9-learned-contest": ("v9_contests", "LearnedContestPolicy"),
++    "v9-robber-neural-learned-contest": ("v9_contests", "RobberNeuralLearnedContestPolicy"),
+ }
+ _POLICIES = {**_DIRECTED, **CONTEST_PRESETS}
+ HUMAN_PROXY = "human-tournament-v2"
+@@ -18,6 +20,7 @@
+ V9_DEFAULT_BASE = "v9-robber-neural-value"
+ DYNAMIC_V9_BASES = {
+     "v9": V9_DEFAULT_BASE,
++    "v9-contest-fork-source": V9_DEFAULT_BASE,
+     "v9-dynamic-control": "v9-directed",
+     "v9-direct-price": "v9-directed",
+     "v9-negotiated": "v9-directed",
+diff --git a/tests/test_contest_win_value.py b/tests/test_contest_win_value.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_contest_win_value.py
+@@ -0,0 +1,108 @@
++from dataclasses import replace
++
++import pytest
++from test_v9_learned_contest import END, ROAD, SETTLE, view
++
++from colonist_rl.contracts import Action, Road
++from colonist_rl.dynamic_play import dynamic_v9_player
++from colonist_rl.evaluation import evaluate_blocks
++from colonist_rl.planner import contest_win_value as win
++from colonist_rl.v9_research import validate
++
++CARD = Action("BUY_DEVELOPMENT_CARD")
++
++
++def test_menu_ranks_legal_spending_alternatives_and_keeps_incumbent(monkeypatch):
++    sites = [Action("BUILD_SETTLEMENT", target=s) for s in (0, 1)]
++    cities = [Action("BUILD_CITY", target=s) for s in (3, 4)]
++    root = view((2, 2, 3, 4, 4), [*sites, *cities, CARD], (Road(0, 0), Road(2, 1)))
++    values = dict(zip(root.legal_actions, [0.0, 0.5, 0.6, 0.4, 0.9, 0.7], strict=True))
++    monkeypatch.setattr(win, "search_values", lambda obs: values)
++    options = win.menu(root, cities[0])
++    assert options[0].kind == "claim" and options[0].action == sites[1]
++    assert {o.action for o in options} == {END, *sites, *cities, CARD}
++    assert all(len(o.features) == len(win.COLUMNS) for o in options)
++    assert win.menu(replace(root, context=replace(root.context, has_rolled=False)), END) == ()
++
++
++@pytest.mark.parametrize(
++    ("stock", "value", "safe", "expected"),
++    [
++        (CARD, 0.2, False, SETTLE),
++        (SETTLE, -0.2, False, CARD),
++        (CARD, 0.04, False, CARD),
++        (CARD, 0.2, True, CARD),
++    ],
++)
++def test_can_switch_either_way_only_with_clear_advantage(monkeypatch, stock, value, safe, expected):
++    actor = dynamic_v9_player(win.PRESET).stock
++    root = view((1, 1, 2, 2, 1), [CARD, SETTLE], (Road(1, 0), Road(2, 1)))
++    monkeypatch.setattr(win.RobberNeuralValuePolicy, "act", lambda self, obs: stock)
++    monkeypatch.setattr(actor, "_safe", lambda obs: safe)
++    monkeypatch.setattr(win, "weights", lambda: [value])
++    monkeypatch.setattr(
++        win,
++        "menu",
++        lambda obs, move: (
++            win.Choice(SETTLE, None, "claim", (1,)),
++            win.Choice(CARD, None, CARD.kind, (0,)),
++        ),
++    )
++    assert actor.act(root) == expected
++    assert sum(actor.research_changes.values()) == int(expected != stock)
++
++
++def test_road_followup_is_limited_to_the_same_turn(monkeypatch):
++    actor = dynamic_v9_player(win.PRESET).stock
++    root = view((2, 2, 1, 1, 0), [ROAD], (Road(0, 0), Road(2, 1)))
++    monkeypatch.setattr(win.RobberNeuralValuePolicy, "act", lambda self, obs: END)
++    monkeypatch.setattr(actor, "_safe", lambda obs: False)
++    monkeypatch.setattr(win, "weights", lambda: [1])
++    monkeypatch.setattr(
++        win,
++        "menu",
++        lambda obs, move: (
++            (win.Choice(ROAD, 2, "claim", (1,)), win.Choice(END, None, END.kind, (0,)))
++            if ROAD in obs.legal_actions
++            else ()
++        ),
++    )
++    assert actor.act(root) == ROAD
++    follow = replace(root, legal_actions=(SETTLE, END))
++    assert actor.act(follow) == SETTLE
++    assert actor.act(root) == ROAD
++    assert actor.act(replace(follow, context=replace(follow.context, turn_number=99))) == END
++
++
++@pytest.mark.parametrize("name", ["v9-contest-fork-source", win.PRESET])
++def test_production_market_runner_collects_only_on_development_arm(name):
++    board = 903 if name == win.PRESET else 904
++    lineup = ["human-tournament-v2", "v9", "v9"]
++    validate(
++        {
++            "version": 1,
++            "role": "smoke",
++            "hypothesis": "Verify spending policy integration",
++            "reference": "stock",
++            "arms": {"stock": "v9", "test": name},
++            "boards": [board],
++            "opponent_lineup": lineup,
++            "max_game_steps": 18,
++        }
++    )
++    rows = []
++    report = evaluate_blocks(
++        board_seeds=[board],
++        candidate=name,
++        opponent_lineup=lineup,
++        max_game_steps=18,
++        on_game_end=rows.append,
++    )
++    expected = dynamic_v9_player().stock.identity
++    if name == win.PRESET:
++        expected += "+" + win.PRESET
++    assert report["candidate_identity"] == expected + "+purchase-market-v1"
++    assert len(rows) == 4
++    assert all("focal_multi_recipient_offers" in r for r in rows)
++    assert all(("fork_roots" in r) == (name == "v9-contest-fork-source") for r in rows)
++    assert all(("research_changes" in r) == (name == win.PRESET) for r in rows)
+diff --git a/tests/test_v9_learned_contest.py b/tests/test_v9_learned_contest.py
+--- a/tests/test_v9_learned_contest.py
++++ b/tests/test_v9_learned_contest.py
+@@ -91,10 +91,10 @@
+ 
+ def test_contest_presets_use_classic_moves_and_the_production_market():
+     from colonist_rl.evaluation import evaluate_blocks
+-    from colonist_rl.planner.v9_presets import CONTEST_PRESETS, HUMAN_PROXY
++    from colonist_rl.planner.v9_presets import HUMAN_PROXY
+     from colonist_rl.v9_research import validate
+ 
+-    for preset in CONTEST_PRESETS:
++    for preset in ("v9-contested-site", "v9-learned-contest"):
+         lineup = [HUMAN_PROXY, "v9-direct-price", "v9-direct-price"]
+         validate(
+             {
+@@ -123,3 +123,44 @@
+             {"settlement_claims", "research_changes", "focal_multi_recipient_offers"} <= row.keys()
+             for row in rows
+         )
++
++
++def test_settlement_layer_uses_the_released_economy_and_honors_its_winning_line(monkeypatch):
++    from colonist_rl.planner.v9_robber_neural_value import RobberNeuralValuePolicy
++
++    champion = dynamic_v9_player()
++    challenger = dynamic_v9_player("v9-robber-neural-learned-contest")
++    assert type(challenger) is type(champion)
++    assert isinstance(challenger.stock, type(champion.stock))
++    assert challenger.stock.economy_type is champion.stock.economy_type
++    assert challenger.stock.identity == champion.stock.identity + "+v9-robber-neural-learned-contest"
++    root = view((0, 1, 1, 1, 4), [TRADE], (Road(1, 0), Road(2, 1)))
++    calls = []
++    def ordinary(self, obs):
++        calls.append(obs)
++        return END
++    monkeypatch.setattr(RobberNeuralValuePolicy, "act", ordinary)
++    monkeypatch.setattr(challenger.stock, "_safe", lambda obs: False)
++    assert challenger.act(root) == TRADE
++    assert calls == [root]
++    monkeypatch.setattr(challenger.stock, "_safe", lambda obs: True)
++    assert challenger.act(root) == END
++
++
++def test_shared_runner_accepts_current_v9_plus_contests():
++    from colonist_rl.evaluation import evaluate_blocks
++    from colonist_rl.v9_research import validate
++
++    name = "v9-robber-neural-learned-contest"
++    lineup = ["human-tournament-v2", "v9", "v9"]
++    validate({"version": 1, "role": "smoke", "hypothesis": "Check current V9 plus contests",
++              "reference": "champion", "arms": {"champion": "v9", "learned": name},
++              "boards": [902], "opponent_lineup": lineup, "max_game_steps": 18})
++    rows = []
++    report = evaluate_blocks(board_seeds=[902], candidate=name, opponent_lineup=lineup,
++                             max_game_steps=18, on_game_end=rows.append)
++    assert report["candidate_identity"] == (
++        "v9-neural-economic-value+robber-forecast+v9-robber-neural-learned-contest+purchase-market-v1"
++    )
++    assert len(rows) == 4
++    assert all("research_changes" in row and "settlement_claims" in row for row in rows)

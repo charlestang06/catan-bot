@@ -1,0 +1,90 @@
+--- a/src/colonist_rl/planner/v9_contests.py
++++ b/src/colonist_rl/planner/v9_contests.py
+@@ -7,6 +7,7 @@
+ from .contested_sites import BANK, SETTLE, LearnedContest
+ from .road_plan_value import board_production
+ from .v9 import V9Policy
++from .v9_robber_neural_value import RobberNeuralValuePolicy
+ 
+ CARD = "BUY_DEVELOPMENT_CARD"
+ 
+@@ -97,3 +98,9 @@
+     def __init__(self):
+         super().__init__()
+         self.contest = LearnedContest()
++
++
++class RobberNeuralLearnedContestPolicy(LearnedContestPolicy, RobberNeuralValuePolicy):
++    """Apply the learned contest decision after the released robber and economic policy acts."""
++
++    preset = "v9-robber-neural-learned-contest"
+--- a/src/colonist_rl/planner/v9_presets.py
++++ b/src/colonist_rl/planner/v9_presets.py
+@@ -11,6 +11,7 @@
+ CONTEST_PRESETS = {
+     "v9-contested-site": ("v9_contests", "ContestedSitePolicy"),
+     "v9-learned-contest": ("v9_contests", "LearnedContestPolicy"),
++    "v9-robber-neural-learned-contest": ("v9_contests", "RobberNeuralLearnedContestPolicy"),
+ }
+ _POLICIES = {**_DIRECTED, **CONTEST_PRESETS}
+ HUMAN_PROXY = "human-tournament-v2"
+--- a/tests/test_v9_learned_contest.py
++++ b/tests/test_v9_learned_contest.py
+@@ -91,10 +91,10 @@
+ 
+ def test_contest_presets_use_classic_moves_and_the_production_market():
+     from colonist_rl.evaluation import evaluate_blocks
+-    from colonist_rl.planner.v9_presets import CONTEST_PRESETS, HUMAN_PROXY
++    from colonist_rl.planner.v9_presets import HUMAN_PROXY
+     from colonist_rl.v9_research import validate
+ 
+-    for preset in CONTEST_PRESETS:
++    for preset in ("v9-contested-site", "v9-learned-contest"):
+         lineup = [HUMAN_PROXY, "v9-direct-price", "v9-direct-price"]
+         validate(
+             {
+@@ -123,3 +123,44 @@
+             {"settlement_claims", "research_changes", "focal_multi_recipient_offers"} <= row.keys()
+             for row in rows
+         )
++
++
++def test_settlement_layer_uses_the_released_economy_and_honors_its_winning_line(monkeypatch):
++    from colonist_rl.planner.v9_robber_neural_value import RobberNeuralValuePolicy
++
++    champion = dynamic_v9_player()
++    challenger = dynamic_v9_player("v9-robber-neural-learned-contest")
++    assert type(challenger) is type(champion)
++    assert isinstance(challenger.stock, type(champion.stock))
++    assert challenger.stock.economy_type is champion.stock.economy_type
++    assert challenger.stock.identity == champion.stock.identity + "+v9-robber-neural-learned-contest"
++    root = view((0, 1, 1, 1, 4), [TRADE], (Road(1, 0), Road(2, 1)))
++    calls = []
++    def ordinary(self, obs):
++        calls.append(obs)
++        return END
++    monkeypatch.setattr(RobberNeuralValuePolicy, "act", ordinary)
++    monkeypatch.setattr(challenger.stock, "_safe", lambda obs: False)
++    assert challenger.act(root) == TRADE
++    assert calls == [root]
++    monkeypatch.setattr(challenger.stock, "_safe", lambda obs: True)
++    assert challenger.act(root) == END
++
++
++def test_shared_runner_accepts_current_v9_plus_contests():
++    from colonist_rl.evaluation import evaluate_blocks
++    from colonist_rl.v9_research import validate
++
++    name = "v9-robber-neural-learned-contest"
++    lineup = ["human-tournament-v2", "v9", "v9"]
++    validate({"version": 1, "role": "smoke", "hypothesis": "Check current V9 plus contests",
++              "reference": "champion", "arms": {"champion": "v9", "learned": name},
++              "boards": [902], "opponent_lineup": lineup, "max_game_steps": 18})
++    rows = []
++    report = evaluate_blocks(board_seeds=[902], candidate=name, opponent_lineup=lineup,
++                             max_game_steps=18, on_game_end=rows.append)
++    assert report["candidate_identity"] == (
++        "v9-neural-economic-value+robber-forecast+v9-robber-neural-learned-contest+purchase-market-v1"
++    )
++    assert len(rows) == 4
++    assert all("research_changes" in row and "settlement_claims" in row for row in rows)
