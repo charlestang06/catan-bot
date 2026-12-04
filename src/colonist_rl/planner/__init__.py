@@ -1,6 +1,6 @@
 """Public Catan planning, tactics, and strategy policies."""
 
-__all__ = ["PlannerPolicy"]
+__all__ = ["PlannerPolicy", "RivalResponsePlanner"]
 
 
 def __getattr__(name):
@@ -8,4 +8,8 @@ def __getattr__(name):
         from .policy import PlannerPolicy
 
         return PlannerPolicy
+    if name == "RivalResponsePlanner":
+        from .rival_response import RivalResponsePlanner
+
+        return RivalResponsePlanner
     raise AttributeError(name)

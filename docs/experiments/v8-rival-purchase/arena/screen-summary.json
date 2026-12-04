@@ -1,0 +1,261 @@
+{
+  "groups": {
+    "combined": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 26,
+        "challenger_wins": 26,
+        "changed_traces": 3,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 16,
+        "challenger_wins": 16,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "trade_only": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 26,
+        "challenger_wins": 26,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 16,
+        "challenger_wins": 16,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 2,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    },
+    "road_only": {
+      "all": {
+        "boards": 96,
+        "stock_wins": 26,
+        "challenger_wins": 26,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "peers": {
+        "boards": 48,
+        "stock_wins": 16,
+        "challenger_wins": 16,
+        "changed_traces": 1,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      },
+      "mixed": {
+        "boards": 48,
+        "stock_wins": 10,
+        "challenger_wins": 10,
+        "changed_traces": 0,
+        "gained": 0,
+        "lost": 0,
+        "delta_pp": 0.0,
+        "interval95_pp": [
+          0.0,
+          0.0
+        ],
+        "paired_one_sided_p": 1.0
+      }
+    }
+  },
+  "total_decisions_changed": {
+    "combined": {
+      "trade_response": 2,
+      "spending": 2
+    },
+    "trade_only": {
+      "trade_response": 2
+    },
+    "road_only": {
+      "spending": 2
+    }
+  },
+  "observed_after_first_difference": {
+    "combined": {
+      "stock_after": {
+        "named_sites": 3,
+        "by_eight": {
+          "rival_adjacent": 1,
+          "rival_exact": 1,
+          "open": 1
+        },
+        "by_end": {
+          "rival_adjacent": 2,
+          "rival_exact": 1
+        },
+        "next_rival_scoring_kind": {
+          "BUILD_SETTLEMENT": 2,
+          "BUY_DEVELOPMENT_CARD": 1
+        }
+      },
+      "selected_after": {
+        "named_sites": 3,
+        "by_eight": {
+          "rival_adjacent": 1,
+          "rival_exact": 1,
+          "own_exact": 1
+        },
+        "by_end": {
+          "rival_adjacent": 1,
+          "rival_exact": 1,
+          "own_exact": 1
+        },
+        "next_rival_scoring_kind": {
+          "BUILD_SETTLEMENT": 2,
+          "BUY_DEVELOPMENT_CARD": 1
+        }
+      },
+      "next_scoring_purchase_changed": 2
+    },
+    "trade_only": {
+      "stock_after": {
+        "named_sites": 2,
+        "by_eight": {
+          "rival_adjacent": 1,
+          "rival_exact": 1
+        },
+        "by_end": {
+          "rival_adjacent": 1,
+          "rival_exact": 1
+        },
+        "next_rival_scoring_kind": {
+          "BUILD_SETTLEMENT": 2
+        }
+      },
+      "selected_after": {
+        "named_sites": 2,
+        "by_eight": {
+          "rival_adjacent": 1,
+          "rival_exact": 1
+        },
+        "by_end": {
+          "rival_adjacent": 1,
+          "rival_exact": 1
+        },
+        "next_rival_scoring_kind": {
+          "BUILD_SETTLEMENT": 2
+        }
+      },
+      "next_scoring_purchase_changed": 2
+    },
+    "road_only": {
+      "stock_after": {
+        "named_sites": 1,
+        "by_eight": {
+          "open": 1
+        },
+        "by_end": {
+          "rival_adjacent": 1
+        },
+        "next_rival_scoring_kind": {
+          "BUY_DEVELOPMENT_CARD": 1
+        }
+      },
+      "selected_after": {
+        "named_sites": 1,
+        "by_eight": {
+          "own_exact": 1
+        },
+        "by_end": {
+          "own_exact": 1
+        },
+        "next_rival_scoring_kind": {
+          "BUY_DEVELOPMENT_CARD": 1
+        }
+      },
+      "next_scoring_purchase_changed": 0
+    }
+  },
+  "first_changed_decisions": {
+    "combined": {
+      "trade_response": 2,
+      "spending": 1
+    },
+    "trade_only": {
+      "trade_response": 2
+    },
+    "road_only": {
+      "spending": 1
+    }
+  },
+  "advance_combined": false,
+  "confirmation_pass": null,
+  "candidate_sha256": "4c22c65355405437c183ba6316cf37d839e4c9e2210822a9f07d0d36714299d2",
+  "journal_sha256": "8812889b27b3f8fec36166e0ead16c44d888f103a1480f6cc2299fe415c43d43",
+  "baseline_sha256": "9640784aae3d3fbf3c51bb582889b186899a44e4cf0efa120966403f43b90ac1"
+}

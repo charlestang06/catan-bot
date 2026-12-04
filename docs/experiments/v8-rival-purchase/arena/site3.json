@@ -1,0 +1,182 @@
+{
+  "board": 811410070,
+  "field": "peers",
+  "seat": 3,
+  "chance": 18127671445606286730,
+  "layout": "efb52825b6907fcd638d5032c6b3c6e2df027ea26dfe8c927b188e1c2abb485f",
+  "first_public_hand_and_pricing": [
+    {
+      "kind": "spending",
+      "turn": 17,
+      "version": 61,
+      "site": 3,
+      "stock": "BUILD_SETTLEMENT",
+      "selected": "BUILD_ROAD",
+      "reason": "rival_purchase_at_destination",
+      "hand": [
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "next_road_or_site": 3,
+      "pricing": {
+        "reason": "rival_purchase_at_destination",
+        "stock_site": 5,
+        "site": 3,
+        "stock_exposure": 0.21069382356671162,
+        "alternate_exposure": 0,
+        "advantage": 0.19512178593152507
+      }
+    },
+    {
+      "kind": "spending",
+      "turn": 17,
+      "version": 62,
+      "site": 3,
+      "stock": "BUILD_SETTLEMENT",
+      "selected": "BUILD_SETTLEMENT",
+      "reason": "rival_purchase_at_destination",
+      "hand": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "next_road_or_site": 3,
+      "pricing": {
+        "reason": "rival_purchase_at_destination",
+        "stock_site": 5,
+        "site": 3,
+        "stock_exposure": 0.21740127993271585,
+        "alternate_exposure": 0,
+        "advantage": 0.20024539176110379
+      }
+    }
+  ],
+  "stock": {
+    "end": {
+      "deck": "d91a6b77447b0d8cd10b63c1e5a9bdd8f8a6adf8c83c0686f21a5613275ebd81",
+      "points": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "trace": "93f9b22d2eaf3d41960fc0fed5ca6975d3734648dd873769f0bb63d29adb97d8",
+      "turn": 69,
+      "winner": 3
+    },
+    "first_control": {
+      "5": {
+        "vertex": 5,
+        "by_eight": "own_exact",
+        "by_end": "own_exact",
+        "turn": 17,
+        "seat": 3,
+        "closing_vertex": 5
+      },
+      "3": {
+        "vertex": 3,
+        "by_eight": "open",
+        "by_end": "rival_adjacent",
+        "turn": 47,
+        "seat": 1,
+        "closing_vertex": 2
+      }
+    },
+    "subsequent_focal_settlements_and_cities": [
+      [
+        17,
+        "BUILD_SETTLEMENT",
+        5
+      ],
+      [
+        29,
+        "BUILD_SETTLEMENT",
+        43
+      ],
+      [
+        53,
+        "BUILD_SETTLEMENT",
+        39
+      ],
+      [
+        61,
+        "BUILD_CITY",
+        19
+      ],
+      [
+        69,
+        "BUILD_CITY",
+        15
+      ]
+    ]
+  },
+  "combined": {
+    "end": {
+      "deck": "d91a6b77447b0d8cd10b63c1e5a9bdd8f8a6adf8c83c0686f21a5613275ebd81",
+      "points": [
+        8,
+        5,
+        7,
+        10
+      ],
+      "trace": "195b4f9a070ddede36e4c19703ca7b25ad556d71d288752570b5b49750bc0a53",
+      "turn": 81,
+      "winner": 3
+    },
+    "first_control": {
+      "5": {
+        "vertex": 5,
+        "by_eight": "open",
+        "by_end": "own_exact",
+        "turn": 29,
+        "seat": 3,
+        "closing_vertex": 5
+      },
+      "3": {
+        "vertex": 3,
+        "by_eight": "own_exact",
+        "by_end": "own_exact",
+        "turn": 17,
+        "seat": 3,
+        "closing_vertex": 3
+      }
+    },
+    "subsequent_focal_settlements_and_cities": [
+      [
+        17,
+        "BUILD_SETTLEMENT",
+        3
+      ],
+      [
+        29,
+        "BUILD_SETTLEMENT",
+        5
+      ],
+      [
+        45,
+        "BUILD_CITY",
+        15
+      ],
+      [
+        61,
+        "BUILD_CITY",
+        5
+      ],
+      [
+        69,
+        "BUILD_SETTLEMENT",
+        1
+      ],
+      [
+        81,
+        "BUILD_SETTLEMENT",
+        43
+      ]
+    ]
+  }
+}

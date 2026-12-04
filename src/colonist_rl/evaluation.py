@@ -64,6 +64,7 @@ def evaluate_blocks(
     no_offers=False,
     corrected_topology=False,
     planner_trades: bool | None = None,
+    rival_purchases: bool = False,
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
@@ -94,6 +95,7 @@ def evaluate_blocks(
     ``planner_trade_timing`` controls when the focal planner may reconsider an offer.
     ``planner_pricing`` can select learned road and development pricing or protected pricing.
     When omitted, the playing preset selects its own prices.
+    With ``rival_purchases=True``, compare the next rival purchase after roads and trades.
     With ``waiting_cost=True``, planner outcomes include the first eligible
     card-versus-settlement price and the action taken.
     The optional fourth-seat road grant keeps the planner's chosen pair of sites
@@ -117,6 +119,7 @@ def evaluate_blocks(
         no_offers=no_offers,
         corrected_topology=corrected_topology,
         planner_trades=planner_trades,
+        rival_purchases=rival_purchases,
         bank_settlement=bank_settlement,
         planner_trade_timing=planner_trade_timing,
         planner_pricing=planner_pricing,
@@ -186,6 +189,7 @@ def _evaluate_matches(
     no_offers=False,
     corrected_topology=False,
     planner_trades: bool | None = None,
+    rival_purchases: bool = False,
     bank_settlement: str = "off",
     planner_trade_timing: str = "single",
     planner_pricing: str | None = None,
@@ -217,6 +221,8 @@ def _evaluate_matches(
             "or a supplied graph policy"
         )
     planner_candidate = candidate == "planner"
+    if type(rival_purchases) is not bool or (rival_purchases and not planner_candidate):
+        raise ValueError("rival_purchases must be boolean and requires the planner when enabled")
     if type(waiting_cost) is not bool or (waiting_cost and not planner_candidate):
         raise ValueError("waiting_cost must be a boolean and requires the planner when enabled")
     if (fourth_seat_road_grant is not None and type(fourth_seat_road_grant) is not bool) or (
@@ -282,6 +288,12 @@ def _evaluate_matches(
     if planner_candidate:
         from .planner import PlannerPolicy
 
+        if rival_purchases:
+            from .planner import RivalResponsePlanner
+
+            planner_type = RivalResponsePlanner
+        else:
+            planner_type = PlannerPolicy
         learned_trades = None if planner_pricing is None else planner_pricing == "learned"
         planner_options = {
             "bank_settlement": bank_settlement,
@@ -290,7 +302,7 @@ def _evaluate_matches(
         }
 
         planner_options["fourth_seat_road_grant"] = fourth_seat_road_grant
-        planner = PlannerPolicy(**planner_options)
+        planner = planner_type(**planner_options)
         report_grant = planner._grant_opening is not None
         planner_identity = planner.identity
         planner_trade_identity = planner.trade_identity
@@ -360,7 +372,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif planner_candidate:
-                actor = PlannerPolicy(**planner_options)
+                actor = planner_type(**planner_options)
             else:
                 actor = (
                     (
@@ -482,6 +494,7 @@ def _evaluate_matches(
                 "steps": env.version,
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
+                **({"rival_purchase_changes": dict(actor.changes)} if rival_purchases else {}),
                 **({"waiting_cost_decision": actor.waiting_cost_decision} if waiting_cost else {}),
                 **(
                     {

@@ -86,6 +86,10 @@ def parser():
             default=None,
             help="priced domestic offers (on by default for the planner with public opponents)",
         )
+        command.add_argument(
+            "--rival-purchases", action="store_true",
+            help="compare rival purchases when planning settlements, roads and domestic trades",
+        )
         command.add_argument("--bank-settlement", choices=("off", "selective", "forced"),
                              default="off", help="experimental contested settlement funding")
         command.add_argument(
@@ -126,6 +130,8 @@ def main(argv=None):
     args = command_parser.parse_args(argv)
     if args.command == "evaluate" and args.candidate == "planner" and args.checkpoint:
         command_parser.error("--candidate planner cannot be combined with --checkpoint")
+    if getattr(args, "rival_purchases", False) and args.candidate != "planner":
+        command_parser.error("--rival-purchases requires --candidate planner")
     if getattr(args, "bank_settlement", "off") != "off" and args.candidate != "planner":
         command_parser.error("--bank-settlement requires --candidate planner")
     if getattr(args, "waiting_cost", False) and args.candidate != "planner":
@@ -329,6 +335,7 @@ def main(argv=None):
         "max_game_steps": args.max_game_steps,
         "candidate": args.candidate,
         "planner_trades": args.planner_trades,
+        "rival_purchases": args.rival_purchases,
         "bank_settlement": args.bank_settlement,
         "planner_trade_timing": args.planner_trade_timing,
         "planner_pricing": args.planner_pricing,

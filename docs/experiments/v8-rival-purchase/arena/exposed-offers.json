@@ -1,0 +1,226 @@
+[
+  {
+    "board": 811410023,
+    "field": "mixed",
+    "seat": 3,
+    "chance": 8059235923704355161,
+    "layout": "623cdb3d2a6d0c07705c3ab9116ed7780d4fb6fdecca2c81700d884abe1936f7",
+    "offer_version": 107,
+    "turn": 31,
+    "rival": 1,
+    "public_forecast": {
+      "offer": {
+        "offer_id": "priced-1-107",
+        "proposer": 1,
+        "recipient": 3,
+        "give": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "remembered": 8,
+      "proposer_cards": 5,
+      "guard": {
+        "rival": 1,
+        "site": 7,
+        "before": 0,
+        "after": 0.5239978503695497
+      },
+      "before": {
+        "7": 0
+      },
+      "after": {
+        "7": 0.5239978503695497
+      }
+    },
+    "common_events": 108,
+    "stock": {
+      "end": {
+        "deck": "d641f797729301fe4d7c8dc306520a5f376183d77ecb13e1942bdfb4713fcec0",
+        "points": [
+          5,
+          10,
+          8,
+          6
+        ],
+        "trace": "21ea284c4761bf55a553fe528b3e07e2665a9356907e08dd5005fb4aac52acd5",
+        "turn": 79,
+        "winner": 1
+      },
+      "sites": {
+        "7": {
+          "named_rival": 1,
+          "next_rival_scoring_purchase": [
+            31,
+            1,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          "site": {
+            "vertex": 7,
+            "by_eight": "rival_adjacent",
+            "by_end": "rival_adjacent",
+            "turn": 31,
+            "seat": 1,
+            "closing_vertex": 6
+          }
+        }
+      }
+    },
+    "reject": {
+      "end": {
+        "deck": "d641f797729301fe4d7c8dc306520a5f376183d77ecb13e1942bdfb4713fcec0",
+        "points": [
+          6,
+          9,
+          10,
+          6
+        ],
+        "trace": "7a4cd51424043853122cc94b5a107e5dfdf387be941778c37590d309f9e49059",
+        "turn": 80,
+        "winner": 2
+      },
+      "sites": {
+        "7": {
+          "named_rival": 1,
+          "next_rival_scoring_purchase": [
+            35,
+            1,
+            "BUILD_SETTLEMENT",
+            6
+          ],
+          "site": {
+            "vertex": 7,
+            "by_eight": "rival_adjacent",
+            "by_end": "rival_adjacent",
+            "turn": 35,
+            "seat": 1,
+            "closing_vertex": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "board": 811410033,
+    "field": "mixed",
+    "seat": 0,
+    "chance": 163187470641228124,
+    "layout": "805e0d7825525e562d416356b2ddf4fdbd7d12d696c2d0a83c6676bb506d8360",
+    "offer_version": 60,
+    "turn": 17,
+    "rival": 3,
+    "public_forecast": {
+      "offer": {
+        "offer_id": "goal-3-60",
+        "proposer": 3,
+        "recipient": 0,
+        "give": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "receive": [
+          0,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "remembered": 26,
+      "proposer_cards": 6,
+      "guard": {
+        "rival": 3,
+        "site": 0,
+        "before": 0,
+        "after": 0.7860116569525395
+      },
+      "before": {
+        "0": 0
+      },
+      "after": {
+        "0": 0.7860116569525395
+      }
+    },
+    "common_events": 61,
+    "stock": {
+      "end": {
+        "deck": "0a1c2f95f4c08c1c9eec5ae7d8b04c5f420dc5d49c61e74d26d48768bd1fea7f",
+        "points": [
+          5,
+          10,
+          6,
+          7
+        ],
+        "trace": "d08b31fd67fd7abd35dfa888a1e0b191cb8bb3bcdb4108cb8755838a03934ac3",
+        "turn": 63,
+        "winner": 1
+      },
+      "sites": {
+        "0": {
+          "named_rival": 3,
+          "next_rival_scoring_purchase": [
+            17,
+            3,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          "site": {
+            "vertex": 0,
+            "by_eight": "rival_exact",
+            "by_end": "rival_exact",
+            "turn": 17,
+            "seat": 3,
+            "closing_vertex": 0
+          }
+        }
+      }
+    },
+    "reject": {
+      "end": {
+        "deck": "0a1c2f95f4c08c1c9eec5ae7d8b04c5f420dc5d49c61e74d26d48768bd1fea7f",
+        "points": [
+          6,
+          10,
+          8,
+          8
+        ],
+        "trace": "fb7ebf2bc19e98445b2375c7cf456489855a25389d9a3ea0ae889243a0dbefa4",
+        "turn": 83,
+        "winner": 1
+      },
+      "sites": {
+        "0": {
+          "named_rival": 3,
+          "next_rival_scoring_purchase": [
+            21,
+            3,
+            "BUILD_SETTLEMENT",
+            0
+          ],
+          "site": {
+            "vertex": 0,
+            "by_eight": "rival_exact",
+            "by_end": "rival_exact",
+            "turn": 21,
+            "seat": 3,
+            "closing_vertex": 0
+          }
+        }
+      }
+    }
+  }
+]

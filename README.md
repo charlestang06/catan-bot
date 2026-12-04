@@ -49,6 +49,13 @@ purchase after rolling. For a paid road toward a named settlement, an optional
 forecast estimates arrival within two or eleven own turns.
 [Finishing replays](docs/experiments/v7-improvements/finish/README.md) · [Settlement arrival and matched games](docs/experiments/v7-improvements/README.md)
 
+An experimental planner uses public hands, ports and road connections to forecast
+the rival’s next purchase after a proposed road or domestic exchange. It compares
+named settlement sites and refreshes their routes as the board changes. Run
+`uv run colonist-rl simulate --candidate planner --rival-purchases --games 4`
+or instantiate `colonist_rl.planner.RivalResponsePlanner()`.
+[Paired games and replay examples](docs/experiments/v8-rival-purchase/README.md)
+
 To price buying a development card before settling a specific vertex, run this
 command on an archived four-player observation. It compares the two purchase
 orders in expected victory points over this turn and the next two own turns.

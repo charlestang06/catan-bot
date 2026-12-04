@@ -1,0 +1,1329 @@
+{
+  "public_views": {
+    "records": 20,
+    "uncompressed_sha256": "d003d402740e74a71475e858fcc34b8f3b5d38afab08a13d1c0ad98102b3225e"
+  },
+  "native_revision": "63b5c19e",
+  "archive_revision": "89209e3d",
+  "production_modules": {
+    "rival_purchase.py": "7719af6962544d5e9cdd41fa838cc99d8134245c61588d28e20a9aab6b9e71b3",
+    "rival_destination.py": "95ac1522473a6b42c401587e3b0618ca82bf7f5df4ba35d8d970a185adeb9607"
+  },
+  "cases": {
+    "20": {
+      "board": 811390015,
+      "focal": 3,
+      "rival": 2,
+      "root_turn": 17,
+      "root_version": 58,
+      "field": "mixed",
+      "branches": {
+        "stock": {
+          "edge": 15,
+          "forecasts": {
+            "before_road": {
+              "version": 58,
+              "turn": 17,
+              "rolls_before_decision": 3,
+              "focal_hand": [
+                1,
+                1,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "rival_public_upper": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0.050815211067289326,
+                "BUILD_CITY": 0.07999572957535964,
+                "BUY_DEVELOPMENT_CARD": 0.08227547281574302,
+                "BUILD_ROAD": 0.0105663973458158,
+                "END_TURN": 0.776347189195792
+              },
+              "site": 0.050815211067289326,
+              "site_or_neighbor": 0.050815211067289326,
+              "funded_sites": [
+                [
+                  20,
+                  0.050815211067289326
+                ]
+              ],
+              "expected_visible_points": 0.13081094064264898
+            },
+            "after_road": {
+              "version": 59,
+              "turn": 17,
+              "rolls_before_decision": 3,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "rival_public_upper": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0.050815211067289326,
+                "BUILD_CITY": 0.07999572957535964,
+                "BUY_DEVELOPMENT_CARD": 0.08227547281574302,
+                "BUILD_ROAD": 0.0105663973458158,
+                "END_TURN": 0.776347189195792
+              },
+              "site": 0.050815211067289326,
+              "site_or_neighbor": 0.050815211067289326,
+              "funded_sites": [
+                [
+                  20,
+                  0.050815211067289326
+                ]
+              ],
+              "expected_visible_points": 0.13081094064264898
+            },
+            "after_roll_66": {
+              "version": 67,
+              "turn": 20,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                2,
+                2,
+                2,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                5,
+                0,
+                2
+              ],
+              "rival_public_upper": [
+                0,
+                2,
+                5,
+                0,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0.21827631009094847,
+                "BUILD_ROAD": 0.08185361628410567,
+                "END_TURN": 0.699870073624946
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            },
+            "after_maritime_trade_67": {
+              "version": 68,
+              "turn": 20,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                2,
+                2,
+                2,
+                0
+              ],
+              "rival_public_lower": [
+                1,
+                2,
+                1,
+                0,
+                2
+              ],
+              "rival_public_upper": [
+                1,
+                2,
+                1,
+                0,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.139739153579984,
+                "END_TURN": 0.860260846420016
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            }
+          },
+          "new_controller_on_stock_prefix": {
+            "kind": "BUILD_ROAD",
+            "target": 15,
+            "comparison": null,
+            "watched": [
+              9,
+              20
+            ]
+          },
+          "native_rival_turn": [
+            [
+              "ROLL",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "MARITIME_TRADE",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "END_TURN",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "observed_first_purchase_or_pass": [
+            "END_TURN",
+            null
+          ],
+          "first_settlement_at_or_adjacent": {
+            "turn": 24,
+            "actor": 2,
+            "target": 20
+          },
+          "ending": {
+            "turn": 68,
+            "points": [
+              7,
+              5,
+              10,
+              5
+            ],
+            "winner": 2,
+            "trace": "82f277036949717c4932d72f5a3ebd74c4ed53083eaa0b861b8ef5d738bf0140"
+          }
+        },
+        "roads": {
+          "edge": 24,
+          "forecasts": {
+            "before_road": {
+              "version": 58,
+              "turn": 17,
+              "rolls_before_decision": 3,
+              "focal_hand": [
+                1,
+                1,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "rival_public_upper": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0.050815211067289326,
+                "BUILD_CITY": 0.07999572957535964,
+                "BUY_DEVELOPMENT_CARD": 0.08227547281574302,
+                "BUILD_ROAD": 0.0105663973458158,
+                "END_TURN": 0.776347189195792
+              },
+              "site": 0.050815211067289326,
+              "site_or_neighbor": 0.050815211067289326,
+              "funded_sites": [
+                [
+                  20,
+                  0.050815211067289326
+                ]
+              ],
+              "expected_visible_points": 0.13081094064264898
+            },
+            "after_road": {
+              "version": 59,
+              "turn": 17,
+              "rolls_before_decision": 3,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "rival_public_upper": [
+                0,
+                1,
+                1,
+                0,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0.054628941134313325,
+                "BUILD_CITY": 0.10084527242372802,
+                "BUY_DEVELOPMENT_CARD": 0.17903695379953652,
+                "BUILD_ROAD": 0.026828906819964173,
+                "END_TURN": 0.6386599258224578
+              },
+              "site": 0.054628941134313325,
+              "site_or_neighbor": 0.054628941134313325,
+              "funded_sites": [
+                [
+                  20,
+                  0.054628941134313325
+                ]
+              ],
+              "expected_visible_points": 0.15547421355804136
+            },
+            "after_roll_66": {
+              "version": 67,
+              "turn": 20,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                2,
+                2,
+                2,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                5,
+                0,
+                2
+              ],
+              "rival_public_upper": [
+                0,
+                2,
+                5,
+                0,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0.5853658536585364,
+                "BUILD_ROAD": 0.21951219512195116,
+                "END_TURN": 0.19512195121951217
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            },
+            "after_maritime_trade_67": {
+              "version": 68,
+              "turn": 20,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                2,
+                2,
+                2,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                1,
+                1,
+                2
+              ],
+              "rival_public_upper": [
+                0,
+                2,
+                1,
+                1,
+                2
+              ],
+              "support": 1,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0.8064516129032258,
+                "BUILD_ROAD": 0,
+                "END_TURN": 0.1935483870967742
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            }
+          },
+          "new_controller_on_stock_prefix": null,
+          "native_rival_turn": [
+            [
+              "ROLL",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "MARITIME_TRADE",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                4,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0
+              ]
+            ],
+            [
+              "BUY_DEVELOPMENT_CARD",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "END_TURN",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "observed_first_purchase_or_pass": [
+            "BUY_DEVELOPMENT_CARD",
+            null
+          ],
+          "first_settlement_at_or_adjacent": {
+            "turn": 29,
+            "actor": 3,
+            "target": 20
+          },
+          "ending": {
+            "turn": 52,
+            "points": [
+              6,
+              4,
+              10,
+              5
+            ],
+            "winner": 2,
+            "trace": "da4fcd7b018d19a58c75743724a6591aa8486189113413a40e080d7ee4ef1a6d"
+          }
+        }
+      }
+    },
+    "31": {
+      "board": 811361011,
+      "focal": 1,
+      "rival": 3,
+      "root_turn": 43,
+      "root_version": 166,
+      "field": "mixed",
+      "branches": {
+        "stock": {
+          "edge": 7,
+          "forecasts": {
+            "before_road": {
+              "version": 166,
+              "turn": 43,
+              "rolls_before_decision": 2,
+              "focal_hand": [
+                1,
+                1,
+                1,
+                0,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                0,
+                1,
+                0
+              ],
+              "rival_public_upper": [
+                0,
+                3,
+                0,
+                2,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0.013260748185371301,
+                "BUY_DEVELOPMENT_CARD": 0.02372616705555896,
+                "BUILD_ROAD": 0.17690098119381575,
+                "END_TURN": 0.7861121035652539
+              },
+              "site": 0,
+              "site_or_neighbor": 0.09088694819869053,
+              "funded_sites": [
+                [
+                  32,
+                  0.09088694819869053
+                ]
+              ],
+              "expected_visible_points": 0.10414769638406184
+            },
+            "after_road": {
+              "version": 167,
+              "turn": 43,
+              "rolls_before_decision": 2,
+              "focal_hand": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                0,
+                1,
+                0
+              ],
+              "rival_public_upper": [
+                0,
+                3,
+                0,
+                2,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0.013260748185371301,
+                "BUY_DEVELOPMENT_CARD": 0.02372616705555896,
+                "BUILD_ROAD": 0.17690098119381575,
+                "END_TURN": 0.7861121035652539
+              },
+              "site": 0,
+              "site_or_neighbor": 0.09088694819869053,
+              "funded_sites": [
+                [
+                  32,
+                  0.09088694819869053
+                ]
+              ],
+              "expected_visible_points": 0.10414769638406184
+            },
+            "after_roll_172": {
+              "version": 173,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                0,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                0,
+                3,
+                0,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.26553341148886284,
+                "END_TURN": 0.7344665885111371
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            },
+            "after_move_robber_177": {
+              "version": 178,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                1,
+                2,
+                0,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                1,
+                3,
+                0,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.611336032388664,
+                "END_TURN": 0.388663967611336
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            },
+            "after_play_year_of_plenty_178": {
+              "version": 179,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                1,
+                2,
+                2,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                1,
+                3,
+                2,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.611336032388664,
+                "END_TURN": 0.388663967611336
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            },
+            "after_build_road_179": {
+              "version": 180,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                1,
+                2,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                0,
+                2,
+                2,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.047158605842396346,
+                "END_TURN": 0.9528413941576036
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            }
+          },
+          "new_controller_on_stock_prefix": {
+            "kind": "BUILD_ROAD",
+            "target": 7,
+            "comparison": null,
+            "watched": []
+          },
+          "native_rival_turn": [
+            [
+              "ROLL",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "MOVE_ROBBER",
+              17,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "PLAY_YEAR_OF_PLENTY",
+              null,
+              "SHEEP",
+              "SHEEP",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "BUILD_ROAD",
+              41,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "END_TURN",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "observed_first_purchase_or_pass": [
+            "BUILD_ROAD",
+            41
+          ],
+          "first_settlement_at_or_adjacent": {
+            "turn": 51,
+            "actor": 1,
+            "target": 30
+          },
+          "ending": {
+            "turn": 95,
+            "points": [
+              8,
+              10,
+              7,
+              8
+            ],
+            "winner": 1,
+            "trace": "0d125bf1cd388b88d5013c11eef3adf69266aa579d473dc8bb1ff034688b2362"
+          }
+        },
+        "roads": {
+          "edge": 39,
+          "forecasts": {
+            "before_road": {
+              "version": 166,
+              "turn": 43,
+              "rolls_before_decision": 2,
+              "focal_hand": [
+                1,
+                1,
+                1,
+                0,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                0,
+                1,
+                0
+              ],
+              "rival_public_upper": [
+                0,
+                3,
+                0,
+                2,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0.013260748185371301,
+                "BUY_DEVELOPMENT_CARD": 0.02372616705555896,
+                "BUILD_ROAD": 0.17690098119381575,
+                "END_TURN": 0.7861121035652539
+              },
+              "site": 0,
+              "site_or_neighbor": 0.09088694819869053,
+              "funded_sites": [
+                [
+                  32,
+                  0.09088694819869053
+                ]
+              ],
+              "expected_visible_points": 0.10414769638406184
+            },
+            "after_road": {
+              "version": 167,
+              "turn": 43,
+              "rolls_before_decision": 2,
+              "focal_hand": [
+                0,
+                0,
+                1,
+                0,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                0,
+                1,
+                0
+              ],
+              "rival_public_upper": [
+                0,
+                3,
+                0,
+                2,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0.013260748185371301,
+                "BUY_DEVELOPMENT_CARD": 0.02309046878489026,
+                "BUILD_ROAD": 0.17836257567411207,
+                "END_TURN": 0.7852862073556264
+              },
+              "site": 0,
+              "site_or_neighbor": 0.09364760859204689,
+              "funded_sites": [
+                [
+                  32,
+                  0.09364760859204689
+                ]
+              ],
+              "expected_visible_points": 0.1069083567774182
+            },
+            "after_roll_172": {
+              "version": 173,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                0,
+                2,
+                0,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                0,
+                3,
+                0,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.26553341148886284,
+                "END_TURN": 0.7344665885111371
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            },
+            "after_move_robber_177": {
+              "version": 178,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                1,
+                2,
+                0,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                1,
+                3,
+                0,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.611336032388664,
+                "END_TURN": 0.388663967611336
+              },
+              "site": 0,
+              "site_or_neighbor": 0,
+              "funded_sites": [],
+              "expected_visible_points": 0.0
+            },
+            "after_play_year_of_plenty_178": {
+              "version": 179,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                2,
+                2,
+                1,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                2,
+                3,
+                1,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.9529180971064247,
+                "END_TURN": 0.04708190289357529
+              },
+              "site": 0,
+              "site_or_neighbor": 0.8788621873467386,
+              "funded_sites": [
+                [
+                  32,
+                  0.8788621873467386
+                ]
+              ],
+              "expected_visible_points": 0.8788621873467386
+            },
+            "after_build_road_179": {
+              "version": 180,
+              "turn": 45,
+              "rolls_before_decision": 0,
+              "focal_hand": [
+                0,
+                0,
+                2,
+                1,
+                0
+              ],
+              "rival_public_lower": [
+                1,
+                1,
+                1,
+                3,
+                0
+              ],
+              "rival_public_upper": [
+                1,
+                2,
+                1,
+                4,
+                0
+              ],
+              "support": 2,
+              "kinds": {
+                "BUILD_SETTLEMENT": 0.8978182388949932,
+                "BUILD_CITY": 0,
+                "BUY_DEVELOPMENT_CARD": 0,
+                "BUILD_ROAD": 0.05697692669910533,
+                "END_TURN": 0.045204834405901756
+              },
+              "site": 0,
+              "site_or_neighbor": 0.8978182388949932,
+              "funded_sites": [
+                [
+                  32,
+                  0.8978182388949932
+                ]
+              ],
+              "expected_visible_points": 0.8978182388949932
+            }
+          },
+          "new_controller_on_stock_prefix": null,
+          "native_rival_turn": [
+            [
+              "ROLL",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "MOVE_ROBBER",
+              17,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "PLAY_YEAR_OF_PLENTY",
+              null,
+              "WOOD",
+              "SHEEP",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "BUILD_ROAD",
+              41,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "BUILD_SETTLEMENT",
+              32,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            [
+              "END_TURN",
+              null,
+              null,
+              null,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "observed_first_purchase_or_pass": [
+            "BUILD_ROAD",
+            41
+          ],
+          "first_settlement_at_or_adjacent": {
+            "turn": 45,
+            "actor": 3,
+            "target": 32
+          },
+          "ending": {
+            "turn": 77,
+            "points": [
+              6,
+              7,
+              6,
+              10
+            ],
+            "winner": 3,
+            "trace": "11be747353ad2ea5c681f84330f71377e107e084d508e052c031e2b5eea49a80"
+          }
+        }
+      }
+    }
+  }
+}
