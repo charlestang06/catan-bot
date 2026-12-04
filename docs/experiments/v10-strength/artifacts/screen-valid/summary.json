@@ -1,0 +1,636 @@
+{
+  "growth": {
+    "overall": {
+      "n": 36,
+      "wins": 12,
+      "unresolved": 0,
+      "vp": 7.944444444444445,
+      "median_p95_ms": 32.15031985055239,
+      "median_quote_p95_ms": 9.23582332470685,
+      "changes": {
+        "opening_replaced": 49
+      }
+    },
+    "paired": {
+      "gained": 7,
+      "lost": 7,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        -16.66666666666667,
+        19.444444444444443
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 2,
+        "unresolved": 0,
+        "vp": 7.833333333333333,
+        "median_p95_ms": 29.8078333507874,
+        "median_quote_p95_ms": 9.101373172597949,
+        "changes": {
+          "opening_replaced": 18
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 5,
+        "unresolved": 0,
+        "vp": 8.25,
+        "median_p95_ms": 34.3265415522182,
+        "median_quote_p95_ms": 8.149587728439652,
+        "changes": {
+          "opening_replaced": 15
+        }
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 5,
+        "unresolved": 0,
+        "vp": 7.75,
+        "median_p95_ms": 34.58335922514376,
+        "median_quote_p95_ms": 12.68790450158121,
+        "changes": {
+          "opening_replaced": 16
+        }
+      }
+    }
+  },
+  "growth-all": {
+    "overall": {
+      "n": 36,
+      "wins": 13,
+      "unresolved": 0,
+      "vp": 8.222222222222221,
+      "median_p95_ms": 43.76102415026253,
+      "median_quote_p95_ms": 16.618581276270554,
+      "changes": {
+        "opening_replaced": 49,
+        "funded_build_followed": 35,
+        "leading_buyer_denied_point": 12,
+        "offer_redirected_to_build": 41,
+        "spend_END_TURN_to_BUILD_SETTLEMENT": 3,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 2,
+        "spend_BUILD_CITY_to_BUILD_CITY": 5,
+        "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 2,
+        "spend_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 2,
+        "spend_MARITIME_TRADE_to_MARITIME_TRADE": 1,
+        "funded_build_committed": 1,
+        "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 2,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1
+      }
+    },
+    "paired": {
+      "gained": 9,
+      "lost": 8,
+      "difference_pp": 2.7777777777777777,
+      "board_bootstrap_95_pp": [
+        -16.666666666666664,
+        19.444444444444443
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 3,
+        "unresolved": 0,
+        "vp": 8.0,
+        "median_p95_ms": 34.24200230147106,
+        "median_quote_p95_ms": 13.5862247494515,
+        "changes": {
+          "opening_replaced": 18,
+          "funded_build_followed": 13,
+          "leading_buyer_denied_point": 9,
+          "offer_redirected_to_build": 17,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 3,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "spend_BUILD_CITY_to_BUILD_CITY": 2,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 6,
+        "unresolved": 0,
+        "vp": 8.583333333333334,
+        "median_p95_ms": 59.38336459912533,
+        "median_quote_p95_ms": 21.87713550047185,
+        "changes": {
+          "opening_replaced": 15,
+          "offer_redirected_to_build": 7,
+          "funded_build_followed": 9,
+          "spend_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1,
+          "spend_MARITIME_TRADE_to_MARITIME_TRADE": 1,
+          "leading_buyer_denied_point": 1,
+          "funded_build_committed": 1
+        }
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "vp": 8.083333333333334,
+        "median_p95_ms": 43.53827624963738,
+        "median_quote_p95_ms": 15.066483174814485,
+        "changes": {
+          "opening_replaced": 16,
+          "spend_BUILD_CITY_to_BUILD_CITY": 3,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "funded_build_followed": 13,
+          "offer_redirected_to_build": 17,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 2,
+          "spend_BUILD_SETTLEMENT_to_BUILD_SETTLEMENT": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+          "leading_buyer_denied_point": 2
+        }
+      }
+    }
+  },
+  "production-tempo": {
+    "overall": {
+      "n": 36,
+      "wins": 13,
+      "unresolved": 0,
+      "vp": 7.888888888888889,
+      "median_p95_ms": 27.018089824559834,
+      "median_quote_p95_ms": 8.888330825175215,
+      "changes": {
+        "funded_build_followed": 23,
+        "offer_redirected_to_build": 48,
+        "spend_BUILD_CITY_to_BUILD_CITY": 2,
+        "spend_END_TURN_to_BUILD_SETTLEMENT": 5,
+        "leading_buyer_denied_point": 5,
+        "funded_build_committed": 1,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 4,
+        "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 2,
+        "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 2,
+        "spend_MARITIME_TRADE_to_BUILD_CITY": 1
+      }
+    },
+    "paired": {
+      "gained": 3,
+      "lost": 2,
+      "difference_pp": 2.7777777777777777,
+      "board_bootstrap_95_pp": [
+        -5.555555555555556,
+        11.111111111111109
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 3,
+        "unresolved": 0,
+        "vp": 7.583333333333333,
+        "median_p95_ms": 21.48698580203927,
+        "median_quote_p95_ms": 4.963176797900813,
+        "changes": {
+          "funded_build_followed": 7,
+          "offer_redirected_to_build": 16,
+          "spend_BUILD_CITY_to_BUILD_CITY": 1,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 4,
+          "leading_buyer_denied_point": 4,
+          "funded_build_committed": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 7,
+        "unresolved": 0,
+        "vp": 8.833333333333334,
+        "median_p95_ms": 39.30980089971854,
+        "median_quote_p95_ms": 15.37744465204013,
+        "changes": {
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 2,
+          "offer_redirected_to_build": 19,
+          "funded_build_followed": 6,
+          "spend_BUILD_CITY_to_BUILD_CITY": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1
+        }
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 3,
+        "unresolved": 0,
+        "vp": 7.25,
+        "median_p95_ms": 26.229328399676888,
+        "median_quote_p95_ms": 8.126369575620625,
+        "changes": {
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "funded_build_followed": 10,
+          "spend_MARITIME_TRADE_to_BUILD_CITY": 1,
+          "offer_redirected_to_build": 13,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 1,
+          "leading_buyer_denied_point": 1
+        }
+      }
+    }
+  },
+  "recipe": {
+    "overall": {
+      "n": 36,
+      "wins": 15,
+      "unresolved": 0,
+      "vp": 8.583333333333334,
+      "median_p95_ms": 37.44979662224067,
+      "median_quote_p95_ms": 13.37804495142336,
+      "changes": {
+        "opening_replaced": 6
+      }
+    },
+    "paired": {
+      "gained": 3,
+      "lost": 0,
+      "difference_pp": 8.333333333333334,
+      "board_bootstrap_95_pp": [
+        2.7777777777777772,
+        13.888888888888888
+      ],
+      "board_sign_flip_p": 0.25,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "vp": 8.166666666666666,
+        "median_p95_ms": 46.6441834483703,
+        "median_quote_p95_ms": 14.369007350069293,
+        "changes": {
+          "opening_replaced": 2
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 7,
+        "unresolved": 0,
+        "vp": 8.75,
+        "median_p95_ms": 30.31151454852078,
+        "median_quote_p95_ms": 9.708399902956442,
+        "changes": {}
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "vp": 8.833333333333334,
+        "median_p95_ms": 41.430017925631546,
+        "median_quote_p95_ms": 16.221064623096023,
+        "changes": {
+          "opening_replaced": 4
+        }
+      }
+    }
+  },
+  "recipe-all": {
+    "overall": {
+      "n": 36,
+      "wins": 18,
+      "unresolved": 0,
+      "vp": 8.5,
+      "median_p95_ms": 34.41602939856234,
+      "median_quote_p95_ms": 12.712045701300664,
+      "changes": {
+        "funded_build_followed": 21,
+        "offer_redirected_to_build": 51,
+        "spend_BUILD_CITY_to_BUILD_CITY": 2,
+        "spend_END_TURN_to_BUILD_SETTLEMENT": 7,
+        "leading_buyer_denied_point": 2,
+        "opening_replaced": 6,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 4,
+        "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 2,
+        "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 2,
+        "spend_MARITIME_TRADE_to_BUILD_CITY": 1
+      }
+    },
+    "paired": {
+      "gained": 7,
+      "lost": 1,
+      "difference_pp": 16.666666666666668,
+      "board_bootstrap_95_pp": [
+        2.7777777777777772,
+        30.555555555555557
+      ],
+      "board_sign_flip_p": 0.1875,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 5,
+        "unresolved": 0,
+        "vp": 8.083333333333334,
+        "median_p95_ms": 26.392804299030104,
+        "median_quote_p95_ms": 8.391612448212978,
+        "changes": {
+          "funded_build_followed": 6,
+          "offer_redirected_to_build": 22,
+          "spend_BUILD_CITY_to_BUILD_CITY": 1,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 4,
+          "leading_buyer_denied_point": 2,
+          "opening_replaced": 2,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 7,
+        "unresolved": 0,
+        "vp": 8.833333333333334,
+        "median_p95_ms": 38.53342914953825,
+        "median_quote_p95_ms": 14.802394977232318,
+        "changes": {
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 2,
+          "offer_redirected_to_build": 19,
+          "funded_build_followed": 6,
+          "spend_BUILD_CITY_to_BUILD_CITY": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1
+        }
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 6,
+        "unresolved": 0,
+        "vp": 8.583333333333334,
+        "median_p95_ms": 38.492954051616834,
+        "median_quote_p95_ms": 14.127581349384853,
+        "changes": {
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "funded_build_followed": 9,
+          "spend_MARITIME_TRADE_to_BUILD_CITY": 1,
+          "offer_redirected_to_build": 10,
+          "opening_replaced": 4,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 3
+        }
+      }
+    }
+  },
+  "reference": {
+    "overall": {
+      "n": 36,
+      "wins": 12,
+      "unresolved": 0,
+      "vp": 8.083333333333334,
+      "median_p95_ms": 34.23111237480042,
+      "median_quote_p95_ms": 11.355855898364087,
+      "changes": {}
+    },
+    "paired": {
+      "gained": 0,
+      "lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 3,
+        "unresolved": 0,
+        "vp": 7.833333333333333,
+        "median_p95_ms": 34.79449962469516,
+        "median_quote_p95_ms": 11.488708326214674,
+        "changes": {}
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 7,
+        "unresolved": 0,
+        "vp": 8.75,
+        "median_p95_ms": 33.314441399124895,
+        "median_quote_p95_ms": 11.392343797160716,
+        "changes": {}
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 2,
+        "unresolved": 0,
+        "vp": 7.666666666666667,
+        "median_p95_ms": 38.55265415040774,
+        "median_quote_p95_ms": 10.924393900313586,
+        "changes": {}
+      }
+    }
+  },
+  "reserved": {
+    "overall": {
+      "n": 36,
+      "wins": 15,
+      "unresolved": 0,
+      "vp": 8.13888888888889,
+      "median_p95_ms": 47.76335627193475,
+      "median_quote_p95_ms": 16.344972796832725,
+      "changes": {
+        "withheld_sale": 120
+      }
+    },
+    "paired": {
+      "gained": 5,
+      "lost": 2,
+      "difference_pp": 8.333333333333334,
+      "board_bootstrap_95_pp": [
+        -2.777777777777778,
+        22.222222222222218
+      ],
+      "board_sign_flip_p": 0.5,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "vp": 8.0,
+        "median_p95_ms": 47.41802204935083,
+        "median_quote_p95_ms": 16.230596900277295,
+        "changes": {
+          "withheld_sale": 77
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 7,
+        "unresolved": 0,
+        "vp": 8.75,
+        "median_p95_ms": 52.50990034946879,
+        "median_quote_p95_ms": 16.615847948196457,
+        "changes": {
+          "withheld_sale": 8
+        }
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "vp": 7.666666666666667,
+        "median_p95_ms": 46.605303172327666,
+        "median_quote_p95_ms": 16.92621375059387,
+        "changes": {
+          "withheld_sale": 35
+        }
+      }
+    }
+  },
+  "spend": {
+    "overall": {
+      "n": 36,
+      "wins": 14,
+      "unresolved": 0,
+      "vp": 8.13888888888889,
+      "median_p95_ms": 38.05030622679618,
+      "median_quote_p95_ms": 13.800172827359347,
+      "changes": {
+        "spend_BUILD_CITY_to_BUILD_CITY": 3,
+        "spend_END_TURN_to_BUILD_SETTLEMENT": 4,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 3,
+        "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 2,
+        "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1,
+        "spend_MARITIME_TRADE_to_BUILD_CITY": 1
+      }
+    },
+    "paired": {
+      "gained": 2,
+      "lost": 0,
+      "difference_pp": 5.555555555555555,
+      "board_bootstrap_95_pp": [
+        0.0,
+        11.111111111111109
+      ],
+      "board_sign_flip_p": 0.5,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 4,
+        "unresolved": 0,
+        "vp": 8.083333333333334,
+        "median_p95_ms": 47.34124142632931,
+        "median_quote_p95_ms": 16.453725101746386,
+        "changes": {
+          "spend_BUILD_CITY_to_BUILD_CITY": 1,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 3,
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_SETTLEMENT": 1
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 7,
+        "unresolved": 0,
+        "vp": 8.75,
+        "median_p95_ms": 26.90764002181821,
+        "median_quote_p95_ms": 8.420593749906399,
+        "changes": {
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 2,
+          "spend_BUILD_CITY_to_BUILD_CITY": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_MARITIME_TRADE": 1
+        }
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 3,
+        "unresolved": 0,
+        "vp": 7.583333333333333,
+        "median_p95_ms": 38.34366252594914,
+        "median_quote_p95_ms": 17.075070173268607,
+        "changes": {
+          "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+          "spend_MARITIME_TRADE_to_BUILD_CITY": 1,
+          "spend_END_TURN_to_BUILD_SETTLEMENT": 1,
+          "spend_BUILD_CITY_to_BUILD_CITY": 1,
+          "spend_BUY_DEVELOPMENT_CARD_to_END_TURN": 1
+        }
+      }
+    }
+  },
+  "tempo": {
+    "overall": {
+      "n": 36,
+      "wins": 12,
+      "unresolved": 0,
+      "vp": 7.861111111111111,
+      "median_p95_ms": 41.73377890110713,
+      "median_quote_p95_ms": 15.92366577515348,
+      "changes": {
+        "funded_build_followed": 21,
+        "offer_redirected_to_build": 47,
+        "leading_buyer_denied_point": 8,
+        "funded_build_committed": 5
+      }
+    },
+    "paired": {
+      "gained": 2,
+      "lost": 2,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        -8.333333333333334,
+        11.111111111111109
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 12,
+        "wins": 2,
+        "unresolved": 0,
+        "vp": 7.5,
+        "median_p95_ms": 36.42607319925445,
+        "median_quote_p95_ms": 14.771722702062103,
+        "changes": {
+          "funded_build_followed": 7,
+          "offer_redirected_to_build": 13,
+          "leading_buyer_denied_point": 7,
+          "funded_build_committed": 2
+        }
+      },
+      "mixed": {
+        "n": 12,
+        "wins": 7,
+        "unresolved": 0,
+        "vp": 8.833333333333334,
+        "median_p95_ms": 41.636702973300984,
+        "median_quote_p95_ms": 15.992199075481007,
+        "changes": {
+          "funded_build_followed": 7,
+          "offer_redirected_to_build": 21
+        }
+      },
+      "human-style": {
+        "n": 12,
+        "wins": 3,
+        "unresolved": 0,
+        "vp": 7.25,
+        "median_p95_ms": 51.68244985088678,
+        "median_quote_p95_ms": 18.503704501199508,
+        "changes": {
+          "funded_build_committed": 3,
+          "offer_redirected_to_build": 13,
+          "funded_build_followed": 7,
+          "leading_buyer_denied_point": 1
+        }
+      }
+    }
+  }
+}

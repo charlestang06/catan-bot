@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength screen3: matched win-rate test in the human-style field",
+  "boards": [
+    1444742806,
+    1440524149,
+    1494013975,
+    1338072220,
+    1487772258
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "table": "v10-table",
+    "frontier": "v10-frontier",
+    "adaptive": "v10-adaptive-market",
+    "table-adaptive": "v10-table-adaptive",
+    "table-frontier-army": "v10-table-frontier-army",
+    "combined": "v10-table-frontier-army-adaptive"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

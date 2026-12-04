@@ -1,14 +1,16 @@
 # Catan Agent for JSettlers2
 
-Launch three V9 opponents with the robber forecast, neural economic planner and dynamic trading from the repository root.
+Launch three V10 opponents using the qualified sequential price ladder from the repository root.
 
 ```sh
 ./integrations/jsettlers/play.sh
 ```
 
-Launch V10 with `./integrations/jsettlers/play.sh --v10`. Its trader now weights each opponent’s possible hands using the resource and trade messages that its own seated worker receives. `--v10-hand-forecast` selects the same policy. The worker identity ends in `v10-contingent-market+forecast-hands`. [Verified desktop game](../../docs/experiments/v10-forecast-only/native/README.md)
+The launcher default, `--v10` and `--v10-ladder` all select the same sequential price ladder. In its four-bot qualification game, one player reached ten points on turn 46 and the referee recorded 36 settled trades. [Native ladder game receipt](../../docs/experiments/v10-strength/ladder/native/receipt.json)
 
-Choose `--v10-joint-hand-forecast` to reproduce the earlier variant that also changed multi-recipient trade scoring. Choose `--v10-stock-hands` for the preceding V10 player that samples hands from public bounds. V9 offers the optional `--v9-hand-forecast` selector. With `CATAN_TRACE=true`, forecast-enabled workers log the number of hand hypotheses and the estimated probability that someone invited can fund each submitted quote. [Earlier joint-trade comparison](../../docs/experiments/opponent-hand-forecast/live/README.md)
+Choose `--v10-hand-forecast` for the pilot with marginal hand forecasts, `--v10-joint-hand-forecast` for the pilot with joint forecasts, or `--v10-pilot` or `--v10-stock-hands` for the original pilot with sampled hands. `--v9-hand-forecast` selects the V9 forecast baseline. Each forecast-enabled worker tracks the resource and trade messages it receives from JSettlers. `CATAN_TRACE=true` includes forecast diagnostics for submitted offers. [Marginal forecast results](../../docs/experiments/v10-forecast-only/README.md) · [Joint forecast results](../../docs/experiments/opponent-hand-forecast/live/README.md)
+
+Choose `--v10-ladder-forecast` to give the ladder marginal forecasts of each seller’s hand. The plain ladder won 34 of 72 matched development assignments and the forecast ladder won 32. [Forecast-ladder comparison and release decision](../../docs/experiments/v10-pr34-compare/REPORT.md)
 
 Select a specific V9 pricing policy, V8, or tournament-trained opponents with a launcher flag.
 
@@ -22,11 +24,11 @@ Select a specific V9 pricing policy, V8, or tournament-trained opponents with a 
 
 The experimental `--learned-contests` flag runs classic V9 with direct pricing and a settlement priority fitted to human games. The lobby label is **V9 opponents (learned contested settlements)**. The logged model is `public-planner-v9+v9-learned-contest+purchase-market-v1`. [Study and match results](../../docs/experiments/v9-learned-contests/README.md)
 
-The launcher loads V9 and its model weights from the Python package. Launching with no flag, `--v9` or `--dynamic-trading` selects the default. The robber forecast guides blocking and victim choices, the neural model values purchases and incoming offers, and the dynamic trader selects an immediate offer price. It can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal.
+Launch with no flag for V10. The `--v9` and `--dynamic-trading` flags select the pinned V9 playing policy. The robber forecast guides blocking and victim choices, the neural model values purchases and incoming offers, and the dynamic trader selects an immediate offer price. It can invite any subset of the table, give or ask for up to two cards and make up to three submissions per own turn. The first player to accept legally gets the deal.
 
 With the classic V9 planner, `--dynamic-v1` (also `--v9-dynamic-control`) selects direct pricing and `--negotiated-pricing` selects negotiated pricing. Both use the same robber, spending and incoming-trade decisions. The negotiated player can offer one card for a resource and raise to two after a refusal. On 512 matched boards with the frozen classic planner, negotiated pricing won 198 games to direct pricing’s 186, a gain of 2.34 percentage points (paired 95% interval −0.59 to +5.27). [Opening price comparison](../../docs/experiments/negotiated-pricing/README.md) · [Original dynamic trading evaluation](../../docs/experiments/dynamic-market-arena/README.md)
 
-On a seven, the default scores each complete hand it could keep and discards toward the highest-valued one. The explicit `--v9-discard-value` flag selects the same policy. Choose `--v9-discard-heuristic` for the previous default's one-card discard heuristic, or `--v9-discard-search` to evaluate what the highest-scoring hands can buy at V9's next purchase opportunity. All three use the default trading policy.
+On a seven, the default scores each complete hand it could keep and discards toward the highest-valued one. The explicit `--v9-discard-value` flag selects that discard policy and V9 direct pricing. Choose `--v9-discard-heuristic` for the previous default's one-card discard heuristic, or `--v9-discard-search` to evaluate what the highest-scoring hands can buy at V9's next purchase opportunity. All three discard presets use V9 direct pricing.
 
 To play against the planner from the matched V8 comparison, launch `./integrations/jsettlers/play.sh --v9-directed`. This V9 can make one offer to one player per turn. Its spending planner evaluates purchases and savings, and its trader considers what each side could buy after a deal.
 
@@ -39,7 +41,7 @@ Practice server fills the open seats with Catan Agent players, shown as
 you want fewer opponents.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
-terminal. For the default game, look for `model=v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1` on three separate seats. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
+terminal. With the default, `--v10` or `--v10-ladder`, the three seats report `model=v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder`. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
 
 Human-trained opponents learn opening settlements and roads from championship
 games. Their post-roll spending decisions use tournament purchases and recorded

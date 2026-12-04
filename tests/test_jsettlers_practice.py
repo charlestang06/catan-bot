@@ -114,7 +114,6 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
 @pytest.mark.parametrize(
     ("args", "model", "pricing"),
     [
-        ((), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9-dynamic-control",), "public-planner-v9", "v1"),
@@ -125,7 +124,7 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
         (("--v9-discard-search",), "v9-neural-economic-value+robber-forecast+discard-search", "v1"),
         (("--learned-contests",), "public-planner-v9+v9-learned-contest", "v1"),
     ],
-    ids=["default", "explicit", "v9", "original", "direct-price", "negotiated",
+    ids=["explicit", "v9", "original", "direct-price", "negotiated",
          "discard-heuristic", "discard-value", "discard-search", "learned-contests"],
 )
 def test_dynamic_practice_trades_with_two_sellers_then_builds(
@@ -174,10 +173,15 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
 @pytest.mark.parametrize(
     ("args", "expected", "model"),
     [
-        (["--v10"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+forecast-hands"),
+        ([], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
+        (["--v10-ladder"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
+        (["--v10-pilot"], "DesktopMarketPolicy", V10_PRACTICE_BASE),
+        (["--v9-hand-forecast"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast"),
+        (["--v10"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"),
         (["--v10-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+forecast-hands"),
         (["--v10-joint-hand-forecast"], "DesktopMarketPolicy", V10_PRACTICE_BASE + "+hand-forecast"),
         (["--v10-stock-hands"], "DesktopMarketPolicy", V10_PRACTICE_BASE),
+        (["--v10-ladder-forecast"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder+forecast-hands"),
         (["--v8"], "PlannerPolicy", "public-planner-v8"),
         (["--human-trained"], "HumanTournamentPolicy", "human-tournament-v2"),
         (["--v9-directed"], "V9Policy", "public-planner-v9"),
@@ -215,6 +219,7 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     )
     java.chmod(0o755)
     python = sys.executable
+    check_stream = not args or args[0].startswith("--v10") or args == ["--v9-hand-forecast"]
     human_trained = args == ["--human-trained"]
     if human_trained:
         # Observe the real model's prediction on the worker's funded JSettlers
@@ -236,10 +241,13 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
             "jsettlers.main()\n"
         )
         python.chmod(0o755)
-    elif args[0].startswith("--v10"):
+    elif check_stream:
         # The selected Python model and the Java evidence queue must agree.
         # Missing packets make even a forecast-capable worker use its fallback hands.
-        expected_stream = args != ["--v10-stock-hands"]
+        expected_stream = bool(args) and args[0] in {
+            "--v9-hand-forecast", "--v10-hand-forecast", "--v10-joint-hand-forecast",
+            "--v10-ladder-forecast",
+        }
         python = tmp_path / "check-forecast-stream"
         python.write_text(
             f"#!{sys.executable}\n"
@@ -277,7 +285,7 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     )
     if human_trained:
         assert "Practice fixture spending prediction" in result.stderr
-    elif args[0].startswith("--v10"):
+    elif check_stream:
         assert all(message.endswith(f"model={model}") for message in selected)
         assert "Practice fixture verified forecast stream" in result.stderr
 
@@ -295,6 +303,7 @@ def test_launcher_rejects_unrecognized_options_before_startup():
         None,
         "v9-dynamic",
         "v10",
+        "v10-pilot",
         "v9-dynamic-control",
         "v9-negotiated",
         "v9-learned-contest",
@@ -324,7 +333,7 @@ def test_public_replay_records_completed_human_trade(practice_client, tmp_path, 
     rows = [json.loads(line) for line in replay.read_text().splitlines()]
     start = rows[0]
     assert start["type"] == "start" and start["robots"] == [True, False, True, True]
-    assert start["practice_opponent"] == (opponent or "v9-dynamic")
+    assert start["practice_opponent"] == (opponent or "v10")
     assert len(start["tiles"]) == 19 and len(start["ports"]) == 9
     assert len({edge for edge, _, _ in start["edges"]}) == 72
     offer, trade = rows[-2:]

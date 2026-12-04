@@ -1,0 +1,266 @@
+{
+  "source_commit": "b7ba843e822a42874f4cac659d0cd567f10f5d39",
+  "public_default_alias": "v10-ladder",
+  "implementation_sha256": "a942425e10b63e40dfb64e4c82852c6716caa4bfcb8a20c276b9d80300d1039a",
+  "upstream_commit": "495f76ff1eb5903e37fa20c77867590186a7d277",
+  "qualification_freeze_commit": "e087139edbf6aa8e5f8be842e551afc3a741a778",
+  "original_records_commit": "3773bf8a10bf1b64d9863db2979eee2e68472463",
+  "original_freeze_sha256": "6a136022b6289159c534c02682f2d6bab0bfafaacca6a2b9104bda7a0f91e2f8",
+  "runtime": {
+    "source": "29129ffaa2c80dd098b0b1c050b6cd07dcc209faefb8eb3be1449bc700de782b",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "hash_seed": "917406",
+    "hash_probe": -5123329526077123162
+  },
+  "original_runtime": {
+    "source": "5567777606726ab42fd255256b31c5644ad119d023409de54bb4398a54d57697",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "hash_seed": "917406",
+    "hash_probe": -5123329526077123162
+  },
+  "upstream_runtime": {
+    "source": "b97123fbc8b6a7dd8e1f08f71dec7172f86283a39951db2c0e1f50764bd53986",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "hash_seed": "917406",
+    "hash_probe": -5123329526077123162
+  },
+  "original_routes": {
+    "v9-discard-value": {
+      "market": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "forecast": false,
+      "joint_pricing": false
+    },
+    "v10": {
+      "market": "colonist_rl.v10_market.ExchangeLadder",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "forecast": false,
+      "joint_pricing": false
+    }
+  },
+  "upstream_routes": {
+    "v9-discard-value": {
+      "market": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "forecast": false,
+      "joint_pricing": false
+    },
+    "v9-hand-forecast": {
+      "market": "colonist_rl.dynamic_trade_policy.ForecastTradePolicy",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast",
+      "forecast": true,
+      "joint_pricing": true
+    },
+    "v10-stock-hands": {
+      "market": "colonist_rl.v10_trade.V10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "forecast": false,
+      "joint_pricing": false
+    },
+    "v10-hand-forecast": {
+      "market": "colonist_rl.v10_trade.MarginalV10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+forecast-hands",
+      "forecast": true,
+      "joint_pricing": false
+    },
+    "v10-joint-hand-forecast": {
+      "market": "colonist_rl.v10_trade.ForecastV10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+hand-forecast",
+      "forecast": true,
+      "joint_pricing": true
+    },
+    "v10": {
+      "market": "colonist_rl.v10_trade.MarginalV10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+forecast-hands",
+      "forecast": true,
+      "joint_pricing": false
+    }
+  },
+  "release_routes": {
+    "v9-discard-value": {
+      "market": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "forecast": false,
+      "joint_pricing": false
+    },
+    "v9-hand-forecast": {
+      "market": "colonist_rl.dynamic_trade_policy.ForecastTradePolicy",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast",
+      "forecast": true,
+      "joint_pricing": true
+    },
+    "v10-stock-hands": {
+      "market": "colonist_rl.v10_trade.V10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "forecast": false,
+      "joint_pricing": false
+    },
+    "v10-hand-forecast": {
+      "market": "colonist_rl.v10_trade.MarginalV10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+forecast-hands",
+      "forecast": true,
+      "joint_pricing": false
+    },
+    "v10-joint-hand-forecast": {
+      "market": "colonist_rl.v10_trade.ForecastV10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+hand-forecast",
+      "forecast": true,
+      "joint_pricing": true
+    },
+    "v10": {
+      "market": "colonist_rl.v10_market.ExchangeLadder",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "forecast": false,
+      "joint_pricing": false
+    },
+    "v10-ladder": {
+      "market": "colonist_rl.v10_market.ExchangeLadder",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "forecast": false,
+      "joint_pricing": false
+    },
+    "v10-ladder-forecast": {
+      "market": "colonist_rl.v10_market.ForecastExchangeLadder",
+      "stock": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder+forecast-hands",
+      "forecast": true,
+      "joint_pricing": false
+    },
+    "v10-pilot": {
+      "market": "colonist_rl.v10_trade.V10TradePolicy",
+      "stock": "colonist_rl.planner.v10.V10Policy",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "forecast": false,
+      "joint_pricing": false
+    }
+  },
+  "specs": {
+    "strong": {
+      "version": 1,
+      "role": "smoke",
+      "hypothesis": "Check qualified V9 and explicit ladder on released #34 integration",
+      "boards": [
+        2121902972,
+        2060510936
+      ],
+      "arms": {
+        "reference": "v9-discard-value",
+        "candidate": "v10-ladder"
+      },
+      "reference": "reference",
+      "opponent_lineup": [
+        "v9-discard-value",
+        "v9-discard-value",
+        "v9-discard-value"
+      ],
+      "max_game_steps": 4000
+    },
+    "mixed": {
+      "version": 1,
+      "role": "smoke",
+      "hypothesis": "Check qualified V9 and explicit ladder on released #34 integration",
+      "boards": [
+        2107274187,
+        2076462493
+      ],
+      "arms": {
+        "reference": "v9-discard-value",
+        "candidate": "v10-ladder"
+      },
+      "reference": "reference",
+      "opponent_lineup": [
+        "v9-discard-heuristic",
+        "heuristic",
+        "greedy_no_trade"
+      ],
+      "max_game_steps": 4000
+    },
+    "human-style": {
+      "version": 1,
+      "role": "smoke",
+      "hypothesis": "Check qualified V9 and explicit ladder on released #34 integration",
+      "boards": [
+        2116047811,
+        2114720226
+      ],
+      "arms": {
+        "reference": "v9-discard-value",
+        "candidate": "v10-ladder"
+      },
+      "reference": "reference",
+      "opponent_lineup": [
+        "human-tournament-v2",
+        "v9-discard-value",
+        "v9-discard-value"
+      ],
+      "max_game_steps": 4000
+    }
+  },
+  "behavioral_row_exceptions": [],
+  "nonreproducible_timings": [
+    "decision_latency_ms_mean",
+    "decision_latency_ms_p95",
+    "discard_latency_ms_mean",
+    "discard_latency_ms_p95",
+    "quote_latency_ms_mean",
+    "quote_latency_ms_p95"
+  ],
+  "required_additional_timing": "gameplay_latency_seconds"
+}

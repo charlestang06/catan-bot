@@ -111,7 +111,7 @@ def _belief(player, cards, resource_count):
 class _Session:
     def __init__(self, opponent=None):
         if opponent is None:
-            opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9")
+            opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v10")
         from ..planner.v9_presets import HAND_FORECAST_PRESETS
 
         self.forecast = None
@@ -279,7 +279,7 @@ class _Session:
 
 
 def main():
-    opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9")
+    opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v10")
     session = _Session(opponent)
     if opponent in _DYNAMIC_BASES:
         from .jsettlers_market import DesktopMarketPolicy

@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage="Usage: $0 [--v9-hand-forecast | --v10 | --v10-hand-forecast | --v10-joint-hand-forecast | --v10-stock-hands | --v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --learned-contests | --v9-dynamic-control | --v9-discard-heuristic | --v9-discard-value | --v9-discard-search | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V9 whole-hand discards and dynamic trading)"
+usage="Usage: $0 [--v10 | --v10-ladder | --v10-ladder-forecast | --v10-joint-hand-forecast | --v10-stock-hands | --v10-pilot | --v9-hand-forecast | --v10-hand-forecast | --v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --learned-contests | --v9-dynamic-control | --v9-discard-heuristic | --v9-discard-value | --v9-discard-search | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V10 price ladder)"
 case "$#:${1:-}" in
-    0:|1:--v9|1:--dynamic-trading) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
+    0:|1:--v10) export CATAN_PRACTICE_OPPONENT=v10 ;;
+    1:--v9|1:--dynamic-trading) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
     1:--negotiated-pricing) export CATAN_PRACTICE_OPPONENT=v9-negotiated ;;
     1:--learned-contests) export CATAN_PRACTICE_OPPONENT=v9-learned-contest ;;
     1:--dynamic-v1) export CATAN_PRACTICE_OPPONENT=v9-dynamic-control ;;
-    1:--v9-hand-forecast|1:--v10-hand-forecast|1:--v10-joint-hand-forecast|1:--v10-stock-hands|1:--v10|1:--v9-dynamic-control|1:--v9-discard-heuristic|1:--v9-discard-value|1:--v9-discard-search|1:--v9-directed|1:--v9-robber|1:--v9-neural-value|1:--v9-robber-neural-value|1:--v8|1:--human-trained)
+    1:--v10-ladder-forecast|1:--v10-ladder|1:--v10-joint-hand-forecast|1:--v10-stock-hands|1:--v10-pilot|1:--v9-hand-forecast|1:--v10-hand-forecast|1:--v9-dynamic-control|1:--v9-discard-heuristic|1:--v9-discard-value|1:--v9-discard-search|1:--v9-directed|1:--v9-robber|1:--v9-neural-value|1:--v9-robber-neural-value|1:--v8|1:--human-trained)
         export CATAN_PRACTICE_OPPONENT="${1#--}" ;;
     1:--help) echo "$usage"; exit 0 ;;
     *) echo "$usage" >&2; exit 2 ;;

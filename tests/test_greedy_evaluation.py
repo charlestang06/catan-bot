@@ -291,7 +291,10 @@ def test_cli_accepts_opt_in_greedy_baseline(command, capsys):
         == 0
     )
     result = json.loads(capsys.readouterr().out)
-    assert result["candidate"] == "v9"
+    assert result["candidate"] == "v10"
+    assert result["candidate_identity"] == (
+        "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"
+    )
     assert result["baseline"] == "greedy_no_trade"
     assert result["baseline_identity"] == "plain-greedy-no-trade-v1"
     assert result["games"] == 1

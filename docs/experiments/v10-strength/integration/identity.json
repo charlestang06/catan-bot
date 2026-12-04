@@ -1,0 +1,55 @@
+{
+  "commit": "5de898abb58b79f29b84b1f1f40aeef535178bbe",
+  "runtime": {
+    "source": "56afc5da3e1d84db2304ee5a59b2b2f69f38a0e2c219839bc1f6139f515d823a",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "hash_seed": "917406",
+    "hash_probe": -5123329526077123162
+  },
+  "selectors": {
+    "v10": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "market": "ExchangeLadder",
+      "stock": "DiscardValuePolicy",
+      "forecasts": false
+    },
+    "v9-discard-value": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "market": "DynamicTradePolicy",
+      "stock": "DiscardValuePolicy",
+      "forecasts": false
+    },
+    "v10-pilot": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "market": "V10TradePolicy",
+      "stock": "V10Policy",
+      "forecasts": false
+    },
+    "v9-hand-forecast": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast",
+      "market": "ForecastTradePolicy",
+      "stock": "DiscardValuePolicy",
+      "forecasts": true
+    },
+    "v10-hand-forecast": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+hand-forecast",
+      "market": "ForecastV10TradePolicy",
+      "stock": "V10Policy",
+      "forecasts": true
+    }
+  }
+}

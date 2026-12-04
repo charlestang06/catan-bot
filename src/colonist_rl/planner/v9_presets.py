@@ -17,7 +17,7 @@ CONTEST_PRESETS = {
     "v9-learned-contest": ("v9_contests", "LearnedContestPolicy"),
 }
 _V10_MOVES = {
-    "v10": ("v10", "V10Policy"),
+    "v10-pilot": ("v10", "V10Policy"),
     "v10-race": ("v10", "RacePolicy"),
     "v10-race-solo": ("v10", "SoloRacePolicy"),
     "v10-opening": ("v10", "MarketOpeningPolicy"),
@@ -28,14 +28,17 @@ HUMAN_PROXY = "human-tournament-v2"
 V9_PRESETS = tuple(_DIRECTED)
 V9_DEFAULT_BASE = "v9-discard-value"
 HAND_FORECAST_PRESETS = frozenset(
-    {"v9-hand-forecast", "v10", "v10-hand-forecast", "v10-joint-hand-forecast"}
+    {"v9-hand-forecast", "v10-hand-forecast", "v10-joint-hand-forecast", "v10-ladder-forecast"}
 )
 DYNAMIC_V9_BASES = {
     "v9-hand-forecast": V9_DEFAULT_BASE,
-    "v10-hand-forecast": "v10",
-    "v10-stock-hands": "v10",
-    "v10-joint-hand-forecast": "v10",
+    "v10-hand-forecast": "v10-pilot",
+    "v10-joint-hand-forecast": "v10-pilot",
+    "v10-stock-hands": "v10-pilot",
+    "v10-ladder": V9_DEFAULT_BASE,
+    "v10-ladder-forecast": V9_DEFAULT_BASE,
     "v9": V9_DEFAULT_BASE,
+    "v10": V9_DEFAULT_BASE,
     "v9-dynamic-control": "v9-directed",
     "v9-direct-price": "v9-directed",
     "v9-negotiated": "v9-directed",
@@ -62,7 +65,7 @@ def v9_market_type(name):
         from ..dynamic_trade_policy import ForecastTradePolicy
 
         return ForecastTradePolicy
-    if name in {"v10", "v10-hand-forecast"}:
+    if name == "v10-hand-forecast":
         from ..v10_trade import MarginalV10TradePolicy
 
         return MarginalV10TradePolicy
@@ -70,7 +73,15 @@ def v9_market_type(name):
         from ..v10_trade import ForecastV10TradePolicy
 
         return ForecastV10TradePolicy
-    if name in {"v10-stock-hands", "v10-trade"}:
+    if name == "v10-ladder-forecast":
+        from ..v10_market import ForecastExchangeLadder
+
+        return ForecastExchangeLadder
+    if name in {"v10", "v10-ladder"}:
+        from ..v10_market import ExchangeLadder
+
+        return ExchangeLadder
+    if name in {"v10-pilot", "v10-stock-hands", "v10-trade"}:
         from ..v10_trade import V10TradePolicy
 
         return V10TradePolicy

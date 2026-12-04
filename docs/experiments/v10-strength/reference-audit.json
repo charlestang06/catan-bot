@@ -1,0 +1,153 @@
+{
+  "tag": "v9-reference-2026-12-04",
+  "reference_commit": "4ea6e5e5caf9c2b89f0d855589e8ce4fb1f644bb",
+  "candidate_commit": "74e17516983067c91104d77507a91b71b777578a",
+  "verified_sha256": {
+    "src/colonist_rl/planner/contested_site_weights.json": "e803e7d59fdf600c4189d3c503fa5f98d1504c8399b643749f7a5ca07f3520ca",
+    "src/colonist_rl/planner/human_opening_v1.json": "0e3de8bd7f6f975875303a80488d247cc1512a766d118aa8e0427783de86fe27",
+    "src/colonist_rl/planner/human_spending.json": "d177efc5cc1ee10a74de1b8cd02195287db57f411ed8204f57579c17925399d8",
+    "src/colonist_rl/planner/v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
+    "src/colonist_rl/planner/v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
+    "src/colonist_rl/planner/v9_opening_weights.pt": "42d8fe183cde39aa8aae8cc42fbe2bf612b8dc9b9501b36cda167d3f6fbced46",
+    "uv.lock": "6f46faa978b8d1bb0ff695f67314a4e1df877270e04da8c28ef13347742d8f49"
+  },
+  "reference_source": "8b298b58c22d867c2591d1d61ab165b9b9a9e1e642c9c1ae154756154ffdc49c",
+  "candidate_source": "5567777606726ab42fd255256b31c5644ad119d023409de54bb4398a54d57697",
+  "focal_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+  "opponents": {
+    "strong": [
+      {
+        "class": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+        "trade_identity": "purchase-market-v1",
+        "stock": {
+          "class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+          "identity": "v9-neural-economic-value+robber-forecast+discard-value",
+          "trade_identity": "v9-one-roll-race-market"
+        }
+      },
+      {
+        "class": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+        "trade_identity": "purchase-market-v1",
+        "stock": {
+          "class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+          "identity": "v9-neural-economic-value+robber-forecast+discard-value",
+          "trade_identity": "v9-one-roll-race-market"
+        }
+      },
+      {
+        "class": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+        "trade_identity": "purchase-market-v1",
+        "stock": {
+          "class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+          "identity": "v9-neural-economic-value+robber-forecast+discard-value",
+          "trade_identity": "v9-one-roll-race-market"
+        }
+      }
+    ],
+    "mixed": [
+      {
+        "class": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+        "trade_identity": "purchase-market-v1",
+        "stock": {
+          "class": "colonist_rl.planner.v9_robber_neural_value.RobberNeuralValuePolicy",
+          "identity": "v9-neural-economic-value+robber-forecast",
+          "trade_identity": "v9-one-roll-race-market"
+        }
+      },
+      {
+        "class": "colonist_rl.opponents.HeuristicPolicy"
+      },
+      {
+        "class": "colonist_rl.greedy_no_trade.GreedyNoTrade",
+        "identity": "plain-greedy-no-trade-v1"
+      }
+    ],
+    "human-style": [
+      {
+        "class": "colonist_rl.planner.human_opponent.HumanTournamentPolicy",
+        "identity": "human-tournament-v2",
+        "trade_identity": "protected-pricing+conditional-logit-road-dev-v1"
+      },
+      {
+        "class": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+        "trade_identity": "purchase-market-v1",
+        "stock": {
+          "class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+          "identity": "v9-neural-economic-value+robber-forecast+discard-value",
+          "trade_identity": "v9-one-roll-race-market"
+        }
+      },
+      {
+        "class": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+        "trade_identity": "purchase-market-v1",
+        "stock": {
+          "class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+          "identity": "v9-neural-economic-value+robber-forecast+discard-value",
+          "trade_identity": "v9-one-roll-race-market"
+        }
+      }
+    ]
+  },
+  "uncertainty_audit": {
+    "funded-opening": {
+      "boards": 9,
+      "arms": 4,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "implementation-check": {
+      "boards": 6,
+      "arms": 2,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0
+    },
+    "ladder-implementation-check": {
+      "boards": 6,
+      "arms": 2,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0
+    },
+    "rebid": {
+      "boards": 18,
+      "arms": 3,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "repeat-offers": {
+      "boards": 18,
+      "arms": 4,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 1.388889
+    },
+    "screen-valid": {
+      "boards": 9,
+      "arms": 9,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 2.777778
+    },
+    "screen2": {
+      "boards": 9,
+      "arms": 9,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "screen3": {
+      "boards": 15,
+      "arms": 7,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 1.666667
+    },
+    "screen4": {
+      "boards": 15,
+      "arms": 8,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "screen5": {
+      "boards": 15,
+      "arms": 8,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 1.666667
+    },
+    "validate": {
+      "boards": 30,
+      "arms": 7,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    },
+    "validate-market": {
+      "boards": 36,
+      "arms": 4,
+      "largest_absolute_bootstrap_endpoint_gap_pp": 0.0
+    }
+  }
+}

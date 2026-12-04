@@ -1,0 +1,157 @@
+{
+  "freeze_commit": "e087139edbf6aa8e5f8be842e551afc3a741a778",
+  "frozen_source_commit": "0229e63449aa2ba56378ab0c44a8e2554cbdb12a",
+  "source": "5567777606726ab42fd255256b31c5644ad119d023409de54bb4398a54d57697",
+  "frozen_manifest_sha256": "6a136022b6289159c534c02682f2d6bab0bfafaacca6a2b9104bda7a0f91e2f8",
+  "raw_game_blocks_verified": 384,
+  "raw_game_blocks_and_stage_files_sha256": "fffba0165185183ba46a025949f3af1921606bdf374f67269d574f33e77acb77",
+  "fields": {
+    "strong": {
+      "arms": {
+        "reference": {
+          "assignments": 256,
+          "wins": 63,
+          "unresolved": 0,
+          "decision_ms": 75.22089467493058,
+          "quote_ms": 26.297966024139892
+        },
+        "candidate": {
+          "assignments": 256,
+          "wins": 73,
+          "unresolved": 0,
+          "decision_ms": 81.25717632610753,
+          "quote_ms": 35.46195002509192
+        }
+      },
+      "latency_ratios": {
+        "decision": 1.0802474056877804,
+        "quote": 1.3484674059028012
+      },
+      "paired": {
+        "gained": 42,
+        "lost": 32,
+        "difference_pp": 3.90625,
+        "board_bootstrap_95_pp": [
+          -2.34375,
+          10.15625
+        ],
+        "board_sign_flip_p": 0.269446895144938,
+        "board_sign_flip_exact": "37032499285/137438953472",
+        "unresolved": 0
+      }
+    },
+    "mixed": {
+      "arms": {
+        "reference": {
+          "assignments": 256,
+          "wins": 117,
+          "unresolved": 0,
+          "decision_ms": 78.53058749824412,
+          "quote_ms": 29.056448001574594
+        },
+        "candidate": {
+          "assignments": 256,
+          "wins": 153,
+          "unresolved": 0,
+          "decision_ms": 86.61705327449454,
+          "quote_ms": 39.996299846461596
+        }
+      },
+      "latency_ratios": {
+        "decision": 1.102972179807406,
+        "quote": 1.3765034130907592
+      },
+      "paired": {
+        "gained": 54,
+        "lost": 18,
+        "difference_pp": 14.0625,
+        "board_bootstrap_95_pp": [
+          7.421875,
+          20.703125
+        ],
+        "board_sign_flip_p": 0.00011053506750613451,
+        "board_sign_flip_exact": "949489/8589934592",
+        "unresolved": 0
+      }
+    },
+    "human-style": {
+      "arms": {
+        "reference": {
+          "assignments": 256,
+          "wins": 74,
+          "unresolved": 0,
+          "decision_ms": 74.77692090105847,
+          "quote_ms": 26.293373720909578
+        },
+        "candidate": {
+          "assignments": 256,
+          "wins": 109,
+          "unresolved": 0,
+          "decision_ms": 81.08515180083486,
+          "quote_ms": 37.60976962839774
+        }
+      },
+      "latency_ratios": {
+        "decision": 1.0843606666838177,
+        "quote": 1.4303896497880337
+      },
+      "paired": {
+        "gained": 62,
+        "lost": 27,
+        "difference_pp": 13.671875,
+        "board_bootstrap_95_pp": [
+          7.03125,
+          19.921875
+        ],
+        "board_sign_flip_p": 0.00019468209393380675,
+        "board_sign_flip_exact": "107027613/549755813888",
+        "unresolved": 0
+      }
+    }
+  },
+  "overall": {
+    "arms": {
+      "reference": {
+        "assignments": 768,
+        "wins": 254,
+        "unresolved": 0,
+        "decision_ms": 75.93797820190956,
+        "quote_ms": 27.11370437791626
+      },
+      "candidate": {
+        "assignments": 768,
+        "wins": 335,
+        "unresolved": 0,
+        "decision_ms": 83.24397710021003,
+        "quote_ms": 37.747342357397415
+      }
+    },
+    "latency_ratios": {
+      "decision": 1.096210079215893,
+      "quote": 1.3921868377432818
+    },
+    "paired": {
+      "gained": 158,
+      "lost": 77,
+      "difference_pp": 10.546875,
+      "board_bootstrap_95_pp": [
+        6.770833333333334,
+        14.192708333333334
+      ],
+      "board_sign_flip_p": 1.5938861586570463e-07,
+      "board_sign_flip_exact": "3310372037782849978619257007/20769187434139310514121985316880384",
+      "unresolved": 0
+    }
+  },
+  "checks": {
+    "complete": true,
+    "effect_size": true,
+    "interval": true,
+    "sign_flip": true,
+    "decision_time": true,
+    "quote_time": true
+  },
+  "qualified": true,
+  "published_qualification_agrees": true,
+  "published_cli_json_note": "Original CLI raises TypeError on a NumPy boolean. Verified the unchanged qualify() result with scalar-only JSON conversion."
+}

@@ -1,0 +1,183 @@
+{
+  "fast": {
+    "overall": {
+      "n": 96,
+      "wins": 39,
+      "unresolved": 0,
+      "vp": 8.104166666666666,
+      "median_p95_ms": 73.04638652549329,
+      "median_quote_p95_ms": 29.951039249135647,
+      "changes": {
+        "consents_observed": 494,
+        "new_two_card_sale": 392,
+        "premium_in_place_of_direct": 454,
+        "refusals_observed": 1787
+      }
+    },
+    "paired": {
+      "gained": 19,
+      "lost": 10,
+      "difference_pp": 9.375,
+      "board_bootstrap_95_pp": [
+        0.0,
+        18.75
+      ],
+      "board_sign_flip_p": 0.12310791015625,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 32,
+        "wins": 8,
+        "unresolved": 0,
+        "vp": 7.4375,
+        "median_p95_ms": 61.353627800963295,
+        "median_quote_p95_ms": 23.11333917496085,
+        "changes": {
+          "consents_observed": 139,
+          "new_two_card_sale": 124,
+          "premium_in_place_of_direct": 117,
+          "refusals_observed": 586
+        }
+      },
+      "mixed": {
+        "n": 32,
+        "wins": 19,
+        "unresolved": 0,
+        "vp": 9.0625,
+        "median_p95_ms": 79.49144587382756,
+        "median_quote_p95_ms": 35.35542685094695,
+        "changes": {
+          "consents_observed": 176,
+          "new_two_card_sale": 130,
+          "premium_in_place_of_direct": 224,
+          "refusals_observed": 680
+        }
+      },
+      "human-style": {
+        "n": 32,
+        "wins": 12,
+        "unresolved": 0,
+        "vp": 7.8125,
+        "median_p95_ms": 73.69717110123015,
+        "median_quote_p95_ms": 30.093906049296493,
+        "changes": {
+          "consents_observed": 179,
+          "new_two_card_sale": 138,
+          "premium_in_place_of_direct": 113,
+          "refusals_observed": 521
+        }
+      }
+    }
+  },
+  "ladder": {
+    "overall": {
+      "n": 96,
+      "wins": 45,
+      "unresolved": 0,
+      "vp": 8.25,
+      "median_p95_ms": 57.97467729880735,
+      "median_quote_p95_ms": 26.42808127620809,
+      "changes": {
+        "premium_sale": 1761
+      }
+    },
+    "paired": {
+      "gained": 26,
+      "lost": 11,
+      "difference_pp": 15.625,
+      "board_bootstrap_95_pp": [
+        7.291666666666667,
+        23.958333333333332
+      ],
+      "board_sign_flip_p": 0.0089111328125,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 32,
+        "wins": 9,
+        "unresolved": 0,
+        "vp": 7.4375,
+        "median_p95_ms": 38.00526657487352,
+        "median_quote_p95_ms": 18.5481287004222,
+        "changes": {
+          "premium_sale": 495
+        }
+      },
+      "mixed": {
+        "n": 32,
+        "wins": 21,
+        "unresolved": 0,
+        "vp": 9.0,
+        "median_p95_ms": 67.80881472350296,
+        "median_quote_p95_ms": 34.153741525733494,
+        "changes": {
+          "premium_sale": 794
+        }
+      },
+      "human-style": {
+        "n": 32,
+        "wins": 15,
+        "unresolved": 0,
+        "vp": 8.3125,
+        "median_p95_ms": 69.44159912745818,
+        "median_quote_p95_ms": 25.935671153274594,
+        "changes": {
+          "premium_sale": 472
+        }
+      }
+    }
+  },
+  "reference": {
+    "overall": {
+      "n": 96,
+      "wins": 30,
+      "unresolved": 0,
+      "vp": 7.666666666666667,
+      "median_p95_ms": 75.69457412209883,
+      "median_quote_p95_ms": 26.571968723692407,
+      "changes": {}
+    },
+    "paired": {
+      "gained": 0,
+      "lost": 0,
+      "difference_pp": 0.0,
+      "board_bootstrap_95_pp": [
+        0.0,
+        0.0
+      ],
+      "board_sign_flip_p": 1.0,
+      "unresolved": 0
+    },
+    "fields": {
+      "strong": {
+        "n": 32,
+        "wins": 8,
+        "unresolved": 0,
+        "vp": 7.4375,
+        "median_p95_ms": 67.78783819790985,
+        "median_quote_p95_ms": 19.155614249757484,
+        "changes": {}
+      },
+      "mixed": {
+        "n": 32,
+        "wins": 14,
+        "unresolved": 0,
+        "vp": 8.3125,
+        "median_p95_ms": 80.01673324870355,
+        "median_quote_p95_ms": 32.93649967563397,
+        "changes": {}
+      },
+      "human-style": {
+        "n": 32,
+        "wins": 8,
+        "unresolved": 0,
+        "vp": 7.25,
+        "median_p95_ms": 81.33911650074879,
+        "median_quote_p95_ms": 27.405692847241884,
+        "changes": {}
+      }
+    }
+  }
+}

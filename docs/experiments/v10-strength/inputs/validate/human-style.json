@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate: matched win-rate test in the human-style field",
+  "boards": [
+    1446256072,
+    1968322150,
+    1662271889,
+    1944575302,
+    1949917092,
+    1931114075,
+    1511791210,
+    1896641464,
+    1416839970,
+    1865145988
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "recipe-all": "v10-recipe-all",
+    "army": "v10-army",
+    "next-seller": "v10-next-seller",
+    "recipe-army": "v10-recipe-army",
+    "recipe-army-tempo": "v10-recipe-army-tempo",
+    "recipe-army-seller": "v10-recipe-army-seller"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

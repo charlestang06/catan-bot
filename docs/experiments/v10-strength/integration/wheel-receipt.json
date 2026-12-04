@@ -1,0 +1,158 @@
+{
+  "agent_release": "v10.0.0",
+  "artifact_role": "integrated stable release",
+  "source_commit": "5de898abb58b79f29b84b1f1f40aeef535178bbe",
+  "source_tree": "5cdd466c5ac5039290c786381db38eed487179d7",
+  "uv": "0.12.13",
+  "receipt_file": "v10.0.0-wheel-receipt.json",
+  "distribution": "colonist-rl",
+  "version": "0.1.0",
+  "wheel": "colonist_rl-0.1.0-py3-none-any.whl",
+  "wheel_bytes": 584805,
+  "wheel_sha256": "a7b3a124aee0475d3544871d200e6ef2bd1ab921b748de390b3ad0d677036ffd",
+  "record_sha256": "acf70053b8771114c5260fd79436b4dd016d96b5082edb6758a0d987834bd513",
+  "wheel_members": 183,
+  "record_digests_verified": 182,
+  "installed_record_digests_verified": 187,
+  "packaged_source_files_verified": 178,
+  "readme_sha256": "d539b3fc948618b25c45e30e7cbb3412570c8e55ce58404d190afe9f5bf81ca8",
+  "checkpoint_tag": "v9-reference-2026-12-04",
+  "checkpoint_base_commit": "4ea6e5e5caf9c2b89f0d855589e8ce4fb1f644bb",
+  "checkpoint_sha256": {
+    "contested_site_weights.json": "e803e7d59fdf600c4189d3c503fa5f98d1504c8399b643749f7a5ca07f3520ca",
+    "human_opening_v1.json": "0e3de8bd7f6f975875303a80488d247cc1512a766d118aa8e0427783de86fe27",
+    "human_spending.json": "d177efc5cc1ee10a74de1b8cd02195287db57f411ed8204f57579c17925399d8",
+    "v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
+    "v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
+    "v9_opening_weights.pt": "42d8fe183cde39aa8aae8cc42fbe2bf612b8dc9b9501b36cda167d3f6fbced46"
+  },
+  "opening_tensor_sha256": "a49cf061b72bfb8b6c38addda1876603c018d1275722a4557cb6d46e3d9c319a",
+  "identities": {
+    "v9": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "stock_class": "DiscardValuePolicy",
+      "market_class": "DynamicTradePolicy"
+    },
+    "v9-discard-value": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "stock_class": "DiscardValuePolicy",
+      "market_class": "DynamicTradePolicy"
+    },
+    "v10-pilot": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "stock_class": "V10Policy",
+      "market_class": "V10TradePolicy"
+    },
+    "v10": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "stock_class": "DiscardValuePolicy",
+      "market_class": "ExchangeLadder"
+    },
+    "v9-hand-forecast": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast",
+      "stock_class": "DiscardValuePolicy",
+      "market_class": "ForecastTradePolicy"
+    },
+    "v10-hand-forecast": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+hand-forecast",
+      "stock_class": "V10Policy",
+      "market_class": "ForecastV10TradePolicy"
+    }
+  },
+  "cli_default": "v10",
+  "forecast_routes": {
+    "v9-hand-forecast": {
+      "underlying_selector": "v9",
+      "underlying_stock_identity": "v9-neural-economic-value+robber-forecast+discard-value",
+      "underlying_market_class": "DynamicTradePolicy",
+      "uses_hand_forecast": true
+    },
+    "v10-hand-forecast": {
+      "underlying_selector": "v10-pilot",
+      "underlying_stock_identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race",
+      "underlying_market_class": "V10TradePolicy",
+      "uses_hand_forecast": true
+    }
+  },
+  "cli_smokes": {
+    "default": {
+      "selector": "v10",
+      "candidate_identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "baseline_identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "steps": 1,
+      "truncated": true
+    },
+    "v9": {
+      "selector": "v9",
+      "candidate_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "baseline_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "steps": 1,
+      "truncated": true
+    },
+    "v9-discard-value": {
+      "selector": "v9-discard-value",
+      "candidate_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "baseline_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "steps": 1,
+      "truncated": true
+    },
+    "v10-pilot": {
+      "selector": "v10-pilot",
+      "candidate_identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "baseline_identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "steps": 1,
+      "truncated": true
+    },
+    "v9-hand-forecast": {
+      "selector": "v9-hand-forecast",
+      "candidate_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast",
+      "baseline_identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1+hand-forecast",
+      "steps": 1,
+      "truncated": true
+    },
+    "v10-hand-forecast": {
+      "selector": "v10-hand-forecast",
+      "candidate_identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+hand-forecast",
+      "baseline_identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+hand-forecast",
+      "steps": 1,
+      "truncated": true
+    }
+  },
+  "exact_offline_builds": 2,
+  "build_from": "two separately extracted git archives of the stated commit",
+  "python": "3.13.2",
+  "dependency_install": "isolated environment, offline uv sync --frozen --no-dev --no-install-project, followed by the built wheel with --no-deps",
+  "engine": {
+    "distribution": "catanatron",
+    "version": "3.3.0",
+    "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "source_url": "https://github.com/bcollazo/catanatron.git",
+    "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "number_placement": "official_spiral",
+    "seed_offset": 1
+  },
+  "lock_sha256": "6f46faa978b8d1bb0ff695f67314a4e1df877270e04da8c28ef13347742d8f49",
+  "installed_dependencies": {
+    "catanatron": "3.3.0",
+    "click": "8.5.0",
+    "cloudpickle": "3.1.2",
+    "Farama-Notifications": "0.0.6",
+    "filelock": "4.2.9",
+    "fsspec": "2026.9.0",
+    "gymnasium": "1.4.0",
+    "Jinja2": "3.1.6",
+    "markdown-it-py": "4.2.0",
+    "MarkupSafe": "3.0.4",
+    "mdurl": "0.1.2",
+    "mpmath": "1.3.0",
+    "networkx": "3.7",
+    "numpy": "2.5.4",
+    "pillow": "13.0.0",
+    "Pygments": "2.21.0",
+    "rich": "15.0.0",
+    "setuptools": "84.2.1",
+    "sympy": "1.14.0",
+    "torch": "2.15.0",
+    "typing_extensions": "4.16.0"
+  }
+}

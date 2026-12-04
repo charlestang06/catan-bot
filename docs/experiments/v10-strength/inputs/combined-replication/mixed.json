@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Does the previously screened combination of stratified economic search, competitive seller response and the fast adaptive proposer win more than pinned V9 on the repeat-offers development boards, with adaptive-only and sequential-price controls?",
+  "boards": [
+    1987555760,
+    1895636572,
+    1377435378,
+    1942678310,
+    1949652212,
+    1892290885
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "ladder": "v10-ladder-market",
+    "combined": "v10-stratified-seller-market"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

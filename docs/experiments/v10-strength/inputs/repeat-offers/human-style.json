@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Does a sequential offer ladder improve on the adaptive proposer and on rebidding, on the same development assignments?",
+  "boards": [
+    1752296395,
+    1512258137,
+    1759501310,
+    1915682656,
+    1397235382,
+    1694419025
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "rebid": "v10-rebid",
+    "ladder": "v10-ladder-market"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

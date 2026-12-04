@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate-both-sides: matched win-rate test in the strong field",
+  "boards": [
+    1577316156,
+    1965107878,
+    1742257652,
+    1955083571,
+    1562161065,
+    1899182579,
+    1688633756,
+    1427829987
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "fast": "v10-fast-market",
+    "seller": "v10-competitive-seller",
+    "fast-seller": "v10-fast-seller",
+    "stratified-market": "v10-stratified-market",
+    "combined": "v10-stratified-seller-market"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

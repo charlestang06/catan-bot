@@ -48,16 +48,17 @@ failure rather than publishing a successful panel result.
 to its cache digest and reports paired wins gained/lost and win-rate differences.
 Read the corresponding `<cache>/<digest>.json` for full per-game diagnostics,
 including trading and decision latency. The CLI also reports cache hits and work
-computed on this invocation. Any unresolved game suppresses that comparison's win
+computed on this invocation. Fresh runs schedule matched policies for each board together
+and rotate which policy starts first, distributing warm-up and host load across arms. Any unresolved game suppresses that comparison's win
 statistics. Results are descriptive, with no automatic promotion or repeated-look
 significance test. Roles label intent; they do not enforce disjoint seed splits.
 
-The runner accepts the default dynamic V9 (`v9`), classic V9 with direct pricing
+The runner accepts the pinned dynamic V9 (`v9`), classic V9 with direct pricing
 (`v9-direct-price` or `v9-dynamic-control`), classic V9 with negotiated pricing
 (`v9-negotiated`), all three named discard policies, all four directed V9 presets,
 `planner`, `heuristic`, and `greedy_no_trade`. To isolate pricing, use `v9-direct-price` and `v9-negotiated`
 as the two arms with the same opponent lineup. Both use classic V9's ordinary
-moves and incoming replies. The default uses the robber forecast and neural
+moves and incoming replies. Pinned V9 uses the robber forecast and neural
 economic model with direct pricing.
 Opponents support the same list except `planner`.
 
@@ -79,10 +80,12 @@ include the tournament-trained human proxy `human-tournament-v2`. Dynamic V9
 game rows record the turn, site and rival reach for each post-setup focal
 settlement in `settlement_claims`. [Study](experiments/v9-learned-contests/README.md)
 
-The V10 prerelease plays through this same evaluator. Select `v10` for all three interventions, `v10-race` or `v10-race-solo` for late purchases, `v10-trade` or `v10-trade-cheap` for trading, and `v10-opening` or `v10-opening-economy` for second settlements. Each uses the pinned V9 base. Quote timing measures focal outgoing evaluations, including decisions to make no offer. A purchase after a settled deal counts at most once per focal proposer turn. [Matched manifests, data and results](experiments/v10/README.md)
+Select `v10` or `v10-ladder` for the qualified sequential price ladder. Use `v9-discard-value` for the pinned benchmark. Each selector also works in an opponent seat. [V10 qualification and frozen games](experiments/v10-strength/QUALIFICATION.md)
+
+Select `v10-ladder-forecast` to supply the ladder’s direct and premium offers with marginal seller forecasts. Across 72 matched development assignments, the plain ladder won 34 and the forecast ladder won 32. The predeclared rule retained the plain ladder as the release default. [Forecast-ladder comparison](experiments/v10-pr34-compare/REPORT.md)
+
+The archived V10 pilot plays through this same evaluator. Select `v10-pilot` or `v10-stock-hands` for its three interventions, `v10-race` or `v10-race-solo` for late purchases, `v10-trade` or `v10-trade-cheap` for trading, and `v10-opening` or `v10-opening-economy` for second settlements. Each uses the pinned V9 base. Quote timing measures focal outgoing evaluations, including decisions to make no offer. A purchase after a settled deal counts at most once per focal proposer turn. [Matched manifests, data and results](experiments/v10/README.md)
 
 An optional `"forecast": {"stride": 20}` field records separate observer replay tapes and evaluation labels in the shared cache. The archived study includes the original digest-checked blocks as `replay-cache.tar.gz`. [Forecast accuracy and original protocol](experiments/opponent-hand-forecast/REPORT.md)
 
-Use `v10` or its alias `v10-hand-forecast` for the V10 trader with improved per-opponent hand estimates and the original scoring rules. The matched control is `v10-stock-hands`. Both work in the focal seat or opponent lineup. [Forecast-only comparison](experiments/v10-forecast-only/README.md)
-
-Use `v9-hand-forecast` or `v10-joint-hand-forecast` to select the earlier experiment that also used joint hand probabilities to score invitations. The optional tape recorder can be enabled independently. [Joint-scoring protocol](experiments/opponent-hand-forecast/live/PROTOCOL.md)
+Select `v10-hand-forecast` for the pilot with marginal seller forecasts, `v10-joint-hand-forecast` for the pilot with joint forecasts, or `v9-hand-forecast` for V9 with joint forecasts. Trackers use the selected seat’s own observable history. Existing checksummed manifests retain their source-bound selector meanings. [Marginal forecast study](experiments/v10-forecast-only/README.md) · [Joint forecast protocol](experiments/opponent-hand-forecast/live/PROTOCOL.md)

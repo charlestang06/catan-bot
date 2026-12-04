@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate: matched win-rate test in the strong field",
+  "boards": [
+    1805521383,
+    1601852639,
+    1399998558,
+    1981889069,
+    1411328025,
+    1558046509,
+    1696564955,
+    1322851775,
+    1907848626,
+    1994186986
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "recipe-all": "v10-recipe-all",
+    "army": "v10-army",
+    "next-seller": "v10-next-seller",
+    "recipe-army": "v10-recipe-army",
+    "recipe-army-tempo": "v10-recipe-army-tempo",
+    "recipe-army-seller": "v10-recipe-army-seller"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-value",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

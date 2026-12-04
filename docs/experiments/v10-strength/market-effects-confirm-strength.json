@@ -1,0 +1,2329 @@
+{
+  "stage": "confirm-strength",
+  "method": {
+    "population": "Resolved games in verified production receipts; reference and candidate share board and focal seat within each field.",
+    "metrics": "Counts are per-game means. Ratios pool numerators and denominators. Wins and fractions are 0\u20131. Price counts resource cards paid per acquired card on settled focal outgoing offers only.",
+    "market": "A quote evaluation can return no offer. A later purchase counts once per settled focal proposer turn and can also use resources from other sources.",
+    "city": "Inclusive table turn 40 fixes a common early landmark. Conditional first-city means omit nonbuilders; paired-city means use only game pairs where both built a city.",
+    "intervals": "Descriptive paired board-cluster percentile bootstrap, 40000 replicates, seed 552017, stratified by field for overall. Ratios are recomputed per replicate. Medians omit undefined paired differences. No multiplicity or policy-selection adjustment."
+  },
+  "assignments": {
+    "strong": {
+      "boards": [
+        2121902972,
+        2060510936,
+        2075808399,
+        2133662536,
+        2062965126,
+        2055788929,
+        2129727052,
+        2075550165,
+        2099673252,
+        2053862536,
+        2110657919,
+        2125380004,
+        2086931514,
+        2103074458,
+        2098347930,
+        2067186080,
+        2057657292,
+        2104827425,
+        2068934468,
+        2092661397,
+        2051632196,
+        2055455124,
+        2138550261,
+        2134449726,
+        2065324666,
+        2086031819,
+        2092753517,
+        2071879515,
+        2062055293,
+        2078763939,
+        2094487775,
+        2073290361,
+        2064837918,
+        2060556991,
+        2125403448,
+        2055486831,
+        2097850480,
+        2108661127,
+        2103876013,
+        2061919606,
+        2088690874,
+        2121184328,
+        2063083355,
+        2071139211,
+        2096584561,
+        2113995468,
+        2102641326,
+        2066210797,
+        2091789927,
+        2081066117,
+        2109373219,
+        2090969037,
+        2091012850,
+        2068092899,
+        2085299473,
+        2083204566,
+        2085324537,
+        2102438906,
+        2099397778,
+        2084280996,
+        2115459788,
+        2122324030,
+        2113027978,
+        2102154644
+      ],
+      "opponents": [
+        "v9-discard-value",
+        "v9-discard-value",
+        "v9-discard-value"
+      ]
+    },
+    "mixed": {
+      "boards": [
+        2107274187,
+        2076462493,
+        2070969567,
+        2087903868,
+        2078135977,
+        2090383517,
+        2053131933,
+        2126424444,
+        2118592663,
+        2092414317,
+        2112425210,
+        2092376440,
+        2124051573,
+        2138023711,
+        2102651065,
+        2118449082,
+        2092349436,
+        2098161300,
+        2068634467,
+        2099323409,
+        2135842656,
+        2068249012,
+        2132917030,
+        2109427111,
+        2137169344,
+        2066374089,
+        2065055474,
+        2082618426,
+        2097390277,
+        2123973038,
+        2136750954,
+        2072924421,
+        2095344298,
+        2073341417,
+        2073136083,
+        2086729309,
+        2088352193,
+        2063422137,
+        2084448713,
+        2134867018,
+        2138133789,
+        2116127600,
+        2094235202,
+        2088482087,
+        2095377784,
+        2101593764,
+        2102937329,
+        2072892629,
+        2058136940,
+        2050267894,
+        2109181989,
+        2094348202,
+        2129373429,
+        2126233047,
+        2079106238,
+        2069433891,
+        2134911018,
+        2118564414,
+        2084935529,
+        2081265897,
+        2051110227,
+        2097825579,
+        2115179524,
+        2100452614
+      ],
+      "opponents": [
+        "v9-discard-heuristic",
+        "heuristic",
+        "greedy_no_trade"
+      ]
+    },
+    "human-style": {
+      "boards": [
+        2116047811,
+        2114720226,
+        2055769765,
+        2133536158,
+        2112781835,
+        2066372634,
+        2066229314,
+        2121472453,
+        2078923510,
+        2071470385,
+        2071792524,
+        2083611938,
+        2108876876,
+        2053900453,
+        2118916482,
+        2056205759,
+        2096752586,
+        2085227759,
+        2073182381,
+        2125676263,
+        2093154373,
+        2106038812,
+        2111406044,
+        2110941125,
+        2088250970,
+        2130681273,
+        2117651346,
+        2063068626,
+        2137104841,
+        2080200693,
+        2099296248,
+        2112774655,
+        2135962505,
+        2069545147,
+        2061352982,
+        2090151090,
+        2108249891,
+        2077836276,
+        2096279425,
+        2081728971,
+        2069071460,
+        2081372672,
+        2069798779,
+        2133274599,
+        2088083115,
+        2054077194,
+        2087473943,
+        2076237902,
+        2078634404,
+        2100664945,
+        2054932067,
+        2139814164,
+        2097404372,
+        2087737383,
+        2093777624,
+        2125241720,
+        2115177575,
+        2119852069,
+        2064087330,
+        2118758440,
+        2067182289,
+        2111400419,
+        2104547793,
+        2065271952
+      ],
+      "opponents": [
+        "human-tournament-v2",
+        "v9-discard-value",
+        "v9-discard-value"
+      ]
+    }
+  },
+  "overall": {
+    "metrics": {
+      "win_rate": {
+        "reference": 0.3307291666666667,
+        "candidate": 0.4361979166666667,
+        "difference": 0.10546875,
+        "paired_board_bootstrap_95": [
+          0.06901041666666663,
+          0.14192708333333331
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.0,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          254,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          335,
+          768
+        ]
+      },
+      "final_vp": {
+        "reference": 7.6796875,
+        "candidate": 8.20703125,
+        "difference": 0.52734375,
+        "paired_board_bootstrap_95": [
+          0.3906249999999991,
+          0.662760416666667
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.5,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          5898,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          6303,
+          768
+        ]
+      },
+      "paid_per_acquired": {
+        "reference": 1.2947383430771424,
+        "candidate": 0.8531384350816853,
+        "difference": -0.4415999079954571,
+        "paired_board_bootstrap_95": [
+          -0.4573538952497206,
+          -0.4257600223905118
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": -0.43315406345067364,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": -0.41861471861471866,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          9080,
+          7013
+        ],
+        "candidate_sum_and_denominator": [
+          9922,
+          11630
+        ]
+      },
+      "cards_paid": {
+        "reference": 11.822916666666666,
+        "candidate": 12.919270833333334,
+        "difference": 1.0963541666666679,
+        "paired_board_bootstrap_95": [
+          0.7239583333333339,
+          1.4700520833333321
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 1.125,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 1.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          9080,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          9922,
+          768
+        ]
+      },
+      "cards_acquired": {
+        "reference": 9.131510416666666,
+        "candidate": 15.143229166666666,
+        "difference": 6.01171875,
+        "paired_board_bootstrap_95": [
+          5.596354166666666,
+          6.4140625
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 6.0,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 6.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          7013,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          11630,
+          768
+        ]
+      },
+      "net_cards": {
+        "reference": -2.69140625,
+        "candidate": 2.2239583333333335,
+        "difference": 4.915364583333334,
+        "paired_board_bootstrap_95": [
+          4.678385416666666,
+          5.154947916666666
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 4.75,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 5.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          -2067,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          1708,
+          768
+        ]
+      },
+      "cards_acquired_per_accepted_offer": {
+        "reference": 1.0640267030799575,
+        "candidate": 1.4658432064532392,
+        "difference": 0.4018165033732817,
+        "paired_board_bootstrap_95": [
+          0.38894835824826485,
+          0.4146702676530805
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.40125021856968,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.3867521367521367,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          7013,
+          6591
+        ],
+        "candidate_sum_and_denominator": [
+          11630,
+          7934
+        ]
+      },
+      "outgoing_offers": {
+        "reference": 26.278645833333332,
+        "candidate": 37.565104166666664,
+        "difference": 11.286458333333332,
+        "paired_board_bootstrap_95": [
+          10.494791666666668,
+          12.070312500000004
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 11.0,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 11.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          20182,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          28850,
+          768
+        ]
+      },
+      "quote_evaluations": {
+        "reference": 48.490885416666664,
+        "candidate": 50.794270833333336,
+        "difference": 2.3033854166666714,
+        "paired_board_bootstrap_95": [
+          1.3971354166666714,
+          3.1940104166666714
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 2.25,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 2.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          37241,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          39010,
+          768
+        ]
+      },
+      "accepted_outgoing_offers": {
+        "reference": 8.58203125,
+        "candidate": 10.330729166666666,
+        "difference": 1.748697916666666,
+        "paired_board_bootstrap_95": [
+          1.4622395833333321,
+          2.03125
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 1.75,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 2.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          6591,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          7934,
+          768
+        ]
+      },
+      "outgoing_acceptance_fraction": {
+        "reference": 0.32657813893568527,
+        "candidate": 0.2750086655112652,
+        "difference": -0.05156947342442009,
+        "paired_board_bootstrap_95": [
+          -0.06089445313509763,
+          -0.04246620333429144
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": -0.055038756055633686,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": -0.056511397662513285,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          6591,
+          20182
+        ],
+        "candidate_sum_and_denominator": [
+          7934,
+          28850
+        ]
+      },
+      "posted_per_quote_evaluation": {
+        "reference": 0.5419295937273435,
+        "candidate": 0.7395539605229429,
+        "difference": 0.19762436679559936,
+        "paired_board_bootstrap_95": [
+          0.18862611512166927,
+          0.2065265097711627
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.1930164760188277,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.19168373130507915,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          20182,
+          37241
+        ],
+        "candidate_sum_and_denominator": [
+          28850,
+          39010
+        ]
+      },
+      "deal_turns": {
+        "reference": 7.27734375,
+        "candidate": 8.39453125,
+        "difference": 1.1171875,
+        "paired_board_bootstrap_95": [
+          0.901041666666667,
+          1.329427083333334
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 1.125,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 1.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          5589,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          6447,
+          768
+        ]
+      },
+      "deal_turns_with_later_purchase": {
+        "reference": 4.483072916666667,
+        "candidate": 5.4140625,
+        "difference": 0.930989583333333,
+        "paired_board_bootstrap_95": [
+          0.752604166666667,
+          1.102864583333334
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 1.0,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 1.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          3443,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          4158,
+          768
+        ]
+      },
+      "purchase_fraction_of_deal_turns": {
+        "reference": 0.6160314904276257,
+        "candidate": 0.6449511400651465,
+        "difference": 0.028919649637520806,
+        "paired_board_bootstrap_95": [
+          0.014204463498436917,
+          0.04331900169496022
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.032909070060772816,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.025000000000000022,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          3443,
+          5589
+        ],
+        "candidate_sum_and_denominator": [
+          4158,
+          6447
+        ]
+      },
+      "focal_rolls": {
+        "reference": 16.6171875,
+        "candidate": 16.434895833333332,
+        "difference": -0.18229166666666785,
+        "paired_board_bootstrap_95": [
+          -0.4296875,
+          0.0625
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": -0.125,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          12762,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          12622,
+          768
+        ]
+      },
+      "acquired_per_focal_roll": {
+        "reference": 0.5495220184923993,
+        "candidate": 0.921407067025828,
+        "difference": 0.37188504853342863,
+        "paired_board_bootstrap_95": [
+          0.3493723489726204,
+          0.3940550540158577
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.37496760658525363,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.3542261904761905,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          7013,
+          12762
+        ],
+        "candidate_sum_and_denominator": [
+          11630,
+          12622
+        ]
+      },
+      "paid_per_focal_roll": {
+        "reference": 0.7114872277072559,
+        "candidate": 0.7860877832356203,
+        "difference": 0.07460055552836442,
+        "paired_board_bootstrap_95": [
+          0.0548400702254647,
+          0.09406516503835348
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.08925219127631723,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.07605552342394445,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          9080,
+          12762
+        ],
+        "candidate_sum_and_denominator": [
+          9922,
+          12622
+        ]
+      },
+      "accepted_offers_per_focal_roll": {
+        "reference": 0.5164551010813352,
+        "candidate": 0.6285850102994771,
+        "difference": 0.11212990921814192,
+        "paired_board_bootstrap_95": [
+          0.09686339375430275,
+          0.12703316469444556
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.11599415498374505,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.10428113553113552,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          6591,
+          12762
+        ],
+        "candidate_sum_and_denominator": [
+          7934,
+          12622
+        ]
+      },
+      "city_reached_fraction": {
+        "reference": 0.7760416666666666,
+        "candidate": 0.81640625,
+        "difference": 0.04036458333333337,
+        "paired_board_bootstrap_95": [
+          0.00911458333333337,
+          0.07161458333333337
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.0,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          596,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          627,
+          768
+        ]
+      },
+      "city_by_table_turn_40_fraction": {
+        "reference": 0.4388020833333333,
+        "candidate": 0.5078125,
+        "difference": 0.06901041666666669,
+        "paired_board_bootstrap_95": [
+          0.033854166666666685,
+          0.10416666666666669
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": 0.0,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.0,
+        "paired_games_with_defined_difference": 768,
+        "reference_sum_and_denominator": [
+          337,
+          768
+        ],
+        "candidate_sum_and_denominator": [
+          390,
+          768
+        ]
+      },
+      "first_city_turn_among_builders": {
+        "reference": 40.493288590604024,
+        "candidate": 37.37639553429027,
+        "difference": -3.1168930563137565,
+        "paired_board_bootstrap_95": [
+          -4.873912975668644,
+          -1.3650660464268165
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": -3.0,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.0,
+        "paired_games_with_defined_difference": 528,
+        "reference_sum_and_denominator": [
+          24134,
+          596
+        ],
+        "candidate_sum_and_denominator": [
+          23435,
+          627
+        ]
+      },
+      "first_city_turn_on_paired_city_games": {
+        "reference": 38.734848484848484,
+        "candidate": 35.515151515151516,
+        "difference": -3.219696969696969,
+        "paired_board_bootstrap_95": [
+          -4.813706367964924,
+          -1.6363554463554497
+        ],
+        "bootstrap_valid_replicates": 40000,
+        "median_paired_board_difference": -2.666666666666666,
+        "paired_boards_with_defined_difference": 192,
+        "median_paired_game_difference": 0.0,
+        "paired_games_with_defined_difference": 528,
+        "reference_sum_and_denominator": [
+          20452,
+          528
+        ],
+        "candidate_sum_and_denominator": [
+          18752,
+          528
+        ]
+      }
+    },
+    "paired_wins": {
+      "gained": 158,
+      "lost": 77,
+      "difference_pp": 10.546875,
+      "board_bootstrap_95_pp": [
+        6.770833333333333,
+        14.192708333333334
+      ],
+      "board_sign_flip_p": 1.5938861586570463e-07,
+      "unresolved": 0
+    },
+    "candidate_quote_counters": {
+      "premium_sale": 14112
+    }
+  },
+  "fields": {
+    "strong": {
+      "metrics": {
+        "win_rate": {
+          "reference": 0.24609375,
+          "candidate": 0.28515625,
+          "difference": 0.0390625,
+          "paired_board_bootstrap_95": [
+            -0.0234375,
+            0.1015625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            63,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            73,
+            256
+          ]
+        },
+        "final_vp": {
+          "reference": 7.48046875,
+          "candidate": 7.671875,
+          "difference": 0.19140625,
+          "paired_board_bootstrap_95": [
+            -0.0390625,
+            0.421875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.125,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1915,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            1964,
+            256
+          ]
+        },
+        "paid_per_acquired": {
+          "reference": 1.3900675024108005,
+          "candidate": 0.8963537180591444,
+          "difference": -0.493713784351656,
+          "paired_board_bootstrap_95": [
+            -0.526539661597751,
+            -0.4604892528122079
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -0.4827722034237183,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": -0.4583333333333333,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2883,
+            2074
+          ],
+          "candidate_sum_and_denominator": [
+            3122,
+            3483
+          ]
+        },
+        "cards_paid": {
+          "reference": 11.26171875,
+          "candidate": 12.1953125,
+          "difference": 0.93359375,
+          "paired_board_bootstrap_95": [
+            0.359375,
+            1.49609375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 1.125,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2883,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            3122,
+            256
+          ]
+        },
+        "cards_acquired": {
+          "reference": 8.1015625,
+          "candidate": 13.60546875,
+          "difference": 5.50390625,
+          "paired_board_bootstrap_95": [
+            4.859375,
+            6.13671875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 5.625,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 6.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2074,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            3483,
+            256
+          ]
+        },
+        "net_cards": {
+          "reference": -3.16015625,
+          "candidate": 1.41015625,
+          "difference": 4.5703125,
+          "paired_board_bootstrap_95": [
+            4.125,
+            5.03125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 4.5,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 4.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            -809,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            361,
+            256
+          ]
+        },
+        "cards_acquired_per_accepted_offer": {
+          "reference": 1.0570846075433231,
+          "candidate": 1.4518549395581493,
+          "difference": 0.39477033201482614,
+          "paired_board_bootstrap_95": [
+            0.371056767487551,
+            0.4185012414503404
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.3963709677419355,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.375,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2074,
+            1962
+          ],
+          "candidate_sum_and_denominator": [
+            3483,
+            2399
+          ]
+        },
+        "outgoing_offers": {
+          "reference": 25.85546875,
+          "candidate": 35.875,
+          "difference": 10.01953125,
+          "paired_board_bootstrap_95": [
+            8.73046875,
+            11.30078125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 9.875,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 10.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            6619,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            9184,
+            256
+          ]
+        },
+        "quote_evaluations": {
+          "reference": 48.625,
+          "candidate": 50.390625,
+          "difference": 1.765625,
+          "paired_board_bootstrap_95": [
+            0.2578125,
+            3.28125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 1.625,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 3.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            12448,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            12900,
+            256
+          ]
+        },
+        "accepted_outgoing_offers": {
+          "reference": 7.6640625,
+          "candidate": 9.37109375,
+          "difference": 1.70703125,
+          "paired_board_bootstrap_95": [
+            1.27734375,
+            2.12890625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 2.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 2.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1962,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2399,
+            256
+          ]
+        },
+        "outgoing_acceptance_fraction": {
+          "reference": 0.2964193987007101,
+          "candidate": 0.2612151567944251,
+          "difference": -0.035204241906285016,
+          "paired_board_bootstrap_95": [
+            -0.04918387453898471,
+            -0.021993562568544997
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -0.025596608510486146,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": -0.035088691796008875,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1962,
+            6619
+          ],
+          "candidate_sum_and_denominator": [
+            2399,
+            9184
+          ]
+        },
+        "posted_per_quote_evaluation": {
+          "reference": 0.5317320051413882,
+          "candidate": 0.711937984496124,
+          "difference": 0.1802059793547358,
+          "paired_board_bootstrap_95": [
+            0.16668534120718465,
+            0.19407216461032217
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.17682718789822008,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.16582327865108665,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            6619,
+            12448
+          ],
+          "candidate_sum_and_denominator": [
+            9184,
+            12900
+          ]
+        },
+        "deal_turns": {
+          "reference": 6.79296875,
+          "candidate": 7.8203125,
+          "difference": 1.02734375,
+          "paired_board_bootstrap_95": [
+            0.67578125,
+            1.375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 1.125,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1739,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2002,
+            256
+          ]
+        },
+        "deal_turns_with_later_purchase": {
+          "reference": 4.09765625,
+          "candidate": 4.9453125,
+          "difference": 0.84765625,
+          "paired_board_bootstrap_95": [
+            0.5625,
+            1.12890625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.75,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1049,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            1266,
+            256
+          ]
+        },
+        "purchase_fraction_of_deal_turns": {
+          "reference": 0.6032202415181138,
+          "candidate": 0.6323676323676324,
+          "difference": 0.029147390849518562,
+          "paired_board_bootstrap_95": [
+            0.003685862155904851,
+            0.05509058523210911
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.019826316701316682,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1049,
+            1739
+          ],
+          "candidate_sum_and_denominator": [
+            1266,
+            2002
+          ]
+        },
+        "focal_rolls": {
+          "reference": 16.484375,
+          "candidate": 16.17578125,
+          "difference": -0.30859375,
+          "paired_board_bootstrap_95": [
+            -0.69140625,
+            0.0859375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -0.625,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            4220,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            4141,
+            256
+          ]
+        },
+        "acquired_per_focal_roll": {
+          "reference": 0.49146919431279623,
+          "candidate": 0.8411011832890606,
+          "difference": 0.34963198897626435,
+          "paired_board_bootstrap_95": [
+            0.31500193523963826,
+            0.38439002309089104
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.3577207919282283,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.3385320819531346,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2074,
+            4220
+          ],
+          "candidate_sum_and_denominator": [
+            3483,
+            4141
+          ]
+        },
+        "paid_per_focal_roll": {
+          "reference": 0.683175355450237,
+          "candidate": 0.7539241729050954,
+          "difference": 0.07074881745485839,
+          "paired_board_bootstrap_95": [
+            0.0404515885190802,
+            0.10098145134300954
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.08832451802062885,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0627626050420168,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2883,
+            4220
+          ],
+          "candidate_sum_and_denominator": [
+            3122,
+            4141
+          ]
+        },
+        "accepted_offers_per_focal_roll": {
+          "reference": 0.46492890995260666,
+          "candidate": 0.5793286645737744,
+          "difference": 0.11439975462116775,
+          "paired_board_bootstrap_95": [
+            0.09154809676903385,
+            0.13711845646484644
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.11518662228109869,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.10428113553113552,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1962,
+            4220
+          ],
+          "candidate_sum_and_denominator": [
+            2399,
+            4141
+          ]
+        },
+        "city_reached_fraction": {
+          "reference": 0.76953125,
+          "candidate": 0.78515625,
+          "difference": 0.015625,
+          "paired_board_bootstrap_95": [
+            -0.04296875,
+            0.07421875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            197,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            201,
+            256
+          ]
+        },
+        "city_by_table_turn_40_fraction": {
+          "reference": 0.38671875,
+          "candidate": 0.4296875,
+          "difference": 0.04296875,
+          "paired_board_bootstrap_95": [
+            -0.0078125,
+            0.09375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            99,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            110,
+            256
+          ]
+        },
+        "first_city_turn_among_builders": {
+          "reference": 42.29441624365482,
+          "candidate": 39.582089552238806,
+          "difference": -2.712326691416017,
+          "paired_board_bootstrap_95": [
+            -5.782417454539651,
+            0.41649793433382
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -2.833333333333332,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 168,
+          "reference_sum_and_denominator": [
+            8332,
+            197
+          ],
+          "candidate_sum_and_denominator": [
+            7956,
+            201
+          ]
+        },
+        "first_city_turn_on_paired_city_games": {
+          "reference": 40.61904761904762,
+          "candidate": 38.095238095238095,
+          "difference": -2.5238095238095255,
+          "paired_board_bootstrap_95": [
+            -5.423760593220338,
+            0.5380116959064338
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -2.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 168,
+          "reference_sum_and_denominator": [
+            6824,
+            168
+          ],
+          "candidate_sum_and_denominator": [
+            6400,
+            168
+          ]
+        }
+      },
+      "paired_wins": {
+        "gained": 42,
+        "lost": 32,
+        "difference_pp": 3.90625,
+        "board_bootstrap_95_pp": [
+          -2.34375,
+          10.15625
+        ],
+        "board_sign_flip_p": 0.269446895144938,
+        "unresolved": 0
+      },
+      "candidate_quote_counters": {
+        "premium_sale": 4072
+      }
+    },
+    "mixed": {
+      "metrics": {
+        "win_rate": {
+          "reference": 0.45703125,
+          "candidate": 0.59765625,
+          "difference": 0.140625,
+          "paired_board_bootstrap_95": [
+            0.078125,
+            0.20703125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            117,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            153,
+            256
+          ]
+        },
+        "final_vp": {
+          "reference": 8.078125,
+          "candidate": 8.7421875,
+          "difference": 0.6640625,
+          "paired_board_bootstrap_95": [
+            0.4296875,
+            0.90234375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.5,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2068,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2238,
+            256
+          ]
+        },
+        "paid_per_acquired": {
+          "reference": 1.229515050167224,
+          "candidate": 0.819376026272578,
+          "difference": -0.41013902389464607,
+          "paired_board_bootstrap_95": [
+            -0.4344023817150437,
+            -0.3852207345223635
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -0.4238338106169976,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": -0.3916666666666666,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2941,
+            2392
+          ],
+          "candidate_sum_and_denominator": [
+            2994,
+            3654
+          ]
+        },
+        "cards_paid": {
+          "reference": 11.48828125,
+          "candidate": 11.6953125,
+          "difference": 0.20703125,
+          "paired_board_bootstrap_95": [
+            -0.4296875,
+            0.84765625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.25,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.5,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2941,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2994,
+            256
+          ]
+        },
+        "cards_acquired": {
+          "reference": 9.34375,
+          "candidate": 14.2734375,
+          "difference": 4.9296875,
+          "paired_board_bootstrap_95": [
+            4.234375,
+            5.640625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 4.75,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 5.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2392,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            3654,
+            256
+          ]
+        },
+        "net_cards": {
+          "reference": -2.14453125,
+          "candidate": 2.578125,
+          "difference": 4.72265625,
+          "paired_board_bootstrap_95": [
+            4.3671875,
+            5.08203125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 4.5,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 5.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            -549,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            660,
+            256
+          ]
+        },
+        "cards_acquired_per_accepted_offer": {
+          "reference": 1.0740907049842838,
+          "candidate": 1.4865744507729861,
+          "difference": 0.4124837457887023,
+          "paired_board_bootstrap_95": [
+            0.38867460130681225,
+            0.4361392845044285
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.4188948306595366,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.3999999999999999,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2392,
+            2227
+          ],
+          "candidate_sum_and_denominator": [
+            3654,
+            2458
+          ]
+        },
+        "outgoing_offers": {
+          "reference": 29.53515625,
+          "candidate": 41.98046875,
+          "difference": 12.4453125,
+          "paired_board_bootstrap_95": [
+            10.99609375,
+            13.8984375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 11.25,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 12.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            7561,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            10747,
+            256
+          ]
+        },
+        "quote_evaluations": {
+          "reference": 49.40234375,
+          "candidate": 51.18359375,
+          "difference": 1.78125,
+          "paired_board_bootstrap_95": [
+            0.10546875,
+            3.41015625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 2.125,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 2.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            12647,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            13103,
+            256
+          ]
+        },
+        "accepted_outgoing_offers": {
+          "reference": 8.69921875,
+          "candidate": 9.6015625,
+          "difference": 0.90234375,
+          "paired_board_bootstrap_95": [
+            0.41015625,
+            1.3984375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.75,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2227,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2458,
+            256
+          ]
+        },
+        "outgoing_acceptance_fraction": {
+          "reference": 0.29453775955561434,
+          "candidate": 0.22871499022983158,
+          "difference": -0.06582276932578277,
+          "paired_board_bootstrap_95": [
+            -0.08118869795632438,
+            -0.050976798529705124
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -0.06512190360504966,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": -0.07346041055718473,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2227,
+            7561
+          ],
+          "candidate_sum_and_denominator": [
+            2458,
+            10747
+          ]
+        },
+        "posted_per_quote_evaluation": {
+          "reference": 0.5978492923222899,
+          "candidate": 0.8201938487369305,
+          "difference": 0.22234455641464057,
+          "paired_board_bootstrap_95": [
+            0.20524662562372328,
+            0.23962502597126914
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.21595939129533992,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.21882748014938957,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            7561,
+            12647
+          ],
+          "candidate_sum_and_denominator": [
+            10747,
+            13103
+          ]
+        },
+        "deal_turns": {
+          "reference": 7.26171875,
+          "candidate": 8.015625,
+          "difference": 0.75390625,
+          "paired_board_bootstrap_95": [
+            0.375,
+            1.140625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.75,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1859,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2052,
+            256
+          ]
+        },
+        "deal_turns_with_later_purchase": {
+          "reference": 4.65625,
+          "candidate": 5.3671875,
+          "difference": 0.7109375,
+          "paired_board_bootstrap_95": [
+            0.375,
+            1.03515625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 1.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1192,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            1374,
+            256
+          ]
+        },
+        "purchase_fraction_of_deal_turns": {
+          "reference": 0.6412049488972565,
+          "candidate": 0.6695906432748538,
+          "difference": 0.028385694377597304,
+          "paired_board_bootstrap_95": [
+            0.0020274527758137348,
+            0.05510593070738453
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.023214285714285687,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.030555555555555558,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1192,
+            1859
+          ],
+          "candidate_sum_and_denominator": [
+            1374,
+            2052
+          ]
+        },
+        "focal_rolls": {
+          "reference": 16.9296875,
+          "candidate": 16.74609375,
+          "difference": -0.18359375,
+          "paired_board_bootstrap_95": [
+            -0.63671875,
+            0.2578125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            4334,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            4287,
+            256
+          ]
+        },
+        "acquired_per_focal_roll": {
+          "reference": 0.551915089986156,
+          "candidate": 0.8523442967109867,
+          "difference": 0.30042920672483064,
+          "paired_board_bootstrap_95": [
+            0.2609669213361925,
+            0.3399453112873087
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.31305857487922706,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.28730158730158734,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2392,
+            4334
+          ],
+          "candidate_sum_and_denominator": [
+            3654,
+            4287
+          ]
+        },
+        "paid_per_focal_roll": {
+          "reference": 0.6785879095523766,
+          "candidate": 0.6983904828551435,
+          "difference": 0.019802573302766913,
+          "paired_board_bootstrap_95": [
+            -0.015729362898760455,
+            0.054897426167144665
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.045342076912962825,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.015789473684210575,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2941,
+            4334
+          ],
+          "candidate_sum_and_denominator": [
+            2994,
+            4287
+          ]
+        },
+        "accepted_offers_per_focal_roll": {
+          "reference": 0.5138440239963082,
+          "candidate": 0.5733613249358526,
+          "difference": 0.059517300939544326,
+          "paired_board_bootstrap_95": [
+            0.032111145289586696,
+            0.08636988656252895
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.07448067632850242,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.048115079365079416,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2227,
+            4334
+          ],
+          "candidate_sum_and_denominator": [
+            2458,
+            4287
+          ]
+        },
+        "city_reached_fraction": {
+          "reference": 0.82421875,
+          "candidate": 0.890625,
+          "difference": 0.06640625,
+          "paired_board_bootstrap_95": [
+            0.01953125,
+            0.1171875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            211,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            228,
+            256
+          ]
+        },
+        "city_by_table_turn_40_fraction": {
+          "reference": 0.53125,
+          "candidate": 0.59375,
+          "difference": 0.0625,
+          "paired_board_bootstrap_95": [
+            0.0,
+            0.12890625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            136,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            152,
+            256
+          ]
+        },
+        "first_city_turn_among_builders": {
+          "reference": 37.44075829383886,
+          "candidate": 34.75877192982456,
+          "difference": -2.6819863640143,
+          "paired_board_bootstrap_95": [
+            -5.58878430719185,
+            0.09130268189425128
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 198,
+          "reference_sum_and_denominator": [
+            7900,
+            211
+          ],
+          "candidate_sum_and_denominator": [
+            7925,
+            228
+          ]
+        },
+        "first_city_turn_on_paired_city_games": {
+          "reference": 36.47979797979798,
+          "candidate": 32.823232323232325,
+          "difference": -3.656565656565654,
+          "paired_board_bootstrap_95": [
+            -6.088669950738915,
+            -1.3000000000000043
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -3.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 198,
+          "reference_sum_and_denominator": [
+            7223,
+            198
+          ],
+          "candidate_sum_and_denominator": [
+            6499,
+            198
+          ]
+        }
+      },
+      "paired_wins": {
+        "gained": 54,
+        "lost": 18,
+        "difference_pp": 14.0625,
+        "board_bootstrap_95_pp": [
+          7.421875,
+          20.703125
+        ],
+        "board_sign_flip_p": 0.00011053506750613451,
+        "unresolved": 0
+      },
+      "candidate_quote_counters": {
+        "premium_sale": 5869
+      }
+    },
+    "human-style": {
+      "metrics": {
+        "win_rate": {
+          "reference": 0.2890625,
+          "candidate": 0.42578125,
+          "difference": 0.13671875,
+          "paired_board_bootstrap_95": [
+            0.0703125,
+            0.19921875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.25,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            74,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            109,
+            256
+          ]
+        },
+        "final_vp": {
+          "reference": 7.48046875,
+          "candidate": 8.20703125,
+          "difference": 0.7265625,
+          "paired_board_bootstrap_95": [
+            0.48828125,
+            0.9609375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.75,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1915,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2101,
+            256
+          ]
+        },
+        "paid_per_acquired": {
+          "reference": 1.2783667059285433,
+          "candidate": 0.8470954818606722,
+          "difference": -0.4312712240678711,
+          "paired_board_bootstrap_95": [
+            -0.45598554473874797,
+            -0.40620234212276735
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -0.41435209027134046,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": -0.4183473389355743,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            3256,
+            2547
+          ],
+          "candidate_sum_and_denominator": [
+            3806,
+            4493
+          ]
+        },
+        "cards_paid": {
+          "reference": 12.71875,
+          "candidate": 14.8671875,
+          "difference": 2.1484375,
+          "paired_board_bootstrap_95": [
+            1.41796875,
+            2.87890625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 1.625,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 2.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            3256,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            3806,
+            256
+          ]
+        },
+        "cards_acquired": {
+          "reference": 9.94921875,
+          "candidate": 17.55078125,
+          "difference": 7.6015625,
+          "paired_board_bootstrap_95": [
+            6.8359375,
+            8.3828125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 7.625,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 7.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2547,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            4493,
+            256
+          ]
+        },
+        "net_cards": {
+          "reference": -2.76953125,
+          "candidate": 2.68359375,
+          "difference": 5.453125,
+          "paired_board_bootstrap_95": [
+            5.03125,
+            5.8828125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 5.125,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 5.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            -709,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            687,
+            256
+          ]
+        },
+        "cards_acquired_per_accepted_offer": {
+          "reference": 1.0603663613655288,
+          "candidate": 1.4601884952876178,
+          "difference": 0.3998221339220891,
+          "paired_board_bootstrap_95": [
+            0.37970391374626994,
+            0.4201436045110153
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.3923245614035089,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.3930402930402932,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2547,
+            2402
+          ],
+          "candidate_sum_and_denominator": [
+            4493,
+            3077
+          ]
+        },
+        "outgoing_offers": {
+          "reference": 23.4453125,
+          "candidate": 34.83984375,
+          "difference": 11.39453125,
+          "paired_board_bootstrap_95": [
+            10.06640625,
+            12.7265625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 11.5,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 10.5,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            6002,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            8919,
+            256
+          ]
+        },
+        "quote_evaluations": {
+          "reference": 47.4453125,
+          "candidate": 50.80859375,
+          "difference": 3.36328125,
+          "paired_board_bootstrap_95": [
+            1.94140625,
+            4.82421875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 2.625,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 3.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            12146,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            13007,
+            256
+          ]
+        },
+        "accepted_outgoing_offers": {
+          "reference": 9.3828125,
+          "candidate": 12.01953125,
+          "difference": 2.63671875,
+          "paired_board_bootstrap_95": [
+            2.08984375,
+            3.1875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 2.5,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 2.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2402,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            3077,
+            256
+          ]
+        },
+        "outgoing_acceptance_fraction": {
+          "reference": 0.40019993335554815,
+          "candidate": 0.34499383338939343,
+          "difference": -0.05520609996615472,
+          "paired_board_bootstrap_95": [
+            -0.07416329635231105,
+            -0.03545455121774882
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -0.06879706780006489,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": -0.0566584564860427,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2402,
+            6002
+          ],
+          "candidate_sum_and_denominator": [
+            3077,
+            8919
+          ]
+        },
+        "posted_per_quote_evaluation": {
+          "reference": 0.49415445414128106,
+          "candidate": 0.6857076958560775,
+          "difference": 0.19155324171479643,
+          "paired_board_bootstrap_95": [
+            0.1757274453574136,
+            0.20671141801561174
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.19091052119555224,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.18612957514559345,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            6002,
+            12146
+          ],
+          "candidate_sum_and_denominator": [
+            8919,
+            13007
+          ]
+        },
+        "deal_turns": {
+          "reference": 7.77734375,
+          "candidate": 9.34765625,
+          "difference": 1.5703125,
+          "paired_board_bootstrap_95": [
+            1.1875,
+            1.953125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 1.5,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1991,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            2393,
+            256
+          ]
+        },
+        "deal_turns_with_later_purchase": {
+          "reference": 4.6953125,
+          "candidate": 5.9296875,
+          "difference": 1.234375,
+          "paired_board_bootstrap_95": [
+            0.9296875,
+            1.53125
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 1.25,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 1.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1202,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            1518,
+            256
+          ]
+        },
+        "purchase_fraction_of_deal_turns": {
+          "reference": 0.6037167252636866,
+          "candidate": 0.6343501880484748,
+          "difference": 0.03063346278478818,
+          "paired_board_bootstrap_95": [
+            0.005885829617574803,
+            0.054700098030678136
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.04206331837910787,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0307692307692308,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            1202,
+            1991
+          ],
+          "candidate_sum_and_denominator": [
+            1518,
+            2393
+          ]
+        },
+        "focal_rolls": {
+          "reference": 16.4375,
+          "candidate": 16.3828125,
+          "difference": -0.0546875,
+          "paired_board_bootstrap_95": [
+            -0.47265625,
+            0.37890625
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            4208,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            4194,
+            256
+          ]
+        },
+        "acquired_per_focal_roll": {
+          "reference": 0.6052756653992395,
+          "candidate": 1.0712923223652837,
+          "difference": 0.4660166569660442,
+          "paired_board_bootstrap_95": [
+            0.42415424746556774,
+            0.508387722573833
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.4720837487537389,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.44599844599844596,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2547,
+            4208
+          ],
+          "candidate_sum_and_denominator": [
+            4493,
+            4194
+          ]
+        },
+        "paid_per_focal_roll": {
+          "reference": 0.7737642585551331,
+          "candidate": 0.9074868860276586,
+          "difference": 0.1337226274725255,
+          "paired_board_bootstrap_95": [
+            0.09763944326179826,
+            0.1695443733332821
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.12221956787174176,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.14250700280112044,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            3256,
+            4208
+          ],
+          "candidate_sum_and_denominator": [
+            3806,
+            4194
+          ]
+        },
+        "accepted_offers_per_focal_roll": {
+          "reference": 0.5708174904942965,
+          "candidate": 0.7336671435383881,
+          "difference": 0.1628496530440916,
+          "paired_board_bootstrap_95": [
+            0.13507434778306762,
+            0.19104889263793798
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.15462587516557186,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.16666666666666666,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            2402,
+            4208
+          ],
+          "candidate_sum_and_denominator": [
+            3077,
+            4194
+          ]
+        },
+        "city_reached_fraction": {
+          "reference": 0.734375,
+          "candidate": 0.7734375,
+          "difference": 0.0390625,
+          "paired_board_bootstrap_95": [
+            -0.01953125,
+            0.09375
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            188,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            198,
+            256
+          ]
+        },
+        "city_by_table_turn_40_fraction": {
+          "reference": 0.3984375,
+          "candidate": 0.5,
+          "difference": 0.1015625,
+          "paired_board_bootstrap_95": [
+            0.03515625,
+            0.16796875
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": 0.0,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 256,
+          "reference_sum_and_denominator": [
+            102,
+            256
+          ],
+          "candidate_sum_and_denominator": [
+            128,
+            256
+          ]
+        },
+        "first_city_turn_among_builders": {
+          "reference": 42.03191489361702,
+          "candidate": 38.15151515151515,
+          "difference": -3.880399742101872,
+          "paired_board_bootstrap_95": [
+            -7.087157866204613,
+            -0.6087582943162849
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -5.166666666666664,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 162,
+          "reference_sum_and_denominator": [
+            7902,
+            188
+          ],
+          "candidate_sum_and_denominator": [
+            7554,
+            198
+          ]
+        },
+        "first_city_turn_on_paired_city_games": {
+          "reference": 39.53703703703704,
+          "candidate": 36.129629629629626,
+          "difference": -3.407407407407412,
+          "paired_board_bootstrap_95": [
+            -6.375775401069518,
+            -0.5194564694564656
+          ],
+          "bootstrap_valid_replicates": 40000,
+          "median_paired_board_difference": -2.333333333333332,
+          "paired_boards_with_defined_difference": 64,
+          "median_paired_game_difference": 0.0,
+          "paired_games_with_defined_difference": 162,
+          "reference_sum_and_denominator": [
+            6405,
+            162
+          ],
+          "candidate_sum_and_denominator": [
+            5853,
+            162
+          ]
+        }
+      },
+      "paired_wins": {
+        "gained": 62,
+        "lost": 27,
+        "difference_pp": 13.671875,
+        "board_bootstrap_95_pp": [
+          7.03125,
+          19.921875
+        ],
+        "board_sign_flip_p": 0.00019468209393380675,
+        "unresolved": 0
+      },
+      "candidate_quote_counters": {
+        "premium_sale": 4171
+      }
+    }
+  }
+}

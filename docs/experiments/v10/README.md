@@ -1,6 +1,8 @@
 # V10 research prerelease
 
-Combined V10 won **16 of 48** paired seat assignments. Pinned V9 won **22 of 48**. V10 gained four wins and lost ten, a difference of **−12.5 percentage points** across the three equally weighted benchmark fields. The descriptive 95% stratified board-bootstrap interval was −20.8 to 0.0 points, and the two-sided board sign-flip diagnostic was 0.156. All 96 confirmation games finished. This original release is available as `v10-stock-hands`. Current `v10` uses improved hand estimates for outgoing offers. [Hand-estimate comparison](../v10-forecast-only/README.md) V9 remains the default and the frozen benchmarking reference. [Frozen protocol and gate](PROTOCOL.md) · [Numerical results](summary.json)
+Combined V10 won **16 of 48** paired seat assignments. Pinned V9 won **22 of 48**. V10 gained four wins and lost ten, a difference of **−12.5 percentage points** across the three equally weighted benchmark fields. The descriptive 95% stratified board-bootstrap interval was −20.8 to 0.0 points, and the two-sided board sign-flip diagnostic was 0.156. All 96 confirmation games finished. The original `v10` prerelease tag preserves this experiment. Select it with `v10-pilot` or `v10-stock-hands`. Its marginal-forecast derivative is `v10-hand-forecast` and its joint-forecast derivative is `v10-joint-hand-forecast`. Pinned V9 remains the benchmarking reference. [Frozen protocol and gate](PROTOCOL.md) · [Numerical results](summary.json)
+
+The current `v10` default is the plain sequential price ladder, also named `v10-ladder`. [Four-arm comparison and release decision](../v10-pr34-compare/REPORT.md)
 
 | Fresh confirmation field | V9 wins / 16 | V10 wins / 16 | V10 gains / losses |
 | --- | ---: | ---: | ---: |
@@ -37,7 +39,7 @@ After seeing the confirmation result, we ran a separate diagnostic on three unus
 
 ## Play and reproduce
 
-To play the policy measured here, use `uv run colonist-rl simulate --candidate v10-stock-hands --baseline v9-discard-value --games 4`, or launch desktop Practice with `./integrations/jsettlers/play.sh --v10-stock-hands`. Four independent V10 workers completed a 56-turn JSettlers2 game with 24 settled player trades and zero worker fallbacks. [Native receipt and replay](native/README.md)
+Use `uv run colonist-rl simulate --candidate v10-pilot --baseline v9-discard-value --games 4`, or launch desktop Practice with `./integrations/jsettlers/play.sh --v10-pilot`. Four independent V10 workers completed a 56-turn JSettlers2 game with 24 settled player trades and zero worker fallbacks. [Native receipt and replay](native/README.md)
 
 The policy source is frozen in commit `6717f23`. One mixed board replayed with the unmodified reference tag matched all four focal seats on every pre-existing non-timing game field. The archived full-game records include one digest-checked block per arm and board, with all four seats. [Reference replay](reference-check.json) · [Input manifests](manifests/) · [Bound sources and runner results](records/) · [Game cache](cache.tar.gz)
 
@@ -49,12 +51,10 @@ tar -xzf docs/experiments/v10/cache.tar.gz -C runs/v10-receipts
 uv run python docs/experiments/v10/analyze.py runs/v10-receipts
 ```
 
-To replay the original panel, run the frozen `6717f23` package with a fresh output directory. An empty cache recomputes all games. Use the same environment and archived cache to verify a cached replay.
+To replay a panel, use a fresh output directory. An empty cache recomputes all games. Use the same environment and archived cache to verify a cached replay.
 
 ```sh
-mkdir -p runs/v10-replay/frozen
-git archive 6717f23 src pyproject.toml | tar -x -C runs/v10-replay/frozen
-PYTHONPATH=runs/v10-replay/frozen/src PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   uv run python -m colonist_rl.v9_research \
   --manifest docs/experiments/v10/manifests/strong.json \
   --output runs/v10-replay/strong --cache runs/v10-receipts --workers 2

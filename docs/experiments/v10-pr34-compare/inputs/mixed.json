@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Does the qualified ladder gain by using PR34 forecast hand marginals?",
+  "reference": "reference",
+  "arms": {
+    "reference": "v9-discard-value",
+    "ladder": "v10-ladder",
+    "forecast": "v10-hand-forecast",
+    "forecast_ladder": "v10-ladder-forecast"
+  },
+  "boards": [
+    1465352631,
+    1465565587,
+    1465402074,
+    1465767427,
+    1465518112,
+    1465048754
+  ],
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}

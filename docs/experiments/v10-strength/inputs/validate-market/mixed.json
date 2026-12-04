@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength validate-market: matched win-rate test in the mixed field",
+  "boards": [
+    1889091568,
+    1763650931,
+    1488339245,
+    1344781211,
+    1371866888,
+    1800265396,
+    1365913806,
+    1838955920,
+    1379897564,
+    1684501348,
+    1826116603,
+    1353969611
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "adaptive": "v10-adaptive-market",
+    "frontier-army": "v10-table-frontier-army",
+    "combined": "v10-table-frontier-army-adaptive"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
