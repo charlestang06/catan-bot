@@ -42,7 +42,7 @@ def test_acceptance_funds_a_ninth_point_players_winning_city():
 
 def _assert_trade_fork(game, offer, winning_build):
     incoming = game.offer_trade(offer)
-    baseline = PlannerPolicy().act(incoming)
+    baseline = PlannerPolicy(exact_trades=False).act(incoming)
     guarded = protect_against_winning_trade(incoming, baseline)
     assert baseline.kind == "ACCEPT_TRADE"
     assert guarded.kind == "REJECT_TRADE"

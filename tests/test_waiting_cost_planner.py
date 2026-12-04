@@ -40,7 +40,7 @@ def test_only_first_settlement_is_priced_and_repeated_observations_keep_menu_ide
         return quote
 
     monkeypatch.setattr(waiting_cost, "price_waiting_cost", record)
-    stock = PlannerPolicy()
+    stock = PlannerPolicy(exact_trades=False)
     actor = PlannerPolicy(waiting_cost=True)
     stock.destination_plan.remember(49, ())
     actor.destination_plan.remember(49, ())

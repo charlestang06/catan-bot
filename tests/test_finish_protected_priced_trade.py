@@ -41,11 +41,22 @@ def test_priced_proposal_preserves_proven_bank_then_longest_road():
     assert policy.act(view) is proof.action
 
 
-def test_legal_two_for_one_city_offer_survives_without_a_proven_finish():
+def test_two_for_one_city_offer_requires_a_partner_at_or_below_our_public_score():
     view = _view("nonwinning")
     assert search_turn_win(view).proof is None
     policy = PlannerPolicy()
+    # The original seller and both alternatives are one public point ahead.
+    assert policy.propose(view) is None
+    assert [p.victory_points for p in view.players] == [5, 6, 6, 6]
+    old = PlannerPolicy(exact_trades=False).propose(view)
+    view = replace(
+        view,
+        players=tuple(
+            replace(p, victory_points=5) if p.player_id == 2 else p for p in view.players
+        ),
+    )
     offer = policy.propose(view)
+    assert offer == old
     assert offer == priced_trade.propose_priced_trade(view)
     assert (offer.recipient, offer.give, offer.receive) == (2, (2, 0, 0, 0, 0), (0, 0, 0, 0, 1))
     assert validate_trade_offer(offer, view, view.context)

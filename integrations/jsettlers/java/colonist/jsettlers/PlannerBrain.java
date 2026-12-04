@@ -257,16 +257,17 @@ final class PlannerBrain extends SOCRobotBrain {
     @Override
     protected void planAndDoActionForPLAY1() {
         plannerRoadBuilding = false;
-        if (workerFailed) {
-            super.planAndDoActionForPLAY1();
-            return;
-        }
         boolean propose = robotParameters.getTradeFlag() == 1 && !game.isGameOptionSet("NT")
                 && offeredTurn != game.getTurnCount();
-        Choice action = choose("PLAY_TURN", normalMenu(), 0, 0, ourPlayerData.getResources(), propose, null);
+        Choice action = workerFailed ? null
+                : choose("PLAY_TURN", normalMenu(), 0, 0, ourPlayerData.getResources(), propose, null);
         if (action == null) {
-            if (!waitingForTradeResponse)
+            if (!waitingForTradeResponse) {
+                // Only the planner prices player offers. Native bank trades and builds
+                // still run after the player-trading stage is marked complete.
+                setDoneTrading(true);
                 super.planAndDoActionForPLAY1();
+            }
             return;
         }
         switch (action.kind) {
@@ -453,9 +454,7 @@ final class PlannerBrain extends SOCRobotBrain {
             return SOCRobotNegotiator.REJECT_OFFER;
         List<Choice> menu = Arrays.asList(new Choice("REJECT_TRADE"), new Choice("ACCEPT_TRADE"));
         Choice action = choose("TRADE_RESPONSE", menu, 0, 0, ourPlayerData.getResources(), false, offer);
-        if (action == null)
-            return super.considerOffer(offer);
-        return action.kind.equals("ACCEPT_TRADE")
+        return action != null && action.kind.equals("ACCEPT_TRADE")
                 ? SOCRobotNegotiator.ACCEPT_OFFER : SOCRobotNegotiator.REJECT_OFFER;
     }
 

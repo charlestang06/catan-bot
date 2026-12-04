@@ -18,7 +18,7 @@ def test_cli_runs_named_planner_candidate(command, capsys):
     assert result["candidate"] == "planner"
     assert (
         result["candidate_identity"]
-        == "public-planner-v8+fourth-seat-road-grant+protected-pricing+conditional-logit-road-dev-v1"
+        == "public-planner-v8+fourth-seat-road-grant+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1"
     )
     assert result["action_mode"] == "deterministic_planner"
     assert result["baseline"] == "heuristic"
@@ -60,16 +60,17 @@ def test_named_planner_runs_each_seat_with_a_fresh_actor_and_corrected_topology(
 
 @pytest.mark.parametrize("pricing", [None, "learned", "protected"])
 def test_cli_price_selection_controls_real_fallback_offers(capsys, monkeypatch, pricing):
+    from colonist_rl.planner.exact_trade import meets_trade_requirements
     from colonist_rl.simulator import FourPlayerGame
 
     sent = []
     original = FourPlayerGame.offer_trade
 
     def record(env, offer):
-        result = original(env, offer)
         if offer.proposer == 0:
+            assert meets_trade_requirements(env.observe(offer.proposer), offer)
             sent.append(offer)
-        return result
+        return original(env, offer)
 
     monkeypatch.setattr(FourPlayerGame, "offer_trade", record)
     status = main(
@@ -84,8 +85,8 @@ def test_cli_price_selection_controls_real_fallback_offers(capsys, monkeypatch, 
     suffix = "protected-pricing-v1" if pricing == "protected" else (
         "protected-pricing+conditional-logit-road-dev-v1"
     )
-    assert result["candidate_identity"] == f"public-planner-v8+fourth-seat-road-grant+{suffix}"
-    assert len(sent) == result["focal_offers"]
+    assert result["candidate_identity"] == f"public-planner-v8+fourth-seat-road-grant+{suffix}+exact-need-v1"
+    assert 0 < len(sent) == result["focal_offers"]
     assert any(offer.offer_id.startswith("choice-") for offer in sent) == (pricing != "protected")
 
 
@@ -118,7 +119,7 @@ def test_python_planner_evaluation_initiates_priced_offers_by_default(evaluate):
     assert result.get("focal_offers", 0) > 0
     assert (
         result["candidate_identity"]
-        == "public-planner-v8+fourth-seat-road-grant+protected-pricing+conditional-logit-road-dev-v1"
+        == "public-planner-v8+fourth-seat-road-grant+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1"
     )
 
 

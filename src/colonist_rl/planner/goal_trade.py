@@ -162,7 +162,7 @@ class GoalTradePlannerPolicy(PlannerPolicy):
 
     trade_identity = "goal-directed-one-for-one-v1"
 
-    def propose(self, view: Observation) -> TradeOffer | None:
+    def _propose(self, view: Observation) -> TradeOffer | None:
         if immediate_win_action(view) is not None:
             return None
         return propose_goal_trade(view)
