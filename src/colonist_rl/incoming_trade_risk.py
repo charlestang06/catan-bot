@@ -141,6 +141,48 @@ def hand_after_trade(
     return tuple(h - g + r for h, g, r in zip(hand, give, receive, strict=True))
 
 
+def protect_against_winning_trade(view: Observation, action: Action) -> Action:
+    """Decline if the exchange makes a one-build win certain from public cards."""
+    offer = view.context.offer
+    if (
+        action.kind != "ACCEPT_TRADE"
+        or view.context.kind != "TRADE_RESPONSE"
+        or offer is None
+        or not validate_trade_offer(offer, view, view.context)
+    ):
+        return action
+    proposer = next(p for p in view.players if p.player_id == offer.proposer)
+    needed = view.rules.victory_points - proposer.victory_points
+    if not 1 <= needed <= 3:  # A settlement that also takes Longest Road can score three.
+        return action
+
+    # The offer itself discloses cards. Combine it with public bounds and the
+    # total hand size, without assuming a distribution for the unknown cards.
+    count = proposer.resource_count
+    belief = next((b for b in view.beliefs if b.player_id == proposer.player_id), None)
+    lower = tuple(map(max, offer.give, belief.lower)) if belief else offer.give
+    upper = belief.upper if belief else (count,) * len(lower)
+    upper_total = sum(upper)
+    if sum(lower) > count or upper_total < count or any(lo > hi for lo, hi in zip(lower, upper)):
+        return action
+    lower = tuple(max(lo, count - (upper_total - hi)) for lo, hi in zip(lower, upper))
+    after = hand_after_trade(lower, offer.give, offer.receive)
+    options = point_build_options(view, proposer.player_id)
+    # Even if an unknown card might already fund a win, don't make it certain.
+    before_points = affordable_build_points(lower, options)
+    after_points = affordable_build_points(after, options)
+    if not before_points < needed <= after_points:
+        return action
+    return next(
+        (
+            a
+            for a in view.legal_actions
+            if a.kind == "REJECT_TRADE" and a.offer_id == offer.offer_id
+        ),
+        action,
+    )
+
+
 def assess_incoming(view: Observation) -> IncomingRisk:
     """Compare one-build availability on both sides using only the recipient's view."""
     offer = view.context.offer

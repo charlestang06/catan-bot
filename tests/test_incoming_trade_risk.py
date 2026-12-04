@@ -1,7 +1,11 @@
 from dataclasses import replace
 
 from colonist_rl.contracts import Action, Building, DecisionContext, ResourceBelief, TradeOffer
-from colonist_rl.incoming_trade_risk import IncomingTradeRiskPolicy, assess_incoming
+from colonist_rl.incoming_trade_risk import (
+    IncomingTradeRiskPolicy,
+    assess_incoming,
+    protect_against_winning_trade,
+)
 from colonist_rl.simulator import corrected_game
 
 
@@ -62,3 +66,28 @@ def test_particle_moments_are_not_used_for_the_proposers_estimate():
     view = _view()
     poisoned = replace(view.beliefs[0], expected=(999,) * 5, variance=(999,) * 5)
     assert assess_incoming(view) == assess_incoming(replace(view, beliefs=(poisoned,)))
+
+
+def test_gui_trade_response_requires_public_evidence_of_a_winning_build():
+    view = _view()
+    accept = view.legal_actions[-1]
+    assert protect_against_winning_trade(view, accept) is view.legal_actions[0]
+    # The same high score and exact price with one unaccounted-for wheat
+    # doesn't guarantee the buyer can upgrade a settlement after trading.
+    uncertain = replace(view.beliefs[0], lower=(1, 0, 0, 1, 2), upper=(2, 1, 1, 2, 3), exact=False)
+    assert protect_against_winning_trade(replace(view, beliefs=(uncertain,)), accept) is accept
+    no_city = replace(view, buildings=tuple(b for b in view.buildings if b.owner != 1))
+    assert protect_against_winning_trade(no_city, accept) is accept
+
+
+def test_gui_can_trade_when_proposer_already_holds_a_visible_winning_build():
+    view = _view()
+    known = (1, 0, 0, 2, 3)
+    view = replace(
+        view,
+        beliefs=(ResourceBelief(1, known, known, known, (0,) * 5, exact=True),),
+        players=tuple(
+            replace(p, resource_count=sum(known)) if p.player_id == 1 else p for p in view.players
+        ),
+    )
+    assert protect_against_winning_trade(view, view.legal_actions[1]) is view.legal_actions[1]
