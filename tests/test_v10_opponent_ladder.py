@@ -134,3 +134,31 @@ def test_shadow_counts_later_real_histories_and_overlapping_changes():
         c["followup_opportunities_on_changed_turn"],
         c["withheld_offers"],
     ) == (1, 1, 2, 1, 1)
+
+
+def test_analysis_refuses_a_different_package_before_loading_results(monkeypatch):
+    import json
+    import runpy
+    from pathlib import Path
+
+    import pytest
+
+    directory = Path(__file__).resolve().parents[1] / "docs/experiments/v10-opponent-ladder"
+    verifier = runpy.run_path(str(directory / "report.py"))["verify_inputs"]
+    protocol = json.loads((directory / "protocol.json").read_bytes())
+    monkeypatch.setitem(
+        verifier.__globals__, "identity", lambda: {**protocol["runtime"], "source": "changed"}
+    )
+    with pytest.raises(ValueError, match="frozen study"):
+        verifier(protocol)
+    from hashlib import sha256
+    from random import Random
+
+    selected = []
+    for field in protocol["fields"]:
+        manifest = (
+            directory.parent / "v10-strength" / "inputs" / "opponent-ladder" / f"{field}.json"
+        )
+        assert sha256(manifest.read_bytes()).hexdigest() == protocol["manifests_sha256"][field]
+        selected.extend(json.loads(manifest.read_bytes())["boards"])
+    assert selected == Random(protocol["board_seed"]).sample(range(*protocol["range"]), 15)
