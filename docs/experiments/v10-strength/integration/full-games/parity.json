@@ -1,0 +1,637 @@
+{
+  "status": "verified",
+  "integrated_commit": "5de898abb58b79f29b84b1f1f40aeef535178bbe",
+  "original_results_commit": "3773bf8a10bf1b64d9863db2979eee2e68472463",
+  "contract_sha256": "2603ef908658c8efa92162b89ec428e5ea060ad4a5e14c76722935afbe06a899",
+  "original_receipt_archive_sha256": "ce587492e816161e944b22b6258ac6919d8585994ad40fc935631c797a0151f0",
+  "new_timing": "gameplay_latency_seconds",
+  "excluded_wall_clock": [
+    "decision_latency_ms_mean",
+    "decision_latency_ms_p95",
+    "discard_latency_ms_mean",
+    "discard_latency_ms_p95",
+    "quote_latency_ms_mean",
+    "quote_latency_ms_p95"
+  ],
+  "fields": {
+    "strong": {
+      "boards": [
+        2121902972,
+        2060510936
+      ],
+      "arms": {
+        "reference": {
+          "wins": 0,
+          "games": [
+            {
+              "board": 2121902972,
+              "seat": 0,
+              "winner": 2,
+              "focal_win": false,
+              "steps": 436,
+              "old_behavior_sha256": "32477b4f861446fd93683b68abfbe85f3b584d6ef8f68825dee3b3f62a0bd999",
+              "new_behavior_sha256": "32477b4f861446fd93683b68abfbe85f3b584d6ef8f68825dee3b3f62a0bd999",
+              "original_cache_block": "889518a18fbda8fdba72b6b722da82dbf6500900e18e67ea9d6385b9f315c32b",
+              "integrated_cache_block": "798890e656abab7570f7b49f56eb6e2c5cbba27272526d757f5629a844d6d211"
+            },
+            {
+              "board": 2121902972,
+              "seat": 1,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 338,
+              "old_behavior_sha256": "005a493f3451098e6a1a9c883e0d3a8179fbcf1f9c2e4774bf0ca43507518b3e",
+              "new_behavior_sha256": "005a493f3451098e6a1a9c883e0d3a8179fbcf1f9c2e4774bf0ca43507518b3e",
+              "original_cache_block": "889518a18fbda8fdba72b6b722da82dbf6500900e18e67ea9d6385b9f315c32b",
+              "integrated_cache_block": "798890e656abab7570f7b49f56eb6e2c5cbba27272526d757f5629a844d6d211"
+            },
+            {
+              "board": 2121902972,
+              "seat": 2,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 319,
+              "old_behavior_sha256": "4a0811e56ea7a9a10121d5594324d74e54f7a6b5fb848c6aca9b2c140ceef655",
+              "new_behavior_sha256": "4a0811e56ea7a9a10121d5594324d74e54f7a6b5fb848c6aca9b2c140ceef655",
+              "original_cache_block": "889518a18fbda8fdba72b6b722da82dbf6500900e18e67ea9d6385b9f315c32b",
+              "integrated_cache_block": "798890e656abab7570f7b49f56eb6e2c5cbba27272526d757f5629a844d6d211"
+            },
+            {
+              "board": 2121902972,
+              "seat": 3,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 263,
+              "old_behavior_sha256": "f71ae0e67b5495b462d3ae3394259f7d62e6035718cea5ec670edb6714ec0ff7",
+              "new_behavior_sha256": "f71ae0e67b5495b462d3ae3394259f7d62e6035718cea5ec670edb6714ec0ff7",
+              "original_cache_block": "889518a18fbda8fdba72b6b722da82dbf6500900e18e67ea9d6385b9f315c32b",
+              "integrated_cache_block": "798890e656abab7570f7b49f56eb6e2c5cbba27272526d757f5629a844d6d211"
+            },
+            {
+              "board": 2060510936,
+              "seat": 0,
+              "winner": 3,
+              "focal_win": false,
+              "steps": 410,
+              "old_behavior_sha256": "1a36ac389d2c11f5c40a75ce84834b6a2ae13badeb294021f918626a72f03c90",
+              "new_behavior_sha256": "1a36ac389d2c11f5c40a75ce84834b6a2ae13badeb294021f918626a72f03c90",
+              "original_cache_block": "40c762d1f89a8bdcdf4661b6d689fd45fb7fb54a8f761b84b6608d5bad042fae",
+              "integrated_cache_block": "2f41fe7acbe2eb5661a85d8f1ade90874a02161e888fe5cb628bf671fa0cb96b"
+            },
+            {
+              "board": 2060510936,
+              "seat": 1,
+              "winner": 3,
+              "focal_win": false,
+              "steps": 466,
+              "old_behavior_sha256": "ae368d2dbfd4f7192f0c5c94af4940c61b857b50bbc23e16c7bf2aadcb1db914",
+              "new_behavior_sha256": "ae368d2dbfd4f7192f0c5c94af4940c61b857b50bbc23e16c7bf2aadcb1db914",
+              "original_cache_block": "40c762d1f89a8bdcdf4661b6d689fd45fb7fb54a8f761b84b6608d5bad042fae",
+              "integrated_cache_block": "2f41fe7acbe2eb5661a85d8f1ade90874a02161e888fe5cb628bf671fa0cb96b"
+            },
+            {
+              "board": 2060510936,
+              "seat": 2,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 317,
+              "old_behavior_sha256": "fae4f0263eddc3a970ed109a1127cc47f627a1a1d4d2fad6012020de8f01dde6",
+              "new_behavior_sha256": "fae4f0263eddc3a970ed109a1127cc47f627a1a1d4d2fad6012020de8f01dde6",
+              "original_cache_block": "40c762d1f89a8bdcdf4661b6d689fd45fb7fb54a8f761b84b6608d5bad042fae",
+              "integrated_cache_block": "2f41fe7acbe2eb5661a85d8f1ade90874a02161e888fe5cb628bf671fa0cb96b"
+            },
+            {
+              "board": 2060510936,
+              "seat": 3,
+              "winner": 2,
+              "focal_win": false,
+              "steps": 268,
+              "old_behavior_sha256": "b99e06c8d83328381b8a1905ef30c6c76048c8936a9973345f74e1181a7c876a",
+              "new_behavior_sha256": "b99e06c8d83328381b8a1905ef30c6c76048c8936a9973345f74e1181a7c876a",
+              "original_cache_block": "40c762d1f89a8bdcdf4661b6d689fd45fb7fb54a8f761b84b6608d5bad042fae",
+              "integrated_cache_block": "2f41fe7acbe2eb5661a85d8f1ade90874a02161e888fe5cb628bf671fa0cb96b"
+            }
+          ]
+        },
+        "candidate": {
+          "wins": 0,
+          "games": [
+            {
+              "board": 2121902972,
+              "seat": 0,
+              "winner": 3,
+              "focal_win": false,
+              "steps": 263,
+              "old_behavior_sha256": "5b0da3957d61e19371a10e815aa7811694ed1821173b1b1101a71127f201c6b4",
+              "new_behavior_sha256": "5b0da3957d61e19371a10e815aa7811694ed1821173b1b1101a71127f201c6b4",
+              "original_cache_block": "3c1a97208963d8dc499d412db61772579a5c766cea78ffcda3741d5f9e6141dc",
+              "integrated_cache_block": "faeb2a08799e29a963bb613990f20326ecef5920b7edbac3bc18a5bfcaad7bff"
+            },
+            {
+              "board": 2121902972,
+              "seat": 1,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 359,
+              "old_behavior_sha256": "fcad298448ea3ad10895821cffa38170133b034302f48ebeb3a1609232f4bb81",
+              "new_behavior_sha256": "fcad298448ea3ad10895821cffa38170133b034302f48ebeb3a1609232f4bb81",
+              "original_cache_block": "3c1a97208963d8dc499d412db61772579a5c766cea78ffcda3741d5f9e6141dc",
+              "integrated_cache_block": "faeb2a08799e29a963bb613990f20326ecef5920b7edbac3bc18a5bfcaad7bff"
+            },
+            {
+              "board": 2121902972,
+              "seat": 2,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 375,
+              "old_behavior_sha256": "57883b7afac2ddd479348884121ce6cd5fba18f498b372fae3181d597951f176",
+              "new_behavior_sha256": "57883b7afac2ddd479348884121ce6cd5fba18f498b372fae3181d597951f176",
+              "original_cache_block": "3c1a97208963d8dc499d412db61772579a5c766cea78ffcda3741d5f9e6141dc",
+              "integrated_cache_block": "faeb2a08799e29a963bb613990f20326ecef5920b7edbac3bc18a5bfcaad7bff"
+            },
+            {
+              "board": 2121902972,
+              "seat": 3,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 253,
+              "old_behavior_sha256": "c43978c34392b7be0d2c2000759bb1c04f516854b336ad14a75d5b80d7be509c",
+              "new_behavior_sha256": "c43978c34392b7be0d2c2000759bb1c04f516854b336ad14a75d5b80d7be509c",
+              "original_cache_block": "3c1a97208963d8dc499d412db61772579a5c766cea78ffcda3741d5f9e6141dc",
+              "integrated_cache_block": "faeb2a08799e29a963bb613990f20326ecef5920b7edbac3bc18a5bfcaad7bff"
+            },
+            {
+              "board": 2060510936,
+              "seat": 0,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 411,
+              "old_behavior_sha256": "744b84af30adff1167de5620bf4c3400e809279ed7d671f2ad2811b96969e35e",
+              "new_behavior_sha256": "744b84af30adff1167de5620bf4c3400e809279ed7d671f2ad2811b96969e35e",
+              "original_cache_block": "7d983feb3fbbcea1f679c2bf4e427ca2028da15f4f8e8169f6591617adb4fc59",
+              "integrated_cache_block": "6a5dbf8f2074af3c466975e91126e77f922404e739df6dbcd93fff003cb264e2"
+            },
+            {
+              "board": 2060510936,
+              "seat": 1,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 393,
+              "old_behavior_sha256": "849906a2cb41404dea7c0ab0e93c6fe27979cf441f620f965c7cff3074b0d74f",
+              "new_behavior_sha256": "849906a2cb41404dea7c0ab0e93c6fe27979cf441f620f965c7cff3074b0d74f",
+              "original_cache_block": "7d983feb3fbbcea1f679c2bf4e427ca2028da15f4f8e8169f6591617adb4fc59",
+              "integrated_cache_block": "6a5dbf8f2074af3c466975e91126e77f922404e739df6dbcd93fff003cb264e2"
+            },
+            {
+              "board": 2060510936,
+              "seat": 2,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 393,
+              "old_behavior_sha256": "4d0e7e1a023dc0ec137fd7add8ecbf7b0ea67b2a4dabd8a7378ab1f6cc661082",
+              "new_behavior_sha256": "4d0e7e1a023dc0ec137fd7add8ecbf7b0ea67b2a4dabd8a7378ab1f6cc661082",
+              "original_cache_block": "7d983feb3fbbcea1f679c2bf4e427ca2028da15f4f8e8169f6591617adb4fc59",
+              "integrated_cache_block": "6a5dbf8f2074af3c466975e91126e77f922404e739df6dbcd93fff003cb264e2"
+            },
+            {
+              "board": 2060510936,
+              "seat": 3,
+              "winner": 2,
+              "focal_win": false,
+              "steps": 262,
+              "old_behavior_sha256": "a8c81f6d8e40b8636b9d09e7dcb542be07880f582c9ccc2c363e0e052ed82ddd",
+              "new_behavior_sha256": "a8c81f6d8e40b8636b9d09e7dcb542be07880f582c9ccc2c363e0e052ed82ddd",
+              "original_cache_block": "7d983feb3fbbcea1f679c2bf4e427ca2028da15f4f8e8169f6591617adb4fc59",
+              "integrated_cache_block": "6a5dbf8f2074af3c466975e91126e77f922404e739df6dbcd93fff003cb264e2"
+            }
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "boards": [
+        2107274187,
+        2076462493
+      ],
+      "arms": {
+        "reference": {
+          "wins": 2,
+          "games": [
+            {
+              "board": 2107274187,
+              "seat": 0,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 271,
+              "old_behavior_sha256": "d5ff385e1878ae79147d48185de4da2a0a6aa3fe8134ccd0eddfa741541c93a6",
+              "new_behavior_sha256": "d5ff385e1878ae79147d48185de4da2a0a6aa3fe8134ccd0eddfa741541c93a6",
+              "original_cache_block": "5c855c24dbb4ce6a5b60e18de3023a4ea087ab7d8867df8217b754ed9e173053",
+              "integrated_cache_block": "f041de5e81ffc3618e1fb315f042ef1d9c2a200aef3fe510e46849235c162af1"
+            },
+            {
+              "board": 2107274187,
+              "seat": 1,
+              "winner": 1,
+              "focal_win": true,
+              "steps": 332,
+              "old_behavior_sha256": "19bd98bba224f8e28657e95545f6f2f85a5bef0226f47b77191a29bcf9ae2aab",
+              "new_behavior_sha256": "19bd98bba224f8e28657e95545f6f2f85a5bef0226f47b77191a29bcf9ae2aab",
+              "original_cache_block": "5c855c24dbb4ce6a5b60e18de3023a4ea087ab7d8867df8217b754ed9e173053",
+              "integrated_cache_block": "f041de5e81ffc3618e1fb315f042ef1d9c2a200aef3fe510e46849235c162af1"
+            },
+            {
+              "board": 2107274187,
+              "seat": 2,
+              "winner": 3,
+              "focal_win": false,
+              "steps": 260,
+              "old_behavior_sha256": "08f24d094ac1b68a019d50280f0b2e6b99beecb259c6d57dd79b5e5750f81651",
+              "new_behavior_sha256": "08f24d094ac1b68a019d50280f0b2e6b99beecb259c6d57dd79b5e5750f81651",
+              "original_cache_block": "5c855c24dbb4ce6a5b60e18de3023a4ea087ab7d8867df8217b754ed9e173053",
+              "integrated_cache_block": "f041de5e81ffc3618e1fb315f042ef1d9c2a200aef3fe510e46849235c162af1"
+            },
+            {
+              "board": 2107274187,
+              "seat": 3,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 287,
+              "old_behavior_sha256": "9de0a98e463f70134a6db81fae58ae91a9db2fe03c1a0fac298533b37e55cf08",
+              "new_behavior_sha256": "9de0a98e463f70134a6db81fae58ae91a9db2fe03c1a0fac298533b37e55cf08",
+              "original_cache_block": "5c855c24dbb4ce6a5b60e18de3023a4ea087ab7d8867df8217b754ed9e173053",
+              "integrated_cache_block": "f041de5e81ffc3618e1fb315f042ef1d9c2a200aef3fe510e46849235c162af1"
+            },
+            {
+              "board": 2076462493,
+              "seat": 0,
+              "winner": 0,
+              "focal_win": true,
+              "steps": 280,
+              "old_behavior_sha256": "afbc8a9633f9c6362fb31e0c2ead5da728740fe0cf67d3a196f3f53507d556df",
+              "new_behavior_sha256": "afbc8a9633f9c6362fb31e0c2ead5da728740fe0cf67d3a196f3f53507d556df",
+              "original_cache_block": "a17567abcb731526c1402ab4d65779e4d969a2ce7e065cfef5ea5322d66675b5",
+              "integrated_cache_block": "2cedce69843e6cb4c5d7f9e6d4d796810c468062f6c7cd630312a280ae7511ae"
+            },
+            {
+              "board": 2076462493,
+              "seat": 1,
+              "winner": 2,
+              "focal_win": false,
+              "steps": 293,
+              "old_behavior_sha256": "6c2257acedc6d6a7c6d98ef56e84caaead67b02af469275178370c0819d34d2b",
+              "new_behavior_sha256": "6c2257acedc6d6a7c6d98ef56e84caaead67b02af469275178370c0819d34d2b",
+              "original_cache_block": "a17567abcb731526c1402ab4d65779e4d969a2ce7e065cfef5ea5322d66675b5",
+              "integrated_cache_block": "2cedce69843e6cb4c5d7f9e6d4d796810c468062f6c7cd630312a280ae7511ae"
+            },
+            {
+              "board": 2076462493,
+              "seat": 2,
+              "winner": 3,
+              "focal_win": false,
+              "steps": 323,
+              "old_behavior_sha256": "8640854d92c4e976586d89ee833e1b397f65cfe08387ca0051575962d1b21835",
+              "new_behavior_sha256": "8640854d92c4e976586d89ee833e1b397f65cfe08387ca0051575962d1b21835",
+              "original_cache_block": "a17567abcb731526c1402ab4d65779e4d969a2ce7e065cfef5ea5322d66675b5",
+              "integrated_cache_block": "2cedce69843e6cb4c5d7f9e6d4d796810c468062f6c7cd630312a280ae7511ae"
+            },
+            {
+              "board": 2076462493,
+              "seat": 3,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 262,
+              "old_behavior_sha256": "e45337f9c3eb56b27f3d356bfcf1ad4692a98fec51ada047712be10bbccb520c",
+              "new_behavior_sha256": "e45337f9c3eb56b27f3d356bfcf1ad4692a98fec51ada047712be10bbccb520c",
+              "original_cache_block": "a17567abcb731526c1402ab4d65779e4d969a2ce7e065cfef5ea5322d66675b5",
+              "integrated_cache_block": "2cedce69843e6cb4c5d7f9e6d4d796810c468062f6c7cd630312a280ae7511ae"
+            }
+          ]
+        },
+        "candidate": {
+          "wins": 4,
+          "games": [
+            {
+              "board": 2107274187,
+              "seat": 0,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 215,
+              "old_behavior_sha256": "408bea20ee1136c6d868b444dc4629700ce79da53377358ba392b9cc7f993c52",
+              "new_behavior_sha256": "408bea20ee1136c6d868b444dc4629700ce79da53377358ba392b9cc7f993c52",
+              "original_cache_block": "92c439dadd2dcc4417ffd886bc00b28126ceb09c645a66432480142968626237",
+              "integrated_cache_block": "e332db0a3cd36a92b0ba0c391a0f0617a374acc21df0a71f457f20486f216c38"
+            },
+            {
+              "board": 2107274187,
+              "seat": 1,
+              "winner": 1,
+              "focal_win": true,
+              "steps": 336,
+              "old_behavior_sha256": "2209a4af4c99f2bca6d1fad388cde32301d8773d0be36248f74d6cad2c87b917",
+              "new_behavior_sha256": "2209a4af4c99f2bca6d1fad388cde32301d8773d0be36248f74d6cad2c87b917",
+              "original_cache_block": "92c439dadd2dcc4417ffd886bc00b28126ceb09c645a66432480142968626237",
+              "integrated_cache_block": "e332db0a3cd36a92b0ba0c391a0f0617a374acc21df0a71f457f20486f216c38"
+            },
+            {
+              "board": 2107274187,
+              "seat": 2,
+              "winner": 2,
+              "focal_win": true,
+              "steps": 237,
+              "old_behavior_sha256": "13029cb454f7859e89dc9d96f82c942acef3f934999fb9806bdb2cd02cfbf88d",
+              "new_behavior_sha256": "13029cb454f7859e89dc9d96f82c942acef3f934999fb9806bdb2cd02cfbf88d",
+              "original_cache_block": "92c439dadd2dcc4417ffd886bc00b28126ceb09c645a66432480142968626237",
+              "integrated_cache_block": "e332db0a3cd36a92b0ba0c391a0f0617a374acc21df0a71f457f20486f216c38"
+            },
+            {
+              "board": 2107274187,
+              "seat": 3,
+              "winner": 3,
+              "focal_win": true,
+              "steps": 284,
+              "old_behavior_sha256": "f1bd74203271a52a5d428ba3190b819b09726c1864be4fce0fa6dcf7a6116789",
+              "new_behavior_sha256": "f1bd74203271a52a5d428ba3190b819b09726c1864be4fce0fa6dcf7a6116789",
+              "original_cache_block": "92c439dadd2dcc4417ffd886bc00b28126ceb09c645a66432480142968626237",
+              "integrated_cache_block": "e332db0a3cd36a92b0ba0c391a0f0617a374acc21df0a71f457f20486f216c38"
+            },
+            {
+              "board": 2076462493,
+              "seat": 0,
+              "winner": 0,
+              "focal_win": true,
+              "steps": 280,
+              "old_behavior_sha256": "ed74e380fd0778230621d945f23795f36778260f099f9750691bb772a5ff20cc",
+              "new_behavior_sha256": "ed74e380fd0778230621d945f23795f36778260f099f9750691bb772a5ff20cc",
+              "original_cache_block": "5d47e810d1e1a5fa8632156a6cdc013ded58c3ab1b7253c0814709388802c0ef",
+              "integrated_cache_block": "14adb7a4cfee68ab3c496750f9920a8176072abfc07c841472f36e2023c12d94"
+            },
+            {
+              "board": 2076462493,
+              "seat": 1,
+              "winner": 2,
+              "focal_win": false,
+              "steps": 306,
+              "old_behavior_sha256": "e5e31511a33b63cc9d28bff82554954b59e1d237a595f3bc1ddf67cf4b33f9e4",
+              "new_behavior_sha256": "e5e31511a33b63cc9d28bff82554954b59e1d237a595f3bc1ddf67cf4b33f9e4",
+              "original_cache_block": "5d47e810d1e1a5fa8632156a6cdc013ded58c3ab1b7253c0814709388802c0ef",
+              "integrated_cache_block": "14adb7a4cfee68ab3c496750f9920a8176072abfc07c841472f36e2023c12d94"
+            },
+            {
+              "board": 2076462493,
+              "seat": 2,
+              "winner": 3,
+              "focal_win": false,
+              "steps": 288,
+              "old_behavior_sha256": "e4e392949dc6c5e053d970a668718ec5a498840454b01ad6d3f4d4cdb8bed60b",
+              "new_behavior_sha256": "e4e392949dc6c5e053d970a668718ec5a498840454b01ad6d3f4d4cdb8bed60b",
+              "original_cache_block": "5d47e810d1e1a5fa8632156a6cdc013ded58c3ab1b7253c0814709388802c0ef",
+              "integrated_cache_block": "14adb7a4cfee68ab3c496750f9920a8176072abfc07c841472f36e2023c12d94"
+            },
+            {
+              "board": 2076462493,
+              "seat": 3,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 320,
+              "old_behavior_sha256": "b488d1cceb14d88fb312cc4c4c27f3dc91162870cd4b18ee5ba69f9263efe372",
+              "new_behavior_sha256": "b488d1cceb14d88fb312cc4c4c27f3dc91162870cd4b18ee5ba69f9263efe372",
+              "original_cache_block": "5d47e810d1e1a5fa8632156a6cdc013ded58c3ab1b7253c0814709388802c0ef",
+              "integrated_cache_block": "14adb7a4cfee68ab3c496750f9920a8176072abfc07c841472f36e2023c12d94"
+            }
+          ]
+        }
+      }
+    },
+    "human-style": {
+      "boards": [
+        2116047811,
+        2114720226
+      ],
+      "arms": {
+        "reference": {
+          "wins": 3,
+          "games": [
+            {
+              "board": 2116047811,
+              "seat": 0,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 432,
+              "old_behavior_sha256": "4b3d9202f61fefd9c6e0a0cee2edb5a3326720bcfc4cc0397e33bf506ca40e42",
+              "new_behavior_sha256": "4b3d9202f61fefd9c6e0a0cee2edb5a3326720bcfc4cc0397e33bf506ca40e42",
+              "original_cache_block": "01a0d4f11154c34055cfb8b6431fa4417cbd3dc1ec3576b37118dfa37fa400ae",
+              "integrated_cache_block": "f760ba6fe1e9a6f74ea06458599cec97a450de745ce4983d5a47be6579aee7ff"
+            },
+            {
+              "board": 2116047811,
+              "seat": 1,
+              "winner": 1,
+              "focal_win": true,
+              "steps": 406,
+              "old_behavior_sha256": "4ac7467311e7bd307fedb945d3599bddb9e12863af16ce6d052a3c3d27bbbf54",
+              "new_behavior_sha256": "4ac7467311e7bd307fedb945d3599bddb9e12863af16ce6d052a3c3d27bbbf54",
+              "original_cache_block": "01a0d4f11154c34055cfb8b6431fa4417cbd3dc1ec3576b37118dfa37fa400ae",
+              "integrated_cache_block": "f760ba6fe1e9a6f74ea06458599cec97a450de745ce4983d5a47be6579aee7ff"
+            },
+            {
+              "board": 2116047811,
+              "seat": 2,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 331,
+              "old_behavior_sha256": "b86b28fe7d0153cec95758fa71b8818e5865a162c1c941569bf881590c2d2206",
+              "new_behavior_sha256": "b86b28fe7d0153cec95758fa71b8818e5865a162c1c941569bf881590c2d2206",
+              "original_cache_block": "01a0d4f11154c34055cfb8b6431fa4417cbd3dc1ec3576b37118dfa37fa400ae",
+              "integrated_cache_block": "f760ba6fe1e9a6f74ea06458599cec97a450de745ce4983d5a47be6579aee7ff"
+            },
+            {
+              "board": 2116047811,
+              "seat": 3,
+              "winner": 3,
+              "focal_win": true,
+              "steps": 244,
+              "old_behavior_sha256": "cace985ec425ee95b3af7408f17cfcbc0a0e143a99c610f3c350b48140e2a5f1",
+              "new_behavior_sha256": "cace985ec425ee95b3af7408f17cfcbc0a0e143a99c610f3c350b48140e2a5f1",
+              "original_cache_block": "01a0d4f11154c34055cfb8b6431fa4417cbd3dc1ec3576b37118dfa37fa400ae",
+              "integrated_cache_block": "f760ba6fe1e9a6f74ea06458599cec97a450de745ce4983d5a47be6579aee7ff"
+            },
+            {
+              "board": 2114720226,
+              "seat": 0,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 286,
+              "old_behavior_sha256": "977580e1f6d422c9731fee3ba39cf1ea0440523c271ed6f8ccb3ddd3f940f1f6",
+              "new_behavior_sha256": "977580e1f6d422c9731fee3ba39cf1ea0440523c271ed6f8ccb3ddd3f940f1f6",
+              "original_cache_block": "989a502d5db98f1253ba34a704e72c5bf6549fb9d0257a717c0ab9f1554e33ea",
+              "integrated_cache_block": "0374193f354efbf90e48e65b0a199849b7ea6a1d291faf1b6726c82215adb06f"
+            },
+            {
+              "board": 2114720226,
+              "seat": 1,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 299,
+              "old_behavior_sha256": "5ee8a65e2e0e285ec589fccb62683ff6bb81860c99eed1e933b44c6e38ddfe45",
+              "new_behavior_sha256": "5ee8a65e2e0e285ec589fccb62683ff6bb81860c99eed1e933b44c6e38ddfe45",
+              "original_cache_block": "989a502d5db98f1253ba34a704e72c5bf6549fb9d0257a717c0ab9f1554e33ea",
+              "integrated_cache_block": "0374193f354efbf90e48e65b0a199849b7ea6a1d291faf1b6726c82215adb06f"
+            },
+            {
+              "board": 2114720226,
+              "seat": 2,
+              "winner": 1,
+              "focal_win": false,
+              "steps": 198,
+              "old_behavior_sha256": "8781f5e440ded554f71abcef46a6d803b7b6ea004c0350521a3804e081d9ffcd",
+              "new_behavior_sha256": "8781f5e440ded554f71abcef46a6d803b7b6ea004c0350521a3804e081d9ffcd",
+              "original_cache_block": "989a502d5db98f1253ba34a704e72c5bf6549fb9d0257a717c0ab9f1554e33ea",
+              "integrated_cache_block": "0374193f354efbf90e48e65b0a199849b7ea6a1d291faf1b6726c82215adb06f"
+            },
+            {
+              "board": 2114720226,
+              "seat": 3,
+              "winner": 3,
+              "focal_win": true,
+              "steps": 253,
+              "old_behavior_sha256": "df418b6e3153e7b27e8508ff05071c134e391b54347c16a70ab76998a13b9027",
+              "new_behavior_sha256": "df418b6e3153e7b27e8508ff05071c134e391b54347c16a70ab76998a13b9027",
+              "original_cache_block": "989a502d5db98f1253ba34a704e72c5bf6549fb9d0257a717c0ab9f1554e33ea",
+              "integrated_cache_block": "0374193f354efbf90e48e65b0a199849b7ea6a1d291faf1b6726c82215adb06f"
+            }
+          ]
+        },
+        "candidate": {
+          "wins": 3,
+          "games": [
+            {
+              "board": 2116047811,
+              "seat": 0,
+              "winner": 0,
+              "focal_win": true,
+              "steps": 392,
+              "old_behavior_sha256": "be658269c25fdd3bc33044a8ee2c1e9cf7c6d7a427a8645de7b1053931e2b562",
+              "new_behavior_sha256": "be658269c25fdd3bc33044a8ee2c1e9cf7c6d7a427a8645de7b1053931e2b562",
+              "original_cache_block": "945124d39f1d3d6d64187bec9e64509e6d6174ab716fd3287cf324dc864ab78c",
+              "integrated_cache_block": "ad6119e58a2ef69a0ff5d57059f01861491ec85b383108f19a14dd197cba4fa9"
+            },
+            {
+              "board": 2116047811,
+              "seat": 1,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 464,
+              "old_behavior_sha256": "e21e9149efe3cca4a30b63bd9da713931ddf8788926a1bd85be000268d76e9bb",
+              "new_behavior_sha256": "e21e9149efe3cca4a30b63bd9da713931ddf8788926a1bd85be000268d76e9bb",
+              "original_cache_block": "945124d39f1d3d6d64187bec9e64509e6d6174ab716fd3287cf324dc864ab78c",
+              "integrated_cache_block": "ad6119e58a2ef69a0ff5d57059f01861491ec85b383108f19a14dd197cba4fa9"
+            },
+            {
+              "board": 2116047811,
+              "seat": 2,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 318,
+              "old_behavior_sha256": "bbad8b1fe17ee43a2901f954f39060c028ce40a91475b09dc5d56c5b9fc84c79",
+              "new_behavior_sha256": "bbad8b1fe17ee43a2901f954f39060c028ce40a91475b09dc5d56c5b9fc84c79",
+              "original_cache_block": "945124d39f1d3d6d64187bec9e64509e6d6174ab716fd3287cf324dc864ab78c",
+              "integrated_cache_block": "ad6119e58a2ef69a0ff5d57059f01861491ec85b383108f19a14dd197cba4fa9"
+            },
+            {
+              "board": 2116047811,
+              "seat": 3,
+              "winner": 3,
+              "focal_win": true,
+              "steps": 329,
+              "old_behavior_sha256": "38ce455a05dcc604fb68aaab03d7a12044a9a3cd811dcbcda7c085f4b21ab8f0",
+              "new_behavior_sha256": "38ce455a05dcc604fb68aaab03d7a12044a9a3cd811dcbcda7c085f4b21ab8f0",
+              "original_cache_block": "945124d39f1d3d6d64187bec9e64509e6d6174ab716fd3287cf324dc864ab78c",
+              "integrated_cache_block": "ad6119e58a2ef69a0ff5d57059f01861491ec85b383108f19a14dd197cba4fa9"
+            },
+            {
+              "board": 2114720226,
+              "seat": 0,
+              "winner": 2,
+              "focal_win": false,
+              "steps": 274,
+              "old_behavior_sha256": "d7f9b779a19b09d20d0b5168fcf8dad84eaa2e31b1922853c914696aa52438be",
+              "new_behavior_sha256": "d7f9b779a19b09d20d0b5168fcf8dad84eaa2e31b1922853c914696aa52438be",
+              "original_cache_block": "9948add26d6cf204dc8fe0cd65aef0ab94578934220b1c959ce98e2c86777a07",
+              "integrated_cache_block": "c70203d0a5703cf38f5993e10cd190242b72e9dc7fbbd8886c04e050be437867"
+            },
+            {
+              "board": 2114720226,
+              "seat": 1,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 274,
+              "old_behavior_sha256": "a0f65aae901fa329b091822514313a8797a62aab91754f96ada033ef062a3eb8",
+              "new_behavior_sha256": "a0f65aae901fa329b091822514313a8797a62aab91754f96ada033ef062a3eb8",
+              "original_cache_block": "9948add26d6cf204dc8fe0cd65aef0ab94578934220b1c959ce98e2c86777a07",
+              "integrated_cache_block": "c70203d0a5703cf38f5993e10cd190242b72e9dc7fbbd8886c04e050be437867"
+            },
+            {
+              "board": 2114720226,
+              "seat": 2,
+              "winner": 0,
+              "focal_win": false,
+              "steps": 416,
+              "old_behavior_sha256": "2c35ee32d65c08f6abbdf92c68d771b9bb0a4beaa85785d815dcdd0c43cb1d60",
+              "new_behavior_sha256": "2c35ee32d65c08f6abbdf92c68d771b9bb0a4beaa85785d815dcdd0c43cb1d60",
+              "original_cache_block": "9948add26d6cf204dc8fe0cd65aef0ab94578934220b1c959ce98e2c86777a07",
+              "integrated_cache_block": "c70203d0a5703cf38f5993e10cd190242b72e9dc7fbbd8886c04e050be437867"
+            },
+            {
+              "board": 2114720226,
+              "seat": 3,
+              "winner": 3,
+              "focal_win": true,
+              "steps": 337,
+              "old_behavior_sha256": "5e6d90a337b0290cd17b79d4d786bf1a2c49e545637bf1700780975c38f26863",
+              "new_behavior_sha256": "5e6d90a337b0290cd17b79d4d786bf1a2c49e545637bf1700780975c38f26863",
+              "original_cache_block": "9948add26d6cf204dc8fe0cd65aef0ab94578934220b1c959ce98e2c86777a07",
+              "integrated_cache_block": "c70203d0a5703cf38f5993e10cd190242b72e9dc7fbbd8886c04e050be437867"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "exact": 48,
+  "unresolved": 0,
+  "mismatches": [],
+  "original_holdout_reopened": true,
+  "game_rows_include_full_action_tape": false,
+  "substantive_schema_union": [
+    "action_kind_counts",
+    "board_seed",
+    "first_focal_city_turn",
+    "focal_broadcast_offers",
+    "focal_cards_acquired",
+    "focal_cards_paid",
+    "focal_deal_turns",
+    "focal_deal_turns_with_later_purchase",
+    "focal_followup_offers",
+    "focal_multi_deal_turns",
+    "focal_multi_recipient_offers",
+    "focal_offers",
+    "focal_offers_accepted",
+    "focal_quote_calls",
+    "game",
+    "learner_decisions",
+    "non_forced_decisions",
+    "offers",
+    "phase_counts",
+    "seat",
+    "settlement_claims",
+    "steps",
+    "terminated",
+    "trade_changes",
+    "trade_responses",
+    "truncated",
+    "victory_points",
+    "winner",
+    "won"
+  ],
+  "assignments": 48
+}

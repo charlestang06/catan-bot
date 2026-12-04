@@ -4,6 +4,8 @@ The simulator and JSettlers Practice support `v9-hand-forecast` and `v10-hand-fo
 
 The combined tracker reduced the held-out, named-opponent basket Brier score from 0.018188 to 0.008095 in stock V9 histories. [Forecast accuracy, ablations and calibration](../REPORT.md)
 
+The archived V10 results use the original pilot. Its control is available as `v10-pilot`, and `v10-hand-forecast` adds inferred hands to that same pilot. The released `v10` uses the sequential price ladder. [V10 qualification](../../v10-strength/QUALIFICATION.md)
+
 ## Playing results
 
 Each comparison rotated the focal trader through every seat on the same boards against three released V9 opponents. The production evaluator ran the ordinary multi-offer market with a 4,000-step cap. V10 used the first eight of the twelve V9 boards. Changes are candidate minus incumbent. The 95% intervals resample whole boards together with their four seats 10,000 times. [Frozen protocol](PROTOCOL.md) · [Confirmation source and weights](freeze.json)
