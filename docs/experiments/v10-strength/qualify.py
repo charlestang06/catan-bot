@@ -5,14 +5,50 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from random import Random
 
 from analyze import FIELDS, analyze
+from freeze import analysis_hashes
 from package_stage import HERE, collect
+from reference_audit import git
 
 
-def qualify(stage, records, cache):
-    freeze = json.loads((HERE / f"{stage}-freeze.json").read_text())
+def committed_freeze(stage, revision=None):
+    """Read the original committed predeclaration and compare its exact input bytes."""
+    if len(Path(stage).parts) != 1 or stage in {".", ".."}:
+        raise ValueError("Invalid confirmation stage")
+    repo = HERE.parents[2]
+    target = HERE / f"{stage}-freeze.json"
+    path = target.relative_to(repo).as_posix()
+    if revision is None:
+        history = git(repo, "log", "--diff-filter=A", "--format=%H", "--", path).splitlines()
+        if len(history) != 1:
+            raise ValueError("An unambiguous committed predeclaration is required")
+        revision = history[0].decode()
+    commit = git(repo, "rev-parse", "--verify", revision + "^{commit}").decode().strip()
+    if git(repo, "show", f"{commit}:{path}") != target.read_bytes():
+        raise ValueError("Confirmation rule differs from its committed predeclaration")
+    for field in FIELDS:
+        local = HERE / "inputs" / stage / f"{field}.json"
+        if (
+            git(repo, "show", f"{commit}:{local.relative_to(repo).as_posix()}")
+            != local.read_bytes()
+        ):
+            raise ValueError(f"{field}: input differs from the predeclaration")
+    return json.loads(target.read_bytes()), commit
+
+
+def qualify(stage, records, cache, *, freeze_commit=None):
+    freeze, commit = committed_freeze(stage, freeze_commit)
+    if freeze["analysis_sha256"] != analysis_hashes():
+        raise ValueError("Qualification analysis differs from the frozen source")
     _, manifests, _ = collect(stage, records, cache)
+    assigned = [board for field in FIELDS for board in manifests[field]["spec"]["boards"]]
+    generated = Random(freeze["board_generator_seed"]).sample(
+        range(2_050_000_000, 2_140_000_000), len(assigned)
+    )
+    if assigned != generated or set(assigned).intersection(freeze["prior_assigned_boards"]):
+        raise ValueError("Confirmation boards differ from the generated independent assignment")
     for field in FIELDS:
         manifest = manifests[field]
         spec = manifest["spec"]
@@ -36,7 +72,10 @@ def qualify(stage, records, cache):
     ratios = {}
     for label, key in (("decision", "median_p95_ms"), ("quote", "median_quote_p95_ms")):
         if not (
-            math.isfinite(baseline[key]) and baseline[key] > 0 and math.isfinite(candidate[key])
+            math.isfinite(baseline[key])
+            and baseline[key] > 0
+            and math.isfinite(candidate[key])
+            and candidate[key] > 0
         ):
             raise ValueError(f"Missing or invalid {label} latency")
         ratios[label] = candidate[key] / baseline[key]
@@ -57,6 +96,7 @@ def qualify(stage, records, cache):
         "qualified": all(checks.values()),
         "checks": checks,
         "source": freeze["runtime"]["source"],
+        "freeze_commit": commit,
         "assignments_per_arm": candidate["n"],
         "reference_wins": baseline["wins"],
         "candidate_wins": candidate["wins"],
@@ -70,7 +110,11 @@ if __name__ == "__main__":
     parser.add_argument("stage")
     parser.add_argument("records", type=Path)
     parser.add_argument("cache", type=Path)
+    parser.add_argument(
+        "--freeze-commit",
+        help="Use the announced predeclaration commit; defaults to the commit that first added this stage",
+    )
     args = parser.parse_args()
-    result = qualify(args.stage, args.records, args.cache)
+    result = qualify(args.stage, args.records, args.cache, freeze_commit=args.freeze_commit)
     print(json.dumps(result, indent=2, allow_nan=False))
     raise SystemExit(0 if result["qualified"] else 1)

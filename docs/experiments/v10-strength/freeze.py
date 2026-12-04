@@ -8,11 +8,60 @@ from pathlib import Path
 from random import Random
 
 from analyze import FIELDS
+from reference_audit import TAG, package_source, pinned_reference
 
+from colonist_rl.dynamic_play import dynamic_v9_identity
 from colonist_rl.v9_research import identity, validate
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+
+
+def analysis_hashes():
+    names = ("analyze.py", "freeze.py", "package_stage.py", "qualify.py", "reference_audit.py")
+    return {name: hashlib.sha256((HERE / name).read_bytes()).hexdigest() for name in names}
+
+
+def check_reference(repo, runtime, audit):
+    tag = pinned_reference(repo)
+    assets = {**tag["package_asset_sha256"], "uv.lock": tag["uv_lock_sha256"]}
+    if (
+        audit["tag"] != TAG
+        or audit["reference_commit"] != tag["commit"]
+        or audit["reference_source"] != tag["runtime"]["source"]
+        or audit["focal_identity"] != tag["policy_identity"]
+        or dynamic_v9_identity(tag["selector"]) != tag["policy_identity"]
+        or audit["verified_sha256"] != assets
+        or {**runtime, "source": tag["runtime"]["source"]} != tag["runtime"]
+    ):
+        raise ValueError("Reference or execution environment differs from the annotated benchmark")
+    actual = runtime["source"]
+    if (
+        actual != audit["candidate_source"]
+        or actual != package_source(repo, "HEAD")
+        or actual != package_source(repo, audit["candidate_commit"])
+    ):
+        raise ValueError("Release package differs from the audited candidate or committed checkout")
+    for name, expected in assets.items():
+        if hashlib.sha256((repo / name).read_bytes()).hexdigest() != expected:
+            raise ValueError(f"Reference asset or dependency lock differs: {name}")
+    return tag
+
+
+def used_boards(directories):
+    boards = set()
+    for directory in directories:
+        if not directory.is_dir():
+            raise ValueError(f"Missing prior input directory {directory}")
+        for path in directory.rglob("*.json"):
+            packet = json.loads(path.read_bytes())
+            if isinstance(packet, dict):
+                # A runner manifest wraps its specification in a checksummed payload.
+                if "payload" in packet:
+                    packet = packet["payload"]
+                if isinstance(packet, dict):
+                    boards.update(packet.get("spec", packet).get("boards", []))
+    return boards
 
 
 def write_freeze(stage, size, seed, selector, selection, budget, additional_inputs):
@@ -22,31 +71,34 @@ def write_freeze(stage, size, seed, selector, selection, budget, additional_inpu
     target = HERE / f"{stage}-freeze.json"
     if output.exists() or target.exists():
         raise ValueError("This stage already exists")
-    prior = set()
-    for directory in (HERE / "inputs", HERE.parent / "v10" / "manifests", *additional_inputs):
-        if not directory.is_dir():
-            raise ValueError(f"Missing prior input directory {directory}")
-        for path in directory.rglob("*.json"):
-            packet = json.loads(path.read_text())
-            if isinstance(packet, dict):
-                prior.update(packet.get("boards", []))
+    prior = used_boards((HERE / "inputs", HERE.parent / "v10" / "manifests", *additional_inputs))
     # Earlier panels sample from a different integer interval. Still check every ID.
     boards = Random(seed).sample(range(2_050_000_000, 2_140_000_000), size * len(FIELDS))
     if prior.intersection(boards):
         raise ValueError("A board has already been used")
+    analysis = analysis_hashes()
+    analysis_files = [str((HERE / filename).relative_to(REPO)) for filename in analysis]
     if subprocess.check_output(
-        ["git", "status", "--porcelain", "--", "src", "pyproject.toml", "uv.lock"], cwd=REPO
+        ["git", "status", "--porcelain", "--", "src", "pyproject.toml", "uv.lock", *analysis_files],
+        cwd=REPO,
     ).strip():
-        raise ValueError("Commit the release runtime before freezing it")
+        raise ValueError("Commit the release runtime and qualification analysis before freezing")
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     runtime = identity()
     audit = json.loads((HERE / "reference-audit.json").read_text())
-    for name, expected in audit["verified_sha256"].items():
-        if hashlib.sha256((REPO / name).read_bytes()).hexdigest() != expected:
-            raise ValueError(f"Reference asset or dependency lock differs: {name}")
+    tag = check_reference(REPO, runtime, audit)
+    candidate_identity = dynamic_v9_identity(selector)
+    if candidate_identity == tag["policy_identity"]:
+        raise ValueError("Candidate and reference resolve to the same policy")
     manifests = {}
     for i, field in enumerate(FIELDS):
         spec = json.loads((HERE / "inputs" / "validate" / f"{field}.json").read_text())
+        if (
+            spec["opponent_lineup"] != tag["opponent_lineups"][field]
+            or spec["max_game_steps"] != tag["max_game_steps"]
+            or spec["arms"][spec["reference"]] != tag["selector"]
+        ):
+            raise ValueError(f"{field}: source template differs from the pinned benchmark")
         spec.update(
             role="confirmation",
             hypothesis=f"Held-out stable V10 qualification in the {field} field",
@@ -60,6 +112,11 @@ def write_freeze(stage, size, seed, selector, selection, budget, additional_inpu
         "pinned_v9_commit": audit["reference_commit"],
         "verified_sha256": audit["verified_sha256"],
         "candidate": selector,
+        "candidate_identity": candidate_identity,
+        "reference_identity": tag["policy_identity"],
+        "audited_package_commit": audit["candidate_commit"],
+        "analysis_sha256": analysis,
+        "prior_assigned_boards": sorted(prior),
         "candidate_selection": selection,
         "board_generator_seed": seed,
         "boards_per_field": size,

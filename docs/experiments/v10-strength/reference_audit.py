@@ -28,6 +28,40 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args])
 
 
+def pinned_reference(repo):
+    """Read the benchmark semantics from its annotated Git object."""
+    obj = git(repo, "cat-file", "-p", TAG).decode()
+    require(git(repo, "cat-file", "-t", TAG).strip() == b"tag", "reference must be annotated")
+    tag = json.loads(obj[obj.index("\n{") + 1 :])
+    require(
+        git(repo, "rev-parse", TAG + "^{}").decode().strip() == tag["commit"]
+        and git(repo, "rev-parse", TAG + "^{tree}").decode().strip() == tag["tree"],
+        "reference object mismatch",
+    )
+    return tag
+
+
+def package_source(repo, revision):
+    """Reproduce the shared runner's package digest using immutable Git blobs."""
+    archive = git(repo, "archive", revision, "src/colonist_rl", "pyproject.toml")
+    hashes = {}
+    with tarfile.open(fileobj=io.BytesIO(archive)) as members:
+        for member in members:
+            if not member.isfile():
+                continue
+            path = Path(member.name)
+            if member.name == "pyproject.toml":
+                name = member.name
+            elif path.suffix in {".py", ".json", ".pt", ".npz"}:
+                name = str(path.relative_to("src/colonist_rl"))
+            else:
+                continue
+            hashes[name] = hashlib.sha256(members.extractfile(member).read()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(hashes, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
 def probe(payload):
     """Run in a subprocess importing only the selected Git tree's package."""
     import colonist_rl
@@ -207,14 +241,7 @@ def main():
     parser.add_argument("--candidate", default=CANDIDATE)
     parser.add_argument("--artifacts", type=Path, default=HERE / "artifacts")
     args = parser.parse_args()
-    obj = git(args.repo, "cat-file", "-p", TAG).decode()
-    require(git(args.repo, "cat-file", "-t", TAG).strip() == b"tag", "reference must be annotated")
-    tag = json.loads(obj[obj.index("\n{") + 1 :])
-    require(
-        git(args.repo, "rev-parse", TAG + "^{}").decode().strip() == tag["commit"]
-        and git(args.repo, "rev-parse", TAG + "^{tree}").decode().strip() == tag["tree"],
-        "reference object mismatch",
-    )
+    tag = pinned_reference(args.repo)
     ref, _ = snapshot(args.repo, tag["commit"], tag)
     candidate, hashes = snapshot(args.repo, args.candidate, tag)
     require(

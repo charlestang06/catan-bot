@@ -7,38 +7,59 @@ from pathlib import Path
 
 import numpy as np
 from analyze import FIELDS, panel, sign_flip
-
-from colonist_rl.v9_research import read
+from package_stage import HERE, collect
+from reference_audit import package_source, pinned_reference
 
 # The initial adaptive screen selected the strategy. These are its subsequent
 # development panels, including the bit-equivalent fast implementation.
 PANELS = {
-    "validate-market": ("adaptive", "v10-adaptive-market"),
-    "screen5": ("fast", "v10-fast-market"),
-    "validate-both-sides": ("fast", "v10-fast-market"),
-    "rebid": ("fast", "v10-fast-market"),
+    "validate-market": (
+        "adaptive",
+        "v10-adaptive-market",
+        "bf6d318e583dcf2b4ff9bf3c09faa970c3a206c8",
+    ),
+    "screen5": ("fast", "v10-fast-market", "87acc2c7e027a34dceab3741f8eec4b8aeb05447"),
+    "validate-both-sides": ("fast", "v10-fast-market", "cf73ab33e3324e66717d301ee7da91f54cb548a8"),
+    "rebid": ("fast", "v10-fast-market", "90c31cee0f94f0b3550fa16fd5443238ac3f938f"),
 }
 
 
 def summarize(records, cache):
-    seen = set()
+    # The discovery panel selected the strategy and cannot supply a replication assignment.
+    seen = {
+        board
+        for field in FIELDS
+        for board in json.loads((HERE / "inputs" / "screen3" / f"{field}.json").read_bytes())[
+            "boards"
+        ]
+    }
     field_counts = {f: Counter() for f in FIELDS}
     stages = {}
     rng = np.random.default_rng(552017)
     bootstrap = np.zeros(40_000)
     all_differences = []
-    for stage, (arm, selector) in PANELS.items():
+    repo = HERE.parents[2]
+    tag = pinned_reference(repo)
+    for stage, (arm, selector, revision) in PANELS.items():
+        # collect checks exact checked-in manifest, all board bindings, four seats and results.
+        _, manifests, _ = collect(stage, records / stage, cache)
+        expected = {**tag["runtime"], "source": package_source(repo, revision)}
         stage_counts = Counter()
         for field in FIELDS:
             path = records / stage / field
-            spec = read(path / "manifest.json")["spec"]
+            manifest = manifests[field]
+            spec = manifest["spec"]
             if (
-                spec["role"] != "development"
+                manifest["identity"] != expected
+                or spec["role"] != "development"
+                or spec["opponent_lineup"] != tag["opponent_lineups"][field]
+                or spec["max_game_steps"] != tag["max_game_steps"]
+                or spec["arms"][spec["reference"]] != tag["selector"]
                 or spec["arms"][arm] != selector
                 or seen.intersection(spec["boards"])
             ):
                 raise ValueError(
-                    f"Unexpected selector, role or overlapping development boards in {path}"
+                    f"Unexpected source, benchmark or overlapping development boards in {path}"
                 )
             seen.update(spec["boards"])
             rows = panel(path, cache)
