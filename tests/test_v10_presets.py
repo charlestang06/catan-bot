@@ -8,11 +8,13 @@ from colonist_rl.negotiated_pricing import NegotiatedPricePolicy
 from colonist_rl.planner.v9_discard_policy import DiscardValuePolicy
 from colonist_rl.planner.v9_presets import v9_market_type
 from colonist_rl.planner.v10 import V10Policy
+from colonist_rl.v10_market import V10MarketPolicy
 from colonist_rl.v10_trade import V10TradePolicy
 
 
 @pytest.mark.parametrize("selector, opening, race, rival, market", [
-    ("v10", "market", True, True, V10TradePolicy),
+    ("v10", None, False, False, V10MarketPolicy),
+    ("v10-pilot", "market", True, True, V10TradePolicy),
     ("v10-race", None, True, True, DynamicTradePolicy),
     ("v10-race-solo", None, True, False, DynamicTradePolicy),
     ("v10-opening", "market", False, True, DynamicTradePolicy),
@@ -31,10 +33,11 @@ def test_presets_share_v9_base_and_isolate_mechanisms(selector, opening, race, r
     assert getattr(player.stock, "model_rivals", False) is rival
 
 
-def test_native_worker_uses_same_combined_policy():
-    session = _Session("v10")
-    desktop = DesktopMarketPolicy(session, v9_market_type("v10"))
-    simulator = dynamic_v9_player("v10")
-    assert type(desktop.market.stock) is type(simulator.stock) is V10Policy
+@pytest.mark.parametrize("selector, stock", [("v10", DiscardValuePolicy), ("v10-pilot", V10Policy)])
+def test_native_worker_uses_same_combined_policy(selector, stock):
+    session = _Session(selector)
+    desktop = DesktopMarketPolicy(session, v9_market_type(selector))
+    simulator = dynamic_v9_player(selector)
+    assert type(desktop.market.stock) is type(simulator.stock) is stock
     assert type(desktop.market) is type(simulator)
     assert desktop.identity == simulator.stock.identity + "+" + simulator.trade_identity

@@ -11,12 +11,12 @@ from colonist_rl.cli import main
 
 
 @pytest.mark.parametrize("command", ["simulate", "evaluate"])
-def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
+def test_no_selection_plays_v10_at_all_four_seats(command, capsys):
     assert main([command, "--games", "1", "--max-game-steps", "8"]) == 0
     report = json.loads(capsys.readouterr().out)
-    identity = "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1"
+    identity = "v9-neural-economic-value+robber-forecast+discard-value+v10-adaptive-market"
     assert report["candidate_identity"] == report["baseline_identity"] == identity
-    assert report["candidate"] == report["baseline"] == "v9"
+    assert report["candidate"] == report["baseline"] == "v10"
     assert report["truncations"] == 1
 
 

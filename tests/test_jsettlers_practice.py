@@ -106,7 +106,6 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
 @pytest.mark.parametrize(
     ("args", "model", "pricing"),
     [
-        ((), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9",), "v9-neural-economic-value+robber-forecast+discard-value", "v1"),
         (("--v9-dynamic-control",), "public-planner-v9", "v1"),
@@ -166,8 +165,10 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(
 @pytest.mark.parametrize(
     ("args", "expected", "model"),
     [
+        ([], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+v10-adaptive-market"),
+        (["--v10"], "DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+v10-adaptive-market"),
         (
-            ["--v10"],
+            ["--v10-pilot"],
             "DesktopMarketPolicy",
             "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
         ),
@@ -267,6 +268,7 @@ def test_launcher_rejects_unrecognized_options_before_startup():
         None,
         "v9-dynamic",
         "v10",
+        "v10-pilot",
         "v9-dynamic-control",
         "v9-negotiated",
         "v9-learned-contest",
@@ -296,7 +298,7 @@ def test_public_replay_records_completed_human_trade(practice_client, tmp_path, 
     rows = [json.loads(line) for line in replay.read_text().splitlines()]
     start = rows[0]
     assert start["type"] == "start" and start["robots"] == [True, False, True, True]
-    assert start["practice_opponent"] == (opponent or "v9-dynamic")
+    assert start["practice_opponent"] == (opponent or "v10")
     assert len(start["tiles"]) == 19 and len(start["ports"]) == 9
     assert len({edge for edge, _, _ in start["edges"]}) == 72
     offer, trade = rows[-2:]
