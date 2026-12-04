@@ -18,6 +18,7 @@ public final class PlannerClient extends SOCRobotClient {
         switch (name) {
         case "human-trained":
         case "v8":
+        case "v9-dynamic-control":
         case "v9-directed":
         case "v9-robber":
         case "v9-neural-value":
@@ -26,9 +27,14 @@ public final class PlannerClient extends SOCRobotClient {
         }
     }
 
+    static boolean usesDynamicTrading(String name) {
+        return "v9-dynamic".equals(name) || "v9-dynamic-control".equals(name);
+    }
+
     public static String opponentLabel() {
         switch (opponentName()) {
-        case "v9-dynamic": return "V9 dynamic trading opponents";
+        case "v9-dynamic": return "V9 robber planner, neural economy and dynamic trading";
+        case "v9-dynamic-control": return "V9 original dynamic trading opponents";
         case "v9-directed": return "V9 directed trading opponents";
         case "v9-robber": return "V9 experimental robber planner";
         case "v9-neural-value": return "V9 experimental neural economy";

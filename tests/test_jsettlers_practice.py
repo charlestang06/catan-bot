@@ -75,9 +75,18 @@ def test_directed_v9_learns_a_native_recipient_reply_once(practice_client, oppon
 
 @pytest.mark.gameplay
 @pytest.mark.parametrize(
-    "args", [(), ("--dynamic-trading",), ("--v9",)], ids=["default", "explicit", "v9"]
+    ("args", "model"),
+    [
+        ((), "v9-neural-economic-value+robber-forecast"),
+        (("--dynamic-trading",), "v9-neural-economic-value+robber-forecast"),
+        (("--v9",), "v9-neural-economic-value+robber-forecast"),
+        (("--v9-dynamic-control",), "public-planner-v9"),
+    ],
+    ids=["default", "explicit", "v9", "original"],
 )
-def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, tmp_path, args):
+def test_dynamic_practice_trades_with_two_sellers_then_builds(
+    practice_client, tmp_path, args, model
+):
     root, classpath = practice_client
     adapter = tmp_path / "integrations/jsettlers"
     adapter.mkdir(parents=True)
@@ -111,7 +120,7 @@ def test_dynamic_practice_trades_with_two_sellers_then_builds(practice_client, t
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert "fell back" not in result.stderr
-    assert "policy=DesktopMarketPolicy model=public-planner-v9+purchase-market-v1" in result.stderr
+    assert f"policy=DesktopMarketPolicy model={model}+purchase-market-v1" in result.stderr
     assert result.stderr.count("OFFER_TRADE") == 2
     assert "BUILD_CITY" in result.stderr
 
@@ -214,6 +223,7 @@ def test_launcher_rejects_unrecognized_options_before_startup():
     "opponent",
     [
         None,
+        "v9-dynamic-control",
         "human-trained",
         "v8",
         "v9-directed",

@@ -396,9 +396,9 @@ def _lineup(value, *, allow_native=False):
 
     allowed = ("random", "heuristic", "historical", "greedy_no_trade")
     if allow_native:
-        from .planner.v9_presets import V9_PRESETS
+        from .planner.v9_presets import V9_PLAYERS
 
-        allowed += ("v9", *V9_PRESETS) + NATIVE_IDS
+        allowed += V9_PLAYERS + NATIVE_IDS
     if len(value) != 3 or any(p not in allowed for p in value):
         raise ValueError(
             f"opponent_lineup requires three entries from {', '.join(allowed)}"
@@ -439,7 +439,7 @@ class _MatchDriver:
         self.policies = {}
         lineup = _lineup(opponent_lineup, allow_native=allow_native)
         from .native_opponents import NATIVE_IDS, NativeOpponentRunner
-        from .planner.v9_presets import V9_PRESETS, v9_policy_type
+        from .planner.v9_presets import DYNAMIC_V9_BASES, V9_PLAYERS, V9_PRESETS, v9_policy_type
 
         if baseline in NATIVE_IDS and not allow_native:
             raise ValueError("native opponents are evaluation-only")
@@ -457,7 +457,7 @@ class _MatchDriver:
                 lineup[(p - learner - 1) % 4]
                 if lineup is not None
                 else baseline
-                if baseline in NATIVE_IDS or baseline in ("v9", *V9_PRESETS)
+                if baseline in NATIVE_IDS or baseline in V9_PLAYERS
                 else "greedy_no_trade"
                 if baseline == "greedy_no_trade"
                 else "random"
@@ -467,10 +467,10 @@ class _MatchDriver:
             if kind in V9_PRESETS:
                 self.policies[p] = v9_policy_type(kind)()
                 continue
-            if kind == "v9":
+            if kind in DYNAMIC_V9_BASES:
                 from .dynamic_play import dynamic_v9_player
 
-                self.policies[p] = dynamic_v9_player()
+                self.policies[p] = dynamic_v9_player(kind)
                 continue
             if kind in NATIVE_IDS:
                 self.native_opponents[p] = NativeOpponentRunner(

@@ -1,9 +1,10 @@
 import json
+from io import StringIO
 from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.jsettlers import _Session
+from colonist_rl.adapters.jsettlers import _Session, main
 from colonist_rl.adapters.jsettlers_market import DesktopMarketPolicy
 from colonist_rl.contracts import TradeOffer
 from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
@@ -54,8 +55,20 @@ def worker(monkeypatch):
     return DesktopMarketPolicy(session)
 
 
+def test_worker_v9_environment_alias_runs_the_combined_dynamic_protocol(monkeypatch, capsys):
+    monkeypatch.setenv("CATAN_PRACTICE_OPPONENT", "v9")
+    monkeypatch.setattr("sys.stdin", StringIO(json.dumps(packet(41, board=True, propose=False))))
+    main()
+    streams = capsys.readouterr()
+    assert streams.out.strip() == "0"
+    assert (
+        "policy=DesktopMarketPolicy model=v9-neural-economic-value+robber-forecast+purchase-market-v1"
+        in streams.err
+    )
+
+
 def test_explicit_stock_v9_receives_its_directed_reply(monkeypatch):
-    session = _Session("v9")
+    session = _Session("v9-directed")
     observed = []
 
     def reply(version, turn, seat, *, accepted):

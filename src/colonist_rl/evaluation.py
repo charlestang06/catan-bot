@@ -18,7 +18,7 @@ from .greedy_no_trade import GreedyNoTrade
 from .native_opponents import NATIVE_IDS, NativeOpponentRunner
 from .opponents import HeuristicPolicy, RandomPolicy
 from .planner.trade_timing import TRADE_TIMINGS
-from .planner.v9_presets import V9_PRESETS, v9_policy_type
+from .planner.v9_presets import DYNAMIC_V9_BASES, V9_PLAYERS, V9_PRESETS, v9_policy_type
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
 
@@ -95,6 +95,7 @@ def evaluate_blocks(
     ``planner_trades=False`` to disable only its outgoing offers.
     The directed V9 presets share the V9 deck, dice and steal streams. Use
     ``v9-directed`` as the comparison player for the robber and neural-value policies.
+    ``v9-dynamic-control`` plays the previous dynamic-market release on those same streams.
     ``planner_trade_timing`` controls when the focal planner may reconsider an offer.
     ``planner_pricing`` can select learned road and development pricing or protected pricing.
     When omitted, the playing preset selects its own prices.
@@ -216,11 +217,11 @@ def _evaluate_matches(
         or on_candidate_step is not None
     ):
         raise ValueError("native focal selection is evaluation-only without a policy/step callback")
-    candidates = ("heuristic", "random", "graph", "greedy_no_trade", "planner", "v9", *V9_PRESETS)
+    candidates = ("heuristic", "random", "graph", "greedy_no_trade", "planner", *V9_PLAYERS)
     if candidate not in candidates or (candidate == "graph" and policy is None):
         raise ValueError(
-            "candidate must be heuristic, random, greedy_no_trade, planner, v9, "
-            f"{', '.join(V9_PRESETS)}, or a supplied graph policy"
+            "candidate must be heuristic, random, greedy_no_trade, planner, "
+            f"{', '.join(V9_PLAYERS)}, or a supplied graph policy"
         )
     directed_v9 = candidate in V9_PRESETS
     planner_candidate = candidate == "planner" or directed_v9
@@ -236,7 +237,7 @@ def _evaluate_matches(
         raise ValueError("fourth_seat_road_grant must be boolean and requires the planner")
     if bank_settlement != "off" and candidate != "planner":
         raise ValueError("bank_settlement requires the planner candidate")
-    v9_candidate = candidate == "v9"
+    v9_candidate = candidate in DYNAMIC_V9_BASES
     if (planner_candidate or v9_candidate) and policy is not None:
         raise ValueError(f"{candidate} candidate cannot be combined with a policy")
     if (
@@ -245,7 +246,7 @@ def _evaluate_matches(
         and not isinstance(policy, GreedyNoTrade)
     ):
         raise ValueError("greedy_no_trade candidate requires no policy or a GreedyNoTrade actor")
-    baselines = ("v9", *V9_PRESETS, "heuristic", "random", "mixed", "greedy_no_trade") + NATIVE_IDS
+    baselines = (*V9_PLAYERS, "heuristic", "random", "mixed", "greedy_no_trade") + NATIVE_IDS
     if baseline not in baselines:
         raise ValueError("a known opponent baseline is required")
     if type(max_game_steps) is not int or max_game_steps < 1:
@@ -267,10 +268,10 @@ def _evaluate_matches(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
     opponents = opponent_lineup or (baseline,)
-    v9_table = v9_candidate or directed_v9 or any(name in ("v9", *V9_PRESETS) for name in opponents)
+    v9_table = v9_candidate or directed_v9 or any(name in V9_PLAYERS for name in opponents)
     game_driver = _MatchDriver
     if v9_table:
-        from .dynamic_play import V9_IDENTITY, dynamic_v9_player
+        from .dynamic_play import dynamic_v9_identity, dynamic_v9_player
         from .v9_matches import V9MatchDriver
 
         game_driver = V9MatchDriver
@@ -331,8 +332,8 @@ def _evaluate_matches(
         if name in V9_PRESETS:
             opponent = v9_policy_type(name)()
             opponent_identities[name] = opponent.identity + "+" + opponent.trade_identity
-        elif name == "v9":
-            opponent_identities[name] = V9_IDENTITY
+        elif name in DYNAMIC_V9_BASES:
+            opponent_identities[name] = dynamic_v9_identity(name)
         elif name == "greedy_no_trade":
             opponent_identities[name] = GreedyNoTrade().identity
         elif name in NATIVE_IDS:
@@ -401,7 +402,7 @@ def _evaluate_matches(
             if native_focal is not None:
                 actor = None
             elif v9_candidate:
-                actor = dynamic_v9_player()
+                actor = dynamic_v9_player(candidate)
             elif planner_candidate:
                 actor = planner_type(**planner_options)
             else:
@@ -625,7 +626,7 @@ def _evaluate_matches(
         "action_mode": action_mode,
         **(
             {
-                "candidate_identity": V9_IDENTITY,
+                "candidate_identity": dynamic_v9_identity(candidate),
                 **{
                     key: sum(row[key] for row in selected)
                     for key in (

@@ -9,6 +9,7 @@ import pytest
 
 from colonist_rl.adapters.observation_io import view_from_dict
 from colonist_rl.contracts import Action, ResourceBelief, TradeOffer, VisibleEvent
+from colonist_rl.dynamic_play import dynamic_v9_player
 from colonist_rl.opponents import HeuristicPolicy
 from colonist_rl.planner import PlannerPolicy, V9Policy
 from colonist_rl.planner.turn_win_search import search_turn_win
@@ -42,6 +43,22 @@ def test_surplus_three_for_one_is_accepted_on_the_recorded_recipient_views(red_t
         assert view.hand[0] and view.hand[1] == 0
         assert PlannerPolicy().act(view).kind == "REJECT_TRADE"
         assert V9Policy().act(view).kind == "ACCEPT_TRADE"
+        assert dynamic_v9_player().act(view).kind == "ACCEPT_TRADE"
+
+
+def test_default_market_uses_neural_values_for_a_funded_incoming_trade():
+    fixture = Path(__file__).with_name("fixtures") / "rival_purchase_port_offer.json.gz"
+    with gzip.open(fixture, "rt") as stream:
+        original = view_from_dict(json.load(stream))
+    # Quote sheep for ore in an archived position where both hands can pay it.
+    offer = replace(original.context.offer, give=(0, 0, 1, 0, 0), receive=(0, 0, 0, 0, 1))
+    view = replace(original, context=replace(original.context, offer=offer))
+    proposer = next(b for b in view.beliefs if b.player_id == offer.proposer)
+    assert proposer.lower[2] >= 1 and view.hand[4] >= 1
+    assert validate_trade_offer(offer, view, view.context)
+    assert dynamic_v9_player("v9-dynamic-control").act(view).kind == "REJECT_TRADE"
+    reply = dynamic_v9_player().act(view)
+    assert reply is NeuralValuePolicy().act(view) and reply.kind == "ACCEPT_TRADE"
 
 
 @pytest.mark.parametrize(

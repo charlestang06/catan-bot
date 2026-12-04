@@ -14,7 +14,7 @@ from colonist_rl.cli import main
 def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
     assert main([command, "--games", "1", "--max-game-steps", "8"]) == 0
     report = json.loads(capsys.readouterr().out)
-    identity = "public-planner-v9+purchase-market-v1"
+    identity = "v9-neural-economic-value+robber-forecast+purchase-market-v1"
     assert report["candidate_identity"] == report["baseline_identity"] == identity
     assert report["candidate"] == report["baseline"] == "v9"
     assert report["truncations"] == 1
@@ -26,7 +26,14 @@ def test_no_selection_plays_v9_at_all_four_seats(command, capsys):
         (["--candidate", "v8"], "planner", "heuristic"),
         (["--candidate", "random", "--baseline", "v9"], "random", "v9"),
         (
-            ["--candidate", "heuristic", "--opponent-lineup", "v9", "greedy_no_trade", "v9"],
+            [
+                "--candidate",
+                "heuristic",
+                "--opponent-lineup",
+                "v9",
+                "greedy_no_trade",
+                "v9-dynamic-control",
+            ],
             "heuristic",
             "heuristic",
         ),
@@ -38,7 +45,7 @@ def test_explicit_player_and_opponents_remain_selectable(options, candidate, bas
     assert (report["candidate"], report["baseline"]) == (candidate, baseline)
     if "--opponent-lineup" in options:
         assert report["opponent_lineup_identities"] == [
-            "public-planner-v9+purchase-market-v1",
+            "v9-neural-economic-value+robber-forecast+purchase-market-v1",
             "plain-greedy-no-trade-v1",
             "public-planner-v9+purchase-market-v1",
         ]
@@ -58,7 +65,7 @@ def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
 
 
 @pytest.mark.gameplay
-def test_default_reproduces_published_full_game_with_multi_deal_turns(tmp_path):
+def test_dynamic_control_reproduces_published_full_game_with_multi_deal_turns(tmp_path):
     # games.jsonl.gz, dynamic arm on board 497620433, focal seat 0.
     path = tmp_path / "game.json"
     subprocess.run(
@@ -67,6 +74,8 @@ def test_default_reproduces_published_full_game_with_multi_deal_turns(tmp_path):
             "-m",
             "colonist_rl",
             "simulate",
+            "--candidate",
+            "v9-dynamic-control",
             "--games",
             "1",
             "--seed",
@@ -81,6 +90,12 @@ def test_default_reproduces_published_full_game_with_multi_deal_turns(tmp_path):
         timeout=120,
     )
     report = json.loads(path.read_text())
+    assert report["candidate"] == report["baseline"] == "v9-dynamic-control"
+    assert (
+        report["candidate_identity"]
+        == report["baseline_identity"]
+        == "public-planner-v9+purchase-market-v1"
+    )
     assert report["resolved_games"] == 1 and report["truncations"] == 0
     (row,) = report["outcomes"]
     assert (row["winner"], row["victory_points"], row["steps"]) == (2, 7, 249)

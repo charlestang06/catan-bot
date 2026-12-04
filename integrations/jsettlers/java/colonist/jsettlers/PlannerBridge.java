@@ -33,7 +33,7 @@ final class PlannerBridge implements AutoCloseable {
                 ? new ProcessBuilder(python, "-u", snapshot)
                 : new ProcessBuilder(python, "-u", "-m", "colonist_rl.adapters.jsettlers");
         builder.environment().put("CATAN_PRACTICE_OPPONENT", opponent);
-        if ("v9-dynamic".equals(opponent))
+        if (PlannerClient.usesDynamicTrading(opponent))
             builder.environment().put("PYTHONHASHSEED", "917406");
         worker = builder.redirectError(ProcessBuilder.Redirect.INHERIT).start();
         input = new BufferedReader(new InputStreamReader(worker.getInputStream(), StandardCharsets.UTF_8));

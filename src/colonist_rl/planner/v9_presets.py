@@ -1,4 +1,4 @@
-"""Named V9 players that make a single directed domestic offer."""
+"""Named V9 players and the directed decision policy inside each dynamic market."""
 
 from importlib import import_module
 
@@ -9,6 +9,9 @@ _POLICIES = {
     "v9-robber-neural-value": ("v9_robber_neural_value", "RobberNeuralValuePolicy"),
 }
 V9_PRESETS = tuple(_POLICIES)
+V9_DEFAULT_BASE = "v9-robber-neural-value"
+DYNAMIC_V9_BASES = {"v9": V9_DEFAULT_BASE, "v9-dynamic-control": "v9-directed"}
+V9_PLAYERS = (*DYNAMIC_V9_BASES, *V9_PRESETS)
 
 
 def v9_policy_type(name):

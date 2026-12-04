@@ -12,9 +12,11 @@ from .e2e_game import EndToEndGame
 from .planner.human_opponent import HumanTournamentPolicy
 from .planner.policy import V9PlannerBase
 from .planner.v9 import V9Policy
+from .planner.v9_presets import DYNAMIC_V9_BASES, v9_policy_type
+from .planner.v9_robber_neural_value import MODEL_IDENTITY
 from .race_action_effects import _key
 
-V9_IDENTITY = "public-planner-v9+" + DynamicTradePolicy.trade_identity
+V9_IDENTITY = f"{MODEL_IDENTITY}+{DynamicTradePolicy.trade_identity}"
 OPPONENT_FIELDS = {
     "dynamic": ("dynamic",) * 3,
     "v9": ("stock",) * 3,
@@ -24,9 +26,14 @@ OPPONENT_FIELDS = {
 _PURCHASES = {"BUILD_ROAD", "BUILD_SETTLEMENT", "BUILD_CITY", "BUY_DEVELOPMENT_CARD"}
 
 
-def dynamic_v9_player() -> DynamicTradePolicy:
-    """Build a fresh four-seat V9 player with the promoted outbound trading policy."""
-    return DynamicTradePolicy(V9Policy())
+def dynamic_v9_player(name="v9") -> DynamicTradePolicy:
+    """Use the selected V9 decisions for moves and replies, with dynamic outgoing quotes."""
+    return DynamicTradePolicy(v9_policy_type(DYNAMIC_V9_BASES[name])())
+
+
+def dynamic_v9_identity(name):
+    player = dynamic_v9_player(name)
+    return f"{player.stock.identity}+{player.trade_identity}"
 
 
 class Negotiation:
@@ -86,6 +93,8 @@ class Negotiation:
 def _player(role):
     if role == "dynamic":
         return dynamic_v9_player()
+    if role == "v9-dynamic-control":
+        return dynamic_v9_player(role)
     if role == "stock":
         return V9Policy()
     if role == "tournament":

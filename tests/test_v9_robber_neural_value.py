@@ -6,6 +6,7 @@ from pathlib import Path
 
 from colonist_rl.adapters.observation_io import view_from_dict
 from colonist_rl.contracts import Action
+from colonist_rl.dynamic_play import dynamic_v9_player
 from colonist_rl.planner import V9Policy, v9_neural_value
 from colonist_rl.planner.v9_neural_value import NeuralValuePolicy
 from colonist_rl.planner.v9_robber import RobberPolicy
@@ -36,6 +37,8 @@ def test_combined_uses_standalone_robber_forecast_on_human_turn_seven(monkeypatc
     policy = RobberNeuralValuePolicy()
     move = policy.act(view)
     assert move is RobberPolicy().act(view)
+    assert dynamic_v9_player().act(view) is move
+    assert dynamic_v9_player("v9-dynamic-control").act(view) is incumbent
     assert move == Action("MOVE_ROBBER", target=5, partner=0)
     assert policy.search_counts["robber_changed"] == 1
 
@@ -49,6 +52,8 @@ def test_combined_builds_the_neural_settlement_on_turn_twenty_one():
     policy = RobberNeuralValuePolicy()
     move = policy.act(view)
     assert move is NeuralValuePolicy().act(view)
+    assert dynamic_v9_player().act(view) is move
+    assert dynamic_v9_player("v9-dynamic-control").act(view) is incumbent
     assert move == Action("BUILD_SETTLEMENT", target=38)
     assert policy.learned_counts["menus"] == 1
     assert not policy.search_counts["robber_menus"]
