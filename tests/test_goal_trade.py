@@ -152,7 +152,7 @@ def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypat
     assert offers == proposals
     assert (
         result["candidate_identity"]
-        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1"
+        == "public-planner-v8+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1"
     )
 
 

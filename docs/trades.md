@@ -116,6 +116,15 @@ even when the replacement offer reuses its ID. This rejects late responses.
 
 ## Priced planner offers
 
+Standard V8 compares both players' visible victory points for every domestic
+offer or reply. It considers partners at or below its own public score. From
+the bot's side, the cards received must exactly fill the missing ingredients
+of a road, settlement, city, or development card, and the bot must pay from
+cards it can spare for that purchase. Piece supply, reachable sites and
+public evidence of development-card stock determine which purchases qualify.
+The usual pricing and winning-turn checks can still decline a qualifying deal.
+Use `PlannerPolicy(exact_trades=False)` to reproduce V8's earlier trading rules.
+
 In public games, v8 uses a learned proposer for some road and development-card
 purchases. Python callers use `PlannerPolicy.propose(view)` on the same instance
 that chooses their ordinary moves. To use only protected city and settlement prices, choose `--planner-pricing protected` or
@@ -144,7 +153,7 @@ at nine. The planner withholds the player offer when it can certify the win.
 
 The simulator gives the planner one proposal opportunity per turn and reports
 `focal_offers` and `focal_offers_accepted`. Default v8 runs carry the
-`+protected-pricing+conditional-logit-road-dev-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
+`+protected-pricing+conditional-logit-road-dev-v1+exact-need-v1` suffix in `candidate_identity`. Use `--no-planner-trades` to disable
 focal offers, or pass `planner_trades=False` to the evaluation API. Heuristic
 opponents can still propose trades. Native evaluation and explicit
 `no_offers=True` protocols suppress all domestic offers.

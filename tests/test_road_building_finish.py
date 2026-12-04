@@ -68,8 +68,8 @@ def test_native_agent_executes_both_free_edges_on_the_observed_winning_turn(
     if field == "peer":
         driver.policies = {p: PlannerPolicy(funding=False) for p in driver.policies}
     tape = ChanceTape(_key(board, 917673, seat), driver, reuse_observations=True)
-    # The recorded path to these late-game hands used protected offer prices.
-    policy = PlannerPolicy(learned_trades=False)
+    # Replay the protected pricing and acceptance rules used by the recorded games.
+    policy = PlannerPolicy(learned_trades=False, exact_trades=False)
     winning_turn = []
     while driver.view.context.turn_number <= turn:
         driver.maybe_offer(focal_policy=policy)
@@ -213,10 +213,14 @@ def test_winning_card_suppresses_otherwise_sendable_offer(monkeypatch):
     from colonist_rl.planner import priced_trade
 
     view = card_game((0, 0, 0, 2, 3)).observe()
-    offer = TradeOffer(
-        "candidate", view.player_id, (view.player_id + 1) % 4, (0, 0, 0, 1, 0), (1, 0, 0, 0, 0)
+    public_vp = next(p.victory_points for p in view.players if p.player_id == view.player_id)
+    partner = next(
+        p for p in view.players if p.player_id != view.player_id and p.victory_points <= public_vp
     )
-    monkeypatch.setattr(priced_trade, "propose_priced_trade", lambda _: offer)
+    offer = TradeOffer(
+        "candidate", view.player_id, partner.player_id, (0, 0, 0, 1, 0), (0, 0, 1, 0, 0)
+    )
+    monkeypatch.setattr(priced_trade, "propose_priced_trade", lambda _, **kwargs: offer)
     v7 = PlannerPolicy(road_building_finish=False)
     assert v7.identity == "public-planner-v7" and v7.propose(view) is offer
     assert PlannerPolicy().propose(view) is None

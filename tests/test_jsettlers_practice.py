@@ -38,10 +38,11 @@ def practice_client(tmp_path_factory):
 @pytest.mark.parametrize("case", ["pre-roll-roads", "winning-city-trade"])
 def test_practice_decision(practice_client, case):
     root, classpath = practice_client
-    subprocess.run(
+    result = subprocess.run(
         [
             "java",
             f"-Dcatan.python={sys.executable}",
+            "-Dcatan.trace=true",
             "-cp",
             classpath,
             "soc.robot.PracticePlannerTest",
@@ -49,6 +50,15 @@ def test_practice_decision(practice_client, case):
         ],
         cwd=root,
         env={**os.environ, "PYTHONPATH": str(root / "src")},
-        check=True,
+        check=False,
+        capture_output=True,
+        text=True,
         timeout=180,
     )
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "fell back to JSettlers" not in result.stderr
+    if case == "winning-city-trade":
+        replies = [
+            s.split()[3] for s in result.stderr.splitlines() if s.startswith("Catan Agent focal ")
+        ]
+        assert replies == ["REJECT_TRADE", "ACCEPT_TRADE", "REJECT_TRADE", "REJECT_TRADE"]

@@ -28,7 +28,13 @@ offers from the player whose turn it is. JSettlers uses an unlimited bank. The
 planner uses its standard resource-supply assumptions for lookahead, while
 JSettlers determines the live trade menu.
 
-Practice bots check whether accepting an offer would give the active player
+V8 offers or accepts a player trade only when the partner has at most the
+bot's visible victory points and the cards it receives exactly complete an
+available road, settlement, city, or development purchase. It pays with cards
+it can spare for that purchase. Two V8 bots can trade with each other when
+their public scores are tied and the exchange qualifies for each of them.
+
+Practice bots also check whether accepting an offer would give the active player
 the known resources for a winning city, settlement, or Longest Road build.
 They decline if the public cards establish that finish only after the trade.
 They can also play Road Building before rolling to claim a winning Longest Road.

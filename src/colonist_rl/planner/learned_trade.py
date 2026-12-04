@@ -2,15 +2,14 @@
 
 import numpy as np
 
-from ..consequences import PUBLIC_BUILD_COSTS
-from ..contracts import DEVELOPMENT_CARDS, RESOURCES, Observation, TradeOffer
+from ..contracts import RESOURCES, Observation, TradeOffer
 from ..incoming_trade_risk import (
     affordable_build_points,
     hand_after_trade,
     point_build_options,
     possible_trade_hands,
 )
-from ..settlement_sites import connectable_road_edges, connected_settlement_sites
+from .exact_trade import spend_options as _spend_options
 from .goal_trade import (
     _CITY,
     _CITY_AND_SETTLEMENT,
@@ -37,34 +36,6 @@ _WEIGHTS = (
 )
 _POINTS = {"BUILD_CITY", "BUILD_SETTLEMENT"}
 _EXPANSION = {"BUILD_ROAD", "BUY_DEVELOPMENT_CARD"}
-
-
-def _spend_options(view):
-    actor = view.player_id
-    own = next(p for p in view.players if p.player_id == actor)
-    # Knights remain public after play. Other action cards can disappear from
-    # public counts, so allow for their entire initial supply having been used.
-    other_actions = sum(
-        n
-        for kind, n in zip(DEVELOPMENT_CARDS, view.rules.development_cards, strict=True)
-        if kind not in ("KNIGHT", "VICTORY_POINT")
-    )
-    removed_upper_bound = other_actions + sum(
-        p.development_count + p.played_knights for p in view.players
-    )
-    dev_stock = sum(view.rules.development_cards) > removed_upper_bound or any(
-        a.kind == "BUY_DEVELOPMENT_CARD" for a in view.legal_actions
-    )
-    available = {
-        "BUILD_CITY": own.cities_left
-        and any(b.owner == actor and b.level == 1 for b in view.buildings),
-        "BUILD_SETTLEMENT": own.settlements_left
-        and connected_settlement_sites(view.board, view.buildings, view.roads, actor),
-        "BUILD_ROAD": own.roads_left
-        and connectable_road_edges(view.board, view.buildings, view.roads, actor),
-        "BUY_DEVELOPMENT_CARD": dev_stock,
-    }
-    return {kind: PUBLIC_BUILD_COSTS[kind] for kind, allowed in available.items() if allowed}
 
 
 def _affordable_kinds(hand, options):
@@ -194,9 +165,11 @@ def _ranked_fallback(view):
     return None
 
 
-def propose_learned_trade(view: Observation, finisher: TurnWinPolicy) -> TradeOffer | None:
+def propose_learned_trade(
+    view: Observation, finisher: TurnWinPolicy, *, exact_trades: bool = False
+) -> TradeOffer | None:
     """Keep protected offers and finishes, then rank trades for a road or development card."""
-    incumbent = protected_priced_trade_decision(view, finisher=finisher)
+    incumbent = protected_priced_trade_decision(view, finisher=finisher, exact_trades=exact_trades)
     if incumbent.offer is not None or incumbent.blocked_offer is not None:
         return incumbent.offer
     offer = _ranked_fallback(view)

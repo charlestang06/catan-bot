@@ -2,6 +2,7 @@
 package soc.robot;
 
 import colonist.jsettlers.PlannerClient;
+import java.util.Collections;
 import soc.baseclient.ServerConnectInfo;
 import soc.game.SOCCity;
 import soc.game.SOCDevCardConstants;
@@ -121,7 +122,17 @@ public final class PracticePlannerTest {
         proposer.getResources().add(3, SOCResourceConstants.ORE);
         proposer.getResources().add(1, SOCResourceConstants.WHEAT);
         proposer.getResources().add(1, SOCResourceConstants.WOOD);
-        game.getPlayer(0).getResources().add(3, SOCResourceConstants.WHEAT);
+        proposer.getResources().add(1, SOCResourceConstants.SHEEP);
+        SOCPlayer focal = game.getPlayer(0);
+        int[] focalSites = new int[5];
+        for (int i = 0; i < focalSites.length; i++) {
+            focalSites[i] = Collections.min(focal.getLegalSettlements());
+            game.putPiece(new SOCSettlement(focal, focalSites[i], null));
+            if (i < 2)
+                game.putPiece(new SOCCity(focal, focalSites[i], null));
+        }
+        focal.getResources().add(3, SOCResourceConstants.WHEAT);
+        focal.getResources().add(1, SOCResourceConstants.CLAY);
 
         SOCResourceSet give = new SOCResourceSet();
         give.add(1, SOCResourceConstants.WOOD);
@@ -131,13 +142,30 @@ public final class PracticePlannerTest {
                 new boolean[] {true, false, false, false}, give, get);
         proposer.setCurrentOffer(offer);
         SOCRobotBrain brain = newBrain(game, new Loopback());
-        if (!game.canMakeTrade(1, 0) || proposer.getPublicVP() != 8)
-            throw new AssertionError("expected a legal offer by the eight-point player");
-        if (brain.considerOffer(offer) != SOCRobotNegotiator.ACCEPT_OFFER)
-            throw new AssertionError("should accept the ordinary exchange at eight points");
+        if (!game.canMakeTrade(1, 0) || focal.getPublicVP() != 7 || proposer.getPublicVP() != 8
+                || !focal.hasPotentialRoad() || game.couldBuildRoad(0))
+            throw new AssertionError("expected a legal trade for the last card of a road at seven vs eight");
+        if (brain.considerOffer(offer) != SOCRobotNegotiator.REJECT_OFFER)
+            throw new AssertionError("should decline the higher-scoring player even for the missing wood");
 
+        game.putPiece(new SOCCity(focal, focalSites[2], null));
+        if (focal.getPublicVP() != proposer.getPublicVP())
+            throw new AssertionError("expected tied visible scores");
+        if (brain.considerOffer(offer) != SOCRobotNegotiator.ACCEPT_OFFER)
+            throw new AssertionError("should accept the same road-funding trade with a tied player");
+
+        SOCResourceSet sheep = new SOCResourceSet();
+        sheep.add(1, SOCResourceConstants.SHEEP);
+        SOCTradeOffer neutral = new SOCTradeOffer(game.getName(), 1,
+                new boolean[] {true, false, false, false}, sheep, get);
+        proposer.setCurrentOffer(neutral);
+        if (!game.canMakeTrade(1, 0) || brain.considerOffer(neutral) != SOCRobotNegotiator.REJECT_OFFER)
+            throw new AssertionError("should decline affordable sheep for wheat that funds no purchase");
+
+        proposer.setCurrentOffer(offer);
         game.putPiece(new SOCCity(proposer, 0x45, null));
-        if (proposer.getPublicVP() != 9 || game.couldBuildCity(1))
+        game.putPiece(new SOCCity(focal, focalSites[3], null));
+        if (proposer.getPublicVP() != 9 || focal.getPublicVP() != 9 || game.couldBuildCity(1))
             throw new AssertionError("expected the proposer to be one wheat short of a winning city");
         if (brain.considerOffer(offer) != SOCRobotNegotiator.REJECT_OFFER)
             throw new AssertionError("should reject the exchange that funds the winning city");

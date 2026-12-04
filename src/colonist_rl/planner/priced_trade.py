@@ -12,6 +12,7 @@ from ..incoming_trade_risk import (
 )
 from ..settlement_sites import connectable_road_edges
 from ..trades import validate_trade_offer
+from .exact_trade import fills_purchase, spend_options
 from .goal_trade import (
     _BUILDINGS,
     _CITY,
@@ -59,7 +60,7 @@ def _prices(hand):
                 yield price
 
 
-def propose_priced_trade(view: Observation) -> TradeOffer | None:
+def propose_priced_trade(view: Observation, *, exact_trades: bool = False) -> TradeOffer | None:
     """Frozen price selector with its original single-action finish guard."""
     if not can_propose_goal_trade(view) or immediate_win_action(view) is not None:
         return None
@@ -97,10 +98,13 @@ def propose_priced_trade(view: Observation) -> TradeOffer | None:
             default=0.0,
         ),
     )
+    costs = spend_options(view).values() if exact_trades else None
     candidates = []
     for give in _prices(view.hand):
         for index, receive in enumerate(_UNIT_CARDS):
             if give[index]:
+                continue
+            if costs is not None and not fills_purchase(view.hand, give, receive, costs):
                 continue
             after = hand_after_trade(view.hand, give, receive)
             if affordable_build_points(after, options) and value(after) > outside:
@@ -169,10 +173,10 @@ class ProtectedPriceDecision:
 
 
 def protected_priced_trade_decision(
-    view: Observation, *, finisher: TurnWinPolicy | None = None
+    view: Observation, *, finisher: TurnWinPolicy | None = None, exact_trades: bool = False
 ) -> ProtectedPriceDecision:
     """Check an otherwise sendable offer against the planner's public finish proofs."""
-    offer = propose_priced_trade(view)
+    offer = propose_priced_trade(view, exact_trades=exact_trades)
     if offer is None:
         return ProtectedPriceDecision(None)
     proof = finisher.pending_proof(view) if finisher is not None else None

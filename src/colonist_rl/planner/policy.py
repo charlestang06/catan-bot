@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import Action, Observation, TradeOffer
@@ -10,6 +10,7 @@ from .bank_settlement import MODES, BankSettlement
 from .building_ceiling import BuildingPointCeiling, building_point_ceiling
 from .destination_followthrough import DestinationFollowThrough
 from .draft_opening import EarlyCitySaving, draft_placement
+from .exact_trade import eligible_trade_partners, meets_trade_requirements
 from .funding import FundingPolicy
 from .immediate_turn_win import immediate_win_action
 from .monopoly_policy import choose_monopoly
@@ -63,6 +64,7 @@ class PlannerPolicy:
         bank_settlement: str = "off",
         road_building_finish: bool | None = None,
         learned_trades: bool | None = None,
+        exact_trades: bool | None = None,
         waiting_cost: bool = False,
     ):
         self._unblock_before_roll = unblock_before_roll
@@ -119,6 +121,14 @@ class PlannerPolicy:
         self.waiting_cost_decision: dict | None = None
         if waiting_cost:
             self.identity += "+waiting-cost"
+        if exact_trades is None:
+            exact_trades = self.identity == "public-planner-v8" and self.trade_identity in (
+                _LEARNED_PRICING,
+                _PROTECTED_PRICING,
+            )
+        self._exact_trades = exact_trades
+        if self._exact_trades:
+            self.trade_identity += "+exact-need-v1"
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = _PlannerEconomy(config, draft_opening=draft_opening)
         if funding:
@@ -126,6 +136,10 @@ class PlannerPolicy:
         self._finisher = TurnWinPolicy(self._economy)
 
     def act(self, view: Observation) -> Action:
+        if self._exact_trades and view.context.kind == "TRADE_RESPONSE":
+            offer = view.context.offer
+            if offer is None or not meets_trade_requirements(view, offer):
+                return next(a for a in view.legal_actions if a.kind == "REJECT_TRADE")
         if self._priced_purchase is not None:
             previous, selected = self._priced_purchase
             if previous.context.version == view.context.version and previous == view:
@@ -242,14 +256,28 @@ class PlannerPolicy:
 
     def propose(self, view: Observation) -> TradeOffer | None:
         """Price a domestic offer while preserving a certified same-turn win."""
+        if self._exact_trades:
+            partners = eligible_trade_partners(view)
+            if not partners:
+                return None
+            if partners != view.context.eligible_partners:
+                view = replace(view, context=replace(view.context, eligible_partners=partners))
+        offer = self._propose(view)
+        if self._exact_trades and offer is not None and not meets_trade_requirements(view, offer):
+            return None
+        return offer
+
+    def _propose(self, view: Observation) -> TradeOffer | None:
         if self._learned_trades:
             from .learned_trade import propose_learned_trade
 
-            offer = propose_learned_trade(view, self._finisher)
+            offer = propose_learned_trade(view, self._finisher, exact_trades=self._exact_trades)
         else:
             from .priced_trade import protected_priced_trade_decision
 
-            offer = protected_priced_trade_decision(view, finisher=self._finisher).offer
+            offer = protected_priced_trade_decision(
+                view, finisher=self._finisher, exact_trades=self._exact_trades
+            ).offer
         if offer is not None and self._road_building_finish and find_road_building_finish(view):
             return None
         return offer
