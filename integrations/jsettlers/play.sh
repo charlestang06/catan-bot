@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+usage="Usage: $0 [--v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --v9-dynamic-control | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V9 robber planner, neural economy and dynamic trading)"
 case "$#:${1:-}" in
-    0:|1:--dynamic-trading) unset CATAN_PRACTICE_OPPONENT ;;
-    1:--dynamic-v1) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
+    0:|1:--v9|1:--dynamic-trading) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
     1:--negotiated-pricing) export CATAN_PRACTICE_OPPONENT=v9-negotiated ;;
-    1:--v8) export CATAN_PRACTICE_OPPONENT=v8 ;;
-    1:--human-trained) export CATAN_PRACTICE_OPPONENT=human-trained ;;
-    1:--help) echo "Usage: $0 [--dynamic-trading | --negotiated-pricing | --dynamic-v1 | --v8 | --human-trained] (default: dynamic V9)"; exit 0 ;;
-    *) echo "Usage: $0 [--dynamic-trading | --negotiated-pricing | --dynamic-v1 | --v8 | --human-trained]" >&2; exit 2 ;;
+    1:--dynamic-v1) export CATAN_PRACTICE_OPPONENT=v9-dynamic-control ;;
+    1:--v9-dynamic-control|1:--v9-directed|1:--v9-robber|1:--v9-neural-value|1:--v9-robber-neural-value|1:--v8|1:--human-trained)
+        export CATAN_PRACTICE_OPPONENT="${1#--}" ;;
+    1:--help) echo "$usage"; exit 0 ;;
+    *) echo "$usage" >&2; exit 2 ;;
 esac
 
 root=$(cd "$(dirname "$0")/../.." && pwd)

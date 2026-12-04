@@ -23,6 +23,30 @@ def block(binding):
     ]}
 
 
+def test_production_v9_presets_can_be_candidates_and_opponents():
+    from colonist_rl.planner.v9_presets import V9_PLAYERS
+
+    assert {"v9-direct-price", "v9-negotiated"} <= set(V9_PLAYERS)
+    for name in V9_PLAYERS:
+        manifest = spec()
+        manifest["arms"] = {"champion": "v9", "challenger": name}
+        manifest["opponent_lineup"] = [name, "v9-dynamic-control", "v9"]
+        assert research.validate(manifest) is manifest
+
+
+def test_neural_weight_change_invalidates_the_frozen_source(tmp_path, monkeypatch):
+    root = tmp_path / "src" / "colonist_rl"
+    weights = root / "planner" / "v9_neural_value_weights.npz"
+    weights.parent.mkdir(parents=True)
+    (tmp_path / "pyproject.toml").write_text("")
+    monkeypatch.setattr(research, "__file__", str(root / "v9_research.py"))
+    monkeypatch.setenv("PYTHONHASHSEED", "917406")
+    weights.write_bytes(b"registered weights")
+    previous = research.identity()["source"]
+    weights.write_bytes(b"different weights")
+    assert research.identity()["source"] != previous
+
+
 def test_resume_cross_candidate_cache_and_source_binding(tmp_path, monkeypatch):
     monkeypatch.setattr(research, "identity", lambda: {"source": "first"})
     calls = []

@@ -59,6 +59,7 @@ def negotiated_runtime():
         package / "dynamic_market.py",
         package / "dynamic_trade_policy.py",
         package / "negotiated_pricing.py",
+        package / "planner/v9_presets.py",
         package / "adapters/jsettlers.py",
         package / "adapters/jsettlers_market.py",
     ]

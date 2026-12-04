@@ -1,0 +1,109 @@
+{
+  "sources": {
+    "frozen": {
+      "revision": "da525f96b0f04e6f6e129feeb758cea67273f839",
+      "engine": {
+        "distribution": "catanatron",
+        "version": "3.3.0",
+        "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "source_url": "https://github.com/bcollazo/catanatron.git",
+        "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "number_placement": "official_spiral",
+        "seed_offset": 1
+      },
+      "python": "3.13.2",
+      "changed_sources": {
+        "planner/turn_win_search.py": "8cf1d24bd3e43535292f03d14ee5e62a98b1718dba99518e06fe1a188b909fd9",
+        "planner/v9_learned.py": "0ed4d629c86d90ad06893268f34b62f674663d764065945b0b85c2c061774a94",
+        "planner/v9_trade.py": "e8854e98ca54f2b3b9eed16d08c63901fec0c7065e9ceb545bf8def43bdf94e3",
+        "planner/public_turn_planner.py": "1e680cc0fe78696997eb97454b7e0041680b0f8a3d98bc3310dfa6f0ba3c0f04",
+        "planner/race_to_ten.py": "d79349519493994a917448f460938253ab991b2fb51bf937393a306172511b5f",
+        "settlement_sites.py": "42b68c6a82234667c57a8d279dee5346402a24f7a9330a6846ef70c85bcf15d5"
+      }
+    },
+    "fast": {
+      "revision": "f8d4d249ea21fb3b92f82b6bd3561f1f4d53bc0d",
+      "engine": {
+        "distribution": "catanatron",
+        "version": "3.3.0",
+        "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "source_url": "https://github.com/bcollazo/catanatron.git",
+        "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+        "number_placement": "official_spiral",
+        "seed_offset": 1
+      },
+      "python": "3.13.2",
+      "changed_sources": {
+        "planner/turn_win_search.py": "89ed7c6766081f3cb0d7d0eb8329ccc5a7909a5a0966ca7dbd1431ba475cd519",
+        "planner/v9_learned.py": "b40351d1a1a0fddc551436dea98fa58f4069a35807ca3e660177b3c1b270ee3f",
+        "planner/v9_trade.py": "49f02a690d7cfd2852fec9a7d43903c0449742315ab7b9026128c8ec67bfbff9",
+        "planner/public_turn_planner.py": "a3f1e2cd618e1e4c8ff02e729db156721f2baf03bd90a63e21a28f8b3c88b58b",
+        "planner/race_to_ten.py": "cf6164760b845118369ecb05f38df214ff48e534ae9aaee318f07fcdca1d8c1c",
+        "settlement_sites.py": "8c11517e08d456ed626261d86b5d0c7cbec5c5959c3cbe0b7f73f6c5729d15ee"
+      }
+    }
+  },
+  "matched_boards": 28,
+  "total_games": 56,
+  "all_non_timing_fields_equal": true,
+  "all_focal_call_sequences_equal": true,
+  "total_calls_per_arm": 2798,
+  "timings": {
+    "whole_game": {
+      "frozen_cpu_s": 62.28377700000001,
+      "fast_cpu_s": 55.260263,
+      "reduction": 0.11276634684502207,
+      "board_bootstrap95": [
+        0.08061515451272487,
+        0.1393961111665204
+      ],
+      "boards_faster": 27
+    },
+    "focal_policy": {
+      "frozen_cpu_s": 18.653423000000004,
+      "fast_cpu_s": 16.190378,
+      "reduction": 0.13204252109653025,
+      "board_bootstrap95": [
+        0.08077539934585165,
+        0.17637278036668225
+      ],
+      "boards_faster": 22
+    }
+  },
+  "call_percentiles_ms": {
+    "frozen": [
+      1.4555,
+      18.117400000000025,
+      27.790000000000006,
+      94.37147000000002
+    ],
+    "fast": [
+      1.4089999999999998,
+      15.827000000000005,
+      23.237750000000005,
+      88.90341000000025
+    ]
+  },
+  "focal_by_entrypoint": {
+    "act": {
+      "calls": 2174,
+      "frozen_cpu_s": 16.864642,
+      "fast_cpu_s": 14.171691
+    },
+    "propose": {
+      "calls": 624,
+      "frozen_cpu_s": 1.788781,
+      "fast_cpu_s": 2.018687
+    }
+  },
+  "field_focal_reduction": {
+    "peers": 0.09347916449976346,
+    "tournament": 0.12874190953830023,
+    "trading": 0.18956321718115132,
+    "specialists": 0.19109592725101032,
+    "novice": 0.10778753471490066,
+    "competitive": 0.02929486264611758,
+    "v9_table": 0.16449810149199606
+  },
+  "games_sha256": "8b456bb0cbdada69ee7fb48e0b58dbc103c9570f2bd1ac72cf64bb5d005fd74a"
+}

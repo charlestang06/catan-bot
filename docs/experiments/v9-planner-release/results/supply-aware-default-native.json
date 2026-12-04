@@ -1,0 +1,103 @@
+{
+  "engine": "JSettlers2 2.6.10",
+  "jar_sha256": "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844",
+  "board": "classic four-player",
+  "target_vp": 10,
+  "launcher": "./integrations/jsettlers/play.sh",
+  "launcher_arguments": [],
+  "opponent": "v9-dynamic",
+  "worker_identities_by_native_seat": [
+    {
+      "seat": 0,
+      "class": "DesktopMarketPolicy",
+      "model": "v9-neural-economic-value+robber-forecast+purchase-market-v1"
+    },
+    {
+      "seat": 1,
+      "class": "DesktopMarketPolicy",
+      "model": "v9-neural-economic-value+robber-forecast+purchase-market-v1"
+    },
+    {
+      "seat": 2,
+      "class": "DesktopMarketPolicy",
+      "model": "v9-neural-economic-value+robber-forecast+purchase-market-v1"
+    },
+    {
+      "seat": 3,
+      "class": "DesktopMarketPolicy",
+      "model": "v9-neural-economic-value+robber-forecast+purchase-market-v1"
+    }
+  ],
+  "worker_fallbacks": 0,
+  "native_seating": {
+    "third_party_clients_registered": 12,
+    "workers_seated": 4,
+    "lobby_wait_seconds": 12
+  },
+  "server_shutdown_completed": true,
+  "turns": 59,
+  "winner_native_seat": 0,
+  "final_scores": [
+    10,
+    5,
+    9,
+    5
+  ],
+  "public_events": {
+    "bank": 10,
+    "build": 51,
+    "buy_dev": 10,
+    "finish": 1,
+    "offer": 106,
+    "play_dev": 7,
+    "production": 51,
+    "reject": 137,
+    "robber": 13,
+    "roll": 59,
+    "start": 1,
+    "trade": 29,
+    "turn": 67
+  },
+  "offers_by_audience_size": {
+    "1": 49,
+    "2": 49,
+    "3": 8
+  },
+  "offers_by_cards_given_and_requested": {
+    "1:1": 66,
+    "1:2": 9,
+    "2:1": 23,
+    "2:2": 8
+  },
+  "turns_with_multiple_offers": 34,
+  "most_offers_in_a_turn": 3,
+  "turns_with_multiple_completed_trades": 5,
+  "most_completed_trades_in_a_turn": 2,
+  "builds_or_development_purchases_later_in_same_turn_as_trade": 19,
+  "completed_trades_by_audience_size": {
+    "1": 15,
+    "2": 11,
+    "3": 3
+  },
+  "public_journal_sha256": "13eedf81478875e9363c67a6d6b7d1f69ff63bcecc9dd18e371dae6d85d3ba84",
+  "worker_transcript_sha256": "f5b7e790b279b40e0dac80a7b20483e042a76aeb7298593ae32d17da0648ff5d",
+  "runtime_sources_sha256": {
+    "integrations/jsettlers/java/colonist/jsettlers/PlannerBrain.java": "2ae1ee8e5e711e0f8c75b091312026f95b8b24f4aded0de1827f55e3417ea6b3",
+    "integrations/jsettlers/java/colonist/jsettlers/PlannerBridge.java": "f2bcb69ccd2678e1e72021cabc5526948a23962bb08783f033348cb6a5596a59",
+    "src/colonist_rl/adapters/jsettlers.py": "5bc9636f19c6658dbfc50335629c8d20feb58a865a2273a0b13a2c2bd1309cb9",
+    "src/colonist_rl/adapters/jsettlers_market.py": "8ada2be04e6f5fc72ec6eeb1a1b8225a9d530dbbe3b07b3dd556ecfb4325fa61",
+    "src/colonist_rl/contracts.py": "3844edaaa7f74d738748ef759c58bff8caea88ac4ac0f561342dbf088410b713",
+    "src/colonist_rl/planner/v9_learned.py": "1f399e9671721afe8bf8db9233511437539116ccb19e2ca535e63d9e2dcca3eb",
+    "src/colonist_rl/planner/v9_neural_value.py": "927b89a4416c4ac84a0b5b203a106c1a09af79be53de6325b3c510499ad5cbd9",
+    "src/colonist_rl/planner/v9_robber.py": "4050b801188a6a07240a9c67e456b08fb5f7f54d359e430ea4b2753c65b077de",
+    "src/colonist_rl/planner/v9_search.py": "ad36cf1d51cae655ca26f708771b1c9f603679192eb74a14f6381bdf156c6e63"
+  },
+  "regression_command": "python -m pytest -q tests/test_jsettlers_practice.py::test_practice_worker_receives_public_card_and_spending_history tests/test_jsettlers_practice.py::test_dynamic_practice_trades_with_two_sellers_then_builds tests/test_jsettlers_practice.py::test_dynamic_quote_native_receipts tests/test_jsettlers_dynamic_worker.py tests/test_development_supply.py::test_desktop_adapter_keeps_supply_and_legacy_receipts",
+  "public_development_deck": {
+    "starting_cards": 25,
+    "cards_bought": 10,
+    "remaining_at_finish": 15
+  },
+  "runtime_source_manifest_sha256": "fbad3546770838ce18e16366222bf8db95550804f41727fb775968c25bbed3ca",
+  "runtime_source_commit": "5cb1f7d9e5cb429825f0246bb1ddc90fb196900f"
+}

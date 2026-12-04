@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .native_opponents import NATIVE_IDS
 from .planner.trade_timing import TRADE_TIMINGS
-from .v9_presets import V9_PLAYERS
+from .planner.v9_presets import DYNAMIC_V9_BASES, V9_PLAYERS, V9_PRESETS
 
 
 def _positive(value):
@@ -63,18 +63,25 @@ def parser():
         command.add_argument("--seed", type=int, default=100000)
         command.add_argument(
             "--baseline",
-            choices=V9_PLAYERS + ("random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
-            help="opponents default to the selected V9 preset or to heuristic for other candidates",
+            choices=(*V9_PLAYERS, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            help="opponents default to the same dynamic V9 preset, or heuristic for other candidates",
         )
         command.add_argument(
             "--candidate",
-            choices=V9_PLAYERS + ("v8", "planner", "heuristic", "random", "greedy_no_trade"),
-            help="focal player (v9 follows the default, v9-direct-price and v9-negotiated pin offer pricing)",
+            choices=(*V9_PLAYERS, "v8", "planner", "heuristic", "random", "greedy_no_trade"),
+            help=(
+                "v9 defaults to robber forecasting, neural spending and replies, and dynamic "
+                "outgoing trades. v9-dynamic-control and v9-direct-price use classic V9 "
+                "with direct pricing, and v9-negotiated uses classic V9 with negotiated pricing. "
+                "v9-directed, v9-robber, v9-neural-value, and v9-robber-neural-value "
+                "make single-recipient offers. "
+                "v8 and planner select the earlier planner"
+            ),
         )
         command.add_argument(
             "--opponent-lineup",
             nargs=3,
-            choices=V9_PLAYERS + ("random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            choices=(*V9_PLAYERS, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
         )
         command.add_argument(
             "--wall-seconds",
@@ -135,8 +142,12 @@ def main(argv=None):
         elif args.candidate == "v8":
             args.candidate = "planner"
         if args.baseline is None:
-            args.baseline = args.candidate if args.candidate in V9_PLAYERS else "heuristic"
-    if args.command == "evaluate" and args.candidate in ("planner", *V9_PLAYERS) and args.checkpoint:
+            args.baseline = args.candidate if args.candidate in DYNAMIC_V9_BASES else "heuristic"
+    if (
+        args.command == "evaluate"
+        and args.candidate in ("planner", *V9_PLAYERS)
+        and args.checkpoint
+    ):
         command_parser.error(f"--candidate {args.candidate} cannot be combined with --checkpoint")
     if getattr(args, "rival_purchases", False) and args.candidate != "planner":
         command_parser.error("--rival-purchases requires --candidate planner")
@@ -144,13 +155,14 @@ def main(argv=None):
         command_parser.error("--bank-settlement requires --candidate planner")
     if getattr(args, "waiting_cost", False) and args.candidate != "planner":
         command_parser.error("--waiting-cost requires --candidate planner")
-    if getattr(args, "fourth_seat_road_grant", False) and args.candidate != "planner":
+    grant = getattr(args, "fourth_seat_road_grant", None)
+    if grant is not None and (args.candidate in V9_PRESETS or (grant and args.candidate != "planner")):
         command_parser.error("--fourth-seat-road-grant requires --candidate planner")
     if getattr(args, "planner_trades", False) and (
         args.candidate not in ("planner", *V9_PLAYERS)
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
     ):
-        command_parser.error("--planner-trades requires --candidate planner or v9 and public opponents")
+        command_parser.error("--planner-trades requires a planner candidate and public opponents")
     if (
         getattr(args, "planner_trade_timing", "single") != "single"
         or getattr(args, "planner_pricing", None) == "learned"

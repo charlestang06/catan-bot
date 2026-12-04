@@ -42,8 +42,8 @@ def connectable_road_edges(
     occupied = {road.edge for road in roads}
     return tuple(
         index
-        for index, edge in enumerate(board.edges)
-        if index not in occupied and any(vertex in links for vertex in edge)
+        for index, (a, b) in enumerate(board.edges)
+        if index not in occupied and (a in links or b in links)
     )
 
 

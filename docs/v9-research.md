@@ -34,7 +34,7 @@ Repeat the command to resume. Worker count can change. Use a new output director
 when changing the manifest. Keep the cache directory to reuse compatible baseline
 blocks across studies; cache keys exclude the other arms, experiment label, and
 board panel, but bind the policy, board, opponents, step cap, Python/runtime,
-engine identity, and all package Python sources and JSON/PT weights. Changing any
+engine identity, and all package Python sources and JSON, PT and NPZ weights. Changing any
 package source conservatively invalidates cached baselines too. Policy aliases
 are preserved literally; source identity freezes the meaning of `v9` for a run.
 
@@ -52,8 +52,13 @@ computed on this invocation. Any unresolved game suppresses that comparison's wi
 statistics. Results are descriptive, with no automatic promotion or repeated-look
 significance test. Roles label intent; they do not enforce disjoint seed splits.
 
-Supported policies: `v9`, `planner`, `heuristic`, and `greedy_no_trade`.
-When the evaluator includes `v9_presets`, its explicit V9 pricing presets are
-also supported. Opponents support the same list except `planner`.
+The runner accepts the default dynamic V9 (`v9`), classic V9 with direct pricing
+(`v9-direct-price` or `v9-dynamic-control`), classic V9 with negotiated pricing
+(`v9-negotiated`), all four directed V9 presets, `planner`, `heuristic`, and
+`greedy_no_trade`. To isolate pricing, use `v9-direct-price` and `v9-negotiated`
+as the two arms with the same opponent lineup. Both use classic V9's ordinary
+moves and incoming replies. The default uses the robber forecast and neural
+economic model with direct pricing.
+Opponents support the same list except `planner`.
 Neural checkpoints, decision-fork screening, confidence intervals, shared-prefix
 simulation, and automatic advancement are not implemented by this runner.

@@ -1,0 +1,74 @@
+{
+  "engine": "JSettlers2 2.6.10",
+  "jar_sha256": "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844",
+  "board": "classic four-player",
+  "target_vp": 10,
+  "opponent": "v9-robber-neural-value",
+  "policy_class": "RobberNeuralValuePolicy",
+  "policy_identity": "v9-neural-economic-value+robber-forecast",
+  "worker_identities_by_native_seat": [
+    [
+      "0",
+      "RobberNeuralValuePolicy",
+      "v9-neural-economic-value+robber-forecast"
+    ],
+    [
+      "1",
+      "RobberNeuralValuePolicy",
+      "v9-neural-economic-value+robber-forecast"
+    ],
+    [
+      "2",
+      "RobberNeuralValuePolicy",
+      "v9-neural-economic-value+robber-forecast"
+    ],
+    [
+      "3",
+      "RobberNeuralValuePolicy",
+      "v9-neural-economic-value+robber-forecast"
+    ]
+  ],
+  "worker_fallbacks": 0,
+  "winning_seat": 0,
+  "final_scores_by_native_seat": [
+    10,
+    7,
+    9,
+    8
+  ],
+  "final_turn": 85,
+  "offers": 69,
+  "offers_without_an_explicit_reply": 0,
+  "settled_offers": 29,
+  "explicit_recipient_refusals": 40,
+  "explicit_replies_joined_to_proposer_by_version_and_turn": 69,
+  "robber_moves": 34,
+  "development_cards_purchased": 25,
+  "public_journal_sha256": "2d5b9738b992ad4a76b913895057787722bc2c5610738e10409383d8fed9e1d2",
+  "worker_transcript_sha256": "0e370deda2f25c7784813f673a3237df4b157fa85ff959e7c16ed7f9da18515a",
+  "verified_reply_joins_sha256": "3b60dced4f2accbddaa1cc03c23c847e4a35e41bb211a5c0ce1e61035b847bce",
+  "combined_policy_sources_sha256": {
+    "src/colonist_rl/planner/v9_neural_value.py": "927b89a4416c4ac84a0b5b203a106c1a09af79be53de6325b3c510499ad5cbd9",
+    "src/colonist_rl/planner/v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
+    "src/colonist_rl/planner/v9_presets.py": "e94e74407734850bb9f70cd0ac538387a0f5e73c60858649de1a157b11132f25",
+    "src/colonist_rl/planner/v9_robber.py": "444e6bca71deac2efdbf58d3ae133d033d6b4c4029bf8399afcc3277e8f80797",
+    "src/colonist_rl/planner/v9_robber_neural_value.py": "071cce0aeb8aef821119b669fb210c0ac59d9d8701b1930b75a3efb63a4fee95",
+    "src/colonist_rl/adapters/jsettlers.py": "419ba6f561bf2ecc29e675b97315115c5da77c23f03cc6fe3daea6957b845ced",
+    "integrations/jsettlers/play.sh": "4c3b26d38efb46db2937be43c8f8afec6a2988c4f50e484964bc35818b23e24e",
+    "integrations/jsettlers/java/colonist/jsettlers/PlannerClient.java": "b987637b2cc299f594778ea1930b111e25b6e112be731f79bd51bbcd3e898990"
+  },
+  "regression_command": "python -m pytest -q tests/test_jsettlers_practice.py -k 'RobberNeuralValuePolicy or v9-robber-neural-value'",
+  "excluded_smokes": [
+    {
+      "reason": "The native bot-only scheduler seated two built-in bots. The four-worker lineup check excluded that smoke.",
+      "public_journal_sha256": "be091cd1e788af335c7fc03602d2254ca2ef342ffb970b4bb3d556fa2687729e",
+      "worker_transcript_sha256": "6ac40e2e7a827dcc33b99711d7b1cb0e01bedbbc8881d2690bc4438c3a1218b4"
+    }
+  ],
+  "native_test_seating": {
+    "third_party_clients_registered": 12,
+    "workers_seated": 4,
+    "lobby_wait_seconds": 12
+  },
+  "runtime_source_commit": "27a41b3fc3107d2c3d66fafa3b46d3a7bcf43c27"
+}

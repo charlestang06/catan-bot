@@ -25,13 +25,12 @@ from ..contracts import (
 from ..incoming_trade_risk import protect_against_winning_trade
 from ..planner.hidden_vp import estimate_hidden_vp
 from ..planner.policy import PlannerPolicy
+from ..planner.v9_presets import DYNAMIC_V9_BASES, V9_PRESETS, v9_market_type, v9_policy_type
 from ..trades import validate_trade_offer
-
-DEFAULT_OPPONENT = "v9-dynamic"
-MARKET_OPPONENTS = ("v9-dynamic", "v9-negotiated")
 
 # The five producing terrain types share their numeric resource and port codes.
 _RESOURCES = {1: "BRICK", 2: "ORE", 3: "SHEEP", 4: "WHEAT", 5: "WOOD"}
+_DYNAMIC_BASES = {**DYNAMIC_V9_BASES, "v9-dynamic": DYNAMIC_V9_BASES["v9"]}
 
 
 class _ClassicBoard:
@@ -112,17 +111,16 @@ def _belief(player, cards, resource_count):
 class _Session:
     def __init__(self, opponent=None):
         if opponent is None:
-            opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", DEFAULT_OPPONENT)
+            opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9")
+        opponent = _DYNAMIC_BASES.get(opponent, opponent)
         if opponent == "human-trained":
             from ..planner.human_opponent import HumanTournamentPolicy
 
             self.policy = HumanTournamentPolicy()
         elif opponent == "v8":
             self.policy = PlannerPolicy()
-        elif opponent == "v9" or opponent in MARKET_OPPONENTS:
-            from ..planner.v9 import V9Policy
-
-            self.policy = V9Policy()
+        elif opponent in V9_PRESETS:
+            self.policy = v9_policy_type(opponent)()
         else:
             raise ValueError(f"Unknown Practice opponent {opponent!r}")
         self.board = None
@@ -269,15 +267,13 @@ class _Session:
 
 
 def main():
-    opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", DEFAULT_OPPONENT)
+    opponent = os.environ.get("CATAN_PRACTICE_OPPONENT", "v9")
     session = _Session(opponent)
-    if opponent in MARKET_OPPONENTS:
-        from ..dynamic_trade_policy import DynamicTradePolicy
-        from ..negotiated_pricing import NegotiatedPricePolicy
+    if opponent in _DYNAMIC_BASES:
         from .jsettlers_market import DesktopMarketPolicy
 
-        pricing = NegotiatedPricePolicy if opponent == "v9-negotiated" else DynamicTradePolicy
-        session = DesktopMarketPolicy(session, pricing)
+        preset = "v9" if opponent == "v9-dynamic" else opponent
+        session = DesktopMarketPolicy(session, v9_market_type(preset))
     for line in sys.stdin:
         print(*session.choose(json.loads(line)), flush=True)
 

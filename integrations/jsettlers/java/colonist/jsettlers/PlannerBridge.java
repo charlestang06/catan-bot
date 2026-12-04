@@ -15,6 +15,7 @@ import java.util.concurrent.TimeUnit;
 
 /** One request at a time over a private stdio connection to one seated Python policy. */
 final class PlannerBridge implements AutoCloseable {
+    final boolean archivedWorker;
     private final Process worker;
     private final BufferedReader input;
     private final BufferedWriter output;
@@ -29,11 +30,12 @@ final class PlannerBridge implements AutoCloseable {
         String opponent = PlannerClient.opponentName();
         // A recorded experiment may pin a separate worker and source snapshot.
         String snapshot = System.getProperty("catan.dynamicWorker");
-        ProcessBuilder builder = "v9-dynamic".equals(opponent) && snapshot != null
+        archivedWorker = "v9-dynamic".equals(opponent) && snapshot != null;
+        ProcessBuilder builder = archivedWorker
                 ? new ProcessBuilder(python, "-u", snapshot)
                 : new ProcessBuilder(python, "-u", "-m", "colonist_rl.adapters.jsettlers");
         builder.environment().put("CATAN_PRACTICE_OPPONENT", opponent);
-        if (PlannerClient.usesMarket())
+        if (PlannerClient.usesDynamicTrading(opponent))
             builder.environment().put("PYTHONHASHSEED", "917406");
         worker = builder.redirectError(ProcessBuilder.Redirect.INHERIT).start();
         input = new BufferedReader(new InputStreamReader(worker.getInputStream(), StandardCharsets.UTF_8));

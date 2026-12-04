@@ -335,7 +335,22 @@ class TurnWinPolicy:
         self.search = search
         self.follow_through = follow_through
         self._pending = None
+        self._search_cache: tuple[Observation, TurnWinSearch] | None = None
         self.certified_action: Action | None = None
+
+    def _search_result(self, view: Observation, turn: _PublicRace | None = None) -> TurnWinSearch:
+        # Proof roots belong to the original legal menu, even when another
+        # observation has identical contents. Only reuse this exact instance.
+        previous = self._search_cache
+        if previous is not None and previous[0] is view:
+            return previous[1]
+        result = search_turn_win(view) if turn is None else _search(turn, _MAX_NODES)
+        self._search_cache = None if result.status == "unsupported" else (view, result)
+        return result
+
+    def has_winning_route(self, view: Observation) -> bool:
+        """Check the static bounded search; carried routes are revalidated separately."""
+        return self._search_result(view).proof is not None
 
     def pending_proof(self, view: Observation) -> TurnWinProof | None:
         """Revalidate a carried public route without advancing the action policy."""
@@ -346,6 +361,8 @@ class TurnWinPolicy:
 
     def decide(self, view: Observation) -> TurnWinDecision:
         pending, self._pending = self._pending, None
+        if self._search_cache is not None and self._search_cache[0] is not view:
+            self._search_cache = None
         turn = _public_turn(view) if self.search or self.follow_through else None
         searched = TurnWinSearch(None, "not_searched")
 
@@ -365,7 +382,7 @@ class TurnWinPolicy:
                 if carried is not None:
                     return use(carried, "carried_proof")
             if self.search:
-                searched = _search(turn, _MAX_NODES)
+                searched = self._search_result(view, turn)
                 if searched.proof is not None:
                     return use(searched.proof, "search_proof")
 

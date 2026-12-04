@@ -139,3 +139,44 @@ def test_unsupported_phase_leaves_parent_action_in_control():
     assert search_turn_win(after).proof is None
     assert prove_turn_route(after, _route(after)) is None
     assert policy.act(after) is view.legal_actions[-1]
+
+
+def test_reuse_static_search_only_for_the_exact_immutable_menu():
+    import weakref
+    from gc import collect
+    from unittest.mock import patch
+
+    from colonist_rl.planner import turn_win_search as implementation
+
+    view = _view(bank=(6, 6, 6, 6, 7))
+    same_values = replace(view, legal_actions=tuple(replace(a) for a in view.legal_actions))
+    assert view == same_values and view is not same_values
+    policy = TurnWinPolicy(_Teacher(), follow_through=False)
+    with patch.object(implementation, "_search", wraps=implementation._search) as search:
+        assert policy.has_winning_route(view)
+        result = policy.decide(view)
+        assert result.action is view.legal_actions[0]
+        assert policy.has_winning_route(view)
+        assert search.call_count == 1
+        result = policy.decide(same_values)
+        assert result.action is same_values.legal_actions[0]
+        assert search.call_count == 2
+        assert policy.has_winning_route(same_values)
+        assert search.call_count == 2
+
+    ref = weakref.ref(same_values)
+    del same_values, result, search
+    assert not policy.has_winning_route(
+        replace(view, context=replace(view.context, kind="DISCARD"))
+    )
+    collect()
+    assert ref() is None
+
+
+def test_no_proof_cache_rechecks_changed_bank_even_at_same_version():
+    view = _view(bank=(6, 6, 6, 1, 7))
+    policy = TurnWinPolicy(_Teacher(), follow_through=False)
+    assert not policy.has_winning_route(view)
+    funded = replace(view, bank=(6, 6, 6, 6, 7))
+    assert funded.context.version == view.context.version
+    assert policy.has_winning_route(funded)

@@ -1,0 +1,293 @@
+{
+  "activity": {
+    "v9": {
+      "focal_moves": {
+        "ACCEPT_TRADE": 615,
+        "BUILD_CITY": 566,
+        "BUILD_ROAD": 2156,
+        "BUILD_SETTLEMENT": 1310,
+        "BUY_DEVELOPMENT_CARD": 1652,
+        "DISCARD_RESOURCE": 1561,
+        "END_TURN": 5510,
+        "MARITIME_TRADE": 1284,
+        "MOVE_ROBBER": 1776,
+        "PLAY_KNIGHT_CARD": 834,
+        "PLAY_MONOPOLY": 127,
+        "PLAY_ROAD_BUILDING": 122,
+        "PLAY_YEAR_OF_PLENTY": 129,
+        "REJECT_TRADE": 1701,
+        "ROLL": 5668
+      },
+      "games": 336,
+      "latency_bin_counts": {
+        "0": 4441,
+        "1": 764,
+        "2": 1686,
+        "3": 4748,
+        "4": 4475,
+        "5": 1933,
+        "6": 1570,
+        "7": 906,
+        "8": 692,
+        "9": 1218,
+        "10": 1407,
+        "11": 1321,
+        "12": 1890,
+        "13": 2495,
+        "14": 1657,
+        "15": 532,
+        "16": 269,
+        "17": 7
+      },
+      "latency_calls": 32011,
+      "latency_p50_ms_upper_bin": 2,
+      "latency_p95_ms_upper_bin": 500,
+      "market": {
+        "accepted": 4205,
+        "focal_deals": 2697,
+        "focal_offers": 4532,
+        "offers": 11721
+      },
+      "mean_final_points": 8.3125,
+      "trade_diagnostics": {
+        "accepted": 554,
+        "certain_win_veto": 2,
+        "observed_replies": 4532,
+        "proposal_decisions": 6852,
+        "proposed": 4532,
+        "protected_finish": 148,
+        "responses": 2316
+      }
+    },
+    "value": {
+      "focal_moves": {
+        "ACCEPT_TRADE": 618,
+        "BUILD_CITY": 549,
+        "BUILD_ROAD": 2139,
+        "BUILD_SETTLEMENT": 1322,
+        "BUY_DEVELOPMENT_CARD": 1650,
+        "DISCARD_RESOURCE": 1601,
+        "END_TURN": 5495,
+        "MARITIME_TRADE": 1297,
+        "MOVE_ROBBER": 1766,
+        "PLAY_KNIGHT_CARD": 844,
+        "PLAY_MONOPOLY": 121,
+        "PLAY_ROAD_BUILDING": 114,
+        "PLAY_YEAR_OF_PLENTY": 123,
+        "REJECT_TRADE": 1736,
+        "ROLL": 5647
+      },
+      "games": 336,
+      "latency_bin_counts": {
+        "0": 4420,
+        "1": 754,
+        "2": 1606,
+        "3": 4616,
+        "4": 4438,
+        "5": 2060,
+        "6": 1532,
+        "7": 888,
+        "8": 744,
+        "9": 1261,
+        "10": 1367,
+        "11": 1295,
+        "12": 1948,
+        "13": 2515,
+        "14": 1788,
+        "15": 539,
+        "16": 255,
+        "17": 4
+      },
+      "latency_calls": 32030,
+      "latency_p50_ms_upper_bin": 4,
+      "latency_p95_ms_upper_bin": 500,
+      "market": {
+        "accepted": 4206,
+        "focal_deals": 2701,
+        "focal_offers": 4543,
+        "offers": 11736
+      },
+      "mean_final_points": 8.238095238095237,
+      "trade_diagnostics": {
+        "accepted": 546,
+        "certain_win_veto": 1,
+        "observed_replies": 4543,
+        "proposal_decisions": 6867,
+        "proposed": 4543,
+        "protected_finish": 126,
+        "responses": 2354
+      }
+    }
+  },
+  "baseline": "v9",
+  "candidate": "value",
+  "clears_statistical_promotion_gate": false,
+  "fields": {
+    "competitive": {
+      "baseline_wins": 23,
+      "boards": 48,
+      "candidate_wins": 22,
+      "changed_game_traces": 39,
+      "conservative_sensitivity_95": [
+        -0.2819592258795898,
+        0.23382076613200528
+      ],
+      "difference": -0.020833333333333332,
+      "exact_sign_p": 1.0,
+      "gains": 5,
+      "losses": 6,
+      "paired_bootstrap_95": [
+        -0.14583333333333334,
+        0.10416666666666667
+      ]
+    },
+    "novice": {
+      "baseline_wins": 34,
+      "boards": 48,
+      "candidate_wins": 38,
+      "changed_game_traces": 40,
+      "conservative_sensitivity_95": [
+        -0.07211931073493774,
+        0.21771230191407565
+      ],
+      "difference": 0.08333333333333333,
+      "exact_sign_p": 0.125,
+      "gains": 4,
+      "losses": 0,
+      "paired_bootstrap_95": [
+        0.020833333333333332,
+        0.16666666666666666
+      ]
+    },
+    "peers": {
+      "baseline_wins": 24,
+      "boards": 48,
+      "candidate_wins": 20,
+      "changed_game_traces": 37,
+      "conservative_sensitivity_95": [
+        -0.33190910166643495,
+        0.1417341094048514
+      ],
+      "difference": -0.08333333333333333,
+      "exact_sign_p": 0.34375,
+      "gains": 3,
+      "losses": 7,
+      "paired_bootstrap_95": [
+        -0.20833333333333334,
+        0.041666666666666664
+      ]
+    },
+    "specialists": {
+      "baseline_wins": 37,
+      "boards": 48,
+      "candidate_wins": 34,
+      "changed_game_traces": 31,
+      "conservative_sensitivity_95": [
+        -0.30616823767751233,
+        0.16546851025932324
+      ],
+      "difference": -0.0625,
+      "exact_sign_p": 0.5078125,
+      "gains": 3,
+      "losses": 6,
+      "paired_bootstrap_95": [
+        -0.1875,
+        0.0625
+      ]
+    },
+    "tournament": {
+      "baseline_wins": 20,
+      "boards": 48,
+      "candidate_wins": 17,
+      "changed_game_traces": 33,
+      "conservative_sensitivity_95": [
+        -0.28188175642757274,
+        0.1494876334046296
+      ],
+      "difference": -0.0625,
+      "exact_sign_p": 0.453125,
+      "gains": 2,
+      "losses": 5,
+      "paired_bootstrap_95": [
+        -0.16666666666666666,
+        0.041666666666666664
+      ]
+    },
+    "trading": {
+      "baseline_wins": 21,
+      "boards": 48,
+      "candidate_wins": 21,
+      "changed_game_traces": 36,
+      "conservative_sensitivity_95": [
+        -0.2642396212463407,
+        0.2642396212463407
+      ],
+      "difference": 0.0,
+      "exact_sign_p": 1.0,
+      "gains": 6,
+      "losses": 6,
+      "paired_bootstrap_95": [
+        -0.14583333333333334,
+        0.125
+      ]
+    },
+    "v9_peers": {
+      "baseline_wins": 12,
+      "boards": 48,
+      "candidate_wins": 14,
+      "changed_game_traces": 45,
+      "conservative_sensitivity_95": [
+        -0.1876617193866737,
+        0.2794369526395715
+      ],
+      "difference": 0.041666666666666664,
+      "exact_sign_p": 0.7265625,
+      "gains": 5,
+      "losses": 3,
+      "paired_bootstrap_95": [
+        -0.0625,
+        0.14583333333333334
+      ]
+    }
+  },
+  "fields_improved": 2,
+  "minimum_field_gain": -0.08333333333333333,
+  "overall": {
+    "baseline_wins": 171,
+    "boards": 336,
+    "candidate_wins": 166,
+    "changed_game_traces": 261,
+    "conservative_sensitivity_95": [
+      -0.08676066671549267,
+      0.05087010944334288
+    ],
+    "difference": -0.01488095238095238,
+    "exact_sign_p": 0.6089207154048287,
+    "gains": 28,
+    "losses": 33,
+    "paired_bootstrap_95": [
+      -0.05654761904761905,
+      0.02976190476190476
+    ]
+  },
+  "raw_sha256": "37df851db6472e07f55b0fff2dad7e505daf1256bf82cf9b6ce506583ac64a09",
+  "search_counts": {
+    "v9": {
+      "compared": 6534,
+      "disagreements": 2968,
+      "overrides": 946
+    },
+    "value": {
+      "compared": 6577,
+      "disagreements": 3039,
+      "overrides": 1034
+    }
+  },
+  "sources": {
+    "v9": "1094ce53fd564518ab7845c1ebc529c6dc98b71e86ce36bf85cb248d15a83ab1",
+    "value": "ad8ae301b6f9007cb5da7f273d8f8e6880136c4d46a4f81d3f798742785d8a84"
+  },
+  "stage": "confirm",
+  "tied_boards": 275,
+  "verified_common_rolls": 21534
+}

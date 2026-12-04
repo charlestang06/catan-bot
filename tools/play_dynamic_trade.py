@@ -32,7 +32,7 @@ def parse_args():
     parser.add_argument("--seed", type=int, default=497720000, help="first board seed")
     parser.add_argument(
         "--pricing", choices=("direct", "negotiated"),
-        help="pin the offer pricing for each dynamic seat (default follows V9)",
+        help="select classic V9 and its offer pricing for each dynamic seat (default follows V9)",
     )
     parser.add_argument(
         "--seat", type=int, choices=range(1, 5), default=1, help="dynamic trader's seat"
