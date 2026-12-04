@@ -152,24 +152,35 @@ def _partner_values(view, seat, hands, give, receive, buyer_gain, *, weights=Non
 
 
 class _ForecastHands:
-    """Value each distinct hand once, preserving its index in every joint hypothesis."""
+    """Weighted seller hands, with cross-seat indices only for joint pricing."""
 
-    def __init__(self, posterior, partners):
-        self.weights = np.asarray(posterior.weights)
+    def __init__(self, posterior, partners, *, joint_pricing):
+        self.world_weights = (
+            np.asarray(posterior.weights) if joint_pricing and len(posterior.weights) > 1 else None
+        )
         self.marginals = {}
         self.world_indices = {}
         for seat in partners:
-            index = posterior.player_ids.index(seat)
             marginal = posterior.marginal(seat)
-            positions = {hand: i for i, (hand, _) in enumerate(marginal)}
+            if not joint_pricing:
+                # Identical marginal laws use the same numerical summation order.
+                marginal = sorted(marginal)
             self.marginals[seat] = (
                 np.array([hand for hand, _ in marginal]),
                 np.array([weight for _, weight in marginal]),
             )
-            self.world_indices[seat] = [positions[state[index]] for state in posterior.states]
+            if self.world_weights is not None:
+                index = posterior.player_ids.index(seat)
+                positions = {hand: i for i, (hand, _) in enumerate(marginal)}
+                self.world_indices[seat] = [positions[state[index]] for state in posterior.states]
 
     def evaluate(self, view, seat, give, receive, gain):
         hands, weights = self.marginals[seat]
+        if self.world_weights is None:
+            odds, utility, supply = _partner_values(
+                view, seat, hands, give, receive, gain, weights=weights
+            )
+            return odds, utility, supply, None
         odds, utility, supply, willingness = _partner_values(
             view, seat, hands, give, receive, gain, weights=weights, by_hand=True
         )
@@ -216,6 +227,7 @@ class DynamicTradePolicy:
 
     trade_identity = "purchase-market-v1"
     uses_hand_forecast = False
+    joint_hand_pricing = False
 
     def __init__(self, stock):
         self.stock = stock
@@ -293,7 +305,7 @@ class DynamicTradePolicy:
                 odds[i], utility[i], remaining, rates = forecast.evaluate(
                     view, seat, give, receive, buyer_gain
                 )
-                if len(forecast.weights) > 1:
+                if rates is not None:
                     by_world.append(rates)
             if history.remaining >= 2:
                 # The first seller must still hold the card after taking this
@@ -314,7 +326,7 @@ class DynamicTradePolicy:
                 odds,
                 utility,
                 by_world=np.array(by_world),
-                weights=forecast.weights,
+                weights=forecast.world_weights,
             )
         return _best_quote(prices, partners, odds, utility)
 
@@ -322,7 +334,7 @@ class DynamicTradePolicy:
         posterior = view.hand_posterior if self.uses_hand_forecast else None
         if posterior is None:
             return None
-        return _ForecastHands(posterior, partners)
+        return _ForecastHands(posterior, partners, joint_pricing=self.joint_hand_pricing)
 
     @staticmethod
     def choose_partner(view: Observation, quote: Quote, willing) -> int | None:
@@ -336,4 +348,5 @@ class ForecastTradePolicy(DynamicTradePolicy):
     """Price outgoing offers from the observer's weighted joint resource forecasts."""
 
     uses_hand_forecast = True
+    joint_hand_pricing = True
     trade_identity = "purchase-market-v1+hand-forecast"

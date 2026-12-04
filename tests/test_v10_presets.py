@@ -8,11 +8,14 @@ from colonist_rl.negotiated_pricing import NegotiatedPricePolicy
 from colonist_rl.planner.v9_discard_policy import DiscardValuePolicy
 from colonist_rl.planner.v9_presets import v9_market_type
 from colonist_rl.planner.v10 import V10Policy
-from colonist_rl.v10_trade import V10TradePolicy
+from colonist_rl.v10_trade import ForecastV10TradePolicy, MarginalV10TradePolicy, V10TradePolicy
 
 
 @pytest.mark.parametrize("selector, opening, race, rival, market", [
-    ("v10", "market", True, True, V10TradePolicy),
+    ("v10", "market", True, True, MarginalV10TradePolicy),
+    ("v10-hand-forecast", "market", True, True, MarginalV10TradePolicy),
+    ("v10-joint-hand-forecast", "market", True, True, ForecastV10TradePolicy),
+    ("v10-stock-hands", "market", True, True, V10TradePolicy),
     ("v10-race", None, True, True, DynamicTradePolicy),
     ("v10-race-solo", None, True, False, DynamicTradePolicy),
     ("v10-opening", "market", False, True, DynamicTradePolicy),

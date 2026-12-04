@@ -49,7 +49,7 @@ final class PlannerBrain extends SOCRobotBrain {
 
     PlannerBrain(PlannerClient client, SOCRobotParameters params, SOCGame game,
             CappedQueue<SOCMessage> messages) {
-        this(client, params, game, messages, PlannerClient.opponentName().endsWith("-hand-forecast")
+        this(client, params, game, messages, PlannerClient.usesHandForecast(PlannerClient.opponentName())
                 ? new ForecastMessages(messages) : null);
     }
 

@@ -155,8 +155,8 @@ def _contingent_quote(view, history, forecast=None):
     odds = np.zeros((len(prices), len(partners)))
     gains = np.zeros_like(odds)
     world_odds = None
-    if forecast is not None and len(forecast.weights) > 1:
-        world_odds = np.zeros((*odds.shape, len(forecast.weights)))
+    if forecast is not None and forecast.world_weights is not None:
+        world_odds = np.zeros((*odds.shape, len(forecast.world_weights)))
     for seat_index, seat in enumerate(partners):
         if forecast is not None:
             odds[:, seat_index], gains[:, seat_index], _, rates = forecast.evaluate(
@@ -216,7 +216,7 @@ def _contingent_quote(view, history, forecast=None):
             )
     if not options:
         return None
-    weights = forecast.weights if world_odds is not None else None
+    weights = forecast.world_weights if world_odds is not None else None
     choice = _choose_sequence(options, history.remaining, refusals, weights)
     return choice.request if choice else None
 
@@ -300,8 +300,16 @@ class V10TradePolicy(DynamicTradePolicy):
         return incumbent
 
 
+class MarginalV10TradePolicy(V10TradePolicy):
+    """Use forecast hand marginals in V10's original scalar offer calculations."""
+
+    uses_hand_forecast = True
+    trade_identity = "v10-contingent-market+forecast-hands"
+
+
 class ForecastV10TradePolicy(V10TradePolicy):
     """Apply V10's contingent pricing to observer-specific joint hand forecasts."""
 
     uses_hand_forecast = True
+    joint_hand_pricing = True
     trade_identity = "v10-contingent-market+hand-forecast"

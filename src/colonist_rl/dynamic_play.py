@@ -138,6 +138,8 @@ def play_market_game(
     """Play the four-seat market game with the study's matched board, dice, deck and steals."""
     if len(roster) != 4:
         raise ValueError("market games require four seats")
+    # Historical manifests used "v10" for the bounded-hand, scalar trader.
+    roster = tuple("v10-stock-hands" if role == "v10" else role for role in roster)
     if HAND_FORECAST_PRESETS.intersection(roster):
         raise ValueError(
             "This historical runner cannot supply live hand posteriors. Use "
