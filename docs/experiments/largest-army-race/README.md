@@ -57,6 +57,8 @@ The two rules disagreed on six of the 177 eligible positions across that later h
 
 ## What to carry forward
 
+The follow-up now plays the purchases through native four-seat wins and compares commitments to named cities and settlements after an actual claim. It also recounts the next purchases and winning seats from all 17 championship transfers. [Purchase continuations and post-award study](../army-purchase-continuations/README.md)
+
 Use the public Knight race when identifying candidate plans and threats. For the actual purchase, the next test should value **which seat can reach ten after the transfer**. Compare the best follow-on city or settlement after buying, after settling immediately, and after the leading rival loses two points. Include the third and fourth seats, all five possible card faces, and the ordinary planner's actual continuation. Evaluate changes in the focal win probability on held-out positions, then on all scheduled boards. This directly tests the weak link in this experiment, where improving the odds of an Army claim often left a rival able to finish first. [Observed championship races](tournament/README.md) · [Game-level outcomes](arena/README.md)
 
 To cross-check the reported endpoints from the journals, run `.venv/bin/python docs/experiments/largest-army-race/verify.py` from the repository root. Each experiment directory includes its collection and replay commands.

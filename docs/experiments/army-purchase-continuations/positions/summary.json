@@ -1,0 +1,5620 @@
+{
+  "screen_sha256": "19c1f4a787696ca0d058cd0260266c5bd91af70d84a98f5f02d11fb5f097b69b",
+  "quotes_sha256": "daa94528e8373738d66482cdfcb80381b7021a42735d6c747ab1099929382f27",
+  "pairs_sha256": "2da329a601dd7c7eb7db1ff64c105a3f01debb580c4bb789665628cd26324193",
+  "assigned": 128,
+  "eligible": 64,
+  "sample": [
+    {
+      "key": [
+        "controls",
+        "mixed"
+      ],
+      "eligible": 32,
+      "sampled": 9
+    },
+    {
+      "key": [
+        "controls",
+        "peers"
+      ],
+      "eligible": 26,
+      "sampled": 9
+    },
+    {
+      "key": [
+        "disagree",
+        "mixed"
+      ],
+      "eligible": 1,
+      "sampled": 1
+    },
+    {
+      "key": [
+        "disagree",
+        "peers"
+      ],
+      "eligible": 1,
+      "sampled": 1
+    },
+    {
+      "key": [
+        "race",
+        "peers"
+      ],
+      "eligible": 4,
+      "sampled": 4
+    }
+  ],
+  "rollout_evaluated": 5,
+  "forecast_reasons": {
+    "outside_previous_army_trigger": 59,
+    "retain_previous_in_tie_band": 3,
+    "native_win_margin": 2
+  },
+  "buy_calls": {
+    "stock": 0,
+    "released": 1,
+    "army": 0,
+    "candidate": 1
+  },
+  "decision_patterns": [
+    {
+      "priced_army_rollout": [
+        false,
+        false,
+        false
+      ],
+      "boards": 62
+    },
+    {
+      "priced_army_rollout": [
+        false,
+        false,
+        true
+      ],
+      "boards": 1
+    },
+    {
+      "priced_army_rollout": [
+        true,
+        false,
+        false
+      ],
+      "boards": 1
+    }
+  ],
+  "groups": {
+    "all": {
+      "positions": 24,
+      "pairs": 216,
+      "settlement": {
+        "won": 57,
+        "claimed": 9,
+        "held_at_end": 30,
+        "held_at_finish": 39,
+        "army_at_finish": 39,
+        "claimed_unheld_army": 6,
+        "took_army_from_rival": 3,
+        "lost_army": 3,
+        "award_changes": 50,
+        "city": 113,
+        "site": 216,
+        "next_city_at_target": 14,
+        "next_settlement_at_target": 216,
+        "focal_finished": 9,
+        "rival_finished": 43,
+        "leading_rival_finished": 36,
+        "third_party_finished": 7,
+        "public_leader_won": 120,
+        "other_rival_won": 39,
+        "original_army_holder_won": 8,
+        "settled_by_two": 216,
+        "later_focal_card_purchases_by_four": 206,
+        "winner_counts_by_seat": [
+          61,
+          63,
+          48,
+          44
+        ]
+      },
+      "card": {
+        "won": 66,
+        "claimed": 31,
+        "held_at_end": 50,
+        "held_at_finish": 69,
+        "army_at_finish": 69,
+        "claimed_unheld_army": 21,
+        "took_army_from_rival": 10,
+        "lost_army": 5,
+        "award_changes": 63,
+        "city": 76,
+        "site": 158,
+        "next_city_at_target": 5,
+        "next_settlement_at_target": 158,
+        "focal_finished": 9,
+        "rival_finished": 41,
+        "leading_rival_finished": 37,
+        "third_party_finished": 4,
+        "public_leader_won": 116,
+        "other_rival_won": 34,
+        "original_army_holder_won": 6,
+        "settled_by_two": 140,
+        "later_focal_card_purchases_by_four": 122,
+        "winner_counts_by_seat": [
+          48,
+          65,
+          49,
+          54
+        ]
+      }
+    },
+    "model_evaluated": {
+      "positions": 5,
+      "pairs": 60,
+      "settlement": {
+        "won": 10,
+        "claimed": 5,
+        "held_at_end": 26,
+        "held_at_finish": 26,
+        "army_at_finish": 26,
+        "claimed_unheld_army": 3,
+        "took_army_from_rival": 2,
+        "lost_army": 3,
+        "award_changes": 23,
+        "city": 29,
+        "site": 60,
+        "next_city_at_target": 10,
+        "next_settlement_at_target": 60,
+        "focal_finished": 5,
+        "rival_finished": 31,
+        "leading_rival_finished": 24,
+        "third_party_finished": 7,
+        "public_leader_won": 35,
+        "other_rival_won": 15,
+        "original_army_holder_won": 8,
+        "settled_by_two": 60,
+        "later_focal_card_purchases_by_four": 70,
+        "winner_counts_by_seat": [
+          13,
+          10,
+          19,
+          18
+        ]
+      },
+      "card": {
+        "won": 17,
+        "claimed": 24,
+        "held_at_end": 43,
+        "held_at_finish": 42,
+        "army_at_finish": 42,
+        "claimed_unheld_army": 17,
+        "took_army_from_rival": 7,
+        "lost_army": 5,
+        "award_changes": 31,
+        "city": 22,
+        "site": 44,
+        "next_city_at_target": 5,
+        "next_settlement_at_target": 44,
+        "focal_finished": 7,
+        "rival_finished": 28,
+        "leading_rival_finished": 24,
+        "third_party_finished": 4,
+        "public_leader_won": 31,
+        "other_rival_won": 12,
+        "original_army_holder_won": 6,
+        "settled_by_two": 40,
+        "later_focal_card_purchases_by_four": 38,
+        "winner_counts_by_seat": [
+          13,
+          12,
+          20,
+          15
+        ]
+      }
+    },
+    "public_races": {
+      "positions": 6,
+      "pairs": 72,
+      "settlement": {
+        "won": 13,
+        "claimed": 6,
+        "held_at_end": 27,
+        "held_at_finish": 27,
+        "army_at_finish": 27,
+        "claimed_unheld_army": 3,
+        "took_army_from_rival": 3,
+        "lost_army": 3,
+        "award_changes": 24,
+        "city": 39,
+        "site": 72,
+        "next_city_at_target": 10,
+        "next_settlement_at_target": 72,
+        "focal_finished": 6,
+        "rival_finished": 32,
+        "leading_rival_finished": 25,
+        "third_party_finished": 7,
+        "public_leader_won": 41,
+        "other_rival_won": 18,
+        "original_army_holder_won": 8,
+        "settled_by_two": 72,
+        "later_focal_card_purchases_by_four": 86,
+        "winner_counts_by_seat": [
+          16,
+          13,
+          25,
+          18
+        ]
+      },
+      "card": {
+        "won": 21,
+        "claimed": 27,
+        "held_at_end": 46,
+        "held_at_finish": 46,
+        "army_at_finish": 46,
+        "claimed_unheld_army": 17,
+        "took_army_from_rival": 10,
+        "lost_army": 5,
+        "award_changes": 34,
+        "city": 31,
+        "site": 55,
+        "next_city_at_target": 5,
+        "next_settlement_at_target": 55,
+        "focal_finished": 9,
+        "rival_finished": 29,
+        "leading_rival_finished": 25,
+        "third_party_finished": 4,
+        "public_leader_won": 36,
+        "other_rival_won": 15,
+        "original_army_holder_won": 6,
+        "settled_by_two": 49,
+        "later_focal_card_purchases_by_four": 47,
+        "winner_counts_by_seat": [
+          16,
+          16,
+          25,
+          15
+        ]
+      }
+    },
+    "new_vs_army_disagreement": {
+      "positions": 1,
+      "pairs": 12,
+      "settlement": {
+        "won": 6,
+        "claimed": 0,
+        "held_at_end": 12,
+        "held_at_finish": 12,
+        "army_at_finish": 12,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 5,
+        "site": 12,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 12,
+        "focal_finished": 4,
+        "rival_finished": 2,
+        "leading_rival_finished": 2,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 0,
+        "original_army_holder_won": 6,
+        "settled_by_two": 12,
+        "later_focal_card_purchases_by_four": 20,
+        "winner_counts_by_seat": [
+          6,
+          0,
+          6,
+          0
+        ]
+      },
+      "card": {
+        "won": 5,
+        "claimed": 0,
+        "held_at_end": 12,
+        "held_at_finish": 11,
+        "army_at_finish": 11,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 3,
+        "site": 9,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 9,
+        "focal_finished": 2,
+        "rival_finished": 4,
+        "leading_rival_finished": 4,
+        "third_party_finished": 0,
+        "public_leader_won": 7,
+        "other_rival_won": 0,
+        "original_army_holder_won": 5,
+        "settled_by_two": 6,
+        "later_focal_card_purchases_by_four": 7,
+        "winner_counts_by_seat": [
+          5,
+          0,
+          7,
+          0
+        ]
+      }
+    },
+    "new_vs_released_disagreement": {
+      "positions": 2,
+      "pairs": 24,
+      "settlement": {
+        "won": 6,
+        "claimed": 2,
+        "held_at_end": 14,
+        "held_at_finish": 14,
+        "army_at_finish": 14,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 2,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 12,
+        "site": 24,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 24,
+        "focal_finished": 4,
+        "rival_finished": 6,
+        "leading_rival_finished": 4,
+        "third_party_finished": 2,
+        "public_leader_won": 14,
+        "other_rival_won": 4,
+        "original_army_holder_won": 8,
+        "settled_by_two": 24,
+        "later_focal_card_purchases_by_four": 41,
+        "winner_counts_by_seat": [
+          10,
+          6,
+          6,
+          2
+        ]
+      },
+      "card": {
+        "won": 8,
+        "claimed": 7,
+        "held_at_end": 18,
+        "held_at_finish": 18,
+        "army_at_finish": 18,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 7,
+        "lost_army": 1,
+        "award_changes": 8,
+        "city": 11,
+        "site": 21,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 21,
+        "focal_finished": 2,
+        "rival_finished": 7,
+        "leading_rival_finished": 6,
+        "third_party_finished": 1,
+        "public_leader_won": 10,
+        "other_rival_won": 6,
+        "original_army_holder_won": 5,
+        "settled_by_two": 17,
+        "later_focal_card_purchases_by_four": 20,
+        "winner_counts_by_seat": [
+          11,
+          3,
+          10,
+          0
+        ]
+      }
+    }
+  },
+  "empirical_decision_agreement": {
+    "all": {
+      "stock": {
+        "matched": 7,
+        "opposite": 10,
+        "tied": 7
+      },
+      "released": {
+        "matched": 8,
+        "opposite": 9,
+        "tied": 7
+      },
+      "army": {
+        "matched": 7,
+        "opposite": 10,
+        "tied": 7
+      },
+      "candidate": {
+        "matched": 6,
+        "opposite": 11,
+        "tied": 7
+      }
+    },
+    "model_evaluated": {
+      "stock": {
+        "matched": 1,
+        "opposite": 3,
+        "tied": 1
+      },
+      "released": {
+        "matched": 2,
+        "opposite": 2,
+        "tied": 1
+      },
+      "army": {
+        "matched": 1,
+        "opposite": 3,
+        "tied": 1
+      },
+      "candidate": {
+        "matched": 0,
+        "opposite": 4,
+        "tied": 1
+      }
+    },
+    "public_races": {
+      "stock": {
+        "matched": 1,
+        "opposite": 4,
+        "tied": 1
+      },
+      "released": {
+        "matched": 2,
+        "opposite": 3,
+        "tied": 1
+      },
+      "army": {
+        "matched": 1,
+        "opposite": 4,
+        "tied": 1
+      },
+      "candidate": {
+        "matched": 0,
+        "opposite": 5,
+        "tied": 1
+      }
+    },
+    "new_vs_army_disagreement": {
+      "stock": {
+        "matched": 1,
+        "opposite": 0,
+        "tied": 0
+      },
+      "released": {
+        "matched": 1,
+        "opposite": 0,
+        "tied": 0
+      },
+      "army": {
+        "matched": 1,
+        "opposite": 0,
+        "tied": 0
+      },
+      "candidate": {
+        "matched": 0,
+        "opposite": 1,
+        "tied": 0
+      }
+    },
+    "new_vs_released_disagreement": {
+      "stock": {
+        "matched": 1,
+        "opposite": 1,
+        "tied": 0
+      },
+      "released": {
+        "matched": 2,
+        "opposite": 0,
+        "tied": 0
+      },
+      "army": {
+        "matched": 1,
+        "opposite": 1,
+        "tied": 0
+      },
+      "candidate": {
+        "matched": 0,
+        "opposite": 2,
+        "tied": 0
+      }
+    }
+  },
+  "candidate_minus": {
+    "stock": {
+      "eligible": {
+        "boards": 64,
+        "delta_pp": -0.13020833333333331,
+        "across_position_ci95_pp": [
+          -0.13020833333333331,
+          -0.13020833333333331
+        ],
+        "fixed_position_ci95_pp": [
+          -0.78125,
+          0.5208333333333333
+        ]
+      },
+      "all_starts": {
+        "boards": 128,
+        "delta_pp": -0.06510416666666666,
+        "across_position_ci95_pp": [
+          -0.06510416666666666,
+          -0.06510416666666666
+        ],
+        "fixed_position_ci95_pp": [
+          -0.390625,
+          0.26041666666666663
+        ]
+      }
+    },
+    "released": {
+      "eligible": {
+        "boards": 64,
+        "delta_pp": -0.5208333333333333,
+        "across_position_ci95_pp": [
+          -0.5208333333333333,
+          -0.5208333333333333
+        ],
+        "fixed_position_ci95_pp": [
+          -1.3020833333333335,
+          0.26041666666666663
+        ]
+      },
+      "all_starts": {
+        "boards": 128,
+        "delta_pp": -0.26041666666666663,
+        "across_position_ci95_pp": [
+          -0.26041666666666663,
+          -0.26041666666666663
+        ],
+        "fixed_position_ci95_pp": [
+          -0.6510416666666667,
+          0.13020833333333331
+        ]
+      }
+    },
+    "army": {
+      "eligible": {
+        "boards": 64,
+        "delta_pp": -0.13020833333333331,
+        "across_position_ci95_pp": [
+          -0.13020833333333331,
+          -0.13020833333333331
+        ],
+        "fixed_position_ci95_pp": [
+          -0.78125,
+          0.5208333333333333
+        ]
+      },
+      "all_starts": {
+        "boards": 128,
+        "delta_pp": -0.06510416666666666,
+        "across_position_ci95_pp": [
+          -0.06510416666666666,
+          -0.06510416666666666
+        ],
+        "fixed_position_ci95_pp": [
+          -0.390625,
+          0.26041666666666663
+        ]
+      }
+    }
+  },
+  "forecast_calibration": {
+    "released_all_faces_card_two_turns": {
+      "positions": 24,
+      "futures": 216,
+      "events": {
+        "settled_by_two": {
+          "forecast": 0.6787281433860016,
+          "observed": 0.6481481481481481,
+          "count": 140,
+          "brier": 0.23450362677377803
+        }
+      },
+      "timing": {}
+    },
+    "rollout_all_faces_settlement": {
+      "positions": 5,
+      "futures": 60,
+      "events": {
+        "claimed": {
+          "forecast": 0.10660474716202271,
+          "observed": 0.08333333333333333,
+          "count": 5,
+          "brier": 0.09172138139922742
+        },
+        "held_at_end": {
+          "forecast": 0.47803331859059417,
+          "observed": 0.43333333333333335,
+          "count": 26,
+          "brier": 0.13151729976657436
+        },
+        "city": {
+          "forecast": 0.5302127868691336,
+          "observed": 0.48333333333333334,
+          "count": 29,
+          "brier": 0.22297692467291022
+        },
+        "site": {
+          "forecast": 1.0,
+          "observed": 1.0,
+          "count": 60,
+          "brier": 2.465190328815662e-33
+        },
+        "focal_finished": {
+          "forecast": 0.09251461988304092,
+          "observed": 0.08333333333333333,
+          "count": 5,
+          "brier": 0.07026066140008892
+        },
+        "rival_finished": {
+          "forecast": 0.544408570445722,
+          "observed": 0.5166666666666667,
+          "count": 31,
+          "brier": 0.17229648838032366
+        },
+        "leading_rival_finished": {
+          "forecast": 0.39139269742984906,
+          "observed": 0.4,
+          "count": 24,
+          "brier": 0.13127366677604843
+        },
+        "third_party_finished": {
+          "forecast": 0.153015873015873,
+          "observed": 0.11666666666666667,
+          "count": 7,
+          "brier": 0.1424132023179642
+        },
+        "won": {
+          "forecast": 0.18854636591478696,
+          "observed": 0.16666666666666666,
+          "count": 10,
+          "brier": 0.10769389395236907
+        },
+        "public_leader_won": {
+          "forecast": 0.5390707160057004,
+          "observed": 0.5833333333333334,
+          "count": 35,
+          "brier": 0.1358354643373956
+        },
+        "other_rival_won": {
+          "forecast": 0.2723829180795125,
+          "observed": 0.25,
+          "count": 15,
+          "brier": 0.13575939383532584
+        },
+        "original_army_holder_won": {
+          "forecast": 0.2594681147312727,
+          "observed": 0.2222222222222222,
+          "count": 8,
+          "brier": 0.13502132582453996
+        },
+        "claimed_unheld_army": {
+          "forecast": 0.02941176470588235,
+          "observed": 0.05,
+          "count": 3,
+          "brier": 0.05432525951557095
+        },
+        "took_army_from_rival": {
+          "forecast": 0.07719298245614035,
+          "observed": 0.03333333333333333,
+          "count": 2,
+          "brier": 0.037396121883656507
+        },
+        "lost_army": {
+          "forecast": 0.02857142857142857,
+          "observed": 0.05,
+          "count": 3,
+          "brier": 0.03979591836734695
+        },
+        "army_at_finish": {
+          "forecast": 0.5015627303553,
+          "observed": 0.43333333333333335,
+          "count": 26,
+          "brier": 0.14120588108145327
+        },
+        "next_city_at_target": {
+          "forecast": 0.2,
+          "observed": 0.16666666666666666,
+          "count": 10,
+          "brier": 0.03333333333333333
+        },
+        "next_settlement_at_target": {
+          "forecast": 1.0,
+          "observed": 1.0,
+          "count": 60,
+          "brier": 2.465190328815662e-33
+        }
+      },
+      "timing": {
+        "first_new_army_own_turn_capped_5": {
+          "forecast": 4.729308565531475,
+          "observed": 4.8,
+          "mean_absolute_error": 0.4098727210182319
+        },
+        "first_city_own_turn_capped_5": {
+          "forecast": 3.331137156617033,
+          "observed": 3.4,
+          "mean_absolute_error": 1.3444397759103646
+        },
+        "first_site_own_turn_capped_5": {
+          "forecast": 0.0,
+          "observed": 0.0,
+          "mean_absolute_error": 0.0
+        },
+        "rival_finish_table_turn_capped_17": {
+          "forecast": 13.114004127966973,
+          "observed": 12.516666666666667,
+          "mean_absolute_error": 2.388926728586171
+        },
+        "award_changes": {
+          "forecast": 0.4163526463216866,
+          "observed": 0.38333333333333336,
+          "mean_absolute_error": 0.2757477025898078
+        }
+      },
+      "eventual_winner": {
+        "four_seat_brier": 0.4686748880301553,
+        "uniform_brier": 0.75,
+        "top_choice_accuracy_with_ties": 0.6166666666666667,
+        "seat_brier": [
+          0.13445624120172325,
+          0.10513883427588747,
+          0.1392279611740291,
+          0.0898518513785154
+        ],
+        "mean_probabilities_by_seat": [
+          0.19728487886382634,
+          0.13737677527151218,
+          0.3263428178288857,
+          0.3389955280357757
+        ],
+        "observed_counts_by_seat": [
+          13,
+          10,
+          19,
+          18
+        ]
+      }
+    },
+    "current_score_leaders_settlement": {
+      "positions": 5,
+      "futures": 60,
+      "events": {},
+      "timing": {},
+      "eventual_winner": {
+        "four_seat_brier": 0.8666666666666667,
+        "uniform_brier": 0.75,
+        "top_choice_accuracy_with_ties": 0.5166666666666667,
+        "seat_brier": [
+          0.4166666666666667,
+          0.11666666666666667,
+          0.21666666666666667,
+          0.11666666666666667
+        ],
+        "mean_probabilities_by_seat": [
+          0.2,
+          0.1,
+          0.4,
+          0.3
+        ],
+        "observed_counts_by_seat": [
+          13,
+          10,
+          19,
+          18
+        ]
+      }
+    },
+    "rollout_all_faces_card": {
+      "positions": 5,
+      "futures": 60,
+      "events": {
+        "claimed": {
+          "forecast": 0.30761609907120735,
+          "observed": 0.4,
+          "count": 24,
+          "brier": 0.13615173793160734
+        },
+        "held_at_end": {
+          "forecast": 0.6801651186790506,
+          "observed": 0.7166666666666667,
+          "count": 43,
+          "brier": 0.16145799665800817
+        },
+        "city": {
+          "forecast": 0.25383507789080545,
+          "observed": 0.36666666666666664,
+          "count": 22,
+          "brier": 0.3036416505672512
+        },
+        "site": {
+          "forecast": 0.5602638950316968,
+          "observed": 0.7333333333333333,
+          "count": 44,
+          "brier": 0.21697470675727662
+        },
+        "focal_finished": {
+          "forecast": 0.08412698412698412,
+          "observed": 0.11666666666666667,
+          "count": 7,
+          "brier": 0.11289997480473672
+        },
+        "rival_finished": {
+          "forecast": 0.4764391370583321,
+          "observed": 0.4666666666666667,
+          "count": 28,
+          "brier": 0.20906711717088963
+        },
+        "leading_rival_finished": {
+          "forecast": 0.37770897832817335,
+          "observed": 0.4,
+          "count": 24,
+          "brier": 0.18074382216087784
+        },
+        "third_party_finished": {
+          "forecast": 0.09873015873015874,
+          "observed": 0.06666666666666667,
+          "count": 4,
+          "brier": 0.08450541698160746
+        },
+        "won": {
+          "forecast": 0.21073517126148703,
+          "observed": 0.2833333333333333,
+          "count": 17,
+          "brier": 0.2698675032750353
+        },
+        "public_leader_won": {
+          "forecast": 0.5065580618212198,
+          "observed": 0.5166666666666667,
+          "count": 31,
+          "brier": 0.17243030124740985
+        },
+        "other_rival_won": {
+          "forecast": 0.28270676691729324,
+          "observed": 0.2,
+          "count": 12,
+          "brier": 0.21791131965251476
+        },
+        "original_army_holder_won": {
+          "forecast": 0.3161375661375661,
+          "observed": 0.16666666666666666,
+          "count": 6,
+          "brier": 0.1580740320819686
+        },
+        "claimed_unheld_army": {
+          "forecast": 0.2023529411764706,
+          "observed": 0.2833333333333333,
+          "count": 17,
+          "brier": 0.08689042675893885
+        },
+        "took_army_from_rival": {
+          "forecast": 0.10526315789473686,
+          "observed": 0.11666666666666667,
+          "count": 7,
+          "brier": 0.04926131117266851
+        },
+        "lost_army": {
+          "forecast": 0.027450980392156855,
+          "observed": 0.08333333333333333,
+          "count": 5,
+          "brier": 0.0825259515570934
+        },
+        "army_at_finish": {
+          "forecast": 0.7275335397316821,
+          "observed": 0.7,
+          "count": 42,
+          "brier": 0.18639797819078752
+        },
+        "next_city_at_target": {
+          "forecast": 0.0,
+          "observed": 0.08333333333333333,
+          "count": 5,
+          "brier": 0.08333333333333333
+        },
+        "next_settlement_at_target": {
+          "forecast": 0.5125445967860827,
+          "observed": 0.7333333333333333,
+          "count": 44,
+          "brier": 0.253548832129186
+        }
+      },
+      "timing": {
+        "first_new_army_own_turn_capped_5": {
+          "forecast": 3.817254901960784,
+          "observed": 3.533333333333333,
+          "mean_absolute_error": 1.088888888888889
+        },
+        "first_city_own_turn_capped_5": {
+          "forecast": 4.409251068848591,
+          "observed": 4.05,
+          "mean_absolute_error": 1.1752825691680182
+        },
+        "first_site_own_turn_capped_5": {
+          "forecast": 3.246075482824709,
+          "observed": 2.25,
+          "mean_absolute_error": 1.9679869608662177
+        },
+        "rival_finish_table_turn_capped_17": {
+          "forecast": 13.629007813651773,
+          "observed": 13.183333333333334,
+          "mean_absolute_error": 2.4144503415401246
+        },
+        "award_changes": {
+          "forecast": 0.49742002063983487,
+          "observed": 0.5166666666666667,
+          "mean_absolute_error": 0.26709666322669423
+        }
+      },
+      "eventual_winner": {
+        "four_seat_brier": 0.6306288772613796,
+        "uniform_brier": 0.75,
+        "top_choice_accuracy_with_ties": 0.5333333333333333,
+        "seat_brier": [
+          0.16343601101053945,
+          0.20513690240639193,
+          0.18203127248642345,
+          0.08002469135802467
+        ],
+        "mean_probabilities_by_seat": [
+          0.2438178780284043,
+          0.13909774436090222,
+          0.27486215538847125,
+          0.3422222222222222
+        ],
+        "observed_counts_by_seat": [
+          13,
+          12,
+          20,
+          15
+        ]
+      }
+    },
+    "current_score_leaders_card": {
+      "positions": 5,
+      "futures": 60,
+      "events": {},
+      "timing": {},
+      "eventual_winner": {
+        "four_seat_brier": 0.9166666666666666,
+        "uniform_brier": 0.75,
+        "top_choice_accuracy_with_ties": 0.49166666666666664,
+        "seat_brier": [
+          0.4166666666666667,
+          0.2,
+          0.2,
+          0.1
+        ],
+        "mean_probabilities_by_seat": [
+          0.2,
+          0.1,
+          0.4,
+          0.3
+        ],
+        "observed_counts_by_seat": [
+          13,
+          12,
+          20,
+          15
+        ]
+      }
+    },
+    "army_given_knight_settlement": {
+      "positions": 5,
+      "futures": 37,
+      "events": {
+        "claimed": {
+          "forecast": 0.18243243243243243,
+          "observed": 0.05405405405405406,
+          "count": 2,
+          "brier": 0.10520481418918919
+        },
+        "held_at_end": {
+          "forecast": 0.5422297297297297,
+          "observed": 0.4594594594594595,
+          "count": 17,
+          "brier": 0.13249577702702703
+        },
+        "city": {
+          "forecast": 0.7086148648648649,
+          "observed": 0.5135135135135135,
+          "count": 19,
+          "brier": 0.25282411317567566
+        },
+        "site": {
+          "forecast": 1.0,
+          "observed": 1.0,
+          "count": 37,
+          "brier": 0.0
+        },
+        "focal_finished": {
+          "forecast": 0.0,
+          "observed": 0.05405405405405406,
+          "count": 2,
+          "brier": 0.05405405405405406
+        },
+        "rival_finished": {
+          "forecast": 0.30489864864864863,
+          "observed": 0.5135135135135135,
+          "count": 19,
+          "brier": 0.19217166385135134
+        }
+      },
+      "timing": {
+        "first_new_army_own_turn_capped_5": {
+          "forecast": 4.4738175675675675,
+          "observed": 4.864864864864865,
+          "mean_absolute_error": 0.6038851351351351
+        },
+        "first_city_own_turn_capped_5": {
+          "forecast": 3.185810810810811,
+          "observed": 3.2972972972972974,
+          "mean_absolute_error": 1.6469594594594594
+        },
+        "rival_finish_table_turn_capped_17": {
+          "forecast": 14.90625,
+          "observed": 12.621621621621621,
+          "mean_absolute_error": 2.933277027027027
+        }
+      }
+    },
+    "rollout_given_knight_settlement": {
+      "positions": 5,
+      "futures": 37,
+      "events": {
+        "claimed": {
+          "forecast": 0.07207207207207207,
+          "observed": 0.05405405405405406,
+          "count": 2,
+          "brier": 0.1021021021021021
+        },
+        "held_at_end": {
+          "forecast": 0.5045045045045045,
+          "observed": 0.4594594594594595,
+          "count": 17,
+          "brier": 0.12912912912912913
+        },
+        "city": {
+          "forecast": 0.6396396396396394,
+          "observed": 0.5135135135135135,
+          "count": 19,
+          "brier": 0.24024024024024015
+        },
+        "site": {
+          "forecast": 1.0,
+          "observed": 1.0,
+          "count": 37,
+          "brier": 0.0
+        },
+        "focal_finished": {
+          "forecast": 0.13513513513513514,
+          "observed": 0.05405405405405406,
+          "count": 2,
+          "brier": 0.08108108108108109
+        },
+        "rival_finished": {
+          "forecast": 0.44144144144144143,
+          "observed": 0.5135135135135135,
+          "count": 19,
+          "brier": 0.1861861861861862
+        },
+        "leading_rival_finished": {
+          "forecast": 0.34234234234234234,
+          "observed": 0.40540540540540543,
+          "count": 15,
+          "brier": 0.13513513513513514
+        },
+        "third_party_finished": {
+          "forecast": 0.09909909909909909,
+          "observed": 0.10810810810810811,
+          "count": 4,
+          "brier": 0.10510510510510511
+        },
+        "won": {
+          "forecast": 0.27927927927927926,
+          "observed": 0.16216216216216217,
+          "count": 6,
+          "brier": 0.14714714714714716
+        },
+        "public_leader_won": {
+          "forecast": 0.5225225225225225,
+          "observed": 0.5405405405405406,
+          "count": 20,
+          "brier": 0.11411411411411412
+        },
+        "other_rival_won": {
+          "forecast": 0.19819819819819817,
+          "observed": 0.2972972972972973,
+          "count": 11,
+          "brier": 0.14114114114114118
+        },
+        "original_army_holder_won": {
+          "forecast": 0.2666666666666666,
+          "observed": 0.15,
+          "count": 3,
+          "brier": 0.1388888888888889
+        },
+        "claimed_unheld_army": {
+          "forecast": 0.0,
+          "observed": 0.05405405405405406,
+          "count": 2,
+          "brier": 0.05405405405405406
+        },
+        "took_army_from_rival": {
+          "forecast": 0.07207207207207207,
+          "observed": 0.0,
+          "count": 0,
+          "brier": 0.04804804804804805
+        },
+        "lost_army": {
+          "forecast": 0.0,
+          "observed": 0.02702702702702703,
+          "count": 1,
+          "brier": 0.02702702702702703
+        },
+        "army_at_finish": {
+          "forecast": 0.5045045045045045,
+          "observed": 0.4594594594594595,
+          "count": 17,
+          "brier": 0.12912912912912913
+        },
+        "next_city_at_target": {
+          "forecast": 0.2972972972972973,
+          "observed": 0.24324324324324326,
+          "count": 9,
+          "brier": 0.05405405405405406
+        },
+        "next_settlement_at_target": {
+          "forecast": 1.0,
+          "observed": 1.0,
+          "count": 37,
+          "brier": 0.0
+        }
+      },
+      "timing": {
+        "first_new_army_own_turn_capped_5": {
+          "forecast": 4.819819819819819,
+          "observed": 4.864864864864865,
+          "mean_absolute_error": 0.31531531531531537
+        },
+        "first_city_own_turn_capped_5": {
+          "forecast": 2.891891891891892,
+          "observed": 3.2972972972972974,
+          "mean_absolute_error": 1.5405405405405408
+        },
+        "first_site_own_turn_capped_5": {
+          "forecast": 0.0,
+          "observed": 0.0,
+          "mean_absolute_error": 0.0
+        },
+        "rival_finish_table_turn_capped_17": {
+          "forecast": 13.837837837837839,
+          "observed": 12.621621621621621,
+          "mean_absolute_error": 2.297297297297298
+        },
+        "award_changes": {
+          "forecast": 0.4774774774774775,
+          "observed": 0.4594594594594595,
+          "mean_absolute_error": 0.16216216216216212
+        }
+      },
+      "eventual_winner": {
+        "four_seat_brier": 0.4804804804804805,
+        "uniform_brier": 0.75,
+        "top_choice_accuracy_with_ties": 0.6396396396396397,
+        "seat_brier": [
+          0.13213213213213215,
+          0.11411411411411412,
+          0.1651651651651652,
+          0.0690690690690691
+        ],
+        "mean_probabilities_by_seat": [
+          0.07207207207207207,
+          0.2432432432432432,
+          0.4234234234234235,
+          0.2612612612612613
+        ],
+        "observed_counts_by_seat": [
+          6,
+          5,
+          16,
+          10
+        ]
+      }
+    },
+    "army_given_knight_card": {
+      "positions": 5,
+      "futures": 37,
+      "events": {
+        "claimed": {
+          "forecast": 0.30743243243243246,
+          "observed": 0.5675675675675675,
+          "count": 21,
+          "brier": 0.12056587837837837
+        },
+        "held_at_end": {
+          "forecast": 0.6317567567567568,
+          "observed": 0.8918918918918919,
+          "count": 33,
+          "brier": 0.18987542229729729
+        },
+        "city": {
+          "forecast": 0.5092905405405406,
+          "observed": 0.2972972972972973,
+          "count": 11,
+          "brier": 0.2651235219594595
+        },
+        "site": {
+          "forecast": 0.5929054054054054,
+          "observed": 0.7027027027027027,
+          "count": 26,
+          "brier": 0.19927153716216217
+        },
+        "focal_finished": {
+          "forecast": 0.0,
+          "observed": 0.16216216216216217,
+          "count": 6,
+          "brier": 0.16216216216216217
+        },
+        "rival_finished": {
+          "forecast": 0.28800675675675674,
+          "observed": 0.40540540540540543,
+          "count": 15,
+          "brier": 0.18689294763513514
+        }
+      },
+      "timing": {
+        "first_new_army_own_turn_capped_5": {
+          "forecast": 3.77027027027027,
+          "observed": 2.72972972972973,
+          "mean_absolute_error": 1.0405405405405406
+        },
+        "first_city_own_turn_capped_5": {
+          "forecast": 3.9695945945945947,
+          "observed": 4.216216216216216,
+          "mean_absolute_error": 1.1807432432432432
+        },
+        "rival_finish_table_turn_capped_17": {
+          "forecast": 15.03125,
+          "observed": 13.891891891891891,
+          "mean_absolute_error": 2.8657094594594597
+        }
+      }
+    },
+    "rollout_given_knight_card": {
+      "positions": 5,
+      "futures": 37,
+      "events": {
+        "claimed": {
+          "forecast": 0.5675675675675675,
+          "observed": 0.5675675675675675,
+          "count": 21,
+          "brier": 0.0
+        },
+        "held_at_end": {
+          "forecast": 0.9459459459459456,
+          "observed": 0.8918918918918919,
+          "count": 33,
+          "brier": 0.10810810810810811
+        },
+        "city": {
+          "forecast": 0.21621621621621623,
+          "observed": 0.2972972972972973,
+          "count": 11,
+          "brier": 0.36336336336336333
+        },
+        "site": {
+          "forecast": 0.5495495495495494,
+          "observed": 0.7027027027027027,
+          "count": 26,
+          "brier": 0.30930930930930933
+        },
+        "focal_finished": {
+          "forecast": 0.07207207207207207,
+          "observed": 0.16216216216216217,
+          "count": 6,
+          "brier": 0.1681681681681682
+        },
+        "rival_finished": {
+          "forecast": 0.47747747747747743,
+          "observed": 0.40540540540540543,
+          "count": 15,
+          "brier": 0.2762762762762763
+        },
+        "leading_rival_finished": {
+          "forecast": 0.3783783783783784,
+          "observed": 0.3783783783783784,
+          "count": 14,
+          "brier": 0.23423423423423426
+        },
+        "third_party_finished": {
+          "forecast": 0.09909909909909909,
+          "observed": 0.02702702702702703,
+          "count": 1,
+          "brier": 0.042042042042042045
+        },
+        "won": {
+          "forecast": 0.21621621621621623,
+          "observed": 0.32432432432432434,
+          "count": 12,
+          "brier": 0.3783783783783784
+        },
+        "public_leader_won": {
+          "forecast": 0.4864864864864865,
+          "observed": 0.5135135135135135,
+          "count": 19,
+          "brier": 0.24324324324324326
+        },
+        "other_rival_won": {
+          "forecast": 0.2972972972972973,
+          "observed": 0.16216216216216217,
+          "count": 6,
+          "brier": 0.2972972972972973
+        },
+        "original_army_holder_won": {
+          "forecast": 0.4,
+          "observed": 0.2,
+          "count": 4,
+          "brier": 0.3
+        },
+        "claimed_unheld_army": {
+          "forecast": 0.4594594594594595,
+          "observed": 0.4594594594594595,
+          "count": 17,
+          "brier": 0.0
+        },
+        "took_army_from_rival": {
+          "forecast": 0.10810810810810811,
+          "observed": 0.10810810810810811,
+          "count": 4,
+          "brier": 0.0
+        },
+        "lost_army": {
+          "forecast": 0.05405405405405405,
+          "observed": 0.10810810810810811,
+          "count": 4,
+          "brier": 0.10810810810810811
+        },
+        "army_at_finish": {
+          "forecast": 0.9459459459459456,
+          "observed": 0.8378378378378378,
+          "count": 31,
+          "brier": 0.16216216216216212
+        },
+        "next_city_at_target": {
+          "forecast": 0.0,
+          "observed": 0.10810810810810811,
+          "count": 4,
+          "brier": 0.10810810810810811
+        },
+        "next_settlement_at_target": {
+          "forecast": 0.5495495495495494,
+          "observed": 0.7027027027027027,
+          "count": 26,
+          "brier": 0.30930930930930933
+        }
+      },
+      "timing": {
+        "first_new_army_own_turn_capped_5": {
+          "forecast": 2.72972972972973,
+          "observed": 2.72972972972973,
+          "mean_absolute_error": 0.0
+        },
+        "first_city_own_turn_capped_5": {
+          "forecast": 4.63963963963964,
+          "observed": 4.216216216216216,
+          "mean_absolute_error": 1.0540540540540542
+        },
+        "first_site_own_turn_capped_5": {
+          "forecast": 3.198198198198198,
+          "observed": 2.27027027027027,
+          "mean_absolute_error": 2.171171171171171
+        },
+        "rival_finish_table_turn_capped_17": {
+          "forecast": 13.98198198198198,
+          "observed": 13.891891891891891,
+          "mean_absolute_error": 2.7747747747747753
+        },
+        "award_changes": {
+          "forecast": 0.6216216216216214,
+          "observed": 0.6756756756756757,
+          "mean_absolute_error": 0.14414414414414412
+        }
+      },
+      "eventual_winner": {
+        "four_seat_brier": 0.8588588588588589,
+        "uniform_brier": 0.75,
+        "top_choice_accuracy_with_ties": 0.5135135135135135,
+        "seat_brier": [
+          0.21621621621621623,
+          0.32432432432432434,
+          0.2042042042042041,
+          0.11411411411411412
+        ],
+        "mean_probabilities_by_seat": [
+          0.21621621621621623,
+          0.10810810810810811,
+          0.3153153153153155,
+          0.3603603603603604
+        ],
+        "observed_counts_by_seat": [
+          6,
+          10,
+          13,
+          8
+        ]
+      }
+    },
+    "paired_knight_forecast_errors": {
+      "settlement": {
+        "claimed": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": -0.00310271208708709,
+          "position_ci95": [
+            -0.08195167824074075,
+            0.0548735119047619
+          ]
+        },
+        "held_at_end": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": -0.0033666478978979005,
+          "position_ci95": [
+            -0.07251157407407408,
+            0.0548735119047619
+          ]
+        },
+        "city": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": -0.01258387293543542,
+          "position_ci95": [
+            -0.09852430555555552,
+            0.05902777777777777
+          ]
+        },
+        "site": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": 0.0,
+          "position_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "focal_finished": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": 0.02702702702702703,
+          "position_ci95": [
+            0.0,
+            0.06093189964157706
+          ]
+        },
+        "rival_finished": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": -0.00598547766516515,
+          "position_ci95": [
+            -0.08686398237179485,
+            0.03600664163436693
+          ]
+        }
+      },
+      "card": {
+        "claimed": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": -0.12056587837837837,
+          "position_ci95": [
+            -0.21998355263157895,
+            -0.015625
+          ]
+        },
+        "held_at_end": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": -0.08176731418918919,
+          "position_ci95": [
+            -0.17006478658536586,
+            -0.0001953124999999963
+          ]
+        },
+        "city": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": 0.0982398414039039,
+          "position_ci95": [
+            -0.17448554942810457,
+            0.3525223691239316
+          ]
+        },
+        "site": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": 0.1100377721471472,
+          "position_ci95": [
+            0.01760316506410257,
+            0.23168402777777786
+          ]
+        },
+        "focal_finished": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": 0.006006006006006007,
+          "position_ci95": [
+            0.0,
+            0.01851851851851852
+          ]
+        },
+        "rival_finished": {
+          "positions": 5,
+          "pairs": 37,
+          "rollout_minus_army_brier": 0.08938332864114114,
+          "position_ci95": [
+            0.035986454295865646,
+            0.16344105113636365
+          ]
+        }
+      }
+    }
+  },
+  "forecast_calibration_by_field": {
+    "peers": {
+      "released_all_faces_card_two_turns": {
+        "positions": 14,
+        "futures": 132,
+        "events": {
+          "settled_by_two": {
+            "forecast": 0.7001555499588239,
+            "observed": 0.6893939393939394,
+            "count": 91,
+            "brier": 0.20156040537874648
+          }
+        },
+        "timing": {}
+      },
+      "rollout_all_faces_settlement": {
+        "positions": 4,
+        "futures": 48,
+        "events": {
+          "claimed": {
+            "forecast": 0.13325593395252838,
+            "observed": 0.10416666666666667,
+            "count": 5,
+            "brier": 0.1146517267490343
+          },
+          "held_at_end": {
+            "forecast": 0.3475416482382426,
+            "observed": 0.2916666666666667,
+            "count": 14,
+            "brier": 0.164396624708218
+          },
+          "city": {
+            "forecast": 0.5099882058086392,
+            "observed": 0.5,
+            "count": 24,
+            "brier": 0.2085051064584217
+          },
+          "site": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 48,
+            "brier": 3.0814879110195774e-33
+          },
+          "focal_finished": {
+            "forecast": 0.0739766081871345,
+            "observed": 0.020833333333333332,
+            "count": 1,
+            "brier": 0.025325826750111146
+          },
+          "rival_finished": {
+            "forecast": 0.6457884908349304,
+            "observed": 0.6041666666666666,
+            "count": 29,
+            "brier": 0.18045548701861447
+          },
+          "leading_rival_finished": {
+            "forecast": 0.4545186495650892,
+            "observed": 0.4583333333333333,
+            "count": 22,
+            "brier": 0.12917696001327042
+          },
+          "third_party_finished": {
+            "forecast": 0.19126984126984126,
+            "observed": 0.14583333333333334,
+            "count": 7,
+            "brier": 0.17801650289745527
+          },
+          "won": {
+            "forecast": 0.10373851294903925,
+            "observed": 0.08333333333333333,
+            "count": 4,
+            "brier": 0.07192446620589345
+          },
+          "public_leader_won": {
+            "forecast": 0.5557828394515699,
+            "observed": 0.6041666666666666,
+            "count": 29,
+            "brier": 0.10710142918717647
+          },
+          "other_rival_won": {
+            "forecast": 0.3404786475993906,
+            "observed": 0.3125,
+            "count": 15,
+            "brier": 0.16969924229415723
+          },
+          "original_army_holder_won": {
+            "forecast": 0.12531328320802004,
+            "observed": 0.08333333333333333,
+            "count": 2,
+            "brier": 0.07714618626767421
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.03676470588235294,
+            "observed": 0.0625,
+            "count": 3,
+            "brier": 0.06790657439446368
+          },
+          "took_army_from_rival": {
+            "forecast": 0.09649122807017545,
+            "observed": 0.041666666666666664,
+            "count": 2,
+            "brier": 0.046745152354570635
+          },
+          "lost_army": {
+            "forecast": 0.03571428571428571,
+            "observed": 0.0625,
+            "count": 3,
+            "brier": 0.04974489795918369
+          },
+          "army_at_finish": {
+            "forecast": 0.376953412944125,
+            "observed": 0.2916666666666667,
+            "count": 14,
+            "brier": 0.17650735135181658
+          },
+          "next_city_at_target": {
+            "forecast": 0.25,
+            "observed": 0.20833333333333334,
+            "count": 10,
+            "brier": 0.041666666666666664
+          },
+          "next_settlement_at_target": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 48,
+            "brier": 3.0814879110195774e-33
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 4.661635706914344,
+            "observed": 4.75,
+            "mean_absolute_error": 0.5123409012727899
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 3.1847547791046247,
+            "observed": 3.3125,
+            "mean_absolute_error": 1.3229108309990665
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 12.246671826625388,
+            "observed": 11.604166666666666,
+            "mean_absolute_error": 2.708380632954936
+          },
+          "award_changes": {
+            "forecast": 0.5204408079021082,
+            "observed": 0.4791666666666667,
+            "mean_absolute_error": 0.3446846282372598
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 0.46045780756855814,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.6458333333333334,
+          "seat_brier": [
+            0.10537740026758624,
+            0.13142354284485933,
+            0.11134205023296828,
+            0.11231481422314425
+          ],
+          "mean_probabilities_by_seat": [
+            0.11466165413533835,
+            0.17172096908939025,
+            0.2898729667305517,
+            0.42374441004471963
+          ],
+          "observed_counts_by_seat": [
+            7,
+            10,
+            13,
+            18
+          ]
+        }
+      },
+      "current_score_leaders_settlement": {
+        "positions": 4,
+        "futures": 48,
+        "events": {},
+        "timing": {},
+        "eventual_winner": {
+          "four_seat_brier": 0.8333333333333334,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.5208333333333334,
+          "seat_brier": [
+            0.3958333333333333,
+            0.14583333333333334,
+            0.14583333333333334,
+            0.14583333333333334
+          ],
+          "mean_probabilities_by_seat": [
+            0.25,
+            0.125,
+            0.25,
+            0.375
+          ],
+          "observed_counts_by_seat": [
+            7,
+            10,
+            13,
+            18
+          ]
+        }
+      },
+      "rollout_all_faces_card": {
+        "positions": 4,
+        "futures": 48,
+        "events": {
+          "claimed": {
+            "forecast": 0.3845201238390093,
+            "observed": 0.5,
+            "count": 24,
+            "brier": 0.17018967241450922
+          },
+          "held_at_end": {
+            "forecast": 0.6002063983488132,
+            "observed": 0.6458333333333334,
+            "count": 31,
+            "brier": 0.2018224958225102
+          },
+          "city": {
+            "forecast": 0.18534940291906232,
+            "observed": 0.3958333333333333,
+            "count": 19,
+            "brier": 0.3133869397522738
+          },
+          "site": {
+            "forecast": 0.5267187576785098,
+            "observed": 0.7291666666666666,
+            "count": 35,
+            "brier": 0.22357177850832421
+          },
+          "focal_finished": {
+            "forecast": 0.03571428571428571,
+            "observed": 0.10416666666666667,
+            "count": 5,
+            "brier": 0.10331632653061225
+          },
+          "rival_finished": {
+            "forecast": 0.5955489213229151,
+            "observed": 0.5,
+            "count": 24,
+            "brier": 0.17800056313027868
+          },
+          "leading_rival_finished": {
+            "forecast": 0.4721362229102167,
+            "observed": 0.4166666666666667,
+            "count": 20,
+            "brier": 0.14259644436776395
+          },
+          "third_party_finished": {
+            "forecast": 0.12341269841269842,
+            "observed": 0.08333333333333333,
+            "count": 4,
+            "brier": 0.1056317712270093
+          },
+          "won": {
+            "forecast": 0.062030075187969914,
+            "observed": 0.25,
+            "count": 12,
+            "brier": 0.23876184822959656
+          },
+          "public_leader_won": {
+            "forecast": 0.5845864661654135,
+            "observed": 0.5,
+            "count": 24,
+            "brier": 0.11696534569506474
+          },
+          "other_rival_won": {
+            "forecast": 0.3533834586466165,
+            "observed": 0.25,
+            "count": 12,
+            "brier": 0.2723891495656435
+          },
+          "original_army_holder_won": {
+            "forecast": 0.07142857142857142,
+            "observed": 0.041666666666666664,
+            "count": 1,
+            "brier": 0.03996598639455783
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.2529411764705882,
+            "observed": 0.3541666666666667,
+            "count": 17,
+            "brier": 0.10861303344867358
+          },
+          "took_army_from_rival": {
+            "forecast": 0.13157894736842107,
+            "observed": 0.14583333333333334,
+            "count": 7,
+            "brier": 0.06157663896583563
+          },
+          "lost_army": {
+            "forecast": 0.03431372549019607,
+            "observed": 0.10416666666666667,
+            "count": 5,
+            "brier": 0.10315743944636678
+          },
+          "army_at_finish": {
+            "forecast": 0.6594169246646028,
+            "observed": 0.6458333333333334,
+            "count": 31,
+            "brier": 0.212164139405151
+          },
+          "next_city_at_target": {
+            "forecast": 0.0,
+            "observed": 0.10416666666666667,
+            "count": 5,
+            "brier": 0.10416666666666667
+          },
+          "next_settlement_at_target": {
+            "forecast": 0.4670696348714924,
+            "observed": 0.7291666666666666,
+            "count": 35,
+            "brier": 0.26928943522321086
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 3.5215686274509803,
+            "observed": 3.1666666666666665,
+            "mean_absolute_error": 1.3611111111111114
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 4.4907305027274065,
+            "observed": 3.9166666666666665,
+            "mean_absolute_error": 1.2503532114600227
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 3.467316575753108,
+            "observed": 2.1666666666666665,
+            "mean_absolute_error": 2.1058170344161056
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 12.78625976706472,
+            "observed": 12.645833333333334,
+            "mean_absolute_error": 2.6013962602584892
+          },
+          "award_changes": {
+            "forecast": 0.6217750257997935,
+            "observed": 0.6458333333333334,
+            "mean_absolute_error": 0.3338708290333678
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 0.5911410348483294,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.5625,
+          "seat_brier": [
+            0.10572248289897679,
+            0.25642112800798994,
+            0.12896655974383178,
+            0.10003086419753084
+          ],
+          "mean_probabilities_by_seat": [
+            0.10338345864661654,
+            0.17387218045112776,
+            0.29496658312447793,
+            0.42777777777777776
+          ],
+          "observed_counts_by_seat": [
+            8,
+            12,
+            13,
+            15
+          ]
+        }
+      },
+      "current_score_leaders_card": {
+        "positions": 4,
+        "futures": 48,
+        "events": {},
+        "timing": {},
+        "eventual_winner": {
+          "four_seat_brier": 0.9375,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.46875,
+          "seat_brier": [
+            0.4166666666666667,
+            0.25,
+            0.14583333333333334,
+            0.125
+          ],
+          "mean_probabilities_by_seat": [
+            0.25,
+            0.125,
+            0.25,
+            0.375
+          ],
+          "observed_counts_by_seat": [
+            8,
+            12,
+            13,
+            15
+          ]
+        }
+      },
+      "army_given_knight_settlement": {
+        "positions": 4,
+        "futures": 29,
+        "events": {
+          "claimed": {
+            "forecast": 0.23275862068965517,
+            "observed": 0.06896551724137931,
+            "count": 2,
+            "brier": 0.1342268318965517
+          },
+          "held_at_end": {
+            "forecast": 0.41594827586206895,
+            "observed": 0.3103448275862069,
+            "count": 9,
+            "brier": 0.16904633620689655
+          },
+          "city": {
+            "forecast": 0.6454741379310345,
+            "observed": 0.5172413793103449,
+            "count": 15,
+            "brier": 0.2008014547413793
+          },
+          "site": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 29,
+            "brier": 0.0
+          },
+          "focal_finished": {
+            "forecast": 0.0,
+            "observed": 0.034482758620689655,
+            "count": 1,
+            "brier": 0.034482758620689655
+          },
+          "rival_finished": {
+            "forecast": 0.3459051724137931,
+            "observed": 0.5862068965517241,
+            "count": 17,
+            "brier": 0.1910358297413793
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 4.328663793103448,
+            "observed": 4.827586206896552,
+            "mean_absolute_error": 0.7704741379310345
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 3.435344827586207,
+            "observed": 3.206896551724138,
+            "mean_absolute_error": 1.6228448275862069
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 14.492456896551724,
+            "observed": 11.758620689655173,
+            "mean_absolute_error": 3.3157327586206895
+          }
+        }
+      },
+      "rollout_given_knight_settlement": {
+        "positions": 4,
+        "futures": 29,
+        "events": {
+          "claimed": {
+            "forecast": 0.09195402298850575,
+            "observed": 0.06896551724137931,
+            "count": 2,
+            "brier": 0.13026819923371646
+          },
+          "held_at_end": {
+            "forecast": 0.367816091954023,
+            "observed": 0.3103448275862069,
+            "count": 9,
+            "brier": 0.16475095785440613
+          },
+          "city": {
+            "forecast": 0.7241379310344825,
+            "observed": 0.5172413793103449,
+            "count": 15,
+            "brier": 0.22988505747126428
+          },
+          "site": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 29,
+            "brier": 0.0
+          },
+          "focal_finished": {
+            "forecast": 0.1724137931034483,
+            "observed": 0.034482758620689655,
+            "count": 1,
+            "brier": 0.06896551724137931
+          },
+          "rival_finished": {
+            "forecast": 0.5632183908045977,
+            "observed": 0.5862068965517241,
+            "count": 17,
+            "brier": 0.1685823754789272
+          },
+          "leading_rival_finished": {
+            "forecast": 0.43678160919540227,
+            "observed": 0.4482758620689655,
+            "count": 13,
+            "brier": 0.10344827586206898
+          },
+          "third_party_finished": {
+            "forecast": 0.1264367816091954,
+            "observed": 0.13793103448275862,
+            "count": 4,
+            "brier": 0.13409961685823757
+          },
+          "won": {
+            "forecast": 0.264367816091954,
+            "observed": 0.10344827586206896,
+            "count": 3,
+            "brier": 0.12260536398467432
+          },
+          "public_leader_won": {
+            "forecast": 0.4827586206896552,
+            "observed": 0.5172413793103449,
+            "count": 15,
+            "brier": 0.08045977011494253
+          },
+          "other_rival_won": {
+            "forecast": 0.2528735632183908,
+            "observed": 0.3793103448275862,
+            "count": 11,
+            "brier": 0.18007662835249044
+          },
+          "original_army_holder_won": {
+            "forecast": 0.2222222222222222,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.07407407407407407
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.0,
+            "observed": 0.06896551724137931,
+            "count": 2,
+            "brier": 0.06896551724137931
+          },
+          "took_army_from_rival": {
+            "forecast": 0.09195402298850575,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.06130268199233716
+          },
+          "lost_army": {
+            "forecast": 0.0,
+            "observed": 0.034482758620689655,
+            "count": 1,
+            "brier": 0.034482758620689655
+          },
+          "army_at_finish": {
+            "forecast": 0.367816091954023,
+            "observed": 0.3103448275862069,
+            "count": 9,
+            "brier": 0.16475095785440613
+          },
+          "next_city_at_target": {
+            "forecast": 0.3793103448275862,
+            "observed": 0.3103448275862069,
+            "count": 9,
+            "brier": 0.06896551724137931
+          },
+          "next_settlement_at_target": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 29,
+            "brier": 0.0
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 4.770114942528735,
+            "observed": 4.827586206896552,
+            "mean_absolute_error": 0.4022988505747127
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 2.4022988505747125,
+            "observed": 3.206896551724138,
+            "mean_absolute_error": 1.5862068965517244
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 12.965517241379313,
+            "observed": 11.758620689655173,
+            "mean_absolute_error": 2.5862068965517246
+          },
+          "award_changes": {
+            "forecast": 0.6091954022988506,
+            "observed": 0.5862068965517241,
+            "mean_absolute_error": 0.20689655172413787
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 0.4827586206896552,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.6436781609195401,
+          "seat_brier": [
+            0.10344827586206896,
+            0.14559386973180077,
+            0.1455938697318008,
+            0.0881226053639847
+          ],
+          "mean_probabilities_by_seat": [
+            0.0,
+            0.31034482758620685,
+            0.3563218390804598,
+            0.33333333333333337
+          ],
+          "observed_counts_by_seat": [
+            3,
+            5,
+            11,
+            10
+          ]
+        }
+      },
+      "army_given_knight_card": {
+        "positions": 4,
+        "futures": 29,
+        "events": {
+          "claimed": {
+            "forecast": 0.3922413793103448,
+            "observed": 0.7241379310344828,
+            "count": 21,
+            "brier": 0.15382543103448276
+          },
+          "held_at_end": {
+            "forecast": 0.5301724137931034,
+            "observed": 0.8620689655172413,
+            "count": 25,
+            "brier": 0.24225484913793102
+          },
+          "city": {
+            "forecast": 0.43426724137931033,
+            "observed": 0.3448275862068966,
+            "count": 10,
+            "brier": 0.1892847521551724
+          },
+          "site": {
+            "forecast": 0.6702586206896551,
+            "observed": 0.7241379310344828,
+            "count": 21,
+            "brier": 0.1626481681034483
+          },
+          "focal_finished": {
+            "forecast": 0.0,
+            "observed": 0.1724137931034483,
+            "count": 5,
+            "brier": 0.1724137931034483
+          },
+          "rival_finished": {
+            "forecast": 0.32435344827586204,
+            "observed": 0.41379310344827586,
+            "count": 12,
+            "brier": 0.1605940193965517
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 3.4310344827586206,
+            "observed": 2.103448275862069,
+            "mean_absolute_error": 1.3275862068965518
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 4.168103448275862,
+            "observed": 4.0344827586206895,
+            "mean_absolute_error": 1.0581896551724137
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 14.651939655172415,
+            "observed": 13.620689655172415,
+            "mean_absolute_error": 3.029094827586207
+          }
+        }
+      },
+      "rollout_given_knight_card": {
+        "positions": 4,
+        "futures": 29,
+        "events": {
+          "claimed": {
+            "forecast": 0.7241379310344828,
+            "observed": 0.7241379310344828,
+            "count": 21,
+            "brier": 0.0
+          },
+          "held_at_end": {
+            "forecast": 0.9310344827586208,
+            "observed": 0.8620689655172413,
+            "count": 25,
+            "brier": 0.13793103448275862
+          },
+          "city": {
+            "forecast": 0.1839080459770115,
+            "observed": 0.3448275862068966,
+            "count": 10,
+            "brier": 0.42145593869731807
+          },
+          "site": {
+            "forecast": 0.42528735632183917,
+            "observed": 0.7241379310344828,
+            "count": 21,
+            "brier": 0.29118773946360155
+          },
+          "focal_finished": {
+            "forecast": 0.0,
+            "observed": 0.1724137931034483,
+            "count": 5,
+            "brier": 0.1724137931034483
+          },
+          "rival_finished": {
+            "forecast": 0.6091954022988505,
+            "observed": 0.41379310344827586,
+            "count": 12,
+            "brier": 0.24904214559386978
+          },
+          "leading_rival_finished": {
+            "forecast": 0.4827586206896552,
+            "observed": 0.3793103448275862,
+            "count": 11,
+            "brier": 0.19540229885057472
+          },
+          "third_party_finished": {
+            "forecast": 0.1264367816091954,
+            "observed": 0.034482758620689655,
+            "count": 1,
+            "brier": 0.05363984674329502
+          },
+          "won": {
+            "forecast": 0.0,
+            "observed": 0.3103448275862069,
+            "count": 9,
+            "brier": 0.3103448275862069
+          },
+          "public_leader_won": {
+            "forecast": 0.6206896551724138,
+            "observed": 0.4827586206896552,
+            "count": 14,
+            "brier": 0.13793103448275862
+          },
+          "other_rival_won": {
+            "forecast": 0.3793103448275862,
+            "observed": 0.20689655172413793,
+            "count": 6,
+            "brier": 0.3793103448275862
+          },
+          "original_army_holder_won": {
+            "forecast": 0.0,
+            "observed": 0.08333333333333333,
+            "count": 1,
+            "brier": 0.08333333333333333
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.5862068965517241,
+            "observed": 0.5862068965517241,
+            "count": 17,
+            "brier": 0.0
+          },
+          "took_army_from_rival": {
+            "forecast": 0.13793103448275862,
+            "observed": 0.13793103448275862,
+            "count": 4,
+            "brier": 0.0
+          },
+          "lost_army": {
+            "forecast": 0.06896551724137931,
+            "observed": 0.13793103448275862,
+            "count": 4,
+            "brier": 0.13793103448275862
+          },
+          "army_at_finish": {
+            "forecast": 0.9310344827586208,
+            "observed": 0.8275862068965517,
+            "count": 24,
+            "brier": 0.1724137931034482
+          },
+          "next_city_at_target": {
+            "forecast": 0.0,
+            "observed": 0.13793103448275862,
+            "count": 4,
+            "brier": 0.13793103448275862
+          },
+          "next_settlement_at_target": {
+            "forecast": 0.42528735632183917,
+            "observed": 0.7241379310344828,
+            "count": 21,
+            "brier": 0.29118773946360155
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 2.103448275862069,
+            "observed": 2.103448275862069,
+            "mean_absolute_error": 0.0
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 4.632183908045977,
+            "observed": 4.0344827586206895,
+            "mean_absolute_error": 1.2413793103448276
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 3.804597701149425,
+            "observed": 2.1379310344827585,
+            "mean_absolute_error": 2.28735632183908
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 13.14942528735632,
+            "observed": 13.620689655172415,
+            "mean_absolute_error": 2.954022988505747
+          },
+          "award_changes": {
+            "forecast": 0.7931034482758619,
+            "observed": 0.8620689655172413,
+            "mean_absolute_error": 0.18390804597701146
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 0.7509578544061303,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.5517241379310345,
+          "seat_brier": [
+            0.10344827586206896,
+            0.41379310344827586,
+            0.0881226053639847,
+            0.14559386973180077
+          ],
+          "mean_probabilities_by_seat": [
+            0.0,
+            0.13793103448275862,
+            0.4022988505747129,
+            0.45977011494252873
+          ],
+          "observed_counts_by_seat": [
+            3,
+            10,
+            8,
+            8
+          ]
+        }
+      },
+      "paired_knight_forecast_errors": {
+        "settlement": {
+          "claimed": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": -0.003958632662835252,
+            "position_ci95": [
+              -0.11175228851010101,
+              0.07682291666666666
+            ]
+          },
+          "held_at_end": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": -0.004295378352490425,
+            "position_ci95": [
+              -0.09177714646464646,
+              0.06901041666666666
+            ]
+          },
+          "city": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": 0.029083602729885052,
+            "position_ci95": [
+              -0.026128472222222216,
+              0.07476748511904761
+            ]
+          },
+          "site": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "focal_finished": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": 0.034482758620689655,
+            "position_ci95": [
+              0.0,
+              0.07407407407407407
+            ]
+          },
+          "rival_finished": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": -0.022453454262452086,
+            "position_ci95": [
+              -0.12052951388888884,
+              0.022039310515873035
+            ]
+          }
+        },
+        "card": {
+          "claimed": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": -0.15382543103448276,
+            "position_ci95": [
+              -0.23817567567567569,
+              -0.03828125
+            ]
+          },
+          "held_at_end": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": -0.10432381465517242,
+            "position_ci95": [
+              -0.19351773648648649,
+              0.008984375
+            ]
+          },
+          "city": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": 0.2321711865421456,
+            "position_ci95": [
+              0.10011852297008547,
+              0.382515285326087
+            ]
+          },
+          "site": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": 0.12853957136015332,
+            "position_ci95": [
+              0.008376736111111126,
+              0.26320446047008556
+            ]
+          },
+          "focal_finished": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rival_finished": {
+            "positions": 4,
+            "pairs": 29,
+            "rollout_minus_army_brier": 0.08844812619731801,
+            "position_ci95": [
+              0.023006572420634933,
+              0.18917100694444447
+            ]
+          }
+        }
+      }
+    },
+    "mixed": {
+      "released_all_faces_card_two_turns": {
+        "positions": 10,
+        "futures": 84,
+        "events": {
+          "settled_by_two": {
+            "forecast": 0.6450565044858524,
+            "observed": 0.5833333333333334,
+            "count": 49,
+            "brier": 0.28627154610882755
+          }
+        },
+        "timing": {}
+      },
+      "rollout_all_faces_settlement": {
+        "positions": 1,
+        "futures": 12,
+        "events": {
+          "claimed": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "held_at_end": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 12,
+            "brier": 0.0
+          },
+          "city": {
+            "forecast": 0.611111111111111,
+            "observed": 0.4166666666666667,
+            "count": 5,
+            "brier": 0.2808641975308642
+          },
+          "site": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 12,
+            "brier": 0.0
+          },
+          "focal_finished": {
+            "forecast": 0.16666666666666666,
+            "observed": 0.3333333333333333,
+            "count": 4,
+            "brier": 0.25000000000000006
+          },
+          "rival_finished": {
+            "forecast": 0.13888888888888887,
+            "observed": 0.16666666666666666,
+            "count": 2,
+            "brier": 0.13966049382716053
+          },
+          "leading_rival_finished": {
+            "forecast": 0.13888888888888887,
+            "observed": 0.16666666666666666,
+            "count": 2,
+            "brier": 0.13966049382716053
+          },
+          "third_party_finished": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "won": {
+            "forecast": 0.5277777777777778,
+            "observed": 0.5,
+            "count": 6,
+            "brier": 0.2507716049382716
+          },
+          "public_leader_won": {
+            "forecast": 0.47222222222222227,
+            "observed": 0.5,
+            "count": 6,
+            "brier": 0.2507716049382716
+          },
+          "other_rival_won": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "original_army_holder_won": {
+            "forecast": 0.5277777777777778,
+            "observed": 0.5,
+            "count": 6,
+            "brier": 0.2507716049382716
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "took_army_from_rival": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "lost_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "army_at_finish": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 12,
+            "brier": 0.0
+          },
+          "next_city_at_target": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "next_settlement_at_target": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 12,
+            "brier": 0.0
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 5.0,
+            "observed": 5.0,
+            "mean_absolute_error": 0.0
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 3.916666666666666,
+            "observed": 3.75,
+            "mean_absolute_error": 1.4305555555555554
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 16.583333333333336,
+            "observed": 16.166666666666668,
+            "mean_absolute_error": 1.1111111111111118
+          },
+          "award_changes": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 0.5015432098765432,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.5,
+          "seat_brier": [
+            0.2507716049382716,
+            0.0,
+            0.2507716049382716,
+            0.0
+          ],
+          "mean_probabilities_by_seat": [
+            0.5277777777777778,
+            0.0,
+            0.47222222222222227,
+            0.0
+          ],
+          "observed_counts_by_seat": [
+            6,
+            0,
+            6,
+            0
+          ]
+        }
+      },
+      "current_score_leaders_settlement": {
+        "positions": 1,
+        "futures": 12,
+        "events": {},
+        "timing": {},
+        "eventual_winner": {
+          "four_seat_brier": 1.0,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.5,
+          "seat_brier": [
+            0.5,
+            0.0,
+            0.5,
+            0.0
+          ],
+          "mean_probabilities_by_seat": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "observed_counts_by_seat": [
+            6,
+            0,
+            6,
+            0
+          ]
+        }
+      },
+      "army_given_knight_settlement": {
+        "positions": 1,
+        "futures": 8,
+        "events": {
+          "claimed": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "held_at_end": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          },
+          "city": {
+            "forecast": 0.9375,
+            "observed": 0.5,
+            "count": 4,
+            "brier": 0.44140625
+          },
+          "site": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          },
+          "focal_finished": {
+            "forecast": 0.0,
+            "observed": 0.125,
+            "count": 1,
+            "brier": 0.125
+          },
+          "rival_finished": {
+            "forecast": 0.15625,
+            "observed": 0.25,
+            "count": 2,
+            "brier": 0.1962890625
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 5.0,
+            "observed": 5.0,
+            "mean_absolute_error": 0.0
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 2.28125,
+            "observed": 3.625,
+            "mean_absolute_error": 1.734375
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 16.40625,
+            "observed": 15.75,
+            "mean_absolute_error": 1.546875
+          }
+        }
+      },
+      "rollout_given_knight_settlement": {
+        "positions": 1,
+        "futures": 8,
+        "events": {
+          "claimed": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "held_at_end": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          },
+          "city": {
+            "forecast": 0.3333333333333333,
+            "observed": 0.5,
+            "count": 4,
+            "brier": 0.2777777777777778
+          },
+          "site": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          },
+          "focal_finished": {
+            "forecast": 0.0,
+            "observed": 0.125,
+            "count": 1,
+            "brier": 0.125
+          },
+          "rival_finished": {
+            "forecast": 0.0,
+            "observed": 0.25,
+            "count": 2,
+            "brier": 0.25
+          },
+          "leading_rival_finished": {
+            "forecast": 0.0,
+            "observed": 0.25,
+            "count": 2,
+            "brier": 0.25
+          },
+          "third_party_finished": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "won": {
+            "forecast": 0.3333333333333333,
+            "observed": 0.375,
+            "count": 3,
+            "brier": 0.23611111111111113
+          },
+          "public_leader_won": {
+            "forecast": 0.6666666666666666,
+            "observed": 0.625,
+            "count": 5,
+            "brier": 0.2361111111111111
+          },
+          "other_rival_won": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "original_army_holder_won": {
+            "forecast": 0.3333333333333333,
+            "observed": 0.375,
+            "count": 3,
+            "brier": 0.23611111111111113
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "took_army_from_rival": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "lost_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "army_at_finish": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          },
+          "next_city_at_target": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "next_settlement_at_target": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 5.0,
+            "observed": 5.0,
+            "mean_absolute_error": 0.0
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 4.666666666666666,
+            "observed": 3.625,
+            "mean_absolute_error": 1.375
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 17.0,
+            "observed": 15.75,
+            "mean_absolute_error": 1.25
+          },
+          "award_changes": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 0.47222222222222227,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.625,
+          "seat_brier": [
+            0.23611111111111116,
+            0.0,
+            0.23611111111111113,
+            0.0
+          ],
+          "mean_probabilities_by_seat": [
+            0.3333333333333333,
+            0.0,
+            0.6666666666666666,
+            0.0
+          ],
+          "observed_counts_by_seat": [
+            3,
+            0,
+            5,
+            0
+          ]
+        }
+      },
+      "rollout_all_faces_card": {
+        "positions": 1,
+        "futures": 12,
+        "events": {
+          "claimed": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "held_at_end": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 12,
+            "brier": 0.0
+          },
+          "city": {
+            "forecast": 0.5277777777777778,
+            "observed": 0.25,
+            "count": 3,
+            "brier": 0.2646604938271605
+          },
+          "site": {
+            "forecast": 0.6944444444444445,
+            "observed": 0.75,
+            "count": 9,
+            "brier": 0.19058641975308646
+          },
+          "focal_finished": {
+            "forecast": 0.27777777777777773,
+            "observed": 0.16666666666666666,
+            "count": 2,
+            "brier": 0.1512345679012346
+          },
+          "rival_finished": {
+            "forecast": 0.0,
+            "observed": 0.3333333333333333,
+            "count": 4,
+            "brier": 0.3333333333333333
+          },
+          "leading_rival_finished": {
+            "forecast": 0.0,
+            "observed": 0.3333333333333333,
+            "count": 4,
+            "brier": 0.3333333333333333
+          },
+          "third_party_finished": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "won": {
+            "forecast": 0.8055555555555555,
+            "observed": 0.4166666666666667,
+            "count": 5,
+            "brier": 0.39429012345679015
+          },
+          "public_leader_won": {
+            "forecast": 0.19444444444444445,
+            "observed": 0.5833333333333334,
+            "count": 7,
+            "brier": 0.39429012345679015
+          },
+          "other_rival_won": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "original_army_holder_won": {
+            "forecast": 0.8055555555555555,
+            "observed": 0.4166666666666667,
+            "count": 5,
+            "brier": 0.39429012345679015
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "took_army_from_rival": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "lost_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "army_at_finish": {
+            "forecast": 1.0,
+            "observed": 0.9166666666666666,
+            "count": 11,
+            "brier": 0.08333333333333333
+          },
+          "next_city_at_target": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "next_settlement_at_target": {
+            "forecast": 0.6944444444444445,
+            "observed": 0.75,
+            "count": 9,
+            "brier": 0.19058641975308646
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 5.0,
+            "observed": 5.0,
+            "mean_absolute_error": 0.0
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 4.083333333333334,
+            "observed": 4.583333333333333,
+            "mean_absolute_error": 0.8750000000000003
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 2.361111111111111,
+            "observed": 2.5833333333333335,
+            "mean_absolute_error": 1.4166666666666667
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 17.0,
+            "observed": 15.333333333333334,
+            "mean_absolute_error": 1.6666666666666667
+          },
+          "award_changes": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 0.7885802469135803,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.4166666666666667,
+          "seat_brier": [
+            0.39429012345679015,
+            0.0,
+            0.39429012345679015,
+            0.0
+          ],
+          "mean_probabilities_by_seat": [
+            0.8055555555555555,
+            0.0,
+            0.19444444444444445,
+            0.0
+          ],
+          "observed_counts_by_seat": [
+            5,
+            0,
+            7,
+            0
+          ]
+        }
+      },
+      "current_score_leaders_card": {
+        "positions": 1,
+        "futures": 12,
+        "events": {},
+        "timing": {},
+        "eventual_winner": {
+          "four_seat_brier": 0.8333333333333334,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.5833333333333334,
+          "seat_brier": [
+            0.4166666666666667,
+            0.0,
+            0.4166666666666667,
+            0.0
+          ],
+          "mean_probabilities_by_seat": [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "observed_counts_by_seat": [
+            5,
+            0,
+            7,
+            0
+          ]
+        }
+      },
+      "army_given_knight_card": {
+        "positions": 1,
+        "futures": 8,
+        "events": {
+          "claimed": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "held_at_end": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          },
+          "city": {
+            "forecast": 0.78125,
+            "observed": 0.125,
+            "count": 1,
+            "brier": 0.5400390625
+          },
+          "site": {
+            "forecast": 0.3125,
+            "observed": 0.625,
+            "count": 5,
+            "brier": 0.33203125
+          },
+          "focal_finished": {
+            "forecast": 0.0,
+            "observed": 0.125,
+            "count": 1,
+            "brier": 0.125
+          },
+          "rival_finished": {
+            "forecast": 0.15625,
+            "observed": 0.375,
+            "count": 3,
+            "brier": 0.2822265625
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 5.0,
+            "observed": 5.0,
+            "mean_absolute_error": 0.0
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 3.25,
+            "observed": 4.875,
+            "mean_absolute_error": 1.625
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 16.40625,
+            "observed": 14.875,
+            "mean_absolute_error": 2.2734375
+          }
+        }
+      },
+      "rollout_given_knight_card": {
+        "positions": 1,
+        "futures": 8,
+        "events": {
+          "claimed": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "held_at_end": {
+            "forecast": 1.0,
+            "observed": 1.0,
+            "count": 8,
+            "brier": 0.0
+          },
+          "city": {
+            "forecast": 0.3333333333333333,
+            "observed": 0.125,
+            "count": 1,
+            "brier": 0.1527777777777778
+          },
+          "site": {
+            "forecast": 1.0,
+            "observed": 0.625,
+            "count": 5,
+            "brier": 0.375
+          },
+          "focal_finished": {
+            "forecast": 0.3333333333333333,
+            "observed": 0.125,
+            "count": 1,
+            "brier": 0.1527777777777778
+          },
+          "rival_finished": {
+            "forecast": 0.0,
+            "observed": 0.375,
+            "count": 3,
+            "brier": 0.375
+          },
+          "leading_rival_finished": {
+            "forecast": 0.0,
+            "observed": 0.375,
+            "count": 3,
+            "brier": 0.375
+          },
+          "third_party_finished": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "won": {
+            "forecast": 1.0,
+            "observed": 0.375,
+            "count": 3,
+            "brier": 0.625
+          },
+          "public_leader_won": {
+            "forecast": 0.0,
+            "observed": 0.625,
+            "count": 5,
+            "brier": 0.625
+          },
+          "other_rival_won": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "original_army_holder_won": {
+            "forecast": 1.0,
+            "observed": 0.375,
+            "count": 3,
+            "brier": 0.625
+          },
+          "claimed_unheld_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "took_army_from_rival": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "lost_army": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "army_at_finish": {
+            "forecast": 1.0,
+            "observed": 0.875,
+            "count": 7,
+            "brier": 0.125
+          },
+          "next_city_at_target": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "count": 0,
+            "brier": 0.0
+          },
+          "next_settlement_at_target": {
+            "forecast": 1.0,
+            "observed": 0.625,
+            "count": 5,
+            "brier": 0.375
+          }
+        },
+        "timing": {
+          "first_new_army_own_turn_capped_5": {
+            "forecast": 5.0,
+            "observed": 5.0,
+            "mean_absolute_error": 0.0
+          },
+          "first_city_own_turn_capped_5": {
+            "forecast": 4.666666666666666,
+            "observed": 4.875,
+            "mean_absolute_error": 0.37500000000000044
+          },
+          "first_site_own_turn_capped_5": {
+            "forecast": 1.0,
+            "observed": 2.75,
+            "mean_absolute_error": 1.75
+          },
+          "rival_finish_table_turn_capped_17": {
+            "forecast": 17.0,
+            "observed": 14.875,
+            "mean_absolute_error": 2.125
+          },
+          "award_changes": {
+            "forecast": 0.0,
+            "observed": 0.0,
+            "mean_absolute_error": 0.0
+          }
+        },
+        "eventual_winner": {
+          "four_seat_brier": 1.25,
+          "uniform_brier": 0.75,
+          "top_choice_accuracy_with_ties": 0.375,
+          "seat_brier": [
+            0.625,
+            0.0,
+            0.625,
+            0.0
+          ],
+          "mean_probabilities_by_seat": [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "observed_counts_by_seat": [
+            3,
+            0,
+            5,
+            0
+          ]
+        }
+      },
+      "paired_knight_forecast_errors": {
+        "settlement": {
+          "claimed": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "held_at_end": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "city": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": -0.16362847222222215,
+            "position_ci95": [
+              -0.16362847222222215,
+              -0.16362847222222215
+            ]
+          },
+          "site": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "focal_finished": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "rival_finished": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0537109375,
+            "position_ci95": [
+              0.0537109375,
+              0.0537109375
+            ]
+          }
+        },
+        "card": {
+          "claimed": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "held_at_end": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0,
+            "position_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "city": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": -0.3872612847222222,
+            "position_ci95": [
+              -0.3872612847222222,
+              -0.3872612847222222
+            ]
+          },
+          "site": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.04296875,
+            "position_ci95": [
+              0.04296875,
+              0.04296875
+            ]
+          },
+          "focal_finished": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.027777777777777783,
+            "position_ci95": [
+              0.027777777777777783,
+              0.027777777777777783
+            ]
+          },
+          "rival_finished": {
+            "positions": 1,
+            "pairs": 8,
+            "rollout_minus_army_brier": 0.0927734375,
+            "position_ci95": [
+              0.0927734375,
+              0.0927734375
+            ]
+          }
+        }
+      }
+    }
+  },
+  "wins_when_card_line_took_army_from_root_incumbent_by_four": {
+    "positions": [
+      998733010,
+      998733036
+    ],
+    "futures": 10,
+    "switches": [
+      {
+        "settlement_winner": "focal",
+        "card_winner": "focal",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "focal",
+        "card_winner": "other_leading_rival",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "original_incumbent",
+        "card_winner": "focal",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "original_incumbent",
+        "card_winner": "other_rival",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "other_leading_rival",
+        "card_winner": "focal",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "other_leading_rival",
+        "card_winner": "other_leading_rival",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "other_leading_rival",
+        "card_winner": "other_rival",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "other_rival",
+        "card_winner": "focal",
+        "pairs": 1
+      },
+      {
+        "settlement_winner": "other_rival",
+        "card_winner": "other_rival",
+        "pairs": 2
+      }
+    ]
+  },
+  "positions": [
+    {
+      "board": 998733010,
+      "sample_group": "race",
+      "target": 42,
+      "seat": 1,
+      "turn": 59,
+      "root_holder": 3,
+      "leaders": [
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 9,
+        "MONOPOLY": 2,
+        "YEAR_OF_PLENTY": 1
+      },
+      "settlement": {
+        "won": 3,
+        "claimed": 1,
+        "held_at_end": 1,
+        "held_at_finish": 1,
+        "army_at_finish": 1,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 1,
+        "lost_army": 0,
+        "award_changes": 1,
+        "city": 10,
+        "site": 12,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 12,
+        "focal_finished": 1,
+        "rival_finished": 1,
+        "leading_rival_finished": 1,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 3,
+        "original_army_holder_won": 0,
+        "settled_by_two": 12,
+        "later_focal_card_purchases_by_four": 16,
+        "winner_counts_by_seat": [
+          3,
+          3,
+          6,
+          0
+        ]
+      },
+      "card": {
+        "won": 4,
+        "claimed": 3,
+        "held_at_end": 3,
+        "held_at_finish": 4,
+        "army_at_finish": 4,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 3,
+        "lost_army": 0,
+        "award_changes": 3,
+        "city": 9,
+        "site": 11,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 11,
+        "focal_finished": 2,
+        "rival_finished": 1,
+        "leading_rival_finished": 1,
+        "third_party_finished": 0,
+        "public_leader_won": 5,
+        "other_rival_won": 3,
+        "original_army_holder_won": 0,
+        "settled_by_two": 9,
+        "later_focal_card_purchases_by_four": 9,
+        "winner_counts_by_seat": [
+          3,
+          4,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733022,
+      "sample_group": "controls",
+      "target": 26,
+      "seat": 3,
+      "turn": 29,
+      "root_holder": null,
+      "leaders": [
+        0,
+        1
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 3,
+        "VICTORY_POINT": 3,
+        "YEAR_OF_PLENTY": 2
+      },
+      "settlement": {
+        "won": 2,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 2,
+        "army_at_finish": 2,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 5,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 6,
+        "winner_counts_by_seat": [
+          6,
+          0,
+          0,
+          2
+        ]
+      },
+      "card": {
+        "won": 4,
+        "claimed": 1,
+        "held_at_end": 1,
+        "held_at_finish": 4,
+        "army_at_finish": 4,
+        "claimed_unheld_army": 1,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 4,
+        "site": 7,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 7,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 3,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 6,
+        "later_focal_card_purchases_by_four": 3,
+        "winner_counts_by_seat": [
+          3,
+          0,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "board": 998733027,
+      "sample_group": "controls",
+      "target": 11,
+      "seat": 1,
+      "turn": 23,
+      "root_holder": null,
+      "leaders": [
+        0,
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "ROAD_BUILDING": 1,
+        "KNIGHT": 6,
+        "MONOPOLY": 1
+      },
+      "settlement": {
+        "won": 3,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 7,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 3,
+        "other_rival_won": 2,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 2,
+        "winner_counts_by_seat": [
+          3,
+          3,
+          0,
+          2
+        ]
+      },
+      "card": {
+        "won": 3,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 1,
+        "army_at_finish": 1,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 1,
+        "city": 5,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 3,
+        "other_rival_won": 2,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 6,
+        "winner_counts_by_seat": [
+          3,
+          3,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "board": 998733034,
+      "sample_group": "race",
+      "target": 28,
+      "seat": 1,
+      "turn": 67,
+      "root_holder": 1,
+      "leaders": [
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {
+        "card": [
+          0.07142857142857142,
+          0.14285714285714285,
+          0.7857142857142857,
+          0.0
+        ],
+        "settlement": [
+          0.14285714285714285,
+          0.11904761904761904,
+          0.738095238095238,
+          0.0
+        ]
+      },
+      "first_draws": {
+        "ROAD_BUILDING": 2,
+        "YEAR_OF_PLENTY": 1,
+        "KNIGHT": 8,
+        "VICTORY_POINT": 1
+      },
+      "settlement": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 9,
+        "held_at_finish": 9,
+        "army_at_finish": 9,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 3,
+        "award_changes": 3,
+        "city": 4,
+        "site": 12,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 12,
+        "focal_finished": 0,
+        "rival_finished": 12,
+        "leading_rival_finished": 9,
+        "third_party_finished": 3,
+        "public_leader_won": 9,
+        "other_rival_won": 3,
+        "original_army_holder_won": 0,
+        "settled_by_two": 12,
+        "later_focal_card_purchases_by_four": 1,
+        "winner_counts_by_seat": [
+          3,
+          0,
+          9,
+          0
+        ]
+      },
+      "card": {
+        "won": 1,
+        "claimed": 0,
+        "held_at_end": 11,
+        "held_at_finish": 11,
+        "army_at_finish": 11,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 1,
+        "award_changes": 1,
+        "city": 2,
+        "site": 5,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 5,
+        "focal_finished": 1,
+        "rival_finished": 11,
+        "leading_rival_finished": 9,
+        "third_party_finished": 2,
+        "public_leader_won": 9,
+        "other_rival_won": 2,
+        "original_army_holder_won": 1,
+        "settled_by_two": 5,
+        "later_focal_card_purchases_by_four": 1,
+        "winner_counts_by_seat": [
+          2,
+          1,
+          9,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733036,
+      "sample_group": "disagree",
+      "target": 14,
+      "seat": 2,
+      "turn": 48,
+      "root_holder": 3,
+      "leaders": [
+        1,
+        3
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": true,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {
+        "card": [
+          0.34210526315789475,
+          0.5526315789473685,
+          0.10526315789473685,
+          0.0
+        ],
+        "settlement": [
+          0.31578947368421056,
+          0.4122807017543859,
+          0.14035087719298245,
+          0.13157894736842105
+        ]
+      },
+      "first_draws": {
+        "KNIGHT": 4,
+        "YEAR_OF_PLENTY": 2,
+        "VICTORY_POINT": 5,
+        "MONOPOLY": 1
+      },
+      "settlement": {
+        "won": 0,
+        "claimed": 2,
+        "held_at_end": 2,
+        "held_at_finish": 2,
+        "army_at_finish": 2,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 2,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 7,
+        "site": 12,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 12,
+        "focal_finished": 0,
+        "rival_finished": 4,
+        "leading_rival_finished": 2,
+        "third_party_finished": 2,
+        "public_leader_won": 8,
+        "other_rival_won": 4,
+        "original_army_holder_won": 2,
+        "settled_by_two": 12,
+        "later_focal_card_purchases_by_four": 21,
+        "winner_counts_by_seat": [
+          4,
+          6,
+          0,
+          2
+        ]
+      },
+      "card": {
+        "won": 3,
+        "claimed": 7,
+        "held_at_end": 6,
+        "held_at_finish": 7,
+        "army_at_finish": 7,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 7,
+        "lost_army": 1,
+        "award_changes": 8,
+        "city": 8,
+        "site": 12,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 12,
+        "focal_finished": 0,
+        "rival_finished": 3,
+        "leading_rival_finished": 2,
+        "third_party_finished": 1,
+        "public_leader_won": 3,
+        "other_rival_won": 6,
+        "original_army_holder_won": 0,
+        "settled_by_two": 11,
+        "later_focal_card_purchases_by_four": 13,
+        "winner_counts_by_seat": [
+          6,
+          3,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733040,
+      "sample_group": "controls",
+      "target": 43,
+      "seat": 0,
+      "turn": 30,
+      "root_holder": null,
+      "leaders": [
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 5,
+        "ROAD_BUILDING": 1,
+        "VICTORY_POINT": 1,
+        "MONOPOLY": 1
+      },
+      "settlement": {
+        "won": 0,
+        "claimed": 3,
+        "held_at_end": 3,
+        "held_at_finish": 4,
+        "army_at_finish": 4,
+        "claimed_unheld_army": 3,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 4,
+        "city": 2,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 7,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 12,
+        "winner_counts_by_seat": [
+          0,
+          0,
+          7,
+          1
+        ]
+      },
+      "card": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 2,
+        "army_at_finish": 2,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 3,
+        "site": 6,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 6,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 7,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 2,
+        "later_focal_card_purchases_by_four": 4,
+        "winner_counts_by_seat": [
+          0,
+          0,
+          7,
+          1
+        ]
+      }
+    },
+    {
+      "board": 998733041,
+      "sample_group": "disagree",
+      "target": 37,
+      "seat": 0,
+      "turn": 54,
+      "root_holder": 0,
+      "leaders": [
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": true
+      },
+      "forecast_winner_by_seat": {
+        "card": [
+          0.8055555555555556,
+          0.0,
+          0.19444444444444445,
+          0.0
+        ],
+        "settlement": [
+          0.5277777777777778,
+          0.0,
+          0.4722222222222222,
+          0.0
+        ]
+      },
+      "first_draws": {
+        "KNIGHT": 8,
+        "VICTORY_POINT": 3,
+        "ROAD_BUILDING": 1
+      },
+      "settlement": {
+        "won": 6,
+        "claimed": 0,
+        "held_at_end": 12,
+        "held_at_finish": 12,
+        "army_at_finish": 12,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 5,
+        "site": 12,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 12,
+        "focal_finished": 4,
+        "rival_finished": 2,
+        "leading_rival_finished": 2,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 0,
+        "original_army_holder_won": 6,
+        "settled_by_two": 12,
+        "later_focal_card_purchases_by_four": 20,
+        "winner_counts_by_seat": [
+          6,
+          0,
+          6,
+          0
+        ]
+      },
+      "card": {
+        "won": 5,
+        "claimed": 0,
+        "held_at_end": 12,
+        "held_at_finish": 11,
+        "army_at_finish": 11,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 3,
+        "site": 9,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 9,
+        "focal_finished": 2,
+        "rival_finished": 4,
+        "leading_rival_finished": 4,
+        "third_party_finished": 0,
+        "public_leader_won": 7,
+        "other_rival_won": 0,
+        "original_army_holder_won": 5,
+        "settled_by_two": 6,
+        "later_focal_card_purchases_by_four": 7,
+        "winner_counts_by_seat": [
+          5,
+          0,
+          7,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733050,
+      "sample_group": "race",
+      "target": 0,
+      "seat": 1,
+      "turn": 63,
+      "root_holder": null,
+      "leaders": [
+        0
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {
+        "card": [
+          0.0,
+          0.0,
+          0.28888888888888886,
+          0.7111111111111111
+        ],
+        "settlement": [
+          0.0,
+          0.15555555555555556,
+          0.2222222222222222,
+          0.6222222222222222
+        ]
+      },
+      "first_draws": {
+        "KNIGHT": 11,
+        "VICTORY_POINT": 1
+      },
+      "settlement": {
+        "won": 4,
+        "claimed": 3,
+        "held_at_end": 3,
+        "held_at_finish": 3,
+        "army_at_finish": 3,
+        "claimed_unheld_army": 3,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 12,
+        "city": 10,
+        "site": 12,
+        "next_city_at_target": 10,
+        "next_settlement_at_target": 12,
+        "focal_finished": 1,
+        "rival_finished": 2,
+        "leading_rival_finished": 0,
+        "third_party_finished": 2,
+        "public_leader_won": 0,
+        "other_rival_won": 8,
+        "original_army_holder_won": 0,
+        "settled_by_two": 12,
+        "later_focal_card_purchases_by_four": 24,
+        "winner_counts_by_seat": [
+          0,
+          4,
+          4,
+          4
+        ]
+      },
+      "card": {
+        "won": 8,
+        "claimed": 11,
+        "held_at_end": 9,
+        "held_at_finish": 8,
+        "army_at_finish": 8,
+        "claimed_unheld_army": 11,
+        "took_army_from_rival": 0,
+        "lost_army": 2,
+        "award_changes": 14,
+        "city": 6,
+        "site": 11,
+        "next_city_at_target": 5,
+        "next_settlement_at_target": 11,
+        "focal_finished": 4,
+        "rival_finished": 1,
+        "leading_rival_finished": 0,
+        "third_party_finished": 1,
+        "public_leader_won": 0,
+        "other_rival_won": 4,
+        "original_army_holder_won": 0,
+        "settled_by_two": 11,
+        "later_focal_card_purchases_by_four": 13,
+        "winner_counts_by_seat": [
+          0,
+          8,
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "board": 998733055,
+      "sample_group": "controls",
+      "target": 2,
+      "seat": 3,
+      "turn": 21,
+      "root_holder": null,
+      "leaders": [
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 4,
+        "VICTORY_POINT": 3,
+        "MONOPOLY": 1
+      },
+      "settlement": {
+        "won": 3,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 5,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 4,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 2,
+        "winner_counts_by_seat": [
+          1,
+          0,
+          4,
+          3
+        ]
+      },
+      "card": {
+        "won": 5,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 1,
+        "army_at_finish": 1,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 1,
+        "site": 6,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 6,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 2,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 6,
+        "later_focal_card_purchases_by_four": 1,
+        "winner_counts_by_seat": [
+          1,
+          0,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "board": 998733060,
+      "sample_group": "controls",
+      "target": 52,
+      "seat": 2,
+      "turn": 44,
+      "root_holder": null,
+      "leaders": [
+        1
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "MONOPOLY": 2,
+        "VICTORY_POINT": 2,
+        "KNIGHT": 4
+      },
+      "settlement": {
+        "won": 5,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 6,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 3,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 3,
+        "winner_counts_by_seat": [
+          0,
+          3,
+          5,
+          0
+        ]
+      },
+      "card": {
+        "won": 5,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 2,
+        "army_at_finish": 2,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 4,
+        "site": 2,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 2,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 3,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 2,
+        "later_focal_card_purchases_by_four": 7,
+        "winner_counts_by_seat": [
+          0,
+          3,
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733062,
+      "sample_group": "controls",
+      "target": 52,
+      "seat": 3,
+      "turn": 29,
+      "root_holder": null,
+      "leaders": [
+        0
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 3,
+        "ROAD_BUILDING": 1,
+        "MONOPOLY": 1,
+        "VICTORY_POINT": 2,
+        "YEAR_OF_PLENTY": 1
+      },
+      "settlement": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 1,
+        "city": 4,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 4,
+        "other_rival_won": 4,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 6,
+        "winner_counts_by_seat": [
+          4,
+          3,
+          1,
+          0
+        ]
+      },
+      "card": {
+        "won": 0,
+        "claimed": 1,
+        "held_at_end": 1,
+        "held_at_finish": 2,
+        "army_at_finish": 2,
+        "claimed_unheld_army": 1,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 3,
+        "site": 7,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 7,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 2,
+        "other_rival_won": 6,
+        "original_army_holder_won": 0,
+        "settled_by_two": 7,
+        "later_focal_card_purchases_by_four": 8,
+        "winner_counts_by_seat": [
+          2,
+          5,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733069,
+      "sample_group": "controls",
+      "target": 14,
+      "seat": 2,
+      "turn": 48,
+      "root_holder": null,
+      "leaders": [
+        0
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 6,
+        "MONOPOLY": 1,
+        "VICTORY_POINT": 1
+      },
+      "settlement": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 0,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 8,
+        "leading_rival_finished": 8,
+        "third_party_finished": 0,
+        "public_leader_won": 8,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 2,
+        "winner_counts_by_seat": [
+          8,
+          0,
+          0,
+          0
+        ]
+      },
+      "card": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 0,
+        "site": 1,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 1,
+        "focal_finished": 0,
+        "rival_finished": 8,
+        "leading_rival_finished": 8,
+        "third_party_finished": 0,
+        "public_leader_won": 8,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 1,
+        "later_focal_card_purchases_by_four": 1,
+        "winner_counts_by_seat": [
+          8,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733071,
+      "sample_group": "controls",
+      "target": 52,
+      "seat": 3,
+      "turn": 25,
+      "root_holder": null,
+      "leaders": [
+        1
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 4,
+        "MONOPOLY": 2,
+        "YEAR_OF_PLENTY": 1,
+        "VICTORY_POINT": 1
+      },
+      "settlement": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 1,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 8,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 3,
+        "winner_counts_by_seat": [
+          0,
+          8,
+          0,
+          0
+        ]
+      },
+      "card": {
+        "won": 1,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 4,
+        "city": 0,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 6,
+        "later_focal_card_purchases_by_four": 3,
+        "winner_counts_by_seat": [
+          0,
+          6,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "board": 998733078,
+      "sample_group": "controls",
+      "target": 49,
+      "seat": 3,
+      "turn": 25,
+      "root_holder": null,
+      "leaders": [
+        0,
+        1,
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 5,
+        "VICTORY_POINT": 1,
+        "YEAR_OF_PLENTY": 1,
+        "ROAD_BUILDING": 1
+      },
+      "settlement": {
+        "won": 2,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 7,
+        "site": 8,
+        "next_city_at_target": 1,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 5,
+        "winner_counts_by_seat": [
+          0,
+          4,
+          2,
+          2
+        ]
+      },
+      "card": {
+        "won": 3,
+        "claimed": 2,
+        "held_at_end": 2,
+        "held_at_finish": 4,
+        "army_at_finish": 4,
+        "claimed_unheld_army": 2,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 2,
+        "city": 3,
+        "site": 6,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 6,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 5,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 5,
+        "later_focal_card_purchases_by_four": 8,
+        "winner_counts_by_seat": [
+          0,
+          3,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "board": 998733082,
+      "sample_group": "race",
+      "target": 32,
+      "seat": 1,
+      "turn": 63,
+      "root_holder": null,
+      "leaders": [
+        3
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {
+        "card": [
+          0.0,
+          0.0,
+          0.0,
+          0.9999999999999999
+        ],
+        "settlement": [
+          0.0,
+          0.0,
+          0.0588235294117647,
+          0.9411764705882352
+        ]
+      },
+      "first_draws": {
+        "MONOPOLY": 2,
+        "VICTORY_POINT": 2,
+        "ROAD_BUILDING": 1,
+        "KNIGHT": 6,
+        "YEAR_OF_PLENTY": 1
+      },
+      "settlement": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 6,
+        "city": 3,
+        "site": 12,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 12,
+        "focal_finished": 0,
+        "rival_finished": 11,
+        "leading_rival_finished": 11,
+        "third_party_finished": 0,
+        "public_leader_won": 12,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 12,
+        "later_focal_card_purchases_by_four": 4,
+        "winner_counts_by_seat": [
+          0,
+          0,
+          0,
+          12
+        ]
+      },
+      "card": {
+        "won": 0,
+        "claimed": 6,
+        "held_at_end": 5,
+        "held_at_finish": 5,
+        "army_at_finish": 5,
+        "claimed_unheld_army": 6,
+        "took_army_from_rival": 0,
+        "lost_army": 1,
+        "award_changes": 8,
+        "city": 3,
+        "site": 7,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 7,
+        "focal_finished": 0,
+        "rival_finished": 9,
+        "leading_rival_finished": 9,
+        "third_party_finished": 0,
+        "public_leader_won": 12,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 7,
+        "later_focal_card_purchases_by_four": 4,
+        "winner_counts_by_seat": [
+          0,
+          0,
+          0,
+          12
+        ]
+      }
+    },
+    {
+      "board": 998733084,
+      "sample_group": "controls",
+      "target": 46,
+      "seat": 2,
+      "turn": 16,
+      "root_holder": null,
+      "leaders": [
+        1
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "VICTORY_POINT": 1,
+        "KNIGHT": 4,
+        "ROAD_BUILDING": 2,
+        "MONOPOLY": 1
+      },
+      "settlement": {
+        "won": 1,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 6,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 4,
+        "other_rival_won": 3,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 7,
+        "winner_counts_by_seat": [
+          3,
+          4,
+          1,
+          0
+        ]
+      },
+      "card": {
+        "won": 1,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 1,
+        "army_at_finish": 1,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 1,
+        "city": 1,
+        "site": 6,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 6,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 6,
+        "later_focal_card_purchases_by_four": 7,
+        "winner_counts_by_seat": [
+          1,
+          6,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733095,
+      "sample_group": "controls",
+      "target": 28,
+      "seat": 3,
+      "turn": 49,
+      "root_holder": null,
+      "leaders": [
+        1
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "MONOPOLY": 2,
+        "KNIGHT": 5,
+        "ROAD_BUILDING": 1
+      },
+      "settlement": {
+        "won": 1,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 8,
+        "city": 3,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 1,
+        "rival_finished": 2,
+        "leading_rival_finished": 2,
+        "third_party_finished": 0,
+        "public_leader_won": 7,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 10,
+        "winner_counts_by_seat": [
+          0,
+          7,
+          0,
+          1
+        ]
+      },
+      "card": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 8,
+        "city": 1,
+        "site": 7,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 7,
+        "focal_finished": 0,
+        "rival_finished": 4,
+        "leading_rival_finished": 4,
+        "third_party_finished": 0,
+        "public_leader_won": 8,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 7,
+        "later_focal_card_purchases_by_four": 8,
+        "winner_counts_by_seat": [
+          0,
+          8,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733096,
+      "sample_group": "controls",
+      "target": 44,
+      "seat": 0,
+      "turn": 46,
+      "root_holder": null,
+      "leaders": [
+        1,
+        3
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 4,
+        "MONOPOLY": 2,
+        "VICTORY_POINT": 1,
+        "YEAR_OF_PLENTY": 1
+      },
+      "settlement": {
+        "won": 4,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 1,
+        "army_at_finish": 1,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 7,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 4,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 14,
+        "winner_counts_by_seat": [
+          4,
+          1,
+          0,
+          3
+        ]
+      },
+      "card": {
+        "won": 2,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 6,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 5,
+        "winner_counts_by_seat": [
+          2,
+          0,
+          0,
+          6
+        ]
+      }
+    },
+    {
+      "board": 998733099,
+      "sample_group": "controls",
+      "target": 39,
+      "seat": 1,
+      "turn": 31,
+      "root_holder": null,
+      "leaders": [
+        3
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "ROAD_BUILDING": 2,
+        "VICTORY_POINT": 2,
+        "KNIGHT": 4
+      },
+      "settlement": {
+        "won": 7,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 2,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 1,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 0,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 7,
+        "winner_counts_by_seat": [
+          1,
+          7,
+          0,
+          0
+        ]
+      },
+      "card": {
+        "won": 6,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 0,
+        "site": 6,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 6,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 2,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 5,
+        "later_focal_card_purchases_by_four": 0,
+        "winner_counts_by_seat": [
+          0,
+          6,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "board": 998733105,
+      "sample_group": "controls",
+      "target": 26,
+      "seat": 0,
+      "turn": 14,
+      "root_holder": null,
+      "leaders": [
+        3
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "MONOPOLY": 2,
+        "KNIGHT": 5,
+        "ROAD_BUILDING": 1
+      },
+      "settlement": {
+        "won": 4,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 1,
+        "army_at_finish": 1,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 6,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 1,
+        "other_rival_won": 3,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 9,
+        "winner_counts_by_seat": [
+          4,
+          2,
+          1,
+          1
+        ]
+      },
+      "card": {
+        "won": 7,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 2,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 0,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 6,
+        "later_focal_card_purchases_by_four": 3,
+        "winner_counts_by_seat": [
+          7,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "board": 998733111,
+      "sample_group": "controls",
+      "target": 32,
+      "seat": 3,
+      "turn": 49,
+      "root_holder": null,
+      "leaders": [
+        2
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "MONOPOLY": 3,
+        "KNIGHT": 1,
+        "VICTORY_POINT": 3,
+        "YEAR_OF_PLENTY": 1
+      },
+      "settlement": {
+        "won": 2,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 4,
+        "city": 6,
+        "site": 8,
+        "next_city_at_target": 3,
+        "next_settlement_at_target": 8,
+        "focal_finished": 1,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 1,
+        "other_rival_won": 5,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 8,
+        "winner_counts_by_seat": [
+          4,
+          1,
+          1,
+          2
+        ]
+      },
+      "card": {
+        "won": 4,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 4,
+        "city": 5,
+        "site": 0,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 0,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 1,
+        "other_rival_won": 3,
+        "original_army_holder_won": 0,
+        "settled_by_two": 0,
+        "later_focal_card_purchases_by_four": 3,
+        "winner_counts_by_seat": [
+          2,
+          1,
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "board": 998733118,
+      "sample_group": "controls",
+      "target": 39,
+      "seat": 3,
+      "turn": 41,
+      "root_holder": null,
+      "leaders": [
+        1
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 3,
+        "YEAR_OF_PLENTY": 1,
+        "MONOPOLY": 1,
+        "VICTORY_POINT": 3
+      },
+      "settlement": {
+        "won": 3,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 1,
+        "city": 5,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 1,
+        "leading_rival_finished": 1,
+        "third_party_finished": 0,
+        "public_leader_won": 4,
+        "other_rival_won": 1,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 3,
+        "winner_counts_by_seat": [
+          0,
+          4,
+          1,
+          3
+        ]
+      },
+      "card": {
+        "won": 1,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 3,
+        "city": 3,
+        "site": 5,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 5,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 5,
+        "other_rival_won": 2,
+        "original_army_holder_won": 0,
+        "settled_by_two": 4,
+        "later_focal_card_purchases_by_four": 4,
+        "winner_counts_by_seat": [
+          0,
+          5,
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "board": 998733120,
+      "sample_group": "controls",
+      "target": 39,
+      "seat": 0,
+      "turn": 14,
+      "root_holder": null,
+      "leaders": [
+        1,
+        2,
+        3
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "YEAR_OF_PLENTY": 2,
+        "KNIGHT": 5,
+        "VICTORY_POINT": 1
+      },
+      "settlement": {
+        "won": 5,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 4,
+        "army_at_finish": 4,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 1,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 3,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 15,
+        "winner_counts_by_seat": [
+          5,
+          0,
+          0,
+          3
+        ]
+      },
+      "card": {
+        "won": 3,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 4,
+        "army_at_finish": 4,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 1,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 5,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 2,
+        "winner_counts_by_seat": [
+          3,
+          0,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "board": 998733121,
+      "sample_group": "controls",
+      "target": 44,
+      "seat": 0,
+      "turn": 10,
+      "root_holder": null,
+      "leaders": [
+        1,
+        2,
+        3
+      ],
+      "policy_buys": {
+        "stock": false,
+        "released": false,
+        "army": false,
+        "candidate": false
+      },
+      "forecast_winner_by_seat": {},
+      "first_draws": {
+        "KNIGHT": 6,
+        "VICTORY_POINT": 2
+      },
+      "settlement": {
+        "won": 2,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 0,
+        "army_at_finish": 0,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 1,
+        "site": 8,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 8,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 6,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 8,
+        "later_focal_card_purchases_by_four": 6,
+        "winner_counts_by_seat": [
+          2,
+          3,
+          0,
+          3
+        ]
+      },
+      "card": {
+        "won": 0,
+        "claimed": 0,
+        "held_at_end": 0,
+        "held_at_finish": 2,
+        "army_at_finish": 2,
+        "claimed_unheld_army": 0,
+        "took_army_from_rival": 0,
+        "lost_army": 0,
+        "award_changes": 0,
+        "city": 3,
+        "site": 4,
+        "next_city_at_target": 0,
+        "next_settlement_at_target": 4,
+        "focal_finished": 0,
+        "rival_finished": 0,
+        "leading_rival_finished": 0,
+        "third_party_finished": 0,
+        "public_leader_won": 8,
+        "other_rival_won": 0,
+        "original_army_holder_won": 0,
+        "settled_by_two": 4,
+        "later_focal_card_purchases_by_four": 2,
+        "winner_counts_by_seat": [
+          0,
+          3,
+          0,
+          5
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,2131 @@
+{
+  "boards": [
+    998614002,
+    998614014,
+    998614025,
+    998614067,
+    998614088,
+    998614098
+  ],
+  "pairs": 48,
+  "knight_pairs": 22,
+  "by_board": {
+    "998614002": {
+      "knights": 5,
+      "focal_wins": {
+        "card": 2,
+        "settlement": 2
+      },
+      "all_first_faces": {
+        "card": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.6052631578947368,
+              "observed": 0.5,
+              "brier": 0.2610803324099723
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 0.75,
+              "brier": 0.25
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.868421052631579,
+              "observed": 1.0,
+              "brier": 0.01731301939058171
+            }
+          },
+          "four_seat_brier": 1.1246537396121885,
+          "tied_mode_accuracy": 0.125,
+          "focal_brier": 0.1918282548476454,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.18421052631578946,
+              "observed": 0.25
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.8157894736842105,
+              "observed": 0.625
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.125
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.8421052631578947,
+              "observed": 0.875,
+              "brier": 0.11045706371191136
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 0.9342105263157894,
+          "tied_mode_accuracy": 0.125,
+          "focal_brier": 0.18905817174515235,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.2894736842105263,
+              "observed": 0.25
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.7105263157894737,
+              "observed": 0.625
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.125
+            }
+          }
+        }
+      },
+      "first_face_knight": {
+        "card": {
+          "forecasts_scored": 5,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.2,
+              "brier": 0.37777777777777777
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 0.6,
+              "brier": 0.4
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 1.6,
+          "tied_mode_accuracy": 0.2,
+          "focal_brier": 0.2,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.0,
+              "observed": 0.2
+            },
+            "highest_visible_rivals": {
+              "forecast": 1.0,
+              "observed": 0.8
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 5,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.8,
+              "brier": 0.17777777777777778
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 1.0222222222222224,
+          "tied_mode_accuracy": 0.2,
+          "focal_brier": 0.24444444444444446,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.4
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.6
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        }
+      }
+    },
+    "998614014": {
+      "knights": 5,
+      "focal_wins": {
+        "card": 0,
+        "settlement": 0
+      },
+      "all_first_faces": {
+        "card": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.5263157894736843,
+              "observed": 0.375,
+              "brier": 0.25727146814404434
+            },
+            "held_at_end": {
+              "forecast": 0.5263157894736843,
+              "observed": 0.375,
+              "brier": 0.25727146814404434
+            },
+            "city": {
+              "forecast": 0.5,
+              "observed": 0.25,
+              "brier": 0.25
+            },
+            "site": {
+              "forecast": 0.0,
+              "observed": 0.75,
+              "brier": 0.75
+            },
+            "focal_finished": {
+              "forecast": 0.3684210526315789,
+              "observed": 0.0,
+              "brier": 0.13573407202216065
+            },
+            "rival_finished": {
+              "forecast": 0.10526315789473685,
+              "observed": 0.875,
+              "brier": 0.7018698060941828
+            },
+            "leading_rival_finished": {
+              "forecast": 0.10526315789473685,
+              "observed": 0.875,
+              "brier": 0.7018698060941828
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.5263157894736843,
+              "observed": 0.375,
+              "brier": 0.25727146814404434
+            }
+          },
+          "four_seat_brier": 0.8905817174515235,
+          "tied_mode_accuracy": 0.0,
+          "focal_brier": 0.22437673130193903,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.47368421052631576,
+              "observed": 0.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.2368421052631579,
+              "observed": 1.0
+            },
+            "other_rivals": {
+              "forecast": 0.2894736842105263,
+              "observed": 0.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.15789473684210525,
+              "observed": 0.0,
+              "brier": 0.02493074792243767
+            },
+            "held_at_end": {
+              "forecast": 0.15789473684210525,
+              "observed": 0.0,
+              "brier": 0.02493074792243767
+            },
+            "city": {
+              "forecast": 0.5789473684210527,
+              "observed": 0.25,
+              "brier": 0.29570637119113574
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.13157894736842105,
+              "observed": 0.0,
+              "brier": 0.017313019390581715
+            },
+            "rival_finished": {
+              "forecast": 0.47368421052631576,
+              "observed": 0.625,
+              "brier": 0.25727146814404434
+            },
+            "leading_rival_finished": {
+              "forecast": 0.42105263157894735,
+              "observed": 0.625,
+              "brier": 0.2759695290858726
+            },
+            "third_party_finished": {
+              "forecast": 0.052631578947368425,
+              "observed": 0.0,
+              "brier": 0.0027700831024930752
+            },
+            "army_at_finish": {
+              "forecast": 0.15789473684210525,
+              "observed": 0.0,
+              "brier": 0.02493074792243767
+            }
+          },
+          "four_seat_brier": 0.31578947368421045,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.13573407202216065,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.3684210526315789,
+              "observed": 0.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.5789473684210527,
+              "observed": 1.0
+            },
+            "other_rivals": {
+              "forecast": 0.052631578947368425,
+              "observed": 0.0
+            }
+          }
+        }
+      },
+      "first_face_knight": {
+        "card": {
+          "forecasts_scored": 5,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 1.0,
+              "observed": 0.6,
+              "brier": 0.4
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 0.6,
+              "brier": 0.4
+            },
+            "city": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.4,
+              "brier": 0.24444444444444446
+            },
+            "site": {
+              "forecast": 0.0,
+              "observed": 0.6,
+              "brier": 0.6
+            },
+            "focal_finished": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.0,
+              "brier": 0.4444444444444445
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.8,
+              "brier": 0.8
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.8,
+              "brier": 0.8
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 1.0,
+              "observed": 0.6,
+              "brier": 0.4
+            }
+          },
+          "four_seat_brier": 1.5555555555555556,
+          "tied_mode_accuracy": 0.0,
+          "focal_brier": 0.4444444444444445,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.0,
+              "observed": 1.0
+            },
+            "other_rivals": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 5,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.0,
+              "brier": 0.11111111111111112
+            },
+            "held_at_end": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.0,
+              "brier": 0.11111111111111112
+            },
+            "city": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.4,
+              "brier": 0.24444444444444446
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.6,
+              "brier": 0.24444444444444446
+            },
+            "leading_rival_finished": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.6,
+              "brier": 0.24444444444444446
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.0,
+              "brier": 0.11111111111111112
+            }
+          },
+          "four_seat_brier": 0.0,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.0,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 1.0,
+              "observed": 1.0
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        }
+      }
+    },
+    "998614025": {
+      "knights": 4,
+      "focal_wins": {
+        "card": 4,
+        "settlement": 4
+      },
+      "all_first_faces": {
+        "card": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.4,
+              "observed": 0.625,
+              "brier": 0.28500000000000003
+            },
+            "held_at_end": {
+              "forecast": 0.4,
+              "observed": 0.625,
+              "brier": 0.28500000000000003
+            },
+            "city": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.25,
+              "brier": 0.19444444444444448
+            },
+            "site": {
+              "forecast": 0.8666666666666667,
+              "observed": 0.75,
+              "brier": 0.20111111111111113
+            },
+            "focal_finished": {
+              "forecast": 0.13333333333333333,
+              "observed": 0.375,
+              "brier": 0.2927777777777778
+            },
+            "rival_finished": {
+              "forecast": 0.4,
+              "observed": 0.125,
+              "brier": 0.18500000000000003
+            },
+            "leading_rival_finished": {
+              "forecast": 0.4,
+              "observed": 0.125,
+              "brier": 0.18500000000000003
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.4666666666666667,
+              "observed": 0.625,
+              "brier": 0.2594444444444445
+            }
+          },
+          "four_seat_brier": 0.7222222222222222,
+          "tied_mode_accuracy": 0.375,
+          "focal_brier": 0.2777777777777778,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.5
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.375
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.125
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.13333333333333333,
+              "observed": 0.125,
+              "brier": 0.10944444444444446
+            },
+            "held_at_end": {
+              "forecast": 0.13333333333333333,
+              "observed": 0.125,
+              "brier": 0.10944444444444446
+            },
+            "city": {
+              "forecast": 0.7333333333333333,
+              "observed": 0.75,
+              "brier": 0.18777777777777777
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.26666666666666666,
+              "observed": 0.375,
+              "brier": 0.24611111111111117
+            },
+            "rival_finished": {
+              "forecast": 0.6,
+              "observed": 0.5,
+              "brier": 0.26
+            },
+            "leading_rival_finished": {
+              "forecast": 0.4666666666666667,
+              "observed": 0.5,
+              "brier": 0.2511111111111111
+            },
+            "third_party_finished": {
+              "forecast": 0.13333333333333333,
+              "observed": 0.0,
+              "brier": 0.017777777777777778
+            },
+            "army_at_finish": {
+              "forecast": 0.13333333333333333,
+              "observed": 0.125,
+              "brier": 0.10944444444444446
+            }
+          },
+          "four_seat_brier": 0.5822222222222223,
+          "tied_mode_accuracy": 0.5,
+          "focal_brier": 0.3044444444444445,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.26666666666666666,
+              "observed": 0.5
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.6,
+              "observed": 0.5
+            },
+            "other_rivals": {
+              "forecast": 0.13333333333333333,
+              "observed": 0.0
+            }
+          }
+        }
+      },
+      "first_face_knight": {
+        "card": {
+          "forecasts_scored": 4,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.0,
+              "observed": 0.25,
+              "brier": 0.25
+            },
+            "site": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.75,
+              "brier": 0.19444444444444445
+            },
+            "focal_finished": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.5,
+              "brier": 0.2777777777777778
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 0.5555555555555556,
+          "tied_mode_accuracy": 0.75,
+          "focal_brier": 0.19444444444444445,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.75
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.25
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 4,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.75,
+              "brier": 0.36111111111111116
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.5,
+              "brier": 0.2777777777777778
+            },
+            "rival_finished": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.25,
+              "brier": 0.19444444444444448
+            },
+            "leading_rival_finished": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.25,
+              "brier": 0.19444444444444448
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 0.3888888888888889,
+          "tied_mode_accuracy": 0.75,
+          "focal_brier": 0.19444444444444445,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.6666666666666666,
+              "observed": 0.75
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.3333333333333333,
+              "observed": 0.25
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        }
+      }
+    },
+    "998614067": {
+      "knights": 3,
+      "focal_wins": {
+        "card": 1,
+        "settlement": 1
+      },
+      "all_first_faces": {
+        "card": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.5,
+              "observed": 0.0,
+              "brier": 0.25
+            },
+            "held_at_end": {
+              "forecast": 0.25,
+              "observed": 0.0,
+              "brier": 0.0625
+            },
+            "city": {
+              "forecast": 0.2361111111111111,
+              "observed": 0.25,
+              "brier": 0.1876929012345679
+            },
+            "site": {
+              "forecast": 0.0,
+              "observed": 0.5,
+              "brier": 0.5
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.125,
+              "observed": 0.0,
+              "brier": 0.015625
+            }
+          },
+          "four_seat_brier": 0.44598765432098764,
+          "tied_mode_accuracy": 0.75,
+          "focal_brier": 0.125,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.0,
+              "observed": 0.125
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.2777777777777778,
+              "observed": 0.125
+            },
+            "other_rivals": {
+              "forecast": 0.7222222222222222,
+              "observed": 0.75
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.5972222222222222,
+              "observed": 0.75,
+              "brier": 0.21084104938271606
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.125,
+              "brier": 0.125
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.125,
+              "brier": 0.125
+            },
+            "army_at_finish": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 0.7129629629629629,
+          "tied_mode_accuracy": 0.125,
+          "focal_brier": 0.22993827160493827,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.4722222222222222,
+              "observed": 0.125
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.2222222222222222,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.3055555555555556,
+              "observed": 0.875
+            }
+          }
+        }
+      },
+      "first_face_knight": {
+        "card": {
+          "forecasts_scored": 3,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 1.0,
+              "observed": 0.0,
+              "brier": 1.0
+            },
+            "held_at_end": {
+              "forecast": 0.5,
+              "observed": 0.0,
+              "brier": 0.25
+            },
+            "city": {
+              "forecast": 0.25,
+              "observed": 0.0,
+              "brier": 0.0625
+            },
+            "site": {
+              "forecast": 0.0,
+              "observed": 0.6666666666666666,
+              "brier": 0.6666666666666666
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.25,
+              "observed": 0.0,
+              "brier": 0.0625
+            }
+          },
+          "four_seat_brier": 0.0,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.0,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 1.0,
+              "observed": 1.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 3,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.75,
+              "observed": 0.6666666666666666,
+              "brier": 0.22916666666666666
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 0.5,
+          "tied_mode_accuracy": 0.5,
+          "focal_brier": 0.25,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.5,
+              "observed": 0.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.5,
+              "observed": 1.0
+            }
+          }
+        }
+      }
+    },
+    "998614088": {
+      "knights": 3,
+      "focal_wins": {
+        "card": 8,
+        "settlement": 8
+      },
+      "all_first_faces": {
+        "card": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.5238095238095238,
+              "observed": 0.375,
+              "brier": 0.25651927437641725
+            },
+            "held_at_end": {
+              "forecast": 0.5238095238095238,
+              "observed": 0.375,
+              "brier": 0.25651927437641725
+            },
+            "city": {
+              "forecast": 0.13095238095238096,
+              "observed": 0.0,
+              "brier": 0.017148526077097506
+            },
+            "site": {
+              "forecast": 0.48809523809523814,
+              "observed": 0.375,
+              "brier": 0.2471655328798186
+            },
+            "focal_finished": {
+              "forecast": 0.3928571428571429,
+              "observed": 0.25,
+              "brier": 0.20790816326530615
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 1.0,
+              "observed": 0.625,
+              "brier": 0.375
+            }
+          },
+          "four_seat_brier": 0.0,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.0,
+          "winner_groups": {
+            "focal": {
+              "forecast": 1.0,
+              "observed": 1.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.3928571428571429,
+              "observed": 0.25,
+              "brier": 0.20790816326530615
+            },
+            "held_at_end": {
+              "forecast": 0.3928571428571429,
+              "observed": 0.25,
+              "brier": 0.20790816326530615
+            },
+            "city": {
+              "forecast": 0.3214285714285714,
+              "observed": 0.375,
+              "brier": 0.2372448979591837
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.13095238095238096,
+              "observed": 0.125,
+              "brier": 0.10941043083900227
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.7738095238095238,
+              "observed": 0.5,
+              "brier": 0.32497165532879824
+            }
+          },
+          "four_seat_brier": 0.0,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.0,
+          "winner_groups": {
+            "focal": {
+              "forecast": 1.0,
+              "observed": 1.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        }
+      },
+      "first_face_knight": {
+        "card": {
+          "forecasts_scored": 3,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.25,
+              "observed": 0.0,
+              "brier": 0.0625
+            },
+            "site": {
+              "forecast": 0.75,
+              "observed": 0.3333333333333333,
+              "brier": 0.3958333333333333
+            },
+            "focal_finished": {
+              "forecast": 0.75,
+              "observed": 0.6666666666666666,
+              "brier": 0.22916666666666666
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            }
+          },
+          "four_seat_brier": 0.0,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.0,
+          "winner_groups": {
+            "focal": {
+              "forecast": 1.0,
+              "observed": 1.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 3,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.75,
+              "observed": 0.6666666666666666,
+              "brier": 0.22916666666666666
+            },
+            "held_at_end": {
+              "forecast": 0.75,
+              "observed": 0.6666666666666666,
+              "brier": 0.22916666666666666
+            },
+            "city": {
+              "forecast": 0.25,
+              "observed": 0.0,
+              "brier": 0.0625
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.25,
+              "observed": 0.3333333333333333,
+              "brier": 0.22916666666666666
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.75,
+              "observed": 1.0,
+              "brier": 0.0625
+            }
+          },
+          "four_seat_brier": 0.0,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.0,
+          "winner_groups": {
+            "focal": {
+              "forecast": 1.0,
+              "observed": 1.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        }
+      }
+    },
+    "998614098": {
+      "knights": 2,
+      "focal_wins": {
+        "card": 7,
+        "settlement": 6
+      },
+      "all_first_faces": {
+        "card": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.75,
+              "observed": 0.5,
+              "brier": 0.3125
+            },
+            "held_at_end": {
+              "forecast": 0.75,
+              "observed": 0.5,
+              "brier": 0.3125
+            },
+            "city": {
+              "forecast": 0.225,
+              "observed": 0.5,
+              "brier": 0.32562500000000005
+            },
+            "site": {
+              "forecast": 0.0,
+              "observed": 0.875,
+              "brier": 0.875
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.775,
+              "observed": 0.625,
+              "brier": 0.256875
+            }
+          },
+          "four_seat_brier": 0.25,
+          "tied_mode_accuracy": 0.875,
+          "focal_brier": 0.109375,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.875,
+              "observed": 0.875
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.125,
+              "observed": 0.125
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 8,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.5,
+              "observed": 0.0,
+              "brier": 0.25
+            },
+            "held_at_end": {
+              "forecast": 0.5,
+              "observed": 0.0,
+              "brier": 0.25
+            },
+            "city": {
+              "forecast": 0.35,
+              "observed": 0.5,
+              "brier": 0.2725
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.6,
+              "observed": 0.25,
+              "brier": 0.31
+            }
+          },
+          "four_seat_brier": 0.4175,
+          "tied_mode_accuracy": 0.75,
+          "focal_brier": 0.193125,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.825,
+              "observed": 0.75
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.175,
+              "observed": 0.25
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        }
+      },
+      "first_face_knight": {
+        "card": {
+          "forecasts_scored": 2,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "held_at_end": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "city": {
+              "forecast": 0.25,
+              "observed": 1.0,
+              "brier": 0.5625
+            },
+            "site": {
+              "forecast": 0.0,
+              "observed": 0.5,
+              "brier": 0.5
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.75,
+              "observed": 0.5,
+              "brier": 0.3125
+            }
+          },
+          "four_seat_brier": 0.875,
+          "tied_mode_accuracy": 0.5,
+          "focal_brier": 0.3125,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.75,
+              "observed": 0.5
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.25,
+              "observed": 0.5
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        },
+        "settlement": {
+          "forecasts_scored": 2,
+          "positions": 1,
+          "binary": {
+            "claimed": {
+              "forecast": 0.5,
+              "observed": 0.0,
+              "brier": 0.25
+            },
+            "held_at_end": {
+              "forecast": 0.5,
+              "observed": 0.0,
+              "brier": 0.25
+            },
+            "city": {
+              "forecast": 0.5,
+              "observed": 1.0,
+              "brier": 0.25
+            },
+            "site": {
+              "forecast": 1.0,
+              "observed": 1.0,
+              "brier": 0.0
+            },
+            "focal_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "leading_rival_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "third_party_finished": {
+              "forecast": 0.0,
+              "observed": 0.0,
+              "brier": 0.0
+            },
+            "army_at_finish": {
+              "forecast": 0.5,
+              "observed": 0.5,
+              "brier": 0.25
+            }
+          },
+          "four_seat_brier": 0.125,
+          "tied_mode_accuracy": 1.0,
+          "focal_brier": 0.0625,
+          "winner_groups": {
+            "focal": {
+              "forecast": 0.75,
+              "observed": 1.0
+            },
+            "highest_visible_rivals": {
+              "forecast": 0.25,
+              "observed": 0.0
+            },
+            "other_rivals": {
+              "forecast": 0.0,
+              "observed": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "all_first_faces": {
+    "card": {
+      "forecasts_scored": 48,
+      "positions": 6,
+      "binary": {
+        "claimed": {
+          "forecast": 0.4500208855472014,
+          "observed": 0.3125,
+          "brier": 0.22688179042007695
+        },
+        "held_at_end": {
+          "forecast": 0.5750208855472013,
+          "observed": 0.4791666666666667,
+          "brier": 0.19563179042007695
+        },
+        "city": {
+          "forecast": 0.3384433305485937,
+          "observed": 0.2916666666666667,
+          "brier": 0.20599853402768034
+        },
+        "site": {
+          "forecast": 0.39246031746031745,
+          "observed": 0.6666666666666666,
+          "brier": 0.4705461073318216
+        },
+        "focal_finished": {
+          "forecast": 0.14910192147034254,
+          "observed": 0.10416666666666667,
+          "brier": 0.10607000217754076
+        },
+        "rival_finished": {
+          "forecast": 0.08421052631578947,
+          "observed": 0.16666666666666666,
+          "brier": 0.14781163434903047
+        },
+        "leading_rival_finished": {
+          "forecast": 0.08421052631578947,
+          "observed": 0.16666666666666666,
+          "brier": 0.14781163434903047
+        },
+        "third_party_finished": {
+          "forecast": 0.0,
+          "observed": 0.0,
+          "brier": 0.0
+        },
+        "army_at_finish": {
+          "forecast": 0.6269005847953216,
+          "observed": 0.5416666666666666,
+          "brier": 0.1969214886631784
+        }
+      },
+      "four_seat_brier": 0.572240888934487,
+      "tied_mode_accuracy": 0.5208333333333334,
+      "focal_brier": 0.1547262939878937,
+      "winner_groups": {
+        "focal": {
+          "forecast": 0.4777046783625731,
+          "observed": 0.4583333333333333
+        },
+        "highest_visible_rivals": {
+          "forecast": 0.3536793372319688,
+          "observed": 0.375
+        },
+        "other_rivals": {
+          "forecast": 0.16861598440545808,
+          "observed": 0.16666666666666666
+        }
+      }
+    },
+    "settlement": {
+      "forecasts_scored": 48,
+      "positions": 6,
+      "binary": {
+        "claimed": {
+          "forecast": 0.19734753550543024,
+          "observed": 0.0625,
+          "brier": 0.09871389260536471
+        },
+        "held_at_end": {
+          "forecast": 0.3640142021720969,
+          "observed": 0.22916666666666666,
+          "brier": 0.09871389260536471
+        },
+        "city": {
+          "forecast": 0.570506126427179,
+          "observed": 0.5833333333333334,
+          "brier": 0.21908786000378744
+        },
+        "site": {
+          "forecast": 1.0,
+          "observed": 1.0,
+          "brier": 0.0
+        },
+        "focal_finished": {
+          "forecast": 0.08819966583124478,
+          "observed": 0.08333333333333333,
+          "brier": 0.06213909355678252
+        },
+        "rival_finished": {
+          "forecast": 0.17894736842105263,
+          "observed": 0.20833333333333334,
+          "brier": 0.10704524469067406
+        },
+        "leading_rival_finished": {
+          "forecast": 0.147953216374269,
+          "observed": 0.1875,
+          "brier": 0.08784677336616394
+        },
+        "third_party_finished": {
+          "forecast": 0.030994152046783626,
+          "observed": 0.020833333333333332,
+          "brier": 0.024257976813378476
+        },
+        "army_at_finish": {
+          "forecast": 0.44417293233082705,
+          "observed": 0.3125,
+          "brier": 0.12822447461594672
+        }
+      },
+      "four_seat_brier": 0.4937808641975308,
+      "tied_mode_accuracy": 0.5833333333333334,
+      "focal_brier": 0.17538332663611597,
+      "winner_groups": {
+        "focal": {
+          "forecast": 0.5369639376218324,
+          "observed": 0.4375
+        },
+        "highest_visible_rivals": {
+          "forecast": 0.3811159844054581,
+          "observed": 0.3958333333333333
+        },
+        "other_rivals": {
+          "forecast": 0.08192007797270956,
+          "observed": 0.16666666666666666
+        }
+      }
+    }
+  },
+  "first_face_knight": {
+    "card": {
+      "forecasts_scored": 22,
+      "positions": 6,
+      "binary": {
+        "claimed": {
+          "forecast": 0.7727272727272727,
+          "observed": 0.5454545454545454,
+          "brier": 0.22727272727272727
+        },
+        "held_at_end": {
+          "forecast": 0.9318181818181818,
+          "observed": 0.7727272727272727,
+          "brier": 0.125
+        },
+        "city": {
+          "forecast": 0.3181818181818182,
+          "observed": 0.2727272727272727,
+          "brier": 0.2550505050505051
+        },
+        "site": {
+          "forecast": 0.45075757575757575,
+          "observed": 0.5909090909090909,
+          "brier": 0.45296717171717177
+        },
+        "focal_finished": {
+          "forecast": 0.3143939393939394,
+          "observed": 0.18181818181818182,
+          "brier": 0.1827651515151515
+        },
+        "rival_finished": {
+          "forecast": 0.0,
+          "observed": 0.18181818181818182,
+          "brier": 0.18181818181818182
+        },
+        "leading_rival_finished": {
+          "forecast": 0.0,
+          "observed": 0.18181818181818182,
+          "brier": 0.18181818181818182
+        },
+        "third_party_finished": {
+          "forecast": 0.0,
+          "observed": 0.0,
+          "brier": 0.0
+        },
+        "army_at_finish": {
+          "forecast": 0.875,
+          "observed": 0.7272727272727273,
+          "brier": 0.1278409090909091
+        }
+      },
+      "four_seat_brier": 0.8977272727272727,
+      "tied_mode_accuracy": 0.5,
+      "focal_brier": 0.21022727272727273,
+      "winner_groups": {
+        "focal": {
+          "forecast": 0.4772727272727273,
+          "observed": 0.36363636363636365
+        },
+        "highest_visible_rivals": {
+          "forecast": 0.3106060606060606,
+          "observed": 0.45454545454545453
+        },
+        "other_rivals": {
+          "forecast": 0.21212121212121213,
+          "observed": 0.18181818181818182
+        }
+      }
+    },
+    "settlement": {
+      "forecasts_scored": 22,
+      "positions": 6,
+      "binary": {
+        "claimed": {
+          "forecast": 0.2234848484848485,
+          "observed": 0.09090909090909091,
+          "brier": 0.07922979797979798
+        },
+        "held_at_end": {
+          "forecast": 0.45075757575757575,
+          "observed": 0.3181818181818182,
+          "brier": 0.07922979797979798
+        },
+        "city": {
+          "forecast": 0.46969696969696967,
+          "observed": 0.5909090909090909,
+          "brier": 0.22411616161616166
+        },
+        "site": {
+          "forecast": 1.0,
+          "observed": 1.0,
+          "brier": 0.0
+        },
+        "focal_finished": {
+          "forecast": 0.1553030303030303,
+          "observed": 0.13636363636363635,
+          "brier": 0.08175505050505051
+        },
+        "rival_finished": {
+          "forecast": 0.2121212121212121,
+          "observed": 0.18181818181818182,
+          "brier": 0.09090909090909091
+        },
+        "leading_rival_finished": {
+          "forecast": 0.2121212121212121,
+          "observed": 0.18181818181818182,
+          "brier": 0.09090909090909091
+        },
+        "third_party_finished": {
+          "forecast": 0.0,
+          "observed": 0.0,
+          "brier": 0.0
+        },
+        "army_at_finish": {
+          "forecast": 0.45075757575757575,
+          "observed": 0.4090909090909091,
+          "brier": 0.056502525252525256
+        }
+      },
+      "four_seat_brier": 0.3825757575757576,
+      "tied_mode_accuracy": 0.7045454545454546,
+      "focal_brier": 0.13068181818181818,
+      "winner_groups": {
+        "focal": {
+          "forecast": 0.4696969696969697,
+          "observed": 0.45454545454545453
+        },
+        "highest_visible_rivals": {
+          "forecast": 0.4621212121212121,
+          "observed": 0.4090909090909091
+        },
+        "other_rivals": {
+          "forecast": 0.06818181818181818,
+          "observed": 0.13636363636363635
+        }
+      }
+    }
+  },
+  "policy_replay": {
+    "stock": {
+      "wins": 21,
+      "pairs": 48,
+      "changed_positions_vs_previous": 3
+    },
+    "released": {
+      "wins": 22,
+      "pairs": 48,
+      "changed_positions_vs_previous": 2
+    },
+    "previous": {
+      "wins": 22,
+      "pairs": 48,
+      "changed_positions_vs_previous": 0
+    },
+    "native": {
+      "wins": 22,
+      "pairs": 48,
+      "changed_positions_vs_previous": 0
+    }
+  },
+  "previous_knight_card": {
+    "forecasts_scored": 22,
+    "positions": 6,
+    "binary": {
+      "claimed": {
+        "forecast": 0.5809659090909091,
+        "observed": 0.5454545454545454,
+        "brier": 0.07479580965909091
+      },
+      "held_at_end": {
+        "forecast": 0.7926136363636364,
+        "observed": 0.7727272727272727,
+        "brier": 0.07244318181818182
+      },
+      "city": {
+        "forecast": 0.5880681818181818,
+        "observed": 0.2727272727272727,
+        "brier": 0.30211292613636365
+      },
+      "site": {
+        "forecast": 0.9232954545454546,
+        "observed": 0.5909090909090909,
+        "brier": 0.36292613636363635
+      },
+      "focal_finished": {
+        "forecast": 0.0,
+        "observed": 0.18181818181818182,
+        "brier": 0.18181818181818182
+      },
+      "rival_finished": {
+        "forecast": 0.14914772727272727,
+        "observed": 0.18181818181818182,
+        "brier": 0.041060014204545456
+      }
+    }
+  },
+  "equal_position_knight_card": {
+    "previous": {
+      "claimed": {
+        "forecast": 0.6510416666666666,
+        "observed": 0.6,
+        "brier": 0.06422526041666667
+      },
+      "held_at_end": {
+        "forecast": 0.8020833333333334,
+        "observed": 0.7666666666666666,
+        "brier": 0.0611328125
+      },
+      "city": {
+        "forecast": 0.5833333333333334,
+        "observed": 0.30833333333333335,
+        "brier": 0.2516276041666667
+      },
+      "site": {
+        "forecast": 0.9166666666666666,
+        "observed": 0.575,
+        "brier": 0.3753472222222222
+      },
+      "focal_finished": {
+        "forecast": 0.0,
+        "observed": 0.19444444444444442,
+        "brier": 0.19444444444444442
+      },
+      "rival_finished": {
+        "forecast": 0.109375,
+        "observed": 0.13333333333333333,
+        "brier": 0.030110677083333332
+      }
+    },
+    "native": {
+      "claimed": {
+        "forecast": 0.8333333333333334,
+        "observed": 0.6,
+        "brier": 0.2333333333333333
+      },
+      "held_at_end": {
+        "forecast": 0.9166666666666666,
+        "observed": 0.7666666666666666,
+        "brier": 0.10833333333333334
+      },
+      "city": {
+        "forecast": 0.2916666666666667,
+        "observed": 0.30833333333333335,
+        "brier": 0.2599537037037037
+      },
+      "site": {
+        "forecast": 0.40277777777777773,
+        "observed": 0.575,
+        "brier": 0.4594907407407407
+      },
+      "focal_finished": {
+        "forecast": 0.2916666666666667,
+        "observed": 0.19444444444444442,
+        "brier": 0.15856481481481483
+      },
+      "rival_finished": {
+        "forecast": 0.0,
+        "observed": 0.13333333333333333,
+        "brier": 0.13333333333333333
+      }
+    }
+  },
+  "journal_plaintext_sha256": "5f90d12a448695df319875a35b7b22f37b1eb2719a9f1c304d067b5456d3f9f7",
+  "independent_timing": {
+    "board": 998614025,
+    "target": 39,
+    "pairs": 8,
+    "cpu_seconds": 9.896355,
+    "wall_seconds": 157.75132195900005,
+    "quote_sha256": "8cec45ff892d390a88fcf6b64d160486fa700fb1fe61d972c320c2007adf8a10",
+    "script_sha256": "bb0e1b19cb08370902895374feb090f25347384fe0de534f65f3c5f94facc1ed"
+  },
+  "scorer_sha256": "d8ea239c79e65f2083628e12483785192f072bfe0d247869a80ed0033a0c8d1f",
+  "quote_sha256": {
+    "998614002": "a2a2538ac19eb328b7d786186b11ba12838344226cbbd52a0f3d033a19c997c1",
+    "998614014": "e9b546493bfc0419a9ab4c49680938efc624d21213a52659d34a9e8bc7233180",
+    "998614025": "f5dc574784d5adbccdc1fd6b9031a745bb495576080cadb7bc167c8c25a14467",
+    "998614067": "3e13c2b28834c6073148f63b3a3bf0891ee92be05d6f8118f033cdb1bdd1eb28",
+    "998614088": "4ccc5ca25cdfe8e65fb8d28f5104e92be1cec3993c8ff96870ff7dd81d3cfc7f",
+    "998614098": "72f6b04cf1f1138b40bba010e210a136cd4b4649f168a206f044888fc0849719"
+  }
+}
