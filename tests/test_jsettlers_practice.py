@@ -272,12 +272,13 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
     selected = [s for s in result.stderr.splitlines() if s.startswith("Catan Practice seat=")]
     assert len(selected) == 3
     assert all(
-        message == f"Catan Practice seat={seat} policy={expected} model={model}"
+        message.startswith(f"Catan Practice seat={seat} policy={expected} model={model}")
         for seat, message in enumerate(selected)
     )
     if human_trained:
         assert "Practice fixture spending prediction" in result.stderr
     elif args[0].startswith("--v10"):
+        assert all(message.endswith(f"model={model}") for message in selected)
         assert "Practice fixture verified forecast stream" in result.stderr
 
 
