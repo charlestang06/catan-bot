@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Does the qualified ladder gain by using PR34 forecast hand marginals?",
+  "reference": "reference",
+  "arms": {
+    "reference": "v9-discard-value",
+    "ladder": "v10-ladder",
+    "forecast": "v10-hand-forecast",
+    "forecast_ladder": "v10-ladder-forecast"
+  },
+  "boards": [
+    1465928567,
+    1465539198,
+    1465271448,
+    1465244052,
+    1465284604,
+    1465052562
+  ],
+  "opponent_lineup": [
+    "human-tournament-v2",
+    "v9-discard-value",
+    "v9-discard-value"
+  ],
+  "max_game_steps": 4000
+}

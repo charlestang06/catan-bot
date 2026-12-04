@@ -1,0 +1,83 @@
+{
+  "role": "Development screening only. A positive result requires fresh independent confirmation before selection.",
+  "arms": {
+    "reference": "v9-discard-value",
+    "ladder": "v10-ladder",
+    "forecast": "v10-hand-forecast",
+    "forecast_ladder": "v10-ladder-forecast"
+  },
+  "integrations": {
+    "upstream_pr34": "495f76ff1eb5903e37fa20c77867590186a7d277",
+    "qualified_ladder": "5de898abb58b79f29b84b1f1f40aeef535178bbe",
+    "base_selector_bridge": "e7ca17149ab27abd9086d3c0ccdd00e0d75aa8df",
+    "bridge_package_source": "3bcbea3e0a7dde36378b76812ea163ea2cea3ccad9809a4f301a64411ef392bd"
+  },
+  "candidate": "Use original qualified ladder purchase goals, price eligibility, selection, survivor ordering and hand-dependent calculations with PR34 observer-specific marginal samples for eligible forecast seats. The final playing source and exact policy identities must be frozen before any assignment runs.",
+  "parent_field_freeze": "e087139edbf6aa8e5f8be842e551afc3a741a778",
+  "arms_per_board": 4,
+  "seats": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "boards_per_field": 6,
+  "boards_total": 18,
+  "assignments_per_arm": 72,
+  "games": 288,
+  "board_generation": {
+    "algorithm": "random.Random(seed).sample(range(start, stop), 18); consecutive six per field",
+    "seed": 1204202634,
+    "start": 1465000000,
+    "stop": 1466000000
+  },
+  "fields": [
+    "strong",
+    "mixed",
+    "human-style"
+  ],
+  "manifests_sha256": {
+    "strong": "d56fad701534253c6d41b5ae61a962d9d77b3c727a3da23ed5fba7d750441544",
+    "mixed": "b79b973c8ba6c5e0141cb6f15ceefe3f72c38de220c990daae6d945352a9d2ef",
+    "human-style": "8d10118377ee20d5bb8300cc0ac5a09236a7917f09f0caa2b603f66206aca9c8"
+  },
+  "prior_inventory": {
+    "upstream_pr34": {
+      "json_files": 811,
+      "board_ids": 8292
+    },
+    "qualified_experiments": {
+      "json_files": 95,
+      "board_ids": 423
+    },
+    "personalized_experiments": {
+      "json_files": 36,
+      "board_ids": 186
+    },
+    "shared_strength_cache": {
+      "json_files": 1710,
+      "board_ids": 411
+    },
+    "other_v10_research_cache": {
+      "json_files": 60,
+      "board_ids": 18
+    },
+    "full_prior_stage_records": {
+      "json_files": 117,
+      "board_ids": 405
+    }
+  },
+  "prior_board_ids_sha256": "3356a22a10aa29138ac160af729402884e7ca12d28db9e1bfad2230dc6c119b3",
+  "prior_board_ids": 8703,
+  "prior_overlap": [],
+  "primary": "forecast_ladder minus ladder on all 72 paired (board, focal seat) assignments.",
+  "other_contrasts": "All other unordered pairs reported descriptively, including forecast ladder vs PR34 marginal pilot, both against pinned V9, and the plain ladder vs the marginal pilot.",
+  "statistics": {
+    "cluster": "physical board, all 4 focal seats paired",
+    "bootstrap": "20000 draws, seed 12041934, resample boards within each field independently and inclusively; percentile 95%. Equal weights by assignment; six boards per field.",
+    "test": "Exact two-sided sign reversal of each whole-board net win delta; zeros included, all assignments paired.",
+    "unresolved": "Report counts per arm and pair. Suppress incomplete paired estimates.",
+    "latency": "Median per-game focal p95 action and outgoing quote milliseconds; also median gameplay duration and forecast tracking counters.",
+    "inference": "Descriptive development intervals, no repeated-look claim. No interactions or tuning after reveals."
+  }
+}

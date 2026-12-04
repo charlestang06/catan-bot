@@ -1,0 +1,64 @@
+{
+  "role": "development",
+  "source_commit": "a557dbf9654178d6b7f5edf34b9dd8a517d32a20",
+  "runtime": {
+    "source": "04768ac6902b835a7d2f85976f970cb91843b0a95f72a3d9b062b8f0978e59f1",
+    "engine": {
+      "distribution": "catanatron",
+      "version": "3.3.0",
+      "commit": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "source_url": "https://github.com/bcollazo/catanatron.git",
+      "backend_version": "3.3.0+git.ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "number_placement": "official_spiral",
+      "seed_offset": 1
+    },
+    "python": "3.13.2 (main, Feb  4 2025, 14:51:09) [Clang 16.0.0 (clang-1600.0.26.6)]",
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.5.4",
+      "torch": "2.15.0"
+    },
+    "hash_seed": "917406",
+    "hash_probe": -5123329526077123162
+  },
+  "frozen_inputs": {
+    "design.json": "df728c6bd908c7623c4a36f564b8223b60de4def2dc5a0d64621a6ba56103ec3",
+    "screening-rule.json": "f82e7c53201298b8b2886180b92bdde349a39e0aca8a58a0a6bb60167374fd54",
+    "prior-board-ids.json": "3356a22a10aa29138ac160af729402884e7ca12d28db9e1bfad2230dc6c119b3",
+    "design.py": "ef39f0966b42a62de1b79fef5497e19fbfdff4da5a5198146e53430a16414a40",
+    "freeze_runtime.py": "2bb5cd4028fb636ff637e76ad96637b374b97183faab5324cef82cda63ea0b42"
+  },
+  "selectors": {
+    "reference": {
+      "selector": "v9-discard-value",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "stock_class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "market_class": "colonist_rl.dynamic_trade_policy.DynamicTradePolicy",
+      "forecast": false
+    },
+    "ladder": {
+      "selector": "v10-ladder",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "stock_class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "market_class": "colonist_rl.v10_market.ExchangeLadder",
+      "forecast": false
+    },
+    "forecast": {
+      "selector": "v10-hand-forecast",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+forecast-hands",
+      "stock_class": "colonist_rl.planner.v10.V10Policy",
+      "market_class": "colonist_rl.v10_trade.MarginalV10TradePolicy",
+      "forecast": true
+    },
+    "forecast_ladder": {
+      "selector": "v10-ladder-forecast",
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder+forecast-hands",
+      "stock_class": "colonist_rl.planner.v9_discard_policy.DiscardValuePolicy",
+      "market_class": "colonist_rl.v10_market.ForecastExchangeLadder",
+      "forecast": true
+    }
+  },
+  "candidate_selection": "Apply screening-rule.json to all 288 full games in one look; only independent confirmation can support a new release. For an advancing forecast ladder, use new boards and alpha 0.01 against both controls.",
+  "runner": "colonist_rl.v9_research; stock production evaluator and market, no optional forecast tapes or altered timeouts",
+  "result_scope": "Games focus one policy at a time on the three pinned fields; rotations are paired by board/physical seat."
+}
