@@ -19,6 +19,8 @@ The shared production runner replayed all four focal seats on the first two fift
 
 The official JSettlers2 2.6.10 server completed a four-robot game in 46 turns. Each seat reported the expected ladder identity and no worker fell back. Seat 3 reached 10 points, with final seat-order scores of 5, 5, 3 and 10. Of 109 offers, 53 addressed multiple sellers and 36 trades settled. The peak was three offers in one turn. [Native receipt](native/receipt.json) · [Public referee journal](native/public-replay.jsonl.gz) · [Server and worker log](native/server.log.gz)
 
+Two independent offline wheel builds from a clean archive of `74e1751` produced the same 569,202-byte wheel. Its SHA-256 is `d88f6f5d349540f1f108dfe9414b799659a7a0bf5c361da4ce226c0f28b72a86`. The isolated install loaded all six model assets recorded on the V9 reference tag. Its unqualified CLI selected the price ladder, and explicit `v9-discard-value` and `v10-pilot` selected their original policies. Each CLI check stopped after one setup step. [Ladder wheel and checkpoint receipt](release-wheel.json)
+
 The earlier adaptive-market candidate at `51e690b` has separate matched-game and native receipts. Its published wheel SHA-256 is `6fe07c0e123721aa0c648d04b69d89ee38e33a6b819a6b3b5b2ecf04ac9508e4`, and its model identity ends in `v10-adaptive-market`. The ladder preflight uses the source checkout at `74e1751` and its model identity ends in `multi-offer-premium-ladder`. [Earlier matched-game checks](../implementation-check.json) · [Earlier native receipt](../native/receipt.json) · [Earlier wheel receipt](../release-wheel.json)
 
 ## Reproduce the audit

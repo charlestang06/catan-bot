@@ -1,0 +1,48 @@
+{
+  "commit": "74e17516983067c91104d77507a91b71b777578a",
+  "distribution": "colonist-rl",
+  "version": "0.1.0",
+  "wheel": "colonist_rl-0.1.0-py3-none-any.whl",
+  "wheel_sha256": "d88f6f5d349540f1f108dfe9414b799659a7a0bf5c361da4ce226c0f28b72a86",
+  "wheel_bytes": 569202,
+  "record_sha256": "aaeab468ee93ab485814edcc74f710883994cd68472fb4bf226fa437c1d9f100",
+  "wheel_members": 178,
+  "identities": {
+    "v9": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "stock_class": "DiscardValuePolicy",
+      "market_class": "DynamicTradePolicy"
+    },
+    "v9-discard-value": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+purchase-market-v1",
+      "stock_class": "DiscardValuePolicy",
+      "market_class": "DynamicTradePolicy"
+    },
+    "v10-pilot": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market",
+      "stock_class": "V10Policy",
+      "market_class": "V10TradePolicy"
+    },
+    "v10": {
+      "identity": "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder",
+      "stock_class": "DiscardValuePolicy",
+      "market_class": "ExchangeLadder"
+    }
+  },
+  "checkpoint_sha256": {
+    "contested_site_weights.json": "e803e7d59fdf600c4189d3c503fa5f98d1504c8399b643749f7a5ca07f3520ca",
+    "human_opening_v1.json": "0e3de8bd7f6f975875303a80488d247cc1512a766d118aa8e0427783de86fe27",
+    "human_spending.json": "d177efc5cc1ee10a74de1b8cd02195287db57f411ed8204f57579c17925399d8",
+    "v9_learned_weights.json": "05a2d5885833590b3cfc839c82905575203128c760e179a9d33655657b9f92b8",
+    "v9_neural_value_weights.npz": "bd695c2195ea95f77e5a631307a37fb58be6ace6f2f579c9bd2d94beb383b82f",
+    "v9_opening_weights.pt": "42d8fe183cde39aa8aae8cc42fbe2bf612b8dc9b9501b36cda167d3f6fbced46"
+  },
+  "opening_tensor_sha256": "a49cf061b72bfb8b6c38addda1876603c018d1275722a4557cb6d46e3d9c319a",
+  "cli_default": "v10",
+  "explicit_cli_smokes": [
+    "v9-discard-value",
+    "v10-pilot"
+  ],
+  "smoke_step_limit": 1,
+  "matching_offline_builds": 2
+}
