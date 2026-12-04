@@ -288,6 +288,8 @@ def _economy(view: Observation, arm: str, own, rivals, *, held_road_buffer=True)
 
     can_draw = sum(e.kind == _DEVELOPMENT for e in view.events) < sum(view.rules.development_cards)
     can_draw |= any(a.kind == _DEVELOPMENT for a in view.legal_actions)
+    if view.development_cards_remaining is not None:
+        can_draw = view.development_cards_remaining > 0
     dev_preference = development_priority
     reserve_for_city = False
     if arm == "knight_city":

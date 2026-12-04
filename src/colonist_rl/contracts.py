@@ -147,6 +147,9 @@ class Observation:
     schema_version: int = 1
     bank: ResourceVector | None = None
 
+    # Public supply; None supports older adapters and archived observations.
+    development_cards_remaining: int | None = None
+
     @property
     def own_victory_points(self) -> int:
         public = next(p.victory_points for p in self.players if p.player_id == self.player_id)

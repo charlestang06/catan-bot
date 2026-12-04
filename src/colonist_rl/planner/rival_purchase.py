@@ -124,6 +124,8 @@ class _Purchase:
 
 
 def _deck_available(view):
+    if view.development_cards_remaining is not None:
+        return view.development_cards_remaining > 0
     played = {
         e.sequence
         for e in view.events

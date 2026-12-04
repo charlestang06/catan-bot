@@ -161,7 +161,11 @@ def _payoff(race: _PublicRace, forecasts, hands, bank, resource: int | None) -> 
             )
             # Sum rival risks so an unchanged leader cannot mask another threat.
             risk += forecast.risk(rival_state)
-    return _Payoff(points, production, race._fund(after, _DEVELOPMENT_COST) is not None, risk, haul)
+    can_buy = (
+        race.view.development_cards_remaining != 0
+        and race._fund(after, _DEVELOPMENT_COST) is not None
+    )
+    return _Payoff(points, production, can_buy, risk, haul)
 
 
 def choose_monopoly(

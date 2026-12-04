@@ -30,8 +30,11 @@ _UNIT_CARDS = tuple(
 
 def _readiness(hand, recipes):
     return max(
-        weight * sum(min(h, c) for h, c in zip(hand, cost, strict=True)) / sum(cost)
-        for cost, weight in recipes
+        (
+            weight * sum(min(h, c) for h, c in zip(hand, cost, strict=True)) / sum(cost)
+            for cost, weight in recipes
+        ),
+        default=0.0,
     )
 
 
@@ -42,7 +45,7 @@ def _partner_rank(view: Observation, partner: PublicPlayer, candidates):
         return
     options = point_build_options(view, partner.player_id)
     points_by_cost = dict(options)
-    recipes = [(_DEVELOPMENT, 0.8)]
+    recipes = [(_DEVELOPMENT, 0.8)] if view.development_cards_remaining != 0 else []
     recipes.extend(
         (cost, weight)
         for cost, weight in ((_CITY, 1.3), (_SETTLEMENT, 1.2))

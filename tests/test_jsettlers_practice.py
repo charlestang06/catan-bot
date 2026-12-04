@@ -242,7 +242,8 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
         "act = jsettlers.PlannerPolicy.act\n"
         "def observe(self, view):\n"
         "    with open(os.environ['PRACTICE_TEST_CAPTURE'], 'w') as out:\n"
-        "        json.dump([view.player_id, view.development, [asdict(e) for e in view.events]], out)\n"
+        "        json.dump([view.player_id, view.development, [asdict(e) for e in view.events], "
+        "view.development_cards_remaining], out)\n"
         "    return act(self, view)\n"
         "jsettlers.PlannerPolicy.act = observe\n"
         "jsettlers.main()\n"
@@ -273,7 +274,8 @@ def test_practice_worker_receives_public_card_and_spending_history(practice_clie
     assert "Catan public VP estimate turn=" in run.stderr
     assert "seat=0 held=1 VP_per_card=" in run.stderr
     assert "at_least_one_VP=" in run.stderr
-    actor, own, events = json.loads(capture.read_text())
+    actor, own, events, remaining = json.loads(capture.read_text())
+    assert remaining == 0
     assert (actor, own) == (2, [0, 0, 0, 0, 1])
     assert [e["actor"] for e in events if e["kind"] == "END_TURN"] == [2, 3, 0, 1] * 4
     relevant = [e for e in events if e["kind"] != "END_TURN"]

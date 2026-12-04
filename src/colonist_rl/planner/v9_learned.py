@@ -14,6 +14,7 @@ from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import RESOURCES, Road
 from ..incoming_trade_risk import protect_against_winning_trade
 from ..settlement_sites import connected_settlement_sites
+from .exact_trade import development_purchase_available
 from .immediate_turn_win import immediate_win_action
 from .road_building_finish import find_road_building_finish
 from .road_plan_value import board_production, maritime_ratios
@@ -121,27 +122,32 @@ class Inventory:
     income: np.ndarray
     ratios: np.ndarray
     turn: int
+    development_available: bool = True
 
     def value(self, hand=None):
         cards = self.hand if hand is None else hand
-        return float(
-            features(
-                self.points,
-                self.cards,
-                self.knights,
-                self.army,
-                self.road_award,
-                self.length,
-                bool(self.sites),
-                len(self.homes),
-                self.cities,
-                cards,
-                self.income,
-                self.ratios,
-                self.turn,
-            )
-            @ model()
+        row = features(
+            self.points,
+            self.cards,
+            self.knights,
+            self.army,
+            self.road_award,
+            self.length,
+            bool(self.sites),
+            len(self.homes),
+            self.cities,
+            cards,
+            self.income,
+            self.ratios,
+            self.turn,
         )
+        if not self.development_available:
+            # Preserve held cards and general resource/income value. Only remove
+            # recipe-specific credit for purchases that cannot happen.
+            for name in ("dev_income", "dev_stock", "late_dev_income", "late_dev_stock"):
+                if name in COLUMNS:
+                    row[COLUMNS.index(name)] = 0
+        return float(row @ model())
 
 
 class LocalEconomy:
@@ -180,6 +186,7 @@ class LocalEconomy:
             income,
             maritime_ratios(self.ports, self.owned),
             view.context.turn_number,
+            development_purchase_available(view),
         )
         self.options = {}
         if p.cities_left:
@@ -205,12 +212,11 @@ class LocalEconomy:
                     income=income + self.pips[vertex],
                 )
                 self.options[("BUILD_SETTLEMENT", vertex)] = after
-        # The deck size is public from the supply minus public purchases and plays
-        # only in some adapters. Never assume a buy inside a known empty deck.
-        public_removed = sum(q.development_count + q.played_knights for q in view.players)
-        if public_removed < sum(view.rules.development_cards):
+        if self.root.development_available:
             self.options[("BUY_DEVELOPMENT_CARD", None)] = replace(
-                self.root, cards=self.root.cards + 1
+                self.root,
+                cards=self.root.cards + 1,
+                development_available=view.development_cards_remaining != 1,
             )
 
     def price(self, hand, allow_next=True):
