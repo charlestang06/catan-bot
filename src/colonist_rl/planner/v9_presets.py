@@ -58,6 +58,7 @@ _STRENGTH_MARKETS = {
     "v10-fast-table-army": "v10-table-frontier-army",
     "v10-portfolio-market": "v9-discard-value",
     "v10-ladder-market": "v9-discard-value",
+    "v10-ladder-stratified-seller": "v10-stratified",
     "v10-competitive-seller": "v9-discard-value",
     "v10-rush-seller": "v10-stratified-rush",
     "v10-adaptive-market": "v9-discard-value",
@@ -126,6 +127,10 @@ def v9_market_type(name):
         from ..v10_portfolio_market import PortfolioMarket
 
         return PortfolioMarket
+    if name == "v10-ladder-stratified-seller":
+        from ..v10_market_strategy import CompetitiveLadderMarket
+
+        return CompetitiveLadderMarket
     if name == "v10-ladder-market":
         from ..v10_exchange_ladder import ExchangeLadder
 

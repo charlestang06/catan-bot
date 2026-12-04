@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V10 strength combined-ladder: matched win-rate test in the mixed field",
+  "boards": [
+    1511977014,
+    1851042350,
+    1969039704,
+    1695716675,
+    1333582318,
+    1730434299
+  ],
+  "arms": {
+    "reference": "v9-discard-value",
+    "ladder": "v10-ladder-market",
+    "combo": "v10-ladder-stratified-seller"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "v9-discard-heuristic",
+    "heuristic",
+    "greedy_no_trade"
+  ],
+  "max_game_steps": 4000
+}
