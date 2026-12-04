@@ -62,6 +62,11 @@ moves and incoming replies. Pinned V9 uses the robber forecast and neural
 economic model with direct pricing.
 Opponents support the same list except `planner`.
 
+A local Lanzenbrecher Open Seat worker can join `opponent_lineup` as
+`lanzenbrecher`. The cache binds its executable, checkpoint and search settings.
+The worker uses upstream fair search with a full referee replica, and the
+production market handles offers and settlements. [Setup and rules](../integrations/lanzenbrecher/README.md)
+
 For discard comparisons, `v9` and `v9-discard-value` select the same policy. It scores
 every feasible retained hand with V9's neural economic model. The optional
 `v9-discard-search` also compares finalists at their next purchase opportunity.

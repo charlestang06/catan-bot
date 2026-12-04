@@ -45,7 +45,17 @@ def identity():
     }
 
 
+def _lineup_identity(opponents):
+    from .adapters.lanzenbrecher import LANZENBRECHER, identity as lanzen_identity
+
+    runtime = identity()
+    if LANZENBRECHER in opponents:
+        runtime[LANZENBRECHER] = lanzen_identity()
+    return runtime
+
+
 def validate(spec):
+    from .adapters.lanzenbrecher import LANZENBRECHER
     from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
 
     required = {"version", "hypothesis", "role", "boards", "arms", "reference",
@@ -69,11 +79,11 @@ def validate(spec):
                    or p not in supported for n, p in arms.items())
             or spec["reference"] not in arms):
         raise ValueError("declare at least two named supported arms and a reference")
-    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY}
+    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER}
     lineup = spec["opponent_lineup"]
     if (not isinstance(lineup, list) or len(lineup) != 3
             or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):
-        raise ValueError("declare three supported public opponents")
+        raise ValueError("declare three supported opponents")
     if type(spec["max_game_steps"]) is not int or spec["max_game_steps"] < 1:
         raise ValueError("max_game_steps must be positive")
     if "forecast" in spec:
@@ -121,7 +131,7 @@ def _worker(task):
     from .evaluation import evaluate_blocks
 
     key, binding = task
-    if identity() != binding["identity"]:
+    if _lineup_identity(binding["opponents"]) != binding["identity"]:
         raise ValueError("worker runtime/source differs from frozen panel")
     torch.set_num_threads(1)
     rows = []
@@ -136,7 +146,7 @@ def _worker(task):
             opponent_lineup=binding["opponents"], max_game_steps=binding["max_game_steps"],
             corrected_topology=True, on_game_end=rows.append,
         )
-    if identity() != binding["identity"]:
+    if _lineup_identity(binding["opponents"]) != binding["identity"]:
         raise ValueError("source changed during gameplay")
     block = {"binding": binding, "rows": rows}
     if tapes is not None:
@@ -189,7 +199,7 @@ def run(spec, output, *, cache, workers=1):
     output.mkdir(parents=True, exist_ok=True)
     with (output / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        frozen = identity()
+        frozen = _lineup_identity(spec["opponent_lineup"])
         publish(output / "manifest.json", {"spec": spec, "identity": frozen})
         tasks, aliases, blocks = {}, {}, {}
         reused = 0
@@ -231,7 +241,7 @@ def run(spec, output, *, cache, workers=1):
             with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
                 for future in as_completed([pool.submit(_worker, t) for t in tasks.items()]):
                     save(future.result())
-        if identity() != frozen:
+        if _lineup_identity(spec["opponent_lineup"]) != frozen:
             raise ValueError("source changed during panel")
         report = {**summarize(spec, blocks), "cached_arm_blocks": reused,
                   "computed_blocks": len(tasks),

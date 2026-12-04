@@ -13,6 +13,7 @@ from dataclasses import asdict, dataclass
 import numpy as np
 import torch
 
+from .adapters.lanzenbrecher import LANZENBRECHER
 from .contracts import Action, Observation
 from .greedy_no_trade import GreedyNoTrade
 from .native_opponents import NATIVE_IDS, NativeOpponentRunner
@@ -250,7 +251,7 @@ def _evaluate_matches(
         and not isinstance(policy, GreedyNoTrade)
     ):
         raise ValueError("greedy_no_trade candidate requires no policy or a GreedyNoTrade actor")
-    baselines = (*V9_PLAYERS, "heuristic", "random", "mixed", "greedy_no_trade") + NATIVE_IDS
+    baselines = (*V9_PLAYERS, "heuristic", "random", "mixed", "greedy_no_trade", LANZENBRECHER) + NATIVE_IDS
     if baseline not in baselines:
         raise ValueError("a known opponent baseline is required")
     if type(max_game_steps) is not int or max_game_steps < 1:
@@ -272,7 +273,8 @@ def _evaluate_matches(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
     opponents = opponent_lineup or (baseline,)
-    v9_table = v9_candidate or directed_v9 or any(name in V9_PLAYERS for name in opponents)
+    lanzen_table = LANZENBRECHER in opponents
+    v9_table = v9_candidate or directed_v9 or lanzen_table or any(name in V9_PLAYERS for name in opponents)
     game_driver = _MatchDriver
     if v9_table:
         from .dynamic_play import dynamic_v9_identity, dynamic_v9_player
@@ -340,7 +342,7 @@ def _evaluate_matches(
             opponent_identities[name] = dynamic_v9_identity(name)
         elif name == "greedy_no_trade":
             opponent_identities[name] = GreedyNoTrade().identity
-        elif name in (*NATIVE_IDS, HUMAN_PROXY):
+        elif name in (*NATIVE_IDS, HUMAN_PROXY, LANZENBRECHER):
             opponent_identities[name] = name
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
     identity = (
@@ -368,6 +370,7 @@ def _evaluate_matches(
     finished = []
     interrupted = None
     expired = False
+    driver = None
     try:
         if policy is not None:
             policy.eval()
@@ -539,6 +542,7 @@ def _evaluate_matches(
                 env.version >= max_game_steps and not terminated
             )
             winner = result.winner if result is not None else None
+            lanzen_diagnostics = driver.close(winner) if lanzen_table else {}
             # Private simulator diagnostics are read only after the game has ended.
             row = {
                 "gameplay_latency_seconds": time.perf_counter() - game_started,
@@ -556,6 +560,7 @@ def _evaluate_matches(
                 "steps": env.version,
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
+                **({"lanzenbrecher": lanzen_diagnostics} if lanzen_diagnostics else {}),
                 **(driver.market_metrics() if v9_candidate else {}),
                 **(_latency_summary(driver.focal_quote_seconds, phase="quote") if v9_candidate else {}),
                 **({"settlement_claims": settlement_claims} if v9_candidate else {}),
@@ -598,6 +603,8 @@ def _evaluate_matches(
                 # the restoration boundary so persistence errors propagate safely.
                 on_game_end(deepcopy(row))
     finally:
+        if driver is not None and lanzen_table:
+            driver.close()
         random.setstate(external_rng[0])
         np.random.set_state(external_rng[1])
         torch.set_rng_state(external_rng[2])
