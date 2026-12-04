@@ -16,6 +16,8 @@ For an offline match against three V10 opponents, run `./integrations/jsettlers/
 
 Use `./integrations/jsettlers/play.sh --v10-joke` for a 3-vs-1 Practice game where two bots feed a single carry.
 
+Seat Lanzenbrecher in our local simulator with `--baseline lanzenbrecher` or name it in `--opponent-lineup`. [Local install and examples](integrations/lanzenbrecher/README.md)
+
 ## Current planner
 
 **V10 defaults to the individualized price ladder** in the simulator, evaluator and JSettlers Practice. Select it with `v10`. It adjusts premium offers using each opponent’s settlements and explicit refusals in the current game. Select `v10-ladder` for the plain ladder shipped in `v10.0.0`. Within three submissions per turn, it can offer one card for two, change the price or invited players after a refusal, and take V9’s direct price on the last invitation when one is available. It keeps V9’s opening, spending, robber, incoming-trade and discard policies. [V10 release](https://github.com/charlestang06/colonist-rl/releases/tag/v10.0.0) · [Price ladder implementation](src/colonist_rl/v10_market.py)

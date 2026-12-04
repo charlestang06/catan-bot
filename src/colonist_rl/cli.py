@@ -9,6 +9,7 @@ import random
 import time
 from pathlib import Path
 
+from .adapters.lanzenbrecher import LANZENBRECHER
 from .native_opponents import NATIVE_IDS
 from .planner.trade_timing import TRADE_TIMINGS
 from .planner.v9_presets import DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS
@@ -63,7 +64,7 @@ def parser():
         command.add_argument("--seed", type=int, default=100000)
         command.add_argument(
             "--baseline",
-            choices=(*V9_PLAYERS, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            choices=(*V9_PLAYERS, "random", "heuristic", "greedy_no_trade", LANZENBRECHER) + NATIVE_IDS,
             help="opponents default to the same dynamic preset, or heuristic for other candidates",
         )
         command.add_argument(
@@ -82,7 +83,7 @@ def parser():
         command.add_argument(
             "--opponent-lineup",
             nargs=3,
-            choices=(*V9_PLAYERS, HUMAN_PROXY, "random", "heuristic", "greedy_no_trade") + NATIVE_IDS,
+            choices=(*V9_PLAYERS, HUMAN_PROXY, "random", "heuristic", "greedy_no_trade", LANZENBRECHER) + NATIVE_IDS,
         )
         command.add_argument(
             "--wall-seconds",

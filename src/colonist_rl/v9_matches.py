@@ -4,6 +4,7 @@ import random
 import time
 from collections import Counter
 
+from .adapters.lanzenbrecher import LanzenTable
 from .contracts import Action
 from .dynamic_market import Market
 from .dynamic_play import Negotiation
@@ -17,7 +18,13 @@ class V9MatchDriver(_MatchDriver):
     """Present each invited seat with its own legal reply, including the focal seat."""
 
     def __init__(self, env, learner, seed, *args, **kwargs):
-        super().__init__(env, learner, seed, *args, **kwargs)
+        self.lanzen = None
+        self.lanzen_seed = seed * 4 + learner
+        try:
+            super().__init__(env, learner, seed, *args, **kwargs)
+        except BaseException:
+            self.close()
+            raise
         self.market = Market(env)
         self.negotiation = None
         self.chance_seed = seed * 4 + learner
@@ -29,6 +36,17 @@ class V9MatchDriver(_MatchDriver):
         self.last_focal_deal_turn = None
         self.purchase_after_deal_turns = set()
         self.first_focal_city_turn = None
+
+    def lanzen_seat(self, seat):
+        if self.lanzen is None:
+            self.lanzen = LanzenTable(self.env, self.lanzen_seed)
+        return self.lanzen.seat(seat)
+
+    def close(self, winner=None):
+        if self.lanzen is None:
+            return {}
+        table, self.lanzen = self.lanzen, None
+        return table.close(winner)
 
     @property
     def view(self):
@@ -81,6 +99,7 @@ class V9MatchDriver(_MatchDriver):
         self.focal_offers += actor == self.learner
 
     def step(self, action, *, context=None):
+        before = self.lanzen.state() if self.lanzen is not None else None
         if self.negotiation is not None:
             group = self.negotiation
             if group.response_view.player_id == self.learner:
@@ -92,6 +111,8 @@ class V9MatchDriver(_MatchDriver):
                     self.last_focal_deal_turn = group.quote.turn
                 self.negotiation = None
             if result is not None:
+                if before is not None:
+                    self.lanzen.deal(before, group.quote.for_seat(group.paid))
                 return result
             # A willingness or refusal has no native resource or reward transition.
             return StepResult(
@@ -115,7 +136,13 @@ class V9MatchDriver(_MatchDriver):
             ctx = context or self.view.context
             if ctx.kind == "PLAY_TURN" and ctx.has_rolled and not ctx.free_roads:
                 purchase_turn = ctx.turn_number
+        pending = self.env._pending if before is not None else None
         result = super().step(action, context=context)
+        if before is not None:
+            if pending is None:
+                self.lanzen.ordinary_step(before, action)
+            elif action.kind == "ACCEPT_TRADE":
+                self.lanzen.deal(before, pending)
         if purchase_turn is not None:
             if action.kind == "BUILD_CITY" and self.first_focal_city_turn is None:
                 self.first_focal_city_turn = purchase_turn
