@@ -58,8 +58,9 @@ def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
 
 
 @pytest.mark.gameplay
-def test_default_reproduces_published_full_game_with_multi_deal_turns(tmp_path):
-    # games.jsonl.gz, dynamic arm on board 497620433, focal seat 0.
+def test_default_completes_supply_aware_game_with_multi_deal_turns(tmp_path):
+    # Same board as the published game; current supply-aware policy trajectory.
+    # The archived policy still reproduces its original 249-step receipt.
     path = tmp_path / "game.json"
     subprocess.run(
         [
@@ -83,7 +84,7 @@ def test_default_reproduces_published_full_game_with_multi_deal_turns(tmp_path):
     report = json.loads(path.read_text())
     assert report["resolved_games"] == 1 and report["truncations"] == 0
     (row,) = report["outcomes"]
-    assert (row["winner"], row["victory_points"], row["steps"]) == (2, 7, 249)
-    assert (row["focal_offers"], row["focal_offers_accepted"]) == (23, 8)
-    assert (row["focal_multi_recipient_offers"], row["focal_broadcast_offers"]) == (14, 1)
-    assert (row["focal_followup_offers"], row["focal_multi_deal_turns"]) == (14, 2)
+    assert (row["winner"], row["victory_points"], row["steps"]) == (3, 7, 337)
+    assert (row["focal_offers"], row["focal_offers_accepted"]) == (27, 5)
+    assert (row["focal_multi_recipient_offers"], row["focal_broadcast_offers"]) == (6, 3)
+    assert (row["focal_followup_offers"], row["focal_multi_deal_turns"]) == (15, 1)

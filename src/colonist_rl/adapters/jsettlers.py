@@ -252,6 +252,11 @@ class _Session:
                 if pn in seats
             ),
         )
+        if len(trade_replies) > 1:
+            remaining = trade_replies[1]
+            if type(remaining) is not int or remaining < 0:
+                raise ValueError("invalid public development deck count")
+            view = replace(view, development_cards_remaining=remaining)
         self._trace_hidden_vp(view, native)
         outgoing = self.policy.propose(view) if propose else None
         if outgoing is not None and validate_trade_offer(outgoing, view, view.context):

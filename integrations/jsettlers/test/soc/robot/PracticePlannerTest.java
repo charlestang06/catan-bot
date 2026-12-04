@@ -359,6 +359,8 @@ public final class PracticePlannerTest {
                 brain.handlePUTPIECE_updateGameData(new SOCPutPiece(name, seat, SOCPlayingPiece.CITY, 0x67));
             }
         }
+        // Public supply can be empty while the players still hold cards.
+        game.setNumDevCards(0);
         brain.ourTurn = true;
         brain.waitingForOurTurn = false;
         brain.rollOrPlayKnightOrExpectDice();

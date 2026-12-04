@@ -93,7 +93,7 @@ class DesktopMarketPolicy:
                 self.ledger.decline(sent.token, seat, sent.quote.give, sent.quote.receive)
 
     def choose(self, request):
-        if len(request) != 23:
+        if len(request) not in (23, 24):
             raise ValueError("expected 22 Practice fields and a list of market receipts")
         first, turn = request[2], request[6]
         if request[0] is not None:
@@ -104,7 +104,9 @@ class DesktopMarketPolicy:
         self.sent = {key: sent for key, sent in self.sent.items() if key[0] == turn}
         self._observe(request[22])
         self._selection = None
-        answer = self.session.choose(request[:22])
+        answer = self.session.choose(
+            request[:22] if len(request) == 23 else [*request[:22], None, request[23]]
+        )
         if answer[0] != -1:
             return answer
         if self._selection is None:

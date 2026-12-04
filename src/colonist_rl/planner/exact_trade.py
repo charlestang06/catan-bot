@@ -8,10 +8,10 @@ from ..settlement_sites import connectable_road_edges, connected_settlement_site
 from ..trades import validate_trade_offer
 
 
-def spend_options(view: Observation) -> dict[str, ResourceVector]:
-    """Purchases with the required piece, site or publicly established deck stock."""
-    actor = view.player_id
-    own = next(p for p in view.players if p.player_id == actor)
+def development_purchase_available(view: Observation) -> bool:
+    """Known public stock wins; legacy views require positive public evidence."""
+    if view.development_cards_remaining is not None:
+        return view.development_cards_remaining > 0
     # Knights remain public after play. Other action cards can disappear from
     # public counts, so allow for their entire initial supply having been used.
     other_actions = sum(
@@ -22,9 +22,16 @@ def spend_options(view: Observation) -> dict[str, ResourceVector]:
     removed_upper_bound = other_actions + sum(
         p.development_count + p.played_knights for p in view.players
     )
-    dev_stock = sum(view.rules.development_cards) > removed_upper_bound or any(
+    return sum(view.rules.development_cards) > removed_upper_bound or any(
         a.kind == "BUY_DEVELOPMENT_CARD" for a in view.legal_actions
     )
+
+
+def spend_options(view: Observation) -> dict[str, ResourceVector]:
+    """Purchases with the required piece, site or publicly established deck stock."""
+    actor = view.player_id
+    own = next(p for p in view.players if p.player_id == actor)
+    dev_stock = development_purchase_available(view)
     available = {
         "BUILD_CITY": own.cities_left
         and any(b.owner == actor and b.level == 1 for b in view.buildings),
