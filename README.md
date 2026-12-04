@@ -16,15 +16,15 @@ For an offline match against three V10 opponents, run `./integrations/jsettlers/
 
 ## Current planner
 
-Select `v10-ladder` for the qualified sequential price ladder. It can offer one card for two, change terms after a refusal and use an available V9 direct price on its final invitation. On 768 held-out assignments it won 335 games versus 254 for pinned V9, a gain of 10.55 percentage points (95% interval +6.77 to +14.19). [Qualification and game records](docs/experiments/v10-strength/QUALIFICATION.md)
+The simulator and desktop Practice default to `v10`, also available as `v10-ladder`. This player can offer one card for two, change terms after a refusal and use an available V9 direct price on its final invitation. On 768 held-out assignments it won 335 games versus 254 for pinned V9, a gain of 10.55 percentage points (95% interval +6.77 to +14.19). [Qualification and game records](docs/experiments/v10-strength/QUALIFICATION.md)
 
-Compare `v10-ladder-forecast` with `v10-ladder` to test how marginal hand forecasts affect the ladder’s direct and premium offers. Both use the same V9 move policy.
+`v10-ladder-forecast` uses public hand forecasts to price the same ladder’s offers. In a separate screen of 72 matched seat assignments per player, the plain ladder won 34, the forecast ladder and marginal-forecast pilot each won 32, and pinned V9 won 29. The forecast ladder missed the predeclared threshold for advancing to confirmation. [Four-player comparison and release decision](docs/experiments/v10-pr34-compare/REPORT.md)
 
 The ladder uses V9’s opening, spending, robber, discard and incoming-trade policies. On a seven it scores every hand it could keep. Select `v9-discard-value` for the pinned V9 benchmark, `v9-discard-search` for optional search among the highest-scoring hands or `v9-discard-heuristic` for the earlier one-card choices. [Discard comparison](docs/experiments/v9-discards/README.md)
 
 Select `v10-pilot` or `v10-stock-hands` to replay the first V10 experiment. Its market-aware second settlement, contingent trading and late-game race forecast won 16/48 confirmation assignments versus 22/48 for V9. [Pilot results and game records](docs/experiments/v10/README.md)
 
-`v10` and `v10-hand-forecast` use that pilot’s offer scorer with marginal forecasts of each seller’s hand. With no player specified, the CLI and Practice currently select `v10`. Choose `v10-joint-hand-forecast` to model correlations across sellers as well, or `v9-hand-forecast` for joint forecasts with V9. The simulator accepts each name as `--candidate` or `--baseline`; the desktop launcher accepts the corresponding flag, for example `--v10-ladder`. [Marginal forecast comparison](docs/experiments/v10-forecast-only/README.md) · [Joint forecast comparison](docs/experiments/opponent-hand-forecast/live/README.md)
+Choose `v10-hand-forecast` for the pilot with marginal forecasts of each seller’s hand, `v10-joint-hand-forecast` for the pilot with joint forecasts across sellers, or `v9-hand-forecast` for joint forecasts with V9. The simulator accepts each name as `--candidate` or `--baseline`. Desktop Practice accepts the corresponding flag, such as `--v10-hand-forecast`. [Marginal forecast comparison](docs/experiments/v10-forecast-only/README.md) · [Joint forecast comparison](docs/experiments/opponent-hand-forecast/live/README.md)
 
 Two simulator presets isolate the price decision. `v9-direct-price` and `v9-negotiated` use the same classic V9 planner for opening, robber moves, spending and incoming trades. The first selects the best immediate offer. The second can try a cheaper price and raise after a refusal. `v9-dynamic-control` also selects classic V9 with direct pricing. [Price comparison](docs/experiments/negotiated-pricing/README.md)
 

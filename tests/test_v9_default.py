@@ -14,7 +14,7 @@ from colonist_rl.cli import main
 def test_no_selection_plays_v10_at_all_four_seats(command, capsys):
     assert main([command, "--games", "1", "--max-game-steps", "8"]) == 0
     report = json.loads(capsys.readouterr().out)
-    identity = "v9-neural-economic-value+robber-forecast+discard-value+v10-opening-market+v10-race+v10-contingent-market+forecast-hands"
+    identity = "v9-neural-economic-value+robber-forecast+discard-value+multi-offer-premium-ladder"
     assert report["candidate_identity"] == report["baseline_identity"] == identity
     assert report["candidate"] == report["baseline"] == "v10"
     assert report["truncations"] == 1

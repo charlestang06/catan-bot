@@ -15,7 +15,7 @@ from colonist_rl.v10_trade import ForecastV10TradePolicy, MarginalV10TradePolicy
 @pytest.mark.parametrize("selector, opening, race, rival, market", [
     ("v10-ladder", None, False, False, ExchangeLadder),
     ("v10-ladder-forecast", None, False, False, ForecastExchangeLadder),
-    ("v10", "market", True, True, MarginalV10TradePolicy),
+    ("v10", None, False, False, ExchangeLadder),
     ("v10-joint-hand-forecast", "market", True, True, ForecastV10TradePolicy),
     ("v10-stock-hands", "market", True, True, V10TradePolicy),
     ("v10-pilot", "market", True, True, V10TradePolicy),
@@ -40,7 +40,7 @@ def test_presets_share_v9_base_and_isolate_mechanisms(selector, opening, race, r
 
 
 @pytest.mark.parametrize("selector, stock", [
-    ("v10", V10Policy), ("v10-pilot", V10Policy), ("v10-ladder", DiscardValuePolicy), ("v10-ladder-forecast", DiscardValuePolicy),
+    ("v10", DiscardValuePolicy), ("v10-pilot", V10Policy), ("v10-ladder", DiscardValuePolicy), ("v10-ladder-forecast", DiscardValuePolicy),
     ("v10-stock-hands", V10Policy), ("v10-joint-hand-forecast", V10Policy),
     ("v9-hand-forecast", DiscardValuePolicy), ("v10-hand-forecast", V10Policy),
 ])

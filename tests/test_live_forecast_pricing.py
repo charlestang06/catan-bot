@@ -36,7 +36,6 @@ def _uncertain_sellers():
     ("name", "incumbent"),
     [
         ("v9-hand-forecast", "v9"),
-        ("v10", "v10-stock-hands"),
         ("v10-hand-forecast", "v10-stock-hands"),
         ("v10-joint-hand-forecast", "v10-stock-hands"),
     ],
@@ -66,7 +65,7 @@ def test_v10_scores_identical_marginals_like_stock_in_gate_and_sequence(monkeypa
         declined=frozenset({(1, WOOD, ORE)}),
     )
     stock = dynamic_v9_player("v10-stock-hands")
-    default = dynamic_v9_player("v10")
+    default = dynamic_v9_player("v10-hand-forecast")
     gates, searches = [], []
     scalar_search = v10_trade._choose_sequence
 

@@ -115,8 +115,8 @@ def test_live_tracks_the_frozen_replay_after_hidden_card_events():
 
 @pytest.mark.parametrize(("policy", "opponents", "forecast_offsets"), [
     ("v9-hand-forecast", ["v9", "v10-hand-forecast", "v9"], (0, 2)),
-    ("v10", ["v10-stock-hands", "v10-joint-hand-forecast", "v9"], (0, 2)),
-    ("v10-ladder-forecast", ["v10-ladder", "v10-stock-hands", "v10"], (0, 3)),
+    ("v10", ["v10-stock-hands", "v10-joint-hand-forecast", "v9"], (2,)),
+    ("v10-ladder-forecast", ["v10-ladder", "v10-stock-hands", "v10-hand-forecast"], (0, 3)),
     ("v10-ladder", ["v10-hand-forecast", "v10-pilot", "v9-hand-forecast"], (1, 3)),
 ])
 def test_production_worker_rotates_forecasting_opponent_and_focal_seats(
