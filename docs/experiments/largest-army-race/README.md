@@ -1,5 +1,25 @@
 # Does pricing the race for Largest Army improve purchases?
 
+## Current experimental planner
+
+Use `from tools.army_race_planner import ArmyRacePlanner` for new games. When a blind Knight could affect Army, the planner plays both purchases in 32 paired worlds sampled from the player's observation. Each branch gets four subsequent own turns with ordinary v8 spending. The card branch earns the exact settlement only when the player builds at that vertex. A city, another settlement, a blocked site or an earlier finish can change the price of buying the card. During a game the focal player carries its destination and funding memory into both branches. [Planner implementation](../../../tools/army_race_planner.py)
+
+The `site_by_own_turn` field gives the cumulative chance of building at the named vertex by the end of the purchase turn and each of the next four own turns. Both branches face three v8 opponents. The estimate counts only simulated Knight draws and enters the blind purchase price weighted by the chance of drawing that card.
+
+Across the original six positions and 22 recorded Knight draws, the four-turn recovery forecast fell from 92.3% to 69.6%. V8 built the exact site on 13 draws (59.1%). The Brier score improved from 0.363 to 0.304. Vertex 44 still shows the limits of the estimate. None of the 32 sampled Knight worlds recovered 44, while one of the three recorded Knight draws did. On the 48 paired continuations covering all card faces, the earlier and revised purchase choices each won 22 games. [Recorded positions and outcomes](positions/README.md) · [Exact-site regression](../../../tests/test_army_race_planner.py)
+
+On 25 additional recorded Knight draws at vertices 36 and 39, v8 reached the exact site 17 times (68%). The original forecast averaged 95.9% across those draws and the revised forecast averaged 78.9%. Mean squared probability error (Brier score) fell from 0.294 to 0.228. [Additional paired futures](depth/extra.jsonl.gz)
+
+This command prices a saved player observation from the repository root. The observation omits earlier planning memory. If fresh v8 would choose another move, the standalone forecast replays the root with the supplied vertex as its remembered destination. V8 can still switch sites later.
+
+```sh
+.venv/bin/python -m tools.army_race_planner --observation docs/experiments/waiting-cost-pricer/extended/horizon/vertex-32.json --site 32
+```
+
+The historical tournament, arena and position results below used the [original frozen planner](candidate.py).
+
+## Original experiment
+
 **Keep stock v8 as the default and the four-turn Army rule experimental.** I ran all three policies on 128 fresh boards. The Army rule won **44**, the released waiting-cost pricer won **44**, and stock v8 won **42**. Both experimental policies turned the same two stock losses into wins. Both of those first purchases drew a hidden victory point. The Army rule's two new decisions changed who won one game between opponents, and changed the focal player's win status zero times. [Independent full games](arena/README.md)
 
 | From the normal draft | Matched boards | Stock v8 wins | Released pricer wins | Army rule wins |
