@@ -2,6 +2,8 @@
 
 A public-information Catan player. Run four-player games locally, play against the planner in JSettlers2, or compare a policy change on matched boards.
 
+[Python reference and project documentation](https://charlestang06.github.io/colonist-rl/)
+
 ## State-of-the-art benchmark status
 
 **The released V10 plain price ladder is competitive with published four-player Catan bots.** Its strongest external result was against AlphaBot. Across eight matched boards, lone V10 won 29/32 games and lone AlphaBot won 1/32, a paired gap of **+87.5 percentage points** (95% board interval +75.0 to +96.9). AlphaBot used full-state search in its native Rust referee, which has a reduced trade menu.
