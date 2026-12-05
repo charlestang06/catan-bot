@@ -112,6 +112,21 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
                             "received " + describeResources(production.playerRsrc.get(i)));
                 }
                 break;
+            case SOCMessage.ACCEPTOFFER:
+                SOCAcceptOffer exchange = (SOCAcceptOffer) message;
+                if (exchange.getResToAcceptingPlayer() != null && exchange.getResToOfferingPlayer() != null) {
+                    log("trade", playerName(exchange.getOfferingNumber()),
+                            "gave " + describeResources(exchange.getResToAcceptingPlayer()) + " to "
+                            + playerName(exchange.getAcceptingNumber()) + " for "
+                            + describeResources(exchange.getResToOfferingPlayer()));
+                }
+                break;
+            case SOCMessage.BANKTRADE:
+                SOCBankTrade bankTrade = (SOCBankTrade) message;
+                log("trade", playerName(bankTrade.getPlayerNumber()),
+                        "gave " + describeResources(bankTrade.getGiveSet()) + " to the bank for "
+                        + describeResources(bankTrade.getGetSet()));
+                break;
             case SOCMessage.GAMESERVERTEXT:
                 log("system", "", ((SOCGameServerText) message).getText());
                 break;
