@@ -1,0 +1,40 @@
+{
+  "study": "First seat-rotated external V10 vs Lanzenbrecher pilot",
+  "role": "confirmation pilot",
+  "referee": "upstream Lanzenbrecher Arena table, standard rulebook negotiation",
+  "why_native": "The production evaluator has no Open Seat integration and cannot run this upstream native search and ruleset. User authorized Lanzenbrecher as the referee.",
+  "upstream_commit": "aabaa1912bd971265109e3eab15f9a340878142a",
+  "mac_build": "ONNX Runtime CPU NuGet 1.28.0 replaces the Linux GPU dependency on macOS. No policy or referee source changes.",
+  "arena_sha256": "e797e858f778ca325153605e8edf49a2a737d03ef59cd659e51fbb15cd9e4633",
+  "release_commit": "b7ba843e822a42874f4cac659d0cd567f10f5d39",
+  "wheel_sha256": "e650306e0651641a505292599f2e07f53f6802de9d2ca768710e905a6eb14656",
+  "adapter_sha256": "7719a8a7332d983625641bc9d69382acdc5b198797bebc748e8777ba5ecbceed",
+  "onnx_checkpoint": "aru1cjq2",
+  "onnx_sha256": "798e8bce4cfb7ea4cb140be2bff5c41ea6a425b8dd7a179eb2184ea79ed67207",
+  "development_boards": [
+    932418100
+  ],
+  "board_seeds": [
+    932418200,
+    932418201
+  ],
+  "assignments": "all four focal seats on each board, both arms",
+  "arms": {
+    "matchup": "V10-ladder via OSP plus three Lanzenbrecher MaxN ISMCTS",
+    "reference": "four Lanzenbrecher MaxN ISMCTS"
+  },
+  "max_turn_rounds": 300,
+  "search_iterations": 64,
+  "parallel_games_per_arm": 2,
+  "max_minutes_per_arm": 14,
+  "environment": {
+    "PYTHONHASHSEED": "917406",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "DOTNET_PROCESSOR_COUNT": "2",
+    "DOTNET_GCHeapCount": "2"
+  },
+  "paired_outcome": "win of focal seat in both arms with common board and seat. Resample whole boards for an exploratory 95% interval; show all missing or truncated assignments.",
+  "criterion": "Successful integration requires full native finishes without fallback across all four seats. Report observed comparative strength only; pilot size and compute budget do not qualify a general superiority claim."
+}

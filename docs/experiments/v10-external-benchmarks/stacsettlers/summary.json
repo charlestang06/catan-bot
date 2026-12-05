@@ -1,0 +1,114 @@
+{
+  "fields": {
+    "V": {
+      "expected": 8,
+      "resolved": 8,
+      "lone_wins": 8,
+      "wins": {
+        "V": 8
+      },
+      "seat_games": {
+        "P": 24,
+        "V": 8
+      }
+    },
+    "P": {
+      "expected": 8,
+      "resolved": 8,
+      "lone_wins": 0,
+      "wins": {
+        "V": 8
+      },
+      "seat_games": {
+        "P": 8,
+        "V": 24
+      }
+    }
+  },
+  "unresolved": [],
+  "boards": [
+    {
+      "seed": 956740200,
+      "v10_lone_wins": 4,
+      "opponent_lone_wins": 0,
+      "difference": 1.0
+    },
+    {
+      "seed": 956740201,
+      "v10_lone_wins": 4,
+      "opponent_lone_wins": 0,
+      "difference": 1.0
+    }
+  ],
+  "seat_pairs": {
+    "v10_only": 8
+  },
+  "paired": {
+    "mean_lone_rate_difference": 1.0,
+    "percentile_interval_95": [
+      1.0,
+      1.0
+    ],
+    "exact_sign_flip_p": 0.5
+  },
+  "activity": [
+    {
+      "lone": "V",
+      "P": {
+        "seat_games": 24,
+        "trading": {
+          "offers": 727,
+          "outgoing_deals": 245,
+          "incoming_deals": 271,
+          "bank_trades": 53
+        },
+        "timed_calls": 1749,
+        "mean_ms": 572.8547255574614,
+        "max_ms": 7320.696,
+        "median_seat_game_p95_ms": 1286.941
+      },
+      "V": {
+        "seat_games": 8,
+        "trading": {
+          "offers": 197,
+          "outgoing_deals": 95,
+          "incoming_deals": 69,
+          "bank_trades": 17
+        },
+        "timed_calls": 793,
+        "mean_ms": 20.805802017654475,
+        "max_ms": 910.763,
+        "median_seat_game_p95_ms": 68.0935
+      }
+    },
+    {
+      "lone": "P",
+      "P": {
+        "seat_games": 8,
+        "trading": {
+          "offers": 295,
+          "outgoing_deals": 69,
+          "incoming_deals": 93,
+          "bank_trades": 15
+        },
+        "timed_calls": 615,
+        "mean_ms": 584.0453040650407,
+        "max_ms": 5807.563,
+        "median_seat_game_p95_ms": 1731.8165
+      },
+      "V": {
+        "seat_games": 24,
+        "trading": {
+          "offers": 677,
+          "outgoing_deals": 226,
+          "incoming_deals": 202,
+          "bank_trades": 99
+        },
+        "timed_calls": 2708,
+        "mean_ms": 17.41900221565731,
+        "max_ms": 2127.398,
+        "median_seat_game_p95_ms": 54.143
+      }
+    }
+  ]
+}

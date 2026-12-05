@@ -1,0 +1,17 @@
+# Carter Lagasse’s Catanatron PSRO4 v2
+
+The exact four-player entrant could not be loaded. The run report names `runs/gpu/psro4_v2` and three mixture members, `br_09.npz`, `br_10.npz`, and `br_11.npz`. It gives rounded weights of 18%, 41%, and 42%. The loader needs the run’s `population.json` for the precise strategy and the three corresponding four-player parameter files. [PSRO4 v2 run report](https://github.com/CarterLagasse/catanatron-agents/blob/42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7/catanatron/catanatron/jax_rl/PSRO4_V2.md)
+
+On December 4, 2026, a public clone at `42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7` had one public ref (`main`), zero public GitHub releases, and no matching four-player checkpoints or population manifest in its reachable Git history. All 34 shipped `.npz` files have an effective player count of two, including the similarly named `br_09` through `br_11` under `psro-hard`. The loader checks the player count, and upstream labels widened 1v1 weights as a baseline. The reported PSRO4 v2 entry remains unscored. [Weight metadata and hashes](psro4-public/weight-metadata.json) · [Public repository](https://github.com/CarterLagasse/catanatron-agents/tree/42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7) · [Release metadata](https://api.github.com/repos/CarterLagasse/catanatron-agents/releases) · [Training and widening instructions](https://github.com/CarterLagasse/catanatron-agents/blob/42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7/catanatron/catanatron/jax_rl/README.md)
+
+The documented v2 training settings map to the command below. The v1 warm start `runs/gpu/psro4/br_11.npz` is also absent. The v2 run consumed 288 million training steps in 2.6 hours on an RTX 4050 Laptop GPU under WSL, including evaluation and interruptions. At the upstream CPU example of 3,000 steps/s, the same step count alone would take about 27 hours before evaluation. Rebuilding v1 from its documented 32M first round and eleven 24M rounds would add about 296 million steps and another 27 CPU hours at that rate. The v1 command in turn specifies a 1v1 warm start at `runs/gpu/psro/br_11.npz`. Its byte identity with any downloadable 1v1 asset is unverified. These are throughput extrapolations from the published hardware. Retraining would yield a reproduction entrant with new checkpoint digests. [v2 compute and warm start](https://github.com/CarterLagasse/catanatron-agents/blob/42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7/catanatron/catanatron/jax_rl/PSRO4_V2.md) · [v1 recipe and CPU throughput](https://github.com/CarterLagasse/catanatron-agents/blob/42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7/catanatron/catanatron/jax_rl/README.md)
+
+```sh
+python -m catanatron.jax_rl.psro --run-dir runs/gpu/psro4_v2 \
+  --num-players 4 --init-from runs/gpu/psro4/br_11.npz \
+  --scripted-population heuristic --iterations 12 \
+  --first-response-timesteps 24000000 --response-timesteps 24000000 \
+  --eval-envs 512 --eval-ticks 1600
+```
+
+The appropriate referee for the exact mixture would be the corrected Catanatron engine pinned to the fork above. Its JAX player exports ego-centric hidden-hand observations, and the training rules omit domestic trades. A benchmark under those rules would measure V10’s ordinary play and bank/port trades. [Engine evaluation and observation design](https://github.com/CarterLagasse/catanatron-agents/blob/42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7/catanatron/catanatron/jax_rl/README.md)

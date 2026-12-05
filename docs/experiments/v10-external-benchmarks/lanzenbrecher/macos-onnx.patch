@@ -1,0 +1,12 @@
+diff --git a/Agents/Agents.csproj b/Agents/Agents.csproj
+index 6b15931..0c0a6a6 100644
+--- a/Agents/Agents.csproj
++++ b/Agents/Agents.csproj
+@@ -70,5 +70,6 @@
+     <PackageReference Include="Microsoft.ML.OnnxRuntime.DirectML" Version="1.24.4" />
+   </ItemGroup>
+   <ItemGroup Condition="'$(ForLinux)' == 'true'">
+-    <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu.Linux" Version="1.28.0" />
++    <PackageReference Include="Microsoft.ML.OnnxRuntime.Gpu.Linux" Version="1.28.0" Condition="!$([MSBuild]::IsOSPlatform('OSX'))" />
++    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.28.0" Condition="$([MSBuild]::IsOSPlatform('OSX'))" />
+   </ItemGroup>

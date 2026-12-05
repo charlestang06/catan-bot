@@ -1,0 +1,119 @@
+{
+  "fields": {
+    "V": {
+      "expected": 8,
+      "resolved": 8,
+      "lone_wins": 4,
+      "wins": {
+        "L": 4,
+        "V": 4
+      },
+      "seat_games": {
+        "L": 24,
+        "V": 8
+      }
+    },
+    "L": {
+      "expected": 8,
+      "resolved": 8,
+      "lone_wins": 5,
+      "wins": {
+        "L": 5,
+        "V": 3
+      },
+      "seat_games": {
+        "L": 8,
+        "V": 24
+      }
+    }
+  },
+  "unresolved": [],
+  "boards": [
+    {
+      "seed": 932418200,
+      "v10_lone_wins": 2,
+      "opponent_lone_wins": 3,
+      "difference": -0.25
+    },
+    {
+      "seed": 932418201,
+      "v10_lone_wins": 2,
+      "opponent_lone_wins": 2,
+      "difference": 0.0
+    }
+  ],
+  "seat_pairs": {
+    "opponent_only": 3,
+    "both_lone_win": 2,
+    "v10_only": 2,
+    "neither_lone_wins": 1
+  },
+  "paired": {
+    "mean_lone_rate_difference": -0.125,
+    "percentile_interval_95": [
+      -0.25,
+      0.0
+    ],
+    "exact_sign_flip_p": 1.0
+  },
+  "activity": [
+    {
+      "lone": "V",
+      "L": {
+        "seat_games": 24,
+        "trading": {},
+        "timed_calls": 2130,
+        "mean_ms": 748.4998615023475,
+        "max_ms": 6890.397,
+        "median_seat_game_p95_ms": 2394.6835
+      },
+      "V": {
+        "seat_games": 8,
+        "trading": {},
+        "timed_calls": 1191,
+        "mean_ms": 15.34853568429891,
+        "max_ms": 1683.704,
+        "median_seat_game_p95_ms": 32.414
+      },
+      "trade_by_role": {
+        "focal_offers": 281,
+        "focal_settlements": 39,
+        "field_offers": 330,
+        "field_settlements": 192,
+        "field_settlements_with_focal": 69,
+        "focal_counters": 0,
+        "field_counters": 268
+      },
+      "median_game_seconds": 290.5
+    },
+    {
+      "lone": "L",
+      "L": {
+        "seat_games": 8,
+        "trading": {},
+        "timed_calls": 0,
+        "mean_ms": null,
+        "max_ms": null,
+        "median_seat_game_p95_ms": null
+      },
+      "V": {
+        "seat_games": 24,
+        "trading": {},
+        "timed_calls": 3770,
+        "mean_ms": 22.79933421750663,
+        "max_ms": 4696.802,
+        "median_seat_game_p95_ms": 58.8305
+      },
+      "trade_by_role": {
+        "focal_offers": 172,
+        "focal_settlements": 76,
+        "field_offers": 800,
+        "field_settlements": 180,
+        "field_settlements_with_focal": 52,
+        "focal_counters": 160,
+        "field_counters": 0
+      },
+      "median_game_seconds": 146.0
+    }
+  ]
+}
