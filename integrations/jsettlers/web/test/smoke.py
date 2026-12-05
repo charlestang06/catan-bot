@@ -146,6 +146,15 @@ def verify_trade(tokens, states):
     request("action", tokens[proposer], action="confirm", id=reply)
     request("action", tokens[proposer], status=409, action="confirm", id=reply)
 
+    names = {player["seat"]: player["name"] for player in states[proposer]["players"]}
+    resources = ["wood", "brick", "wool", "grain", "ore"]
+    expected_trade = f"gave 1 {resources[give]} to {names[partner]} for 1 {resources[get]}"
+    for token in tokens:
+        wait_for(lambda token=token: request("state", token), lambda state: any(
+            event["kind"] == "trade" and event["who"] == names[proposer]
+            and event["text"] == expected_trade for event in state["activity"]
+        ))
+
     for seat, outgoing, incoming in [(proposer, give, get), (partner, get, give)]:
         expected = states[seat]["hand"].copy()
         expected[outgoing] -= 1
