@@ -1,5 +1,9 @@
 # Catan Agent for JSettlers2
 
+Human play opens JSettlers Web by default. Choose **Play vs bots** in the browser.
+Pass `--desktop` before the policy flag to use the Swing client.
+[Web client and bot plugin instructions](web/README.md)
+
 Launch three V10 opponents using the qualified sequential price ladder from the repository root.
 
 ```sh
