@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BooleanSupplier;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import soc.baseclient.SOCDisplaylessPlayerClient;
 import soc.baseclient.ServerConnectInfo;
@@ -26,6 +27,7 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
     private static final int[] RESOURCES = {5, 1, 3, 4, 2}; // wood, brick, wool, grain, ore
     private static final int[] DEV_TYPES = {9, 1, 2, 3, 4, 5, 6, 7, 8};
     private static final String[] PIECE_NAMES = {"road", "settlement", "city"};
+    private static final Pattern GENERATED_BOT_NAME = Pattern.compile("\\b(?:extrabot|droid|robot) ?\\d+\\b");
     private final String room;
     private final TradeConfirmation trades;
     private final ArrayDeque<Map<String, Object>> activity = new ArrayDeque<>();
@@ -187,17 +189,36 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
         errorId++;
     }
 
-    synchronized Map<String, Object> snapshot(boolean host, boolean practice, boolean startRequested) {
+    private List<Map<String, Object>> activityView(Map<String, String> aliases) {
+        if (aliases.isEmpty()) return new ArrayList<>(activity);
+        return activity.stream().map(event -> {
+            String who = (String) event.get("who");
+            String text = (String) event.get("text");
+            if (!"chat".equals(event.get("kind"))) {
+                text = GENERATED_BOT_NAME.matcher(text)
+                        .replaceAll(match -> aliases.getOrDefault(match.group(), match.group()));
+            }
+            return object("id", event.get("id"), "kind", event.get("kind"),
+                    "who", aliases.getOrDefault(who, who), "text", text);
+        }).collect(Collectors.toList());
+    }
+
+    synchronized Map<String, Object> snapshot(boolean host, boolean practice, boolean startRequested,
+            List<String> botNames) {
         SOCGame game = getGame(room);
         SOCPlayer me = game.getPlayer(nickname);
         check(connected && me != null, "Your seat is disconnected.");
         int seat = me.getPlayerNumber(), turn = game.getCurrentPlayerNumber(), state = game.getGameState();
         String phase = phase(game, me);
+        Map<String, String> aliases = new HashMap<>();
         List<Map<String, Object>> players = new ArrayList<>();
         for (SOCPlayer player : game.getPlayers()) {
             int number = player.getPlayerNumber();
             if (game.isSeatVacant(number)) continue;
-            players.add(object("seat", number, "name", player.getName(), "bot", player.isRobot(),
+            String name = player.getName();
+            if (player.isRobot() && number < botNames.size() && GENERATED_BOT_NAME.matcher(name).matches())
+                aliases.put(name, botNames.get(number));
+            players.add(object("seat", number, "name", aliases.getOrDefault(name, name), "bot", player.isRobot(),
                     "points", scores != null ? scores[number] : number == seat ? player.getTotalVP() : player.getPublicVP(),
                     "cards", player.getResources().getTotal(), "development", player.getInventory().getTotal(),
                     "knights", player.getNumKnights(), "roads", player.getLongestRoadLength(),
@@ -238,7 +259,7 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
                 "targets", targets, "offers", offers, "discard", discard, "victims", victims,
                 "board", board == null ? null : board.geometry(),
                 "robber", game.getBoard().getRobberHex(), "pieces", BoardView.pieces(game),
-                "rollCounts", rolls.clone(), "activity", new ArrayList<>(activity), "error", error, "errorId", errorId);
+                "rollCounts", rolls.clone(), "activity", activityView(aliases), "error", error, "errorId", errorId);
     }
 
     private Map<String, Object> offerView(SOCGame game, SOCPlayer me, SOCTradeOffer offer) {

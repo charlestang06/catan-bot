@@ -165,6 +165,24 @@ def verify_trade(tokens, states):
         )
 
 
+def verify_bot_names():
+    session = request("room", status=201, name="aLi", mode="practice")
+    token = session["token"]
+    try:
+        state = wait_for(lambda: request("state", token), lambda s: s["phase"] != "lobby")
+        assert [p["name"] for p in state["players"] if not p["bot"]] == ["aLi"]
+        bots = [p["name"] for p in state["players"] if p["bot"]]
+        assert sorted(bots) == ["Kidus", "Mike", "Thomas"], bots
+        chat = "Testing robot 1 and extrabot 1"
+        request("action", token, action="chat", text=chat)
+        wait_for(lambda: request("state", token), lambda s: any(
+            event["kind"] == "chat" and event["who"] == "aLi" and event["text"] == chat
+            for event in s["activity"]
+        ))
+    finally:
+        request("action", token, action="leave")
+
+
 def main():
     geometry = request("info")["board"]
     nodes = {node: (x, y) for node, x, y in geometry["nodes"]}
@@ -197,7 +215,8 @@ def main():
     finally:
         for session in sessions:
             request("action", session, action="leave")
-    print("Classic geometry, opening placements, resource visibility, and two-step trade passed.")
+    verify_bot_names()
+    print("Classic geometry, opening placements, resource visibility, two-step trade, and bot names passed.")
 
 
 if __name__ == "__main__":

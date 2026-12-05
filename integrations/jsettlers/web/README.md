@@ -17,7 +17,8 @@ It uses the official JSettlers2 2.6.10 JAR and starts three stock robots. The
 first launch downloads the JAR and checks its SHA-256. Set `JSETTLERS_JAR` to
 reuse a local copy. Open http://127.0.0.1:8765/, enter your name, and choose
 **Play vs bots**. Use **Create room** and **Join room** for multiple people on
-the same server. Any empty seats at game start are filled by bots.
+the same server. Bots fill empty seats at game start and use the names Ali,
+Thomas, Mike, or Kidus. Players can still join with any of those names.
 
 Set `JSETTLERS_WEB_PORT` to change the port and `JSETTLERS_WEB_OPEN=false` to
 skip opening a browser. By default the web server listens on loopback. For a
@@ -52,8 +53,8 @@ With the standalone server running, run the smoke check from this directory.
 python3 test/smoke.py http://127.0.0.1:8765
 ```
 
-It opens a temporary four-player room and exercises opening placements, hand
-visibility, legal edge geometry, and trade confirmation through the live server.
+It exercises opening placements, hand visibility, legal edge geometry, trade
+confirmation, and bot names through the live server.
 
 The visual reference was [Colonist’s gameplay and trade flow](https://blog.colonist.io/improving-the-colonist-trade-system/).
 The island art, pieces, and controls are drawn by this client.

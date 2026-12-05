@@ -15,9 +15,12 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.SecureRandom;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
@@ -32,6 +35,7 @@ public final class WebServer {
     private static final String SOCKET = SOCServer.PRACTICE_STRINGPORT;
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final long IDLE_LIMIT = TimeUnit.MINUTES.toMillis(30);
+    private static final List<String> BOT_NAMES = List.of("Ali", "Thomas", "Mike", "Kidus");
     private static final Map<String, String> ASSETS = Map.of(
             "index.html", "text/html; charset=UTF-8", "app.js", "text/javascript; charset=UTF-8",
             "board.js", "text/javascript; charset=UTF-8", "style.css", "text/css; charset=UTF-8");
@@ -190,10 +194,7 @@ public final class WebServer {
             room.members.put(index, session);
             sessions.put(token, session);
             rooms.put(room.code, room);
-            if (room.practice) {
-                room.startRequested = System.currentTimeMillis();
-                client.begin();
-            }
+            if (room.practice) begin(room, client);
             return session;
         } catch (Exception e) {
             client.close();
@@ -205,7 +206,8 @@ public final class WebServer {
         Room room = session.room;
         if (!room.started && room.startRequested > 0 && System.currentTimeMillis() - room.startRequested > 8_000)
             room.startRequested = 0;
-        Map<String, Object> state = session.client.snapshot(session.index == room.host, room.practice, room.startRequested > 0);
+        Map<String, Object> state = session.client.snapshot(
+                session.index == room.host, room.practice, room.startRequested > 0, room.botNames);
         if (!"lobby".equals(state.get("phase"))) {
             room.started = true;
             room.startRequested = 0;
@@ -231,8 +233,24 @@ public final class WebServer {
         Room room = session.room;
         check(room.members.get(session.index) == session && session.index == room.host && !room.started
                 && room.startRequested == 0, "Only the host can start an open room.");
+        begin(room, session.client);
+    }
+
+    private void begin(Room room, WebSeat client) {
+        List<String> names = new ArrayList<>(BOT_NAMES);
+        Collections.rotate(names, Math.floorMod(room.code.hashCode(), names.size()));
+        // Reserve a matching name for its human's seat so no other seat can use it.
+        for (Session member : room.members.values()) {
+            for (int seat = 0; seat < names.size(); seat++) {
+                if (names.get(seat).equalsIgnoreCase(member.client.getNickname())) {
+                    Collections.swap(names, member.index, seat);
+                    break;
+                }
+            }
+        }
+        room.botNames = names;
         room.startRequested = System.currentTimeMillis();
-        session.client.begin();
+        client.begin();
     }
 
     private synchronized void leave(Session session) {
@@ -298,6 +316,7 @@ public final class WebServer {
         final String code;
         final boolean practice;
         final Map<Integer, Session> members = new LinkedHashMap<>();
+        List<String> botNames = List.of();
         int host;
         long startRequested;
         boolean started;

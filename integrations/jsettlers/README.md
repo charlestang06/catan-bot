@@ -48,9 +48,9 @@ Three variants use the same directed trading rules. Choose `--v9-robber` for the
 
 In the JSettlers window, choose **Practice Game (against robots)**, keep the classic
 board, and click **Create Game**. Sit in a seat and click **Start Game**. The
-Practice server fills the open seats with Catan Agent players, shown as
-`extrabot 1`, `extrabot 2`, and `extrabot 3`. Lock empty seats before starting if
-you want fewer opponents.
+Practice server fills the open seats with Catan Agent players. Lock empty seats
+before starting if you want fewer opponents. In the browser, bots draw their
+names from Ali, Thomas, Mike, and Kidus.
 The lobby title shows the selected mode. On each robot's first decision its
 Python worker prints the native seat, policy class, and model identity in the
 terminal. The default and `--v10` report an identity ending in `+opponent-specific-premium-ladder`. The plain `--v10-ladder` reports `+multi-offer-premium-ladder`. Classic V9 reports `model=public-planner-v9+purchase-market-v1` with direct pricing and `model=public-planner-v9+purchase-market-v2` with negotiated pricing. Tournament-trained opponents report `model=human-tournament-v2`. V8 reports `model=public-planner-v8` followed by its enabled planner extensions.
