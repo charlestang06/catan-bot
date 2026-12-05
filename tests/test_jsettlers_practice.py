@@ -151,7 +151,7 @@ def test_practice_trades_with_two_sellers_then_builds(
     )
     java.chmod(0o755)
     result = subprocess.run(
-        [adapter / "play.sh", *args],
+        [adapter / "play.sh", "--desktop", *args],
         check=False,
         env={
             **os.environ,
@@ -271,7 +271,7 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
         )
         python.chmod(0o755)
     result = subprocess.run(
-        [str(adapter / "play.sh"), *args],
+        [str(adapter / "play.sh"), "--desktop", *args],
         check=False,
         env={
             **os.environ,
