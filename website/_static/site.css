@@ -72,3 +72,9 @@ figcaption{font-size:15px}
   .exchange{grid-template-columns:1fr}
   .exchange div+div{border-left:0;border-top:1px solid var(--line)}
 }
+
+.hero h1{font-size:clamp(48px,6.1vw,84px)}
+.headerlink{margin-inline-start:.35em;opacity:0;font-size:.65em}
+h2:hover .headerlink,h3:hover .headerlink,.headerlink:focus-visible{opacity:1}
+.py.class{margin-block:20px;border-left:2px solid var(--blue);padding-left:14px}
+.py.sig{overflow-wrap:anywhere;font-family:monospace}
