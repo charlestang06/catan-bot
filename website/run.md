@@ -1,4 +1,4 @@
-# Run it on your machine
+# Installation and usage
 
 Simulate a match, play in JSettlers2, or set up a reproducible policy comparison.
 
@@ -21,8 +21,6 @@ Use a release checkout for the published V10 commands. [Repository quickstart](h
 ```
 
 Choose **Play vs bots** in the browser. Pass `--desktop` before a policy flag to use desktop Practice. The default uses the individualized V10 ladder. Select `--v10-ladder` for the released plain ladder or `--v10-ladder-forecast` to try the hand-forecast variant. Follow the integration guide for Java and local installation details. [JSettlers2 guide](https://github.com/charlestang06/colonist-rl/blob/main/integrations/jsettlers/README.md)
-
-The site replays recorded decisions. The local Python simulator and JSettlers integration run the actual players.
 
 ## Compare a change
 

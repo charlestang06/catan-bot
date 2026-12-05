@@ -2,7 +2,7 @@
 
 A public-information Catan player. Run four-player games locally, play against the planner in JSettlers2, or compare a policy change on matched boards.
 
-[Project guide, trade replays, and research archive](https://charlestang06.github.io/colonist-rl/)
+[Python reference and project documentation](https://charlestang06.github.io/colonist-rl/)
 
 ## State-of-the-art benchmark status
 

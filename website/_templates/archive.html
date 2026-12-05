@@ -1,8 +1,0 @@
-<p>Browse by path or search by document title. Each entry opens the source file for this site build.</p>
-<label id="archive-filter" hidden>Filter documents <input type="search" placeholder="Try opening, market, or replay"></label>
-<p id="archive-count" role="status">{{ archive.documents|length }} documents</p>
-<ul id="archive-list">
-{% for document in archive.documents %}
-  <li><a href="{{ repository_url }}/blob/{{ archive.revision }}/{{ document.url }}">{{ document.title |e }}</a><br><small>{{ document.path |e }}</small></li>
-{% endfor %}
-</ul>

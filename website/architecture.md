@@ -1,12 +1,6 @@
-# How the agent thinks
+# Policy architecture
 
 The policy chooses one legal action at a time. It gets a new view whenever the engine advances.
-
-<div class="pipeline" aria-label="Decision pipeline">
-  <div><small>Observe</small><p>Read the board, public events, own hand, and legal moves.</p></div>
-  <div><small>Choose</small><p>Route the decision to the opening, economic, market, or tactical policy.</p></div>
-  <div><small>Apply and repeat</small><p>The engine validates the action and returns an updated view.</p></div>
-</div>
 
 ## The observation boundary
 

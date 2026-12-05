@@ -1,3 +1,6 @@
 # Research archive
 
-Find the original protocols, result notes, integration guides, and dataset documentation.
+Original protocols, results, integration guides, and dataset documentation, indexed at the Git commit used to build this site.
+
+```{research-archive}
+```

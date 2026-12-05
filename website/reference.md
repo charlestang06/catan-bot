@@ -1,22 +1,31 @@
-# Python reference
+# Python API reference
 
-These immutable records are the boundary between the simulator, adapters, and policies. The engine can use these records to describe a decision without giving the policy a mutable engine object.
+## `colonist_rl.contracts`
 
-## Observations
+The observation and action types shared by the simulator, policies, and adapters. Resource vectors store counts in wood, brick, sheep, wheat, and ore order. Trade offer baskets are oriented to the proposer.
 
-```{autoclass} colonist_rl.contracts.Observation
+```{automodule} colonist_rl.contracts
+:members:
+:undoc-members:
+:member-order: bysource
 ```
 
-```{autoclass} colonist_rl.contracts.DecisionContext
+## `colonist_rl.board`
+
+Hex topology and rules as immutable Python records. A board identifies tiles, vertices, and edges by integer index.
+
+```{automodule} colonist_rl.board
+:members:
+:undoc-members:
+:member-order: bysource
 ```
 
-## Actions and offers
+## `colonist_rl.dynamic_market`
 
-```{autoclass} colonist_rl.contracts.Action
+The simulator market manages offers, responses, and settlements for one game. Policies propose a price and audience using `QuoteRequest`. The game loop owns the `Market` and serializes its calls.
+
+```{automodule} colonist_rl.dynamic_market
+:members:
+:undoc-members:
+:member-order: bysource
 ```
-
-```{autoclass} colonist_rl.contracts.TradeOffer
-:members: for_player
-```
-
-Amounts are five-element vectors ordered wood, brick, sheep, wheat, and ore. A trade offer's `give` and `receive` are from the proposer's perspective. [Read the complete contracts](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/contracts.py).

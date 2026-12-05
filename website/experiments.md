@@ -1,6 +1,4 @@
-# What the experiments taught us
-
-The project moved from learning basic play to testing where targeted changes actually win more games.
+# Experiment results
 
 ## November · Make a playable baseline
 
@@ -18,11 +16,12 @@ Multi-offer V9 won **186/512** games versus **160/512** for single-offer V9, a p
 
 The published ladder tries prices in sequence. On 192 held-out boards, four seats per board gave 768 matched assignments per policy.
 
-<figure>
-  <div class="bar-row"><span>Pinned V9</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--size:33.07%"></span></span><strong>254/768</strong></div>
-  <div class="bar-row"><span>V10 ladder</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="--size:43.62%"></span></span><strong>335/768</strong></div>
-  <figcaption>Win share on the V10 qualification panel. The paired gain was 10.55 percentage points (95% interval +6.77 to +14.19).</figcaption>
-</figure>
+| Policy | Wins | Win rate |
+| --- | ---: | ---: |
+| Pinned V9 | 254/768 | 33.07% |
+| V10 plain ladder | 335/768 | 43.62% |
+
+The paired gain was 10.55 percentage points (95% interval +6.77 to +14.19). All 1,536 games resolved.
 
 A separate forecast-hand variant reduced outgoing-offer p95 latency from 35.52 to 22.06 ms in its screen and missed its win advancement criterion. [Qualification](https://github.com/charlestang06/colonist-rl/blob/v10.0.0/docs/experiments/v10-strength/QUALIFICATION.md) · [Forecast study](https://github.com/charlestang06/colonist-rl/blob/v10.0.0/docs/experiments/v10-pr34-compare/REPORT.md)
 
@@ -34,9 +33,16 @@ The individualized ladder is the default on main. In its 60-assignment simulated
 
 Frozen plain V10 won 29 of 32 games when facing three AlphaBots. In the reverse matchup, one AlphaBot won 1 of 32 against three V10s. This panel used AlphaBot’s native Rust referee, with a reduced trade menu and full-state search for AlphaBot. Separate Lanzenbrecher and Dobre pilots used two boards each. All 96 games across the three matchups resolved. These comparisons do not establish a general ranking across rules, search budgets, and opponents. [External benchmark report](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/v10-external-benchmarks/REPORT.md)
 
-## Compact play
+## Recorded V9 pricing decisions
 
-V11 is a separate on-device research line that studies smaller models for openings, ordinary decisions, and trading. The local research summary reports a **+14.32-point** paired gain over V10 in its incumbent panel (95% interval +10.59 to +18.14). In a separate production-market matchup against three original Lanzenbrecher opponents, V11 won **8/48** assignments and V10 won **12/48**. On Apple M3, the installed V11 recorded p95 latencies of 34.7 ms for ordinary decisions and 15.3 ms for openings. The local study and install-specific artifacts live under `docs/experiments/v11-compact-policy/` and `runs/v11-compact-policy-20261204/` when present in the research workspace.
+These are two development positions from the optional negotiated-pricing study. Both pricing policies were evaluated from the original turn owner's observation with the same opponent policies.
+
+| Board, turn | Direct price | Negotiated opening price |
+| --- | --- | --- |
+| 497620000, 30 | Seat 3 accepted wheat and ore for brick. | Seat 2 accepted ore for brick. The buyer kept its wheat and could still build a road. With one offer left, it opened at the two-card price. |
+| 497620001, 46 | Seat 1 accepted wood and brick for wheat, funding a city. | The same price settled. In separate probes, seat 1 refused each of the four legal one-card payments. |
+
+[Replay receipts and reproduction commands](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/negotiated-pricing/positions/README.md)
 
 ## Read a result in context
 
