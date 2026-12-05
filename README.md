@@ -2,6 +2,18 @@
 
 A public-information Catan player. Run four-player games locally, play against the planner in JSettlers2, or compare a policy change on matched boards.
 
+## State-of-the-art benchmark status
+
+**The released V10 plain price ladder is competitive with published four-player Catan bots.** Its strongest external result was against AlphaBot. Across eight matched boards, lone V10 won 29/32 games and lone AlphaBot won 1/32, a paired gap of **+87.5 percentage points** (95% board interval +75.0 to +96.9). AlphaBot used full-state search in its native Rust referee, which has a reduced trade menu.
+
+| Opponent | One V10 vs three opponents | One opponent vs three V10s |
+| --- | ---: | ---: |
+| AlphaBot, released checkpoint | **29/32** | 1/32 |
+| Lanzenbrecher `aru1cjq2`, hidden search at 64 iterations | 4/8 | **5/8** |
+| Dobre TPOMCP-TS-CR, reduced to 512 iterations | **8/8** | 0/8 |
+
+All 96 games finished. The Lanzenbrecher and Dobre pilots each used two boards, and the exact PSRO4 v2 four-player checkpoints were unavailable. An overall state-of-the-art ranking remains open. These results apply to the frozen plain `v10-ladder` from the `v10.0.0` release, with the current individualized default still to be tested in these external fields. [Benchmark report, game records, and reproduction commands](docs/experiments/v10-external-benchmarks/REPORT.md)
+
 ## Run
 
 Requires Python 3.11+. From the repository root:

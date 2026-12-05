@@ -1,0 +1,41 @@
+{
+  "study": "V10 vs reduced-budget StacSettlers TPOMCP-TS-CR",
+  "role": "development",
+  "boards": [
+    956740101
+  ],
+  "lineups": [
+    "VPPP",
+    "VVVP"
+  ],
+  "max_steps": 6000,
+  "max_game_seconds": 900,
+  "search_iterations": 512,
+  "threads_per_search": 4,
+  "v10": {
+    "selector": "v10-ladder",
+    "tag": "v10.0.0",
+    "commit": "b7ba843e822a42874f4cac659d0cd567f10f5d39",
+    "wheel_sha256": "e650306e0651641a505292599f2e07f53f6802de9d2ca768710e905a6eb14656"
+  },
+  "pomcp": {
+    "upstream_commit": "8185c5e8fb3d8feee5557e83d398423d92d9cc38",
+    "flags": "MCTS_FACTORED_BELIEF|MCTS_POMCP|MCTS_LIST_POMS|MCTS_PUCT|MCTS_Cp:4|MCTS_HUMAN_ACTION_TYPE_PDF_CONDITIONED_SEEDING|MCTS_HUMAN_ACTION_TYPE_PDF_SEEDING_TEMPERATURE:7|MCTS_TYPED_ROLLOUTS|MCTS_HUMAN_ACTION_TYPE_CONDITIONED_DIST_ROLLOUTS|MCTS_ITERATIONS:512|MCTS_THREADS:4|MCTS_OFFERS_LIMIT:3",
+    "type_pdf_sha256": "19b31c173ab7b449b0681576243cdbbede8f46d335307b88d0dc89a32ddfa748"
+  },
+  "referee": {
+    "open_seat_bridge_commit": "aabaa1912bd971265109e3eab15f9a340878142a",
+    "start_seat": 0,
+    "rules": "First accept in Stac chat, unlimited resources in bank, forced free roads, only rob players with cards, 10 VP. Hidden hands, VP cards and private discards. Board RNG starts from seed and shared game RNG (deck, dice, thefts) starts from seed xor a fixed constant. Dice and theft can diverge as branches consume chance differently."
+  },
+  "jar_sha256": "840674590e4d42c0775b4a89fe38e0f958dc833c54a991e9d766d95735a622c0",
+  "source_sha256": {
+    "open_seat_v10.py": "7719a8a7332d983625641bc9d69382acdc5b198797bebc748e8777ba5ecbceed",
+    "prepare_bridge.py": "aa924c9c161b49a4ca08d051ae05e94aa8e9511e5da832a06423059800fd5fcd",
+    "prepare_source.py": "31b02a2279b5b8f8e4043000f35031798dbc9188b610e04969d3fdeed513778b",
+    "run.py": "4990393d9643f82975881e299b39eaa1420bd96d1d3dd8015b9676e3f306997a",
+    "stac_v10.py": "f3247c72c35632d53d1890b0aa91a5286811610b67294e9891f3fcc8e048ce01"
+  },
+  "success_criteria": "Both lineups finish with 10 VP and no fallback, stall or bridge error; verify identical mapped board and hidden views.",
+  "budget_basis": "Early 10,000-iteration setup searches took 15\u201327 s each under concurrent load; lower budget chosen for this matched local study."
+}

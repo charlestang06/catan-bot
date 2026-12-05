@@ -1,0 +1,34 @@
+{
+  "study": "Released V10 ladder versus Eli6th AlphaBot in the native Rust referee",
+  "v10": {
+    "selector": "v10-ladder",
+    "tag": "v10.0.0",
+    "commit": "b7ba843e822a42874f4cac659d0cd567f10f5d39",
+    "wheel_sha256": "e650306e0651641a505292599f2e07f53f6802de9d2ca768710e905a6eb14656"
+  },
+  "opponent": {
+    "commit": "021279c56834b6203480e5292e1de7246e47bd68",
+    "checkpoint": "models/catan-512.ctnn",
+    "checkpoint_sha256": "21f3b380786a53998172896caac44191dea3d44efd11d3bf8c92150d8b18c8a5",
+    "candidates": 8,
+    "playouts_per_candidate": 96,
+    "playout_turn_cap": 300,
+    "information": "native perfect-information game state, including RNG and development-deck order"
+  },
+  "referee": "Eli6th catan-core at opponent commit. 10 VP, native game/chance seed. Rust affordability-gated trade replies, no counteroffers; up to three original offers per turn; only 1\u20132 of one resource for one of another. V10 publishes preferred terms only if representable and retains audiences and recipient order.",
+  "info_v10": "own private hand and deck-card counts, public board, actions and resource flows, and view-specific robber/discard history. Native prompt only among players that can afford the ask.",
+  "max_turns": 1000,
+  "max_steps": 10000,
+  "pythonhashseed": 917406,
+  "adapter_sha256": "60e25511f870baf464cfaab4ef06d4f81e6a2157b10923b055a6aed534a21275",
+  "referee_adapter_sha256": "fb21d9f6cb74f0cced3f9faac7637356bb4a363b9a89381cb7d8d13865fcd45d",
+  "role": "development",
+  "boards": [
+    956739900
+  ],
+  "lineups": [
+    "VAAA",
+    "VVAV"
+  ],
+  "success_criteria": "Both reciprocal lineups reach 10 VP with a legal winner and no adapter failure; exercise V10 offer/response and native trading."
+}

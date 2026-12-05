@@ -4,6 +4,7 @@ Use this index to find a study. Each row uses its own opponents and boards. For 
 
 | Area | Finding | Evidence |
 | --- | --- | --- |
+| V10 external four-player benchmarks | The released plain ladder won 29/32 as a lone player against AlphaBot, 4/8 against Lanzenbrecher and 8/8 against reduced-budget Dobre POMCP. All 96 games across reciprocal fields finished. | [External opponents, paired results and game records](v10-external-benchmarks/REPORT.md) |
 | Stable V10 playing policy | V10 won 335 of 768 matched assignments versus 254 for pinned V9, with a gain of 10.55 percentage points (95% interval +6.77 to +14.19). | [Held-out qualification, field results and original games](v10-strength/QUALIFICATION.md) |
 | Opponent-specific price ladder | Learning from each seller’s completed trades and explicit refusals changed 504 of 2,370 offer decisions. It closed 610 deals versus 592 for the plain ladder. It won 27/60 versus the plain ladder’s 28/60 and V9’s 23/60. | [Independent development study, paired outcomes and receipts](https://github.com/charlestang06/colonist-rl/blob/5bee08b0d229591449f304374b8248bdb6150ee3/docs/experiments/v10-opponent-ladder/REPORT.md) |
 | V10 combined research player | Paid 9.9% less per card acquired and won 16/48 against pinned V9’s 22/48 across the three benchmark fields. Available as `v10-pilot`. | [V10 pilot and receipts](v10/README.md) |

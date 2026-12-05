@@ -1,0 +1,159 @@
+{
+  "fields": {
+    "V": {
+      "expected": 32,
+      "resolved": 32,
+      "lone_wins": 29,
+      "wins": {
+        "V": 29,
+        "A": 3
+      },
+      "seat_games": {
+        "A": 96,
+        "V": 32
+      }
+    },
+    "A": {
+      "expected": 32,
+      "resolved": 32,
+      "lone_wins": 1,
+      "wins": {
+        "V": 31,
+        "A": 1
+      },
+      "seat_games": {
+        "A": 32,
+        "V": 96
+      }
+    }
+  },
+  "unresolved": [],
+  "boards": [
+    {
+      "seed": 956740000,
+      "v10_lone_wins": 4,
+      "opponent_lone_wins": 0,
+      "difference": 1.0
+    },
+    {
+      "seed": 956740001,
+      "v10_lone_wins": 4,
+      "opponent_lone_wins": 0,
+      "difference": 1.0
+    },
+    {
+      "seed": 956740002,
+      "v10_lone_wins": 3,
+      "opponent_lone_wins": 0,
+      "difference": 0.75
+    },
+    {
+      "seed": 956740003,
+      "v10_lone_wins": 3,
+      "opponent_lone_wins": 1,
+      "difference": 0.5
+    },
+    {
+      "seed": 956740004,
+      "v10_lone_wins": 3,
+      "opponent_lone_wins": 0,
+      "difference": 0.75
+    },
+    {
+      "seed": 956740005,
+      "v10_lone_wins": 4,
+      "opponent_lone_wins": 0,
+      "difference": 1.0
+    },
+    {
+      "seed": 956740006,
+      "v10_lone_wins": 4,
+      "opponent_lone_wins": 0,
+      "difference": 1.0
+    },
+    {
+      "seed": 956740007,
+      "v10_lone_wins": 4,
+      "opponent_lone_wins": 0,
+      "difference": 1.0
+    }
+  ],
+  "seat_pairs": {
+    "v10_only": 28,
+    "neither_lone_wins": 3,
+    "both_lone_win": 1
+  },
+  "paired": {
+    "mean_lone_rate_difference": 0.875,
+    "percentile_interval_95": [
+      0.75,
+      0.96875
+    ],
+    "exact_sign_flip_p": 0.0078125
+  },
+  "activity": [
+    {
+      "lone": "V",
+      "A": {
+        "seat_games": 96,
+        "trading": {
+          "acceptances": 153,
+          "incoming_deals": 127,
+          "declines": 183,
+          "bank_trades": 398
+        },
+        "timed_calls": 6753,
+        "mean_ms": 403.35222005034797,
+        "max_ms": 5389.798,
+        "median_seat_game_p95_ms": 1578.735
+      },
+      "V": {
+        "seat_games": 32,
+        "trading": {
+          "offers": 248,
+          "multi_recipient_offers": 114,
+          "outgoing_deals": 127,
+          "unrepresentable_proposals": 1005,
+          "bank_trades": 237
+        },
+        "timed_calls": 2940,
+        "mean_ms": 58.86141632653061,
+        "max_ms": 3009.422,
+        "median_seat_game_p95_ms": 180.222
+      }
+    },
+    {
+      "lone": "A",
+      "A": {
+        "seat_games": 32,
+        "trading": {
+          "bank_trades": 161,
+          "declines": 200,
+          "acceptances": 187,
+          "incoming_deals": 177
+        },
+        "timed_calls": 2468,
+        "mean_ms": 369.7085299837925,
+        "max_ms": 7621.996,
+        "median_seat_game_p95_ms": 1311.557
+      },
+      "V": {
+        "seat_games": 96,
+        "trading": {
+          "unrepresentable_proposals": 2505,
+          "offers": 888,
+          "multi_recipient_offers": 461,
+          "outgoing_deals": 337,
+          "acceptances": 190,
+          "incoming_deals": 160,
+          "declines": 602,
+          "bank_trades": 495
+        },
+        "timed_calls": 8746,
+        "mean_ms": 59.14024113880631,
+        "max_ms": 2388.073,
+        "median_seat_game_p95_ms": 239.495
+      }
+    }
+  ]
+}
