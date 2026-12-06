@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-usage="Usage: $0 [--desktop] [--v10 | --v10-joke | --v10-ladder | --v10-ladder-forecast | --v10-joint-hand-forecast | --v10-stock-hands | --v10-pilot | --v9-hand-forecast | --v10-hand-forecast | --v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --learned-contests | --v9-dynamic-control | --v9-discard-heuristic | --v9-discard-value | --v9-discard-search | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V10 individualized price ladder)"
+usage="Usage: $0 [--desktop] [--v12 [--smoke] | --v10 | --v10-joke | --v10-ladder | --v10-ladder-forecast | --v10-joint-hand-forecast | --v10-stock-hands | --v10-pilot | --v9-hand-forecast | --v10-hand-forecast | --v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --learned-contests | --v9-dynamic-control | --v9-discard-heuristic | --v9-discard-value | --v9-discard-search | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V10 individualized price ladder)"
 desktop=false
 if [[ "${1:-}" == --desktop ]]; then
     desktop=true
     shift
 fi
 
+native=false
 case "$#:${1:-}" in
+    1:--v12|2:--v12)
+        if [[ $# == 2 && "$2" != --smoke ]]; then echo "$usage" >&2; exit 2; fi
+        native=true
+        shift ;;
     0:|1:--v10) export CATAN_PRACTICE_OPPONENT=v10 ;;
     1:--v9|1:--dynamic-trading) export CATAN_PRACTICE_OPPONENT=v9-dynamic ;;
     1:--negotiated-pricing) export CATAN_PRACTICE_OPPONENT=v9-negotiated ;;
@@ -41,6 +46,11 @@ if [[ ! -x "$python" ]]; then
     uv sync --locked
 fi
 
+export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
+if [[ "$native" == true ]]; then
+    "$python" -B -m colonist_rl v12 --verify >/dev/null
+fi
+
 mkdir -p "$runtime/build"
 verify_jar() {
     local actual
@@ -66,11 +76,23 @@ else
     verify_jar "$jar"
 fi
 
+if [[ "$native" == true ]]; then
+    build=$(mktemp -d "$runtime/v12-build.XXXXXX")
+    trap 'rm -rf -- "$build"' EXIT
+    javac --release 11 -encoding UTF-8 -cp "$jar" -d "$build" \
+        integrations/jsettlers/java/colonist/jsettlers/*.java \
+        integrations/jsettlers/java/soc/client/PlannerPractice.java \
+        integrations/jsettlers/v12/java/{osp/jsettlers,soc/client}/*.java
+    java_opts=(-Dosp.publicPracticeObservations=true "-Dosp.v12.python=$python")
+    if [[ "${1:-}" == --smoke ]]; then java_opts+=(-Djava.awt.headless=true); fi
+    java "${java_opts[@]}" -cp "$build:$jar" soc.client.NativePractice "$@"
+    exit $?
+fi
+
 javac --release 8 -encoding UTF-8 -cp "$jar" -d "$runtime/build" \
     integrations/jsettlers/java/colonist/jsettlers/*.java \
     integrations/jsettlers/java/soc/client/PlannerPractice.java
 
-export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 replay_dir=
 if [[ "${CATAN_REPLAY:-false}" == true ]]; then
     replay_dir="$runtime/replays"

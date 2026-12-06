@@ -10,6 +10,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.nio.file.Paths;
 import java.util.Properties;
+import java.util.function.Supplier;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -19,40 +20,44 @@ import soc.server.SOCServer;
 import soc.util.Version;
 
 /** Starts the stock Swing desktop with an agent-backed in-process Practice server. */
-public final class PlannerPractice extends SOCPlayerClient {
+public class PlannerPractice extends SOCPlayerClient {
     @Override
     public boolean startPracticeGame(String name, SOCGameOptionSet options, boolean mainPanelActive) {
         ClientNetwork network = getNet();
         if (network.practiceServer == null) {
-            String directory = System.getProperty("catan.replayDir", "");
-            network.practiceServer = directory.isEmpty()
-                    ? new SOCServer(SOCServer.PRACTICE_STRINGPORT, properties())
-                    : new PracticeReplayServer(SOCServer.PRACTICE_STRINGPORT, properties(), Paths.get(directory));
+            network.practiceServer = createPracticeServer();
             network.practiceServer.start();
         }
         return super.startPracticeGame(name, options, mainPanelActive);
     }
 
-    private static Properties properties() {
+    protected SOCServer createPracticeServer() {
+        String directory = System.getProperty("catan.replayDir", "");
+        return directory.isEmpty()
+                ? new SOCServer(SOCServer.PRACTICE_STRINGPORT, properties(PlannerClient.class.getName()))
+                : new PracticeReplayServer(SOCServer.PRACTICE_STRINGPORT,
+                        properties(PlannerClient.class.getName()), Paths.get(directory));
+    }
+
+    protected static Properties properties(String robotClass) {
         Properties props = new Properties();
         props.setProperty(SOCServer.PROP_JSETTLERS_STARTROBOTS, "0");
         props.setProperty(SOCServer.PROP_JSETTLERS_BOTS_START3P,
-                "3," + PlannerClient.class.getName());
+                "3," + robotClass);
         props.setProperty(SOCServer.PROP_JSETTLERS_BOTS_TIMEOUT_TURN, "180");
         props.setProperty(SOCServer.PROP_JSETTLERS_GAME_DISALLOW_6PLAYER, "Y");
         props.setProperty(SOCServer.PROP_JSETTLERS_GAME_DISALLOW_SEA__BOARD, "Y");
         return props;
     }
 
-    private static void showDesktop() {
+    protected static void showDesktop(Supplier<PlannerPractice> clientFactory, String opponent) {
         try {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Exception ignored) {
             // The default Swing look and feel remains available.
         }
 
-        PlannerPractice client = new PlannerPractice();
-        String opponent = PlannerClient.opponentLabel();
+        PlannerPractice client = clientFactory.get();
         JFrame frame = new JFrame("JSettlers " + Version.version() + " · " + opponent);
         int scale = SwingMainDisplay.checkDisplayScaleFactor(frame);
         SwingMainDisplay.scaleUIManagerFonts(scale);
@@ -74,6 +79,6 @@ public final class PlannerPractice extends SOCPlayerClient {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(PlannerPractice::showDesktop);
+        SwingUtilities.invokeLater(() -> showDesktop(PlannerPractice::new, PlannerClient.opponentLabel()));
     }
 }

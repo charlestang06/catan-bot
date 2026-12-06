@@ -117,3 +117,13 @@ placements, offers, completed trades with both sides of the exchange, robber mov
 and plays, road lengths, award holders and public points. A completed match
 ends with the server's final scores, including revealed victory points.
 Private draws and chat stay out of the file. Recording starts with a new game.
+
+## Play a desktop game against V12
+
+On Apple Silicon, configure the authorized native Compact256 package as described in the [V12 setup guide](../../website/run.md). From the repository root, open the Swing client with three V12 opponents.
+
+```sh
+./integrations/jsettlers/play.sh --v12
+```
+
+Choose **Practice Game (against robots)** in the lobby. Create a classic four-player game, sit in any seat, and start the game. Each robot runs its own 256-visit native worker. JSettlers handles player trades asynchronously. The server announces revised prices and completed discard resources to the whole table. Run `./integrations/jsettlers/play.sh --v12 --smoke` to verify the package, compile the bridge, and check the three local robot connections.
