@@ -12,7 +12,6 @@
 
 Multi-offer V9 won **186/512** games versus **160/512** for single-offer V9, a paired gain of **5.08 percentage points** (95% interval +0.39 to +9.77). The effect varied with the opponents. A follow-up that tried cheaper opening prices reduced cards paid per card acquired from 1.25 to 1.19. It won **198/512** versus **186/512** for direct pricing, with a paired interval of −0.59 to +5.27 points. Negotiated pricing remains optional in this checkout. [Dynamic market](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/dynamic-market-arena/README.md) · [Negotiated pricing](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/negotiated-pricing/README.md)
 
-(v10-release-results)=
 ## V10 release
 
 The published ladder tries prices in sequence. On 192 held-out boards, four seats per board gave 768 matched assignments per policy.
