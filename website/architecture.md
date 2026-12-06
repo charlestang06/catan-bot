@@ -1,33 +1,50 @@
-# Policy architecture
+# How a turn works
 
-The policy chooses one legal action at a time. It gets a new view whenever the engine advances.
+The **referee** knows the full game state and enforces the rules. The **policy** sees a snapshot from one player's seat and chooses what that player should do.
 
-## The observation boundary
+```text
+                Referee
+                   |
+      board + own cards + legal moves
+                   v
+                Policy
+              /        \
+        choose a move   propose a trade
+              \        /
+                   v
+       Referee applies the result
+                   |
+          updated player view
+```
 
-The engine keeps the complete state so it can enforce the rules. A player gets an immutable, seat-specific observation. Public actions can narrow the possibilities for rival hands. A public trade reveals an exchange, while a hidden steal leaves uncertainty about which resource changed hands. Evaluation-only native opponents can have privileged access and are labeled as such. [Simulator](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/simulator.py) · [Beliefs](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/beliefs.py)
+## Follow a turn
 
-## The V10 player on main
+Suppose the agent has wood, sheep, and wheat. It needs brick for a settlement and has an open site connected to its road. This is an illustrative position.
 
-V10 keeps V9’s opening, spending, robber, incoming-trade and discard policies. Its main change is how it makes offers. An offer can ask for two cards in return for one. If it fails, the ladder can change the price or audience, and the last invitation can use a direct price when available. The individualized ladder uses each opponent’s settled trades and explicit refusals. Silence on a group offer leaves that opponent’s response unknown. Select `v10-ladder` for the plain release policy. [Price ladder source](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/v10_market.py)
+1. **Read the position.** The agent can see the site, road, and cards in its own hand. It can see how many cards each rival holds.
+2. **Check the available moves.** Building the settlement becomes legal once it has brick. It can choose another legal move or try a trade.
+3. **Price the trade.** The market policy asks which rivals might have brick and what they might take in return. Selling the wheat would make the settlement unaffordable again.
+4. **Resolve the offer.** Invited players see their own copies of the offer and respond. The market can settle with one eligible partner per offer.
+5. **Read the board again.** After a trade or build, the agent gets a fresh view and chooses its next action. It can build, trade again within the turn limit, or end its turn.
 
-## One policy, several kinds of decisions
+## What the agent can infer
 
-| Situation | What V9 weighs |
-|---|---|
-| Opening placement | A graph neural network ranks legal settlement sites. Board connectivity matters because a site touches several hexes and roads link intersections. |
-| After rolling | Protect an available proven finish. Otherwise weigh outgoing offers, purchases, bank trades, or holding cards for a stronger future action. |
-| Incoming offer | Compare economic benefit for the two sides and veto a deal that enables a proven opponent win. |
-| Outgoing offer | Choose a price and audience around a purchase, process replies, then reevaluate with the updated hand. |
-| Tactical decision | Use phase-specific rules for actions such as discarding or choosing where to move the robber. |
+- A public trade reveals which cards changed hands. A hidden steal reveals a transfer without telling every observer the resource.
+- A **belief** represents possible rival hands consistent with information available to the acting player. The agent can use it to estimate whether someone can pay.
+- A rival who can pay can still decline. The trade policy treats ability to pay and willingness to trade as different questions.
+- Some native benchmark opponents receive privileged state. Check the rules of a matchup before interpreting its results.
 
-[Policy implementation](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/planner/v9.py) · [Outgoing trade policy](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/dynamic_trade_policy.py)
+## Where decisions go
 
-## When the policy looks ahead
+| Decision | Role |
+| --- | --- |
+| Starting settlement and road | Establish production and leave useful expansion routes. |
+| Roll or play a card | Handle the current phase, including possible Knight plays. |
+| Discard or move the robber | Keep useful resources, block production, and pick a legal victim. |
+| Build, buy, trade with the bank, or wait | Spend resources on points or future production. |
+| Make, answer, or settle a player trade | Decide what to exchange, with whom, and when to stop asking. |
+| Finish the game | Preserve a sequence that can win on this turn when the policy proves one. |
 
-For eligible spending decisions, V9 compares candidate actions on 12 shared sampled futures extending five own turns. If one branch gets lucky dice, the other branch faces the same sampled dice too. A candidate must clear an improvement margin to override the proposed action. The model's estimates and the simulation's choices both affect the outcome.
+The [version guide](agents.md) shows which rule, model, or search handles each of these decisions.
 
-Production dynamic V9 can submit up to three offers, invite up to three players per offer, and exchange up to two cards on each side. Each accepted offer settles with one partner. Once the cards move, the player can reconsider whether to build or trade again. [Market study](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/dynamic-market-arena/README.md)
-
-## How learning fits in
-
-The V9 hybrid uses trained components for specific decisions alongside explicit rules and search. The separate recurrent PPO learner trains a policy from simulated experience. The four-player end-to-end graph experiments learn from demonstrations and self-play, including opening, purchase and trade choices. An improvement in reproducing a teacher's action or predicting future resources is an intermediate result. Strength comes from complete games on independent boards. [Learning protocol](https://github.com/charlestang06/colonist-rl/blob/main/docs/learning-protocol.md) · [Training history](https://github.com/charlestang06/colonist-rl/blob/main/docs/training-history-through-checkpoint08.md)
+[Simulator source](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/simulator.py) · [Market source](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/dynamic_market.py) · [Python reference](reference.rst)

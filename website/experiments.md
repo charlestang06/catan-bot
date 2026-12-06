@@ -1,18 +1,18 @@
 # Experiment results
 
-## November · Make a playable baseline
+## Early studies
 
-Early work separated the game engine, observations, legal actions, and policies so the same player could be tested on frozen boards. Researchers tried warm-starting a learner from examples, training it with self-play, improving value estimates, and simulating public futures. Several lookahead approaches hit runtime limits or failed to improve wins. [Learning pilot](https://github.com/charlestang06/colonist-rl/blob/main/docs/learning-pilot-2026-11-04.md) · [Decision log](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/DECISION-LOG.md)
-
-## December · Improve decisions around the board
-
-Targeting a specific destination helped roads lead to purchases. The promoted road policy converted 54 first roads into target purchases versus 22 before the change, across 128 matched assignments. Both policies won 50. In the opening experiments, self-supervised learning improved resource production forecasts from 3.64 to 0.59 cards of error per resource per 36 rolls, while both openers won 33 of 128 against V8. These studies show how a measurable improvement in a particular decision can coexist with a tie over whole games. [Road study](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/destination-policy-promotion-2026-12-03/RESULT.md) · [Opening forecast](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/hexn-reproduction/OPENING-REPAIR.md)
+| Question | Result |
+| --- | --- |
+| Can the agent learn from examples and simulated games? | The early work established a learning baseline. Later lookahead tests sometimes ran out of time before gameplay. [Learning pilot](https://github.com/charlestang06/colonist-rl/blob/main/docs/learning-pilot-2026-11-04.md) |
+| Does aiming a road at a specific build help? | Target purchases rose from 22 to 54 in 128 assignments. Both policies won 50. [Road study](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/destination-policy-promotion-2026-12-03/RESULT.md) |
+| Do better opening forecasts win more games? | Production error fell from 3.64 to 0.59 cards per resource per 36 rolls. Both openers won 33/128 against V8. [Opening forecast](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/hexn-reproduction/OPENING-REPAIR.md) |
 
 ## V9 · Add room to negotiate
 
 Multi-offer V9 won **186/512** games versus **160/512** for single-offer V9, a paired gain of **5.08 percentage points** (95% interval +0.39 to +9.77). The effect varied with the opponents. A follow-up that tried cheaper opening prices reduced cards paid per card acquired from 1.25 to 1.19. It won **198/512** versus **186/512** for direct pricing, with a paired interval of −0.59 to +5.27 points. Negotiated pricing remains optional in this checkout. [Dynamic market](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/dynamic-market-arena/README.md) · [Negotiated pricing](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/negotiated-pricing/README.md)
 
-## V10 · Test the price ladder
+## V10 release
 
 The published ladder tries prices in sequence. On 192 held-out boards, four seats per board gave 768 matched assignments per policy.
 
@@ -44,8 +44,4 @@ These are two development positions from the optional negotiated-pricing study. 
 
 [Replay receipts and reproduction commands](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/negotiated-pricing/positions/README.md)
 
-## Read a result in context
-
-Match each challenger with its control on the same board, seat, opponent lineup and chance streams. Count assignments won only by the challenger and those won only by the control. The difference divided by the number of pairs is the paired win-rate change. When four seats share a board, resample whole boards for a bootstrap interval. Record unresolved games and latency alongside wins.
-
-The original neural checkpoint evaluator uses a separate single-offer game. Production-market neural comparisons use the shared runner with frozen checkpoints that satisfy its lineage checks. Keep the historical numbers with their original rules and seed cohorts. [Shared research protocol](https://github.com/charlestang06/colonist-rl/blob/main/docs/v9-research.md) · [Experiment index](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/README.md)
+See [Evaluation and training](method.md) for how the comparisons are run.

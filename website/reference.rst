@@ -1,6 +1,24 @@
 Python API reference
 ====================
 
+Start with :class:`~colonist_rl.contracts.Observation` for what a player
+can see, :class:`~colonist_rl.contracts.Action` for what it can do, and
+:class:`~colonist_rl.dynamic_market.Market` for exchanging cards.
+See the :doc:`turn guide <architecture>` for how they fit together.
+
+Read an offer from either seat
+------------------------------
+
+.. code-block:: python
+
+   from colonist_rl.contracts import TradeOffer
+
+   # Seat 0 offers one ore for one brick to seat 2.
+   offer = TradeOffer("example", 0, 2, (0, 0, 0, 0, 1), (0, 1, 0, 0, 0))
+   pay, get = offer.for_player(2)
+   assert pay == (0, 1, 0, 0, 0)  # Seat 2 pays one brick.
+   assert get == (0, 0, 0, 0, 1)  # Seat 2 receives one ore.
+
 ``colonist_rl.contracts``
 -------------------------
 
