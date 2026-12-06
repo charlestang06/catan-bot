@@ -11,7 +11,7 @@ Colonist RL is a four-player Catan agent. It sees the board, its own cards, and 
 
 - [Compare V8 through V11](agents.md) to see what changed in openings, ordinary play, and trading.
 - [Find matched-game results and original experiments](experiments.md).
-- [Browse the Python API](reference.rst).
+- [Find the code, tests, and data behind a feature](repository.md) or [browse the Python API](reference.rst).
 
 ## Browse the repository
 
@@ -27,6 +27,7 @@ run
 jsettlers-walkthrough
 architecture
 adapters
+repository
 agents
 ```
 

@@ -4,12 +4,12 @@ from pathlib import Path
 import sys
 
 from docutils import nodes
-from docutils.parsers.rst import Directive
+from sphinx.util.docutils import SphinxDirective
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from build_archive import build_archive
+from build_archive import archive_outdated, archive_source, localize_guide_links, prepare_archive, render_document
 from repository_links import linkcode_resolve, repository_role, revision
 
 project = "Colonist RL"
@@ -21,28 +21,29 @@ autodoc_typehints = "none"
 myst_heading_anchors = 3
 
 
-class ResearchArchive(Directive):
-    """Render the repository's Markdown index as a standard Sphinx list."""
+class RepositoryDocument(SphinxDirective):
+    """Render original Markdown inside the Sphinx page."""
+
+    required_arguments = 1
 
     def run(self):
-        archive = build_archive()
-        base = (
-            "https://github.com/charlestang06/colonist-rl/blob/"
-            + archive["revision"]
-        )
-        listing = nodes.bullet_list()
-        for document in archive["documents"]:
-            entry = nodes.paragraph()
-            entry += nodes.reference("", document["title"], refuri=f"{base}/{document['url']}")
-            entry += nodes.Text(" ")
-            entry += nodes.literal("", document["path"])
-            listing += nodes.list_item("", entry)
-        return [listing]
+        docname, _, path, revision, text = self.env.app.repository_catalog[int(self.arguments[0])]
+        html = render_document(self.env.app, docname, revision, path, text)
+        return [nodes.raw("", html, format="html")]
+
+
+def localize_included_links(app, relative_path, parent_docname, source):
+    localize_guide_links(app, parent_docname, source)
 
 
 def setup(app):
     app.add_config_value("repository_revision", revision(), "env")
-    app.add_directive("research-archive", ResearchArchive)
     app.add_role("repo", repository_role)
+    app.add_directive("repository-document", RepositoryDocument)
+    app.connect("builder-inited", prepare_archive)
+    app.connect("source-read", archive_source)
+    app.connect("include-read", localize_included_links)
+    app.connect("env-get-outdated", archive_outdated)
+
 
 myst_fence_as_directive = ["mermaid"]

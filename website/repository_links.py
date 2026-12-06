@@ -9,7 +9,7 @@ from urllib.parse import quote
 from docutils import nodes
 from docutils.utils import unescape
 
-from build_archive import ROOT, git
+from build_archive import ROOT, git, page_name
 
 REPOSITORY = "https://github.com/charlestang06/colonist-rl"
 
@@ -65,7 +65,14 @@ def repository_role(name, rawtext, text, lineno, inliner, options=None, content=
     if error:
         message = inliner.reporter.error(error, line=lineno)
         return [inliner.problematic(rawtext, rawtext, message)], [message]
-    return [nodes.reference(rawtext, label or symbol or path, refuri=source_url(path, fragment))], []
+    env = inliner.document.settings.env
+    if path in env.app.repository_sources and not symbol:
+        uri = env.app.builder.get_relative_uri(env.docname, page_name(path))
+        if fragment:
+            uri += f"#{quote(fragment)}"
+    else:
+        uri = source_url(path, fragment)
+    return [nodes.reference(rawtext, label or symbol or path, refuri=uri)], []
 
 
 def linkcode_resolve(domain, info):
