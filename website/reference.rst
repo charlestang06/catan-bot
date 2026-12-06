@@ -4,6 +4,7 @@ Python API reference
 Start with :class:`~colonist_rl.contracts.Observation` for what a player
 can see, :class:`~colonist_rl.contracts.Action` for what it can do, and
 :class:`~colonist_rl.dynamic_market.Market` for exchanging cards.
+The source links beside API entries open the defining lines in GitHub.
 See the :doc:`turn guide <architecture>` for how they fit together.
 
 Read an offer from either seat

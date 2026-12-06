@@ -13,6 +13,8 @@ Each version guide explains how the player makes decisions, what changed from th
 
 **On GitHub `main`**, the default is the individualized V10 ladder. The **`v10.0.0` release** defaults to the plain ladder. The [V11 chapter](v11.md) describes a separately qualified Apple M3 research configuration.
 
+See {repo}`the simulator CLI <src/colonist_rl/cli.py::main>` and {repo}`the JSettlers launcher <integrations/jsettlers/play.sh>` for policy selection.
+
 ```{toctree}
 :maxdepth: 1
 

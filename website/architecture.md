@@ -49,4 +49,17 @@ Suppose the agent has wood, sheep, and wheat. It needs brick for a settlement an
 
 The [version guide](agents.md) shows which rule, model, or search handles each of these decisions.
 
-[Simulator source](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/simulator.py) · [Market source](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/dynamic_market.py) · [Python reference](reference.rst)
+{repo}`Simulator source <src/colonist_rl/simulator.py>` · {repo}`Market source <src/colonist_rl/dynamic_market.py>` · [Python reference](reference.rst)
+
+### Follow an offer through the implementation
+
+The simulator reads a seat-specific {py:class}`~colonist_rl.contracts.Observation` with its current legal actions. {py:meth}`~colonist_rl.dynamic_market.Market.response_view` builds the invited seat’s view, then {py:meth}`~colonist_rl.dynamic_market.Market.select` checks the proposer’s choice before settling.
+
+```{literalinclude} ../src/colonist_rl/dynamic_market.py
+:language: python
+:pyobject: Quote.for_seat
+:dedent:
+:caption: Quote.for_seat in dynamic_market.py
+```
+
+Follow {repo}`the simulator’s observation builder <src/colonist_rl/simulator.py::FourPlayerGame.observe>`, {repo}`the seat-specific offer conversion <src/colonist_rl/dynamic_market.py::Quote.for_seat>`, and {repo}`the test that settles one seller and then makes another trade <tests/test_dynamic_market.py::test_two_willing_sellers_one_settlement_then_another_trade_and_purchase>`.

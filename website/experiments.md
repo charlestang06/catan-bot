@@ -4,13 +4,13 @@
 
 | Question | Result |
 | --- | --- |
-| Can the agent learn from examples and simulated games? | The early work established a learning baseline. Later lookahead tests sometimes ran out of time before gameplay. [Learning pilot](https://github.com/charlestang06/colonist-rl/blob/main/docs/learning-pilot-2026-11-04.md) |
-| Does aiming a road at a specific build help? | Target purchases rose from 22 to 54 in 128 assignments. Both policies won 50. [Road study](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/destination-policy-promotion-2026-12-03/RESULT.md) |
-| Do better opening forecasts win more games? | Production error fell from 3.64 to 0.59 cards per resource per 36 rolls. Both openers won 33/128 against V8. [Opening forecast](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/hexn-reproduction/OPENING-REPAIR.md) |
+| Can the agent learn from examples and simulated games? | The early work established a learning baseline. Later lookahead tests sometimes ran out of time before gameplay. {repo}`Learning pilot <docs/learning-pilot-2026-11-04.md>` |
+| Does aiming a road at a specific build help? | Target purchases rose from 22 to 54 in 128 assignments. Both policies won 50. {repo}`Road study <docs/experiments/destination-policy-promotion-2026-12-03/RESULT.md>` |
+| Do better opening forecasts win more games? | Production error fell from 3.64 to 0.59 cards per resource per 36 rolls. Both openers won 33/128 against V8. {repo}`Opening forecast <docs/experiments/hexn-reproduction/OPENING-REPAIR.md>` |
 
 ## V9 · Add room to negotiate
 
-Multi-offer V9 won **186/512** games versus **160/512** for single-offer V9, a paired gain of **5.08 percentage points** (95% interval +0.39 to +9.77). The effect varied with the opponents. A follow-up that tried cheaper opening prices reduced cards paid per card acquired from 1.25 to 1.19. It won **198/512** versus **186/512** for direct pricing, with a paired interval of −0.59 to +5.27 points. Negotiated pricing remains optional in this checkout. [Dynamic market](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/dynamic-market-arena/README.md) · [Negotiated pricing](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/negotiated-pricing/README.md)
+Multi-offer V9 won **186/512** games versus **160/512** for single-offer V9, a paired gain of **5.08 percentage points** (95% interval +0.39 to +9.77). The effect varied with the opponents. A follow-up that tried cheaper opening prices reduced cards paid per card acquired from 1.25 to 1.19. It won **198/512** versus **186/512** for direct pricing, with a paired interval of −0.59 to +5.27 points. Negotiated pricing remains optional in this checkout. {repo}`Dynamic market <docs/experiments/dynamic-market-arena/README.md>` · {repo}`Negotiated pricing <docs/experiments/negotiated-pricing/README.md>`
 
 ## V10 release
 
@@ -31,7 +31,7 @@ The individualized ladder is the default on main. In its 60-assignment simulated
 
 ## External opponents
 
-Frozen plain V10 won 29 of 32 games when facing three AlphaBots. In the reverse matchup, one AlphaBot won 1 of 32 against three V10s. This panel used AlphaBot’s native Rust referee, with a reduced trade menu and full-state search for AlphaBot. Separate Lanzenbrecher and Dobre pilots used two boards each. All 96 games across the three matchups resolved. These comparisons do not establish a general ranking across rules, search budgets, and opponents. [External benchmark report](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/v10-external-benchmarks/REPORT.md)
+Frozen plain V10 won 29 of 32 games when facing three AlphaBots. In the reverse matchup, one AlphaBot won 1 of 32 against three V10s. This panel used AlphaBot’s native Rust referee, with a reduced trade menu and full-state search for AlphaBot. Separate Lanzenbrecher and Dobre pilots used two boards each. All 96 games across the three matchups resolved. These comparisons do not establish a general ranking across rules, search budgets, and opponents. {repo}`External benchmark report <docs/experiments/v10-external-benchmarks/REPORT.md>`
 
 ## Recorded V9 pricing decisions
 
@@ -42,6 +42,10 @@ These are two development positions from the optional negotiated-pricing study. 
 | 497620000, 30 | Seat 3 accepted wheat and ore for brick. | Seat 2 accepted ore for brick. The buyer kept its wheat and could still build a road. With one offer left, it opened at the two-card price. |
 | 497620001, 46 | Seat 1 accepted wood and brick for wheat, funding a city. | The same price settled. In separate probes, seat 1 refused each of the four legal one-card payments. |
 
-[Replay receipts and reproduction commands](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/negotiated-pricing/positions/README.md)
+{repo}`Replay receipts and reproduction commands <docs/experiments/negotiated-pricing/positions/README.md>`
 
 See [Evaluation and training](method.md) for how the comparisons are run.
+
+## Reproduction inputs
+
+Start with [the manifest and cache workflow](method.md#from-manifest-to-result). For the external field, compare the {repo}`AlphaBot confirmation manifest <docs/experiments/v10-external-benchmarks/alphabot/confirmation.manifest.json>` with the {repo}`Lanzenbrecher integration README <integrations/lanzenbrecher/README.md>`. The {repo}`dataset index <datasets/README.md>` leads to the STAC gameplay and decision corpora used in separate studies.

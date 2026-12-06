@@ -9,4 +9,6 @@ The turn-credit player chooses opening placements, purchases, roads, discards an
 
 The comparison used two 16-board panels reserved after checkpoint selection, with all four seats on each board. The player’s performance depended on the opponent. Giving its trading decisions more training credit and teaching whole turns helped in some fields. The program ended before the joint confirmation test.
 
-[Installation and usage](https://github.com/charlestang06/colonist-rl/blob/main/docs/neural-policy.md) · [Measured limitations and compact evidence](https://github.com/charlestang06/colonist-rl/blob/main/docs/neural-policy-results.md)
+{repo}`Installation and usage <docs/neural-policy.md>` · {repo}`Measured limitations and compact evidence <docs/neural-policy-results.md>`
+
+Follow {repo}`the neural actor <src/colonist_rl/neural_policy/actor.py::NeuralPolicy>` and {repo}`the observation encoder <src/colonist_rl/neural_policy/observations.py>`. The [manifest example](method.md#from-manifest-to-result) selects this actor in the production runner.
