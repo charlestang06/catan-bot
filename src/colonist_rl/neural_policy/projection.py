@@ -160,6 +160,15 @@ def request(view, include_board):
     bank = view.bank
     if bank is None:
         bank = [max(0, 19 - sum(h[i] for h in hands)) for i in range(len(RESOURCES))]
+    deck = view.development_cards_remaining
+    if deck is None:
+        if context.kind in SETUP:
+            deck = sum(view.rules.development_cards)
+        else:
+            raise ValueError(
+                "Ordinary neural inference requires the public development deck count "
+                "(development_cards_remaining) on a post-opening observation."
+            )
     tile = view.board.tiles[view.robber_tile]
     state = {
         "current": view.player_id,
@@ -175,7 +184,7 @@ def request(view, include_board):
         "players": players,
         "bank": {
             **dict(zip(NAMES.values(), bank)),
-            "development": view.development_cards_remaining,
+            "development": deck,
         },
         "buildings": {
             "settlements": [[b.owner, vertices[b.vertex]] for b in view.buildings if b.level == 1],

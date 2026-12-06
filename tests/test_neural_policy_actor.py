@@ -64,6 +64,7 @@ def public_view():
         roads=(),
         buildings=(),
         robber_tile=0,
+        development_cards_remaining=25,
         legal_actions=(Action("BUILD_ROAD", target=5), Action("END_TURN")),
     )
 

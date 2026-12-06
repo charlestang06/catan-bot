@@ -3,6 +3,7 @@
 import base64
 import io
 import json
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -20,7 +21,7 @@ def public_view():
 
 
 def test_prior_sends_the_board_on_first_request_and_after_recovery():
-    obs = public_view()
+    obs = replace(public_view(), development_cards_remaining=12)
     cfg = SimpleNamespace(
         native=Path("/example"), dotnet="dotnet", assembly="prior.dll", model="weights"
     )
@@ -65,3 +66,12 @@ def test_installed_bridge_directory_binds_its_complete_contents(tmp_path):
     (frozen / "Common.dll").write_bytes(b"changed")
     with pytest.raises(ValueError, match="installed content digest"):
         prior._bridge_hashes(frozen)
+
+
+def test_legacy_midgame_without_public_deck_count_fails_before_native_start():
+    obs = public_view()
+    assert obs.development_cards_remaining is None
+    with patch.object(prior.subprocess, "Popen") as spawn:
+        with pytest.raises(ValueError, match="development_cards_remaining"):
+            prior.NeuralPrior(None).forward(obs)
+        spawn.assert_not_called()

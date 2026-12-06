@@ -10,6 +10,7 @@ sdk=$(command -v "${DOTNET:-dotnet}") || { echo 'Set DOTNET to the .NET 10 SDK e
 install_dir=$(cd -- "$install_dir" && pwd)
 out=${COLONIST_NEURAL_PRIOR_DIR:-"$install_dir/neural-prior"}
 mkdir -p -- "$out"
+out=$(cd -- "$out" && pwd)
 # Publish the complete immutable build before switching the active pointer.
 build=$(mktemp -d "$out/.build.XXXXXXXX")
 trap 'rm -rf -- "$build"' EXIT

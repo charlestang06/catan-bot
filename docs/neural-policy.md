@@ -7,9 +7,19 @@ Select `neural-turn-credit-experimental` to use the frozen turn-credit player in
 Use Python 3.11 or later and a .NET 10 SDK. From the dated release checkout, install the Python package and build the local prior bridge. The setup script uses the existing pinned Lanzenbrecher installation, or invokes its installer. The upstream ONNX file is 54 MB. You can set `DOTNET` to the absolute path of your SDK executable.
 
 ```sh
-uv sync
+uv sync --frozen
 ./integrations/neural-policy/install.sh
 ```
+
+To use the wheel in an existing Python environment, download it into the dated checkout and run the commands below from that directory. [Release downloads](https://github.com/charlestang06/colonist-rl/releases/tag/neural-policy-experimental-2026-12-06)
+
+```sh
+python -m pip install ./colonist_rl-0.1.0-py3-none-any.whl
+export COLONIST_LANZENBRECHER_HOME="$PWD/runs/lanzenbrecher"
+./integrations/neural-policy/install.sh
+```
+
+Keep that environment variable set when invoking `colonist-rl` or importing the actor from another directory.
 
 The default installation lives in `runs/lanzenbrecher` in the checkout. To use another location or call the installed package from elsewhere, set `COLONIST_LANZENBRECHER_HOME` to the same absolute path during installation and use. Set `COLONIST_NEURAL_PRIOR_DIR` to override the bridge directory. The loader verifies the external model’s SHA-256 and the packaged tensor checksum. The production evaluator binds these identities, the bridge and its runtime libraries into its cache. [Native setup](../integrations/lanzenbrecher/README.md) · [External dependency terms](../THIRD_PARTY.md)
 
@@ -41,7 +51,7 @@ with load_policy() as player:
     action = player.act(view)
 ```
 
-`view` is the engine’s seat-facing `Observation` for a legal decision. The production driver also calls `propose_quote(view, history)` for proposals and `choose_partner(view, quote, willing)` for final partner selection. Incoming replies and discards use `act`. Use one actor per seat or worker, call `begin_game()` for a new game, and close it when finished. The external prior starts on its first ordinary inference. [Actor source](../src/colonist_rl/neural_policy/actor.py)
+`view` is the engine’s seat-facing `Observation` for a legal decision. The production driver also calls `propose_quote(view, history)` for proposals and `choose_partner(view, quote, willing)` for final partner selection. Incoming replies and discards use `act`. Use one actor per seat or worker, call `begin_game()` for a new game, and close it when finished. The external prior starts on its first ordinary inference. For historical observation files, post-opening inference requires the public development deck count and each rival’s public resource belief. Current simulator observations provide both. [Actor source](../src/colonist_rl/neural_policy/actor.py)
 
 ## Check the results without running games
 
