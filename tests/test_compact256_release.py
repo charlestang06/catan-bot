@@ -1,6 +1,9 @@
 import hashlib
 import json
 from collections import Counter
+from io import StringIO
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 
@@ -11,7 +14,6 @@ from colonist_rl.contracts import Action
 from colonist_rl.dynamic_market import QuoteRequest
 from colonist_rl.simulator import corrected_game
 from colonist_rl.v9_matches import V9MatchDriver
-
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)
@@ -118,6 +120,48 @@ def test_native_transcript_matches_real_counter_market_and_only_settles_selected
     ]
     assert driver.market_metrics()["focal_counters_taken_as_owner"] == 1
     env.assert_resource_conservation()
+
+
+
+@pytest.mark.parametrize("winner", [None, 0])
+def test_close_reaps_every_worker_with_a_partial_stats_receipt(winner):
+    table = object.__new__(CompactTable)
+    table.env = SimpleNamespace(_actual_vp=lambda: (10, 5, 4, 2))
+    table.osp = SimpleNamespace(AgentFailure=OSError)
+    table.identity = {"selector": "compact256-native"}
+    table.market_counts = {seat: Counter() for seat in range(3)}
+    agents = [Mock() for _ in range(3)]
+    partial = '{"type":"stats","seat":'
+
+    def valid_stats(seat):
+        return json.dumps({
+            "type": "stats", "seat": seat, "game_id": f"game-{seat}",
+            "fair": True, "lost": False, "search": runtime.SEARCH_PROFILE,
+            "searches": 1, "iterations": 256,
+        }, separators=(",", ":")) + "\n"
+
+    logs = [StringIO(partial), StringIO(valid_stats(1) + partial), StringIO(valid_stats(2))]
+    table.peers = {
+        seat: (agents[seat], f"game-{seat}", logs[seat], [float(seat)])
+        for seat in range(3)
+    }
+
+    if winner is None:
+        reports = table.close()
+        assert set(reports) == {"1", "2"}
+        assert reports["1"]["decision_ms"] == [1.0]
+        assert reports["2"]["model"] == table.identity
+    else:
+        with pytest.raises(RuntimeError, match="lacks an intact fair worker receipt"):
+            table.close(winner=winner)
+    assert not table.peers
+    assert all(log.closed for log in logs)
+    for seat, agent in enumerate(agents):
+        agent.send.assert_called_once_with({
+            "type": "after", "game_id": f"game-{seat}", "winner": winner,
+            "vp": (10, 5, 4, 2), "truncated": winner is None,
+        })
+        agent.close.assert_called_once_with(wait=3)
 
 
 def test_completed_discard_is_public_with_bank_but_partial_bundle_is_private():

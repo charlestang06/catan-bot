@@ -3,24 +3,23 @@
 from __future__ import annotations
 
 import builtins
-from collections import Counter
-from functools import lru_cache
 import hashlib
 import importlib.util
-from itertools import product
 import json
 import os
-from pathlib import Path
 import shlex
-import sys
 import tempfile
 import time
+from collections import Counter
+from contextlib import ExitStack
+from functools import lru_cache
+from itertools import product
+from pathlib import Path
 
 from ..contracts import RESOURCES, Action, TradeOffer, resource_vector
 from ..dynamic_market import QuoteRequest
 from ..dynamic_trade_policy import DynamicTradePolicy
 from ..trades import validate_trade_offer
-
 
 LANZENBRECHER = "lanzenbrecher"
 MODEL = "state_value_net-aru1cjq2.onnx"
@@ -108,7 +107,7 @@ class LanzenTable:
             "agent", "--net", str(self.root / "arena" / MODEL), "--provider", "cpu",
             "--threads", "1", "--serial", "--fair", "--iterations", str(self.iterations),
         ])
-        log = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")
+        log = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
         agent = None
         try:
             agent = self.osp.OpenSeatAgent(command, log)
@@ -198,20 +197,29 @@ class LanzenTable:
     def close(self, winner=None):
         peers, self.peers = self.peers, {}
         reports = {}
-        for seat, (agent, game_id, log, times) in peers.items():
-            try:
-                agent.send({"type": "after", "game_id": game_id, "winner": winner,
-                            "vp": self.env._actual_vp(), "truncated": winner is None})
-            except self.osp.AgentFailure:
-                pass
-            finally:
-                agent.close(wait=3)
-            log.seek(0)
-            for line in log:
-                if line.startswith('{"type":"stats"'):
-                    reports[str(seat)] = {**json.loads(line), "decision_ms": times,
+        with ExitStack() as logs:
+            with ExitStack() as workers:
+                for agent, _, log, _ in peers.values():
+                    logs.callback(log.close)
+                    workers.callback(agent.close, wait=3)
+                for agent, game_id, _, _ in peers.values():
+                    try:
+                        agent.send({"type": "after", "game_id": game_id, "winner": winner,
+                                    "vp": self.env._actual_vp(), "truncated": winner is None})
+                    except self.osp.AgentFailure:
+                        pass
+            for seat, (_, _, log, times) in peers.items():
+                log.seek(0)
+                for line in log:
+                    if not line.startswith('{"type":"stats"'):
+                        continue
+                    try:
+                        stats = json.loads(line)
+                    except json.JSONDecodeError:
+                        # A stopped worker can leave a partial final receipt.
+                        continue
+                    reports[str(seat)] = {**stats, "decision_ms": times,
                                           "market": dict(self.market_counts[seat])}
-            log.close()
         return reports
 
 
