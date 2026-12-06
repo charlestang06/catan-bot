@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 import numpy as np
 
-from colonist_rl.v9_research import check_block, digest, read, summarize
+from colonist_rl.v9_research import digest, read, summarize
 
 ARCHIVE = Path(__file__).with_name("qualification.zip")
 ARCHIVE_SHA256 = "34f4417b2163ca4a4efb58f1066e2a49c65e84d71fd0fffb03a7547ae4c75cd9"
@@ -37,8 +37,13 @@ def verify_field(archive, name):
             for prop in ("max_game_steps", "market_rules", "leader_trade_audit",
                          "clockwise_trade_replies", "public_counter_terms", "public_bank_and_discards"):
                 assert binding[prop] == spec[prop]
-            check_block(block, binding)
+            # The archived evaluator bound clockwise replies at the block level.
+            # Its rows repeat just these three market fields.
+            assert len(block["rows"]) == 4 and {row["seat"] for row in block["rows"]} == set(range(4))
             for row in block["rows"]:
+                assert row["board_seed"] == board
+                for prop in ("market_rules", "public_counter_terms", "public_bank_and_discards"):
+                    assert row[prop] == binding[prop]
                 assert row["terminated"] and not row["truncated"]
                 assert row["won"] == (row["winner"] == row["seat"])
                 if arm != "incumbent":
