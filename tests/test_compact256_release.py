@@ -195,3 +195,16 @@ def test_completed_discard_is_public_with_bank_but_partial_bundle_is_private():
     assert after.players[owner].resource_count == before.players[owner].resource_count - 2
     event, = [event for event in after.events if event.kind == "DISCARD"]
     assert (event.actor, event.resource, event.count) == (owner, "WOOD", 2)
+
+
+def test_v12_uses_the_qualified_seed_schema_with_unchanged_legacy_export():
+    from colonist_rl.adapters.observation_io import observation_to_dict, view_from_dict
+    from colonist_rl.planner.public_turn_planner import _json_fields
+
+    legacy = corrected_game().reset(42)
+    public = corrected_game(public_bank_and_discards=True).reset(42)
+    assert "legal_move_preset" not in _json_fields(legacy)
+    assert "legal_move_preset" in _json_fields(public)
+    assert _json_fields(public)["legal_move_preset"] is None
+    assert "legal_move_preset" not in observation_to_dict(legacy)["observation"]
+    assert view_from_dict(observation_to_dict(public)) == public

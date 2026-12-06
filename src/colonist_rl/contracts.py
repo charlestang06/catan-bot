@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 if TYPE_CHECKING:
     from .board import BoardSpec, RulesConfig
@@ -176,6 +176,11 @@ class Observation:
     # Public supply; None supports older adapters and archived observations.
     development_cards_remaining: int | None = None
     hand_posterior: HandPosterior | None = None
+    legal_move_preset: Literal["standard", "catanatron"] | None = None
+
+    def __post_init__(self):
+        if self.legal_move_preset not in (None, "standard", "catanatron"):
+            raise ValueError("unknown legal move preset")
 
     @property
     def own_victory_points(self) -> int:

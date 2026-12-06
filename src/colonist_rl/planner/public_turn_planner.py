@@ -149,6 +149,10 @@ def _json_fields(record):
         # Keep historical decision seeds stable. Optional trade forecasts only
         # influence the outgoing offer scorer, never ordinary action tie breaks.
         del data["hand_posterior"]
+        preset = data.pop("legal_move_preset")
+        if preset == "catanatron":
+            # The V12 qualification seed included this unused optional field as null.
+            data["legal_move_preset"] = None
     return data
 
 

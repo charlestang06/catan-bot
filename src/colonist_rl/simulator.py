@@ -328,6 +328,8 @@ class FourPlayerGame:
                 tuple(n - hidden for n, hidden in zip(state.resource_freqdeck, unannounced, strict=True))
                 if self.public_bank_and_discards else None
             )
+        if self.public_bank_and_discards:
+            kwargs["legal_move_preset"] = "catanatron"
         forecasts = self._hand_forecasts
         if forecasts is not None and p in forecasts.ledgers:
             kwargs["hand_posterior"] = forecasts.snapshot(p, [q.resource_count for q in players], own)
