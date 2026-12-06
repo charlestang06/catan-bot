@@ -1,0 +1,122 @@
+{
+  "corresponding_v10_field": "interrupted before final result; excluded",
+  "deployable_checkpoint": "terminal-candidate-3072-tail-average",
+  "joint_confirmation": "unused",
+  "other_completed_field": {
+    "boards": [
+      791160000,
+      791160001,
+      791160002,
+      791160003,
+      791160004,
+      791160005,
+      791160006,
+      791160007,
+      791160008,
+      791160009,
+      791160010,
+      791160011,
+      791160012,
+      791160013,
+      791160014,
+      791160015
+    ],
+    "opponent": "three experimental V11",
+    "resolved_games_across_all_five_arms": 320,
+    "results": {
+      "incumbent": {
+        "assigned": 64,
+        "wins": 19
+      },
+      "per-decision-trace-ordinary": {
+        "assigned": 64,
+        "wins": 6
+      },
+      "per-decision-trace-traced": {
+        "assigned": 64,
+        "wins": 12
+      }
+    },
+    "source_sha256": "a2cd7567b26e5056b8c2d8aeeafb2f29a1aa60d919bad6db5a0c85dbab358d1c",
+    "trace_minus_ordinary": {
+      "assignments": 64,
+      "candidate_only_wins": 8,
+      "delta": 0.09375,
+      "descriptive_two_sided_95": [
+        -0.015625,
+        0.203125
+      ],
+      "exact_one_sided_board_sign_flip": 0.09375,
+      "net_wins_by_board": [
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        -1,
+        0,
+        1,
+        -1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1
+      ],
+      "reference_only_wins": 2,
+      "resolved_pairs": 64,
+      "same_focal_outcome": 54,
+      "unresolved_identification_interval": [
+        0.09375,
+        0.09375
+      ]
+    },
+    "trace_minus_v11": {
+      "assignments": 64,
+      "candidate_only_wins": 7,
+      "delta": -0.109375,
+      "descriptive_two_sided_95": [
+        -0.21875,
+        0.0
+      ],
+      "exact_one_sided_board_sign_flip": 0.9765625,
+      "net_wins_by_board": [
+        -2,
+        1,
+        1,
+        0,
+        0,
+        -1,
+        -1,
+        -2,
+        0,
+        -1,
+        -1,
+        0,
+        1,
+        0,
+        -1,
+        -1
+      ],
+      "reference_only_wins": 14,
+      "resolved_pairs": 64,
+      "same_focal_outcome": 43,
+      "unresolved_identification_interval": [
+        -0.109375,
+        -0.109375
+      ]
+    },
+    "trace_p50_p95_ms": [
+      2.341521,
+      8.635812
+    ]
+  },
+  "primary_league": {
+    "completed_games_in_sealed_rounds": 3216,
+    "planned_games": 4096,
+    "round_receipts_sha256_stream": "81106de8c881a5b16c7fe10b188b2b428c9b77914d98133aaa47579e8aa1267d",
+    "sealed_rounds": 201
+  }
+}

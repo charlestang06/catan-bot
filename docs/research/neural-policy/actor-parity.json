@@ -1,0 +1,73 @@
+{
+  "by_callback_maximum_abs_logit_difference": {
+    "act": 0,
+    "choose_partner": 0,
+    "propose_quote": 0
+  },
+  "by_phase": {
+    "act BUILD_INITIAL_ROAD": 16,
+    "act BUILD_INITIAL_SETTLEMENT": 16,
+    "act DISCARD": 27,
+    "act MOVE_ROBBER": 8,
+    "act PLAY_TURN": 309,
+    "act TRADE_RESPONSE": 237,
+    "choose_partner PLAY_TURN": 51,
+    "propose_quote PLAY_TURN": 169
+  },
+  "callback_count": 833,
+  "conditional_logit_count": 11829,
+  "conditional_score_vectors": 889,
+  "greedy_semantic_mismatches": 0,
+  "market_choices": {
+    "ACCEPT_TRADE": 24,
+    "REJECT_TRADE": 213,
+    "partner selected": 51,
+    "post to 1": 69,
+    "post to 2": 12,
+    "quote stop": 88
+  },
+  "maximum_absolute_logit_difference": 0,
+  "method": "Deterministic replay of pre-existing actor observations and actual production market ledgers, CPU with a single PyTorch thread. Each implementation used its own weights loader and external ordinary prior. No games were played.",
+  "policy_id": "neural-turn-credit-experimental",
+  "portable_weights_sha256": "8db163358147414e0b9e156d8e19a49798ff44e3ab25bf8df8341d4ea3c03e06",
+  "reference_model": "terminal-candidate-3072-tail-average",
+  "research_descriptor_sha256": "202f2c801987bef163c356a71e74479553737f09a79263bd54e1e460e2e943e8",
+  "scope": "All callbacks in eight recorded opening-through-turn-40 timing tapes, including each ordinary menu at a quote window, plus all archived discard and willing-partner callbacks on two other boards.",
+  "seats": {
+    "0": 210,
+    "1": 226,
+    "2": 221,
+    "3": 176
+  },
+  "selected_action_digest": "a3f1ccbc3cd46368483762226af7a39493fd376b21a2bdd4663c24ea1150bee8",
+  "semantic_digest_method": "SHA-256 of the concatenation of UTF-8 JSON arrays [source basename, zero-based row ordinal, callback name, native phase, acting physical seat, semantic choice]. JSON uses sorted keys, no whitespace and no trailing delimiter. Native action and quote records are converted recursively to dictionaries; a declined quote is null. Eight timing tapes are visited in lexicographic filename order, with propose_quote before act for each quote window. Then the 671300000 and 671301011 archives are visited in that order, and eligible source rows retain encounter order. The digest is over the reference actions. The released actions were compared individually.",
+  "source_sha256": {
+    "671279800-v10.pkl.gz": "d943db688fa0cd02321d25af4df24c24c98ec72daa5b6ea759e57929c0ed4671",
+    "671279800-v11.pkl.gz": "98a5dbaff62f3d0c5be393a44b26c25d7d355b6edb0c71b3f7ecf76fb4a34e5f",
+    "671279801-v10.pkl.gz": "1d757e7fea3ea8255e961b4598424f53fd8a05bb00f9ea58901986e0c8782b68",
+    "671279801-v11.pkl.gz": "0e751d879928716886a1de9d51849b0e93b849cc743128a2fc1bdb06d9a6b707",
+    "671279802-v10.pkl.gz": "a197d9551f2b88a0624c17c77ac8c48ed487c85a66b84fc758d390e073530915",
+    "671279802-v11.pkl.gz": "b7a2a8d7d9937330380c6b4e2965ef00202d2a6fe17d45865552e8560faff3a6",
+    "671279803-v10.pkl.gz": "7db1628ef5bebca1251a3da4fd4cc55fdb5ebe56f8a6d4f0a6aea27081f79018",
+    "671279803-v11.pkl.gz": "ce4abe6a22018ae01f4e744a7590c4ebf1429e97f16783fc74079981bd10b77b",
+    "671300000.json.gz": "950b208d686b2c87d832878b11564b2e030701de7c79e40ca4a3e6c1a41fa489",
+    "671301011.json.gz": "87a10f2e59a94e9bf723de560254485ce984567648f56de46a9cef5896a75a5a"
+  },
+  "source_weight_files": {
+    "averaged_move_and_market_heads": {
+      "file": "terminal-tail-average/candidate.pt",
+      "retained_tensors": 52,
+      "sha256": "d89fb9a8d37b8b8ff9f08713b8e438eee029e22e02b882dabaa9a713f638bfbb"
+    },
+    "opening_prior": {
+      "file": "championship-opening/human.pt",
+      "retained_tensors": 14,
+      "sha256": "01b8305756316e05663224e18119fd99a03555c91c0e54c29ace61b733edd3b1"
+    },
+    "original_graph": {
+      "file": "e2e-v9/large-1024-selected.pt",
+      "retained_tensors": 29,
+      "sha256": "ee662045c0c82a8dfbdbdff9e3f502006fd05768d951a041c7e88aef0f45cc29"
+    }
+  }
+}

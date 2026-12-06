@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "hypothesis": "Measure the experimental neural policy against V10 under the production multi-offer rules.",
+  "role": "smoke",
+  "boards": [819730001],
+  "arms": {
+    "reference": "v10",
+    "experimental": "neural-turn-credit-experimental"
+  },
+  "reference": "reference",
+  "opponent_lineup": ["v10", "v10", "v10"],
+  "max_game_steps": 4000
+}
