@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/../.." && pwd)
-study="$root/runs/v11-compact-policy-20261204"
+study=${COLONIST_COMPACT256_HOME:-"$root/runs/v11-compact-policy-20261204"}
 launcher="$study/integrations/lanzenbrecher/compact_practice.py"
 if [[ ! -x "$study/.venv/bin/python" || ! -f "$launcher" ]]; then
     echo "Compact256 Practice installation missing at $study" >&2

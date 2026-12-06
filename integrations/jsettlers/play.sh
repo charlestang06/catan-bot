@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage="Usage: $0 [--desktop] [--v10 | --v10-joke | --v10-ladder | --v10-ladder-forecast | --v10-joint-hand-forecast | --v10-stock-hands | --v10-pilot | --v9-hand-forecast | --v10-hand-forecast | --v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --learned-contests | --v9-dynamic-control | --v9-discard-heuristic | --v9-discard-value | --v9-discard-search | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V10 individualized price ladder)"
-usage+=" Compact256 local Practice: --v11-compact256 [--smoke]."
+usage+=" Local V11 Practice: --v11, --v11-posterior-counters, --v11-stock, or --v11-compact256 [--smoke]."
 desktop=false
 if [[ "${1:-}" == --desktop ]]; then
     desktop=true
@@ -13,6 +13,27 @@ if [[ "${1:-}" == --v11-compact256 ]]; then
     shift
     exec "$(dirname "$0")/play-compact256.sh" "$@"
 fi
+
+case "${1:-}" in
+    --v11|--v11-posterior-counters|--v11-stock)
+        study=${COLONIST_V11_HOME:-"$(dirname "$0")/../../runs/v11-compact-policy-20261204"}
+        practice="$study/integrations/jsettlers/play.sh"
+        if [[ ! -x "$practice" ]]; then
+            echo "V11 Practice installation missing at $study. Set COLONIST_V11_HOME to its checkout." >&2
+            exit 1
+        fi
+        if [[ "$desktop" == false && "${!#}" != --smoke ]]; then
+            web=$(cd "$(dirname "$0")/web" && pwd)
+            export JSETTLERS_PRACTICE_JAVA
+            JSETTLERS_PRACTICE_JAVA=$(command -v java)
+            export PATH="$web/practice-bin:$PATH"
+        fi
+        if [[ "$1" == --v11 ]]; then
+            shift
+            set -- --v11-posterior-counters "$@"
+        fi
+        exec "$practice" "$@" ;;
+esac
 
 case "$#:${1:-}" in
     0:|1:--v10) export CATAN_PRACTICE_OPPONENT=v10 ;;
