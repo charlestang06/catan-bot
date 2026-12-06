@@ -17,6 +17,8 @@ The **referee** knows the full game state and enforces the rules. The **policy**
           updated player view
 ```
 
+The [adapter guide](adapters.md) traces the path from a JSettlers seat to the Python policy and back.
+
 ## Follow a turn
 
 Suppose the agent has wood, sheep, and wheat. It needs brick for a settlement and has an open site connected to its road. This is an illustrative position.

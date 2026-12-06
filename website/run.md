@@ -25,6 +25,8 @@ uv run colonist-rl simulate --candidate v10-ladder --baseline v10 --games 4
 
 The default on `main` is the individualized ladder. Pass `--desktop` before a policy flag for the desktop client. [JSettlers2 requirements and options](https://github.com/charlestang06/colonist-rl/blob/main/integrations/jsettlers/README.md)
 
+See the [illustrated walkthrough](jsettlers-walkthrough.md) for opening placement and trade confirmation.
+
 ## Reproduce a research comparison
 
 1. Prepare a manifest using the [research runner guide](https://github.com/charlestang06/colonist-rl/blob/main/docs/v9-research.md).
