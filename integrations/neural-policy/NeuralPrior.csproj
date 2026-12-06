@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Agents" HintPath="$(ArenaDir)/Agents.dll" />
+    <Reference Include="Common" HintPath="$(ArenaDir)/Common.dll" />
+    <Reference Include="Microsoft.ML.OnnxRuntime" HintPath="$(ArenaDir)/Microsoft.ML.OnnxRuntime.dll" />
+    <Reference Include="System.Numerics.Tensors" HintPath="$(ArenaDir)/System.Numerics.Tensors.dll" />
+    <Reference Include="YamlDotNet" HintPath="$(ArenaDir)/YamlDotNet.dll" />
+  </ItemGroup>
+</Project>

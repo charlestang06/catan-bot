@@ -16,6 +16,10 @@ A public-information Catan player. Run four-player games locally, play against t
 
 All 96 games finished. The Lanzenbrecher and Dobre pilots each used two boards, and the exact PSRO4 v2 four-player checkpoints were unavailable. An overall state-of-the-art ranking remains open. These results apply to the frozen plain `v10-ladder` from the `v10.0.0` release, with the current individualized default still to be tested in these external fields. [Benchmark report, game records, and reproduction commands](docs/experiments/v10-external-benchmarks/REPORT.md)
 
+## Experimental neural player
+
+A frozen observation-only policy is available for direct play and paired evaluation. On two post-selection panels it gained 11.72 percentage points against V10 and trailed experimental V11 by 14.84 points. [Install and run the policy](docs/neural-policy.md) · [Paired results and limitations](docs/neural-policy-results.md)
+
 ## Run
 
 Requires Python 3.11+. From the repository root:

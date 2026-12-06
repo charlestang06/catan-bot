@@ -75,8 +75,13 @@ use the same production V9 market, robber forecast and purchase policy. Per-game
 `discard_latency_ms_mean` and `discard_latency_ms_p95` across the focal player's
 individual discard actions. The sample count is `phase_counts.DISCARD` (zero if absent).
 See the [discard policy study](experiments/v9-discards/README.md) for the frozen panel and results.
-Neural checkpoints, decision-fork screening, confidence intervals, shared-prefix
-simulation, and automatic advancement are not implemented by this runner.
+Use `neural-turn-credit-experimental` as a focal arm to run the published neural
+weights in the same production market. Its cache entries bind the bundled tensors
+and the installed ordinary-action prior. [Setup and example manifest](neural-policy.md)
+
+The runner accepts named policies. Arbitrary neural checkpoints, decision-fork
+screening, confidence intervals, shared-prefix simulation and automatic advancement
+require separate tooling.
 
 For settlement research, `v9-learned-contest` and its hand-written comparator
 `v9-contested-site` use classic V9 moves with direct multi-offer pricing. Use

@@ -1,0 +1,97 @@
+{
+  "memory_sensitivity": {
+    "menus": 1005,
+    "ordered_policy": {
+      "empty_action_changed": 0,
+      "empty_family_changed": 0,
+      "reversed_versions_action_changed": 0,
+      "reversed_versions_family_changed": 0
+    }
+  },
+  "source_file_sha256": {
+    "e2e-v10-v11/sequence-learning/pilot-move-support.json": "529865726efdcda4a1627f9402bf9725e088de25a68fdec9d31548c607043466",
+    "e2e-v10-v11/terminal-tail-average/four-panels-v10.json": "1867465ba08889f29c62d6ddb5d7461b182d47902bb1f6fae82d3dafb7274bcd",
+    "e2e-v10-v11/terminal-tail-average/four-panels-v11.json": "28df4f9dd105851bd91290f6dcb23750aefc8aad7d9862a498ee02b5575d75ea",
+    "e2e-v10-v11/whole-turn-benchmark/field-v10.json": "288acea798b4a3476c9f8c2d1fc35f0bb1dc8c1ed656cc0f2568e40d952a6b3f",
+    "e2e-v10-v11/whole-turn-benchmark/field-v11.json": "aadcbdb8ccabb6ccd122465ee6d102df01fac05148bdf03a73548b91e6355bdf",
+    "e2e-v9/pretrained-locked-test/confirmation/summary.json": "a6978a3adb61f5fe06677f9072a4b99ba05ee9c6fcaaac13b05b30600d23d3ce",
+    "e2e-v9/pretrained-locked-test/decision.json": "3ebc8b4ec9e1d52f21b4e2563eb5c25a0d4b92f2a17e2e3f2e6bf68ad953ab77",
+    "e2e-v9/pretrained-locked-test/replication/summary.json": "a94a12f884d3eca30c43429ffa51bc4f434e30b7ab8e55125043614370cf119f",
+    "e2e-v9/public-event-memory/history-sensitivity.json": "b1f583aaf47e12b9ab7cefc9caf740e97fe9bb82568c0a630f77bad80fe9c3ca",
+    "e2e-v9/whole-midgame-turns/fit.json": "ea026ce39501cafd4fee6c0c3d2214d0fcfcc0953df2bd65df4fe23e16afd7bc"
+  },
+  "timings": {
+    "combined_v9_confirmation": {
+      "calls": 63958,
+      "p50": 5.3888750000000005,
+      "p95": 16.243014249999984
+    },
+    "combined_v9_replication": {
+      "calls": 16011,
+      "p50": 6.08425,
+      "p95": 32.986979000000005
+    },
+    "late_average_v10": [
+      1.807708,
+      5.6722585999999975
+    ],
+    "late_average_v11": [
+      1.8778535,
+      5.67627125
+    ],
+    "whole_turn_guided_v10": [
+      2.4565205,
+      8.79965864999999
+    ],
+    "whole_turn_guided_v11": [
+      3.253583,
+      11.35990899999999
+    ],
+    "whole_turn_ordinary_v10": [
+      2.498583,
+      8.902832799999999
+    ],
+    "whole_turn_ordinary_v11": [
+      3.199625,
+      11.318558400000002
+    ]
+  },
+  "v10_v11_whole_turn_support": {
+    "counts": {
+      "informative_boards": 1,
+      "matched_cells": 4,
+      "terminal_branches": 24
+    },
+    "distinct_public_observations": 1,
+    "distinct_semantic_choice_pairs": 2,
+    "enrolled_boards": 32,
+    "matched_native_work_units": 56455
+  },
+  "v9_joint_superiority_criterion_passed": false,
+  "v9_whole_turn_native_units": {
+    "ordinary": {
+      "cost": {
+        "driver_ticks": 114408,
+        "ordinary_actions": 74549,
+        "posts": 39859,
+        "referee": 90387,
+        "replies": 39859,
+        "settled": 7919
+      },
+      "games": 269,
+      "units": 170105
+    },
+    "train": {
+      "cost": {
+        "driver_ticks": 118194,
+        "ordinary_actions": 74202,
+        "posts": 37877,
+        "referee": 88236,
+        "replies": 43992,
+        "settled": 7017
+      },
+      "games": 128,
+      "units": 170105
+    }
+  }
+}

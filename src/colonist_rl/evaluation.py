@@ -17,11 +17,17 @@ from .adapters.lanzenbrecher import LANZENBRECHER
 from .contracts import Action, Observation
 from .greedy_no_trade import GreedyNoTrade
 from .native_opponents import NATIVE_IDS, NativeOpponentRunner
+from .neural_policy_id import POLICY_ID
 from .opponents import HeuristicPolicy, RandomPolicy
-from .planner.trade_timing import TRADE_TIMINGS
 from .planner.contested_sites import contests
+from .planner.trade_timing import TRADE_TIMINGS
 from .planner.v9_presets import (
-    DYNAMIC_V9_BASES, HAND_FORECAST_PRESETS, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type,
+    DYNAMIC_V9_BASES,
+    HAND_FORECAST_PRESETS,
+    HUMAN_PROXY,
+    V9_PLAYERS,
+    V9_PRESETS,
+    v9_policy_type,
 )
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
@@ -222,11 +228,12 @@ def _evaluate_matches(
         or on_candidate_step is not None
     ):
         raise ValueError("native focal selection is evaluation-only without a policy/step callback")
-    candidates = ("heuristic", "random", "graph", "greedy_no_trade", "planner", *V9_PLAYERS)
+    neural_candidate = candidate == POLICY_ID
+    candidates = ("heuristic", "random", "graph", "greedy_no_trade", "planner", POLICY_ID, *V9_PLAYERS)
     if candidate not in candidates or (candidate == "graph" and policy is None):
         raise ValueError(
             "candidate must be heuristic, random, greedy_no_trade, planner, "
-            f"{', '.join(V9_PLAYERS)}, or a supplied graph policy"
+            f"{', '.join(V9_PLAYERS)}, {POLICY_ID}, or a supplied graph policy"
         )
     directed_v9 = candidate in V9_PRESETS
     planner_candidate = candidate == "planner" or directed_v9
@@ -243,7 +250,7 @@ def _evaluate_matches(
     if bank_settlement != "off" and candidate != "planner":
         raise ValueError("bank_settlement requires the planner candidate")
     v9_candidate = candidate in DYNAMIC_V9_BASES
-    if (planner_candidate or v9_candidate) and policy is not None:
+    if (planner_candidate or v9_candidate or neural_candidate) and policy is not None:
         raise ValueError(f"{candidate} candidate cannot be combined with a policy")
     if (
         candidate == "greedy_no_trade"
@@ -274,7 +281,10 @@ def _evaluate_matches(
     )
     opponents = opponent_lineup or (baseline,)
     lanzen_table = LANZENBRECHER in opponents
-    v9_table = v9_candidate or directed_v9 or lanzen_table or any(name in V9_PLAYERS for name in opponents)
+    group_market_candidate = v9_candidate or neural_candidate
+    v9_table = group_market_candidate or directed_v9 or lanzen_table or any(
+        name in V9_PLAYERS for name in opponents
+    )
     game_driver = _MatchDriver
     if v9_table:
         from .dynamic_play import dynamic_v9_identity, dynamic_v9_player
@@ -282,7 +292,7 @@ def _evaluate_matches(
 
         game_driver = V9MatchDriver
         corrected_topology = True
-    can_offer = (planner_candidate or v9_candidate) and not no_offers and not has_native
+    can_offer = (planner_candidate or group_market_candidate) and not no_offers and not has_native
     if planner_trades is None:
         planner_trades = can_offer
     elif type(planner_trades) is not bool:
@@ -291,7 +301,7 @@ def _evaluate_matches(
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
-    if (v9_candidate or directed_v9) and (
+    if (v9_candidate or directed_v9 or neural_candidate) and (
         planner_pricing is not None or planner_trade_timing != "single"
     ):
         raise ValueError("V8 pricing and trade timing require the planner candidate")
@@ -361,6 +371,8 @@ def _evaluate_matches(
         if greedy_candidate
         else "deterministic_planner"
         if planner_candidate or v9_candidate
+        else "deterministic_neural"
+        if neural_candidate
         else ("deterministic" if deterministic else "stochastic")
         if policy is not None
         else ("seeded_" + candidate)
@@ -371,7 +383,12 @@ def _evaluate_matches(
     interrupted = None
     expired = False
     driver = None
+    neural_actor = None
     try:
+        if neural_candidate:
+            from .neural_policy import load_policy
+
+            neural_actor = load_policy()
         if policy is not None:
             policy.eval()
         for game_index, (board_seed, seat) in enumerate(schedule):
@@ -407,6 +424,7 @@ def _evaluate_matches(
                 opponent_lineup=opponent_lineup,
                 allow_native=True,
                 planner_trade_timing=planner_trade_timing,
+                **({"public_market_actor": neural_actor} if neural_candidate else {}),
             )
             native_focal = (
                 NativeOpponentRunner(
@@ -417,6 +435,9 @@ def _evaluate_matches(
             )
             if native_focal is not None:
                 actor = None
+            elif neural_candidate:
+                actor = neural_actor
+                actor.begin_game()
             elif v9_candidate:
                 actor = dynamic_v9_player(candidate)
             elif planner_candidate:
@@ -486,7 +507,7 @@ def _evaluate_matches(
                             break
                         action = actor.select_action(view) if greedy_candidate else actor.act(view)
                     latency.append(time.perf_counter() - start)
-                    if v9_candidate and view.context.kind == "DISCARD":
+                    if group_market_candidate and view.context.kind == "DISCARD":
                         discard_latency.append(latency[-1])
                     decisions += 1
                     non_forced += int(len(view.legal_actions) > 1)
@@ -561,8 +582,10 @@ def _evaluate_matches(
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
                 **({"lanzenbrecher": lanzen_diagnostics} if lanzen_diagnostics else {}),
-                **(driver.market_metrics() if v9_candidate else {}),
-                **(_latency_summary(driver.focal_quote_seconds, phase="quote") if v9_candidate else {}),
+                **(driver.market_metrics() if group_market_candidate else {}),
+                **(_latency_summary(driver.focal_quote_seconds, phase="quote")
+                   if group_market_candidate else {}),
+                **({"neural_inference": actor.diagnostics()} if neural_candidate else {}),
                 **({"settlement_claims": settlement_claims} if v9_candidate else {}),
                 **({"research_changes": dict(actor.stock.research_changes)}
                    if v9_candidate and hasattr(actor.stock, "research_changes") else {}),
@@ -593,7 +616,7 @@ def _evaluate_matches(
                 "phase_counts": dict(phases),
                 "action_kind_counts": dict(kinds),
                 **_latency_summary(latency),
-                **(_latency_summary(discard_latency, phase="discard") if v9_candidate else {}),
+                **(_latency_summary(discard_latency, phase="discard") if group_market_candidate else {}),
                 **_native_game_metrics(driver, native_focal),
             }
             finished.append((row, latency))
@@ -603,13 +626,17 @@ def _evaluate_matches(
                 # the restoration boundary so persistence errors propagate safely.
                 on_game_end(deepcopy(row))
     finally:
-        if driver is not None and lanzen_table:
-            driver.close()
-        random.setstate(external_rng[0])
-        np.random.set_state(external_rng[1])
-        torch.set_rng_state(external_rng[2])
-        for module, training in modes:
-            module.training = training
+        try:
+            if driver is not None and lanzen_table:
+                driver.close()
+        finally:
+            random.setstate(external_rng[0])
+            np.random.set_state(external_rng[1])
+            torch.set_rng_state(external_rng[2])
+            for module, training in modes:
+                module.training = training
+            if neural_actor is not None:
+                neural_actor.close()
     seats_by_board = {}
     for row, _ in finished:
         seats_by_board.setdefault(row["board_seed"], set()).add(row["seat"])
@@ -668,6 +695,7 @@ def _evaluate_matches(
         **_latency_summary(selected_latency),
         "candidate": identity,
         "action_mode": action_mode,
+        **({"candidate_identity": neural_actor.identity} if neural_candidate else {}),
         **(
             {
                 "candidate_identity": dynamic_v9_identity(candidate),

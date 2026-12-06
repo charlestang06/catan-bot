@@ -17,8 +17,9 @@ from .training import _expired, _MatchDriver
 class V9MatchDriver(_MatchDriver):
     """Present each invited seat with its own legal reply, including the focal seat."""
 
-    def __init__(self, env, learner, seed, *args, **kwargs):
+    def __init__(self, env, learner, seed, *args, public_market_actor=None, **kwargs):
         self.lanzen = None
+        self.public_market_actor = public_market_actor
         self.lanzen_seed = seed * 4 + learner
         try:
             super().__init__(env, learner, seed, *args, **kwargs)
@@ -59,7 +60,9 @@ class V9MatchDriver(_MatchDriver):
             return
         actor = self.env.current_player
         policy = focal_policy if actor == self.learner else self.policies[actor]
-        if not isinstance(policy, DynamicTradePolicy):
+        if not isinstance(policy, DynamicTradePolicy) and (
+            self.public_market_actor is None or policy is not self.public_market_actor
+        ):
             return super().maybe_offer(deadline=deadline, focal_policy=focal_policy)
         view = self.view
         ctx = view.context

@@ -11,10 +11,12 @@ import platform
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import nullcontext
-from importlib.metadata import version
+from importlib.metadata import distribution, version
 from multiprocessing import get_context
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+
+from .neural_policy_id import POLICY_ID
 
 
 def digest(value):
@@ -31,9 +33,14 @@ def identity():
         str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
         for p in sorted(root.rglob("*")) if p.suffix in {".py", ".json", ".pt", ".npz"}
     }
-    files["pyproject.toml"] = hashlib.sha256(
-        (root.parents[1] / "pyproject.toml").read_bytes()
-    ).hexdigest()
+    project = root.parents[1] / "pyproject.toml"
+    if project.is_file() and root.parent.name == "src":
+        files["pyproject.toml"] = hashlib.sha256(project.read_bytes()).hexdigest()
+    else:
+        metadata = distribution("colonist-rl").read_text("METADATA")
+        if metadata is None:
+            raise ValueError("The installed colonist-rl distribution is missing its METADATA")
+        files["package_metadata"] = hashlib.sha256(metadata.encode()).hexdigest()
     seed = os.environ.get("PYTHONHASHSEED", "")
     if not seed.isdecimal() or not 0 <= int(seed) < 2**32:
         raise ValueError("start Python with a fixed numeric PYTHONHASHSEED")
@@ -46,12 +53,20 @@ def identity():
 
 
 def _lineup_identity(opponents):
-    from .adapters.lanzenbrecher import LANZENBRECHER, identity as lanzen_identity
+    from .adapters.lanzenbrecher import LANZENBRECHER
+    from .adapters.lanzenbrecher import identity as lanzen_identity
 
     runtime = identity()
     if LANZENBRECHER in opponents:
         runtime[LANZENBRECHER] = lanzen_identity()
     return runtime
+
+
+def _neural_identity():
+    from .neural_policy import policy_identity
+    from .neural_policy.prior import prior_identity
+
+    return {"policy": policy_identity(), "ordinary_prior": prior_identity()}
 
 
 def validate(spec):
@@ -76,7 +91,7 @@ def validate(spec):
     supported = {*V9_PLAYERS, "planner", "heuristic", "greedy_no_trade"}
     if (not isinstance(arms, dict) or len(arms) < 2
             or any(not isinstance(n, str) or not n or not isinstance(p, str)
-                   or p not in supported for n, p in arms.items())
+                   or (p not in supported and p != POLICY_ID) for n, p in arms.items())
             or spec["reference"] not in arms):
         raise ValueError("declare at least two named supported arms and a reference")
     supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER}
@@ -133,6 +148,9 @@ def _worker(task):
     key, binding = task
     if _lineup_identity(binding["opponents"]) != binding["identity"]:
         raise ValueError("worker runtime/source differs from frozen panel")
+    neural = binding["policy"] == POLICY_ID
+    if neural and _neural_identity() != binding.get("neural_policy"):
+        raise ValueError("neural assets or ordinary prior differ from the frozen panel")
     torch.set_num_threads(1)
     rows = []
     collection = nullcontext(None)
@@ -148,6 +166,8 @@ def _worker(task):
         )
     if _lineup_identity(binding["opponents"]) != binding["identity"]:
         raise ValueError("source changed during gameplay")
+    if neural and _neural_identity() != binding["neural_policy"]:
+        raise ValueError("neural assets or ordinary prior changed during gameplay")
     block = {"binding": binding, "rows": rows}
     if tapes is not None:
         block["forecast_tapes"] = tapes
@@ -200,7 +220,11 @@ def run(spec, output, *, cache, workers=1):
     with (output / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         frozen = _lineup_identity(spec["opponent_lineup"])
-        publish(output / "manifest.json", {"spec": spec, "identity": frozen})
+        neural = _neural_identity() if POLICY_ID in spec["arms"].values() else None
+        manifest = {"spec": spec, "identity": frozen}
+        if neural is not None:
+            manifest["neural_policy"] = neural
+        publish(output / "manifest.json", manifest)
         tasks, aliases, blocks = {}, {}, {}
         reused = 0
         # Pair the board blocks in wall time and rotate which policy starts first.
@@ -212,6 +236,8 @@ def run(spec, output, *, cache, workers=1):
                 binding = {"identity": frozen, "board": board, "policy": policy,
                            "opponents": spec["opponent_lineup"],
                            "max_game_steps": spec["max_game_steps"]}
+                if policy == POLICY_ID:
+                    binding["neural_policy"] = neural
                 if "forecast" in spec:
                     binding["forecast"] = spec["forecast"]
                 key = digest(binding)
@@ -243,6 +269,8 @@ def run(spec, output, *, cache, workers=1):
                     save(future.result())
         if _lineup_identity(spec["opponent_lineup"]) != frozen:
             raise ValueError("source changed during panel")
+        if neural is not None and _neural_identity() != neural:
+            raise ValueError("neural assets or ordinary prior changed during panel")
         report = {**summarize(spec, blocks), "cached_arm_blocks": reused,
                   "computed_blocks": len(tasks),
                   "artifacts": {f"{arm}/{board}": digest(block["binding"])
