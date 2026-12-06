@@ -1,0 +1,131 @@
+--- a/src/colonist_rl/adapters/compact256.py
++++ b/src/colonist_rl/adapters/compact256.py
+@@ -30,0 +31 @@
++COMPACT256_SCORING_RESCUE = "compact256-v11-scoring-rescue"
+@@ -32,0 +34 @@
++    COMPACT256_SCORING_RESCUE,
+@@ -410,0 +413,4 @@
++    if selector == COMPACT256_SCORING_RESCUE:
++        from .compact256_scoring_rescue import ScoringRescue
++
++        return ScoringRescue(native, dynamic_v11_player())
+--- /dev/null
++++ b/src/colonist_rl/adapters/compact256_scoring_rescue.py
+@@ -0,0 +1,117 @@
++"""A one-time scoring purchase bid after native Compact256 plans to pass."""
++
++from collections import Counter
++from dataclasses import replace
++
++from ..contracts import Action
++from ..dynamic_trade_policy import DynamicTradePolicy
++from ..planner.exact_trade import spend_options
++
++SCORING = frozenset({"BUILD_CITY", "BUILD_SETTLEMENT"})
++END_TURN = Action("END_TURN")
++
++
++def _can_afford(hand, cost):
++    return all(held >= need for held, need in zip(hand, cost, strict=True))
++
++
++def _funds_build(hand, give, receive, costs):
++    if not _can_afford(hand, give):
++        return False
++    after = tuple(h - a + b for h, a, b in zip(hand, give, receive, strict=True))
++    return any(_can_afford(after, cost) for cost in costs)
++
++
++class ScoringRescue(DynamicTradePolicy):
++    """Keep the native market and moves except for one verified purchase invitation."""
++
++    def __init__(self, native, v11):
++        super().__init__(native)
++        self.native = native
++        self.v11 = v11
++        self.research_changes = Counter()
++        self._tried_turn = None
++        self._proposed = None
++        self._active = None
++        self._failed = None
++        self._funded_turn = None
++
++    def _still_failed(self, view):
++        return self._failed == (view.context.turn_number, view.hand)
++
++    def propose_quote(self, view, history):
++        if self._still_failed(view):
++            return None
++        native = self.native.propose_quote(view, history)
++        if native is not None or self.native._ordinary != (self.native.table.n, ["end_turn"]):
++            return native
++        if view.context.turn_number == self._tried_turn:
++            return None
++        costs = tuple(cost for kind, cost in spend_options(view).items() if kind in SCORING)
++        if not costs or any(_can_afford(view.hand, cost) for cost in costs):
++            return None
++
++        self._tried_turn = view.context.turn_number
++        self.research_changes["rescue_checked"] += 1
++        self.v11.reset_owner_finish()
++        proposal = self.v11.propose_quote(view, history)
++        if proposal is None or not _funds_build(view.hand, proposal.give, proposal.receive, costs):
++            return None
++        audience = tuple(
++            seat for seat in proposal.audience
++            if seat in view.context.eligible_partners
++            and (seat, proposal.give, proposal.receive) not in history.declined
++        )
++        if not audience:
++            return None
++        proposal = replace(proposal, audience=audience)
++        self._proposed = (proposal, view.hand, costs)
++        return proposal
++
++    def observe_own_post(self, view, quote):
++        if self._proposed is None:
++            return
++        proposal, hand, costs = self._proposed
++        if (quote.give, quote.receive, quote.audience) != (proposal.give, proposal.receive, proposal.audience):
++            raise ValueError("published rescue differs from its candidate")
++        self._proposed = None
++        self._active = (quote.quote_id, hand, costs)
++        self.research_changes["rescue_posts"] += 1
++
++    def choose_deal(self, view, quote, willing, counters):
++        if self._active is not None and self._active[0] == quote.quote_id:
++            _, hand, costs = self._active
++            if view.hand != hand:
++                raise ValueError("wallet changed during the rescue invitation")
++            counters = tuple(
++                counter for counter in counters if _funds_build(hand, counter.receive, counter.give, costs)
++            )
++        return self.native.choose_deal(view, quote, willing, counters)
++
++    def choose_partner(self, view, quote, willing):
++        return self.native.choose_partner(view, quote, willing)
++
++    def observe_own_settlement(self, quote, contract):
++        if self._active is None or self._active[0] != quote.quote_id:
++            return
++        _, hand, costs = self._active
++        self._active = None
++        self.native._ordinary = None
++        if contract is None:
++            self._failed = (quote.turn, hand)
++            self.research_changes["rescue_unpaid"] += 1
++        else:
++            if not _funds_build(hand, contract.give, contract.receive, costs):
++                raise ValueError("rescue settled terms that did not fund a scoring build")
++            self._funded_turn = quote.turn
++            self.research_changes["rescue_payments"] += 1
++
++    def act(self, view):
++        if self._still_failed(view) and END_TURN in view.legal_actions:
++            self._failed = None
++            return END_TURN
++        answer = self.native.act(view)
++        if (self._funded_turn == view.context.turn_number and answer.kind in SCORING):
++            self._funded_turn = None
++            self.research_changes["rescue_scoring_builds"] += 1
++        return answer
