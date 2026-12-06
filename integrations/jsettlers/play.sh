@@ -2,10 +2,16 @@
 set -euo pipefail
 
 usage="Usage: $0 [--desktop] [--v10 | --v10-joke | --v10-ladder | --v10-ladder-forecast | --v10-joint-hand-forecast | --v10-stock-hands | --v10-pilot | --v9-hand-forecast | --v10-hand-forecast | --v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --learned-contests | --v9-dynamic-control | --v9-discard-heuristic | --v9-discard-value | --v9-discard-search | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V10 individualized price ladder)"
+usage+=" Compact256 local Practice: --v11-compact256 [--smoke]."
 desktop=false
 if [[ "${1:-}" == --desktop ]]; then
     desktop=true
     shift
+fi
+
+if [[ "${1:-}" == --v11-compact256 ]]; then
+    shift
+    exec "$(dirname "$0")/play-compact256.sh" "$@"
 fi
 
 case "$#:${1:-}" in
