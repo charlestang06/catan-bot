@@ -1,6 +1,6 @@
 # Third-party components
 
-- Catanatron 3.3.0, pinned Git commit `82aae93ab1f7c267218be0566df573ce477ec3d8`: https://github.com/bcollazo/catanatron/tree/82aae93ab1f7c267218be0566df573ce477ec3d8 — GPL-3.0; repository-root package, no gym extra.
+- Catanatron 3.3.0 uses the repository-root package at the commit pinned in `pyproject.toml` and the release benchmarks. [GPL-3.0 source at ecf9311](https://github.com/bcollazo/catanatron/tree/ecf931181b9a65bb4116a2153fb78c16f1438e00)
 - PyTorch: https://pytorch.org — BSD-style license.
 - NumPy: https://numpy.org — BSD-3-Clause.
 - Gymnasium: https://gymnasium.farama.org — MIT.
