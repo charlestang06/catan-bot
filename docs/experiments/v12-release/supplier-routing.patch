@@ -1,0 +1,90 @@
+--- a/src/colonist_rl/adapters/compact256.py
++++ b/src/colonist_rl/adapters/compact256.py
+@@ -15,0 +16 @@
++from ..v11_posterior_counters import V11PosteriorCounterPolicy
+@@ -28 +29,6 @@
+-COMPACT256_POLICIES = frozenset({COMPACT256_NATIVE, COMPACT256_PRICING})
++COMPACT256_NATIVE_SUPPLIER = "compact256-v11-pricing-native-supplier"
++COMPACT256_CARD_LOSS_SUPPLIER = "compact256-v11-pricing-card-loss-supplier"
++COMPACT256_PRICING_POLICIES = frozenset({
++    COMPACT256_PRICING, COMPACT256_NATIVE_SUPPLIER, COMPACT256_CARD_LOSS_SUPPLIER,
++})
++COMPACT256_POLICIES = COMPACT256_PRICING_POLICIES | {COMPACT256_NATIVE}
+@@ -362,6 +368,49 @@
+-def v11_pricing_player(native):
+-    from ..dynamic_play import dynamic_v11_player
+-
+-    market = dynamic_v11_player()
+-    market.stock = V11PricingMoves(native, market.stock)
+-    return market
++class V11SupplierRouting(V11PosteriorCounterPolicy):
++    """Keep the V11 buyer and route a defined set of seller decisions to Compact256."""
++
++    def __init__(self, stock, *, native_all):
++        super().__init__(stock)
++        self.native_all = native_all
++
++    def _native_answer(self, view):
++        self.research_changes["native_supplier_reviews"] += 1
++        return self.stock.native.act(view)
++
++    def act(self, view):
++        if self.native_all and view.context.kind == "TRADE_RESPONSE":
++            return self._native_answer(view)
++        return super().act(view)
++
++    def counter_reply(self, view, baseline):
++        if self.native_all:
++            return baseline
++        answer = super().counter_reply(view, baseline)
++        if answer.kind == "ACCEPT_TRADE":
++            offer = view.context.offer
++            seller_pays, seller_receives = offer.receive, offer.give
++        elif answer.kind == "COUNTER_TRADE":
++            seller_pays, seller_receives = answer.give, answer.receive
++        else:
++            return answer
++        if sum(seller_pays) <= sum(seller_receives):
++            return answer
++        native = self._native_answer(view)
++        if native != answer:
++            self.research_changes["native_supplier_changes"] += 1
++        return native
++
++
++def v11_pricing_player(native, selector=COMPACT256_PRICING):
++    from ..dynamic_play import V11_COUNTER_INCUMBENT, dynamic_v11_player
++    from ..planner.v9_presets import DYNAMIC_V9_BASES, v9_policy_type
++
++    if selector == COMPACT256_PRICING:
++        market = dynamic_v11_player()
++        market.stock = V11PricingMoves(native, market.stock)
++        return market
++    if selector not in COMPACT256_PRICING_POLICIES:
++        raise ValueError(f"unknown Compact256 pricing policy: {selector}")
++    incumbent = v9_policy_type(DYNAMIC_V9_BASES[V11_COUNTER_INCUMBENT])()
++    return V11SupplierRouting(
++        V11PricingMoves(native, incumbent), native_all=selector == COMPACT256_NATIVE_SUPPLIER,
++    )
+--- a/src/colonist_rl/evaluation.py
++++ b/src/colonist_rl/evaluation.py
+@@ -15,0 +16 @@
++from .adapters.compact256 import COMPACT256_POLICIES, COMPACT256_PRICING_POLICIES, v11_pricing_player
+@@ -18 +18,0 @@
+-from .adapters.compact256 import COMPACT256_POLICIES, COMPACT256_PRICING, v11_pricing_player
+@@ -433 +433 @@
+-                if name in {"v11-posterior-counters", COMPACT256_PRICING}
++                if name == "v11-posterior-counters" or name in COMPACT256_PRICING_POLICIES
+@@ -471,2 +471,2 @@
+-                if candidate == COMPACT256_PRICING:
+-                    actor = v11_pricing_player(actor)
++                if candidate in COMPACT256_PRICING_POLICIES:
++                    actor = v11_pricing_player(actor, candidate)
+--- a/src/colonist_rl/v9_research.py
++++ b/src/colonist_rl/v9_research.py
+@@ -53 +53 @@
+-    from .adapters.compact256 import COMPACT256_NATIVE, COMPACT256_POLICIES, COMPACT256_PRICING
++    from .adapters.compact256 import COMPACT256_NATIVE, COMPACT256_POLICIES, COMPACT256_PRICING_POLICIES
+@@ -60 +60 @@
+-        if name == COMPACT256_PRICING:
++        if name in COMPACT256_PRICING_POLICIES:

@@ -24,6 +24,8 @@ These timings measure the warm focal player on Apple Silicon. Bidding through th
 
 V11 pricing with native physical search won 23/64 on the V11 boards. Its paired difference against native was −6.3 percentage points [−25.0, +12.5]. Its bidding-through-move p95 was 73.7 ms on those boards. The V12 release baseline uses native pricing.
 
+See [Compact256 pricing experiments](PRICING.md) for the independent supplier-routing comparison and transfer pilots.
+
 ## Worker checks
 
 The recorded native searches used 256 iterations each. The V10 games had no fallbacks or replica corrections. Two V11 games each needed one correction for a public bank shortage. Excluding both pairs leaves a native win advantage of +17.7 percentage points [+6.3, +30.6]. Against V9, two games each used a legal fallback and a third needed a public bank correction. Excluding all three preserves a 35–15 lead over V9 on 61 pairs. No worker lost its replica, rebuilt it, or requested a resynchronization in these fields.
