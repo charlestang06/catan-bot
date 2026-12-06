@@ -62,6 +62,17 @@ moves and incoming replies. Pinned V9 uses the robber forecast and neural
 economic model with direct pricing.
 Opponents support the same list except `planner`.
 
+For V12, use `v12` (also `compact256` or `compact256-native`) as a focal arm or opponent. Add the following fields to the same manifest so every arm, including a V9 or V10 control, plays on the same public counteroffer table.
+
+```json
+"market_rules": "counteroffers-v1",
+"clockwise_trade_replies": true,
+"public_counter_terms": true,
+"public_bank_and_discards": true
+```
+
+Set `COLONIST_COMPACT256_PACKAGE` to the verified, authorized Apple Silicon runtime before starting. Use `--workers 1` for local V12 research. The runner checks the pinned runtime at enrollment, around each board block, and before publishing the panel result. The cache binds the active market rules for each arm. [V12 runtime setup](../README.md#v12-compact256)
+
 A local Lanzenbrecher Open Seat worker can join `opponent_lineup` as
 `lanzenbrecher`. The cache binds its executable, checkpoint and search settings.
 The worker uses upstream fair search with a full referee replica, and the

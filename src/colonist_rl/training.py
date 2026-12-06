@@ -396,10 +396,11 @@ def _lineup(value, *, allow_native=False):
 
     allowed = ("random", "heuristic", "historical", "greedy_no_trade")
     if allow_native:
+        from .adapters.compact256_runtime import COMPACT256_SELECTORS
         from .adapters.lanzenbrecher import LANZENBRECHER
         from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
 
-        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER)
+        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER) + COMPACT256_SELECTORS
     if len(value) != 3 or any(p not in allowed for p in value):
         raise ValueError(
             f"opponent_lineup requires three entries from {', '.join(allowed)}"
@@ -440,15 +441,16 @@ class _MatchDriver:
         self.policies = {}
         lineup = _lineup(opponent_lineup, allow_native=allow_native)
         from .adapters.lanzenbrecher import LANZENBRECHER
+        from .adapters.compact256_runtime import COMPACT256_SELECTORS
         from .native_opponents import NATIVE_IDS, NativeOpponentRunner
         from .planner.v9_presets import DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type
 
-        if baseline in (*NATIVE_IDS, LANZENBRECHER) and not allow_native:
+        if baseline in (*NATIVE_IDS, LANZENBRECHER, *COMPACT256_SELECTORS) and not allow_native:
             raise ValueError("native opponents are evaluation-only")
         self.native_opponents = {}
         if lineup is not None and "historical" in lineup and not historical:
             raise ValueError("historical lineup requires a frozen policy pool")
-        if baseline in ("greedy_no_trade", *NATIVE_IDS, LANZENBRECHER) and historical and lineup is None:
+        if baseline in ("greedy_no_trade", *NATIVE_IDS, LANZENBRECHER, *COMPACT256_SELECTORS) and historical and lineup is None:
             raise ValueError(
                 f"{baseline} with historical policies requires an explicit opponent_lineup"
             )
@@ -459,7 +461,7 @@ class _MatchDriver:
                 lineup[(p - learner - 1) % 4]
                 if lineup is not None
                 else baseline
-                if baseline in (*NATIVE_IDS, *V9_PLAYERS, LANZENBRECHER)
+                if baseline in (*NATIVE_IDS, *V9_PLAYERS, LANZENBRECHER, *COMPACT256_SELECTORS)
                 else "greedy_no_trade"
                 if baseline == "greedy_no_trade"
                 else "random"
@@ -478,6 +480,9 @@ class _MatchDriver:
                 from .dynamic_play import dynamic_v9_player
 
                 self.policies[p] = dynamic_v9_player(kind)
+                continue
+            if kind in COMPACT256_SELECTORS:
+                self.policies[p] = self.compact256_seat(p)
                 continue
             if kind == LANZENBRECHER:
                 self.policies[p] = self.lanzen_seat(p)
@@ -546,7 +551,7 @@ class _MatchDriver:
             if offer is not None:
                 if not first and offer.recipient not in view.context.eligible_partners:
                     raise ValueError("second proposal must use an eligible partner")
-                self.env.offer_trade(offer)
+                offer = self._post_direct_offer(view, policy, offer)
                 self.offers += 1
                 if actor == self.learner:
                     self.focal_offers += 1
@@ -555,6 +560,10 @@ class _MatchDriver:
                 self._trade_revisit = TradeRevisit(
                     self.planner_trade_timing, view.context.turn_number, actor, offer
                 )
+
+    def _post_direct_offer(self, view, policy, offer):
+        self.env.offer_trade(offer)
+        return offer
 
     def opponent_action(self, *, deadline=None):
         if _expired(deadline):

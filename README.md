@@ -36,6 +36,24 @@ Use `./integrations/jsettlers/play.sh --v10-joke` for a 3-vs-1 Practice game whe
 
 Seat Lanzenbrecher in our local simulator with `--baseline lanzenbrecher` or name it in `--opponent-lineup`. [Local install and examples](integrations/lanzenbrecher/README.md)
 
+## V12 Compact256
+
+The GitHub agent release uses tag `v12.0.0`. Its Python integration wheel is `colonist_rl-0.2.0-py3-none-any.whl`, distributed through GitHub Releases.
+
+Select `v12` explicitly to play the native 256-visit fair-search player in the four-seat simulator. `compact256` and `compact256-native` select the same policy. The V12 market allows three invitations per turn, clockwise replies and off-turn counteroffers. Its bank counts, completed discard bundles and submitted counteroffer terms are public.
+
+The Python install supplies the integration and the GPL Open Seat bridge. Running the player requires Apple Silicon macOS with Metal and an authorized local copy of the exact Compact256 runtime. The runtime contains the worker, model graph, pricing readout and .NET libraries. The upstream worker and model have separate publisher terms. [Source terms](https://github.com/OfficialLahusa/Lanzenbrecher/blob/c78a3b38e5ab7506fbc8733fdfb5621e9b3ed81c/LICENSE) · [Model terms](https://huggingface.co/Lahusa/lanzenbrecher-state-value-net)
+
+```sh
+export COLONIST_COMPACT256_PACKAGE=/path/to/authorized/compact256
+uv run colonist-rl v12 --verify
+uv run colonist-rl simulate --candidate v12 --baseline v9-discard-value --games 4
+```
+
+If you have the exact component files separately, put them under `dotnet/`, `worker/` and `weights/` inside a local directory and run `uv run colonist-rl v12 --assemble /path/to/components`. This verifies the hashes and assembles the package at `COLONIST_COMPACT256_PACKAGE` without fetching files. [Pinned inventory](src/colonist_rl/adapters/compact_assets/manifest.json)
+
+For an external four-seat referee that speaks Open Seat, use `uv run colonist-rl v12` as its worker command. Supply a Metal-capable budget. [V12 architecture and results](website/v12.md)
+
 ## Current planner
 
 **V10 defaults to the individualized price ladder** in the simulator, evaluator and JSettlers Practice. Select it with `v10`. It adjusts premium offers using each opponent’s settlements and explicit refusals in the current game. Select `v10-ladder` for the plain ladder shipped in `v10.0.0`. Within three submissions per turn, it can offer one card for two, change the price or invited players after a refusal, and take V9’s direct price on the last invitation when one is available. It keeps V9’s opening, spending, robber, incoming-trade and discard policies. [V10 release](https://github.com/charlestang06/colonist-rl/releases/tag/v10.0.0) · [Price ladder implementation](src/colonist_rl/v10_market.py)

@@ -81,6 +81,7 @@ def evaluate_blocks(
     planner_pricing: str | None = None,
     waiting_cost: bool = False,
     fourth_seat_road_grant: bool | None = None,
+    public_counter_market=False,
 ) -> dict:
     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
 
@@ -100,6 +101,7 @@ def evaluate_blocks(
     ``no_offers=True`` explicitly suppresses all domestic proposals, including
     lineups without native opponents; the default preserves existing routing.
     ``corrected_topology=True`` selects the opt-in road topology repair.
+    ``public_counter_market=True`` applies the V12 table rules to a matched control.
     The named ``candidate="planner"`` uses corrected topology and defaults to
     finish-protected priced offers in public games that allow trading. Pass
     ``planner_trades=False`` to disable only its outgoing offers.
@@ -140,6 +142,7 @@ def evaluate_blocks(
         planner_pricing=planner_pricing,
         waiting_cost=waiting_cost,
         fourth_seat_road_grant=fourth_seat_road_grant,
+        public_counter_market=public_counter_market,
     )
 
 
@@ -210,6 +213,7 @@ def _evaluate_matches(
     planner_pricing: str | None = None,
     waiting_cost: bool = False,
     fourth_seat_road_grant: bool | None = None,
+    public_counter_market=False,
     _native_focal_identity=None,
 ):
     """The authoritative evaluation match loop, also used by training.evaluate."""
@@ -228,12 +232,18 @@ def _evaluate_matches(
         or on_candidate_step is not None
     ):
         raise ValueError("native focal selection is evaluation-only without a policy/step callback")
+    from .adapters.compact256_runtime import COMPACT256_SELECTORS, compact_identity
+
+    compact_candidate = candidate in COMPACT256_SELECTORS
     neural_candidate = candidate == POLICY_ID
-    candidates = ("heuristic", "random", "graph", "greedy_no_trade", "planner", POLICY_ID, *V9_PLAYERS)
+    candidates = (
+        "heuristic", "random", "graph", "greedy_no_trade", "planner", POLICY_ID,
+        *COMPACT256_SELECTORS, *V9_PLAYERS,
+    )
     if candidate not in candidates or (candidate == "graph" and policy is None):
         raise ValueError(
             "candidate must be heuristic, random, greedy_no_trade, planner, "
-            f"{', '.join(V9_PLAYERS)}, {POLICY_ID}, or a supplied graph policy"
+            f"{', '.join(V9_PLAYERS)}, {POLICY_ID}, v12, or a supplied graph policy"
         )
     directed_v9 = candidate in V9_PRESETS
     planner_candidate = candidate == "planner" or directed_v9
@@ -250,7 +260,7 @@ def _evaluate_matches(
     if bank_settlement != "off" and candidate != "planner":
         raise ValueError("bank_settlement requires the planner candidate")
     v9_candidate = candidate in DYNAMIC_V9_BASES
-    if (planner_candidate or v9_candidate or neural_candidate) and policy is not None:
+    if policy is not None and (planner_candidate or v9_candidate or neural_candidate or compact_candidate):
         raise ValueError(f"{candidate} candidate cannot be combined with a policy")
     if (
         candidate == "greedy_no_trade"
@@ -258,7 +268,10 @@ def _evaluate_matches(
         and not isinstance(policy, GreedyNoTrade)
     ):
         raise ValueError("greedy_no_trade candidate requires no policy or a GreedyNoTrade actor")
-    baselines = (*V9_PLAYERS, "heuristic", "random", "mixed", "greedy_no_trade", LANZENBRECHER) + NATIVE_IDS
+    baselines = (
+        *V9_PLAYERS, "heuristic", "random", "mixed", "greedy_no_trade", LANZENBRECHER,
+        *NATIVE_IDS, *COMPACT256_SELECTORS,
+    )
     if baseline not in baselines:
         raise ValueError("a known opponent baseline is required")
     if type(max_game_steps) is not int or max_game_steps < 1:
@@ -280,9 +293,20 @@ def _evaluate_matches(
         name in NATIVE_IDS for name in (opponent_lineup or (baseline,))
     )
     opponents = opponent_lineup or (baseline,)
-    lanzen_table = LANZENBRECHER in opponents
-    group_market_candidate = v9_candidate or neural_candidate
-    v9_table = group_market_candidate or directed_v9 or lanzen_table or any(
+    compact_table = compact_candidate or any(name in COMPACT256_SELECTORS for name in opponents)
+    if type(public_counter_market) is not bool:
+        raise ValueError("public_counter_market must be a boolean")
+    counter_market = compact_table or public_counter_market
+    if counter_market and (
+        has_native or LANZENBRECHER in opponents or no_offers or reject_trades
+        or (compact_candidate and planner_trades is False)
+    ):
+        raise ValueError("V12 requires its public domestic market and compatible opponents")
+    if counter_market and planner_trade_timing != "single":
+        raise ValueError("V12 tables use one shared sequential trade market")
+    lanzen_table = LANZENBRECHER in opponents or compact_table
+    group_market_candidate = v9_candidate or neural_candidate or compact_candidate
+    v9_table = group_market_candidate or directed_v9 or lanzen_table or counter_market or any(
         name in V9_PLAYERS for name in opponents
     )
     game_driver = _MatchDriver
@@ -301,7 +325,7 @@ def _evaluate_matches(
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
-    if (v9_candidate or directed_v9 or neural_candidate) and (
+    if (v9_candidate or directed_v9 or neural_candidate or compact_candidate) and (
         planner_pricing is not None or planner_trade_timing != "single"
     ):
         raise ValueError("V8 pricing and trade timing require the planner candidate")
@@ -352,6 +376,8 @@ def _evaluate_matches(
             opponent_identities[name] = dynamic_v9_identity(name)
         elif name == "greedy_no_trade":
             opponent_identities[name] = GreedyNoTrade().identity
+        elif name in COMPACT256_SELECTORS:
+            opponent_identities[name] = "compact256-native"
         elif name in (*NATIVE_IDS, HUMAN_PROXY, LANZENBRECHER):
             opponent_identities[name] = name
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
@@ -371,6 +397,8 @@ def _evaluate_matches(
         if greedy_candidate
         else "deterministic_planner"
         if planner_candidate or v9_candidate
+        else "native_compact256_fair"
+        if compact_candidate
         else "deterministic_neural"
         if neural_candidate
         else ("deterministic" if deterministic else "stochastic")
@@ -384,6 +412,7 @@ def _evaluate_matches(
     expired = False
     driver = None
     neural_actor = None
+    runtime = compact_identity() if compact_table else None
     try:
         if neural_candidate:
             from .neural_policy import load_policy
@@ -400,7 +429,10 @@ def _evaluate_matches(
             random.seed(action_seed)
             np.random.seed(action_seed % (2**32))
             game_factory = corrected_game if corrected_topology else FourPlayerGame
-            env = game_factory(max_steps=max_game_steps)
+            env = game_factory(
+                max_steps=max_game_steps,
+                **({"public_bank_and_discards": True} if counter_market else {}),
+            )
             env.cache_observations = not has_native
             forecast_seats = {
                 (seat + offset) % 4
@@ -425,6 +457,8 @@ def _evaluate_matches(
                 allow_native=True,
                 planner_trade_timing=planner_trade_timing,
                 **({"public_market_actor": neural_actor} if neural_candidate else {}),
+                **({"compact256": True} if compact_table else {}),
+                **({"public_counter_market": True} if counter_market else {}),
             )
             native_focal = (
                 NativeOpponentRunner(
@@ -438,6 +472,8 @@ def _evaluate_matches(
             elif neural_candidate:
                 actor = neural_actor
                 actor.begin_game()
+            elif compact_candidate:
+                actor = driver.compact256_seat(seat)
             elif v9_candidate:
                 actor = dynamic_v9_player(candidate)
             elif planner_candidate:
@@ -582,7 +618,7 @@ def _evaluate_matches(
                 "trade_responses": driver.trade_responses,
                 "offers": driver.offers,
                 **({"lanzenbrecher": lanzen_diagnostics} if lanzen_diagnostics else {}),
-                **(driver.market_metrics() if group_market_candidate else {}),
+                **(driver.market_metrics() if group_market_candidate or counter_market else {}),
                 **(_latency_summary(driver.focal_quote_seconds, phase="quote")
                    if group_market_candidate else {}),
                 **({"neural_inference": actor.diagnostics()} if neural_candidate else {}),
@@ -696,6 +732,8 @@ def _evaluate_matches(
         "candidate": identity,
         "action_mode": action_mode,
         **({"candidate_identity": neural_actor.identity} if neural_candidate else {}),
+        **({"candidate_identity": runtime} if compact_candidate else {}),
+        **({"compact256_runtime": runtime} if compact_table else {}),
         **(
             {
                 "candidate_identity": dynamic_v9_identity(candidate),

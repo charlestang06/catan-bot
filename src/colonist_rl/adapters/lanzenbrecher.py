@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import builtins
 from collections import Counter
 from functools import lru_cache
 import hashlib
@@ -56,15 +57,24 @@ def identity():
 
 @lru_cache(maxsize=1)
 def upstream_driver(directory):
-    # Reuse the installed project's OSP geometry, move encoder and subprocess transport.
-    spec = importlib.util.spec_from_file_location("_lanzenbrecher_osp_driver", directory / "drive.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, str(directory))
-    try:
-        spec.loader.exec_module(module)
-    finally:
-        sys.path.pop(0)
-    return module
+    # The upstream scripts use bare sibling imports. Bind those to this installation
+    # without reusing an unrelated osp_game or osp_board from the Python process.
+    siblings = {}
+
+    def bridge_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if level == 0 and name in siblings:
+            return siblings[name]
+        return builtins.__import__(name, globals, locals, fromlist, level)
+
+    for name in ("osp_board", "osp_game", "drive"):
+        path = directory / f"{name}.py"
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        module.__dict__["__builtins__"] = dict(vars(builtins), __import__=bridge_import)
+        # Use the installed source bytes, including when a stale .pyc exists.
+        exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)  # noqa: S102
+        siblings[name] = module
+    return siblings["drive"]
 
 
 def _cards(counts):

@@ -6,19 +6,29 @@ from collections import Counter
 
 from .adapters.lanzenbrecher import LanzenTable
 from .contracts import Action
-from .dynamic_market import Market
+from .dynamic_counteroffers import COUNTEROFFER_RULES, CounterMarket
+from .dynamic_market import Market, QuoteRequest
 from .dynamic_play import Negotiation
 from .dynamic_trade_policy import DynamicTradePolicy
 from .race_action_effects import _key
 from .simulator import StepResult
+from .trades import validate_trade_offer
 from .training import _expired, _MatchDriver
 
 
 class V9MatchDriver(_MatchDriver):
     """Present each invited seat with its own legal reply, including the focal seat."""
 
-    def __init__(self, env, learner, seed, *args, public_market_actor=None, **kwargs):
+    def __init__(
+        self, env, learner, seed, *args, public_market_actor=None, compact256=False,
+        public_counter_market=False, **kwargs,
+    ):
         self.lanzen = None
+        self.compact256 = compact256
+        self.public_counter_market = compact256 or public_counter_market
+        self.market = (
+            CounterMarket(env, public_counter_terms=True) if self.public_counter_market else Market(env)
+        )
         self.public_market_actor = public_market_actor
         self.lanzen_seed = seed * 4 + learner
         try:
@@ -26,7 +36,6 @@ class V9MatchDriver(_MatchDriver):
         except BaseException:
             self.close()
             raise
-        self.market = Market(env)
         self.negotiation = None
         self.chance_seed = seed * 4 + learner
         deck = env.game.state.development_listdeck
@@ -41,6 +50,15 @@ class V9MatchDriver(_MatchDriver):
     def lanzen_seat(self, seat):
         if self.lanzen is None:
             self.lanzen = LanzenTable(self.env, self.lanzen_seed)
+        return self.lanzen.seat(seat)
+
+    def compact256_seat(self, seat):
+        from .adapters.compact256 import CompactTable
+
+        if not self.compact256:
+            raise ValueError("Compact256 requires the public counteroffer market")
+        if self.lanzen is None:
+            self.lanzen = CompactTable(self.env, self.lanzen_seed)
         return self.lanzen.seat(seat)
 
     def close(self, winner=None):
@@ -63,6 +81,8 @@ class V9MatchDriver(_MatchDriver):
         if not isinstance(policy, DynamicTradePolicy) and (
             self.public_market_actor is None or policy is not self.public_market_actor
         ):
+            if self.public_counter_market and self.env.version + 2 > self.env.max_steps:
+                return
             return super().maybe_offer(deadline=deadline, focal_policy=focal_policy)
         view = self.view
         ctx = view.context
@@ -90,16 +110,30 @@ class V9MatchDriver(_MatchDriver):
             request = policy.propose_quote(view, history)
         if request is None or _expired(deadline):
             return
-        ordinal = self.market.ledger.max_offers - history.remaining + 1
-        self.negotiation = Negotiation(
-            self.market,
-            view,
-            request,
-            policy,
-            seed=_key(self.chance_seed, 17, ctx.turn_number, ordinal),
-        )
+        self._open_negotiation(view, request, policy, history)
         self.offers += 1
         self.focal_offers += actor == self.learner
+
+    def _open_negotiation(self, view, request, policy, history):
+        ordinal = self.market.ledger.max_offers - history.remaining + 1
+        before = self.lanzen.state() if self.compact256 else None
+        self.negotiation = Negotiation(
+            self.market, view, request, policy,
+            seed=_key(self.chance_seed, 17, view.context.turn_number, ordinal),
+            clockwise_replies=self.public_counter_market,
+        )
+        if self.compact256:
+            self.lanzen.negotiation_open(before, self.negotiation)
+
+    def _post_direct_offer(self, view, policy, offer):
+        if not self.public_counter_market:
+            return super()._post_direct_offer(view, policy, offer)
+        if not validate_trade_offer(offer, view, view.context):
+            raise ValueError("invalid directed offer")
+        history = self.market.history_for(self.env.observe())
+        request = QuoteRequest((offer.recipient,), offer.give, offer.receive)
+        self._open_negotiation(view, request, policy, history)
+        return self.negotiation.quote.for_seat(offer.recipient)
 
     def step(self, action, *, context=None):
         before = self.lanzen.state() if self.lanzen is not None else None
@@ -107,15 +141,20 @@ class V9MatchDriver(_MatchDriver):
             group = self.negotiation
             if group.response_view.player_id == self.learner:
                 self.trade_responses += 1
-            result = group.respond(action)
+            observe_reply = self.lanzen.negotiation_reply if self.compact256 else None
+            result = group.respond(action, observe_reply=observe_reply)
             if group.done:
                 if group.quote.proposer == self.learner and group.paid is not None:
                     self.focal_offers_accepted += 1
                     self.last_focal_deal_turn = group.quote.turn
                 self.negotiation = None
+                if group.quote.quote_id == self._focal_offer_id:
+                    self._focal_offer_id = None
+                if self.compact256:
+                    self.lanzen.negotiation_done(before, group)
             if result is not None:
-                if before is not None:
-                    self.lanzen.deal(before, group.quote.for_seat(group.paid))
+                if before is not None and not self.compact256:
+                    self.lanzen.deal(before, group.settlement)
                 return result
             # A willingness or refusal has no native resource or reward transition.
             return StepResult(
@@ -162,7 +201,22 @@ class V9MatchDriver(_MatchDriver):
             if event.kind == "settled" and event.quote.proposer == self.learner
         ]
         deals = Counter(quote.turn for quote in settled)
+        counters = {}
+        if self.public_counter_market:
+            sent = [event for event in self.market.history if event.kind == "countered"]
+            taken = [event for event in self.market.history if event.kind == "counter_selected"]
+            counters = {
+                "market_rules": COUNTEROFFER_RULES,
+                "public_counter_terms": True,
+                "public_bank_and_discards": True,
+                "clockwise_trade_replies": True,
+                "focal_counters_sent": sum(e.seat == self.learner for e in sent),
+                "focal_counters_received": sum(e.quote.proposer == self.learner for e in sent),
+                "focal_counters_taken_as_owner": sum(e.seat == self.learner for e in taken),
+                "focal_counters_taken_by_owner": sum(e.counter.proposer == self.learner for e in taken),
+            }
         return {
+            **counters,
             "focal_multi_recipient_offers": sum(len(quote.audience) > 1 for quote in own),
             "focal_broadcast_offers": sum(len(quote.audience) == 3 for quote in own),
             "focal_followup_offers": len(own) - len({quote.turn for quote in own}),

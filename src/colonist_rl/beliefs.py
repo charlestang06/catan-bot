@@ -364,6 +364,21 @@ class BeliefLedger:
             self._exhaustive,
         )
 
+    def reveal_minimum(self, player: int, cards: Iterable[int]) -> None:
+        """Condition on a visible commitment backed by cards still in the hand."""
+        p = self._index(player)
+        disclosed = resource_vector(cards)
+        lo, hi = self._bounds[p]
+        lower = tuple(max(a, b) for a, b in zip(lo, disclosed, strict=True))
+        if lower == lo:
+            return
+        bounds = list(self._bounds)
+        bounds[p] = (lower, hi)
+        self._commit(
+            self._states, self._weights, tuple(bounds), self._totals,
+            self._global, self._exhaustive,
+        )
+
     def transfer(self, source: int, target: int, count: int, resource: str | None = None) -> None:
         """Transfer known cards without a draw likelihood, or conceal their identities."""
         self._take(source, target, _count(count), resource)

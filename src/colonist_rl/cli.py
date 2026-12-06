@@ -9,6 +9,7 @@ import random
 import time
 from pathlib import Path
 
+from .adapters.compact256_runtime import COMPACT256_SELECTORS
 from .adapters.lanzenbrecher import LANZENBRECHER
 from .native_opponents import NATIVE_IDS
 from .neural_policy_id import POLICY_ID
@@ -26,6 +27,16 @@ def _positive(value):
 def parser():
     root = argparse.ArgumentParser(description="Local Catan simulation and recurrent PPO")
     commands = root.add_subparsers(dest="command", required=True)
+    compact = commands.add_parser(
+        "v12", aliases=list(COMPACT256_SELECTORS[1:]),
+        help="verify, assemble or run the external native Compact256 Open Seat worker",
+    )
+    compact_modes = compact.add_mutually_exclusive_group()
+    compact_modes.add_argument("--verify", action="store_true", help="verify package identity")
+    compact_modes.add_argument(
+        "--assemble", metavar="LOCAL_FILES", type=Path,
+        help="assemble the pinned package from authorized files in dotnet/, worker/ and weights/",
+    )
     board = commands.add_parser("board", help="inspect variable board specifications")
     board.add_argument("--players", type=int, choices=(4, 6), default=4)
     board.add_argument("--seed", type=int, default=0)
@@ -59,18 +70,25 @@ def parser():
         help="add frozen snapshots to the opponent pool after each update",
     )
     train.add_argument("--max-game-steps", type=_positive, default=20000)
+    simulator_opponents = (
+        *V9_PLAYERS, *COMPACT256_SELECTORS, "random", "heuristic", "greedy_no_trade",
+        LANZENBRECHER, *NATIVE_IDS,
+    )
     for name in ("simulate", "evaluate"):
         command = commands.add_parser(name, help="run seat-rotated held-out games")
         command.add_argument("--games", type=_positive, default=16)
         command.add_argument("--seed", type=int, default=100000)
         command.add_argument(
             "--baseline",
-            choices=(*V9_PLAYERS, "random", "heuristic", "greedy_no_trade", LANZENBRECHER) + NATIVE_IDS,
+            choices=simulator_opponents,
             help="opponents default to the same dynamic preset, or heuristic for other candidates",
         )
         command.add_argument(
             "--candidate",
-            choices=(*V9_PLAYERS, "v8", "planner", "heuristic", "random", "greedy_no_trade", POLICY_ID),
+            choices=(
+                *V9_PLAYERS, *COMPACT256_SELECTORS, "v8", "planner", "heuristic",
+                "random", "greedy_no_trade", POLICY_ID,
+            ),
             help=(
                 "v9 uses whole-hand discard valuation, robber forecasting, neural spending and "
                 "replies, and dynamic outgoing trades. v9-discard-heuristic selects the "
@@ -78,14 +96,14 @@ def parser():
                 "with direct pricing, and v9-negotiated uses classic V9 with negotiated pricing. "
                 "v9-directed, v9-robber, v9-neural-value, and v9-robber-neural-value "
                 "make single-recipient offers. "
-                "v8 and planner select the earlier planner. "
+                "v12 selects native fair Compact256. v8 and planner select the earlier planner. "
                 f"{POLICY_ID} loads the experimental neural policy and its external prior."
             ),
         )
         command.add_argument(
             "--opponent-lineup",
             nargs=3,
-            choices=(*V9_PLAYERS, HUMAN_PROXY, "random", "heuristic", "greedy_no_trade", LANZENBRECHER) + NATIVE_IDS,
+            choices=(*simulator_opponents, HUMAN_PROXY),
         )
         command.add_argument(
             "--wall-seconds",
@@ -140,6 +158,14 @@ def parser():
 def main(argv=None):
     command_parser = parser()
     args = command_parser.parse_args(argv)
+    if args.command in COMPACT256_SELECTORS:
+        from .adapters.compact256_runtime import command
+
+        try:
+            command(args.verify, args.assemble)
+        except (ValueError, OSError) as error:
+            command_parser.error(str(error))
+        return 0
     if args.command in ("simulate", "evaluate"):
         if args.candidate is None:
             args.candidate = "heuristic" if getattr(args, "checkpoint", None) else "v10"
@@ -149,7 +175,7 @@ def main(argv=None):
             args.baseline = args.candidate if args.candidate in DYNAMIC_V9_BASES else "heuristic"
     if (
         args.command == "evaluate"
-        and args.candidate in ("planner", POLICY_ID, *V9_PLAYERS)
+        and args.candidate in ("planner", POLICY_ID, *V9_PLAYERS, *COMPACT256_SELECTORS)
         and args.checkpoint
     ):
         command_parser.error(f"--candidate {args.candidate} cannot be combined with --checkpoint")
@@ -163,7 +189,7 @@ def main(argv=None):
     if grant is not None and (args.candidate in V9_PRESETS or (grant and args.candidate != "planner")):
         command_parser.error("--fourth-seat-road-grant requires --candidate planner")
     if getattr(args, "planner_trades", False) and (
-        args.candidate not in ("planner", POLICY_ID, *V9_PLAYERS)
+        args.candidate not in ("planner", POLICY_ID, *V9_PLAYERS, *COMPACT256_SELECTORS)
         or any(name in NATIVE_IDS for name in (args.opponent_lineup or (args.baseline,)))
     ):
         command_parser.error("--planner-trades requires a planner candidate and public opponents")
@@ -183,6 +209,10 @@ def main(argv=None):
         command_parser.error("--planner-pricing requires --candidate planner")
     if args.command == "evaluate" and args.compare_rejection and not args.checkpoint:
         command_parser.error("--compare-rejection requires --checkpoint")
+    if args.command == "evaluate" and args.compare_rejection and any(
+        name in COMPACT256_SELECTORS for name in (args.opponent_lineup or (args.baseline,))
+    ):
+        command_parser.error("--compare-rejection is unavailable at a V12 market table")
     if args.command == "experiment":
         from .experiments import run_experiment
 
@@ -375,7 +405,16 @@ def main(argv=None):
         "opponent_lineup": args.opponent_lineup,
         "deadline": time.monotonic() + args.wall_seconds if args.wall_seconds is not None else None,
     }
-    result = evaluate(policy, **kwargs)
+    try:
+        result = evaluate(policy, **kwargs)
+    except (OSError, ValueError) as error:
+        lineup = args.opponent_lineup or (args.baseline,)
+        if (
+            args.candidate in COMPACT256_SELECTORS
+            or any(name in COMPACT256_SELECTORS for name in lineup)
+        ):
+            command_parser.error(str(error))
+        raise
     if args.command == "evaluate" and args.compare_rejection:
         torch.manual_seed(args.seed)
         result = {
