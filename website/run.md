@@ -23,13 +23,13 @@ uv run colonist-rl simulate --candidate v10-ladder --baseline v10 --games 4
 2. Choose **Play vs bots** in the browser.
 3. To use the released plain ladder, run `./integrations/jsettlers/play.sh --v10-ladder`.
 
-The default on `main` is the individualized ladder. Pass `--desktop` before a policy flag for the desktop client. [JSettlers2 requirements and options](https://github.com/charlestang06/colonist-rl/blob/main/integrations/jsettlers/README.md)
+The default on `main` is the individualized ladder. Pass `--desktop` before a policy flag for the desktop client. {repo}`JSettlers2 requirements and options <integrations/jsettlers/README.md>`
 
 See the [illustrated walkthrough](jsettlers-walkthrough.md) for opening placement and trade confirmation.
 
 ## Reproduce a research comparison
 
-1. Prepare a manifest using the [research runner guide](https://github.com/charlestang06/colonist-rl/blob/main/docs/v9-research.md).
+1. Prepare a manifest using the {repo}`research runner guide <docs/v9-research.md>`.
 2. Run the comparison and keep the cache for compatible future runs.
 
 ```sh
@@ -39,3 +39,11 @@ PYTHONHASHSEED=917406 uv run python -m colonist_rl.v9_research \
 ```
 
 See [Evaluation and training](method.md) for how to interpret the output.
+
+## Follow the entry points
+
+| Command | Implementation and setup |
+| --- | --- |
+| `uv run colonist-rl simulate` | {repo}`Python CLI <src/colonist_rl/cli.py::main>` · {repo}`project setup <README.md>` |
+| `./integrations/jsettlers/play.sh` | {repo}`Practice launcher <integrations/jsettlers/play.sh>` · {repo}`browser gateway README <integrations/jsettlers/web/README.md>` |
+| `python -m colonist_rl.v9_research` | {repo}`research CLI <src/colonist_rl/v9_research.py::main>` · [manifest and results](method.md#from-manifest-to-result) |

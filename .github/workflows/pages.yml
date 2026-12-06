@@ -4,11 +4,14 @@ on:
   pull_request:
     paths:
       - 'website/**'
-      - 'docs/adapters.md'
-      - 'docs/jsettlers-walkthrough.md'
-      - 'docs/assets/jsettlers/**'
       - '.github/workflows/pages.yml'
-      - 'src/colonist_rl/contracts.py'
+      - 'src/colonist_rl/**'
+      - 'examples/**'
+      - 'integrations/**'
+      - 'tests/**'
+      - 'docs/**'
+      - 'datasets/**'
+      - 'README.md'
   push:
     branches: [main]
   workflow_dispatch:

@@ -10,7 +10,7 @@
 
 For example, the V10 release gained 158 wins and lost 77 on 768 matched assignments. That is 81 additional wins, or about 10.55 percentage points.
 
-[Shared production research runner](https://github.com/charlestang06/colonist-rl/blob/main/docs/v9-research.md) · [V10 qualification](https://github.com/charlestang06/colonist-rl/blob/main/docs/experiments/v10-strength/QUALIFICATION.md)
+{repo}`Shared production research runner <docs/v9-research.md>` · {repo}`V10 qualification <docs/experiments/v10-strength/QUALIFICATION.md>`
 
 ## How policies learn
 
@@ -21,4 +21,17 @@ For example, the V10 release gained 158 wins and lost 77 on 768 matched assignme
 
 The historical neural checkpoint evaluator allowed one offer at a time under its own rules. Use the production-market runner for new V9 comparisons and keep historical results with their original rules and seeds.
 
-[Learning protocol](https://github.com/charlestang06/colonist-rl/blob/main/docs/learning-protocol.md) · [Training history](https://github.com/charlestang06/colonist-rl/blob/main/docs/training-history-through-checkpoint08.md)
+{repo}`Learning protocol <docs/learning-protocol.md>` · {repo}`Training history <docs/training-history-through-checkpoint08.md>`
+
+## From manifest to result
+
+The runner {repo}`validates the manifest <src/colonist_rl/v9_research.py::validate>`, {repo}`runs and caches board blocks <src/colonist_rl/v9_research.py::run>`, and {repo}`summarizes paired wins <src/colonist_rl/v9_research.py::summarize>`. The {repo}`runner tests <tests/test_v9_research.py>` exercise the workflow. Use the {repo}`research runner guide <docs/v9-research.md>` for cache and provenance details.
+
+This checked-in manifest is a smoke test for the [experimental neural policy](neural.md) in the production market.
+
+```{literalinclude} ../examples/neural-policy/manifest.json
+:language: json
+:caption: examples/neural-policy/manifest.json
+```
+
+Open the {repo}`smoke manifest in the repository <examples/neural-policy/manifest.json>` or compare it with the {repo}`AlphaBot confirmation manifest <docs/experiments/v10-external-benchmarks/alphabot/confirmation.manifest.json>`.
