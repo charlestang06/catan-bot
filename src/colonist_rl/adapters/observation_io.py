@@ -106,6 +106,8 @@ def observation_to_dict(view: Observation) -> dict[str, Any]:
         record = asdict(view)
         if view.hand_posterior is None:
             del record["hand_posterior"]
+        if view.legal_move_preset is None:
+            del record["legal_move_preset"]
         payload = json.loads(json.dumps(record, allow_nan=False))
     except (TypeError, ValueError) as error:
         raise PerceptionError("observation is not finite JSON data") from error

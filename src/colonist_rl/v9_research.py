@@ -16,7 +16,17 @@ from multiprocessing import get_context
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from .adapters.compact256_runtime import COMPACT256_NATIVE, COMPACT256_SELECTORS
+from .dynamic_counteroffers import COUNTEROFFER_RULES
 from .neural_policy_id import POLICY_ID
+
+
+PUBLIC_COUNTER_TABLE = {
+    "market_rules": COUNTEROFFER_RULES,
+    "clockwise_trade_replies": True,
+    "public_counter_terms": True,
+    "public_bank_and_discards": True,
+}
 
 
 def digest(value):
@@ -52,13 +62,16 @@ def identity():
     }
 
 
-def _lineup_identity(opponents):
+def _lineup_identity(players):
+    from .adapters.compact256_runtime import compact_identity
     from .adapters.lanzenbrecher import LANZENBRECHER
     from .adapters.lanzenbrecher import identity as lanzen_identity
 
     runtime = identity()
-    if LANZENBRECHER in opponents:
+    if LANZENBRECHER in players:
         runtime[LANZENBRECHER] = lanzen_identity()
+    if any(name in COMPACT256_SELECTORS for name in players):
+        runtime[COMPACT256_NATIVE] = compact_identity()
     return runtime
 
 
@@ -75,7 +88,8 @@ def validate(spec):
 
     required = {"version", "hypothesis", "role", "boards", "arms", "reference",
                 "opponent_lineup", "max_game_steps"}
-    if (not isinstance(spec, dict) or set(spec) - {"forecast"} != required
+    optional = {"forecast", *PUBLIC_COUNTER_TABLE}
+    if (not isinstance(spec, dict) or set(spec) - optional != required
             or type(spec["version"]) is not int or spec["version"] != 1):
         raise ValueError("expected a version 1 research manifest with exact documented fields")
     if not isinstance(spec["hypothesis"], str) or not spec["hypothesis"].strip():
@@ -88,7 +102,7 @@ def validate(spec):
             or len(set(boards)) != len(boards)):
         raise ValueError("boards must be unique nonnegative integers")
     arms = spec["arms"]
-    supported = {*V9_PLAYERS, "planner", "heuristic", "greedy_no_trade"}
+    supported = {*V9_PLAYERS, *COMPACT256_SELECTORS, "planner", "heuristic", "greedy_no_trade"}
     if (not isinstance(arms, dict) or len(arms) < 2
             or any(not isinstance(n, str) or not n or not isinstance(p, str)
                    or (p not in supported and p != POLICY_ID) for n, p in arms.items())
@@ -99,6 +113,15 @@ def validate(spec):
     if (not isinstance(lineup, list) or len(lineup) != 3
             or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):
         raise ValueError("declare three supported opponents")
+    public_counter_market = set(PUBLIC_COUNTER_TABLE).intersection(spec)
+    uses_compact = any(name in COMPACT256_SELECTORS for name in (*arms.values(), *lineup))
+    if (public_counter_market or uses_compact) and (
+        spec.get("market_rules") != COUNTEROFFER_RULES
+        or any(spec.get(k) is not True for k in PUBLIC_COUNTER_TABLE if k != "market_rules")
+    ):
+        raise ValueError("V12 panels require all four documented public counteroffer-table fields")
+    if public_counter_market and LANZENBRECHER in lineup:
+        raise ValueError("the legacy Lanzenbrecher bridge does not support the public counteroffer table")
     if type(spec["max_game_steps"]) is not int or spec["max_game_steps"] < 1:
         raise ValueError("max_game_steps must be positive")
     if "forecast" in spec:
@@ -146,7 +169,10 @@ def _worker(task):
     from .evaluation import evaluate_blocks
 
     key, binding = task
-    if _lineup_identity(binding["opponents"]) != binding["identity"]:
+    players = [*binding["opponents"], binding["policy"]]
+    if COMPACT256_NATIVE in binding["identity"]:
+        players.append(COMPACT256_NATIVE)
+    if _lineup_identity(players) != binding["identity"]:
         raise ValueError("worker runtime/source differs from frozen panel")
     neural = binding["policy"] == POLICY_ID
     if neural and _neural_identity() != binding.get("neural_policy"):
@@ -163,8 +189,9 @@ def _worker(task):
             board_seeds=[binding["board"]], candidate=binding["policy"],
             opponent_lineup=binding["opponents"], max_game_steps=binding["max_game_steps"],
             corrected_topology=True, on_game_end=rows.append,
+            **({"public_counter_market": True} if "market_rules" in binding else {}),
         )
-    if _lineup_identity(binding["opponents"]) != binding["identity"]:
+    if _lineup_identity(players) != binding["identity"]:
         raise ValueError("source changed during gameplay")
     if neural and _neural_identity() != binding["neural_policy"]:
         raise ValueError("neural assets or ordinary prior changed during gameplay")
@@ -180,6 +207,10 @@ def check_block(block, binding):
             or {r["seat"] for r in rows} != set(range(4))
             or any(r["board_seed"] != binding["board"] for r in rows)):
         raise ValueError("cached block does not match its frozen assignment")
+    if "market_rules" in binding and any(
+        row.get(key) != binding[key] for row in rows for key in PUBLIC_COUNTER_TABLE
+    ):
+        raise ValueError("cached block does not match its frozen public counteroffer table")
 
 
 def summarize(spec, blocks):
@@ -219,7 +250,8 @@ def run(spec, output, *, cache, workers=1):
     output.mkdir(parents=True, exist_ok=True)
     with (output / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        frozen = _lineup_identity(spec["opponent_lineup"])
+        players = spec["opponent_lineup"] + list(spec["arms"].values())
+        frozen = _lineup_identity(players)
         neural = _neural_identity() if POLICY_ID in spec["arms"].values() else None
         manifest = {"spec": spec, "identity": frozen}
         if neural is not None:
@@ -236,6 +268,8 @@ def run(spec, output, *, cache, workers=1):
                 binding = {"identity": frozen, "board": board, "policy": policy,
                            "opponents": spec["opponent_lineup"],
                            "max_game_steps": spec["max_game_steps"]}
+                if "market_rules" in spec:
+                    binding.update({key: spec[key] for key in PUBLIC_COUNTER_TABLE})
                 if policy == POLICY_ID:
                     binding["neural_policy"] = neural
                 if "forecast" in spec:
@@ -267,7 +301,7 @@ def run(spec, output, *, cache, workers=1):
             with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
                 for future in as_completed([pool.submit(_worker, t) for t in tasks.items()]):
                     save(future.result())
-        if _lineup_identity(spec["opponent_lineup"]) != frozen:
+        if _lineup_identity(players) != frozen:
             raise ValueError("source changed during panel")
         if neural is not None and _neural_identity() != neural:
             raise ValueError("neural assets or ordinary prior changed during panel")

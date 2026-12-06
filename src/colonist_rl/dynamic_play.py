@@ -5,7 +5,8 @@ from collections import Counter
 
 import torch
 
-from .contracts import Action, Observation
+from .contracts import Action, Observation, ResourceVector, TradeOffer
+from .dynamic_counteroffers import CounterMarket
 from .dynamic_market import Market, QuoteRequest
 from .dynamic_trade_policy import DynamicTradePolicy
 from .e2e_game import EndToEndGame
@@ -54,6 +55,7 @@ class Negotiation:
         policy: DynamicTradePolicy,
         *,
         seed: int,
+        clockwise_replies: bool = False,
     ):
         self.market = market
         self.owner_view = view
@@ -61,9 +63,16 @@ class Negotiation:
         self.quote = market.post(
             view.player_id, view.context.version, request.audience, request.give, request.receive
         )
+        posted = getattr(policy, "observe_own_post", None)
+        if posted is not None:
+            posted(view, self.quote)
         self._order = list(self.quote.audience)
-        random.Random(seed).shuffle(self._order)
-        self.replies: list[tuple[int, bool]] = []
+        if clockwise_replies:
+            self._order.sort(key=lambda seat: (seat - self.quote.proposer) % len(view.players))
+        else:
+            random.Random(seed).shuffle(self._order)
+        self.replies: list[tuple[int, bool | tuple[str, ResourceVector, ResourceVector]]] = []
+        self.settlement: TradeOffer | None = None  # Oriented to the turn owner.
         self.paid: int | None = None
 
     @property
@@ -76,30 +85,67 @@ class Negotiation:
             raise ValueError("negotiation has ended")
         return self.market.response_view(self.quote, self._order[len(self.replies)])
 
-    def respond(self, action: Action):
+    def respond(self, action: Action, *, observe_reply=None):
         """Consume a legal reply. Return a simulator transition only when cards move."""
         if self.done:
             raise ValueError("negotiation has ended")
         seat = self._order[len(self.replies)]
-        result = self.market.respond(self.quote, seat, action)
-        self.replies.append((seat, action.kind == "ACCEPT_TRADE"))
+        if action.kind == "COUNTER_TRADE":
+            if (not isinstance(self.market, CounterMarket) or action.offer_id != self.quote.quote_id
+                    or action.partner != self.quote.proposer):
+                raise ValueError("counter must address the owner of the open invitation")
+            counter = self.market.counter(self.quote, seat, action.give, action.receive)
+            # The owner's transcript expresses every payment in the owner's direction.
+            self.replies.append((seat, ("counter", counter.receive, counter.give)))
+            result = None
+        else:
+            result = self.market.respond(self.quote, seat, action)
+            self.replies.append((seat, action.kind == "ACCEPT_TRADE"))
+        if observe_reply is not None:
+            observe_reply(self, *self.replies[-1])
         if result is not None:
             self.paid = seat
+            self.settlement = self.quote.for_seat(seat)
         elif not self.done and len(self.replies) == len(self._order):
-            partner = self.policy.choose_partner(
-                self.owner_view, self.quote, self.market.willing(self.quote)
-            )
-            if partner is None:
-                self.market.withdraw(self.quote, self.quote.proposer)
-            else:
-                result = self.market.select(self.quote, self.quote.proposer, partner)
-                self.paid = partner
+            result = self._choose_deal()
         observer = getattr(self.policy, "observe_quote_receipt", None)
         if observer is not None:
             if action.kind == "REJECT_TRADE":
                 observer(self.quote, seat, settled=False)
             if self.paid is not None:
                 observer(self.quote, self.paid, settled=True)
+        return result
+
+    def _choose_deal(self):
+        owner = self.quote.proposer
+        willing = self.market.willing(self.quote)
+        counters = self.market.counters(self.quote, owner) if isinstance(self.market, CounterMarket) else ()
+        chooser = getattr(self.policy, "choose_deal", None)
+        if chooser is not None and counters:
+            selection = chooser(self.market.game.observe(owner), self.quote, willing, counters)
+            if any(selection is counter for counter in counters):
+                result = self.market.accept_counter(self.quote, owner, selection)
+                self.paid = selection.proposer
+                self.settlement = TradeOffer(
+                    selection.offer_id, owner, self.paid, selection.receive, selection.give
+                )
+                return result
+            if selection is not None and selection not in [self.quote.for_seat(s) for s in willing]:
+                raise ValueError("selected deal must match a live counter or a willing original partner")
+            partner = selection.recipient if selection is not None else None
+        else:
+            choose_partner = getattr(self.policy, "choose_partner", None)
+            # A directed proposal commits its owner to one original recipient.
+            if choose_partner is None:
+                partner = next(iter(willing), None)
+            else:
+                partner = choose_partner(self.owner_view, self.quote, willing)
+        if partner is None:
+            self.market.withdraw(self.quote, owner)
+            return None
+        result = self.market.select(self.quote, owner, partner)
+        self.paid = partner
+        self.settlement = self.quote.for_seat(partner)
         return result
 
 

@@ -27,6 +27,33 @@ The default on `main` is the individualized ladder. Pass `--desktop` before a po
 
 See the [illustrated walkthrough](jsettlers-walkthrough.md) for opening placement and trade confirmation.
 
+### Play V12 on Apple Silicon
+
+Use an Apple Silicon Mac and an authorized copy of the Compact256 package. The package provides the model, native worker, and runtime. Set `COLONIST_COMPACT256_PACKAGE` to its directory and verify the files from the repository root.
+
+```sh
+export COLONIST_COMPACT256_PACKAGE="COMPACT256_DIRECTORY"
+uv run colonist-rl v12 --verify
+```
+
+Replace `COMPACT256_DIRECTORY` with the absolute path to the installed package. A successful check prints the package identity and the 256-visit search budget.
+
+To play against three V12 bots, install the [JSettlers prerequisites](jsettlers-walkthrough.md) and start desktop Practice.
+
+```sh
+./integrations/jsettlers/play.sh --v12
+```
+
+For a headless startup check, run `./integrations/jsettlers/play.sh --v12 --smoke`. The check verifies the package and waits for all three robots to connect.
+
+To run V12 in the focal seat of a simulated game, use the simulator.
+
+```sh
+uv run colonist-rl simulate --candidate v12 --baseline v9-discard-value --games 1
+```
+
+See the [V12 architecture](v12.md) for the search and the differences between Practice and the simulator.
+
 ## Reproduce a research comparison
 
 1. Prepare a manifest using the {repo}`research runner guide <docs/v9-research.md>`.

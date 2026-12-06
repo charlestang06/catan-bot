@@ -63,6 +63,7 @@ class FourPlayerGame:
         max_steps: int = 20000,
         corrected_topology: bool = False,
         cache_observations: bool = False,
+        public_bank_and_discards: bool = False,
     ):
         self.rules = rules or RulesConfig.standard()
         if self.rules.player_count != 4 or self.rules.special_build:
@@ -78,6 +79,7 @@ class FourPlayerGame:
         )
         # Enable only when all state changes go through the wrapper.
         self.cache_observations = cache_observations
+        self.public_bank_and_discards = public_bank_and_discards
         self._observations: dict[int, Observation] = {}
         self.max_steps = max_steps
         self.version = 0
@@ -123,6 +125,7 @@ class FourPlayerGame:
         self._used_offer_ids = set()
         self._terminated = self._truncated = False
         self._discard_remaining: dict[int, int] = {}
+        self._unannounced_discard = list(ZERO)
         self._events: list[list[VisibleEvent]] = [[] for _ in range(4)]
         self._make_board()
         from .beliefs import BeliefLedger
@@ -247,6 +250,9 @@ class FourPlayerGame:
             legal = tuple(sorted((self._convert(a) for a in self.game.playable_actions), key=repr))
         if p != actor or self._terminated or self._truncated:
             legal = ()
+        # Other seats see a discard when the entire bundle is complete.
+        unannounced = self._unannounced_discard if p != actor else ZERO
+        pending_discard = sum(unannounced)
         players = []
         for q in range(4):
             ps = state.player_state
@@ -254,7 +260,7 @@ class FourPlayerGame:
                 PublicPlayer(
                     q,
                     ps[f"P{q}_VICTORY_POINTS"],
-                    sum(self._hand(q)),
+                    sum(self._hand(q)) + (pending_discard if q == actor else 0),
                     sum(ps[f"P{q}_{d}_IN_HAND"] for d in DEVELOPMENT_CARDS),
                     ps[f"P{q}_ROADS_AVAILABLE"],
                     ps[f"P{q}_SETTLEMENTS_AVAILABLE"],
@@ -276,7 +282,7 @@ class FourPlayerGame:
             state.player_state[f"P{turn}_HAS_PLAYED_DEVELOPMENT_CARD_IN_TURN"],
             offer,
             tuple(q for q in range(4) if q != turn),
-            self._discard_remaining.get(actor, 0),
+            self._discard_remaining.get(actor, 0) + pending_discard,
             state.free_roads_available if state.is_road_building else 0,
         )
         buildings = tuple(
@@ -318,7 +324,12 @@ class FourPlayerGame:
             "events": tuple(self._events[p][-64:]),
         }
         if "bank" in Observation.__dataclass_fields__:
-            kwargs["bank"] = None
+            kwargs["bank"] = (
+                tuple(n - hidden for n, hidden in zip(state.resource_freqdeck, unannounced, strict=True))
+                if self.public_bank_and_discards else None
+            )
+        if self.public_bank_and_discards:
+            kwargs["legal_move_preset"] = "catanatron"
         forecasts = self._hand_forecasts
         if forecasts is not None and p in forecasts.ledgers:
             kwargs["hand_posterior"] = forecasts.snapshot(p, [q.resource_count for q in players], own)
@@ -336,6 +347,17 @@ class FourPlayerGame:
             self._hand_forecasts.record_post(proposer, give, receive, visible_to)
             for p in self._hand_forecasts.ledgers:
                 self._observations.pop(p, None)
+
+    def record_public_trade_funding(self, player, cards, *, event=None):
+        """A legal public commitment proves the payer still holds the offered cards."""
+        for ledger in self._ledgers:
+            ledger.reveal_minimum(player, cards)
+        if self._hand_forecasts is not None:
+            for ledger in self._hand_forecasts.ledgers.values():
+                ledger.reveal_minimum(player, cards)
+        if event is not None:
+            self._emit(event)
+        self._observations.clear()
 
     def record_market_reply(self, player, give, receive, willing, view=None, *, visible_to=None):
         if self._hand_forecasts is not None:
@@ -483,18 +505,16 @@ class FourPlayerGame:
         state.player_state[f"P{actor}_{resource}_IN_HAND"] -= 1
         state.resource_freqdeck[RESOURCES.index(resource)] += 1
         self._discard_remaining[actor] -= 1
-        for observer, ledger in enumerate(self._ledgers):
-            known = tuple(int(r == resource) for r in RESOURCES) if observer == actor else None
-            ledger.discard(actor, 1, known=known)
-            self._events[observer].append(
-                VisibleEvent(
-                    self.version,
-                    "DISCARD",
-                    actor,
-                    resource=resource if observer == actor else None,
-                    count=1,
+        if self.public_bank_and_discards:
+            self._publish_discard(actor, resource)
+        else:
+            for observer, ledger in enumerate(self._ledgers):
+                known = tuple(int(r == resource) for r in RESOURCES) if observer == actor else None
+                ledger.discard(actor, 1, known=known)
+                self._events[observer].append(
+                    VisibleEvent(self.version, "DISCARD", actor,
+                                 resource=resource if observer == actor else None, count=1)
                 )
-            )
         if self._discard_remaining[actor] == 0:
             del self._discard_remaining[actor]
             if self._discard_remaining:
@@ -505,6 +525,24 @@ class FourPlayerGame:
                 state.is_discarding = False
                 state.is_moving_knight = True
         self._refresh_actions()
+
+    def _publish_discard(self, actor, resource):
+        own_card = tuple(int(r == resource) for r in RESOURCES)
+        self._ledgers[actor].discard(actor, 1, known=own_card)
+        self._events[actor].append(VisibleEvent(self.version, "DISCARD", actor, resource=resource, count=1))
+        self._unannounced_discard[RESOURCES.index(resource)] += 1
+        if self._discard_remaining[actor]:
+            return
+        discarded = self._unannounced_discard
+        for observer, ledger in enumerate(self._ledgers):
+            if observer == actor:
+                continue
+            ledger.discard(actor, sum(discarded), known=discarded)
+            self._events[observer].extend(
+                VisibleEvent(self.version, "DISCARD", actor, resource=r, count=n)
+                for r, n in zip(RESOURCES, discarded, strict=True) if n
+            )
+        self._unannounced_discard = list(ZERO)
 
     def _emit(self, event: VisibleEvent):
         for events in self._events:
@@ -546,10 +584,12 @@ def corrected_game(
     *,
     max_steps: int = 20000,
     cache_observations: bool = False,
+    public_bank_and_discards: bool = False,
 ) -> FourPlayerGame:
     """Create an explicitly opt-in game for a corrected-engine study role."""
     return FourPlayerGame(
-        rules, max_steps=max_steps, corrected_topology=True, cache_observations=cache_observations
+        rules, max_steps=max_steps, corrected_topology=True, cache_observations=cache_observations,
+        public_bank_and_discards=public_bank_and_discards,
     )
 
 

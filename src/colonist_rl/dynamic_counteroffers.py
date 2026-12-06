@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .contracts import TradeOffer
+from .contracts import TradeOffer, VisibleEvent
 from .dynamic_market import Event, Market, Quote
 from .trades import validate_trade_offer
+
+COUNTEROFFER_RULES = "counteroffers-v1"
 
 
 @dataclass(frozen=True)
@@ -25,9 +27,22 @@ class CounterMarket(Market):
     Use the ordinary, serialized game loop to deliver events in arrival order.
     """
 
-    def __init__(self, game, profile="proposer_selects", max_offers=3):
+    def __init__(self, game, profile="proposer_selects", max_offers=3, *, public_counter_terms=False):
         super().__init__(game, profile=profile, max_offers=max_offers)
+        self.public_counter_terms = public_counter_terms
         self._counters: dict[int, TradeOffer] = {}
+
+    def post(self, proposer, version, audience, give, receive):
+        quote = super().post(proposer, version, audience, give, receive)
+        if self.public_counter_terms:
+            self.game.record_public_trade_funding(proposer, quote.give)
+        return quote
+
+    def respond(self, quote, seat, action):
+        result = super().respond(quote, seat, action)
+        if self.public_counter_terms and result is None and action.kind == "ACCEPT_TRADE":
+            self.game.record_public_trade_funding(seat, quote.receive)
+        return result
 
     def _close(self, kind, seat=None):
         super()._close(kind, seat)
@@ -53,11 +68,21 @@ class CounterMarket(Market):
             or (counter.give, counter.receive) == (quote.receive, quote.give)
         ):
             raise ValueError("counter requires a different, fundable price")
+        # This seat declined the original terms while quoting a different price.
+        if self.public_counter_terms:
+            self.ledger.decline(self._submission, seat, quote.give, quote.receive)
         self._replies[seat] = "countered"
         self._counters[seat] = counter
         self.history.append(CounterEvent(quote, "countered", seat, counter))
-        self.game.record_market_post(seat, counter.give, counter.receive,
-                                     visible_to=(seat, quote.proposer))
+        audience = (seat, quote.proposer)
+        if self.public_counter_terms:
+            audience = tuple(player.player_id for player in own.players)
+            self.game.record_public_trade_funding(
+                seat, counter.give,
+                event=VisibleEvent(self.game.version, "COUNTER_POSTED", seat, quote.proposer,
+                                   give=counter.give, receive=counter.receive),
+            )
+        self.game.record_market_post(seat, counter.give, counter.receive, visible_to=audience)
         return counter
 
     def counters(self, quote: Quote, owner: int) -> tuple[TradeOffer, ...]:

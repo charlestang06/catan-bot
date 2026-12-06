@@ -2,24 +2,24 @@
 
 from __future__ import annotations
 
-from collections import Counter
-from functools import lru_cache
+import builtins
 import hashlib
 import importlib.util
-from itertools import product
 import json
 import os
-from pathlib import Path
 import shlex
-import sys
 import tempfile
 import time
+from collections import Counter
+from contextlib import ExitStack
+from functools import lru_cache
+from itertools import product
+from pathlib import Path
 
 from ..contracts import RESOURCES, Action, TradeOffer, resource_vector
 from ..dynamic_market import QuoteRequest
 from ..dynamic_trade_policy import DynamicTradePolicy
 from ..trades import validate_trade_offer
-
 
 LANZENBRECHER = "lanzenbrecher"
 MODEL = "state_value_net-aru1cjq2.onnx"
@@ -56,15 +56,24 @@ def identity():
 
 @lru_cache(maxsize=1)
 def upstream_driver(directory):
-    # Reuse the installed project's OSP geometry, move encoder and subprocess transport.
-    spec = importlib.util.spec_from_file_location("_lanzenbrecher_osp_driver", directory / "drive.py")
-    module = importlib.util.module_from_spec(spec)
-    sys.path.insert(0, str(directory))
-    try:
-        spec.loader.exec_module(module)
-    finally:
-        sys.path.pop(0)
-    return module
+    # The upstream scripts use bare sibling imports. Bind those to this installation
+    # without reusing an unrelated osp_game or osp_board from the Python process.
+    siblings = {}
+
+    def bridge_import(name, globals=None, locals=None, fromlist=(), level=0):
+        if level == 0 and name in siblings:
+            return siblings[name]
+        return builtins.__import__(name, globals, locals, fromlist, level)
+
+    for name in ("osp_board", "osp_game", "drive"):
+        path = directory / f"{name}.py"
+        spec = importlib.util.spec_from_file_location(name, path)
+        module = importlib.util.module_from_spec(spec)
+        module.__dict__["__builtins__"] = dict(vars(builtins), __import__=bridge_import)
+        # Use the installed source bytes, including when a stale .pyc exists.
+        exec(compile(path.read_bytes(), str(path), "exec"), module.__dict__)  # noqa: S102
+        siblings[name] = module
+    return siblings["drive"]
 
 
 def _cards(counts):
@@ -98,7 +107,7 @@ class LanzenTable:
             "agent", "--net", str(self.root / "arena" / MODEL), "--provider", "cpu",
             "--threads", "1", "--serial", "--fair", "--iterations", str(self.iterations),
         ])
-        log = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")
+        log = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
         agent = None
         try:
             agent = self.osp.OpenSeatAgent(command, log)
@@ -188,20 +197,29 @@ class LanzenTable:
     def close(self, winner=None):
         peers, self.peers = self.peers, {}
         reports = {}
-        for seat, (agent, game_id, log, times) in peers.items():
-            try:
-                agent.send({"type": "after", "game_id": game_id, "winner": winner,
-                            "vp": self.env._actual_vp(), "truncated": winner is None})
-            except self.osp.AgentFailure:
-                pass
-            finally:
-                agent.close(wait=3)
-            log.seek(0)
-            for line in log:
-                if line.startswith('{"type":"stats"'):
-                    reports[str(seat)] = {**json.loads(line), "decision_ms": times,
+        with ExitStack() as logs:
+            with ExitStack() as workers:
+                for agent, _, log, _ in peers.values():
+                    logs.callback(log.close)
+                    workers.callback(agent.close, wait=3)
+                for agent, game_id, _, _ in peers.values():
+                    try:
+                        agent.send({"type": "after", "game_id": game_id, "winner": winner,
+                                    "vp": self.env._actual_vp(), "truncated": winner is None})
+                    except self.osp.AgentFailure:
+                        pass
+            for seat, (_, _, log, times) in peers.items():
+                log.seek(0)
+                for line in log:
+                    if not line.startswith('{"type":"stats"'):
+                        continue
+                    try:
+                        stats = json.loads(line)
+                    except json.JSONDecodeError:
+                        # A stopped worker can leave a partial final receipt.
+                        continue
+                    reports[str(seat)] = {**stats, "decision_ms": times,
                                           "market": dict(self.market_counts[seat])}
-            log.close()
         return reports
 
 

@@ -148,3 +148,73 @@ def test_board_blocks_interleave_and_rotate_arms(tmp_path, monkeypatch):
         (903, "v9"), (903, "planner"),
     ]
     assert out["comparisons"]["challenger"]["assignments"] == 12
+
+
+@pytest.mark.parametrize("selector", ["v12", "compact256", "compact256-native"])
+def test_compact256_study_requires_explicit_shared_rules(selector):
+    manifest = spec()
+    manifest["arms"]["challenger"] = selector
+    with pytest.raises(ValueError, match="four documented"):
+        research.validate(manifest)
+    manifest.update(research.PUBLIC_COUNTER_TABLE)
+    assert research.validate(manifest) is manifest
+    manifest["opponent_lineup"] = [selector, "v9", "lanzenbrecher"]
+    with pytest.raises(ValueError, match="legacy Lanzenbrecher"):
+        research.validate(manifest)
+    manifest["opponent_lineup"] = [selector, "v9", "v9"]
+    manifest["public_bank_and_discards"] = 1
+    with pytest.raises(ValueError, match="four documented"):
+        research.validate(manifest)
+
+
+def test_v12_cache_identity_binds_native_runtime_and_common_rule_context(tmp_path, monkeypatch):
+    from colonist_rl.adapters import compact256_runtime
+
+    manifest = {**spec(), **research.PUBLIC_COUNTER_TABLE}
+    manifest["arms"]["challenger"] = "v12"
+    installed = {"manifest_sha256": "one"}
+    monkeypatch.setattr(research, "identity", lambda: {"source": "base"})
+    monkeypatch.setattr(compact256_runtime, "compact_identity", lambda: dict(installed))
+
+    def worker(task):
+        key, binding = task
+        assert binding["identity"]["compact256-native"] == installed
+        assert {k: binding[k] for k in research.PUBLIC_COUNTER_TABLE} == research.PUBLIC_COUNTER_TABLE
+        result = block(binding)
+        for row in result["rows"]:
+            row.update(research.PUBLIC_COUNTER_TABLE)
+        return key, result
+
+    monkeypatch.setattr(research, "_worker", worker)
+    cache, output = tmp_path / "cache", tmp_path / "new"
+    original = research.run(manifest, output, cache=cache)
+    assert original["computed_blocks"] == 2
+    assert research.run(manifest, output, cache=cache)["cached_arm_blocks"] == 2
+    installed["manifest_sha256"] = "two"
+    with pytest.raises(ValueError, match="conflicting frozen artifact"):
+        research.run(manifest, output, cache=cache)
+    changed = research.run(manifest, tmp_path / "next", cache=cache)
+    assert changed["computed_blocks"] == 2 and changed["artifacts"] != original["artifacts"]
+
+
+def test_matched_control_uses_all_public_rules_and_rechecks_runtime(monkeypatch):
+    from colonist_rl.adapters import compact256_runtime
+
+    installed = {"manifest_sha256": "one"}
+    monkeypatch.setattr(research, "identity", lambda: {"source": "base"})
+    monkeypatch.setattr(compact256_runtime, "compact_identity", lambda: dict(installed))
+    binding = {
+        "identity": research._lineup_identity(["v9", "v12"]),
+        "board": 9071101,
+        "policy": "v9",
+        "opponents": ["v9"] * 3,
+        "max_game_steps": 2,
+        **research.PUBLIC_COUNTER_TABLE,
+    }
+    _, result = research._worker((research.digest(binding), binding))
+    research.check_block(result, binding)
+    assert all("lanzenbrecher" not in row for row in result["rows"])
+    assert all(row["public_counter_terms"] for row in result["rows"])
+    installed["manifest_sha256"] = "another"
+    with pytest.raises(ValueError, match="runtime/source differs"):
+        research._worker((research.digest(binding), binding))

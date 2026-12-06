@@ -36,7 +36,7 @@ class LiveHandForecast:
                 else:
                     known = tuple(event.count * (r == event.resource) for r in RESOURCES)
                     ledger.discard(event.actor, event.count, known)
-            elif any(event.give) or any(event.receive):
+            elif event.kind != "COUNTER_POSTED" and (any(event.give) or any(event.receive)):
                 delta = tuple(r - g for r, g in zip(event.receive, event.give))
                 ledger.apply_delta(event.recipient, delta)
             else:
