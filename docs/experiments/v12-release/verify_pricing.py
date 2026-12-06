@@ -229,7 +229,10 @@ def verify(path):
     registration = checked_payload(bundle["registration"])
     fields = bundle["fields"]
     reserve = set()
-    selected = checked_payload(fields["development"]["analysis"]).get("selected")
+    development = checked_payload(fields["development"]["analysis"])
+    selected = development.get("selected")
+    if "stages" in registration:
+        assert ("confirmation" in fields) is development["gate_passed"]
     for name, field in fields.items():
         spec, analysis = verify_field(name, field, registration, bundle["bootstrap_seed"])
         assert len(spec["boards"]) == len(set(spec["boards"])) and not reserve.intersection(spec["boards"])
@@ -243,7 +246,11 @@ def verify(path):
             assert spec == enrolled
             if name == "confirmation":
                 check_supplier_gate(analysis, selected)
-    return reserve
+    supplier_confirmation = None
+    if "eligible_continuations" in registration and "confirmation" in fields:
+        original_packet = json.dumps(fields["confirmation"]["analysis"], sort_keys=True).encode()
+        supplier_confirmation = hashlib.sha256(original_packet).hexdigest()
+    return reserve, supplier_confirmation, registration.get("previous_confirmation")
 
 
 if __name__ == "__main__":
@@ -253,8 +260,14 @@ if __name__ == "__main__":
     paths = args.receipt or sorted(Path(__file__).parent.glob("pricing-*-results.json.gz"))
     if not paths:
         parser.error("No pricing study receipts were found.")
-    used = set()
+    used, confirmations, required = set(), set(), set()
     for path in paths:
-        boards = verify(path)
+        boards, confirmation, prior = verify(path)
         assert not used.intersection(boards), "independent studies reused boards"
         used.update(boards)
+        if confirmation:
+            confirmations.add(confirmation)
+        if prior:
+            required.add(prior)
+    if confirmations:
+        assert required <= confirmations, "rescue references a different supplier confirmation"
