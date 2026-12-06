@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - 'website/**'
+      - 'docs/adapters.md'
+      - 'docs/jsettlers-walkthrough.md'
+      - 'docs/assets/jsettlers/**'
       - '.github/workflows/pages.yml'
       - 'src/colonist_rl/contracts.py'
   push:
