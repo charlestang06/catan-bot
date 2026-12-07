@@ -1,0 +1,1168 @@
+{
+  "all": {
+    "delta_place": {
+      "board95": [
+        0.0,
+        0.375
+      ],
+      "mean": 0.125
+    },
+    "delta_wins": {
+      "board95": [
+        -0.1875,
+        0.0
+      ],
+      "mean": -0.0625
+    },
+    "gains": 0,
+    "n": 16,
+    "place": [
+      {
+        "board95": [
+          2.1875,
+          2.8125
+        ],
+        "mean": 2.5
+      },
+      {
+        "board95": [
+          2.1875,
+          3.125
+        ],
+        "mean": 2.625
+      }
+    ],
+    "placements": {
+      "better": 1,
+      "equal": 14,
+      "worse": 1
+    },
+    "reversals": 1,
+    "win_rates": [
+      {
+        "board95": [
+          0.25,
+          0.25
+        ],
+        "mean": 0.25
+      },
+      {
+        "board95": [
+          0.0625,
+          0.25
+        ],
+        "mean": 0.1875
+      }
+    ],
+    "wins": [
+      4,
+      3
+    ]
+  },
+  "arms": [
+    "trade",
+    "guarded"
+  ],
+  "cells": [
+    {
+      "arm": "trade",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 50,
+        "guard_forced_declines": 8,
+        "guard_incumbent_accepts": 22,
+        "guard_ladder_quotes": 44,
+        "practice_sanitized_quote_calls": 50,
+        "practice_v11_market_reply_TRADE_RESPONSE": 49,
+        "premium_sale": 23,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 6,
+        "scoring_rejected_stock_sale": 1,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 2.0,
+      "resolved": true,
+      "scores": [
+        9,
+        7,
+        6,
+        10
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 3,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 53,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 51,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 53,
+        "practice_v11_market_reply_TRADE_RESPONSE": 53,
+        "premium_sale": 26,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_rejected_stock_sale": 2
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        8,
+        8,
+        6,
+        10
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 3,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 41,
+        "guard_audiences_reduced": 1,
+        "guard_forced_declines": 1,
+        "guard_incumbent_accepts": 15,
+        "guard_ladder_quotes": 36,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 41,
+        "practice_v11_market_reply_TRADE_RESPONSE": 29,
+        "premium_sale": 13,
+        "production_confirm_partner": 4,
+        "scoring_new_price": 4,
+        "scoring_rejected_stock_sale": 2,
+        "witness_purchase_unverified": 2,
+        "witness_purchase_verified": 2
+      },
+      "place": 4.0,
+      "resolved": true,
+      "scores": [
+        7,
+        10,
+        4,
+        8
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 1,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 49,
+        "guard_audiences_reduced": 4,
+        "guard_forced_declines": 1,
+        "guard_incumbent_accepts": 27,
+        "guard_ladder_quotes": 42,
+        "guard_reply_vetoes": 4,
+        "practice_sanitized_quote_calls": 49,
+        "practice_v11_market_reply_TRADE_RESPONSE": 67,
+        "premium_sale": 11,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 7,
+        "scoring_refused_willing_seller": 1,
+        "scoring_rejected_stock_sale": 4,
+        "scoring_removed_quote_sellers": 4,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 1,
+      "resolved": true,
+      "scores": [
+        6,
+        5,
+        6,
+        10
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 3,
+      "won": true
+    },
+    {
+      "arm": "trade",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 36,
+        "guard_incumbent_accepts": 16,
+        "guard_ladder_quotes": 31,
+        "practice_sanitized_quote_calls": 36,
+        "practice_v11_market_reply_TRADE_RESPONSE": 36,
+        "premium_sale": 9,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 3,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 4.0,
+      "resolved": true,
+      "scores": [
+        5,
+        7,
+        10,
+        6
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 39,
+        "guard_audiences_reduced": 1,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 35,
+        "guard_reply_vetoes": 1,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 39,
+        "practice_v11_market_reply_TRADE_RESPONSE": 31,
+        "premium_sale": 22,
+        "production_confirm_partner": 1,
+        "scoring_new_price": 2,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 1
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        8,
+        8,
+        10,
+        7
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 41,
+        "guard_incumbent_accepts": 13,
+        "guard_ladder_quotes": 40,
+        "practice_sanitized_quote_calls": 41,
+        "practice_v11_market_reply_TRADE_RESPONSE": 21,
+        "premium_sale": 22
+      },
+      "place": 3.5,
+      "resolved": true,
+      "scores": [
+        10,
+        6,
+        6,
+        9
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 0,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 41,
+        "guard_audiences_reduced": 1,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 14,
+        "guard_ladder_quotes": 38,
+        "guard_reply_vetoes": 3,
+        "practice_sanitized_quote_calls": 41,
+        "practice_v11_market_reply_TRADE_RESPONSE": 50,
+        "premium_sale": 22,
+        "production_confirm_partner": 2,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_rejected_stock_sale": 3,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 1
+      },
+      "place": 1,
+      "resolved": true,
+      "scores": [
+        8,
+        6,
+        9,
+        10
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 3,
+      "won": true
+    },
+    {
+      "arm": "trade",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 50,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 28,
+        "guard_ladder_quotes": 34,
+        "guard_reply_vetoes": 6,
+        "practice_sanitized_quote_calls": 50,
+        "practice_v11_market_reply_TRADE_RESPONSE": 64,
+        "premium_sale": 8,
+        "production_confirm_partner": 4,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_new_price": 3,
+        "scoring_rejected_stock_sale": 2,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 3
+      },
+      "place": 1,
+      "resolved": true,
+      "scores": [
+        10,
+        9,
+        5,
+        7
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 0,
+      "won": true
+    },
+    {
+      "arm": "trade",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 42,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 10,
+        "guard_ladder_quotes": 34,
+        "guard_partner_switches": 1,
+        "practice_sanitized_quote_calls": 42,
+        "practice_v11_market_reply_TRADE_RESPONSE": 40,
+        "premium_sale": 9,
+        "production_confirm_partner": 12,
+        "scoring_new_price": 3,
+        "scoring_refused_willing_seller": 2,
+        "scoring_removed_quote_sellers": 6,
+        "witness_purchase_new_point": 3,
+        "witness_purchase_unverified": 2,
+        "witness_purchase_verified": 8
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        9,
+        9,
+        10,
+        7
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 25,
+        "guard_incumbent_accepts": 9,
+        "guard_ladder_quotes": 19,
+        "practice_sanitized_quote_calls": 25,
+        "practice_v11_market_reply_TRADE_RESPONSE": 18,
+        "premium_sale": 9,
+        "production_confirm_partner": 3,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_refused_willing_seller": 1,
+        "scoring_rejected_stock_sale": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        10,
+        4,
+        5,
+        5
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 0,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 48,
+        "guard_forced_declines": 8,
+        "guard_incumbent_accepts": 17,
+        "guard_ladder_quotes": 41,
+        "practice_sanitized_quote_calls": 48,
+        "practice_v11_market_reply_TRADE_RESPONSE": 39,
+        "premium_sale": 24,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 3,
+        "scoring_rejected_stock_sale": 1,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 3
+      },
+      "place": 2.0,
+      "resolved": true,
+      "scores": [
+        10,
+        6,
+        6,
+        7
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 0,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 50,
+        "guard_audiences_reduced": 1,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 45,
+        "guard_withdrawals": 1,
+        "practice_sanitized_quote_calls": 50,
+        "practice_v11_market_reply_TRADE_RESPONSE": 40,
+        "premium_sale": 15,
+        "production_confirm_partner": 2,
+        "scoring_changed_seller": 1,
+        "scoring_new_price": 4,
+        "scoring_rejected_stock_sale": 2,
+        "scoring_removed_quote_sellers": 2,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 3.5,
+      "resolved": true,
+      "scores": [
+        6,
+        7,
+        10,
+        6
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 47,
+        "guard_audiences_reduced": 1,
+        "guard_forced_declines": 5,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 45,
+        "practice_sanitized_quote_calls": 47,
+        "practice_v11_market_reply_TRADE_RESPONSE": 40,
+        "premium_sale": 27,
+        "production_confirm_partner": 6,
+        "scoring_new_price": 2,
+        "scoring_rejected_stock_sale": 2,
+        "witness_purchase_new_point": 2,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 5
+      },
+      "place": 3.0,
+      "resolved": true,
+      "scores": [
+        10,
+        8,
+        8,
+        8
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 0,
+      "won": false
+    },
+    {
+      "arm": "trade",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 50,
+        "guard_forced_declines": 9,
+        "guard_incumbent_accepts": 17,
+        "guard_ladder_quotes": 35,
+        "guard_reply_vetoes": 2,
+        "practice_sanitized_quote_calls": 50,
+        "practice_v11_market_reply_TRADE_RESPONSE": 65,
+        "premium_sale": 12,
+        "production_confirm_partner": 2,
+        "scoring_new_price": 2,
+        "scoring_rejected_stock_sale": 1,
+        "scoring_removed_quote_sellers": 1,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 1,
+      "resolved": true,
+      "scores": [
+        7,
+        6,
+        10,
+        6
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 2,
+      "won": true
+    },
+    {
+      "arm": "trade",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 57,
+        "guard_incumbent_accepts": 28,
+        "guard_ladder_quotes": 49,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 57,
+        "practice_v11_market_reply_TRADE_RESPONSE": 57,
+        "premium_sale": 7,
+        "production_confirm_partner": 4,
+        "scoring_new_price": 2,
+        "scoring_rejected_stock_sale": 4,
+        "witness_purchase_new_point": 2,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 3
+      },
+      "place": 4.0,
+      "resolved": true,
+      "scores": [
+        7,
+        10,
+        7,
+        6
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 1,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 50,
+        "guard_forced_declines": 8,
+        "guard_incumbent_accepts": 22,
+        "guard_ladder_quotes": 44,
+        "practice_sanitized_quote_calls": 50,
+        "practice_v11_market_reply_TRADE_RESPONSE": 49,
+        "premium_sale": 23,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 6,
+        "scoring_rejected_stock_sale": 1,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 2.0,
+      "resolved": true,
+      "scores": [
+        9,
+        7,
+        6,
+        10
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 3,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 53,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 51,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 53,
+        "practice_v11_market_reply_TRADE_RESPONSE": 53,
+        "premium_sale": 26,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_rejected_stock_sale": 2
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        8,
+        8,
+        6,
+        10
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 3,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 41,
+        "guard_audiences_reduced": 1,
+        "guard_forced_declines": 1,
+        "guard_incumbent_accepts": 15,
+        "guard_ladder_quotes": 36,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 41,
+        "practice_v11_market_reply_TRADE_RESPONSE": 29,
+        "premium_sale": 13,
+        "production_confirm_partner": 4,
+        "scoring_new_price": 4,
+        "scoring_rejected_stock_sale": 2,
+        "witness_purchase_unverified": 2,
+        "witness_purchase_verified": 2
+      },
+      "place": 4.0,
+      "resolved": true,
+      "scores": [
+        7,
+        10,
+        4,
+        8
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 1,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612130,
+      "changes": {
+        "factor_public_roll_present": 49,
+        "guard_audiences_reduced": 4,
+        "guard_forced_declines": 1,
+        "guard_incumbent_accepts": 27,
+        "guard_ladder_quotes": 42,
+        "guard_reply_vetoes": 4,
+        "practice_sanitized_quote_calls": 49,
+        "practice_v11_market_reply_TRADE_RESPONSE": 67,
+        "premium_sale": 11,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 7,
+        "scoring_refused_willing_seller": 1,
+        "scoring_rejected_stock_sale": 4,
+        "scoring_removed_quote_sellers": 4,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 1,
+      "resolved": true,
+      "scores": [
+        6,
+        5,
+        6,
+        10
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 3,
+      "won": true
+    },
+    {
+      "arm": "guarded",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 36,
+        "guard_incumbent_accepts": 16,
+        "guard_ladder_quotes": 31,
+        "practice_sanitized_quote_calls": 36,
+        "practice_v11_market_reply_TRADE_RESPONSE": 36,
+        "premium_sale": 9,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 3,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 4.0,
+      "resolved": true,
+      "scores": [
+        5,
+        7,
+        10,
+        6
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 39,
+        "guard_audiences_reduced": 1,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 35,
+        "guard_reply_vetoes": 1,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 39,
+        "practice_v11_market_reply_TRADE_RESPONSE": 31,
+        "premium_sale": 22,
+        "production_confirm_partner": 1,
+        "scoring_new_price": 2,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 1
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        8,
+        8,
+        10,
+        7
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 41,
+        "guard_incumbent_accepts": 13,
+        "guard_ladder_quotes": 40,
+        "practice_sanitized_quote_calls": 41,
+        "practice_v11_market_reply_TRADE_RESPONSE": 21,
+        "premium_sale": 22
+      },
+      "place": 3.5,
+      "resolved": true,
+      "scores": [
+        10,
+        6,
+        6,
+        9
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 0,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612131,
+      "changes": {
+        "factor_public_roll_present": 41,
+        "guard_audiences_reduced": 1,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 14,
+        "guard_ladder_quotes": 38,
+        "guard_reply_vetoes": 3,
+        "practice_sanitized_quote_calls": 41,
+        "practice_v11_market_reply_TRADE_RESPONSE": 50,
+        "premium_sale": 22,
+        "production_confirm_partner": 2,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_rejected_stock_sale": 3,
+        "spend_BUILD_CITY_to_BUILD_CITY": 1,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 1
+      },
+      "place": 1,
+      "resolved": true,
+      "scores": [
+        8,
+        6,
+        9,
+        10
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 3,
+      "won": true
+    },
+    {
+      "arm": "guarded",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 50,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 27,
+        "guard_ladder_quotes": 31,
+        "guard_reply_vetoes": 6,
+        "practice_sanitized_quote_calls": 50,
+        "practice_v11_market_reply_TRADE_RESPONSE": 66,
+        "premium_sale": 7,
+        "production_confirm_partner": 4,
+        "scoring_new_price": 1,
+        "scoring_rejected_stock_sale": 1,
+        "spend_END_TURN_to_MARITIME_TRADE": 1,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 3
+      },
+      "place": 1,
+      "resolved": true,
+      "scores": [
+        10,
+        7,
+        4,
+        7
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 0,
+      "won": true
+    },
+    {
+      "arm": "guarded",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 42,
+        "guard_forced_declines": 2,
+        "guard_incumbent_accepts": 10,
+        "guard_ladder_quotes": 34,
+        "guard_partner_switches": 1,
+        "practice_sanitized_quote_calls": 42,
+        "practice_v11_market_reply_TRADE_RESPONSE": 40,
+        "premium_sale": 9,
+        "production_confirm_partner": 12,
+        "scoring_new_price": 3,
+        "scoring_refused_willing_seller": 2,
+        "scoring_removed_quote_sellers": 6,
+        "witness_purchase_new_point": 3,
+        "witness_purchase_unverified": 2,
+        "witness_purchase_verified": 8
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        9,
+        9,
+        10,
+        7
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 25,
+        "guard_incumbent_accepts": 9,
+        "guard_ladder_quotes": 19,
+        "practice_sanitized_quote_calls": 25,
+        "practice_v11_market_reply_TRADE_RESPONSE": 18,
+        "premium_sale": 9,
+        "production_confirm_partner": 3,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_refused_willing_seller": 1,
+        "scoring_rejected_stock_sale": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 2.5,
+      "resolved": true,
+      "scores": [
+        10,
+        4,
+        5,
+        5
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 0,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612132,
+      "changes": {
+        "factor_public_roll_present": 48,
+        "guard_forced_declines": 8,
+        "guard_incumbent_accepts": 17,
+        "guard_ladder_quotes": 41,
+        "practice_sanitized_quote_calls": 48,
+        "practice_v11_market_reply_TRADE_RESPONSE": 39,
+        "premium_sale": 24,
+        "production_confirm_partner": 3,
+        "scoring_new_price": 3,
+        "scoring_rejected_stock_sale": 1,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 3
+      },
+      "place": 2.0,
+      "resolved": true,
+      "scores": [
+        10,
+        6,
+        6,
+        7
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 0,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 50,
+        "guard_audiences_reduced": 1,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 45,
+        "guard_withdrawals": 1,
+        "practice_sanitized_quote_calls": 50,
+        "practice_v11_market_reply_TRADE_RESPONSE": 40,
+        "premium_sale": 15,
+        "production_confirm_partner": 2,
+        "scoring_changed_seller": 1,
+        "scoring_new_price": 4,
+        "scoring_rejected_stock_sale": 2,
+        "scoring_removed_quote_sellers": 2,
+        "witness_purchase_new_point": 1,
+        "witness_purchase_verified": 2
+      },
+      "place": 3.5,
+      "resolved": true,
+      "scores": [
+        6,
+        7,
+        10,
+        6
+      ],
+      "seat": 0,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 47,
+        "guard_forced_declines": 5,
+        "guard_incumbent_accepts": 17,
+        "guard_ladder_quotes": 45,
+        "practice_sanitized_quote_calls": 47,
+        "practice_v11_market_reply_TRADE_RESPONSE": 44,
+        "premium_sale": 26,
+        "production_confirm_partner": 5,
+        "scoring_accepted_stock_refusal": 1,
+        "scoring_refused_willing_seller": 1,
+        "scoring_removed_quote_sellers": 1,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_CITY": 1,
+        "spend_BUY_DEVELOPMENT_CARD_to_BUILD_ROAD": 1,
+        "witness_purchase_unverified": 2,
+        "witness_purchase_verified": 2
+      },
+      "place": 2.0,
+      "resolved": true,
+      "scores": [
+        7,
+        9,
+        10,
+        8
+      ],
+      "seat": 1,
+      "strict": true,
+      "winner": 2,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 61,
+        "guard_forced_declines": 17,
+        "guard_incumbent_accepts": 18,
+        "guard_ladder_quotes": 52,
+        "guard_reply_vetoes": 2,
+        "practice_sanitized_quote_calls": 61,
+        "practice_v11_market_reply_TRADE_RESPONSE": 64,
+        "premium_sale": 21,
+        "production_confirm_partner": 4,
+        "scoring_new_price": 2,
+        "scoring_rejected_stock_sale": 1,
+        "scoring_removed_quote_sellers": 1,
+        "spend_BUILD_ROAD_to_BUILD_ROAD": 1,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 3
+      },
+      "place": 4.0,
+      "resolved": true,
+      "scores": [
+        8,
+        10,
+        7,
+        9
+      ],
+      "seat": 2,
+      "strict": true,
+      "winner": 1,
+      "won": false
+    },
+    {
+      "arm": "guarded",
+      "board": 902612133,
+      "changes": {
+        "factor_public_roll_present": 57,
+        "guard_incumbent_accepts": 28,
+        "guard_ladder_quotes": 49,
+        "guard_waits": 1,
+        "practice_sanitized_quote_calls": 57,
+        "practice_v11_market_reply_TRADE_RESPONSE": 57,
+        "premium_sale": 7,
+        "production_confirm_partner": 4,
+        "scoring_new_price": 2,
+        "scoring_rejected_stock_sale": 4,
+        "witness_purchase_new_point": 2,
+        "witness_purchase_unverified": 1,
+        "witness_purchase_verified": 3
+      },
+      "place": 4.0,
+      "resolved": true,
+      "scores": [
+        7,
+        10,
+        7,
+        6
+      ],
+      "seat": 3,
+      "strict": true,
+      "winner": 1,
+      "won": false
+    }
+  ],
+  "clocks": {
+    "guarded": {
+      "callback_through_move": {
+        "n": 501,
+        "p95": 82.3071
+      },
+      "opening": {
+        "n": 64,
+        "p95": 126.415335
+      },
+      "ordinary": {
+        "n": 501,
+        "p95": 71.097
+      },
+      "through_move": {
+        "n": 501,
+        "p95": 86.2186
+      },
+      "unpaid_retry_through_move": {
+        "n": 188,
+        "p95": 102.51621000000007
+      }
+    },
+    "trade": {
+      "callback_through_move": {
+        "n": 494,
+        "p95": 80.41177499999999
+      },
+      "opening": {
+        "n": 64,
+        "p95": 125.3033
+      },
+      "ordinary": {
+        "n": 494,
+        "p95": 68.92136500000001
+      },
+      "through_move": {
+        "n": 494,
+        "p95": 84.62401
+      },
+      "unpaid_retry_through_move": {
+        "n": 185,
+        "p95": 88.19712
+      }
+    }
+  },
+  "field": "a49bc9b369d71b0ce20cbd5e9d8cc7b22050703a4b34b9eea5aac624562f6ac4",
+  "health": {},
+  "promote": false,
+  "stage": "spending",
+  "strict": {
+    "delta_place": {
+      "board95": [
+        0.0,
+        0.375
+      ],
+      "mean": 0.125
+    },
+    "delta_wins": {
+      "board95": [
+        -0.1875,
+        0.0
+      ],
+      "mean": -0.0625
+    },
+    "gains": 0,
+    "n": 16,
+    "place": [
+      {
+        "board95": [
+          2.1875,
+          2.8125
+        ],
+        "mean": 2.5
+      },
+      {
+        "board95": [
+          2.1875,
+          3.125
+        ],
+        "mean": 2.625
+      }
+    ],
+    "placements": {
+      "better": 1,
+      "equal": 14,
+      "worse": 1
+    },
+    "reversals": 1,
+    "win_rates": [
+      {
+        "board95": [
+          0.25,
+          0.25
+        ],
+        "mean": 0.25
+      },
+      {
+        "board95": [
+          0.0625,
+          0.25
+        ],
+        "mean": 0.1875
+      }
+    ],
+    "wins": [
+      4,
+      3
+    ]
+  },
+  "unresolved": 0
+}

@@ -36,6 +36,7 @@ Bot concepts <concepts>
 :hidden:
 
 architecture
+v11-v12-architecture
 agents
 adapters
 ```

@@ -2,6 +2,8 @@
 
 The agent picks a move. The **referee** runs the game, checks legality, and applies the result. It gives the bot an **observation**, a snapshot of the board, the bot's own cards, public information about rivals, and the moves currently legal for that seat. The **policy** is the code or model that decides what to do with that view.
 
+For an opening-to-market walkthrough, read [Inside V11 and V12](v11-v12-architecture.md).
+
 ## Follow a turn
 
 Suppose the agent has wood, sheep, wheat, and a spare ore. It has a road to an open settlement site that meets the distance rule. It needs one brick to build there.
