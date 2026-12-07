@@ -14,7 +14,7 @@ PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   tests/test_research_archive.py
 ```
 
-The scheduled and manually dispatched extended job collects the full suite, including real games and archived replays. It enables the local Chromium smoke test. Use these commands to run that coverage locally.
+The scheduled and manually dispatched extended job collects the full suite, including real games and archived replays. It enables the local Chromium smoke test and fetches the Git history needed by provenance tests. Use these commands to run that coverage locally.
 
 ```sh
 uv sync --locked --extra dev --extra browser
