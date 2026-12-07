@@ -10,6 +10,7 @@ Colonist RL is a four-player Catan agent. It sees the board, its own cards, and 
 ## Explore the policies
 
 - [Compare V8 through V13](agents.md) to see what changed in openings, ordinary play, and trading.
+- [Read why reinforcement learning struggles in Catan](reinforcement-learning.md).
 - [Find matched-game results and original experiments](experiments.md).
 - [Find the code, tests, and data behind a feature](repository.md) or [browse the Python API](reference.rst).
 
@@ -36,6 +37,7 @@ agents
 :maxdepth: 1
 
 experiments
+reinforcement-learning
 sota
 
 method
