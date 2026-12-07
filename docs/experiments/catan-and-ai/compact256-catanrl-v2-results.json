@@ -1,0 +1,118 @@
+{
+  "artifacts": {
+    "reference/986120606": "897eaddf9d09da02d24446a03936b603583f476524e77513f3d0064b5dad51e7",
+    "v12/986120606": "909a236fd3a2af0a0cd8476f216c5957a4dcadc5e4e210345db926da3b8809e4"
+  },
+  "comparisons": {
+    "v12": {
+      "assignments": 4,
+      "resolved": true,
+      "unresolved_pairs": 0,
+      "win_rate_difference": -0.25,
+      "wins_gained": 1,
+      "wins_lost": 2
+    }
+  },
+  "note": "Descriptive paired outcomes; no automatic promotion or significance claim.",
+  "games": {
+    "reference/986120606": [
+      {
+        "seat": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 317,
+        "decision_latency_ms_p95": 9.45737019646913
+      },
+      {
+        "seat": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 341,
+        "decision_latency_ms_p95": 7.687232812168074
+      },
+      {
+        "seat": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 301,
+        "decision_latency_ms_p95": 5.247604494797997
+      },
+      {
+        "seat": 3,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 299,
+        "decision_latency_ms_p95": 5.810733110411093
+      }
+    ],
+    "v12/986120606": [
+      {
+        "seat": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 391,
+        "decision_latency_ms_p95": 152.1990830078721,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 13568
+        }
+      },
+      {
+        "seat": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 243,
+        "decision_latency_ms_p95": 140.95974995143476,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 8704
+        }
+      },
+      {
+        "seat": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 381,
+        "decision_latency_ms_p95": 112.7350669936277,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 14336
+        }
+      },
+      {
+        "seat": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 286,
+        "decision_latency_ms_p95": 169.75978785485492,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 14848
+        }
+      }
+    ]
+  },
+  "paired_win_rate_95_percent_whole_board_interval": {
+    "v12": null
+  }
+}

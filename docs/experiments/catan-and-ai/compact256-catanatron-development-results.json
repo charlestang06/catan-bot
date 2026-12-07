@@ -1,0 +1,87 @@
+{
+  "artifacts": {
+    "reference/986120602": "aa3cefb86e2a3f96571276d20fa0e81b7efc8a1f0fdc13e4a8b8920f8091073e",
+    "v12/986120602": "6ad284c557822958208bae6f4d36c72b58e70aaae9f8a5526452e7d83f9dea7c"
+  },
+  "comparisons": {
+    "v12": {
+      "assignments": 4,
+      "resolved": true,
+      "unresolved_pairs": 0,
+      "win_rate_difference": 0.0,
+      "wins_gained": 0,
+      "wins_lost": 0
+    }
+  },
+  "note": "Descriptive paired outcomes; no automatic promotion or significance claim.",
+  "games": {
+    "reference/986120602": [
+      {
+        "seat": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 267,
+        "decision_latency_ms_p95": 16.405405964178495
+      },
+      {
+        "seat": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 188,
+        "decision_latency_ms_p95": 15.297074796399087
+      },
+      {
+        "seat": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 274,
+        "decision_latency_ms_p95": 21.446942002512504
+      },
+      {
+        "seat": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 262,
+        "decision_latency_ms_p95": 16.003770389943384
+      }
+    ],
+    "v12/986120602": [
+      {
+        "seat": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 182,
+        "decision_latency_ms_p95": 194.05520973814416
+      },
+      {
+        "seat": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 158,
+        "decision_latency_ms_p95": 290.5911831941921
+      },
+      {
+        "seat": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 236,
+        "decision_latency_ms_p95": 572.1702619150165
+      },
+      {
+        "seat": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 359,
+        "decision_latency_ms_p95": 302.5038534833584
+      }
+    ]
+  }
+}

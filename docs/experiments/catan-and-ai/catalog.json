@@ -1,0 +1,830 @@
+{
+  "source": "https://catan-and-ai.org/github-1/",
+  "retrieved": "2026-12-06",
+  "projects": [
+    {
+      "name": "JSettlers2",
+      "sources": [
+        "https://github.com/jdmonin/JSettlers2"
+      ],
+      "existing_integration": "integrations/jsettlers",
+      "coverage": "existing integration to audit"
+    },
+    {
+      "name": "rust-catan",
+      "sources": [
+        "https://github.com/Swynfel/rust-catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "jsettlers2-python",
+      "sources": [
+        "https://github.com/Swynfel/jsettlers2-python"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "settlers_of_catan",
+      "sources": [
+        "https://github.com/maxyurk/settlers_of_catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CS7641-QSettlers",
+      "sources": [
+        "https://github.com/akrishna77/CS7641-QSettlers"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan-Bot",
+      "sources": [
+        "https://github.com/striest/catan_bot"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan-AI",
+      "sources": [
+        "https://github.com/kvombatkere/Catan-AI"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catanatron",
+      "sources": [
+        "https://github.com/bcollazo/catanatron"
+      ],
+      "menu_policies": [
+        "catanatron-simple",
+        "catanatron-random",
+        "catanatron-weighted-random"
+      ],
+      "coverage": "partial",
+      "revision": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+      "remaining_builtin_policies": [
+        "VictoryPointPlayer",
+        "ValueFunctionPlayer",
+        "GreedyPlayoutsPlayer",
+        "MCTSPlayer",
+        "AlphaBetaPlayer",
+        "SameTurnAlphaBetaPlayer"
+      ],
+      "notes": "The legacy native runner source checks fail against the current pinned engine. It also uses privileged game state and its evaluator disables domestic offers."
+    },
+    {
+      "name": "Catan",
+      "sources": [
+        "https://github.com/adammann52/catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "gym-catan",
+      "sources": [
+        "https://github.com/Gregory-Eales/gym-catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Learning to Play Settlers of Catan with Deep Reinforcement Learning",
+      "sources": [
+        "https://settlers-rl.github.io/",
+        "https://github.com/henrycharlesworth/settlers_of_catan_RL"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan-Simulator",
+      "sources": [
+        "https://github.com/williamaredal/Catan-Simulator"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "PyCatan2",
+      "sources": [
+        "https://github.com/josefwaller/PyCatan2"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "settlers-of-catan-thesis",
+      "sources": [
+        "https://github.com/piktiv/settlers-of-catan-thesis"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-agent",
+      "sources": [
+        "https://github.com/kindalime/catan-agent"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "RL-Catan",
+      "sources": [
+        "https://github.com/GSJProgo/RL-Catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "socAI",
+      "sources": [
+        "https://github.com/hubertbalos/socAI"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Modeling Catan through self-play",
+      "sources": [
+        "https://justinasher.me/catan_ai"
+      ],
+      "coverage": "source unverified",
+      "notes": "The directory reports that this project’s code is no longer available."
+    },
+    {
+      "name": "Catan.jl",
+      "sources": [
+        "https://github.com/BKaperick/Catan.jl"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Sub-Catan Simplified multi-agent RL environment",
+      "sources": [
+        "https://github.com/HenrikFredriksen/sub-catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanLearning.jl",
+      "sources": [
+        "https://github.com/BKaperick/CatanLearning.jl"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan_MCTS",
+      "sources": [
+        "https://github.com/Sharperrr/Catan_MCTS"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan-LLM-AI-Arena",
+      "sources": [
+        "https://github.com/ACosmicCake/Catan-LLM-AI-Arena"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-ai",
+      "sources": [
+        "https://github.com/nicorising/catan-ai"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanBench",
+      "sources": [
+        "https://github.com/SoumilRathi/catanbench-v0"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "strategy-game-agents (HexMachina)",
+      "sources": [
+        "https://github.com/nbelle1/strategy-game-agents"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Never Settle: Agent-Driven Game Development with Catan",
+      "sources": [
+        "https://github.com/VSAnimator/catan_test"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "PPO-based RL agent for Catan",
+      "sources": [
+        "https://github.com/Atharva-Thakur/PPO-based-RL-agent-for-catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan Bench",
+      "sources": [
+        "https://github.com/vmmadathil/catan-bench"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "LLM Catan Arena",
+      "sources": [
+        "https://github.com/infoFiets/llm-catan-arena"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan_ai_agents",
+      "sources": [
+        "https://github.com/JordiCan/catan_ai_agents"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-bench",
+      "sources": [
+        "https://github.com/alexmaraval/catan-bench"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Monte Catano",
+      "sources": [
+        "https://github.com/Algorhythm-sxv/monte-catano"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanAgent",
+      "sources": [
+        "https://github.com/vasco-s-pereira/CatanAgent"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "avtnl (Catan Gen2 / Gen3)",
+      "sources": [
+        "https://github.com/avtnl/Catan_Gen3_v037"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "HexMachina Reproduction",
+      "sources": [
+        "https://github.com/OguroHayato/hexmachina-repro"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-llm",
+      "sources": [
+        "https://github.com/taziksh/catan-llm"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-rl-llm",
+      "sources": [
+        "https://github.com/TFC1224/catan-rl-llm"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Canopy",
+      "sources": [
+        "https://github.com/cullback/canopy"
+      ],
+      "coverage": "separate ruleset",
+      "notes": "Upstream documents a 1v1 policy and a search framework supporting one or two players."
+    },
+    {
+      "name": "Catan Zero",
+      "sources": [
+        "https://github.com/nickita-khylkouski/catan-zero-public"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan RL",
+      "sources": [
+        "https://github.com/Eli6th/catan-rl"
+      ],
+      "coverage": "existing integration to audit",
+      "existing_integration": "integrations/alphabot",
+      "policy_candidates": [
+        "AlphaBot"
+      ]
+    },
+    {
+      "name": "AlphaHex",
+      "sources": [
+        "https://github.com/rli8145/alphahex"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "bettafish",
+      "sources": [
+        "https://github.com/Samffprice/bettafish"
+      ],
+      "coverage": "source unverified",
+      "notes": "The listed GitHub URL did not provide a public HEAD during the source audit."
+    },
+    {
+      "name": "CataNN",
+      "sources": [
+        "https://github.com/Wind-Eagle/CataNN"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "AlphaZero-Catan",
+      "sources": [
+        "https://github.com/JdHeer/AlphaZero-Catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "AlgoCatan / RLCatan",
+      "sources": [
+        "https://github.com/AlgoCatan/RLCatan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "rust-catan-rl",
+      "sources": [
+        "https://github.com/nogulong/rust-catan-rl"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catanrl",
+      "sources": [
+        "https://github.com/mcrco/catanrl"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catanrl-v2",
+      "sources": [
+        "https://github.com/mcrco/catanrl-v2"
+      ],
+      "coverage": "source inspected",
+      "policy_candidates": [
+        "PolicyPlayer",
+        "MctsPlayer",
+        "BeliefPlayer",
+        "PredictPlayer",
+        "TradePlayer",
+        "LlmPlayer"
+      ],
+      "revision": "b736d3c08c2cad36c41a5bc3dd4c93bb852da966",
+      "verified_release": {
+        "tag": "openhex-4p-v2.4",
+        "revision": "431eb35975f14184a555322b35da1b0afbb2d604",
+        "policy": {
+          "bot_id": "bd60a755aa724519",
+          "mode": "4p",
+          "name": "catanrl-4p-greedy-v2",
+          "spec": "POLICY:ckpt=ppo-4p/main@e3650#813b2c61338f",
+          "version": "4p-v2"
+        },
+        "asset": {
+          "epoch": 3650,
+          "file": "ppo-4p--main--e003650-813b2c61338f.tar.gz",
+          "refs": [
+            "ppo-4p/main@e3650#813b2c61338f"
+          ],
+          "run": "ppo-4p/main",
+          "sha256": "a89cbd11f9dadedd43ef9d0dfa3a3c7c3f840bf7414f9407e4fd9b8546fc693d",
+          "size": 2060693,
+          "weights_sha256": "813b2c61338f576c75d9a3a633602de2bf7fcc8a8c8c9e076e5e635120f3197a"
+        }
+      }
+    },
+    {
+      "name": "Catan Sim",
+      "sources": [
+        "https://github.com/edtireli/catan-sim"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catanatron 1v1",
+      "sources": [
+        "https://github.com/PeterLP123/catanatron-1v1"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Genetic-NN-Catan",
+      "sources": [
+        "https://github.com/Gallind/Genetic-NN-Catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanSim",
+      "sources": [
+        "https://github.com/OfficialLahusa/CatanSim"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "HexN",
+      "sources": [
+        "https://github.com/0xBrsm/HexN"
+      ],
+      "existing_integration": "tools/hexn_four_player",
+      "coverage": "existing integration to audit"
+    },
+    {
+      "name": "HexSet",
+      "sources": [
+        "https://github.com/0xBrsm/HexSet"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Parallel AlphaZero for Catan (jaime-catan)",
+      "sources": [
+        "https://github.com/Jaime888888/jaime-catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catanarchy",
+      "sources": [
+        "https://github.com/osolmaz/catanarchy"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan Coach (ML-Game-Theory-Strategy-Game-Engine)",
+      "sources": [
+        "https://github.com/rhayenga/ML-Game-Theory-Strategy-Game-Engine"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan RL",
+      "sources": [
+        "https://github.com/restachoc/catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-ai",
+      "sources": [
+        "https://github.com/SpideyZac/catan-ai"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "settlers_of_catan_rl",
+      "sources": [
+        "https://github.com/TSVRN9/settlers_of_catan_rl"
+      ],
+      "existing_integration": "integrations/v89w",
+      "coverage": "existing integration to audit"
+    },
+    {
+      "name": "Catan RL Agent",
+      "sources": [
+        "https://github.com/Jonathanhsiao123/Catan-RL-Agent"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-llm",
+      "sources": [
+        "https://github.com/Al2800/catan-llm"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan LLM Arena",
+      "sources": [
+        "https://github.com/mustafaTokmak/catan-llm-arena"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "llms-catan",
+      "sources": [
+        "https://github.com/srcolinas/llms-catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanBench",
+      "sources": [
+        "https://github.com/justinmay/CatanBench"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "cppanatron",
+      "sources": [
+        "https://github.com/mcrco/cppanatron"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Catan Research Lab (catan-ai-lab)",
+      "sources": [
+        "https://github.com/Cheekywnl/catan-ai-lab"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-ai",
+      "sources": [
+        "https://github.com/mfradley/catan-ai"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan",
+      "sources": [
+        "https://github.com/guidodinello/catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-ai",
+      "sources": [
+        "https://github.com/TamSeid/catan-ai"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "AlphaSettler",
+      "sources": [
+        "https://github.com/seanpatrickmay/AlphaSettler"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catanai",
+      "sources": [
+        "https://github.com/AnaaBohorquez/catanai"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-bot",
+      "sources": [
+        "https://github.com/MeyerTalon/catan-bot"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanAI",
+      "sources": [
+        "https://github.com/MichaelSvt/CatanAI"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-advisor",
+      "sources": [
+        "https://github.com/martha889/catan-advisor"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanAgent",
+      "sources": [
+        "https://github.com/wbartlik2004/CatanAgent"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catana",
+      "sources": [
+        "https://github.com/na-ith/catana"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "CatanZero-",
+      "sources": [
+        "https://github.com/amitnahum18/CatanZero-"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "llms-catan-choices",
+      "sources": [
+        "https://github.com/srcolinas/llms-catan-choices"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catanbot",
+      "sources": [
+        "https://github.com/galaxyman2424/catanbot"
+      ],
+      "coverage": "source unverified",
+      "notes": "The listed GitHub URL did not provide a public HEAD during the source audit."
+    },
+    {
+      "name": "hyde_challenge",
+      "sources": [
+        "https://github.com/Sugandh-vI/hyde_challenge"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-hackathon-agent",
+      "sources": [
+        "https://github.com/lyric-hyde/catan-hackathon-agent"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "Hyde_Odyssey",
+      "sources": [
+        "https://github.com/swayamiitb/Hyde_Odyssey"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-bots",
+      "sources": [
+        "https://github.com/vaibhavsiingh/catan-bots"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-coach",
+      "sources": [
+        "https://github.com/JeFaisLeCafe/catan-coach"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-bots",
+      "sources": [
+        "https://github.com/Wixxxxxx/catan-bots"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "alpha-zero-general",
+      "sources": [
+        "https://github.com/cestpasphoto/alpha-zero-general"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catanator",
+      "sources": [
+        "https://github.com/AbhayJuloori/catanator"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-ai",
+      "sources": [
+        "https://github.com/jschaefer18/catan-ai"
+      ],
+      "coverage": "source inspected",
+      "revision": "fd84779d17c7e3d5ca57fd9b2f86efe5ccfbd4b2",
+      "policy_candidates": [
+        "CatanAIPlayer",
+        "AdaptiveCatanAIPlayer",
+        "RoadBaronPlayer",
+        "FrontierBuilderPlayer",
+        "CityArmyPlayer",
+        "HarborTraderPlayer"
+      ]
+    },
+    {
+      "name": "Interpretable-MultiAgent-RL-Catan",
+      "sources": [
+        "https://github.com/maryal01/Interpretable-MultiAgent-RL-Catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "rl-catan",
+      "sources": [
+        "https://github.com/nauqs/rl-catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catanbot-public",
+      "sources": [
+        "https://github.com/Marlow-Systems-LLC/catanbot-public"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-bot",
+      "sources": [
+        "https://github.com/TejasNC/catan-bot"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-rl",
+      "sources": [
+        "https://github.com/TurtleLions/catan-rl"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "game-room",
+      "sources": [
+        "https://github.com/a-poor/game-room"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "LBGB—LLMBoardGameBenchmark",
+      "sources": [
+        "https://github.com/Rizzo98/LBGB---LLMBoardGameBenchmark"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-strategy-comparison",
+      "sources": [
+        "https://github.com/adp0419/catan-strategy-comparison"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "carla",
+      "sources": [
+        "https://github.com/rafxrs/carla"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan_ai",
+      "sources": [
+        "https://github.com/imnotdeepak/catan_ai"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan",
+      "sources": [
+        "https://github.com/veena-u/catan"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-ai",
+      "sources": [
+        "https://github.com/jerryyyu/catan-ai"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-challenger-research",
+      "sources": [
+        "https://github.com/midori11111111/catan-challenger-research"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catanatron-agents",
+      "sources": [
+        "https://github.com/CarterLagasse/catanatron-agents"
+      ],
+      "coverage": "source inspected",
+      "revision": "42315bfbd5446b0b6472bd55ca07c5b5ee6bdca7",
+      "policy_candidates": [
+        "HexMachinaPlayer",
+        "JaxPlayer",
+        "PpoPlayer",
+        "ValueFunctionPlayer",
+        "MCTSPlayer",
+        "AlphaBetaPlayer",
+        "SameTurnAlphaBetaPlayer",
+        "GreedyPlayoutsPlayer",
+        "VictoryPointPlayer",
+        "SimplePlayer",
+        "RandomPlayer",
+        "WeightedRandomPlayer"
+      ]
+    },
+    {
+      "name": "catan-engine",
+      "sources": [
+        "https://github.com/axryap27/catan-engine"
+      ],
+      "coverage": "unreviewed"
+    },
+    {
+      "name": "catan-cle-public",
+      "sources": [
+        "https://github.com/icebear5h/catan-cle-public"
+      ],
+      "coverage": "unreviewed"
+    }
+  ]
+}

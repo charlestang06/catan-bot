@@ -309,8 +309,14 @@ def _evaluate_matches(
         raise ValueError("V12 tables use one shared sequential trade market")
     lanzen_table = LANZENBRECHER in opponents or compact_table
     group_market_candidate = v9_candidate or neural_candidate or compact_candidate
+    from .adapters.catanatron_players import CATANATRON_PLAYERS
+    from .adapters.catanrl_v2 import CATANRL_V2
+    from .adapters.v89w import V89W
+
+    external_policies = (CATANRL_V2, V89W, *CATANATRON_PLAYERS)
+    catanrl_table = CATANRL_V2 in opponents
     v9_table = group_market_candidate or directed_v9 or lanzen_table or counter_market or any(
-        name in V9_PLAYERS for name in opponents
+        name in (*V9_PLAYERS, *external_policies) for name in opponents
     )
     game_driver = _MatchDriver
     if v9_table:
@@ -381,7 +387,7 @@ def _evaluate_matches(
             opponent_identities[name] = GreedyNoTrade().identity
         elif name in COMPACT256_SELECTORS:
             opponent_identities[name] = "compact256-native"
-        elif name in (*NATIVE_IDS, HUMAN_PROXY, LANZENBRECHER):
+        elif name in (*NATIVE_IDS, HUMAN_PROXY, LANZENBRECHER, *external_policies):
             opponent_identities[name] = name
     greedy_candidate = isinstance(policy, GreedyNoTrade) or candidate == "greedy_no_trade"
     identity = (
@@ -463,7 +469,7 @@ def _evaluate_matches(
                 **({"compact256": True} if compact_table else {}),
                 **({"public_counter_market": True} if counter_market else {}),
             )
-            if lanzen_table:
+            if lanzen_table or catanrl_table:
                 active_game.callback(driver.close)
             actor, native_focal = _start_focal_player(
                 driver, env, seat, board_seed, candidate, policy,
@@ -586,7 +592,7 @@ def _evaluate_matches(
             # The completed receipt belongs in the game row. Release the
             # abort callback first so a reporting error cannot close it twice.
             active_game.pop_all()
-            lanzen_diagnostics = driver.close(winner) if lanzen_table else {}
+            lanzen_diagnostics = driver.close(winner) if lanzen_table or catanrl_table else {}
             # Private simulator diagnostics are read only after the game has ended.
             row = {
                 "gameplay_latency_seconds": time.perf_counter() - game_started,

@@ -1,0 +1,87 @@
+{
+  "artifacts": {
+    "challenger/986120601": "b309110c696cbbf694da1750eb2e48f979c7f8d2151a5f829148a81d2ba30b85",
+    "reference/986120601": "a70ae70d3ed06ae3c0cb8c2ebbd48b45ad0269c98455db98aeabe18d79f52ce3"
+  },
+  "comparisons": {
+    "challenger": {
+      "assignments": 4,
+      "resolved": true,
+      "unresolved_pairs": 0,
+      "win_rate_difference": 0.0,
+      "wins_gained": 0,
+      "wins_lost": 0
+    }
+  },
+  "note": "Descriptive paired outcomes; no automatic promotion or significance claim.",
+  "games": {
+    "challenger/986120601": [
+      {
+        "seat": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 276,
+        "decision_latency_ms_p95": 90.44036205159489
+      },
+      {
+        "seat": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 244,
+        "decision_latency_ms_p95": 101.71412479830903
+      },
+      {
+        "seat": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 280,
+        "decision_latency_ms_p95": 140.9465248114429
+      },
+      {
+        "seat": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 271,
+        "decision_latency_ms_p95": 56.410920846974484
+      }
+    ],
+    "reference/986120601": [
+      {
+        "seat": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 263,
+        "decision_latency_ms_p95": 0.8567187542212196
+      },
+      {
+        "seat": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 265,
+        "decision_latency_ms_p95": 0.8454169146716591
+      },
+      {
+        "seat": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 360,
+        "decision_latency_ms_p95": 1.087721320800481
+      },
+      {
+        "seat": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 450,
+        "decision_latency_ms_p95": 0.8863651091814971
+      }
+    ]
+  }
+}

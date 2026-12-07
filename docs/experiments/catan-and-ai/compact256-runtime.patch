@@ -1,0 +1,52 @@
+--- a/src/colonist_rl/training.py
++++ b/src/colonist_rl/training.py
+@@ -398,10 +398,11 @@
+     if allow_native:
+         from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
+ 
++        from .adapters.catanatron_players import CATANATRON_PLAYERS, CatanatronMenuPlayer
+         from .adapters.compact256 import COMPACT256_NATIVE
+         from .adapters.lanzenbrecher import LANZENBRECHER
+ 
+-        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE)
++        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE) + CATANATRON_PLAYERS
+     if len(value) != 3 or any(p not in allowed for p in value):
+         raise ValueError(
+             f"opponent_lineup requires three entries from {', '.join(allowed)}"
+@@ -444,6 +445,7 @@
+         from .native_opponents import NATIVE_IDS, NativeOpponentRunner
+         from .planner.v9_presets import DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type
+ 
++        from .adapters.catanatron_players import CATANATRON_PLAYERS, CatanatronMenuPlayer
+         from .adapters.compact256 import COMPACT256_NATIVE
+         from .adapters.lanzenbrecher import LANZENBRECHER
+ 
+@@ -482,6 +484,9 @@
+                 from .dynamic_play import dynamic_v9_player
+ 
+                 self.policies[p] = dynamic_v9_player(kind)
++                continue
++            if kind in CATANATRON_PLAYERS:
++                self.policies[p] = CatanatronMenuPlayer(kind, p, seed * 97 + p)
+                 continue
+             if kind == COMPACT256_NATIVE:
+                 self.policies[p] = self.compact256_seat(p)
+--- a/src/colonist_rl/v9_research.py
++++ b/src/colonist_rl/v9_research.py
+@@ -121,6 +121,7 @@
+ 
+ 
+ def validate(spec):
++    from .adapters.catanatron_players import CATANATRON_PLAYERS
+     from .adapters.compact256 import COMPACT256_NATIVE, COMPACT256_POLICIES
+     from .adapters.lanzen_opening import SEARCH_OPENING
+     from .adapters.lanzenbrecher import LANZENBRECHER
+@@ -148,7 +149,7 @@
+                    or p not in supported | {SEARCH_OPENING} | COMPACT256_POLICIES for n, p in arms.items())
+             or spec["reference"] not in arms):
+         raise ValueError("declare at least two named supported arms and a reference")
+-    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE}
++    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE, *CATANATRON_PLAYERS}
+     lineup = spec["opponent_lineup"]
+     if (not isinstance(lineup, list) or len(lineup) != 3
+             or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):

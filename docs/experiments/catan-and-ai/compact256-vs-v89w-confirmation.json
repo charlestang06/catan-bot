@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "hypothesis": "Estimate the paired Compact256 versus V11 win-rate difference on eight fresh four-player layouts against the pinned TSVRN9 v89w field.",
+  "role": "confirmation",
+  "boards": [
+    986120610,
+    986120611,
+    986120612,
+    986120613,
+    986120614,
+    986120615,
+    986120616,
+    986120617
+  ],
+  "arms": {
+    "reference": "v11-posterior-counters",
+    "v12": "compact256-native"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "tsvrn9-v89w",
+    "tsvrn9-v89w",
+    "tsvrn9-v89w"
+  ],
+  "max_game_steps": 4000,
+  "market_rules": "counteroffers-v1",
+  "clockwise_trade_replies": true
+}

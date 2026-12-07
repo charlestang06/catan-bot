@@ -1,0 +1,940 @@
+{
+  "artifacts": {
+    "reference/986120610": "aa2bea2e51e0d8ca3d1666973be3b8a3d6f61111cf8645149c8393ef00f9cece",
+    "reference/986120611": "700d20f9bc148a7f80b21b72650ea4df0841861156fa41a2922cd7a077d5f5a5",
+    "reference/986120612": "39b70337588f69f8ef69f0006e8bcd1ec2aaea2b6f1b72a34f52a5948103467e",
+    "reference/986120613": "e1c765e24ed38618ffce5ae2008fe2f6b71c73bba3a9feaf10020133ac44d8d9",
+    "reference/986120614": "74d67b3c7a7ab5b7c277e82539fc75245785c3d9dc6c91e0aaac50190a1c3da7",
+    "reference/986120615": "954ac4a105e0157cba2bfefb34c9310a141abd9cde2b6b8e972340825fa4f3e3",
+    "reference/986120616": "8cfb4b4a99e27aa51738e78e16058292bcb7653908d0cad5d90caeed8461a71c",
+    "reference/986120617": "88cfa464de76d812b36c888027f1527722fe324462636c0aeb370052c88a58d0",
+    "v12/986120610": "dceb97771b86ed354aade64a5ad1c2e374a53a2a0f9633f867ec2b5c8777e114",
+    "v12/986120611": "90562d6bb98af073b32fdf934195728c288e392b17f27ef3c480d03ebce44811",
+    "v12/986120612": "9d26955148e9a8c222162368a0166c44597dde98865ffaa0696543813244838e",
+    "v12/986120613": "771fe9dc507032368c990e909455334dfb63367ebd5414477f7f8f8eb5311e17",
+    "v12/986120614": "1e40c140b95e95152f4fe5f9b317729e8e2cc004715a3da5f0079d1b29489daf",
+    "v12/986120615": "2704bd32f63d3fbf6259c95efec89652745b7e841ca71a4263b3092c3965ed2c",
+    "v12/986120616": "7290b3fabbef587abe74de89fb2cd5141dbd86ded09cfa48f81003efa39f27c3",
+    "v12/986120617": "2c2e21b3b3343615c1cb4665801faa08e9a4290e98ed611ee3559e0208dcc5e3"
+  },
+  "comparisons": {
+    "v12": {
+      "assignments": 32,
+      "resolved": true,
+      "unresolved_pairs": 0,
+      "win_rate_difference": 0.09375,
+      "wins_gained": 8,
+      "wins_lost": 5
+    }
+  },
+  "note": "Descriptive paired outcomes; no automatic promotion or significance claim.",
+  "manifest_sha256": "13858f3e99bfb7a82701accc448e308d00d9213b6d707b927f583a884f7f4efa",
+  "runtime_identity_sha256": "6efcf5f165b8c2f18df9ffa319f85062f4784663267aee9b37dd59d7162879e4",
+  "policy_pins": {
+    "compact256-native": {
+      "bridge": {
+        "drive.py": "7e91613d437e0d592063daf5a666d1e3017db8752ca5b147bfc4ae96f39c93de",
+        "osp_board.py": "495ab3aedabb62878cdc6b0eb97efdfaef331c83e1a8c6e453429b27ea5796ac",
+        "osp_game.py": "838093bfd023e92ba52cb77e10d2915c37ac44b77b4f746a463c02eb5bee395b"
+      },
+      "buyer_offer_limit": 3,
+      "graph_sha256": "6246f2314ed3f370dd26e5931bf1103be55ca1882d8dde9f1be43d7ce8318cf5",
+      "leaf_batch": 16,
+      "manifest_sha256": "9618a53b899998f74d03dc6218f296792e3b4caa16e5eb2262991ef60ee0c2ce",
+      "protocol": "osp2-fair-truth-mirror",
+      "reply_order": "clockwise",
+      "selector": "compact256-native",
+      "upstream": "c78a3b38e5ab7506fbc8733fdfb5621e9b3ed81c",
+      "visits": 256
+    },
+    "tsvrn9-v89w": {
+      "files": {
+        "catan_engine.so": "4b8d62a1a014e2d5d287efba81ce3d3507f44c1cd26c669f748dd1dafc6b2c7f",
+        "catan_env.py": "7be9e962d7c039e4fb0fa4afcbff54e0c8c7796409a5205bfd28e14904ba0edc",
+        "fast_copy.py": "f11db4d04b33a844cea491c1e2d4194819f5e0b51162d70c37d79a937db22c79",
+        "rust_bridge.py": "83eb2d832ef7f97adf5e622a83ca9bf065fedbf4abf4e775b6d1932fe9661e6d",
+        "value_net.py": "fbb0e80a2d0f70fd92f5de498eb0dc8b75859aeb4c674c18f63ecfbc83908791",
+        "web/public/models/v89w.bin": "085374c3a099098a16c8ac800c74ba12dae2676c3c9c01f7cdf64ac6c96987f2"
+      },
+      "search": [
+        2,
+        3,
+        99,
+        40,
+        0,
+        0
+      ],
+      "upstream_commit": "d8f15330c14ecf7e63a310407adc2b6e7b18c265"
+    }
+  },
+  "games": {
+    "reference/986120610": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 341,
+        "decision_latency_ms_p95": 12.82506249845028
+      },
+      {
+        "seat": 1,
+        "winner": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 339,
+        "decision_latency_ms_p95": 13.247766607673812
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 244,
+        "decision_latency_ms_p95": 16.052457998739555
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 328,
+        "decision_latency_ms_p95": 13.037435182195622
+      }
+    ],
+    "reference/986120611": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 398,
+        "decision_latency_ms_p95": 21.662405742972624
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 340,
+        "decision_latency_ms_p95": 19.501520742778666
+      },
+      {
+        "seat": 2,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 262,
+        "decision_latency_ms_p95": 20.649937515554488
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 272,
+        "decision_latency_ms_p95": 14.494000002741814
+      }
+    ],
+    "reference/986120612": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 220,
+        "decision_latency_ms_p95": 16.975998099951525
+      },
+      {
+        "seat": 1,
+        "winner": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 340,
+        "decision_latency_ms_p95": 14.269883313681927
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 377,
+        "decision_latency_ms_p95": 23.211028835794444
+      },
+      {
+        "seat": 3,
+        "winner": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 274,
+        "decision_latency_ms_p95": 7.879374985350296
+      }
+    ],
+    "reference/986120613": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 271,
+        "decision_latency_ms_p95": 14.080854511121288
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 377,
+        "decision_latency_ms_p95": 15.686633900622839
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 399,
+        "decision_latency_ms_p95": 14.504708706226674
+      },
+      {
+        "seat": 3,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 319,
+        "decision_latency_ms_p95": 19.233351734874304
+      }
+    ],
+    "reference/986120614": [
+      {
+        "seat": 0,
+        "winner": 3,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 190,
+        "decision_latency_ms_p95": 13.963916499051265
+      },
+      {
+        "seat": 1,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 183,
+        "decision_latency_ms_p95": 25.961062507121824
+      },
+      {
+        "seat": 2,
+        "winner": 3,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 446,
+        "decision_latency_ms_p95": 23.956697956600685
+      },
+      {
+        "seat": 3,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 345,
+        "decision_latency_ms_p95": 32.79869788966597
+      }
+    ],
+    "reference/986120615": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 253,
+        "decision_latency_ms_p95": 14.950062500429329
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 279,
+        "decision_latency_ms_p95": 17.881591906188962
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 303,
+        "decision_latency_ms_p95": 18.662671509082426
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 336,
+        "decision_latency_ms_p95": 12.292719204560822
+      }
+    ],
+    "reference/986120616": [
+      {
+        "seat": 0,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 149,
+        "decision_latency_ms_p95": 9.707850200356912
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 313,
+        "decision_latency_ms_p95": 9.568781530833803
+      },
+      {
+        "seat": 2,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 337,
+        "decision_latency_ms_p95": 6.9709562390926285
+      },
+      {
+        "seat": 3,
+        "winner": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 370,
+        "decision_latency_ms_p95": 11.253715155180544
+      }
+    ],
+    "reference/986120617": [
+      {
+        "seat": 0,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 214,
+        "decision_latency_ms_p95": 12.06689550599549
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 283,
+        "decision_latency_ms_p95": 14.458906266372638
+      },
+      {
+        "seat": 2,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 206,
+        "decision_latency_ms_p95": 17.610156253795136
+      },
+      {
+        "seat": 3,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 323,
+        "decision_latency_ms_p95": 8.35402131779119
+      }
+    ],
+    "v12/986120610": [
+      {
+        "seat": 0,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 254,
+        "decision_latency_ms_p95": 266.12968750705465,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 9728
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 280,
+        "decision_latency_ms_p95": 377.1907624424781,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 13824
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 307,
+        "decision_latency_ms_p95": 372.1403002098668,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 17920
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 337,
+        "decision_latency_ms_p95": 229.16235184820835,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 11776
+        }
+      }
+    ],
+    "v12/986120611": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 330,
+        "decision_latency_ms_p95": 283.41456424386695,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 14592
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 254,
+        "decision_latency_ms_p95": 353.72402939538006,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 9216
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 347,
+        "decision_latency_ms_p95": 407.1617752080783,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 16896
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 311,
+        "decision_latency_ms_p95": 324.0412999090038,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 13824
+        }
+      }
+    ],
+    "v12/986120612": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 291,
+        "decision_latency_ms_p95": 318.8421680781169,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 10240
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 3,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 370,
+        "decision_latency_ms_p95": 353.86787255119987,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 6912
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 302,
+        "decision_latency_ms_p95": 344.64517720625724,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 15872
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 379,
+        "decision_latency_ms_p95": 384.33811449067434,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 10752
+        }
+      }
+    ],
+    "v12/986120613": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 377,
+        "decision_latency_ms_p95": 307.76452921127213,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 20736
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 305,
+        "decision_latency_ms_p95": 343.1036558977212,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 14848
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 393,
+        "decision_latency_ms_p95": 506.09290203719837,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 15872
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 317,
+        "decision_latency_ms_p95": 493.91183754778467,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 14592
+        }
+      }
+    ],
+    "v12/986120614": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 236,
+        "decision_latency_ms_p95": 661.9643077952783,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 8704
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 289,
+        "decision_latency_ms_p95": 494.2091922042891,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 8192
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 3,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 424,
+        "decision_latency_ms_p95": 291.84826865093777,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 15104
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 371,
+        "decision_latency_ms_p95": 213.95790395326878,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 12288
+        }
+      }
+    ],
+    "v12/986120615": [
+      {
+        "seat": 0,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 289,
+        "decision_latency_ms_p95": 505.45694833708666,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 11520
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 305,
+        "decision_latency_ms_p95": 401.56951024982845,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 17408
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 346,
+        "decision_latency_ms_p95": 256.1212002241518,
+        "worker": {
+          "fallbacks": 1,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 14592
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 295,
+        "decision_latency_ms_p95": 206.35737502016127,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 10752
+        }
+      }
+    ],
+    "v12/986120616": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 183,
+        "decision_latency_ms_p95": 339.1893830004846,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 8192
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 297,
+        "decision_latency_ms_p95": 197.17706430528764,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 6144
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 273,
+        "decision_latency_ms_p95": 161.40462070470676,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 12032
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 294,
+        "decision_latency_ms_p95": 139.82951634679915,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 18688
+        }
+      }
+    ],
+    "v12/986120617": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 178,
+        "decision_latency_ms_p95": 296.6105419967787,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 6400
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 274,
+        "decision_latency_ms_p95": 204.01391650375444,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 5888
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 0,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 258,
+        "decision_latency_ms_p95": 195.8060585951897,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 9472
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 378,
+        "decision_latency_ms_p95": 147.04770379757971,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 12800
+        }
+      }
+    ]
+  },
+  "arm_totals": {
+    "reference": {
+      "games": 32,
+      "wins": 17,
+      "unresolved": 0,
+      "per_game_decision_p95_ms_range": [
+        6.9709562390926285,
+        32.79869788966597
+      ],
+      "worker_receipts": 0,
+      "fallbacks": null,
+      "lost": null,
+      "rebuilds": null,
+      "resyncs": null
+    },
+    "v12": {
+      "games": 32,
+      "wins": 20,
+      "unresolved": 0,
+      "per_game_decision_p95_ms_range": [
+        139.82951634679915,
+        661.9643077952783
+      ],
+      "worker_receipts": 32,
+      "fallbacks": 1,
+      "lost": 0,
+      "rebuilds": 0,
+      "resyncs": 0
+    }
+  },
+  "paired_win_rate_95_percent_whole_board_interval": {
+    "v12": [
+      -0.1875,
+      0.375
+    ]
+  }
+}
