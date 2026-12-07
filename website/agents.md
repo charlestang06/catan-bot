@@ -1,24 +1,53 @@
-# Agent versions
+(agent-versions)=
+# Choose an agent
 
-Each version guide explains how the player makes decisions, what changed from the previous version, and what the experiments found.
-
-| Version | Starting pieces | Ordinary play | Player trades |
-| --- | --- | --- | --- |
-| [V8](v8.md) | Planner scores sites and routes | Explicit rules and short plans | Goal-directed and priced offers |
-| [V9](v9.md) | Graph model for settlements, planner for roads | Learned purchase values, tactical rules, bounded search | Direct prices, several offers per turn |
-| [V10](v10.md) | Inherits the released V9 opening | Inherits pinned V9 ordinary play | Tries a sequence of prices and audiences |
-| [V11 research](v11.md) | Small learned settlement model, V9 opening roads | Compressed Lanzenbrecher model and a same-turn finish check | V10 ladder with a learned trade guard |
-| [V12 Compact256](v12.md) | Native fair search | Native fair search with a compact model | Native offers, replies, and counteroffers |
-| [V13 scored buyer](v13.md) | V12 native fair search | V12 native fair search | Uses the value model to choose between native and V11’s final price |
+A **policy** is the part of the bot that chooses a move or decides whether to trade. Version numbers name particular combinations of policies. A new version may change how the bot trades while keeping the same opening and building decisions. Start with [how the agent sees and plays a turn](concepts.md) if these pieces are new to you.
 
 ## Which version am I running?
 
-**On GitHub `main`**, the default is the individualized V10 ladder. The **`v10.0.0` release** defaults to the plain ladder. The [V11 chapter](v11.md) describes a separately qualified Apple M3 research configuration. Select [V12 Compact256](v12.md) explicitly in local Practice. [V13](v13.md) runs in the production simulator through its source release.
+A regular checkout starts with the **individualized trade ladder (V10)**. To play a game or run a simulation, follow the [quickstart](run.md). For the optional Apple Silicon player, see [how to run Compact256](v12.md#run-compact256-on-apple-silicon).
 
-See {repo}`the simulator CLI <src/colonist_rl/cli.py::main>` and {repo}`the JSettlers launcher <integrations/jsettlers/play.sh>` for policy selection.
+Use the exact variant name when reporting a bug or comparing games. The default V10 and the V10 release respond differently to failed offers. The V11 and V12 players also have different trading rules and runtime requirements. {repo}`Practice launcher options <integrations/jsettlers/play.sh>` · {repo}`Simulator options <src/colonist_rl/cli.py::main>`
+
+## What each agent does
+
+(agent-v8)=
+### Rule-based planner (V8)
+
+Explicit rules score opening sites and compare plans such as building a road toward a settlement or saving for a city. [How the rule-based planner plays](v8.md)
+
+(agent-v9)=
+### Learned move scores and lookahead (V9)
+
+Adds learned scores for placements and purchases and simulates a few possible futures before changing certain moves. The production market supports multiple offers per turn. [How learned scores and lookahead fit together](v9.md)
+
+(agent-v10)=
+### Sequential trade pricing (V10)
+
+Keeps the earlier move policy and changes how it offers trades. The plain ladder shipped in the `v10.0.0` release. The default on `main` also adjusts its offers based on how each rival has responded. [How V10 chooses its next offer](v10.md)
+
+(agent-v11)=
+### Compact local policy (V11)
+
+Combines small learned models for placements, moves, and trade decisions. Stock V11 and the later counteroffer variant run in a separate Apple Silicon research checkout. [How the two V11 variants differ](v11.md)
+
+(agent-v12)=
+### Compact256 native search (V12)
+
+Searches possible placements and moves using a compact model. A separate native trader handles offers, replies, and counteroffers. Available in the production simulator and in desktop Practice with the Compact256 package. [How Compact256 searches and trades](v12.md)
+
+(agent-v13)=
+### Model-scored trade buyer (V13)
+
+Keeps Compact256 for placements, moves, and seller replies. When the turn owner has a choice of prices, it compares the two price recommendations from V12 and V11. The tagged release runs in the simulator. [How the scored buyer decides what to pay](v13.md)
+
+### Experimental neural policy
+
+A separate graph policy learns choices across the whole game, including trades. Its results depend on its opponents. [How the experimental policy learns](neural.md) · [Why reinforcement learning struggles in Catan](reinforcement-learning.md)
 
 ```{toctree}
 :maxdepth: 1
+:hidden:
 
 v8
 v9

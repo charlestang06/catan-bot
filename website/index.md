@@ -1,52 +1,63 @@
 # Colonist RL
 
-Colonist RL is a four-player Catan agent. It sees the board, its own cards, and public events. It uses that information to choose where to build, what to buy, and whom to trade with.
+Colonist RL is a four-player Catan bot and a simulator for testing how it plays. The bot chooses where to build, what to buy, and what to trade using the information available from its own seat.
 
 ## Start here
 
-- [Simulate a game](run.md) or [play against three bots](jsettlers-walkthrough.md).
-- [Follow a turn from the roll to a trade and build](architecture.md).
+- **Run a game.** [Simulate one game](run.md) to see the output, or [play against three bots](jsettlers-walkthrough.md) in your browser.
+- **Follow a decision.** [See how a bot turns a trade into a settlement](architecture.md). The [concepts guide](concepts.md) explains the terms used in the code and studies.
+- **Test a change.** [Compare two bots on matched boards](method.md), then use the [repository map](repository.md) to find the code and tests for the behavior you want to change.
 
 ## Explore the policies
 
-- [Compare V8 through V13](agents.md) to see what changed in openings, ordinary play, and trading.
-- [Read why reinforcement learning struggles in Catan](reinforcement-learning.md).
-- [Find matched-game results and original experiments](experiments.md).
-- [Find the code, tests, and data behind a feature](repository.md) or [browse the Python API](reference.rst).
+The bots share the same basic decision loop, but differ in how they choose a move or price a trade. [Compare the playing styles](agents.md) to see what each version adds and where to run it.
+
+[Browse experiments by question](experiments.md) or read [why reinforcement learning struggles in Catan](reinforcement-learning.md).
 
 ## Browse the repository
 
-- {repo}`Project README <README.md>` and {repo}`Python package <src/colonist_rl>`
-- {repo}`Integration guides <integrations>` and {repo}`test suite <tests>`
-- {repo}`Dataset README <datasets/README.md>` and [research archive](archive.md)
+- [Find a shared data type in the Python API](reference.rst).
+- [Find the original study or release report in the archive](archive.md).
+- {repo}`Open the project README <README.md>` or {repo}`check the dataset descriptions <datasets/README.md>`.
 
 ```{toctree}
-:caption: User guide
+:caption: Get started
 :maxdepth: 1
+:hidden:
 
 run
-jsettlers-walkthrough
-architecture
-adapters
-repository
-agents
+Play in the browser <jsettlers-walkthrough>
+Bot concepts <concepts>
 ```
 
 ```{toctree}
-:caption: Research
+:caption: How the bot works
 :maxdepth: 1
+:hidden:
 
-experiments
-reinforcement-learning
-sota
+architecture
+agents
+adapters
+```
 
-method
+```{toctree}
+:caption: Study a change
+:maxdepth: 1
+:hidden:
+
+Evaluation and training <method>
+Experiments <experiments>
+Reinforcement learning <reinforcement-learning>
+External benchmark <sota>
+Evidence notes <evidence>
 ```
 
 ```{toctree}
 :caption: Reference
 :maxdepth: 1
+:hidden:
 
+Repository map <repository>
 reference
-archive
+Archive <archive>
 ```

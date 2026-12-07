@@ -1,14 +1,18 @@
-# Experimental neural policy
+(experimental-neural-policy)=
+# The experimental neural bot
 
-The turn-credit player chooses opening placements, purchases, roads, discards and domestic trades from the acting seat’s observation. Its graph network evaluates the board and the legal options. The opening and ordinary heads also use a pretrained CPU policy. It can play through the same multi-offer market as V10. Select `neural-turn-credit-experimental` when running the simulator.
+This experimental player uses learned models throughout a game. It still receives the same [seat view and legal choices](concepts.md#what-the-agent-sees) as other participants. A pretrained model scores opening placements and ordinary moves. The project's own graph model uses the board's connections to help choose discards, player offers, replies, and trading partners.
 
-| Three opponents | Neural wins | Incumbent wins | Paired difference and 95% interval |
-| --- | ---: | ---: | --- |
-| Released V10 | 42/128 | 27/128 | +11.72 points (+2.34 to +20.31) |
-| Experimental V11 | 26/128 | 45/128 | −14.84 points (−22.66 to −7.03) |
+## What the model learns from a turn
 
-The comparison used two 16-board panels reserved after checkpoint selection, with all four seats on each board. The player’s performance depended on the opponent. Giving its trading decisions more training credit and teaching whole turns helped in some fields. The program ended before the joint confirmation test.
+Suppose it needs brick to build a settlement and can spare an ore. The offer, the chosen partner, and the build are separate decisions. The turn-credit experiment assigned training feedback to decisions within a turn. That helps frame a question the [self-play guide](reinforcement-learning.md) explores in more detail. Which earlier action created the chance to score?
 
-{repo}`Installation and usage <docs/neural-policy.md>` · {repo}`Measured limitations and compact evidence <docs/neural-policy-results.md>`
+## Where it worked
 
-Follow {repo}`the neural actor <src/colonist_rl/neural_policy/actor.py::NeuralPolicy>` and {repo}`the observation encoder <src/colonist_rl/neural_policy/observations.py>`. The [manifest example](method.md#from-manifest-to-result) selects this actor in the production runner.
+The released experimental checkpoint beat the [price-ladder bot (V10)](v10.md) in one matched opponent field and trailed the [experimental V11 bot](v11.md) in another. These tests took place after checkpoint selection. The reserved joint confirmation did not run. {repo}`Matched results, timing, and limits <docs/neural-policy-results.md>`
+
+## Run or inspect it
+
+The simulator selector is `neural-turn-credit-experimental`. Use the installation guide for the CPU model prerequisites. The [manifest example](method.md#from-manifest-to-result) shows how to connect the policy to the shared multi-offer runner. {repo}`Install and run the neural policy <docs/neural-policy.md>`
+
+{repo}`Neural policy interface <src/colonist_rl/neural_policy/actor.py::NeuralPolicy>` · {repo}`Observation encoder <src/colonist_rl/neural_policy/observations.py>`
