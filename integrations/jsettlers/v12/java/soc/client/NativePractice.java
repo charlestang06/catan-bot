@@ -9,13 +9,6 @@ import soc.server.SOCServer;
 
 /** The stock Swing desktop with three V12 Compact256 robot connections. */
 public final class NativePractice extends PlannerPractice {
-    private static String policyLabel() {
-        String policy = System.getProperty("osp.tabletop.policy", "v12");
-        if (policy.equals("v13")) return "V13 Compact256 scored buyer";
-        if (policy.equals("v11")) return "V11 posterior counters";
-        return "V12 Compact256";
-    }
-
     @Override
     protected SOCServer createPracticeServer() {
         return newServer();
@@ -34,9 +27,9 @@ public final class NativePractice extends PlannerPractice {
                 Thread.sleep(25);
             }
             if (server.getRobotCount() != 3) {
-                throw new IllegalStateException("Expected three " + policyLabel() + " clients in local Practice");
+                throw new IllegalStateException("Expected three " + OSPRobotClient.opponentLabel() + " clients in local Practice");
             }
-            System.out.println("Three " + policyLabel() + " clients connected to local Practice.");
+            System.out.println("Three " + OSPRobotClient.opponentLabel() + " clients connected to local Practice.");
         } finally {
             server.stopServer();
         }
@@ -53,6 +46,6 @@ public final class NativePractice extends PlannerPractice {
             }
             return;
         }
-        SwingUtilities.invokeLater(() -> showDesktop(NativePractice::new, policyLabel()));
+        SwingUtilities.invokeLater(() -> showDesktop(NativePractice::new, OSPRobotClient.opponentLabel()));
     }
 }

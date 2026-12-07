@@ -2,14 +2,21 @@
 set -euo pipefail
 
 usage="Usage: $0 [--desktop] [--tabletop] [--v12 [--smoke] | --v10 | --v10-joke | --v10-ladder | --v10-ladder-forecast | --v10-joint-hand-forecast | --v10-stock-hands | --v10-pilot | --v9-hand-forecast | --v10-hand-forecast | --v9 | --dynamic-trading | --negotiated-pricing | --dynamic-v1 | --learned-contests | --v9-dynamic-control | --v9-discard-heuristic | --v9-discard-value | --v9-discard-search | --v9-directed | --v9-robber | --v9-neural-value | --v9-robber-neural-value | --v8 | --human-trained] (default: V10 individualized price ladder)"
-desktop=false
-usage+=$'\nTabletop: play.sh --tabletop --v8|--v9|--v10|--v11|--v12|--v13 [--check-game]'
+surface=
+usage+=$'\nTabletop: play.sh --tabletop [--browser|--desktop] --v8|--v9|--v10|--v11|--v12|--v13 [--check-game]'
 tabletop=false
-while [[ "${1:-}" == --desktop || "${1:-}" == --tabletop ]]; do
-    desktop=true
-    if [[ "$1" == --tabletop ]]; then tabletop=true; fi
+while [[ "${1:-}" == --desktop || "${1:-}" == --browser || "${1:-}" == --tabletop ]]; do
+    if [[ "$1" == --tabletop ]]; then
+        tabletop=true
+    else
+        if [[ -n "$surface" && "$surface" != "$1" ]]; then echo "$usage" >&2; exit 2; fi
+        surface=$1
+    fi
     shift
 done
+if [[ "$surface" == --browser ]]; then
+    case "${1:-}" in --v11|--v12|--v13) tabletop=true ;; esac
+fi
 
 check_policy=
 if [[ "$tabletop" == true && $# == 2 && "$2" == --check-game ]]; then
@@ -106,6 +113,13 @@ if [[ "$tabletop" == true ]]; then
     table_options+=(-Djsettlers.tabletopPractice=true)
 fi
 
+java_command=java
+if [[ "$surface" == --browser || ( -z "$surface" && "$native" == false && "$tabletop" == false ) ]]; then
+    export JSETTLERS_PRACTICE_JAVA
+    JSETTLERS_PRACTICE_JAVA=$(command -v java)
+    java_command="$root/integrations/jsettlers/web/practice-bin/java"
+fi
+
 if [[ "$native" == true || -n "$check_policy" ]]; then
     build=$(mktemp -d "$runtime/v12-build.XXXXXX")
     trap 'rm -rf -- "$build"' EXIT
@@ -136,7 +150,7 @@ if [[ "$native" == true || -n "$check_policy" ]]; then
         exit 0
     fi
     if [[ "${1:-}" == --smoke ]]; then java_opts+=(-Djava.awt.headless=true); fi
-    java "${table_options[@]+"${table_options[@]}"}" "${java_opts[@]}" -cp "$build:$classpath" soc.client.NativePractice "$@"
+    "$java_command" "${table_options[@]+"${table_options[@]}"}" "${java_opts[@]}" -cp "$build:$classpath" soc.client.NativePractice "$@"
     exit $?
 fi
 
@@ -147,12 +161,6 @@ javac --release 8 -encoding UTF-8 -cp "$classpath" -d "$runtime/build" \
 replay_dir=
 if [[ "${CATAN_REPLAY:-false}" == true ]]; then
     replay_dir="$runtime/replays"
-fi
-java_command=java
-if [[ "$desktop" == false ]]; then
-    export JSETTLERS_PRACTICE_JAVA
-    JSETTLERS_PRACTICE_JAVA=$(command -v java)
-    java_command="$root/integrations/jsettlers/web/practice-bin/java"
 fi
 exec "$java_command" "${table_options[@]+"${table_options[@]}"}" -Dcatan.python="$python" -Dcatan.trace="${CATAN_TRACE:-false}" \
     -Dcatan.replayDir="$replay_dir" \

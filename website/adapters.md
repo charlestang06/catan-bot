@@ -19,11 +19,12 @@ The bridge maps native board locations and seat numbers to shared IDs. After Pyt
 
 | Where the offer is made | When the cards move |
 | --- | --- |
-| Browser player in Practice | An acceptance registers interest. The proposer confirms a seat, then the engine checks the current offer and cards. |
+| Browser player in standard Practice | An acceptance registers interest. The proposer confirms a seat, then the engine checks the current offer and cards. |
 | Standard JSettlers robot | The engine can settle immediately on the first legal acceptance. |
+| Any seat in tabletop Practice | Invited sellers accept, decline or counter. The proposer picks a seller and price. The referee checks both hands and settles that exact exchange. |
 | Production simulator | The configured market can collect replies and let the proposer choose a partner. Check the study manifest for the exact rules. |
 
-Withdrawing or replacing an offer cancels its pending approvals. Other rules also vary by host. JSettlers Practice has an unlimited bank, whereas the production simulator accounts for the cards left in the bank. See [the screenshot of partner confirmation](jsettlers-walkthrough.md#from-an-offer-to-a-build) and [V12's desktop and simulator trade rules](v12.md#multiple-deals-and-counteroffers).
+Withdrawing an offer clears its pending replies. Standard JSettlers Practice has an unlimited bank. The four-player tabletop referee starts with 19 cards of each resource, reports the remaining stock to each seat, and allows another proposal after each market closes. [Browser trade walkthrough](jsettlers-walkthrough.md#from-an-offer-to-a-build) · [V12's Practice and simulator trade rules](v12.md#multiple-deals-and-counteroffers)
 
 ## Simulator and Lanzenbrecher
 

@@ -8,7 +8,7 @@ from pathlib import Path
 
 FORK = "https://github.com/charlestang06/JSettlers2.git"
 BASE = "c5141056d8e3fff548817b3a1712eb66085e897b"
-REVISION = "ed8a8a1e955928a7736394494d623ae9d5165ffe"
+REVISION = "b57893ea653a7b3a75be1e40199832b4fe54299b"
 
 
 def overlay(upstream_jar, cache):

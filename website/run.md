@@ -31,21 +31,24 @@ For desktop play with a compact model that searches possible moves, see [install
 
 ### Play tabletop Practice
 
-Start a four-player Swing game with the patched JSettlers referee. The first
-launch needs Git, a JDK and network access to fetch the pinned fork.
+The browser and Swing clients share the four-player tabletop referee. The
+first launch needs Git, a JDK and network access to fetch the pinned fork.
+For a browser game against V10, run:
 
 ```sh
-./integrations/jsettlers/play.sh --tabletop --v10
+./integrations/jsettlers/play.sh --tabletop --browser --v10
 ```
 
-Choose **Practice Game (against robots)** and sit in any seat. The bank has 19
-cards of each resource. Hover over **Bank/Port** to see how many are left.
+Enter your name and choose **Play vs bots**. The bank starts with 19 cards of
+each resource. The browser displays the live stock. To play in Swing, replace
+`--browser` with `--desktop`, select **Practice Game (against robots)**, and
+sit in any seat. Hover over **Bank/Port** to inspect the same stock.
 If several players are owed more of one resource than
 the bank holds, all of them miss that resource. A sole claimant takes the
 remaining cards.
 
-Send an offer and the **Choose a trade** window shows each invited player's
-response. The referee gives invited sellers 15 seconds to reply and treats a
+Send an offer to see each invited player's response in the browser trade tray
+or the Swing **Choose a trade** window. The referee gives invited sellers 15 seconds to reply and treats a
 missing reply as a pass. Once the replies are in, select an original price or a
 counteroffer to exchange cards. You can withdraw while waiting. After a deal or withdrawal,
 you can send another offer. The referee places no limit on proposals per turn.

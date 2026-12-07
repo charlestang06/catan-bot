@@ -28,7 +28,11 @@ Suppose you have wood, sheep, wheat, and a spare ore, with an open settlement si
 2. Select a checked seat to confirm the exchange after that player accepts. Their acceptance signals that they are willing to trade.
 3. Check your hand after confirmation. The engine rechecks the offer and both hands before moving the cards. In the example, the new brick lets you choose the settlement.
 
-In this browser flow, acceptance and payment are separate. [See how bot offers and simulator offers settle.](adapters.md#jsettlers-practice)
+In [tabletop Practice](run.md#play-tabletop-practice), the tray lists each invited seller and their reply. If someone names a different price, compare the cards under **You give** and **You get**. Once the replies are in, choose **Trade with** next to the price you want. You can also **Withdraw offer** and propose new terms on the same turn. The **Resource bank** shows how many cards of each type are left.
+
+![A tabletop offer of one wood for one brick. One seller has declined and two have yet to reply. The remaining bank stock appears below the seats.](../docs/assets/jsettlers/tabletop-trade.png)
+
+[How bot offers and simulator offers settle](adapters.md#jsettlers-practice)
 
 ## Inspect a game
 

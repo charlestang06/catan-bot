@@ -113,6 +113,7 @@ public class OSPRobotBrain extends SOCRobotBrain
     private long tabletopOfferSentAt, tabletopOfferSentProgress;
     private long offerSeenAt;
     private final RejectedCounterWithdrawal withdrawals = new RejectedCounterWithdrawal();
+    private volatile boolean ending;
 
     public OSPRobotBrain(SOCRobotClient rc, SOCRobotParameters params, SOCGame ga, CappedQueue<SOCMessage> mq)
     {
@@ -122,7 +123,10 @@ public class OSPRobotBrain extends SOCRobotBrain
     /** Before the server removes the game: its end for the agent and the statistics line, while the game is still there */
     synchronized void gameEnding(String name)
     {
-        if (osp != null && ourPlayerData != null && game != null && name.equals(game.getName()))
+        if (game == null || !name.equals(game.getName()))
+            return;
+        ending = true;
+        if (osp != null && ourPlayerData != null)
             finish(osp.seatOf(ourPlayerNumber));
     }
 
@@ -165,7 +169,7 @@ public class OSPRobotBrain extends SOCRobotBrain
         }, 1000, 1000);
         try
         {
-            while (alive)
+            while (alive && !ending)
             {
                 SOCMessage message = gameEventQ.get();
                 if (message == null)
@@ -188,7 +192,8 @@ public class OSPRobotBrain extends SOCRobotBrain
                     if (seen != null)
                         synchronized (this)
                         {
-                            act(seen);
+                            if (!ending)
+                                act(seen);
                         }
                 }
                 catch (Exception e)
@@ -205,7 +210,7 @@ public class OSPRobotBrain extends SOCRobotBrain
         {
             synchronized (this)
             {
-                if (osp != null && osp.isOver() && ourPlayerData != null)
+                if (!ending && osp != null && osp.isOver() && ourPlayerData != null)
                     finish(osp.seatOf(ourPlayerNumber));
                 close();
             }

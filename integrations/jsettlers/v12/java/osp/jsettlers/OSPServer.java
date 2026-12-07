@@ -2,9 +2,11 @@
 // Colonist RL desktop Practice changes, December 2026.
 package osp.jsettlers;
 
+import java.util.Collections;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
@@ -36,6 +38,17 @@ public final class OSPServer
     static final Set<OSPRobotBrain> BRAINS = ConcurrentHashMap.newKeySet();
     // Each game's moves, from its first move on
     private static final Map<String, MoveLog> LOGS = new ConcurrentHashMap<>();
+    private static final Map<SOCGame, Lifetime> LIFETIMES = Collections.synchronizedMap(new WeakHashMap<>());
+
+    private static final class Lifetime
+    {
+        volatile boolean closing;
+    }
+
+    private static Lifetime lifetime(SOCGame game)
+    {
+        return LIFETIMES.computeIfAbsent(game, ignored -> new Lifetime());
+    }
 
     private OSPServer() {}
 
@@ -82,18 +95,25 @@ public final class OSPServer
      */
     static MoveLog logOf(SOCGame game)
     {
-        return LOGS.computeIfAbsent(game.getName(), name ->
+        Lifetime life = lifetime(game);
+        if (life.closing)
+            return null;
+        MoveLog existing = LOGS.get(game.getName());
+        if (existing != null)
+            return existing;
+        game.takeMonitor();
+        try
         {
-            game.takeMonitor();
-            try
+            synchronized (life)
             {
-                return new MoveLog(game, new OSPGame(game).state(-1));
+                return life.closing ? null : LOGS.computeIfAbsent(game.getName(),
+                    name -> new MoveLog(game, new OSPGame(game).state(-1)));
             }
-            finally
-            {
-                game.releaseMonitor();
-            }
-        });
+        }
+        finally
+        {
+            game.releaseMonitor();
+        }
     }
 
     /**
@@ -103,13 +123,18 @@ public final class OSPServer
      */
     static <T> T read(SOCGame game, MoveLog log, Supplier<T> reader)
     {
-        Object lock = log != null ? log : game;
-        synchronized (lock)
+        Lifetime life = lifetime(game);
+        if (log == null || life.closing)
+            return null;
+        synchronized (log)
         {
             game.takeMonitor();
             try
             {
-                return reader.get();
+                synchronized (life)
+                {
+                    return life.closing ? null : reader.get();
+                }
             }
             finally
             {
@@ -134,6 +159,17 @@ public final class OSPServer
         @Override
         public void destroyGame(String name)
         {
+            // Stock destruction clears player arrays without using the game monitor.
+            // Close admission before finishing workers, then let the stock server free the board.
+            SOCGame game = getGame(name);
+            if (game != null)
+            {
+                Lifetime life = lifetime(game);
+                synchronized (life)
+                {
+                    life.closing = true;
+                }
+            }
             // The game's last move first, so the brains can hand it to their agents
             MoveLog log = LOGS.get(name);
             if (log != null)

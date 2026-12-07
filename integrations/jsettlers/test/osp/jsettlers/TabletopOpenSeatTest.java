@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package osp.jsettlers;
 
+import java.lang.management.ManagementFactory;
+import java.lang.management.ThreadInfo;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.concurrent.TimeUnit;
 
 import colonist.jsettlers.TabletopPractice;
+import soc.baseclient.ServerConnectInfo;
 import soc.game.SOCGame;
 import soc.game.SOCGameOptionSet;
 import soc.game.SOCResourceConstants;
@@ -21,6 +25,8 @@ import soc.server.GameMessageHandler;
 import soc.server.SOCGameHandler;
 import soc.server.SOCServer;
 import soc.server.genericServer.StringConnection;
+import soc.util.CappedQueue;
+import soc.util.SOCRobotParameters;
 
 /** Real serial JSettlers request dispatch and its Open Seat recording, with no robot workers. */
 public final class TabletopOpenSeatTest
@@ -44,6 +50,7 @@ public final class TabletopOpenSeatTest
     private static class Fixture
     {
         final SOCGame game;
+        final SOCServer server;
         final String room = "Open-Seat-Tabletop";
         final MoveLog log;
         final OSPGame osp;
@@ -55,7 +62,7 @@ public final class TabletopOpenSeatTest
         {
             Properties props = new Properties();
             props.setProperty(SOCServer.PROP_JSETTLERS_STARTROBOTS, "0");
-            SOCServer server = OSPServer.practice(props);
+            server = OSPServer.practice(props);
             game = server.createGameAndBroadcast(null, room, null, false);
             game.isPractice = true;
             for (int pn = 0; pn < 4; pn++)
@@ -103,6 +110,46 @@ public final class TabletopOpenSeatTest
         int amount(int pn, int type)
         {
             return game.getPlayer(pn).getResources().getAmount(type);
+        }
+    }
+
+    private static void closingGameCannotBeRead(Fixture f) throws Exception
+    {
+        OSPRobotClient client = new OSPRobotClient(new ServerConnectInfo("offline", ""), "spectator", "");
+        OSPRobotBrain brain = new OSPRobotBrain(client, new SOCRobotParameters(0, 0, 0, 0, 0, 0, 0, 0, 1),
+            f.game, new CappedQueue<>());
+        OSPServer.BRAINS.add(brain);
+        Thread destroy = new Thread(() -> f.server.destroyGameAndBroadcast(f.room, "test close"));
+        destroy.setDaemon(true);
+        try
+        {
+            synchronized (brain)
+            {
+                destroy.start();
+                long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(3);
+                boolean reachedWorker = false;
+                while (System.nanoTime() < deadline)
+                {
+                    ThreadInfo thread = ManagementFactory.getThreadMXBean().getThreadInfo(destroy.getId());
+                    if (thread != null && thread.getLockInfo() != null
+                        && thread.getLockInfo().getIdentityHashCode() == System.identityHashCode(brain))
+                    {
+                        reachedWorker = true;
+                        break;
+                    }
+                    Thread.sleep(5);
+                }
+                check(reachedWorker, "did not pause real deletion while it was finishing the worker");
+                check(OSPServer.read(f.game, f.log, () -> new OSPGame(f.game).state(-1)) == null
+                    && OSPServer.logOf(f.game) == null, "a new robot look reopened the retiring game");
+            }
+            destroy.join(3000);
+            check(!destroy.isAlive() && f.server.getGame(f.room) == null && OSPServer.logOf(f.game) == null,
+                "real game deletion did not complete or its stale reference reopened the recorder");
+        }
+        finally
+        {
+            OSPServer.BRAINS.remove(brain);
         }
     }
 
@@ -192,6 +239,7 @@ public final class TabletopOpenSeatTest
                 && "main".equals(f.osp.prompt()) && f.log.gaps() == 0,
                 "all declines should advance to main without an extra cancel");
             check(TabletopPractice.bank(f.game, ORE) == 13, "domestic transfers changed finite bank");
+            closingGameCannotBeRead(f);
             System.exit(0);
         }
         catch (Throwable problem)
