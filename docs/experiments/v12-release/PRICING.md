@@ -67,6 +67,25 @@ The combined player gained two wins and lost two against V12 on the repeat. Its 
 
 Across nine mixed-table development stages on 112 boards, native V12 won 153/448 and V11 won 112/448. The paired gap was +9.15 percentage points (+4.02 to +14.29), with +8.10 points (+2.98 to +13.38) on 432 strict pairs without a patch. These intervals resample whole boards within each development stage. Native pricing remains the V12 baseline. [First 96 boards](../v13-pricing/w6-screen-one-supplements.zip) · [112-board results and regrade](../v13-pricing/w6-repeat-supplements.zip)
 
+## When V11 pays a counteroffer native declines
+
+This buyer asks V11 to review a counteroffer only when native would withdraw. It can pay the revised price if it receives at least as many cards as it gives, keeps its existing scoring and development options, and gives the seller no new immediate scoring build under any hand consistent with the public information. The rest of the player uses native V12.
+
+All 192 games on the 12 fresh development boards resolved. Each focal player took all four seats against one native V12 and two V11s.
+
+| Focal player | Wins in 48 assignments | Mean place | Bid through next move, p95 |
+| --- | ---: | ---: | ---: |
+| Native V12 | 21 | 2.156 | 123.51 ms |
+| V11 posterior | 13 | 2.417 | 11.36 ms |
+| Earlier counteroffer buyer veto | 20 | 2.177 | 125.48 ms |
+| Buyer that can pay after native withdraws | 20 | 2.125 | 122.48 ms |
+
+The buyer made 18 extra payments across 11 boards, giving 18 cards for 26. In the 16 assignments with an extra payment it won six to native’s seven. In the other 32 assignments their gameplay and native worker counts matched. Overall, it gained three wins and gave up four against native, for −2.08 percentage points (95% whole-board interval −12.50 to +8.33). Against V11 it gained 14 and gave up seven, for +14.58 points (−4.17 to +31.25). All 48 pairs per comparison passed the strict checks without patches. The buyer missed the registered minimum of tying native and stopped at this screen. [Matched outcomes and grader](../v13-pricing/w7-screen-one.zip) · [First payments and paired counts](../v13-pricing/w7-first-paid-screen-one.json)
+
+Across all ten mixed-table development stages, native V12 won 174/496 (35.08%) and V11 won 125/496 (25.20%). That is a +9.88-point difference on 124 boards, with a 95% interval of +5.04 to +14.72 when resampling whole boards within each stage. On 480 strict pairs without replica patches the difference was +8.96 points (+3.97 to +13.89). [124-board comparison and regrade](../v13-pricing/pooled-release-through-w7.zip)
+
+A separate CPU study checked whether Compact256’s value model could select between the native and V11 choices at a disputed price. Sending one position per request gave stable values on all 154 recorded disagreements. With two sampled hands, the model preferred native on 121 of 140 strict menus and V11 on 19. The prepared scorer took 10.01 ms at p95 with a warm worker. These measurements describe the model’s rankings and the cost of scoring a menu. A buyer using those rankings needs a full-game comparison. [Numerical results, timing and grader](../v13-pricing/native-value-menu-singleton-result.zip)
+
 ## Verify the results
 
 The [supplier-routing data](pricing-supplier-results.json.gz) contains the original checksummed registrations and result indexes, plus projected per-seat endpoints, worker health, trade counts, and timing samples. Each projected block records the original block checksum. The projection covers all 352 games. You can recalculate the board bootstrap, exact sign-flip test, healthy subsets, and timing percentiles using NumPy. The data file’s SHA-256 is `5c4e7ca5f8ea90212d5612bc9631ec340ea3102c3b13859658412ebbe18320ce`.
