@@ -128,7 +128,7 @@ def test_close_reaps_every_worker_with_a_partial_stats_receipt(winner):
     table = object.__new__(CompactTable)
     table.env = SimpleNamespace(_actual_vp=lambda: (10, 5, 4, 2))
     table.osp = SimpleNamespace(AgentFailure=OSError)
-    table.identity = {"selector": "compact256-native"}
+    table.identity = {"selector": "compact256-native", "transport": {"mode": "isolated"}}
     table.market_counts = {seat: Counter() for seat in range(3)}
     agents = [Mock() for _ in range(3)]
     partial = '{"type":"stats","seat":'
