@@ -86,6 +86,34 @@ Across all ten mixed-table development stages, native V12 won 174/496 (35.08%) a
 
 A separate CPU study checked whether Compact256’s value model could select between the native and V11 choices at a disputed price. Sending one position per request gave stable values on all 154 recorded disagreements. With two sampled hands, the model preferred native on 121 of 140 strict menus and V11 on 19. The prepared scorer took 10.01 ms at p95 with a warm worker. These measurements describe the model’s rankings and the cost of scoring a menu. A buyer using those rankings needs a full-game comparison. [Numerical results, timing and grader](../v13-pricing/native-value-menu-singleton-result.zip)
 
+## Which native sales should V11 review?
+
+This seller reviews an original offer when Compact256 would accept and V11 would decline. The earlier seller already declined a sale when every buyer hand consistent with public information would gain more immediate scoring potential than the seller. The new version also declines when the seller would give more cards than it receives and the trade does not improve funding for any road, settlement, city or development card, including through a bank or port exchange. Compact256 still proposes prices, handles counteroffers and deal selection, and plans physical moves.
+
+Each focal player took all four seats on the same twelve boards against one native V12 and two V11s. All 192 games finished. The new seller won 18/48, compared with 14/48 for native V12, 15/48 for V11, and 17/48 for the earlier seller. It gained five wins and gave up one against native, with a net gain on four boards and ties on the other eight. Its paired difference was +8.33 percentage points (95% whole-board interval +2.08 to +14.58, exact two-sided sign-flip p = 0.125). Against V11 it gained +6.25 points (−14.58 to +25.00), and against the earlier seller it gained +2.08 points (0.00 to +6.25). The first screen met the registered criteria for a fresh repeat. [First-screen games and grader](../v13-pricing/w8-screen-one.zip)
+
+The new seller declined seven additional offers across five boards. Each matching offer paid the earlier seller at the original two-for-one price. With the new seller, five offers closed without a partner, one buyer cancelled, and one buyer paid another seller at the original price. In that last trade, the other seller gave wool and grain for a brick. The 41 assignments without a new refusal matched the earlier seller on recorded gameplay and worker counts. Seller-reply p95 was 82.41 ms versus 85.03 ms for native. Bid-through-next-move p95 was 117.75 ms versus 119.93 ms. [Matched refusals and payments](../v13-pricing/w8-first-card-loss-screen-one.json) · [Goods exchanged](../v13-pricing/w8-first-refused-prices.json)
+
+### Fresh 16-board repeat
+
+The repeat resolved 256/256 games on fresh boards in the same mixed field. Its gate required two net wins against each release, one against the earlier seller, at least six strict refusal turns across four boards, and four matched assignments that the earlier seller lost. The gate also required 59 strict pairs per comparison, a mean-place increase of at most 0.125 and bid-through-next-move p95 within 20% of native.
+
+| Control | Latest seller | Control wins | Gains / reversals | Paired difference (95% whole-board interval) |
+| --- | ---: | ---: | ---: | --- |
+| Earlier seller | 27/64 | 26/64 | 3 / 2 | +1.56 pp [−3.12 to +6.25] |
+| V11 posterior | 27/64 | 12/64 | 20 / 5 | +23.44 pp [+6.25 to +40.62] |
+| Native V12 | 27/64 | 27/64 | 3 / 3 | 0.00 pp [−6.25 to +6.25] |
+
+Against V12, the gain was 0.00 points on 63 strict pairs (−6.35 to +6.35) and +1.64 points on 61 strict pairs without a patch (−3.33 to +6.90). Across all four arms, 5 games had a fallback and 4 games had a replica patch.
+
+The new rule declined 15 sales on nine boards. Fourteen offers closed without a partner and one settled on revised terms with another seller. On the first new refusal in each of the 11 affected assignments, ten offers had paid the earlier seller in the matched game. All ten now closed without payment. The eleventh offer paid another seller under both policies. The two sellers won five and four of the 11 affected assignments. In the other 53, their gameplay and native search counts matched, and both won 22. The strict comparison recorded 14 changed turns across nine boards and seven assignments that the earlier seller lost. [Matched refusals and payments](../v13-pricing/w8-first-card-loss-screen-two.json)
+
+Seller-reply p95 was 94.04 ms for the new seller and 94.61 ms for native V12. Bidding through the following move took 125.79 ms and 127.22 ms respectively at p95. The tie with V12 missed the required two-win lead, so the seller stopped before the 160-board confirmation. [Repeat games and grader](../v13-pricing/w8-screen-two.zip)
+
+Across both development screens, the new seller won 45/112, native V12 won 41/112, the earlier seller won 43/112 and V11 won 27/112. The new seller gained eight wins and gave up four against native, a difference of +3.57 points (95% interval −0.89 to +8.04, resampling boards within each stage). This estimate includes the first screen that qualified the seller for the repeat. [Combined seller results and grader](../v13-pricing/w8-seller-pooled.zip)
+
+Across 152 boards in twelve mixed-table development stages, native V12 won 215/608 and V11 won 152/608. The paired difference was +10.36 points (+5.59 to +15.13) when resampling whole boards within each stage. The difference was +9.25 points (+4.46 to +14.04) on 584 strict pairs without replica patches. [152-board comparison and grader](../v13-pricing/pooled-release-through-w8-repeat.zip) · [136-board input used by the grader](../v13-pricing/pooled-release-through-w8.zip)
+
 ## Verify the results
 
 The [supplier-routing data](pricing-supplier-results.json.gz) contains the original checksummed registrations and result indexes, plus projected per-seat endpoints, worker health, trade counts, and timing samples. Each projected block records the original block checksum. The projection covers all 352 games. You can recalculate the board bootstrap, exact sign-flip test, healthy subsets, and timing percentiles using NumPy. The data file’s SHA-256 is `5c4e7ca5f8ea90212d5612bc9631ec340ea3102c3b13859658412ebbe18320ce`.
