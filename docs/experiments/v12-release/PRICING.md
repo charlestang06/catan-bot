@@ -114,6 +114,24 @@ Across both development screens, the new seller won 45/112, native V12 won 41/11
 
 Across 152 boards in twelve mixed-table development stages, native V12 won 215/608 and V11 won 152/608. The paired difference was +10.36 points (+5.59 to +15.13) when resampling whole boards within each stage. The difference was +9.25 points (+4.46 to +14.04) on 584 strict pairs without replica patches. [152-board comparison and grader](../v13-pricing/pooled-release-through-w8-repeat.zip) · [136-board input used by the grader](../v13-pricing/pooled-release-through-w8.zip)
 
+## Should the seller fund a rival’s development card?
+
+This seller starts from the player that already reviews native sales and counteroffer purchases. Suppose native would accept an original offer, V11 would decline, and the earlier seller would let the trade go through. With cards still in the deck, the rule asks whether every buyer hand that could pay was unable to afford a development card even through a bank or port, but could buy one directly after the trade. The seller declines only if the same sale neither makes a development card affordable for itself nor increases the scoring value of a build it can fund.
+
+All 192 games finished on 12 fresh boards against one native V12 and two V11 opponents. Each focal player took all four seats. The new seller won 18/48 and finished in place 2.06 on average. It needed to at least tie all three controls to advance.
+
+| Control | Control wins | Seller gains / reversals | Seller minus control (95% whole-board interval) |
+| --- | ---: | ---: | --- |
+| Native V12 | 19/48 | 2 / 3 | −2.08 pp [−10.42 to +6.25] |
+| Released V11 | 11/48 | 14 / 7 | +14.58 pp [−6.25 to +37.50] |
+| Earlier combined buyer and seller | 18/48 | 1 / 1 | 0.00 pp [−6.25 to +6.25] |
+
+The new seller declined five trades that paid the earlier seller on the same original terms. All five now closed without a partner. In those five assignments, each seller won two games, with one win gained and one lost. On those same five assignments, the new seller also gained one win and gave up one against native V12. Its one-win deficit against native came from the other 43 assignments, where the new seller and its parent matched on recorded gameplay and native search counts. The referee verified the payments and closures. The records establish the rival’s ability to buy a card at that moment. They do not establish whether the rival bought one later. [Matched invitations, goods and payments](../v13-pricing/w9-first-funding-refusals.json)
+
+The rule acted on five strict turns across four boards, including three assignments the earlier seller lost. The minimum was six turns on four boards and four such losses. Warm bidding through the next move took 125.12 ms at p95, versus 124.51 ms for native. With 47 strict, patch-free pairs, the difference against native was −2.13 points (−10.87 to +6.52). The seller stopped at the first screen. [Games, timing and numerical verifier](../v13-pricing/w9-screen-one.zip)
+
+Across 164 mixed-table development boards, native V12 won 234/656 and V11 won 163/656. Native gained 150 wins and gave up 79 on matched seats. The difference was +10.82 points (95% interval +6.25 to +15.55, resampling whole boards within each of 13 stages). On 631 strict pairs without replica patches, native led by +9.98 points (+5.37 to +14.67). All 656 release-control pairs resolved. [164-board results and reproducible calculation](../v13-pricing/pooled-release-through-w9.zip)
+
 ## When native and V11 choose different deals
 
 A buyer can agree to the original price, pay a counteroffer, or withdraw. On a menu with a payable counteroffer, this experimental buyer first asks native V12 and V11 what they would choose. If their choices differ, it evaluates both choices and a withdrawal on the same two sampled sets of hands. It switches to V11 only when V11’s choice gives the buyer a higher average estimated chance of winning than every other distinct choice, by more than one part in a million. If V11 would withdraw, the comparison is between the native deal and withdrawal.
