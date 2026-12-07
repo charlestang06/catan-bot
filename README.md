@@ -36,9 +36,13 @@ Use `./integrations/jsettlers/play.sh --v10-joke` for a 3-vs-1 Practice game whe
 
 Seat Lanzenbrecher in our local simulator with `--baseline lanzenbrecher` or name it in `--opponent-lineup`. [Local install and examples](integrations/lanzenbrecher/README.md)
 
+## V13 Compact256 scored buyer
+
+V13.0.0 keeps V12’s native search and seller policy. At the buyer’s final decision, it can switch to V11’s choice after scoring both choices on the same two plausible hidden hands. The production simulator release includes the buyer, the frozen evaluator sources and a local replay of 385 recorded decisions. V13 won 34/112 matched development games, compared with 30/112 for V12 and 23/112 for V11. V12 remains the recommended Compact256 baseline pending the independent confirmation. [V13 release](https://github.com/charlestang06/colonist-rl/releases/tag/v13.0.0) · [Architecture, installation and results](website/v13.md)
+
 ## V12 Compact256
 
-The GitHub agent release uses tag `v12.0.0`. Its Python integration wheel is `colonist_rl-0.2.0-py3-none-any.whl`, distributed through GitHub Releases.
+The native Compact256 release uses tag `v12.0.0`. Its Python integration wheel is `colonist_rl-0.2.0-py3-none-any.whl`, distributed through GitHub Releases.
 
 Select `v12` explicitly to play the native 256-visit fair-search player in the four-seat simulator. `compact256` and `compact256-native` select the same policy. The V12 market allows three invitations per turn, clockwise replies and off-turn counteroffers. Its bank counts, completed discard bundles and submitted counteroffer terms are public.
 

@@ -1,9 +1,11 @@
 """Regression checks for the scored-buyer source restoration and real receipt replay."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
+from zipfile import ZipFile
 
 
 TOOL = Path(__file__).with_name("scored_buyer.py")
@@ -48,3 +50,18 @@ def test_all_paired_win_changes_were_on_assignments_with_an_actual_price_change(
     assert groups["kept_all_native_prices"]["pairs"] == groups["kept_all_native_prices"]["same_place"] == 81
     changed = groups["changed_native_price"]
     assert (changed["pairs"], changed["wins_gained"], changed["wins_reversed"]) == (31, 6, 2)
+
+
+def test_portable_release_replays_outside_git_without_private_inputs(tmp_path):
+    archive = tmp_path / "release.zip"
+    subprocess.run([sys.executable, "-B", TOOL.with_name("package_release.py"), archive], check=True)
+    with ZipFile(archive) as release:
+        release.extractall(tmp_path)
+    root = tmp_path / "v13.0.0-scored-buyer"
+    actor = root / "v13.py"
+    materials = json.loads(subprocess.check_output([sys.executable, actor, "materials"]))
+    assert not any((root / "v12-base" / name).exists() for name in materials)
+    run = subprocess.run([sys.executable, "-B", actor, "replay"], cwd=root,
+                         env={**os.environ, "PATH": str(tmp_path)}, text=True, capture_output=True)
+    assert run.returncode == 0, run.stderr
+    assert json.loads(run.stdout)["reviewed_menus"] == 385
