@@ -114,6 +114,12 @@ Across both development screens, the new seller won 45/112, native V12 won 41/11
 
 Across 152 boards in twelve mixed-table development stages, native V12 won 215/608 and V11 won 152/608. The paired difference was +10.36 points (+5.59 to +15.13) when resampling whole boards within each stage. The difference was +9.25 points (+4.46 to +14.04) on 584 strict pairs without replica patches. [152-board comparison and grader](../v13-pricing/pooled-release-through-w8-repeat.zip) · [136-board input used by the grader](../v13-pricing/pooled-release-through-w8.zip)
 
+## When native and V11 choose different deals
+
+A buyer can agree to the original price, pay a counteroffer, or withdraw. On a menu with a payable counteroffer, this experimental buyer first asks native V12 and V11 what they would choose. If their choices differ, it evaluates both choices and a withdrawal on the same two sampled sets of hands. It switches to V11 only when V11’s choice gives the buyer a higher average estimated chance of winning than every other distinct choice, by more than one part in a million. If V11 would withdraw, the comparison is between the native deal and withdrawal.
+
+On 154 recorded disagreements, two fresh CPU sessions each scored 682 positions and reproduced every choice. Of 140 menus that passed the strict game checks, the rule selected V11 on 18, across 17 turns and 11 boards. Eleven switches replaced a native withdrawal with a payment, including nine counteroffers. Six selected a different payment and one withdrew from a counteroffer that native would have paid. These changes touched 13 board-and-seat assignments, of which native had lost 12. A replay identifies where another choice was available. Its effect on wins requires playing the remaining turns with that choice. [Replay, criteria and numerical verifier](../v13-pricing/w10-cpu-result.zip)
+
 ## Verify the results
 
 The [supplier-routing data](pricing-supplier-results.json.gz) contains the original checksummed registrations and result indexes, plus projected per-seat endpoints, worker health, trade counts, and timing samples. Each projected block records the original block checksum. The projection covers all 352 games. You can recalculate the board bootstrap, exact sign-flip test, healthy subsets, and timing percentiles using NumPy. The data file’s SHA-256 is `5c4e7ca5f8ea90212d5612bc9631ec340ea3102c3b13859658412ebbe18320ce`.
