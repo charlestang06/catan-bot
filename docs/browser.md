@@ -95,11 +95,10 @@ state after every action. Unknown screenshot states remain blocked by the
 annotated-capture reader. A game should not be described as played or completed
 based on opening the page or capturing an image.
 
-The existing BrowserAdapter keeps its one-click behavior. The separate
-[opt-in staged executor](colonist-staged-execution.md) supports bounded placement,
-incoming willingness, and already-focused exact settlement/city drag activation.
-It requires injected complete verified UI evidence; focus acquisition, road
-drag, card/robber workflows, and general sequences remain unsupported.
+The [opt-in staged executor](colonist-staged-execution.md) can use a policy and
+reader-supplied click or drag stages for placement, ordinary turns, robber and
+development-card decisions, and trade flows. It requires complete verified UI
+evidence for every gesture. The original one-click API is also available.
 
 ```python
 from colonist_rl.adapters.colonist.execution import BrowserAdapter
@@ -157,5 +156,6 @@ it does not establish a completed Colonist walkthrough. See
 A subsequent manual CUA walkthrough completed a 10-point guest-bot victory in
 67 turns. Its [control reference](colonist-controls.md) records the observed
 multi-stage gestures, private VP display, automatic awards, and remaining checks.
-The legacy executor has not been wired to those stages or to a trained policy;
-the opt-in staged executor above covers only its documented bounded subset.
+The local browser-game fixture exercises the staged executor with a policy.
+The site's canvas and dialogs still need a native verified reader for policy
+play on Colonist.io.

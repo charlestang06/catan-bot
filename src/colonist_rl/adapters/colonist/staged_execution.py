@@ -1,4 +1,4 @@
-"""Bounded, explicitly authorized placement and incoming-willingness execution.
+"""Bounded, explicitly authorized execution of verified browser gestures.
 
 The injected reader vouches for the complete screenshot, including UI coordinates.
 No gesture is retried and no resource transfer is inferred from UI progress.
@@ -21,6 +21,7 @@ from ..capture import CaptureObservation
 from ..errors import PerceptionError
 from ..observation_io import _validate_board, observation_to_dict, view_from_dict
 from .execution import BrowserTransport, _expected_transition
+from .transitions import COMMIT_ACTIONS, verifies_commit
 from .ui import (
     UIControl,
     UIExecutionResult,
@@ -30,6 +31,7 @@ from .ui import (
     _integer,
     validate_acknowledgement,
     validate_confirmation,
+    validate_trade_finalization,
     validate_trade_response,
 )
 
@@ -61,10 +63,29 @@ class LocatedUIControl:
 
 
 @dataclass(frozen=True)
+class ActionStage:
+    """A verified next gesture for one exact action at this UI revision."""
+
+    control: LocatedUIControl
+    index: int = 0
+    drag_to: Point | None = None
+
+    def __post_init__(self):
+        if type(self.control) is not LocatedUIControl:
+            raise TypeError("action stage requires a located control")
+        _integer(self.index, "action stage index")
+        if (self.control.control.gesture == "drag") != (self.drag_to is not None):
+            raise ValueError("drag stages require an exact destination")
+        if self.drag_to is not None:
+            object.__setattr__(self, "drag_to", _point(self.drag_to))
+
+
+@dataclass(frozen=True)
 class StagedCapture:
     capture: CaptureObservation
     ui: UIState
     controls: tuple[LocatedUIControl, ...] = ()
+    stages: tuple[ActionStage, ...] = ()
 
     def __post_init__(self):
         if type(self.capture) is not CaptureObservation or type(self.ui) is not UIState:
@@ -85,10 +106,25 @@ class StagedCapture:
         if self.ui.observation_version != version:
             raise ValueError("UI version must match the game observation")
         object.__setattr__(self, "controls", controls)
+        if not isinstance(self.stages, Sequence) or isinstance(self.stages, (str, bytes)):
+            raise TypeError("action stages must be a sequence")
+        stages = tuple(self.stages)
+        if any(type(item) is not ActionStage for item in stages):
+            raise TypeError("action stages must contain ActionStage records")
+        actions = tuple(item.control.control.action for item in stages)
+        if len(set(actions)) != len(stages):
+            raise ValueError("only one next gesture is allowed per exact action")
+        if any(item.control.control.revision != self.ui.revision for item in stages):
+            raise ValueError("action stages must match the UI revision")
+        object.__setattr__(self, "stages", stages)
 
 
 class StagedCaptureReader(Protocol):
     def read(self, screenshot: bytes) -> StagedCapture: ...
+
+
+class BrowserPolicy(Protocol):
+    def act(self, view: Observation) -> Action: ...
 
 
 class DragBrowserTransport(BrowserTransport, Protocol):
@@ -104,7 +140,7 @@ class DragBrowserTransport(BrowserTransport, Protocol):
 
 
 class StagedBrowserAdapter:
-    """Explicit placement and one incoming response, with a global capture budget."""
+    """Execute policy actions against reader-verified browser stages."""
 
     def __init__(
         self,
@@ -153,7 +189,7 @@ class StagedBrowserAdapter:
         if type(frame) is not StagedCapture:
             raise PerceptionError("reader must return a complete StagedCapture")
         # Revalidate the immutable public boundary, including detached coordinates.
-        StagedCapture(frame.capture, frame.ui, frame.controls)
+        StagedCapture(frame.capture, frame.ui, frame.controls, frame.stages)
         capture = frame.capture
         if (
             type(capture.verified) is not bool
@@ -174,6 +210,13 @@ class StagedBrowserAdapter:
         view_from_dict(observation_to_dict(observation))
         if frame.ui.phase != observation.context.kind:
             raise PerceptionError("UI phase does not match the game observation")
+        return frame
+
+    def observe(self) -> StagedCapture:
+        """Read a stable verified frame, including while waiting for another seat."""
+        frame = self._read()
+        if not frame.capture.stable:
+            raise PerceptionError("observation must be stable")
         return frame
 
     @staticmethod
@@ -220,6 +263,214 @@ class StagedBrowserAdapter:
         if modes not in ((None, None), (action.kind, action.kind)):
             raise PerceptionError("drag activation has incompatible target mode or tool")
         return modes == (action.kind, action.kind)
+
+    def play_placement(self, policy: BrowserPolicy) -> UIExecutionResult:
+        """Choose and execute one placement from newly verified browser evidence."""
+        if not (self.enabled and self.authorized):
+            raise PermissionError("browser execution requires enablement and authorization")
+        if self.needs_review:
+            raise PerceptionError("previous ambiguous execution requires manual review")
+
+        frame = self.observe()
+        observation = frame.capture.observation
+        if observation.context.actor != observation.player_id:
+            raise PerceptionError("placement policy requires a stable observation for its own seat")
+        action = policy.act(observation)
+        _action(action)
+        if (
+            action.kind not in ("BUILD_SETTLEMENT", "BUILD_CITY", "BUILD_ROAD")
+            or action not in observation.legal_actions
+        ):
+            raise PerceptionError("policy must select a legal placement")
+
+        return self.execute(observation, action, expected_revision=frame.ui.revision)
+
+    def play_action(self, policy: BrowserPolicy) -> UIExecutionResult:
+        """Play a single action using the next gesture verified in each fresh frame."""
+        if not (self.enabled and self.authorized):
+            raise PermissionError("browser execution requires enablement and authorization")
+        if self.needs_review:
+            raise PerceptionError("previous ambiguous execution requires manual review")
+        frame = self.observe()
+        observation = frame.capture.observation
+        if (
+            type(observation.context.actor) is not int
+            or type(observation.player_id) is not int
+            or observation.context.actor != observation.player_id
+        ):
+            raise PerceptionError("policy requires an observation for its own seat")
+        if not observation.legal_actions:
+            raise PerceptionError("current observation has no decision")
+        action = policy.act(observation)
+        _action(action)
+        if action not in observation.legal_actions:
+            raise PerceptionError("policy must select a legal action")
+        stages = tuple(stage for stage in frame.stages if stage.control.control.action == action)
+        if not stages:
+            row_id = None
+            if action.kind == "ACCEPT_TRADE":
+                rows = tuple(row for row in frame.ui.trade_rows if row.offer_id == action.offer_id)
+                if len(rows) == 1:
+                    row_id = rows[0].row_id
+            return self.execute(
+                observation, action, expected_revision=frame.ui.revision, row_id=row_id
+            )
+        if action.kind not in COMMIT_ACTIONS | {"OFFER_TRADE"}:
+            raise PerceptionError(f"no commitment check for {action.kind}")
+        return self._execute_stages(frame, action, stages[0])
+
+    @staticmethod
+    def _stage_payload(frame: StagedCapture) -> tuple:
+        return (
+            frame.capture.observation, frame.capture.target_mode, frame.ui,
+            frame.controls, frame.stages,
+        )
+
+    def _execute_stages(
+        self, start: StagedCapture, action: Action, first_stage: ActionStage,
+    ) -> UIExecutionResult:
+        observation = start.capture.observation
+        actor = observation.player_id
+        revision = start.ui.revision
+        index = 0
+        gesture_revision = revision
+        stage = first_stage
+        previous = start
+        remaining = self.max_captures
+
+        def gesture(current: StagedCapture) -> None:
+            if not remaining:
+                raise PerceptionError("no capture remaining to verify another gesture")
+            control = stage.control.control
+            if (
+                stage.index != index
+                or current.ui.selected_action not in (None, action)
+                or (index and current.ui.selected_action is None)
+            ):
+                raise PerceptionError("gesture is not bound to the next exact action stage")
+            if action.kind == "FINALIZE_TRADE":
+                expected = validate_trade_finalization(
+                    current.ui, action, row_id=control.row_id,
+                    expected_revision=current.ui.revision, player_id=actor,
+                )
+                if control != expected or any(
+                    n < g for n, g in zip(observation.hand, action.give)
+                ):
+                    raise PerceptionError("trade finalization lacks exact control or funding")
+            if action.kind in ("ACCEPT_TRADE", "REJECT_TRADE"):
+                if observation.context.kind != "TRADE_RESPONSE":
+                    raise PerceptionError("trade response requires the current offer context")
+                expected = validate_trade_response(
+                    current.ui, action, observation.context.offer, row_id=control.row_id,
+                    expected_revision=current.ui.revision, player_id=actor,
+                )
+                if control != expected or (
+                    action.kind == "ACCEPT_TRADE"
+                    and not validate_trade_offer(
+                        observation.context.offer, observation, observation.context,
+                    )
+                ):
+                    raise PerceptionError("trade response lacks exact control or funding")
+                row = next(row for row in current.ui.trade_rows if row.row_id == control.row_id)
+                if any(marker.player_id == actor for marker in row.responses):
+                    raise PerceptionError("acting recipient already has a response marker")
+            if action.kind == "OFFER_TRADE" and (
+                action != Action("OFFER_TRADE", give=action.give, receive=action.receive)
+                or not any(action.give) or not any(action.receive)
+                or any(g and r for g, r in zip(action.give, action.receive))
+                or any(n < g for n, g in zip(observation.hand, action.give))
+            ):
+                raise PerceptionError("offer must be a funded broadcast with exact terms")
+            if stage.drag_to is None:
+                self.needs_review = True
+                self.transport.click(*stage.control.point)
+            else:
+                drag = getattr(self.transport, "drag", None)
+                if not callable(drag):
+                    raise PerceptionError("transport does not support the verified drag stage")
+                self.needs_review = True
+                drag(*stage.control.point, *stage.drag_to)
+
+        try:
+            current = self._read()
+            remaining -= 1
+            if not current.capture.stable or self._stage_payload(current) != self._stage_payload(start):
+                raise PerceptionError("game or exact UI evidence changed while the policy was deciding")
+            gesture(current)
+            index += 1
+            while remaining:
+                current = self._read()
+                remaining -= 1
+                revision = current.ui.revision
+                game = current.capture.observation
+                if (
+                    game.player_id != actor or game.board != observation.board
+                    or game.rules != observation.rules
+                    or game.context.version < previous.capture.observation.context.version
+                    or revision < previous.ui.revision
+                    or (
+                        revision == previous.ui.revision
+                        and self._stage_payload(current) != self._stage_payload(previous)
+                    )
+                ):
+                    raise PerceptionError("game identity or UI revision is inconsistent")
+                committed = verifies_commit(observation, action, game)
+                # The destination can commit before the victim dialog resolves.
+                robber_wait = (
+                    action.kind == "MOVE_ROBBER" and action.partner is not None
+                    and game.robber_tile == action.target and game.hand == observation.hand
+                    and game.context.actor == actor and game.context.kind == "MOVE_ROBBER"
+                    and game.buildings == observation.buildings and game.roads == observation.roads
+                    and game.context.turn_number == observation.context.turn_number
+                )
+                if game != observation and not (committed or robber_wait):
+                    raise PerceptionError("game changed without the expected action evidence")
+                if current.capture.stable and revision > gesture_revision:
+                    if committed:
+                        result = UIExecutionResult(
+                            "committed", action, observation.context.version, revision,
+                            observation=game, evidence=(f"verified {action.kind} commitment",),
+                        )
+                        self.needs_review = False
+                        return result
+                    if action.kind == "OFFER_TRADE":
+                        old_ids = {row.offer_id for row in start.ui.trade_rows}
+                        old_rows = {row.row_id for row in start.ui.trade_rows}
+                        matching = tuple(
+                            row for row in current.ui.trade_rows
+                            if row.proposer == actor and row.offer_id not in old_ids
+                            and row.row_id not in old_rows
+                            and row.give == action.give and row.receive == action.receive
+                            and row.revision == revision
+                        )
+                        if len(matching) == 1:
+                            result = UIExecutionResult(
+                                "pending", action, observation.context.version, revision,
+                                evidence=(f"visible offer {matching[0].offer_id}",),
+                            )
+                            self.needs_review = False
+                            return result
+                        if len(matching) > 1:
+                            raise PerceptionError("offer submission produced ambiguous rows")
+                    next_stage = next((
+                        candidate for candidate in current.stages
+                        if candidate.control.control.action == action
+                    ), None)
+                    if next_stage is not None:
+                        stage = next_stage
+                        gesture(current)
+                        index += 1
+                        gesture_revision = revision
+                previous = current
+                if remaining:
+                    self.wait(self.poll_interval)
+            raise PerceptionError("capture budget exhausted without verified outcome")
+        except Exception as error:  # noqa: BLE001 - input exceptions preserve the review lock
+            return UIExecutionResult(
+                "ambiguous" if self.needs_review else "blocked",
+                action, observation.context.version, revision,
+                reason=f"{type(error).__name__}: {error}",
+            )
 
     def execute(
         self,

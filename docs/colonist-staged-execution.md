@@ -1,7 +1,8 @@
 # Bounded staged Colonist execution
 
 `colonist_rl.adapters.colonist.staged_execution.StagedBrowserAdapter` is an
-opt-in executor for three placement actions and incoming trade willingness.
+policy-driven browser executor. Its original `execute` entry point handles
+placement and incoming trade willingness.
 The caller injects a transport, calibrated board geometry, and a reader of
 complete verified screenshot evidence. It does not recognize screenshots or
 start a browser on import. The [synthetic fixture catalog](../tests/fixtures/colonist-staged-execution.json)
@@ -13,7 +14,8 @@ snapshots, not captured transitions or a live replay trace.
 ```python
 LocatedUIControl(control: UIControl, point: Point)
 StagedCapture(capture: CaptureObservation, ui: UIState,
-              controls: tuple[LocatedUIControl, ...] = ())
+              controls: tuple[LocatedUIControl, ...] = (),
+              stages: tuple[ActionStage, ...] = ())
 StagedCaptureReader.read(screenshot: bytes) -> StagedCapture
 DragBrowserTransport(BrowserTransport, Protocol)
     .drag(start_x, start_y, end_x, end_y, *, steps=10) -> None
@@ -176,3 +178,70 @@ automatic screenshot recognition, or an end-to-end staged reader/executor.
 
 Runtime checks used Python 3.13. Python 3.11 compatibility was checked at the
 syntax level; actual Python 3.11 execution is not claimed.
+
+## Policy-driven placement
+
+With a configured staged reader, call `adapter.play_placement(policy)` to let
+an existing `act(observation) -> Action` policy choose one placement. The
+adapter obtains a verified stable observation for its own seat and requires
+the policy's action to be a legal settlement, city, or road placement. It
+then recaptures the page through the usual execution preflight so a revision
+change while the policy is thinking blocks the gesture. The policy selection
+capture is separate from the executor's capture budget.
+
+This entry point has synthetic placement coverage. It requires a supplied
+reader that can verify the complete current observation and control evidence.
+
+## Other policy actions
+
+`adapter.observe()` reads a verified stable frame even when another player is
+acting. `adapter.play_action(policy)` takes a single decision against fresh
+rendered state when its own seat is acting. A reader can attach `ActionStage`
+records to its `StagedCapture`.
+Each record gives one exact action, the index of its next gesture starting at
+zero, a current-revision `LocatedUIControl`, and an optional exact drag
+destination. After the first input, each continuation needs a newer UI revision
+and the complete selected action. For example, choosing a robber tile and choosing
+a victim can be separate stages. The tile can move while the victim is still
+pending. The final read must identify the selected victim and show the stolen card.
+
+The staged executor checks the evidence for each action. Dice rolls require a
+visible roll from the acting player. Development-card purchases require the
+card cost, a new card, and a visible purchase. Maritime exchanges require the
+exact hand delta and matching visible receipt. Monopoly requires a visible
+resource declaration even when it collects zero. Offer submission reports
+`pending` once the new matching row appears. Finalization checks the exact
+accepting partner and row, then requires a trade receipt and hand delta.
+Incoming willingness can use the original staged path when the reader supplies
+a trade row and no direct action stage. The review lock applies to the entire
+sequence and prevents repeating an input after an ambiguous result.
+
+### Run a complete local browser game
+
+The opt-in test drives four heuristic seats through their rendered controls in
+real Chromium. It uses a fixed simulator seed to exercise standard game
+decisions from setup to an engine-confirmed winner. Install the optional
+browser extra and Chromium as described in [the browser guide](browser.md).
+
+```sh
+COLONIST_RL_BROWSER_GAME=1 uv run --extra dev --extra browser pytest -q tests/test_colonist_browser_game.py
+```
+
+Set `COLONIST_RL_BROWSER_CHANNEL=chrome` to use a system Chrome installation.
+The fixture renders a version 1 `colonist-rl.rendered-browser-frame` in the
+visible `pre#browser-observation` panel. It includes the versioned player
+observation, UI state, and action stages. `RenderedFixtureReader` reads this
+panel and discovers eligible control centers through rendered DOM hit tests.
+The local pages are fulfilled inside the test browser. The browser game tests
+policy execution and state verification; domestic offer submission and partner
+binding have separate synthetic cases.
+
+### Connecting a native game
+
+Colonist.io has a canvas board and needs its own authorized
+`StagedCaptureReader`. The loopback reader depends on the explicit fixture
+format above. Native integration still needs board and hand recognition,
+verified live action menus, and event reconciliation across the virtualized
+log. Native batch discard, development-card dialogs, and trade composer controls
+need verification on the site before use there. See the [manual controls
+reference](colonist-controls.md) for the available UI evidence.

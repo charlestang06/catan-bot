@@ -13,11 +13,13 @@ import pytest
 from colonist_rl.adapters.calibration import ScreenCalibration
 from colonist_rl.adapters.capture import CaptureObservation
 from colonist_rl.adapters.colonist.staged_execution import (
+    ActionStage,
     LocatedUIControl,
     StagedBrowserAdapter,
     StagedCapture,
 )
 from colonist_rl.adapters.colonist.ui import UIControl, UIState, UITradeResponse, UITradeRow
+from colonist_rl.adapters.errors import PerceptionError
 from colonist_rl.board import BoardSpec, RulesConfig
 from colonist_rl.contracts import (
     Action,
@@ -27,6 +29,7 @@ from colonist_rl.contracts import (
     PublicPlayer,
     Road,
     TradeOffer,
+    VisibleEvent,
 )
 
 CATALOG = json.loads(
@@ -1114,3 +1117,181 @@ def test_after_drag_read_failure_or_interruption_after_every_input_keeps_lock(re
     )
     calls = list(transport.calls)
     assert execute().status == "blocked" and transport.calls == calls
+
+
+@pytest.mark.parametrize("stale", [False, True])
+def test_policy_placement_recaptures_before_first_click(stale):
+    before = snapshot()
+    recheck = snapshot({"revision": 11}) if stale else before
+    frames = [before, recheck]
+    if not stale:
+        frames.extend([
+            snapshot({"revision": 11, "confirmation": True}),
+            snapshot({"revision": 12, "version": 13, "placed": True}),
+        ])
+    instance, transport, _ = adapter(frames)
+
+    class Policy:
+        def act(self, view):
+            assert view == before.capture.observation
+            assert transport.calls == [("screenshot",)]
+            return view.legal_actions[0]
+
+    result = instance.play_placement(Policy())
+    assert result.status == ("blocked" if stale else "committed")
+    assert transport.gestures == ([] if stale else [
+        ("click", 97, 95), ("click", 150, 160),
+    ])
+
+
+def test_policy_placement_rejects_target_outside_verified_menu():
+    instance, transport, _ = adapter([snapshot()])
+
+    class Policy:
+        def act(self, view):
+            return Action("BUILD_SETTLEMENT", target=5)
+
+    with pytest.raises(PerceptionError, match="legal placement"):
+        instance.play_placement(Policy())
+    assert transport.gestures == []
+
+
+def route_frame(view, revision, *, action=None, step=0, rows=(), stable=True):
+    selected = action if step or rows else None
+    stage = ()
+    if action is not None:
+        control = (
+            rows[0].controls[0] if rows else UIControl("stage", revision, action, "click")
+        )
+        stage = (ActionStage(LocatedUIControl(control, (150, 160)), step),)
+    return StagedCapture(
+        CaptureObservation(view, confidence=1.0, stable=stable, verified=True),
+        UIState(
+            revision, view.context.version, view.context.kind,
+            selected_action=selected, trade_rows=rows,
+        ),
+        stages=stage,
+    )
+
+
+class OnlyLegalAction:
+    def act(self, view):
+        action, = view.legal_actions
+        return action
+
+
+def test_routed_policy_blocks_changed_control_coordinates_before_input():
+    action = Action("ROLL")
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    before = route_frame(view, 10, action=action)
+    stage, = before.stages
+    moved = replace(before, stages=(replace(
+        stage, control=LocatedUIControl(stage.control.control, (151, 160)),
+    ),))
+    instance, transport, _ = adapter([before, moved])
+    result = instance.play_action(OnlyLegalAction())
+    assert result.status == "blocked"
+    assert transport.gestures == []
+
+
+@pytest.mark.parametrize("wrong_victim", [False, True])
+def test_policy_route_verifies_robber_location_and_selected_victim(wrong_victim):
+    action = Action("MOVE_ROBBER", target=1, partner=2)
+    view = snapshot().capture.observation
+    view = replace(
+        view, context=replace(view.context, kind="MOVE_ROBBER"), legal_actions=(action,),
+    )
+    placed = replace(view, robber_tile=1, context=replace(view.context, version=13))
+    after = replace(
+        placed,
+        context=replace(placed.context, version=14, kind="TURN"),
+        hand=(2, 1, 1, 1, 2),
+        events=(VisibleEvent(14, "STEAL", 0, 3 if wrong_victim else 2, "WOOD", 1),),
+    )
+    before = route_frame(view, 10, action=action)
+    victim = route_frame(placed, 11, action=action, step=1)
+    commit = route_frame(after, 12)
+    instance, transport, _ = adapter([before, before, victim, commit])
+    result = instance.play_action(OnlyLegalAction())
+    assert transport.gestures == [("click", 150, 160), ("click", 150, 160)]
+    assert result.status == ("ambiguous" if wrong_victim else "committed")
+    assert instance.needs_review is wrong_victim
+
+
+def test_policy_route_waits_for_stable_commit_at_same_ui_revision():
+    action = Action("ROLL")
+    view = snapshot().capture.observation
+    view = replace(view, legal_actions=(action,))
+    after = replace(
+        view, context=replace(view.context, version=13, has_rolled=True),
+        events=(VisibleEvent(13, "DICE_ROLL", 0, count=7),),
+    )
+    before = route_frame(view, 10, action=action)
+    frames = [before, before, route_frame(after, 11, stable=False), route_frame(after, 11)]
+    instance, transport, _ = adapter(frames)
+    assert instance.play_action(OnlyLegalAction()).status == "committed"
+    assert transport.gestures == [("click", 150, 160)]
+
+
+def test_policy_route_offer_submission_waits_for_the_exact_new_visible_row():
+    action = Action("OFFER_TRADE", give=GIVE, receive=RECEIVE)
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    before = route_frame(view, 10, action=action)
+    after = route_frame(view, 11, rows=(UITradeRow("row", "offer", 0, GIVE, RECEIVE, 11),))
+    instance, transport, _ = adapter([before, before, after])
+    result = instance.play_action(OnlyLegalAction())
+    assert result.status == "pending"
+    assert result.observation is None
+    assert result.evidence == ("visible offer offer",)
+    assert transport.gestures == [("click", 150, 160)]
+
+
+@pytest.mark.parametrize("willing", [False, True])
+def test_policy_route_finalize_is_bound_to_the_willing_partner(willing):
+    action = Action("FINALIZE_TRADE", partner=1, give=GIVE, receive=RECEIVE, offer_id="offer")
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    control = UIControl("partner-check", 10, action, "click", "row", 1)
+    row = UITradeRow(
+        "row", "offer", 0, GIVE, RECEIVE, 10,
+        (UITradeResponse(1, "willing" if willing else "rejected"),), (control,),
+    )
+    before = route_frame(view, 10, action=action, rows=(row,))
+    after = replace(
+        view,
+        context=replace(view.context, version=13),
+        hand=(0, 1, 1, 2, 2),
+        events=(VisibleEvent(13, "DOMESTIC_TRADE", 0, 1, give=GIVE, receive=RECEIVE),),
+    )
+    instance, transport, _ = adapter([before, before, route_frame(after, 11)])
+    result = instance.play_action(OnlyLegalAction())
+    assert result.status == ("committed" if willing else "blocked")
+    assert transport.gestures == ([("click", 150, 160)] if willing else [])
+
+
+def test_policy_incoming_accept_uses_willingness_path():
+    before = snapshot(incoming=True)
+    willing = snapshot({"revision": 11, "marker": "willing"}, incoming=True)
+    instance, transport, _ = adapter([before, before, willing])
+    result = instance.play_action(OnlyLegalAction())
+    assert result.status == "pending"
+    assert result.observation is None
+    assert transport.gestures == [("click", 200, 210)]
+
+
+def test_policy_incoming_rejection_has_a_row_bound_control_and_receipt():
+    action = Action("REJECT_TRADE", offer_id="offer-a")
+    view = replace(snapshot(incoming=True).capture.observation, legal_actions=(action,))
+    control = UIControl("reject", 10, action, "click", "row-a", 0)
+    row = UITradeRow("row-a", "offer-a", 1, GIVE, RECEIVE, 10, controls=(control,))
+    before = route_frame(view, 10, action=action, rows=(row,))
+    after = replace(
+        view,
+        context=replace(view.context, version=13, actor=1, kind="TURN", offer=None),
+        legal_actions=(),
+        events=(VisibleEvent(13, "REJECT_TRADE", 0),),
+    )
+    instance, transport, _ = adapter([before, before, route_frame(after, 11)])
+    result = instance.play_action(OnlyLegalAction())
+    assert result.status == "committed"
+    assert result.observation.hand == view.hand
+    assert transport.gestures == [("click", 150, 160)]
