@@ -10,7 +10,7 @@ PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   uv run --no-sync pytest -q -m 'not gameplay' --durations=15 \
   tests/test_simulator.py tests/test_dynamic_market.py tests/test_v10_market.py \
   tests/test_v9_trade_market.py tests/test_v9_research.py \
-  tests/test_compact256_release.py tests/test_v9_default.py tests/test_evaluation.py
+  tests/test_compact256_release.py tests/test_v9_default.py tests/test_evaluation.py tests/test_neural_production.py
 ```
 
 The scheduled and manually dispatched extended job collects the full suite, including real games and archived replays. It enables the local Chromium smoke test. Use these commands to run that coverage locally.

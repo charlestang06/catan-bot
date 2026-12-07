@@ -134,7 +134,8 @@ def test_public_actor_uses_group_market_for_an_actual_focal_proposal(monkeypatch
     driver.focal_quote_seconds = []
     driver.chance_seed = driver.offers = driver.focal_offers = 0
     monkeypatch.setattr(v9_matches.V9MatchDriver, "view", property(lambda _: view))
-    def group(m, v, request, policy, *, seed):
+    def group(m, v, request, policy, *, seed, clockwise_replies):
+        assert not clockwise_replies
         requests.append((m, v, request, policy))
         return SimpleNamespace()
     monkeypatch.setattr(v9_matches, "Negotiation", group)
