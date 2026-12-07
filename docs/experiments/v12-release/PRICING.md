@@ -112,7 +112,7 @@ Seller-reply p95 was 94.04 ms for the new seller and 94.61 ms for native V12. Bi
 
 Across both development screens, the new seller won 45/112, native V12 won 41/112, the earlier seller won 43/112 and V11 won 27/112. The new seller gained eight wins and gave up four against native, a difference of +3.57 points (95% interval −0.89 to +8.04, resampling boards within each stage). This estimate includes the first screen that qualified the seller for the repeat. [Combined seller results and grader](../v13-pricing/w8-seller-pooled.zip)
 
-Across 152 boards in twelve mixed-table development stages, native V12 won 215/608 and V11 won 152/608. The paired difference was +10.36 points (+5.59 to +15.13) when resampling whole boards within each stage. The difference was +9.25 points (+4.46 to +14.04) on 584 strict pairs without replica patches. [152-board comparison and grader](../v13-pricing/pooled-release-through-w8-repeat.zip)
+Across 152 boards in twelve mixed-table development stages, native V12 won 215/608 and V11 won 152/608. The paired difference was +10.36 points (+5.59 to +15.13) when resampling whole boards within each stage. The difference was +9.25 points (+4.46 to +14.04) on 584 strict pairs without replica patches. [152-board comparison and grader](../v13-pricing/pooled-release-through-w8-repeat.zip) · [136-board input used by the grader](../v13-pricing/pooled-release-through-w8.zip)
 
 ## Verify the results
 
