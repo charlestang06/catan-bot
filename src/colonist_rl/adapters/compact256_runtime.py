@@ -79,8 +79,11 @@ def compact_identity(package=None):
     for name, expected in BRIDGE_SHA256.items():
         if not _file_matches(BRIDGE / name, expected):
             raise ValueError(f"Compact256 Open Seat bridge file failed verification: {name}")
+    from .compact256_warm import transport_identity
+
     return {
         "selector": COMPACT256_NATIVE,
+        "transport": transport_identity(),
         "manifest_sha256": MANIFEST_SHA256,
         "graph_sha256": files[GRAPH],
         "bridge": BRIDGE_SHA256,

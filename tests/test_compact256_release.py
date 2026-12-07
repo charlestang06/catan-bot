@@ -128,7 +128,7 @@ def test_close_reaps_every_worker_with_a_partial_stats_receipt(winner):
     table = object.__new__(CompactTable)
     table.env = SimpleNamespace(_actual_vp=lambda: (10, 5, 4, 2))
     table.osp = SimpleNamespace(AgentFailure=OSError)
-    table.identity = {"selector": "compact256-native"}
+    table.identity = {"selector": "compact256-native", "transport": {"mode": "isolated"}}
     table.market_counts = {seat: Counter() for seat in range(3)}
     agents = [Mock() for _ in range(3)]
     partial = '{"type":"stats","seat":'
@@ -208,3 +208,71 @@ def test_v12_uses_the_qualified_seed_schema_with_unchanged_legacy_export():
     assert _json_fields(public)["legal_move_preset"] is None
     assert "legal_move_preset" not in observation_to_dict(legacy)["observation"]
     assert view_from_dict(observation_to_dict(public)) == public
+
+
+def test_warm_compact_seats_share_host_across_nested_evaluations(monkeypatch):
+    from colonist_rl.adapters import compact256_warm as warm
+
+    monkeypatch.delenv(warm.TRANSPORT_VARIABLE, raising=False)
+    transport = warm.transport_identity()
+    assert transport == {"mode": "warm", "host_sha256": runtime._sha256(warm.HOST)}
+    osp = SimpleNamespace(PROTOCOL="osp", VERSION=2, ANSWER_SECONDS=10)
+    host = Mock(next_route=0, closed=False)
+    hello = {"type": "handshake", "protocol": "osp", "version": 2,
+             "name": runtime.WORKER_NAME, "needs": "truth", "observe": True,
+             "rulesets": ["catanatron"]}
+    host.exchange.side_effect = [
+        {"answer": hello, "stderr": ""}, {"answer": hello, "stderr": ""},
+        {"answer": None, "stderr": '{"type":"stats"}\n'}, {},
+        {}, {"answer": hello, "stderr": ""}, {},
+    ]
+    factory = Mock(return_value=host)
+    monkeypatch.setattr(warm, "WarmHost", factory)
+    log = StringIO()
+    with warm.warm_compact256():
+        first = warm.open_peer("compact", osp, log, "unused", transport)
+        with warm.warm_compact256():
+            second = warm.open_peer("compact", osp, StringIO(), "unused", transport)
+            first.send({"type": "after", "game_id": "game"})
+            first.close()
+            second.close()
+        other_game = warm.open_peer("compact", osp, StringIO(), "unused", transport)
+        other_game.close()
+        host.close.assert_not_called()
+    factory.assert_called_once_with("compact")
+    host.close.assert_called_once_with()
+    assert [call.args[0] for call in host.exchange.call_args_list] == [
+        "0", "1", "0", "0", "1", "2", "2",
+    ]
+    assert log.getvalue() == '{"type":"stats"}\n'
+
+
+def test_isolated_compact_transport_uses_stock_process(monkeypatch):
+    from colonist_rl.adapters import compact256_warm as warm
+
+    monkeypatch.setenv(warm.TRANSPORT_VARIABLE, "isolated")
+    osp = SimpleNamespace(OpenSeatAgent=Mock())
+    log = StringIO()
+    transport = warm.transport_identity()
+    assert transport == {"mode": "isolated"}
+    assert warm.open_peer("compact", osp, log, "stock command", transport) is (
+        osp.OpenSeatAgent.return_value
+    )
+    osp.OpenSeatAgent.assert_called_once_with("stock command", log)
+
+
+@pytest.mark.parametrize("mode", ["warm", "isolated"])
+def test_native_receipt_identifies_the_cpu_measurement_scope(monkeypatch, mode):
+    from colonist_rl.adapters.lanzenbrecher import LanzenTable
+
+    table = object.__new__(CompactTable)
+    table.peers = {0: (None, "game", None, [])}
+    table.identity = {"transport": {"mode": mode}}
+    receipt = {"seat": 0, "game_id": "game", "searches": 1, "iterations": runtime.VISITS,
+               "search": runtime.SEARCH_PROFILE, "cpu_seconds": 4, "search_seconds": 1}
+    monkeypatch.setattr(LanzenTable, "close", lambda *_: {"0": receipt})
+
+    report = table.close()["0"]
+    key = "shared_process_cpu_seconds" if mode == "warm" else "cpu_seconds"
+    assert {k: v for k, v in report.items() if "cpu_seconds" in k} == {key: 4}
+    assert report["search_seconds"] == 1

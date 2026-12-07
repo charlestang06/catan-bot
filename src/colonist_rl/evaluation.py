@@ -13,6 +13,7 @@ from dataclasses import asdict, dataclass
 import numpy as np
 import torch
 
+from .adapters.compact256_warm import warm_compact256
 from .adapters.lanzenbrecher import LANZENBRECHER
 from .contracts import Action, Observation
 from .greedy_no_trade import GreedyNoTrade
@@ -188,6 +189,7 @@ def evaluate_native_reference_blocks(
     )
 
 
+@warm_compact256()
 def _evaluate_matches(
     policy,
     schedule,
