@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "role": "development",
+  "boards": [
+    902738100,
+    902738101,
+    902738102,
+    902738103,
+    902738104,
+    902738105,
+    902738106,
+    902738107,
+    902738108,
+    902738109,
+    902738110,
+    902738111
+  ],
+  "hypothesis": "Taking legal original prices chosen by V11 improves the scored buyer's off-turn sales.",
+  "reference": "buyer",
+  "arms": {
+    "v12": "compact256-native",
+    "v11": "v11-posterior-counters",
+    "buyer": "compact256-native-v11-singleton-buyer",
+    "positive": "compact256-native-v11-scored-buyer-positive-seller",
+    "candidate": "compact256-native-v11-scored-buyer-original-accept-seller"
+  },
+  "opponent_lineup": [
+    "compact256-native",
+    "v11-posterior-counters",
+    "v11-posterior-counters"
+  ],
+  "max_game_steps": 4000,
+  "market_rules": "counteroffers-v1",
+  "clockwise_trade_replies": true,
+  "public_counter_terms": true,
+  "public_bank_and_discards": true,
+  "leader_trade_audit": true
+}
