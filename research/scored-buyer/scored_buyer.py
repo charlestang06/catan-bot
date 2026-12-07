@@ -1,4 +1,4 @@
-"""Restore the scored-buyer study or replay its sealed development receipts."""
+"""Restore, verify and run the V13 scored buyer or replay its development receipts."""
 
 import argparse
 from collections import Counter
@@ -13,7 +13,8 @@ from zipfile import ZipFile
 
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parents[1]
+BUNDLED_BASE = HERE / "v12-base"
+REPO = HERE if BUNDLED_BASE.is_dir() else HERE.parents[1]
 REPEAT = REPO / "docs/experiments/v13-pricing/w10-referee-screen-two.zip"
 SOURCE_PIN = "e21858c128b022736a3fbf1de4c56867ee6801014503a8caeb907d3baabaedfd"
 REPEAT_PIN = "ea4b60503047a5a29f3ca90a9d5e4976a194a849e6d62ad33472730e66b3c638"
@@ -58,6 +59,8 @@ def materialize(root, index, materials=None):
                 raw = (materials / name).read_bytes()
             elif name == index["actor"]:
                 raw = (HERE / "native_singleton_buyer.py").read_bytes()
+            elif name in index["git_files"] and BUNDLED_BASE.is_dir():
+                raw = (BUNDLED_BASE / name).read_bytes()
             elif name in index["git_files"]:
                 ref = f"{index['base_commit']}:{index['git_files'][name]}"
                 result = subprocess.run(
@@ -237,6 +240,11 @@ def main():
     full.add_argument("--materials", type=Path, required=True)
     verify = commands.add_parser("verify", help="Verify the installed evaluator and external runtimes")
     verify.add_argument("directory", type=Path)
+    run = commands.add_parser("run", help="Play a frozen V13 manifest with the restored production runner")
+    run.add_argument("directory", type=Path, help="verified evaluator created by restore")
+    run.add_argument("--manifest", type=Path, required=True)
+    run.add_argument("--output", type=Path, required=True)
+    run.add_argument("--cache", type=Path, required=True)
     audit = commands.add_parser("replay", help="Replay the sealed development receipts")
     audit.add_argument("--cache", type=Path, help="Also match every projected game to its original block")
     audit.add_argument("--show", type=int, nargs=3, metavar=("BOARD", "SEAT", "TURN"))
@@ -251,6 +259,15 @@ def main():
             result = restore(args.destination, args.materials)
         elif args.command == "verify":
             result = verify_installation(args.directory)
+        elif args.command == "run":
+            spec = json.loads(args.manifest.read_text())
+            verify_installation(args.directory)
+            from colonist_rl import v9_research
+
+            v9_research.validate(spec)
+            require(inventory()["selector"] in spec["arms"].values(),
+                    "The supplied manifest must include the V13 scored buyer as an arm")
+            result = v9_research.run(spec, args.output, cache=args.cache, workers=1)
         else:
             result = replay(args.cache, args.show)
     except (ValueError, OSError) as exc:
