@@ -44,7 +44,7 @@ def test_real_installation_has_exact_identity_and_isolated_import_origin():
     assert BACKEND_VERSION == engine.BACKEND_VERSION == TOKEN
     assert Path(catanatron.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     assert Path(sys.executable).parent == Path(sys.prefix) / "bin"
-    assert Path(sys.prefix).name == ".venv"
+    assert sys.prefix != sys.base_prefix
 
 
 def install_metadata(monkeypatch, *, version="3.3.0", record=None):

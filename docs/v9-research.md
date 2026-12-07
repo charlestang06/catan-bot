@@ -1,5 +1,7 @@
 # V9 research panels
 
+[Find the research entry points](../research/README.md) and [restore historical evidence](../research/archives.md) when a reproduction guide calls for it.
+
 Run current V9 and planner comparisons through the production evaluator and multi-offer
 market. This runner supports resumable four-seat board blocks, parallel processes,
 and baseline reuse across challengers. It does not use the historical frozen V9

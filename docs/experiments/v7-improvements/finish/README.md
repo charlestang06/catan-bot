@@ -13,7 +13,7 @@ Immediate winning actions and existing guaranteed build or trade sequences take 
 
 Both versions won these games. V8 closed one and two of its own turns earlier. These positions come from simulator play. In a Division 1 tournament replay, a player took Longest Road and then used a Knight for Largest Army on the winning turn. That sequence motivated a search for card-assisted wins. [Human winning turn](https://twosheep.io/replay/-Npjs_p15hAK52Cxs0jv) · [Earlier simulator card study](../../v7-parallel-studies/endgame/summary.json)
 
-The two exact public positions have SHA-256 digests in the [regression fixture](../../../../tests/fixtures/road-building-finishes.json.gz).
+The two exact public positions have SHA-256 digests in the [regression fixture](../../../../tests/fixtures/road-building-finishes.json.gz). The [recorded peer-game prefix](peer-history.json.gz) originated in the later `87469a91` regression. The [historical test lane](../../../testing.md#historical-checks) checks both winning turns with the archived evaluator and recorded peer-game prefix.
 
 ## Fresh full games
 

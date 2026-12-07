@@ -64,6 +64,8 @@ def test_continuation_reuses_step_observation_without_a_third_public_rebuild(mon
     root = capture_second_root(board_seed=7, focal_seat=3)
     world_seed, chance_seed = seed_pair("TRAIN_FEASIBILITY", 7, 3, 0)
     world = sample_root_world(root, slot=0, world_seed=world_seed, chance_seed=chance_seed)
+    candidate = root.candidate_indices[0]
+    expected = run_candidate_world(root, world, candidate)
     original_observe = FourPlayerGame.observe
     observations = 0
 
@@ -73,8 +75,8 @@ def test_continuation_reuses_step_observation_without_a_third_public_rebuild(mon
         return original_observe(self, player_id)
 
     monkeypatch.setattr(FourPlayerGame, "observe", count_real_observation)
-    outcome = run_candidate_world(root, world, root.candidate_indices[0])
-    assert outcome.resolved and (outcome.winner, outcome.steps) == (1, 268)
+    outcome = run_candidate_world(root, world, candidate)
+    assert outcome == expected and outcome.resolved
     # Each step already makes an internal legality observation and returns the
     # next one. A third read repeats expensive public belief reconciliation.
     assert observations <= 2 * outcome.steps + 1

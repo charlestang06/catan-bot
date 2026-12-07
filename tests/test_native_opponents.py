@@ -175,12 +175,12 @@ def test_native_not_learner_or_training_lineup(gateway):
         assert _lineup((identity, "random", "heuristic"), allow_native=True)[0] == identity
 
 
-def test_metadata_verification_checks_installed_audited_hashes():
+def test_metadata_verification_rejects_unqualified_current_native_sources():
     from colonist_rl.native_opponents import verify_native_installation
 
-    result = verify_native_installation()
-    assert len(result["source_sha256"]) == 12
-    assert result["version"] == "3.3.0"
+    # The positive check runs with the 82aae93 engine in historical CI.
+    with pytest.raises(RuntimeError, match="native source identity mismatch"):
+        verify_native_installation()
 
 
 def test_driver_explicit_native_evaluation_dispatch_and_default_parity(gateway):
