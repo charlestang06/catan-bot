@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "Buying new seller purchase options at publicly funded V11 prices improves on the scored buyer.",
+  "boards": [
+    902726010,
+    902726011,
+    902726012,
+    902726013
+  ],
+  "arms": {
+    "v12": "compact256-native",
+    "v11": "v11-posterior-counters",
+    "buyer": "compact256-native-v11-singleton-buyer",
+    "candidate": "compact256-native-v11-scored-buyer-positive-seller"
+  },
+  "reference": "buyer",
+  "opponent_lineup": [
+    "compact256-native",
+    "v11-posterior-counters",
+    "v11-posterior-counters"
+  ],
+  "max_game_steps": 4000,
+  "market_rules": "counteroffers-v1",
+  "public_counter_terms": true,
+  "clockwise_trade_replies": true,
+  "public_bank_and_discards": true,
+  "leader_trade_audit": true
+}
