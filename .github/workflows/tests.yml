@@ -75,7 +75,7 @@ jobs:
             revision: 6566d301782e8b2c70925621a29caa9dadc85752
             tests: tests/test_public_fact_replay.py tests/test_native_opponents.py::test_metadata_verification_checks_installed_audited_hashes
           - study: road-building
-            revision: 174dcc2af5d642fbbc61398f3ae5133d83305c3f
+            revision: 87469a91ccb81649964e21e891b11d348563f179
             tests: tests/test_road_building_finish.py
     name: historical (${{ matrix.study }})
     steps:

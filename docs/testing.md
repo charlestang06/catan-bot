@@ -34,6 +34,6 @@ The workflow also runs two archived test suites from separate, pinned checkouts.
 | Check | Source revision | Coverage |
 | --- | --- | --- |
 | Public fact replay | `6566d301782e8b2c70925621a29caa9dadc85752` | The exact recorded route, atomic report publication, and audited native sources with Catanatron `82aae93` |
-| Road Building | `174dcc2af5d642fbbc61398f3ae5133d83305c3f` | The two recorded winning turns and their original referee and policies |
+| Road Building | `87469a91ccb81649964e21e891b11d348563f179` | Two recorded winning turns, including the checksummed peer-game prefix |
 
 The current suite separately checks the present-day CLI, rejects replay inputs bound to the wrong engine, and exercises Road Building from archived public roots and live legal menus. Frozen results retain their original source and engine identities. [Research entry points](../research/README.md)
