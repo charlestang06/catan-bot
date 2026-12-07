@@ -16,6 +16,8 @@ Environment-specific code lives in `src/colonist_rl/adapters/`:
 | `errors` | Shared perception exception |
 | `colonist.browser` | Optional Playwright transport and browser lifecycle |
 | `colonist.execution` | Authorized UI actions and verified before/after transitions |
+| `colonist.staged_execution` | Policy actions through verified click, drag, and confirmation stages |
+| `colonist.rendered` | Visible observation and control reader for the local browser-game fixture |
 | `physical` | Local photo ingestion through a supplied reader |
 
 New code can import these modules directly. Existing `colonist_rl.perception`
@@ -35,6 +37,10 @@ verified reader, calibration, controls, and authorization described in
 [browser integration](https://github.com/charlestang06/colonist-rl/blob/main/docs/browser.md) and [capture handling](https://github.com/charlestang06/colonist-rl/blob/main/docs/perception.md).
 Importing the browser implementation does not launch Chromium or import
 Playwright until a session is opened.
+
+The [staged executor](colonist-staged-execution.md) can drive an entire local
+game through rendered browser controls. A native Colonist.io reader needs its
+own verified observations and action stages for that site's UI.
 
 ## Physical-board photos
 
