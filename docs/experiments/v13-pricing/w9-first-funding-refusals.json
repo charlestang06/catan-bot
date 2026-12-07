@@ -1,0 +1,470 @@
+{
+  "analysis_sha256": "3fe19e6079535f77fe606810f9f1140acf83a7c7048bc7a7da594445c7a9cecf",
+  "cohorts": {
+    "all_resolved": {
+      "first_refusal": {
+        "both_loss": 2,
+        "both_win": 1,
+        "control_wins": 2,
+        "first_closures/focal_original_paid_to_unpaid/no_partner": 5,
+        "gain": 1,
+        "gains": 1,
+        "pairs": 5,
+        "parent_losses": 3,
+        "parent_match/exact_reviewed_original": 5,
+        "reversal": 1,
+        "reversals": 1,
+        "same_recorded_pre_reply_evidence": 5,
+        "turns": 5,
+        "unresolved_pairs": 0,
+        "vetoes": 5,
+        "wins": 2
+      },
+      "no_added_veto": {
+        "both_loss": 27,
+        "both_win": 16,
+        "control_wins": 16,
+        "gains": 0,
+        "matched_both": 43,
+        "matched_gameplay": 43,
+        "matched_native_work": 43,
+        "missing_or_different_roster": 0,
+        "pairs": 43,
+        "reversals": 0,
+        "unresolved_pairs": 0,
+        "wins": 16
+      }
+    },
+    "assigned": {
+      "first_refusal": {
+        "both_loss": 2,
+        "both_win": 1,
+        "control_wins": 2,
+        "first_closures/focal_original_paid_to_unpaid/no_partner": 5,
+        "gain": 1,
+        "gains": 1,
+        "pairs": 5,
+        "parent_losses": 3,
+        "parent_match/exact_reviewed_original": 5,
+        "reversal": 1,
+        "reversals": 1,
+        "same_recorded_pre_reply_evidence": 5,
+        "turns": 5,
+        "unresolved_pairs": 0,
+        "vetoes": 5,
+        "wins": 2
+      },
+      "no_added_veto": {
+        "both_loss": 27,
+        "both_win": 16,
+        "control_wins": 16,
+        "gains": 0,
+        "matched_both": 43,
+        "matched_gameplay": 43,
+        "matched_native_work": 43,
+        "missing_or_different_roster": 0,
+        "pairs": 43,
+        "reversals": 0,
+        "unresolved_pairs": 0,
+        "wins": 16
+      }
+    },
+    "strict": {
+      "first_refusal": {
+        "both_loss": 2,
+        "both_win": 1,
+        "control_wins": 2,
+        "first_closures/focal_original_paid_to_unpaid/no_partner": 5,
+        "gain": 1,
+        "gains": 1,
+        "pairs": 5,
+        "parent_losses": 3,
+        "parent_match/exact_reviewed_original": 5,
+        "reversal": 1,
+        "reversals": 1,
+        "same_recorded_pre_reply_evidence": 5,
+        "turns": 5,
+        "unresolved_pairs": 0,
+        "vetoes": 5,
+        "wins": 2
+      },
+      "no_added_veto": {
+        "both_loss": 26,
+        "both_win": 16,
+        "control_wins": 16,
+        "gains": 0,
+        "matched_both": 42,
+        "matched_gameplay": 42,
+        "matched_native_work": 42,
+        "missing_or_different_roster": 0,
+        "pairs": 42,
+        "reversals": 0,
+        "unresolved_pairs": 0,
+        "wins": 16
+      }
+    },
+    "strict_patch_free": {
+      "first_refusal": {
+        "both_loss": 2,
+        "both_win": 1,
+        "control_wins": 2,
+        "first_closures/focal_original_paid_to_unpaid/no_partner": 5,
+        "gain": 1,
+        "gains": 1,
+        "pairs": 5,
+        "parent_losses": 3,
+        "parent_match/exact_reviewed_original": 5,
+        "reversal": 1,
+        "reversals": 1,
+        "same_recorded_pre_reply_evidence": 5,
+        "turns": 5,
+        "unresolved_pairs": 0,
+        "vetoes": 5,
+        "wins": 2
+      },
+      "no_added_veto": {
+        "both_loss": 26,
+        "both_win": 16,
+        "control_wins": 16,
+        "gains": 0,
+        "matched_both": 42,
+        "matched_gameplay": 42,
+        "matched_native_work": 42,
+        "missing_or_different_roster": 0,
+        "pairs": 42,
+        "reversals": 0,
+        "unresolved_pairs": 0,
+        "wins": 16
+      }
+    }
+  },
+  "first_refusals": [
+    {
+      "board": 902650102,
+      "candidate": {
+        "closure": "unpaid/no_partner",
+        "development_cards_remaining": 25,
+        "payment": null
+      },
+      "cohorts": [
+        "assigned",
+        "all_resolved",
+        "strict",
+        "strict_patch_free"
+      ],
+      "earlier_typed_revision_prefix_matches": true,
+      "focal_seat": 3,
+      "invitation": {
+        "buyer": 1,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "invitation": "market-19-2",
+        "receive": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "seller": 3,
+        "turn": 7,
+        "version": 19
+      },
+      "outcome_vs_parent": "gain",
+      "parent": {
+        "closure": "focal_original_paid",
+        "payment": {
+          "give": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "id": "market-19-2",
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "seller": 3
+        },
+        "raw_native_accept_matches": true,
+        "same_native_decision_step": true,
+        "same_public_score_proof": true,
+        "submitted": "ACCEPT_TRADE"
+      },
+      "parent_match": "exact_reviewed_original",
+      "same_recorded_pre_reply_evidence": true
+    },
+    {
+      "board": 902650103,
+      "candidate": {
+        "closure": "unpaid/no_partner",
+        "development_cards_remaining": 12,
+        "payment": null
+      },
+      "cohorts": [
+        "assigned",
+        "all_resolved",
+        "strict",
+        "strict_patch_free"
+      ],
+      "earlier_typed_revision_prefix_matches": true,
+      "focal_seat": 0,
+      "invitation": {
+        "buyer": 3,
+        "give": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "invitation": "market-275-90",
+        "receive": [
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "seller": 0,
+        "turn": 61,
+        "version": 275
+      },
+      "outcome_vs_parent": "reversal",
+      "parent": {
+        "closure": "focal_original_paid",
+        "payment": {
+          "give": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "id": "market-275-90",
+          "receive": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "seller": 0
+        },
+        "raw_native_accept_matches": true,
+        "same_native_decision_step": true,
+        "same_public_score_proof": true,
+        "submitted": "ACCEPT_TRADE"
+      },
+      "parent_match": "exact_reviewed_original",
+      "same_recorded_pre_reply_evidence": true
+    },
+    {
+      "board": 902650103,
+      "candidate": {
+        "closure": "unpaid/no_partner",
+        "development_cards_remaining": 17,
+        "payment": null
+      },
+      "cohorts": [
+        "assigned",
+        "all_resolved",
+        "strict",
+        "strict_patch_free"
+      ],
+      "earlier_typed_revision_prefix_matches": true,
+      "focal_seat": 3,
+      "invitation": {
+        "buyer": 1,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "invitation": "market-249-91",
+        "receive": [
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "seller": 3,
+        "turn": 59,
+        "version": 249
+      },
+      "outcome_vs_parent": "both_win",
+      "parent": {
+        "closure": "focal_original_paid",
+        "payment": {
+          "give": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "id": "market-249-91",
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "seller": 3
+        },
+        "raw_native_accept_matches": true,
+        "same_native_decision_step": true,
+        "same_public_score_proof": true,
+        "submitted": "ACCEPT_TRADE"
+      },
+      "parent_match": "exact_reviewed_original",
+      "same_recorded_pre_reply_evidence": true
+    },
+    {
+      "board": 902650105,
+      "candidate": {
+        "closure": "unpaid/no_partner",
+        "development_cards_remaining": 10,
+        "payment": null
+      },
+      "cohorts": [
+        "assigned",
+        "all_resolved",
+        "strict",
+        "strict_patch_free"
+      ],
+      "earlier_typed_revision_prefix_matches": true,
+      "focal_seat": 1,
+      "invitation": {
+        "buyer": 0,
+        "give": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "invitation": "market-230-74",
+        "receive": [
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "seller": 1,
+        "turn": 46,
+        "version": 230
+      },
+      "outcome_vs_parent": "both_loss",
+      "parent": {
+        "closure": "focal_original_paid",
+        "payment": {
+          "give": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "id": "market-230-74",
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "seller": 1
+        },
+        "raw_native_accept_matches": true,
+        "same_native_decision_step": true,
+        "same_public_score_proof": true,
+        "submitted": "ACCEPT_TRADE"
+      },
+      "parent_match": "exact_reviewed_original",
+      "same_recorded_pre_reply_evidence": true
+    },
+    {
+      "board": 902650107,
+      "candidate": {
+        "closure": "unpaid/no_partner",
+        "development_cards_remaining": 20,
+        "payment": null
+      },
+      "cohorts": [
+        "assigned",
+        "all_resolved",
+        "strict",
+        "strict_patch_free"
+      ],
+      "earlier_typed_revision_prefix_matches": true,
+      "focal_seat": 3,
+      "invitation": {
+        "buyer": 1,
+        "give": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "invitation": "market-122-39",
+        "receive": [
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "seller": 3,
+        "turn": 31,
+        "version": 122
+      },
+      "outcome_vs_parent": "both_loss",
+      "parent": {
+        "closure": "focal_original_paid",
+        "payment": {
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "id": "market-122-39",
+          "receive": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "seller": 3
+        },
+        "raw_native_accept_matches": true,
+        "same_native_decision_step": true,
+        "same_public_score_proof": true,
+        "submitted": "ACCEPT_TRADE"
+      },
+      "parent_match": "exact_reviewed_original",
+      "same_recorded_pre_reply_evidence": true
+    }
+  ],
+  "registration_sha256": "3032d15c8c9952ee8a43fd62cec14b953182bb82d18bd0b24f571a8099722008",
+  "stage": "screen-one"
+}

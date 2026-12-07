@@ -114,6 +114,42 @@ Across both development screens, the new seller won 45/112, native V12 won 41/11
 
 Across 152 boards in twelve mixed-table development stages, native V12 won 215/608 and V11 won 152/608. The paired difference was +10.36 points (+5.59 to +15.13) when resampling whole boards within each stage. The difference was +9.25 points (+4.46 to +14.04) on 584 strict pairs without replica patches. [152-board comparison and grader](../v13-pricing/pooled-release-through-w8-repeat.zip) · [136-board input used by the grader](../v13-pricing/pooled-release-through-w8.zip)
 
+## Should the seller fund a rival’s development card?
+
+This seller starts from the player that already reviews native sales and counteroffer purchases. Suppose native would accept an original offer, V11 would decline, and the earlier seller would let the trade go through. With cards still in the deck, the rule asks whether every buyer hand that could pay was unable to afford a development card even through a bank or port, but could buy one directly after the trade. The seller declines only if the same sale neither makes a development card affordable for itself nor increases the scoring value of a build it can fund.
+
+All 192 games finished on 12 fresh boards against one native V12 and two V11 opponents. Each focal player took all four seats. The new seller won 18/48 and finished in place 2.06 on average. It needed to at least tie all three controls to advance.
+
+| Control | Control wins | Seller gains / reversals | Seller minus control (95% whole-board interval) |
+| --- | ---: | ---: | --- |
+| Native V12 | 19/48 | 2 / 3 | −2.08 pp [−10.42 to +6.25] |
+| Released V11 | 11/48 | 14 / 7 | +14.58 pp [−6.25 to +37.50] |
+| Earlier combined buyer and seller | 18/48 | 1 / 1 | 0.00 pp [−6.25 to +6.25] |
+
+The new seller declined five trades that paid the earlier seller on the same original terms. All five now closed without a partner. In those five assignments, each seller won two games, with one win gained and one lost. On those same five assignments, the new seller also gained one win and gave up one against native V12. Its one-win deficit against native came from the other 43 assignments, where the new seller and its parent matched on recorded gameplay and native search counts. The referee verified the payments and closures. The records establish the rival’s ability to buy a card at that moment. They do not establish whether the rival bought one later. [Matched invitations, goods and payments](../v13-pricing/w9-first-funding-refusals.json)
+
+The rule acted on five strict turns across four boards, including three assignments the earlier seller lost. The minimum was six turns on four boards and four such losses. Warm bidding through the next move took 125.12 ms at p95, versus 124.51 ms for native. With 47 strict, patch-free pairs, the difference against native was −2.13 points (−10.87 to +6.52). The seller stopped at the first screen. [Games, timing and numerical verifier](../v13-pricing/w9-screen-one.zip)
+
+Across 164 mixed-table development boards, native V12 won 234/656 and V11 won 163/656. Native gained 150 wins and gave up 79 on matched seats. The difference was +10.82 points (95% interval +6.25 to +15.55, resampling whole boards within each of 13 stages). On 631 strict pairs without replica patches, native led by +9.98 points (+5.37 to +14.67). All 656 release-control pairs resolved. [164-board results and reproducible calculation](../v13-pricing/pooled-release-through-w9.zip)
+
+## When native and V11 choose different deals
+
+A buyer can agree to the original price, pay a counteroffer, or withdraw. On a menu with a payable counteroffer, this experimental buyer first asks native V12 and V11 what they would choose. If their choices differ, it evaluates both choices and a withdrawal on the same two sampled sets of hands. It switches to V11 only when V11’s choice gives the buyer a higher average estimated chance of winning than every other distinct choice, by more than one part in a million. If V11 would withdraw, the comparison is between the native deal and withdrawal.
+
+On 154 recorded disagreements, two fresh CPU sessions each scored 682 positions and reproduced every choice. Of 140 menus that passed the strict game checks, the rule selected V11 on 18, across 17 turns and 11 boards. Eleven switches replaced a native withdrawal with a payment, including nine counteroffers. Six selected a different payment and one withdrew from a counteroffer that native would have paid. These changes touched 13 board-and-seat assignments, of which native had lost 12. A replay identifies where another choice was available. Its effect on wins requires playing the remaining turns with that choice. [Replay, criteria and numerical verifier](../v13-pricing/w10-cpu-result.zip)
+
+The buyer then completed 48 games on four fresh technical boards. Across its 16 assignments it scored 44 menus where the policies disagreed. It kept native on 36 and changed eight decisions over five assignments. The referee confirmed four original payments, three counteroffer payments and one withdrawal. Those seven payments exchanged 11 cards for 10. Scoring worked on all four boards, with zero service errors, fallbacks or repairs. Bidding through the following move took 129.16 ms at p95 for the buyer and 121.47 ms for native, within the 20% limit. This measurement includes time spent acquiring the scoring service during bidding. The first acquisition took 85.52 ms. Once the service was warm, the additional review after native returned its choice took 8.52 ms at p95 across 43 menus. The buyer passed the timing and market checks and advanced to the fresh 12-board strength screen. [Technical games, actual payments and grader](../v13-pricing/w10-referee-technical.zip)
+
+### First strength screen
+
+All 144 games finished on twelve new boards against one native V12 and two V11s. The scored buyer won 13/48, native V12 won 12/48 and V11 won 10/48. Against native, the buyer gained two wins and gave up one, for +2.08 percentage points (95% whole-board interval −4.17 to +8.33). Against V11 it gained ten and gave up seven, for +6.25 points (−6.25 to +18.75). All 48 pairs against native passed the strict checks without patches.
+
+The buyer used a V11 choice on 13 of 122 disputed menus. Seven times it paid a counteroffer that native would have declined. Three times it withdrew from a counteroffer native would have paid. The remaining three changes selected another deal, twice a different counteroffer and once an original offer. In total the referee settled ten changed purchases and three withdrawals. The buyer paid 12 cards and received 13 on those purchases. The 13 changes occurred on twelve turns across seven boards. On the 12 affected assignments, the buyer won three games and native won two. On the other 36, both players finished in the same place each time and won ten games each.
+
+Bidding through the next move took 128.77 ms at p95, versus 124.31 ms for native. The warm price review after receiving native's choice took 9.19 ms at p95. The buyer passed all first-screen criteria and advanced to an independent 16-board repeat, which requires at least two more wins than each release. [Games, verified choices, uncertainty and timings](../v13-pricing/w10-referee-screen-one.zip)
+
+Across 176 development boards in the same mixed field, native V12 won 246/704 to V11’s 173/704. The paired gain was +10.37 points (95% interval +6.11 to +14.77, resampling boards within each of the 14 stages). The 678 strict pairs without replica patches gave a gain of +9.73 points (+5.40 to +14.16). These totals compare the two releases across studies. The scored buyer played only the boards assigned to its own study. [176-board release comparison and grader](../v13-pricing/pooled-release-through-w10.zip)
+
 ## Verify the results
 
 The [supplier-routing data](pricing-supplier-results.json.gz) contains the original checksummed registrations and result indexes, plus projected per-seat endpoints, worker health, trade counts, and timing samples. Each projected block records the original block checksum. The projection covers all 352 games. You can recalculate the board bootstrap, exact sign-flip test, healthy subsets, and timing percentiles using NumPy. The data file’s SHA-256 is `5c4e7ca5f8ea90212d5612bc9631ec340ea3102c3b13859658412ebbe18320ce`.
