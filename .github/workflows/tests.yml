@@ -46,8 +46,6 @@ jobs:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    env:
-      JSETTLERS_JAR: ${{ runner.temp }}/jsettlers-2.6.10-full.jar
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -58,8 +56,10 @@ jobs:
       - run: uv sync --locked --extra dev
       - name: Download the pinned JSettlers desktop client
         run: |
+          jar="$RUNNER_TEMP/jsettlers-2.6.10-full.jar"
           curl --fail --location --retry 3 \
             https://github.com/jdmonin/JSettlers2/releases/download/release-2.6.10/jsettlers-2.6.10-full.jar \
-            --output "$JSETTLERS_JAR"
-          echo "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844  $JSETTLERS_JAR" | sha256sum -c -
+            --output "$jar"
+          echo "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844  $jar" | sha256sum -c -
+          echo "JSETTLERS_JAR=$jar" >> "$GITHUB_ENV"
       - run: uv run --no-sync pytest -q --durations=15 tests/test_jsettlers_practice.py

@@ -129,6 +129,7 @@ def test_public_actor_uses_group_market_for_an_actual_focal_proposal(monkeypatch
     driver.env = SimpleNamespace(current_player=0, version=40, max_steps=60)
     driver.learner = 0
     driver.public_market_actor = actor
+    driver.compact256 = driver.public_counter_market = False
     driver.market, driver.negotiation, driver.native_opponents = market, None, {}
     driver.focal_quote_seconds = []
     driver.chance_seed = driver.offers = driver.focal_offers = 0
