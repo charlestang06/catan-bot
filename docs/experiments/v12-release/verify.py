@@ -1,5 +1,6 @@
 """Recount the V12 release panels from the original four-seat results."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -68,8 +69,11 @@ def verify_field(archive, name):
 
 
 if __name__ == "__main__":
-    with ARCHIVE.open("rb") as stream:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path, nargs="?", default=ARCHIVE)
+    archive_path = parser.parse_args().archive
+    with archive_path.open("rb") as stream:
         assert hashlib.file_digest(stream, "sha256").hexdigest() == ARCHIVE_SHA256
-    with ZipFile(ARCHIVE) as archive:
+    with ZipFile(archive_path) as archive:
         for name in ("public-confirmation", "release-v10", "release-v9"):
             verify_field(ZipPath(archive), name)

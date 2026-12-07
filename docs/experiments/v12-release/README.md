@@ -36,10 +36,13 @@ V9 met the predeclared strength criteria for the two legacy comparisons, includi
 
 A separate end-to-end check ran the tagged desktop bridge with four V12 workers under JSettlers 2.6.10. Seat 0 reached ten points in 620 actions. All 43 paid trades reconciled with the four wallets, including 23 purchases at a counteroffer price. The table announced all 51 counters and four completed discards. Every worker used 256 visits per search, with zero fallbacks, forced turns, record gaps, or replica corrections. This game checks desktop compatibility. [Desktop receipt](desktop-receipt.json) · [Compressed referee replay](desktop-game.jsonl.gz)
 
-The [qualification archive](qualification.zip) contains the three original manifests, result indexes, analyses, and the 112 checksummed four-game blocks they reference. The manifests record the evaluated source fingerprint, model, upstream revision, bridge, referee, opponents, market settings, and seeds. The archive contains evaluation data only. Its SHA-256 is `34f4417b2163ca4a4efb58f1066e2a49c65e84d71fd0fffb03a7547ae4c75cd9`.
+The [qualification archive](https://github.com/charlestang06/colonist-rl/releases/download/v12.0.0/qualification.zip) contains the three original manifests, result indexes, analyses, and the 112 checksummed four-game blocks they reference. The manifests record the evaluated source fingerprint, model, upstream revision, bridge, referee, opponents, market settings, and seeds. The archive contains evaluation data only. Its SHA-256 is `34f4417b2163ca4a4efb58f1066e2a49c65e84d71fd0fffb03a7547ae4c75cd9`.
 
 From a checkout with the project dependencies installed, run the [verification script](verify.py) to check the archive, recount the outcomes, and reproduce every paired win interval.
 
 ```sh
 PYTHONPATH=src python docs/experiments/v12-release/verify.py
 ```
+
+Download the qualification archive and recount the frozen panels with
+`uv run python docs/experiments/v12-release/verify.py /path/to/qualification.zip`.

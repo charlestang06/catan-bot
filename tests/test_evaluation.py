@@ -549,3 +549,35 @@ def test_legacy_evaluator_propagates_optional_game_callback():
     result = evaluate(games=1, seed=701, max_game_steps=4, on_game_end=rows.append)
     assert rows == result["outcomes"]
     assert result["aggregation_scope"] == "finished_games"
+
+
+@pytest.mark.parametrize("failure_stage", ["seat startup", "report callback"])
+def test_native_match_closes_once_on_failure(monkeypatch, failure_stage):
+    from colonist_rl.adapters import compact256_runtime
+    from colonist_rl.opponents import HeuristicPolicy
+    from colonist_rl.v9_matches import V9MatchDriver
+
+    closed = []
+
+    def open_seat(_driver, _seat):
+        if failure_stage == "seat startup":
+            raise RuntimeError(failure_stage)
+        return HeuristicPolicy(seed=43)
+
+    def close(driver, winner=None):
+        closed.append((driver.learner, winner))
+        return {}
+
+    def fail_after_game(_row):
+        raise RuntimeError(failure_stage)
+
+    monkeypatch.setattr(compact256_runtime, "compact_identity", lambda: {})
+    monkeypatch.setattr(V9MatchDriver, "compact256_seat", open_seat)
+    monkeypatch.setattr(V9MatchDriver, "close", close)
+
+    with pytest.raises(RuntimeError, match=failure_stage):
+        evaluate_blocks(
+            candidate="v12", baseline="heuristic", board_seeds=[43],
+            max_game_steps=1, on_game_end=fail_after_game,
+        )
+    assert closed == [(0, None)]

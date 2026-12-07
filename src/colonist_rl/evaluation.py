@@ -7,6 +7,7 @@ import random
 import time
 from collections import Counter
 from collections.abc import Callable
+from contextlib import ExitStack
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 
@@ -412,7 +413,7 @@ def _evaluate_matches(
     finished = []
     interrupted = None
     expired = False
-    driver = None
+    active_game = ExitStack()
     neural_actor = None
     runtime = compact_identity() if compact_table else None
     try:
@@ -462,36 +463,17 @@ def _evaluate_matches(
                 **({"compact256": True} if compact_table else {}),
                 **({"public_counter_market": True} if counter_market else {}),
             )
-            native_focal = (
-                NativeOpponentRunner(
-                    env, seat, _native_focal_identity, planning_seed=board_seed * 97 + seat
-                )
-                if _native_focal_identity is not None
-                else None
+            if lanzen_table:
+                active_game.callback(driver.close)
+            actor, native_focal = _start_focal_player(
+                driver, env, seat, board_seed, candidate, policy,
+                native_identity=_native_focal_identity,
+                neural_actor=neural_actor,
+                compact_candidate=compact_candidate,
+                dynamic_factory=dynamic_v9_player if v9_candidate else None,
+                planner_factory=planner_type if planner_candidate else None,
+                planner_options=planner_options if planner_candidate else None,
             )
-            if native_focal is not None:
-                actor = None
-            elif neural_candidate:
-                actor = neural_actor
-                actor.begin_game()
-            elif compact_candidate:
-                actor = driver.compact256_seat(seat)
-            elif v9_candidate:
-                actor = dynamic_v9_player(candidate)
-            elif planner_candidate:
-                actor = planner_type(**planner_options)
-            else:
-                actor = (
-                    (
-                        GreedyNoTrade()
-                        if candidate == "greedy_no_trade"
-                        else HeuristicPolicy(board_seed + 31 + seat)
-                        if candidate == "heuristic"
-                        else RandomPolicy(board_seed + 31 + seat)
-                    )
-                    if policy is None
-                    else policy
-                )
             memory = None
             phases, kinds = Counter(), Counter()
             settlement_claims = []
@@ -601,6 +583,9 @@ def _evaluate_matches(
                 env.version >= max_game_steps and not terminated
             )
             winner = result.winner if result is not None else None
+            # The completed receipt belongs in the game row. Release the
+            # abort callback first so a reporting error cannot close it twice.
+            active_game.pop_all()
             lanzen_diagnostics = driver.close(winner) if lanzen_table else {}
             # Private simulator diagnostics are read only after the game has ended.
             row = {
@@ -665,8 +650,7 @@ def _evaluate_matches(
                 on_game_end(deepcopy(row))
     finally:
         try:
-            if driver is not None and lanzen_table:
-                driver.close()
+            active_game.close()
         finally:
             random.setstate(external_rng[0])
             np.random.set_state(external_rng[1])
@@ -826,6 +810,33 @@ def _evaluate_matches(
         "partial_outcomes": partial,
         "interrupted_game": interrupted,
     }
+
+
+def _start_focal_player(
+    driver, env, seat, board_seed, candidate, policy, *,
+    native_identity, neural_actor, compact_candidate, dynamic_factory,
+    planner_factory, planner_options,
+):
+    if native_identity is not None:
+        native = NativeOpponentRunner(
+            env, seat, native_identity, planning_seed=board_seed * 97 + seat,
+        )
+        return None, native
+    if neural_actor is not None:
+        neural_actor.begin_game()
+        return neural_actor, None
+    if compact_candidate:
+        return driver.compact256_seat(seat), None
+    if dynamic_factory is not None:
+        return dynamic_factory(candidate), None
+    if planner_factory is not None:
+        return planner_factory(**planner_options), None
+    if policy is not None:
+        return policy, None
+    if candidate == "greedy_no_trade":
+        return GreedyNoTrade(), None
+    factory = HeuristicPolicy if candidate == "heuristic" else RandomPolicy
+    return factory(board_seed + 31 + seat), None
 
 
 def _native_game_metrics(driver, native_focal=None):
