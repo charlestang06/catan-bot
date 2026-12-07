@@ -797,7 +797,7 @@ public class OSPRobotBrain extends SOCRobotBrain
         record = seen.log.seatRecord(seat);
         gapsAtDecision = seen.gaps;
         String tabletopWorker = System.getProperty("osp.tabletop.worker");
-        List<String> command = tabletopWorker == null ? List.of(python, "-B", "-m", "colonist_rl", "v12")
+        List<String> command = tabletopWorker == null ? List.of(python, "-B", "-m", "colonist_rl.adapters.compact256_practice")
             : List.of(python, "-B", tabletopWorker, System.getProperty("osp.tabletop.policy"));
         agent = new AgentProcess(command, log);
         agent.send(Json.object("type", "handshake", "protocol", "osp", "version", 2L));
