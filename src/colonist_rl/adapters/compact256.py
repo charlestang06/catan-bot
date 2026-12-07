@@ -12,6 +12,7 @@ from .compact256_runtime import (
     BRIDGE, OFFER_LIMIT, SEARCH_PROFILE, VISITS, WORKER_NAME, _configuration,
     compact_identity, worker_command,
 )
+from .compact256_warm import open_peer
 from .lanzenbrecher import (
     DECIDE_MS, RESOURCE_NAMES, LanzenPlayer, LanzenTable, _cards, _offer, upstream_driver,
 )
@@ -42,7 +43,7 @@ class CompactTable(LanzenTable):
         log = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
         agent = None
         try:
-            agent = self.osp.OpenSeatAgent(self.command, log)
+            agent = open_peer(self.package, self.osp, log, self.command, self.identity["transport"])
             if (agent.name, agent.needs, agent.observe) != (WORKER_NAME, "truth", True):
                 raise RuntimeError(f"unexpected Compact256 Open Seat worker {agent.name!r}")
             game_id = f"{self.seed}-{seat}"

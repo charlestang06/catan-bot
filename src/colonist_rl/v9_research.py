@@ -13,9 +13,11 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from contextlib import nullcontext
 from importlib.metadata import distribution, version
 from multiprocessing import get_context
+from multiprocessing.util import Finalize
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from .adapters.compact256_warm import warm_compact256
 from .adapters.compact256_runtime import COMPACT256_NATIVE, COMPACT256_SELECTORS
 from .dynamic_counteroffers import COUNTEROFFER_RULES
 from .neural_policy_id import POLICY_ID
@@ -163,6 +165,12 @@ def publish(path, payload, *, reuse_block=False):
     return payload
 
 
+def _init_worker():
+    scope = warm_compact256()
+    scope.__enter__()
+    Finalize(None, scope.__exit__, args=(None, None, None), exitpriority=1)
+
+
 def _worker(task):
     import torch
 
@@ -242,6 +250,7 @@ def summarize(spec, blocks):
             "note": "Descriptive paired outcomes; no automatic promotion or significance claim."}
 
 
+@warm_compact256()
 def run(spec, output, *, cache, workers=1):
     validate(spec)
     if type(workers) is not int or workers < 1:
@@ -298,7 +307,9 @@ def run(spec, output, *, cache, workers=1):
             for task in tasks.items():
                 save(_worker(task))
         else:
-            with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
+            with ProcessPoolExecutor(
+                workers, mp_context=get_context("spawn"), initializer=_init_worker,
+            ) as pool:
                 for future in as_completed([pool.submit(_worker, t) for t in tasks.items()]):
                     save(future.result())
         if _lineup_identity(players) != frozen:

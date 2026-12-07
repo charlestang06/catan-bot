@@ -208,3 +208,54 @@ def test_v12_uses_the_qualified_seed_schema_with_unchanged_legacy_export():
     assert _json_fields(public)["legal_move_preset"] is None
     assert "legal_move_preset" not in observation_to_dict(legacy)["observation"]
     assert view_from_dict(observation_to_dict(public)) == public
+
+
+def test_warm_compact_seats_share_host_across_nested_evaluations(monkeypatch):
+    from colonist_rl.adapters import compact256_warm as warm
+
+    monkeypatch.delenv(warm.TRANSPORT_VARIABLE, raising=False)
+    transport = warm.transport_identity()
+    assert transport == {"mode": "warm", "host_sha256": runtime._sha256(warm.HOST)}
+    osp = SimpleNamespace(PROTOCOL="osp", VERSION=2, ANSWER_SECONDS=10)
+    host = Mock(next_route=0, closed=False)
+    hello = {"type": "handshake", "protocol": "osp", "version": 2,
+             "name": runtime.WORKER_NAME, "needs": "truth", "observe": True,
+             "rulesets": ["catanatron"]}
+    host.exchange.side_effect = [
+        {"answer": hello, "stderr": ""}, {"answer": hello, "stderr": ""},
+        {"answer": None, "stderr": '{"type":"stats"}\n'}, {},
+        {}, {"answer": hello, "stderr": ""}, {},
+    ]
+    factory = Mock(return_value=host)
+    monkeypatch.setattr(warm, "WarmHost", factory)
+    log = StringIO()
+    with warm.warm_compact256():
+        first = warm.open_peer("compact", osp, log, "unused", transport)
+        with warm.warm_compact256():
+            second = warm.open_peer("compact", osp, StringIO(), "unused", transport)
+            first.send({"type": "after", "game_id": "game"})
+            first.close()
+            second.close()
+        other_game = warm.open_peer("compact", osp, StringIO(), "unused", transport)
+        other_game.close()
+        host.close.assert_not_called()
+    factory.assert_called_once_with("compact")
+    host.close.assert_called_once_with()
+    assert [call.args[0] for call in host.exchange.call_args_list] == [
+        "0", "1", "0", "0", "1", "2", "2",
+    ]
+    assert log.getvalue() == '{"type":"stats"}\n'
+
+
+def test_isolated_compact_transport_uses_stock_process(monkeypatch):
+    from colonist_rl.adapters import compact256_warm as warm
+
+    monkeypatch.setenv(warm.TRANSPORT_VARIABLE, "isolated")
+    osp = SimpleNamespace(OpenSeatAgent=Mock())
+    log = StringIO()
+    transport = warm.transport_identity()
+    assert transport == {"mode": "isolated"}
+    assert warm.open_peer("compact", osp, log, "stock command", transport) is (
+        osp.OpenSeatAgent.return_value
+    )
+    osp.OpenSeatAgent.assert_called_once_with("stock command", log)
