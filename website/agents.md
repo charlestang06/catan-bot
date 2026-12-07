@@ -29,7 +29,7 @@ Keeps the earlier move policy and changes how it offers trades. The plain ladder
 (agent-v11)=
 ### Compact local policy (V11)
 
-Combines small learned models for placements, moves, and trade decisions. Stock V11 and the later counteroffer variant run in a separate Apple Silicon research checkout. [How the two V11 variants differ](v11.md)
+Combines small learned models for placements, moves, and trade decisions. The research checkout runs stock V11 and the later counteroffer variant on Apple Silicon. The counteroffer variant also runs in desktop tabletop Practice. [How the two V11 variants differ](v11.md)
 
 (agent-v12)=
 ### Compact256 native search (V12)
@@ -39,7 +39,7 @@ Searches possible placements and moves using a compact model. A separate native 
 (agent-v13)=
 ### Model-scored trade buyer (V13)
 
-Keeps Compact256 for placements, moves, and seller replies. When the turn owner has a choice of prices, it compares the two price recommendations from V12 and V11. The tagged release runs in the simulator. [How the scored buyer decides what to pay](v13.md)
+Keeps Compact256 for placements, moves, and seller replies. When the turn owner has a choice of prices, it compares the two price recommendations from V12 and V11. The tagged release runs in the simulator. The [tabletop Practice launcher](v13.md#play-the-scored-buyer-in-desktop-practice) runs the same buyer in Swing. [How the scored buyer decides what to pay](v13.md)
 
 ### Experimental neural policy
 

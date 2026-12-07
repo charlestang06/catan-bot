@@ -89,8 +89,15 @@ public final class PlannerClient extends SOCRobotClient {
         if (message instanceof SOCMessageForGame) {
             String game = ((SOCMessageForGame) message).getGame();
             SOCRobotBrain brain = game == null ? null : robotBrains.get(game);
-            if (brain instanceof PlannerBrain)
-                ((PlannerBrain) brain).tradeReplies.observe(message);
+            if (brain instanceof PlannerBrain) {
+                PlannerBrain planner = (PlannerBrain) brain;
+                if (TabletopPractice.isMessage((SOCMessageForGame) message)) {
+                    planner.tabletopUpdate(TabletopPractice.offer(message));
+                    return;
+                }
+                if (!TabletopPractice.enabled(brain.getGame()))
+                    planner.tradeReplies.observe(message);
+            }
         }
         super.treat(message);
     }

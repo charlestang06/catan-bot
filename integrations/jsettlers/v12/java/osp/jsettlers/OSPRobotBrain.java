@@ -11,6 +11,7 @@ import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import colonist.jsettlers.TabletopPractice;
 import soc.game.SOCCity;
 import soc.game.SOCDevCardConstants;
 import soc.game.SOCGame;
@@ -53,7 +54,9 @@ public class OSPRobotBrain extends SOCRobotBrain
     static Map<String, Object> ruleset(SOCGame game)
     {
         boolean trading = ! game.isGameOptionSet("NT");
-        Map<String, Object> ruleset = Json.object("preset", "standard", "player_trading", trading ? "first_accept" : "none", "bank_shortage", "unlimited",
+        boolean tabletop = TabletopPractice.enabled(game);
+        Map<String, Object> ruleset = Json.object("preset", "standard", "player_trading", trading ? (tabletop ? "rulebook" : "first_accept") : "none",
+            "bank_shortage", tabletop ? "rulebook" : "unlimited",
             "bank_rates", "best_only", "robber_victims", "with_cards", "road_building", "forced");
         if (trading)
             ruleset.put("offer_limit", null);
@@ -106,6 +109,8 @@ public class OSPRobotBrain extends SOCRobotBrain
     private String tradeFor;
     // The seat's offers this turn (counted from its roll), and when the seat last saw an offer open
     private int offersThisTurn;
+    private final TabletopBidMemory tabletopBids = new TabletopBidMemory();
+    private long tabletopOfferSentAt, tabletopOfferSentProgress;
     private long offerSeenAt;
     private final RejectedCounterWithdrawal withdrawals = new RejectedCounterWithdrawal();
 
@@ -212,7 +217,7 @@ public class OSPRobotBrain extends SOCRobotBrain
     /** What the brain read of the true game at one moment */
     private static final class Seen
     {
-        int state, acting;
+        int state, acting, turn;
         boolean over, winnerNamed;
         // A free road of a Road Building card to place without a place for it (see OSPGame.strandedFreeRoad)
         boolean stranded;
@@ -228,6 +233,8 @@ public class OSPRobotBrain extends SOCRobotBrain
         Map<String, Object> offer;
         List<Object> answers, picks;
         boolean ourOffer, waiting, trading;
+        boolean tabletop;
+        TabletopPractice.Offer tabletopOffer;
         String prompt;
         SOCTradeOffer rejectedOwnCounter;
         // The seat's resources as read (an offer or counteroffer of the agent's is checked against them)
@@ -255,6 +262,10 @@ public class OSPRobotBrain extends SOCRobotBrain
             seen.over = osp.isOver();
             seen.winnerNamed = truthGame.getPlayerWithWin() != null;
             seen.state = truthGame.getGameState();
+            seen.turn = truthGame.getTurnCount();
+            seen.tabletop = TabletopPractice.enabled(truthGame);
+            if (seen.tabletop)
+                seen.tabletopOffer = TabletopPractice.snapshot(truthGame);
             seen.position = log != null ? log.state() : osp.state(-1);
             seen.acting = osp.acting();
             int seat = osp.seatOf(ourPlayerNumber);
@@ -263,9 +274,10 @@ public class OSPRobotBrain extends SOCRobotBrain
             seen.trading = ! truthGame.isGameOptionSet("NT");
             seen.prompt = osp.prompt();
             seen.offer = seen.over ? null : osp.offer();
-            if (seen.offer != null)
+            if (seen.offer != null && ! seen.tabletop)
                 seen.rejectedOwnCounter = osp.explicitlyRejectedOwnCounter(seat);
-            seen.answers = seen.offer == null ? new ArrayList<>() : osp.answerMoves(seat);
+            seen.answers = seen.offer == null || (seen.tabletop && seen.acting != seat)
+                ? new ArrayList<>() : osp.answerMoves(seat);
             seen.ourOffer = seen.offer != null && Json.integer(seen.offer.get("from")) == seat;
             boolean waiting = false;
             if (seen.ourOffer)
@@ -329,6 +341,17 @@ public class OSPRobotBrain extends SOCRobotBrain
             return;
         if (seen.offer != null)
             offerSeenAt = System.currentTimeMillis();
+        if (seen.tabletop && tabletopOfferSentAt != 0)
+        {
+            if (seen.progress != tabletopOfferSentProgress || seen.offer != null)
+                tabletopOfferSentAt = 0;
+            else if (System.currentTimeMillis() - tabletopOfferSentAt >= TRADE_RETRY_MILLIS)
+            {
+                // A rejected submission produced no protocol step. Retry through the same bid filter.
+                tabletopOfferSentAt = 0;
+                actedAt = -1;
+            }
+        }
         if (trade(seat, seen, state))
             return;
         if (acting != seat || seen.progress == actedAt || legal.isEmpty())
@@ -337,23 +360,36 @@ public class OSPRobotBrain extends SOCRobotBrain
         // MAX_OFFERS_PER_TURN a turn (counted from its roll)
         if ("roll".equals(seen.prompt))
             offersThisTurn = 0;
-        Map<String, Object> trades = seen.trading && "main".equals(seen.prompt) && seen.offer == null && offersThisTurn < MAX_OFFERS_PER_TURN
+        Map<String, Object> trades = seen.trading && "main".equals(seen.prompt) && seen.offer == null
+            && (seen.tabletop || offersThisTurn < MAX_OFFERS_PER_TURN)
             ? Json.object("offer", Json.object("to", others(seat), "left", null)) : null;
         // Right after an offer closed, late answers to it may still come: the decision (which may offer) waits a moment (the
         // next ping looks again)
-        if (trades != null && System.currentTimeMillis() - offerSeenAt < OFFER_SETTLE_MILLIS)
+        if (trades != null && ! seen.tabletop && System.currentTimeMillis() - offerSeenAt < OFFER_SETTLE_MILLIS)
             return;
         decisions++;
         if (seen.log != null)
             seen.log.seatRecord(seat).robotDecided();
         @SuppressWarnings("unchecked")
         List<Object> move = (List<Object>) (legal.size() == 1 && trades == null ? legal.get(0) : ask(seat, legal, seen, trades));
+        if (seen.tabletop && ! tabletopBids.firstAt(seen.turn, seat, seen.position, move))
+        {
+            @SuppressWarnings("unchecked")
+            List<Object> ordinary = (List<Object>) (legal.size() == 1 ? legal.get(0) : ask(seat, legal, seen, null));
+            move = ordinary;
+        }
         actedAt = seen.progress;
         pendingFrom = state;
         if ("offer".equals(move.get(0)))
         {
             offeredAt = System.currentTimeMillis();
-            offersThisTurn++;
+            if (seen.tabletop)
+            {
+                tabletopOfferSentAt = offeredAt;
+                tabletopOfferSentProgress = seen.progress;
+            }
+            else
+                offersThisTurn++;
         }
         firstStep(move, state);
     }
@@ -374,6 +410,16 @@ public class OSPRobotBrain extends SOCRobotBrain
         return offer == null ? null : Json.write(Json.object("from", offer.get("from"), "give", offer.get("give"), "get", offer.get("get"), "to", offer.get("to")), true);
     }
 
+    private static String tradeIdentity(Seen seen)
+    {
+        return seen.tabletopOffer == null ? identity(seen.offer) : Long.toString(seen.tabletopOffer.generation);
+    }
+
+    private static String currentTradeSnapshot(Seen seen)
+    {
+        return tradeIdentity(seen) + ":" + Json.write(seen.offer, true);
+    }
+
     /**
      * Trades between players (player_trading first_accept): an offer to the seat is answered whenever it stands, in any
      * order (with a counteroffer if the agent makes one); the seat's own offer waits for its answers (OFFER_WAIT_MILLIS at
@@ -390,7 +436,7 @@ public class OSPRobotBrain extends SOCRobotBrain
             List<Object> move = tradeMove;
             tradeMove = null;
             boolean answer = ! seen.ourOffer;
-            boolean still = Objects.equals(identity(seen.offer), tradeFor)
+            boolean still = Objects.equals(tradeIdentity(seen), tradeFor)
                 && (answer ? ! seen.answers.isEmpty() && (seen.answers.contains(move) || "counter".equals(move.get(0)))
                     : seen.picks != null && seen.picks.contains(move));
             if (! still)
@@ -400,9 +446,9 @@ public class OSPRobotBrain extends SOCRobotBrain
                 debug("trade decision expired: " + Json.write(move));
                 return seen.offer != null && (! seen.answers.isEmpty() || seen.ourOffer);
             }
-            tradeSnapshot = Json.write(seen.offer, true);
+            tradeSnapshot = currentTradeSnapshot(seen);
             tradeAt = System.currentTimeMillis();
-            tradeStep(move, seen.offer);
+            tradeStep(move, seen.offer, seen.tabletopOffer);
             return true;
         }
         if (seen.offer == null || (seen.answers.isEmpty() && ! seen.ourOffer))
@@ -410,7 +456,7 @@ public class OSPRobotBrain extends SOCRobotBrain
         long now = System.currentTimeMillis();
         // A request about the offer as it stands went out already: wait for the server (or, if it made no step, decide again
         // after a while)
-        if (Json.write(seen.offer, true).equals(tradeSnapshot) && now - tradeAt < TRADE_RETRY_MILLIS)
+        if (currentTradeSnapshot(seen).equals(tradeSnapshot) && now - tradeAt < TRADE_RETRY_MILLIS)
             return true;
         List<Object> moves;
         Map<String, Object> trades = null;
@@ -422,7 +468,7 @@ public class OSPRobotBrain extends SOCRobotBrain
         else
         {
             // The seat's own offer: the answers first
-            if (seen.waiting && now - offeredAt < OFFER_WAIT_MILLIS)
+            if (seen.waiting && (seen.tabletop || now - offeredAt < OFFER_WAIT_MILLIS))
                 return true;
             moves = seen.picks;
         }
@@ -430,7 +476,7 @@ public class OSPRobotBrain extends SOCRobotBrain
         if (seen.log != null)
             seen.log.seatRecord(seat).robotDecided();
         tradeMove = (List<Object>) (moves.size() == 1 && trades == null ? moves.get(0) : ask(seat, moves, seen, trades));
-        tradeFor = identity(seen.offer);
+        tradeFor = tradeIdentity(seen);
         // Sent at the next look, outside the brain's lock (which a server thread may wait for while it holds the game)
         gameEventQ.put(new SOCTimingPing(game.getName()));
         return true;
@@ -440,11 +486,25 @@ public class OSPRobotBrain extends SOCRobotBrain
     // its own terms), or the offerer's pick (taking a counteroffer, which JSettlers makes an accept of the counterer's offer)
     // or withdrawal
     @SuppressWarnings("unchecked")
-    private void tradeStep(List<Object> move, Map<String, Object> offer)
+    private void tradeStep(List<Object> move, Map<String, Object> offer, TabletopPractice.Offer tabletop)
     {
         debug("trade: " + Json.write(move));
         String type = (String) move.get(0);
         Map<String, Object> value = move.size() > 1 ? (Map<String, Object>) move.get(1) : null;
+        if (tabletop != null)
+        {
+            switch (type)
+            {
+            case "respond": TabletopPractice.respond(client, game, tabletop, Boolean.TRUE.equals(value.get("accept"))); break;
+            case "counter": TabletopPractice.counter(client, game, tabletop,
+                OSPGame.resourceSet(value.get("get")), OSPGame.resourceSet(value.get("give"))); break;
+            case "confirm": TabletopPractice.choose(client, game, tabletop,
+                tabletop.reply(osp.playerOf(Json.integer(value.get("partner"))))); break;
+            case "cancel": TabletopPractice.cancel(client, game, tabletop); break;
+            default: throw new IllegalStateException("Unknown tabletop market move " + type);
+            }
+            return;
+        }
         int offerer = osp.playerOf(Json.integer(offer.get("from")));
         switch (type)
         {
@@ -731,7 +791,10 @@ public class OSPRobotBrain extends SOCRobotBrain
         File log = logs == null ? null : new File(logs, game.getName() + "-" + client.getNickname() + ".log");
         record = seen.log.seatRecord(seat);
         gapsAtDecision = seen.gaps;
-        agent = new AgentProcess(List.of(python, "-B", "-m", "colonist_rl", "v12"), log);
+        String tabletopWorker = System.getProperty("osp.tabletop.worker");
+        List<String> command = tabletopWorker == null ? List.of(python, "-B", "-m", "colonist_rl", "v12")
+            : List.of(python, "-B", tabletopWorker, System.getProperty("osp.tabletop.policy"));
+        agent = new AgentProcess(command, log);
         agent.send(Json.object("type", "handshake", "protocol", "osp", "version", 2L));
         Map<String, Object> handshake = receiveOrTimeout(HANDSHAKE_MILLIS, null);
         if ("failure".equals(handshake.get("type")))

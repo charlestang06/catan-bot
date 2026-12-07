@@ -120,6 +120,29 @@ Private draws and chat stay out of the file. Recording starts with a new game.
 
 ## Play a desktop game against V12
 
+For the finite-bank server and a choice of accepted prices and counteroffers,
+run `./integrations/jsettlers/play.sh --tabletop --v12`. Substitute `--v8`, `--v9`,
+or `--v10` to play a Python planner. The [tabletop walkthrough](../../website/run.md#play-tabletop-practice)
+and [V11/V13 setup](../../website/v13.md#play-the-scored-buyer-in-desktop-practice)
+cover the other installations. Developers can set `JSETTLERS_TABLETOP_SOURCE`
+to a local checkout of the fork to rebuild the overlay from local sources.
+
+To test one complete four-seat game on the same local referee, run the launcher
+with a version flag and `--check-game`, for example
+`./integrations/jsettlers/play.sh --tabletop --v13 --check-game`.
+The command prints the recording directory under `runs/jsettlers/`, verifies
+the model identities, winner and finite bank at each decision, and audits
+V13's recorded price choices against the actual payments. The referee recording
+includes private hands and development cards.
+
+With the restored evaluator available, run the focused Python protocol and
+payment tests from the repository root.
+
+```sh
+PYTHONPATH="$COLONIST_V13_EVALUATOR/src:integrations/lanzenbrecher:integrations/jsettlers" \
+  .venv/bin/python -m pytest -q -o pythonpath= integrations/jsettlers/test
+```
+
 On Apple Silicon, configure the authorized native Compact256 package as described in the [V12 setup guide](../../website/run.md). From the repository root, open the Swing client with three V12 opponents.
 
 ```sh

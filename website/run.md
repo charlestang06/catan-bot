@@ -29,6 +29,33 @@ On its first run, the launcher downloads and verifies the JSettlers game engine.
 
 For desktop play with a compact model that searches possible moves, see [install and run Compact256](v12.md#run-compact256-on-apple-silicon). That setup uses a separate native runtime and model package.
 
+### Play tabletop Practice
+
+Start a four-player Swing game with the patched JSettlers referee. The first
+launch needs Git, a JDK and network access to fetch the pinned fork.
+
+```sh
+./integrations/jsettlers/play.sh --tabletop --v10
+```
+
+Choose **Practice Game (against robots)** and sit in any seat. The bank has 19
+cards of each resource. Hover over **Bank/Port** to see how many are left.
+If several players are owed more of one resource than
+the bank holds, all of them miss that resource. A sole claimant takes the
+remaining cards.
+
+Send an offer and the **Choose a trade** window shows each invited player's
+response. The referee gives invited sellers 15 seconds to reply and treats a
+missing reply as a pass. Once the replies are in, select an original price or a
+counteroffer to exchange cards. You can withdraw while waiting. After a deal or withdrawal,
+you can send another offer. The referee places no limit on proposals per turn.
+Compact256 skips a repeated, unsuccessful proposal until the position or terms
+change.
+
+Choose `--v8`, `--v9`, or `--v10` for the Python planners. On Apple Silicon,
+choose `--v12` for native Compact256 or follow the [V11 and V13 desktop setup](v13.md#play-the-scored-buyer-in-desktop-practice)
+for the posterior-counteroffer player and the scored buyer.
+
 ## Reproduce a research comparison
 
 Start with [the research runner walkthrough](method.md#from-manifest-to-result). It explains which settings to freeze, how to run the comparison, and how to read the output.

@@ -98,7 +98,7 @@ class DesktopMarketPolicy:
                 observer(sent.quote, seat, settled=bool(accepted))
 
     def choose(self, request):
-        if len(request) not in (23, 24, 25):
+        if len(request) not in (23, 24, 25, 26):
             raise ValueError("expected 22 Practice fields and a list of market receipts")
         first, turn = request[2], request[6]
         if request[0] is not None:

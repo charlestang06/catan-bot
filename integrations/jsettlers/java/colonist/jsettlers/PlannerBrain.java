@@ -21,10 +21,12 @@ import soc.message.SOCDevCardAction;
 import soc.message.SOCMakeOffer;
 import soc.message.SOCMessage;
 import soc.message.SOCPutPiece;
+import soc.message.SOCRejectOffer;
 import soc.robot.RobberStrategy;
 import soc.robot.SOCRobotBrain;
 import soc.robot.SOCRobotNegotiator;
 import soc.util.CappedQueue;
+import soc.util.CutoffExceededException;
 import soc.util.SOCRobotParameters;
 
 import static colonist.jsettlers.PlannerView.RESOURCES;
@@ -50,6 +52,12 @@ final class PlannerBrain extends SOCRobotBrain {
     private boolean replyingAsCoalition;
     final MarketReplies tradeReplies = new MarketReplies(!dynamicTrading);
     private Integer robberPartner;
+    // Market frames and pending submissions are applied by the brain thread, in wire order.
+    private TabletopPractice.Offer tabletopOffer;
+    private long tabletopClosedThrough;
+    private SOCTradeOffer tabletopPendingOffer;
+    private long tabletopPendingGeneration;
+    private long tabletopSent;
 
     PlannerBrain(PlannerClient client, SOCRobotParameters params, SOCGame game,
             CappedQueue<SOCMessage> messages) {
@@ -114,6 +122,13 @@ final class PlannerBrain extends SOCRobotBrain {
             if (forecastMessages != null) {
                 request = Arrays.copyOf(request, 25);
                 request[24] = forecastMessages.take(ourPlayerData.getResources());
+            }
+            if (!bridge.archivedWorker) {
+                int[] bank = PlannerView.publicBank(game);
+                if (bank != null) {
+                    request = Arrays.copyOf(request, 26);
+                    request[25] = bank;
+                }
             }
             int[] answer = bridge.choose(request);
             if (answer.length == 12 && answer[0] == (dynamicTrading ? -2 : -1) && propose) {
@@ -183,6 +198,15 @@ final class PlannerBrain extends SOCRobotBrain {
         int owner = game.getCurrentPlayerNumber();
         if (game.getTurnCount() <= 0 || owner == lastTurnOwner)
             return;
+        if (TabletopPractice.enabled(game)) {
+            if (tabletopOffer != null) {
+                tabletopClosedThrough = tabletopOffer.generation;
+                tabletopOffer = null;
+            }
+            if (tabletopPendingOffer != null)
+                finishTabletopWait();
+            tradeReplies.expire();
+        }
         if (lastTurnOwner >= 0) {
             developmentEvents.add(new Object[] {++sequence, "END_TURN", lastTurnOwner});
             recentTurnEnds.addLast(sequence);
@@ -311,14 +335,7 @@ final class PlannerBrain extends SOCRobotBrain {
         addRoadBuilding(menu);
         boolean monopoly = game.canPlayMonopoly(pn) && rejectedPlayDevCardType != SOCDevCardConstants.MONO;
         boolean plenty = game.canPlayDiscovery(pn) && rejectedPlayDevCardType != SOCDevCardConstants.DISC;
-        for (int i = 0; i < RESOURCES.length; i++) {
-            int resource = RESOURCES[i];
-            if (monopoly)
-                menu.add(new Choice("PLAY_MONOPOLY", null, null, resource, null, null, null));
-            if (plenty)
-                for (int j = i; j < RESOURCES.length; j++)
-                    menu.add(new Choice("PLAY_YEAR_OF_PLENTY", null, null, resource, RESOURCES[j], null, null));
-        }
+        PlannerView.addResourceCardChoices(game, menu, monopoly, plenty);
     }
 
     private void addRoadBuilding(List<Choice> menu) {
@@ -345,6 +362,10 @@ final class PlannerBrain extends SOCRobotBrain {
     @Override
     protected void planAndDoActionForPLAY1() {
         plannerRoadBuilding = false;
+        TabletopPractice.Offer market = tabletopOffer;
+        if (TabletopPractice.enabled(game) && (tabletopPendingOffer != null
+                || (market != null && market.owner == ourPlayerNumber)))
+            return;
         if (dynamicTrading && waitingForTradeResponse)
             return;
         boolean propose = robotParameters.getTradeFlag() == 1 && !game.isGameOptionSet("NT")
@@ -414,7 +435,8 @@ final class PlannerBrain extends SOCRobotBrain {
             SOCResourceSet picks = decisionMaker.getResourceChoices();
             picks.clear();
             picks.add(1, action.resource);
-            picks.add(1, action.second);
+            if (action.second != null)
+                picks.add(1, action.second);
             expectWAITING_FOR_DISCOVERY = true;
             playCard(SOCDevCardConstants.DISC);
             break;
@@ -517,6 +539,11 @@ final class PlannerBrain extends SOCRobotBrain {
 
     @Override
     protected void handleMAKEOFFER(SOCMakeOffer message) {
+        if (TabletopPractice.enabled(game)) {
+            if (message instanceof TabletopMarketWake)
+                handleTabletopMarket(((TabletopMarketWake) message).market);
+            return;
+        }
         // Keep JSettlers' current-offer checks and replies. The team has no
         // reason to wait for a human response before deciding.
         replyingAsCoalition = coalition() != null;
@@ -598,6 +625,64 @@ final class PlannerBrain extends SOCRobotBrain {
                 ? SOCRobotNegotiator.ACCEPT_OFFER : SOCRobotNegotiator.REJECT_OFFER;
     }
 
+    /** Wake the robot's own thread when a public market snapshot changes. */
+    void tabletopUpdate(TabletopPractice.Offer market) {
+        if (market == null)
+            return;
+        try {
+            gameEventQ.put(new TabletopMarketWake(game, market));
+        } catch (CutoffExceededException overloaded) {
+            System.err.println("Tabletop Practice market update dropped for " + ourPlayerName);
+        }
+    }
+
+    static final class TabletopMarketWake extends SOCMakeOffer {
+        final TabletopPractice.Offer market;
+
+        TabletopMarketWake(SOCGame game, TabletopPractice.Offer market) {
+            super(game.getName(), market.standardOffer(game));
+            this.market = market;
+        }
+    }
+
+    private void handleTabletopMarket(TabletopPractice.Offer market) {
+        if (ourPlayerData == null || market.generation <= tabletopClosedThrough
+                || (tabletopOffer != null && market.generation < tabletopOffer.generation))
+            return;
+        tradeReplies.observeTabletop(market);
+        if (!"open".equals(market.outcome)) {
+            tabletopOffer = null;
+            tabletopClosedThrough = market.generation;
+            if (market.generation == tabletopPendingGeneration)
+                finishTabletopWait();
+            return;
+        }
+        tabletopOffer = market;
+        if (tabletopPendingOffer != null && tabletopPendingGeneration == 0
+                && market.matches(tabletopPendingOffer))
+            tabletopPendingGeneration = market.generation;
+        if (market.generation == tabletopSent)
+            return;
+        int next = market.nextSeller(game.maxPlayers);
+        if (next == ourPlayerNumber) {
+            tabletopSent = market.generation;
+            int choice = considerOffer(market.standardOffer(game));
+            TabletopPractice.respond(client, game, market, choice == SOCRobotNegotiator.ACCEPT_OFFER);
+        } else if (market.owner == ourPlayerNumber && next == -1) {
+            tabletopSent = market.generation;
+            for (int offset = 1; offset < game.maxPlayers; offset++) {
+                TabletopPractice.Reply reply = market.reply((market.owner + offset) % game.maxPlayers);
+                // These legacy planners price original offers only, and take the first willing seller.
+                if (reply != null && "willing".equals(reply.kind)
+                        && ourPlayerData.getResources().contains(reply.give)) {
+                    TabletopPractice.choose(client, game, market, reply);
+                    return;
+                }
+            }
+            TabletopPractice.cancel(client, game, market);
+        }
+    }
+
     private SOCTradeOffer outgoingTrade(int[] answer) {
         int target = answer[1];
         if (!dynamicTrading && (target < 0 || target >= game.maxPlayers))
@@ -625,9 +710,40 @@ final class PlannerBrain extends SOCRobotBrain {
     }
 
     @Override
+    protected void handleREJECTOFFER(SOCRejectOffer message) {
+        if (TabletopPractice.enabled(game)
+                && message.getReasonCode() == SOCRejectOffer.REASON_CANNOT_MAKE_OFFER
+                && message.getPlayerNumber() == ourPlayerNumber) {
+            if (tabletopPendingOffer != null && tabletopPendingGeneration == 0) {
+                tradeReplies.expire();
+                finishTabletopWait();
+            }
+            return;
+        }
+        super.handleREJECTOFFER(message);
+    }
+
+    @Override
+    protected void handleTradeResponse(int seat, boolean accepted) {
+        // The stock acceptance updates resource holdings before the referee's typed close.
+        if (!TabletopPractice.enabled(game))
+            super.handleTradeResponse(seat, accepted);
+    }
+
+    @Override
     protected void tradeStopWaitingClearOffer() {
+        if (TabletopPractice.enabled(game))
+            return;  // Only an exact referee close, rejected submission, or turn change releases the wait.
         tradeReplies.expire();
         super.tradeStopWaitingClearOffer();
+    }
+
+    private void finishTabletopWait() {
+        tabletopPendingOffer = null;
+        tabletopPendingGeneration = 0;
+        waitingForTradeResponse = false;
+        counter = 0;
+        ourPlayerData.setCurrentOffer(null);
     }
 
     private void sendOffer(SOCTradeOffer offer, boolean trackMarketReply) {
@@ -635,6 +751,8 @@ final class PlannerBrain extends SOCRobotBrain {
             offersThisTurn = 0;
         offeredTurn = game.getTurnCount();
         offersThisTurn++;
+        if (TabletopPractice.enabled(game))
+            tabletopPendingOffer = new SOCTradeOffer(offer);
         ourPlayerData.setCurrentOffer(offer);
         Arrays.fill(offerRejections, false);
         waitingForTradeResponse = true;

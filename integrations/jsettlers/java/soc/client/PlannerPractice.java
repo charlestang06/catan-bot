@@ -6,6 +6,7 @@ package soc.client;
 
 import colonist.jsettlers.PlannerClient;
 import colonist.jsettlers.PracticeReplayServer;
+import colonist.jsettlers.TabletopPractice;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.nio.file.Paths;
@@ -28,7 +29,7 @@ public class PlannerPractice extends SOCPlayerClient {
             network.practiceServer = createPracticeServer();
             network.practiceServer.start();
         }
-        return super.startPracticeGame(name, options, mainPanelActive);
+        return super.startPracticeGame(name, TabletopPractice.classicOptions(options), mainPanelActive);
     }
 
     protected SOCServer createPracticeServer() {

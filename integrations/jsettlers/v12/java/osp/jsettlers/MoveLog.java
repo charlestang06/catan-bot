@@ -18,10 +18,12 @@ import java.util.Objects;
 import java.util.TreeMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import colonist.jsettlers.TabletopPractice;
 import soc.game.SOCDevCardConstants;
 import soc.game.SOCGame;
 import soc.game.SOCPlayer;
 import soc.game.SOCPlayingPiece;
+import soc.game.SOCResourceSet;
 import soc.message.SOCAcceptOffer;
 import soc.message.SOCBankTrade;
 import soc.message.SOCChoosePlayer;
@@ -116,8 +118,12 @@ final class MoveLog
                 for (int copy = 2; ! file.createNewFile(); copy++)
                     file = new File(dir, name + "-" + copy + ".jsonl");
                 record = new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8);
-                write(Json.object("type", "before", "game_id", gameId, "players", (long) game.maxPlayers, "jsettlers_first", (long) osp.first,
-                    "ruleset", OSPRobotBrain.ruleset(game), "seed", (long) seed, "board", osp.board.boardJson(), "state", start));
+                Map<String, Object> header = Json.object("type", "before", "game_id", gameId, "players", (long) game.maxPlayers,
+                    "jsettlers_first", (long) osp.first, "ruleset", OSPRobotBrain.ruleset(game),
+                    "seed", (long) seed, "board", osp.board.boardJson(), "state", start);
+                if (TabletopPractice.enabled(game))
+                    header.put("public_practice_observations", PublicPracticeObservations.ENABLED);
+                write(header);
             }
             catch (IOException e)
             {
@@ -381,7 +387,7 @@ final class MoveLog
                     turns++;
             }
             closedAfter = false;
-            if (request.seat >= 0)
+            if (request.seat >= 0 || TabletopPractice.isMessage(request.message))
                 handled(request.message, request.seat, request.before, after, request.legal, request.offererLegal, request.mustDiscard);
             // A withdrawn offer JSettlers still holds is closed from now on: the next request starts from the state without it
             last = closedAfter ? osp.state(-1) : after;
@@ -433,6 +439,11 @@ final class MoveLog
         boolean monopolyPick = message.getType() == SOCMessage.PICKRESOURCETYPE && "play_monopoly".equals(pendingKind);
         if (before.equals(after) && ! monopolyPick)
             return;
+        if (TabletopPractice.enabled(game) && (isTrade(message) || TabletopPractice.isMessage(message)))
+        {
+            tabletopTrade(seat, before, after, legal);
+            return;
+        }
         if (isTrade(message))
         {
             traded(message, seat, before, after, legal, offererLegal);
@@ -574,6 +585,118 @@ final class MoveLog
             // A request no protocol move makes changed the game
             gaps++;
         }
+    }
+
+    /** The server can reveal several buffered replies at once. Replay each in rulebook order. */
+    @SuppressWarnings("unchecked")
+    private void tabletopTrade(int sender, Map<String, Object> before, Map<String, Object> after, List<Object> legal)
+    {
+        TabletopPractice.Offer update = TabletopPractice.lastUpdate(game);
+        Map<String, Object> existing = (Map<String, Object>) before.get("offer");
+        requireTabletop(update != null, "missing market update");
+        int owner = osp.seatOf(update.owner);
+        Map<String, Object> published = osp.tabletopInvitation(update);
+        if (existing == null)
+        {
+            requireTabletop(sender == owner && "open".equals(update.outcome) && published.equals(after.get("offer")),
+                "unexpected opening or preanswered invitation");
+            step(owner, Json.array("offer", Json.object("give", published.get("give"), "get", published.get("get"),
+                "to", published.get("to"))), null, before, legal);
+            return;
+        }
+        for (String field : new String[] {"from", "to", "give", "get"})
+            requireTabletop(Objects.equals(existing.get(field), published.get(field)), "replaced live invitation");
+
+        Map<String, Object> state = OSPGame.copy(before);
+        boolean payable = false;
+        for (int offset = 1; offset < game.maxPlayers; offset++)
+        {
+            int seat = (owner + offset) % game.maxPlayers;
+            TabletopPractice.Reply reply = update.reply(osp.playerOf(seat));
+            if (reply == null || "pending".equals(reply.kind))
+                continue;
+            payable |= reply.payable();
+            osp.appendTabletopReply(published, reply);
+            if (! OSPGame.pending(existing, seat))
+                continue;
+            requireTabletop(seat == Json.integer(state.get("current")), "nonclockwise reply became public");
+            List<Object> action = "counter".equals(reply.kind)
+                ? Json.array("counter", Json.object("give", OSPGame.cardSet(reply.give), "get", OSPGame.cardSet(reply.get)))
+                : Json.array("respond", Json.object("accept", "willing".equals(reply.kind)));
+            step(seat, action, null, state, sender == seat ? legal : null);
+            state = stateAfterTabletopReply(state, published, owner);
+        }
+        if ("open".equals(update.outcome))
+        {
+            requireTabletop(state.equals(after), "revealed reply differs from live position");
+            return;
+        }
+        requireTabletop(after.get("offer") == null && Json.integer(state.get("current")) == owner,
+            "closed invitation with pending replies");
+        switch (update.outcome)
+        {
+        case "settled":
+        {
+            TabletopPractice.Reply paid = update.choice();
+            requireTabletop(paid != null && sender == owner, "payment has no unambiguous selected reply");
+            int partner = osp.seatOf(paid.seat);
+            checkTabletopPayment(state, after, owner, partner, paid);
+            step(owner, Json.array("confirm", Json.object("partner", (long) partner)), null, state, legal);
+            break;
+        }
+        case "no_partner":
+        case "cancelled":
+        case "expired":
+            requireTabletop(withoutOffer(state).equals(after), "unpaid invitation changed the position");
+            if (payable)
+                step(owner, Json.array("cancel"), null, state, sender == owner ? legal : null);
+            break;
+        default:
+            throw new IllegalStateException("Unknown tabletop market outcome " + update.outcome);
+        }
+    }
+
+    private Map<String, Object> stateAfterTabletopReply(Map<String, Object> state, Map<String, Object> offer, int owner)
+    {
+        Map<String, Object> next = OSPGame.copy(state);
+        next.put("offer", OSPGame.copy(offer));
+        for (int offset = 1; offset < game.maxPlayers; offset++)
+        {
+            int seller = (owner + offset) % game.maxPlayers;
+            if (OSPGame.pending(offer, seller))
+            {
+                next.put("current", (long) seller);
+                next.put("prompt", "answer_offer");
+                return next;
+            }
+        }
+        next.put("current", (long) owner);
+        next.put("prompt", "pick_partner");
+        return next;
+    }
+
+    private void checkTabletopPayment(Map<String, Object> before, Map<String, Object> after, int owner, int partner,
+                                      TabletopPractice.Reply price)
+    {
+        requireTabletop(Objects.equals(before.get("bank"), after.get("bank")), "domestic settlement changed the bank");
+        for (int seat = 0; seat < game.maxPlayers; seat++)
+        {
+            SOCResourceSet expected = OSPGame.resourceSet(hand(before, seat));
+            if (seat == owner || seat == partner)
+            {
+                SOCResourceSet given = seat == owner ? price.give : price.get;
+                requireTabletop(expected.contains(given), "unfunded payment");
+                expected.subtract(given);
+                expected.add(seat == owner ? price.get : price.give);
+            }
+            requireTabletop(expected.equals(OSPGame.resourceSet(hand(after, seat))), "wallet delta differs from receipt");
+        }
+    }
+
+    private static void requireTabletop(boolean condition, String problem)
+    {
+        if (! condition)
+            throw new IllegalStateException("Tabletop trade history: " + problem);
     }
 
     /**
@@ -786,13 +909,34 @@ final class MoveLog
             seats.add(line);
         }
         result = Json.object("seed", (long) seed, "moves", (long) steps.size(), "turns", (long) turns, "seats", seats);
-        write(Json.object("type", "after", "game_id", gameId, "winner", winner, "vp", vp, "truncated", winner == null,
-            "rounds", (long) game.getRoundCount(), "result", result, "state", state));
+        Map<String, Object> after = Json.object("type", "after", "game_id", gameId, "winner", winner, "vp", vp, "truncated",
+            winner == null, "rounds", (long) game.getRoundCount(), "result", result, "state", state);
+        if (TabletopPractice.enabled(game))
+            after.put("final_resource_totals", finalResourceTotals(state));
+        write(after);
         System.err.println(Json.write(Json.object("type", "osp-result", "game_id", gameId, "players", players, "winner", winner, "vp", vp,
             "rounds", (long) game.getRoundCount(), "gaps", (long) gaps, "result", result)));
         close();
         // A game whose Open Seat seat failed counts toward the run's stop rule
         FailureLimit.ended(result);
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> finalResourceTotals(Map<String, Object> state)
+    {
+        Map<String, Object> bank = new LinkedHashMap<>(), hands = new LinkedHashMap<>();
+        Map<String, Object> stock = (Map<String, Object>) state.get("bank");
+        for (String name : stock.keySet())
+        {
+            if ("development".equals(name))
+                continue;
+            long held = 0;
+            for (int seat = 0; seat < game.maxPlayers; seat++)
+                held += Json.integer(hand(state, seat).getOrDefault(name, 0L));
+            bank.put(name, stock.get(name));
+            hands.put(name, held);
+        }
+        return Json.object("bank", bank, "hands_total", hands);
     }
 
     // The CPU time of each robot brain's thread in this game so far, by robot name (JSettlers' brains and ours name their

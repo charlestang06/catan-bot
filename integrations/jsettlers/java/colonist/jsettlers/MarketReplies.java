@@ -20,6 +20,7 @@ final class MarketReplies {
     private int sequence, turn;
     private boolean echoed;
     private boolean[] declined;
+    private long tabletopGeneration;
 
     MarketReplies(boolean directed) {
         this.directed = directed;
@@ -31,6 +32,31 @@ final class MarketReplies {
         turn = quoteTurn;
         echoed = false;
         declined = new boolean[sent.getTo().length];
+        tabletopGeneration = 0;
+    }
+
+    synchronized void observeTabletop(TabletopPractice.Offer market) {
+        if (offer == null || !market.matches(offer))
+            return;
+        if (tabletopGeneration == 0 && "open".equals(market.outcome)) {
+            tabletopGeneration = market.generation;
+            echoed = true;  // The tabletop opening snapshot can precede the stock MAKEOFFER echo.
+        }
+        if (tabletopGeneration != market.generation)
+            return;
+        for (TabletopPractice.Reply reply : market.replies) {
+            if ("declined".equals(reply.kind) && invited(reply.seat) && !declined[reply.seat]) {
+                receipts.add(new int[] {sequence, turn, reply.seat, 0});
+                declined[reply.seat] = true;
+            }
+        }
+        if ("settled".equals(market.outcome)) {
+            TabletopPractice.Reply paid = market.choice();
+            if (paid != null && "willing".equals(paid.kind) && invited(paid.seat))
+                receipts.add(new int[] {sequence, turn, paid.seat, 1});
+        }
+        if (!"open".equals(market.outcome))
+            expire();
     }
 
     synchronized void expire() {

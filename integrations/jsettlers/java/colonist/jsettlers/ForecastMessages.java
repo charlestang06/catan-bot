@@ -24,7 +24,8 @@ final class ForecastMessages extends CappedQueue<SOCMessage> {
 
     @Override public SOCMessage get() {
         SOCMessage msg = source.get();
-        record(msg);
+        if (!(msg instanceof PlannerBrain.TabletopMarketWake))
+            record(msg);
         return msg;
     }
     @Override public void put(SOCMessage msg) throws CutoffExceededException { source.put(msg); }
