@@ -1,0 +1,21 @@
+# Compare the two V11 seller decisions together on Compact256
+
+The candidate keeps the released V13 physical planner and price-scored buyer. As the off-turn seller it keeps native's acceptance. When native declines or counters, it takes an original that V11 would accept on the same legal menu. When V11 counters, it uses that revision only if its funding is guaranteed and it adds a purchase family for the seller under the existing positive-seller rule. Otherwise native's reply stands.
+
+Six policies play the same physical seat on each board. The controls are native V12, released V11, the V13 buyer with ordinary native selling, the V13 buyer with only the positive-family rule, and the V13 buyer with only the original-acceptance rule. All arms face one native V12 followed clockwise by two released V11s. The standard production evaluator rotates through all four seats under its three-invitation market and 4,000-step limit. The worker searches with 256 visits. Run one worker under the common exclusive lease. Keep the frozen source, runtime, manifests, common cache, seat order and market settings through both stages.
+
+This is a separate prospective study on fresh development boards. The earlier five-policy study keeps its registration, seeds and grading. None of its games may be reported under this registration. The six-policy study measures each component alongside the combined player in one run.
+
+## Technical stage
+
+Boards 902739010 through 902739013 give 96 games. Each must resolve with valid market and native-worker receipts, zero replica losses, repairs or fallbacks, and zero buyer scorer errors. At least two boards must contain an actual buyer disagreement scored by the candidate. Require actual payments to the candidate at the changed original on two boards and at a qualified revision on at least one board. Report other-supplier payments and withdrawals for each branch independently. The seller's actual wallet after a paid revision must have the additional purchase family recorded at the decision.
+
+## First development screen
+
+Boards 902739100 through 902739111 give 288 games. Enrollment requires the complete passing terminal grade from the technical stage. Require all 288 games resolved, valid receipts, no worker losses or repairs and no scorer errors. Report fallbacks and exclude them from strict pairs. On the all-six common strict seats, require a paid changed original on at least two boards and a paid changed qualified revision on at least two boards.
+
+On both stages require the candidate's p95 for bidding through its next physical move and its p95 for all seller replies to be at most 1.2 times the corresponding native V12 p95. Each recorded ordinary or forced seller reply contributes one timing sample. Require the count to match the referee's response count for every assignment. Include the measured cold cost and report the warm bounds and service startup separately. A synchronization repair means a rebuild, resynchronization or forced resynchronization request. Report routine replica patches separately and exclude them from the patch-free cohort.
+
+Over all 48 matched assignments require two net wins against each of V12 and V11, and one net win against each of V13 and the two single-rule sellers. Require no worse mean finishing place against each of the five controls, nonnegative net wins on strict matched pairs against every control, and at least one gained win on each of two different boards against V12. Report wins gained and reversed separately. For each arm report unresolved games, resource transfers, actual market participation, worker health and timing. Show all-resolved, strict, and strict patch-free comparisons.
+
+The interaction in win probability is the combined arm minus each single-rule arm plus the released V13 buyer. Estimate it on the same board and seat across all four policies. Report it descriptively alongside the direct comparisons with both parents. Resample 30,000 complete physical boards with seed 902739888, carrying all seats and arms together for every interval. A passing screen supports an independently frozen repeat. A release strength claim requires subsequent independent confirmation against both releases.
