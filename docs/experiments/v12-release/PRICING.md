@@ -169,6 +169,16 @@ Across the two development screens, the buyer won 34/112, native V12 won 30/112 
 
 Both screens qualified the buyer for the 160-board confirmation. Each player gets 640 assignments on fresh boards. Against each release the registered criteria require at least an eight-point gain overall and a four-point gain on at least 608 strict pairs, with positive lower 95% bounds for both gains. Mean finishing place must also be at least as good as each release.
 
+The published actor and receipt replay reproduce all 385 reviewed menus on the independent repeat. The replay verifies the predictions, the recorded final choice and the separate referee cash totals. An authorized installation can restore the 256-file evaluator and run the original manifest through the shared runner. [Reproduce the scored buyer and inspect one actual trade](../../../research/scored-buyer/README.md)
+
+### Desktop counteroffer replay
+
+Across three completed JSettlers Practice tables, 51 original offers settled immediately, 46 revised offers were paid and 31 buyer cancellations closed unpaid. Wallet changes reconciled for all 128 closures. Of 77 recorded buyer-choice frames, 75 had a live counteroffer. None still had a pending original acceptance.
+
+Replaying the scored buyer at 17 archived native requests retained the native action on every menu. Seven were agreements with V11. On the ten disagreements the scorer could access the buyer's public hand posterior, but the unlimited Practice bank supplies no finite stock vector. All ten reached the public-world check and kept native before making a value request. The replay supplied zero predictions and measures no change in desktop win rate.
+
+An event-derived ledger reconciled public resource circulation on all 1,269 frames. It recovered at least one posterior hand assignment consistent with both the recorded circulation and sellers' funding on 15 of the 17 menus, including nine disagreements. Circulation exceeded 19 for one resource on five frames. The finite-bank scorer takes five numeric stock inputs, so reproducing circulation addresses only part of a desktop port. [Practice replay totals, source and portable verifier](../v13-pricing/w10-practice-fit.zip)
+
 ### Released players across the mixed studies
 
 Across 192 development boards in 15 stages, released native V12 won 264/768 and released V11 won 186/768. Native gained 171 wins and gave up 93 on matched seats. Its paired lead was +10.16 percentage points (95% interval +6.12 to +14.32, resampling boards within each stage). On 734 strict pairs without replica patches, native won 245 to 174 for a gain of +9.67 points (+5.58 to +13.90). The scored buyer’s own strength screens cover 28 of these boards. [192-board release comparison and grader](../v13-pricing/pooled-release-through-w10-repeat.zip)
