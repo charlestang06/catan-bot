@@ -1,0 +1,22 @@
+diff --git a/catan_engine/src/python.rs b/catan_engine/src/python.rs
+index 347603d..e58d77f 100644
+--- a/catan_engine/src/python.rs
++++ b/catan_engine/src/python.rs
+@@ -475,6 +475,17 @@ impl PyState {
+         self.inner.decide_vnet_trades(&net.inner, &layout.inner, depth, 20000, k, any, top, cap, pm).action.map(to_canon)
+     }
+ 
++    // The production referee can expose a smaller legal root menu.
++    #[pyo3(signature = (net, layout, depth, k, any, top, cap, pm))]
++    fn ranked_vnet_trades(&self, net: &PyValueNet, layout: &PyLayout, depth: u32, k: usize, any: usize, top: usize, cap: usize, pm: usize) -> Vec<Canon> {
++        let decision = self.inner.decide_vnet_trades(&net.inner, &layout.inner, depth, 20000, k, any, top, cap, pm);
++        let mut root = decision.root;
++        root.sort_by(|a, b| b.1.total_cmp(&a.1));
++        let mut ranked: Vec<_> = decision.action.into_iter().map(to_canon).collect();
++        ranked.extend(root.into_iter().filter(|(action, _)| Some(*action) != decision.action).map(|(action, _)| to_canon(action)));
++        ranked
++    }
++
+     /// playable_actions minus domestic trade offers (what the searches branch over).
+     fn search_actions(&self) -> Vec<Canon> {
+         self.inner.search_actions().into_iter().map(to_canon).collect()

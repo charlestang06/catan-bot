@@ -61,7 +61,16 @@ class V9MatchDriver(_MatchDriver):
             self.lanzen = CompactTable(self.env, self.lanzen_seed)
         return self.lanzen.seat(seat)
 
+    def catanrl_v2_seat(self):
+        from .adapters.catanrl_v2 import CatanrlV2Worker
+
+        if not hasattr(self, "catanrl_v2"):
+            self.catanrl_v2 = CatanrlV2Worker(self.env)
+        return self.catanrl_v2
+
     def close(self, winner=None):
+        if hasattr(self, "catanrl_v2"):
+            self.catanrl_v2.close()
         if self.lanzen is None:
             return {}
         table, self.lanzen = self.lanzen, None

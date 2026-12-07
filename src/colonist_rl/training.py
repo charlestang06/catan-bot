@@ -396,11 +396,14 @@ def _lineup(value, *, allow_native=False):
 
     allowed = ("random", "heuristic", "historical", "greedy_no_trade")
     if allow_native:
+        from .adapters.catanatron_players import CATANATRON_PLAYERS
+        from .adapters.catanrl_v2 import CATANRL_V2
+        from .adapters.v89w import V89W
         from .adapters.compact256_runtime import COMPACT256_SELECTORS
         from .adapters.lanzenbrecher import LANZENBRECHER
         from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
 
-        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER) + COMPACT256_SELECTORS
+        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER, CATANRL_V2, V89W) + COMPACT256_SELECTORS + CATANATRON_PLAYERS
     if len(value) != 3 or any(p not in allowed for p in value):
         raise ValueError(
             f"opponent_lineup requires three entries from {', '.join(allowed)}"
@@ -439,6 +442,10 @@ class _MatchDriver:
         self._focal_offer_id = None
         self.trade_responses = 0
         self.policies = {}
+        from .adapters.catanatron_players import CATANATRON_PLAYERS, CatanatronMenuPlayer
+        from .adapters.catanrl_v2 import CATANRL_V2
+        from .adapters.v89w import V89W, V89wPlayer
+
         lineup = _lineup(opponent_lineup, allow_native=allow_native)
         from .adapters.lanzenbrecher import LANZENBRECHER
         from .adapters.compact256_runtime import COMPACT256_SELECTORS
@@ -480,6 +487,15 @@ class _MatchDriver:
                 from .dynamic_play import dynamic_v9_player
 
                 self.policies[p] = dynamic_v9_player(kind)
+                continue
+            if kind in CATANATRON_PLAYERS:
+                self.policies[p] = CatanatronMenuPlayer(kind, p, seed * 97 + p)
+                continue
+            if kind == CATANRL_V2:
+                self.policies[p] = self.catanrl_v2_seat()
+                continue
+            if kind == V89W:
+                self.policies[p] = V89wPlayer(env, p)
                 continue
             if kind in COMPACT256_SELECTORS:
                 self.policies[p] = self.compact256_seat(p)

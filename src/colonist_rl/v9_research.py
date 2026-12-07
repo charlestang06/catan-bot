@@ -65,11 +65,17 @@ def identity():
 
 
 def _lineup_identity(players):
+    from .adapters.catanrl_v2 import CATANRL_V2, identity as catanrl_identity
+    from .adapters.v89w import V89W, identity as v89w_identity
     from .adapters.compact256_runtime import compact_identity
     from .adapters.lanzenbrecher import LANZENBRECHER
     from .adapters.lanzenbrecher import identity as lanzen_identity
 
     runtime = identity()
+    if CATANRL_V2 in players:
+        runtime[CATANRL_V2] = catanrl_identity()
+    if V89W in players:
+        runtime[V89W] = v89w_identity()
     if LANZENBRECHER in players:
         runtime[LANZENBRECHER] = lanzen_identity()
     if any(name in COMPACT256_SELECTORS for name in players):
@@ -85,6 +91,9 @@ def _neural_identity():
 
 
 def validate(spec):
+    from .adapters.catanatron_players import CATANATRON_PLAYERS
+    from .adapters.catanrl_v2 import CATANRL_V2
+    from .adapters.v89w import V89W
     from .adapters.lanzenbrecher import LANZENBRECHER
     from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
 
@@ -110,7 +119,7 @@ def validate(spec):
                    or (p not in supported and p != POLICY_ID) for n, p in arms.items())
             or spec["reference"] not in arms):
         raise ValueError("declare at least two named supported arms and a reference")
-    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER}
+    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, CATANRL_V2, V89W, *CATANATRON_PLAYERS}
     lineup = spec["opponent_lineup"]
     if (not isinstance(lineup, list) or len(lineup) != 3
             or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):
