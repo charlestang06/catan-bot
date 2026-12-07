@@ -180,6 +180,8 @@ class CompactTable(LanzenTable):
             if (type(searches) is not int or searches < 0
                     or report.get("iterations") != VISITS * searches):
                 raise RuntimeError("Compact256 search receipt differs from its assigned visits")
+            if self.identity["transport"]["mode"] == "warm" and "cpu_seconds" in report:
+                report["shared_process_cpu_seconds"] = report.pop("cpu_seconds")
             report["model"] = self.identity
         return reports
 
