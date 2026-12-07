@@ -98,16 +98,19 @@ def _validate_board(board: BoardSpec) -> None:
             raise PerceptionError("invalid port")
 
 
+# Fields added to observation v1 with a backwards-compatible null default.
+OPTIONAL_OBSERVATION_FIELDS = frozenset({"hand_posterior", "legal_move_preset"})
+
+
 def observation_to_dict(view: Observation) -> dict[str, Any]:
     """Return a JSON-ready, detached, versioned player-view export."""
     if not isinstance(view, Observation) or view.schema_version != 1:
         raise PerceptionError("unsupported observation schema")
     try:
         record = asdict(view)
-        if view.hand_posterior is None:
-            del record["hand_posterior"]
-        if view.legal_move_preset is None:
-            del record["legal_move_preset"]
+        for field in OPTIONAL_OBSERVATION_FIELDS:
+            if record[field] is None:
+                del record[field]
         payload = json.loads(json.dumps(record, allow_nan=False))
     except (TypeError, ValueError) as error:
         raise PerceptionError("observation is not finite JSON data") from error

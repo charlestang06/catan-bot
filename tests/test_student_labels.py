@@ -546,8 +546,9 @@ def legacy_component_bytes(data):
     for episode in payload["episodes"]:
         for sample in episode["samples"]:
             observation = asdict(sample["observation"])
-            # These historical v1 samples predate the optional forecast field.
-            assert observation.pop("hand_posterior", None) is None
+            # These historical v1 samples predate both optional fields.
+            assert observation.pop("hand_posterior") is None
+            assert observation.pop("legal_move_preset") is None
             sample["observation"] = {
                 "format": "colonist-rl.observation",
                 "version": 1,

@@ -1,10 +1,12 @@
 # Self-supervised forecasting and playing strength in v8
 
+[Restore the original evidence files](../../../research/archives.md) before running archived commands that read them.
+
 On 256 fresh boards the expanded forecast reduced point-gain log loss by **16.1%** and imminent-win log loss by **10.4%** against the frozen pilot. The selected robber policy won **248 of 768 matched games**, five more than stock v8. The estimated playing-strength difference was **+0.65 percentage points** with a 95% paired interval of **−2.34 to +3.65**. This supports keeping the forecast checkpoint and leaves a playing-strength gain unconfirmed.
 
 ## Forecast accuracy
 
-Across 2,560 distinct stock-v8 layouts, the collector recorded 41,204 end turns. The 1,920 training layouts contributed 28,915 nonterminal transitions and **86,745 rival point-gain labels**, up from 11,607 in the pilot. The intervals resample whole boards and refer to expanded minus pilot loss. [Compressed game observations](games.jsonl.gz) · [Saved weights](expanded.pt) · [All controls and intervals](results.json)
+Across 2,560 distinct stock-v8 layouts, the collector recorded 41,204 end turns. The 1,920 training layouts contributed 28,915 nonterminal transitions and **86,745 rival point-gain labels**, up from 11,607 in the pilot. The intervals resample whole boards and refer to expanded minus pilot loss. [Compressed game observations](../../../research/archives.md) · [Saved weights](expanded.pt) · [All controls and intervals](results.json)
 
 | Holdout | Forecast | Frozen pilot | Expanded | Relative reduction | Paired difference, 95% interval |
 |---|---|---:|---:|---:|---:|

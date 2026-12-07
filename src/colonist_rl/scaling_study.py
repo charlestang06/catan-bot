@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from .adapters.observation_io import observation_to_dict
+from .adapters.observation_io import OPTIONAL_OBSERVATION_FIELDS, observation_to_dict
 from .contracts import Observation
 from .engine_identity import BACKEND_VERSION, verify_engine_installation
 from .evaluation import evaluate_blocks, paired_block_summary
@@ -516,7 +516,7 @@ def _load_component(ref, boards, protocol, deadline=None):
     try:
         with gzip.open(path, "rt") as stream:
             raw = json.load(stream)
-        required_fields = {f.name for f in fields(Observation)} - {"hand_posterior"}
+        required_fields = {f.name for f in fields(Observation)} - OPTIONAL_OBSERVATION_FIELDS
         for episode in raw["episodes"]:
             for sample in episode["samples"]:
                 view = sample["observation"]
@@ -525,7 +525,7 @@ def _load_component(ref, boards, protocol, deadline=None):
                     view["observation"],
                     required_fields,
                     "full observation",
-                    optional=("hand_posterior",),
+                    optional=OPTIONAL_OBSERVATION_FIELDS,
                 )
         del raw, episode, sample, view
     except (KeyError, TypeError, UnboundLocalError) as error:

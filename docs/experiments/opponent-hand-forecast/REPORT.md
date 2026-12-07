@@ -1,5 +1,7 @@
 # Opponent hand forecasts: frozen confirmation
 
+[Restore the original evidence files](../../../research/archives.md) before running archived commands that read them.
+
 The preselected combined tracker reduced named-opponent fixed-basket Brier score from **0.018188 to 0.008095** (**55.5% lower**). The paired board change was **-0.010093 [-0.011475, -0.008794]**. Lower is better. The result meets the predeclared accuracy criterion.
 
 Confirmation used **12 unseen boards, 48 seat games, 0 unresolved games**. Development used three disjoint boards and 12 seat games. The finalist and all diagnostic arms were frozen in [SELECTION.json](SELECTION.json) before confirmation collection/scoring. No holdout-driven reselection occurred.

@@ -141,6 +141,6 @@ The five lanes retain their source bindings, exact matched outcomes,
 and short replays. The verification receipt recomputes the opening
 and planner summaries and reproduces the exact planner examples using
 independent game continuations.
-[Full evidence archive](../../../runs/multi-plan-wave/full-evidence.tar.gz)
+[Full evidence archive](../../../research/archives.md)
 [SHA-256 manifest](../../../runs/multi-plan-wave/STUDY-MANIFEST.json)
 [Verification receipt](../../../runs/multi-plan-wave/verification.json)

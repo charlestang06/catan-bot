@@ -28,6 +28,7 @@ jobs:
           tests/test_simulator.py tests/test_dynamic_market.py tests/test_v10_market.py
           tests/test_v9_trade_market.py tests/test_v9_research.py
           tests/test_compact256_release.py tests/test_v9_default.py tests/test_evaluation.py tests/test_neural_production.py
+          tests/test_research_archive.py
 
   extended:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -63,3 +64,24 @@ jobs:
           echo "88d31577d12242cccf5b44ba378ec70a8ac51fac1359d89ed471c1e0068c2844  $jar" | sha256sum -c -
           echo "JSETTLERS_JAR=$jar" >> "$GITHUB_ENV"
       - run: uv run --no-sync pytest -q --durations=15 tests/test_jsettlers_practice.py
+
+  historical:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - study: public-replay
+            revision: 6566d301782e8b2c70925621a29caa9dadc85752
+            tests: tests/test_public_fact_replay.py tests/test_native_opponents.py::test_metadata_verification_checks_installed_audited_hashes
+          - study: road-building
+            revision: 174dcc2af5d642fbbc61398f3ae5133d83305c3f
+            tests: tests/test_road_building_finish.py
+    name: historical (${{ matrix.study }})
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.revision }}
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --extra dev
+      - run: uv run --no-sync pytest -q ${{ matrix.tests }}

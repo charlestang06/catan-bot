@@ -15,7 +15,7 @@ The original planner gained 27 wins from protected pricing on these assignments,
 
 Old priced and protected pricing won the same 123 assignments. The guard withheld 23 offers across 23 games, and the protected player won on the vetoed turn in all 23. The controlled witness with this exact Knight-enabled policy still reached ten after withholding the offer. [Per-arm and paired statistics](summary.json) · [Engine witness](../knight-default/witness-result.json)
 
-All 1,152 Knight-enabled outcomes reached terminal winners. On each revision, all planners at the table used that revision's Knight rule. Across revisions, the first changed action in every divergent protected trajectory was a pre-roll Knight. The focal player made that change first in 121 assignments, an opponent made it first in 227, and 36 complete protected traces matched. Across-base comparisons therefore include both focal and opponent Knight play. [Full game journal](games.jsonl.gz)
+All 1,152 Knight-enabled outcomes reached terminal winners. On each revision, all planners at the table used that revision's Knight rule. Across revisions, the first changed action in every divergent protected trajectory was a pre-roll Knight. The focal player made that change first in 121 assignments, an opponent made it first in 227, and 36 complete protected traces matched. Across-base comparisons therefore include both focal and opponent Knight play. [Full game journal](../../../../research/archives.md)
 
 ## Integration into the public planner
 

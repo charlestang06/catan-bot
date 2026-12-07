@@ -1,5 +1,7 @@
 # Finish-protected pricing won 27 more matched games than goal-directed trading
 
+[Restore the original evidence files](../../../research/archives.md) before running archived commands that read them.
+
 The protected proposer won **130 of 384** full games (33.9%), compared with **103 of 384** (26.8%) for goal-directed offers. The paired gain was **7.03 percentage points**, with a 95% whole-board bootstrap interval of **+2.86 to +11.20**. It met every frozen gate for replacing the goal-directed proposer when domestic offers are enabled on this planner. The guard preserved a demonstrated tactical win, while its incremental full-game win count on the fresh panel was zero. [Paired results](summary.json) · [Frozen gates](protocol.json)
 
 | Opponents and acceptance | Goal wins | Old priced wins | Protected wins | Protected gain vs. goal, pp (95% interval) |
@@ -16,7 +18,7 @@ Both guarded-response cells together gained 11 wins in 192 assignments (+5.73 po
 
 A proven finish blocked an offer **31 times in 31 assignments**. In their independently replayed old-priced games, recipients accepted 13 of these offers and declined 18. From the same eight-point root, accepting the old price left the player at nine, while the guard preserved the bank trade and road that won on Longest Road. [Guard activations](summary.json) · [Executed witness](../finish-protected-pricing/witness-result.json)
 
-Protected and goal selected different offers in 333 of the 384 assignments. After removing rejected offers and version stamps, the first difference was an accepted exchange in 250 assignments, an ordinary action in 81, and absent in 53. A rejected offer can change later planner decisions through the observation history. The aggregate win gain captures the effect of the full proposer change. [Matched traces](games.jsonl.gz)
+Protected and goal selected different offers in 333 of the 384 assignments. After removing rejected offers and version stamps, the first difference was an accepted exchange in 250 assignments, an ordinary action in 81, and absent in 53. A rejected offer can change later planner decisions through the observation history. The aggregate win gain captures the effect of the full proposer change. [Matched traces](../../../research/archives.md)
 
 | Pooled measure | Goal | Old priced | Protected |
 |---|---:|---:|---:|
@@ -26,7 +28,7 @@ Protected and goal selected different offers in 333 of the 384 assignments. Afte
 | Proposal median / p95, ms | 0.122 / 2.254 | 0.260 / 7.802 | 0.266 / 7.573 |
 | Focal action median / p95, ms | 0.433 / 29.603 | 0.416 / 30.399 | 0.414 / 29.827 |
 
-The two priced arms made the same 7,660 focal proposal attempts each. The small p95 difference between them is observed concurrent-run timing. Goal made 7,736 attempts across its own game histories. [Timing samples](games.jsonl.gz)
+The two priced arms made the same 7,660 focal proposal attempts each. The small p95 difference between them is observed concurrent-run timing. Goal made 7,736 attempts across its own game histories. [Timing samples](../../../research/archives.md)
 
 ## What was held fixed
 
@@ -66,4 +68,4 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 "$sim_python" -m tools.protected_price_study panel --workers 6 --out "$snapshot/out/panel"
 ```
 
-Raw per-assignment outputs can be combined by passing `--archive-run` and the corresponding output directory to the analyzer. The saved analysis uses the exact observed wall-clock times, which vary on rerun. [Analysis](analyze.py) · [Game journal](games.jsonl.gz) · [Smoke summary](smoke/summary.json)
+Raw per-assignment outputs can be combined by passing `--archive-run` and the corresponding output directory to the analyzer. The saved analysis uses the exact observed wall-clock times, which vary on rerun. [Analysis](analyze.py) · [Game journal](../../../research/archives.md) · [Smoke summary](smoke/summary.json)

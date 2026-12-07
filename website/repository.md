@@ -10,7 +10,7 @@ Use this map when you want to change the bot, reproduce a study, or trace a game
 | Change the browser game | [JSettlers walkthrough](jsettlers-walkthrough.md) and [Adapter guide](adapters.md) | `integrations/jsettlers/web/public/` draws the board and trade controls. Java handles the live game connection. `src/colonist_rl/adapters/jsettlers.py` maps seat state for Python. |
 | Work with captures or external opponents | [Adapter guide](adapters.md) | `src/colonist_rl/adapters/` contains capture, Colonist, and simulator bridges. `integrations/` contains the external implementations and launchers. |
 | Train or compare policies | [Evaluation and training](method.md) | `training.py` and `e2e_training.py` are separate training paths. `v9_research.py` runs frozen matched panels under the production market. |
-| Find data or reproduce a report | [Research archive](archive.md) and [Experiment results](experiments.md) | `datasets/` describes data provenance. `docs/experiments/` holds protocols and evidence. `tools/` and `scripts/` hold study-specific code. Start with the study's own documented command. |
+| Find data or reproduce a report | [Research archive](archive.md) and [Experiment results](experiments.md) | `datasets/` describes data provenance. `docs/experiments/` holds protocols and evidence. `tools/` and `scripts/` hold study-specific code. Use the {repo}`research entry points <research/README.md>` to find the right runner or restore an evidence bundle. |
 | Change the docs site | [Sphinx build instructions](repository-pages/website/README.rst) | `website/` contains the curated guides and build configuration. `.github/workflows/pages.yml` builds the site. |
 
 ## Verify a local change

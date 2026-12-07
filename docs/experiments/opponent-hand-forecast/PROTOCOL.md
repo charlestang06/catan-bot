@@ -1,5 +1,7 @@
 # Opponent resource-hand forecasting
 
+[Restore the original evidence files](../../../research/archives.md) before running archived commands that read them.
+
 This observer-only study is separate from V10 playing strength. Stock V9 policies
 choose every action and trade. No experimental prediction is fed back into play.
 New histories use `python -m colonist_rl.v9_research`, corrected topology, the

@@ -869,6 +869,7 @@ def test_heuristic_seed_retains_original_canonical_encoding():
         observation = env.observe()
         original_fields = asdict(observation)
         original_fields.pop("hand_posterior")
+        assert original_fields.pop("legal_move_preset") is None
         canonical = json.dumps(
             [11, "act", original_fields],
             sort_keys=True,

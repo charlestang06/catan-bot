@@ -49,6 +49,6 @@ Across all 274 windows, median / p95 milliseconds were 0.17 / 3.84 for protected
 | [Smoke cases](smoke/cases.jsonl.gz) | 1 | 4 | 12 | `c353d9b8e352f9c9` |
 | [Development cases](development/cases.jsonl.gz) | 16 | 64 | 192 | `f3eaeae6466eab9c` |
 | [Pilot cases](pilot/cases.jsonl.gz) | 16 | 64 | 192 | `d046078b6a478657` |
-| [Confirmation cases](confirmation/cases.jsonl.gz) | 384 | 1,536 | 4,608 | `047fd5a0247d2c00` |
+| [Confirmation cases](../../../../research/archives.md) | 384 | 1,536 | 4,608 | `047fd5a0247d2c00` |
 
 The published case archives cover 5,004 terminal policy games. The sole primary confirmation endpoint uses the 384-board block. [Independent whole-board verification](../analysis/confirmation-verification.json)
