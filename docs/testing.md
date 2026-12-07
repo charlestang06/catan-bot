@@ -2,7 +2,7 @@
 
 The [Tests workflow](../.github/workflows/tests.yml) runs the simulator, market, evaluator, routing, and research-cache tests on pull requests and pushes to main. It reports the 15 slowest tests.
 
-To run the same lane locally:
+Run the same lane locally with the following commands.
 
 ```sh
 uv sync --locked --extra dev
@@ -13,7 +13,7 @@ PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   tests/test_compact256_release.py tests/test_v9_default.py tests/test_evaluation.py
 ```
 
-The scheduled and manually dispatched extended job collects the full suite, including real games and archived replays. It enables the local Chromium smoke test. To run that coverage locally:
+The scheduled and manually dispatched extended job collects the full suite, including real games and archived replays. It enables the local Chromium smoke test. Use these commands to run that coverage locally.
 
 ```sh
 uv sync --locked --extra dev --extra browser
