@@ -4,15 +4,21 @@
 set -euo pipefail
 
 real_java=${JSETTLERS_PRACTICE_JAVA:?Set JSETTLERS_PRACTICE_JAVA to the Java executable}
-if [[ $# == 0 || "${!#}" != soc.client.PlannerPractice ]]; then
-    exec "$real_java" "$@"
-fi
+if [[ $# == 0 ]]; then exec "$real_java"; fi
+main_index=$#
+if [[ "${!#}" == --smoke && $# -gt 1 ]]; then main_index=$((main_index - 1)); fi
+main=${!main_index}
+case "$main" in
+    soc.client.PlannerPractice) bot_class=colonist.jsettlers.PlannerClient ;;
+    soc.client.NativePractice) bot_class=osp.jsettlers.OSPRobotClient ;;
+    *) exec "$real_java" "$@" ;;
+esac
 
 web=$(cd "$(dirname "$0")/.." && pwd)
 classpath=
 options=()
 replay=
-while [[ $# > 1 ]]; do
+while [[ "$1" != "$main" ]]; do
     case "$1" in
         -cp|-classpath)
             classpath=$2
@@ -26,11 +32,14 @@ while [[ $# > 1 ]]; do
             shift ;;
     esac
 done
+shift
 
 build="${classpath%%:*}/web"
 mkdir -p "$build"
 sources=("$web"/java/soc/web/*.java)
-if [[ -n "$replay" ]]; then
+if [[ "$main" == soc.client.NativePractice ]]; then
+    options+=(-Djsettlers.web.server=osp.jsettlers.OSPServer)
+elif [[ -n "$replay" ]]; then
     sources+=("$web/practice/PlannerWebReplayServer.java")
     options+=(-Djsettlers.web.server=soc.web.PlannerWebReplayServer)
 fi
@@ -41,5 +50,5 @@ exec "$real_java" "${options[@]}" \
     -Djsettlers.web.bind="${JSETTLERS_WEB_BIND:-127.0.0.1}" \
     -Djsettlers.web.port="${JSETTLERS_WEB_PORT:-8765}" \
     -Djsettlers.web.open="${JSETTLERS_WEB_OPEN:-true}" \
-    -Djsettlers.bots.start3p=3,colonist.jsettlers.PlannerClient \
-    -cp "$build:$classpath" soc.web.WebServer
+    "-Djsettlers.bots.start3p=3,$bot_class" \
+    -cp "$build:$classpath" soc.web.WebServer "$@"

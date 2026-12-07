@@ -27,9 +27,9 @@ public final class NativePractice extends PlannerPractice {
                 Thread.sleep(25);
             }
             if (server.getRobotCount() != 3) {
-                throw new IllegalStateException("Expected three V12 clients in local Practice");
+                throw new IllegalStateException("Expected three " + OSPRobotClient.opponentLabel() + " clients in local Practice");
             }
-            System.out.println("Three V12 Compact256 clients connected to local Practice.");
+            System.out.println("Three " + OSPRobotClient.opponentLabel() + " clients connected to local Practice.");
         } finally {
             server.stopServer();
         }
@@ -46,6 +46,6 @@ public final class NativePractice extends PlannerPractice {
             }
             return;
         }
-        SwingUtilities.invokeLater(() -> showDesktop(NativePractice::new, "V12 Compact256"));
+        SwingUtilities.invokeLater(() -> showDesktop(NativePractice::new, OSPRobotClient.opponentLabel()));
     }
 }

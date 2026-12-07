@@ -15,6 +15,13 @@ import soc.util.SOCRobotParameters;
  */
 public class OSPRobotClient extends SOCRobotClient
 {
+    public static String opponentLabel() {
+        String policy = System.getProperty("osp.tabletop.policy", "v12");
+        if (policy.equals("v13")) return "V13 Compact256 scored buyer";
+        if (policy.equals("v11")) return "V11 posterior counters";
+        return "V12 Compact256";
+    }
+
     public OSPRobotClient(final ServerConnectInfo sci, final String nn, final String pw)
     {
         super(sci, nn, pw);

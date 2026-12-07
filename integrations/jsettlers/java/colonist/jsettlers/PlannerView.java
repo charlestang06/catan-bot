@@ -2,6 +2,7 @@
 package colonist.jsettlers;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.TreeSet;
 import soc.game.SOCBoard;
@@ -94,6 +95,37 @@ final class PlannerView {
         for (int i = 0; i < cards.length; i++)
             cards[i] = set.getAmount(RESOURCES[i]);
         return cards;
+    }
+
+    static int[] publicBank(SOCGame game) {
+        int[] stock = TabletopPractice.bankSnapshot(game);
+        if (stock == null)
+            return null;
+        int[] cards = new int[RESOURCES.length];
+        for (int i = 0; i < cards.length; i++)
+            cards[i] = stock[RESOURCES[i] - SOCResourceConstants.CLAY];
+        return cards;
+    }
+
+    static void addResourceCardChoices(SOCGame game, List<Choice> menu, boolean monopoly, boolean plenty) {
+        int[] bank = plenty ? publicBank(game) : null;
+        int count = 0;
+        if (plenty && (bank != null || !TabletopPractice.enabled(game)))
+            count = bank == null ? 2 : Math.min(2, Arrays.stream(bank).sum());
+        for (int i = 0; i < RESOURCES.length; i++) {
+            int resource = RESOURCES[i];
+            if (monopoly)
+                menu.add(new Choice("PLAY_MONOPOLY", null, null, resource, null, null, null));
+            if (count == 0 || (bank != null && bank[i] == 0))
+                continue;
+            if (count == 1) {
+                menu.add(new Choice("PLAY_YEAR_OF_PLENTY", null, null, resource, null, null, null));
+                continue;
+            }
+            for (int j = i; j < RESOURCES.length; j++)
+                if (bank == null || bank[j] > (j == i ? 1 : 0))
+                    menu.add(new Choice("PLAY_YEAR_OF_PLENTY", null, null, resource, RESOURCES[j], null, null));
+        }
     }
 
     static SOCResourceSet resourceSet(int[] cards, int offset) {

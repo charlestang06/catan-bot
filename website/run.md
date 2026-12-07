@@ -29,6 +29,36 @@ On its first run, the launcher downloads and verifies the JSettlers game engine.
 
 For desktop play with a compact model that searches possible moves, see [install and run Compact256](v12.md#run-compact256-on-apple-silicon). That setup uses a separate native runtime and model package.
 
+### Play tabletop Practice
+
+The browser and Swing clients share the four-player tabletop referee. The
+first launch needs Git, a JDK and network access to fetch the pinned fork.
+For a browser game against V10, run:
+
+```sh
+./integrations/jsettlers/play.sh --tabletop --browser --v10
+```
+
+Enter your name and choose **Play vs bots**. The bank starts with 19 cards of
+each resource. The browser displays the live stock. To play in Swing, replace
+`--browser` with `--desktop`, select **Practice Game (against robots)**, and
+sit in any seat. Hover over **Bank/Port** to inspect the same stock.
+If several players are owed more of one resource than
+the bank holds, all of them miss that resource. A sole claimant takes the
+remaining cards.
+
+Send an offer to see each invited player's response in the browser trade tray
+or the Swing **Choose a trade** window. The referee gives invited sellers 15 seconds to reply and treats a
+missing reply as a pass. Once the replies are in, select an original price or a
+counteroffer to exchange cards. You can withdraw while waiting. After a deal or withdrawal,
+you can send another offer. The referee places no limit on proposals per turn.
+Compact256 skips a repeated, unsuccessful proposal until the position or terms
+change.
+
+Choose `--v8`, `--v9`, or `--v10` for the Python planners. On Apple Silicon,
+choose `--v12` for native Compact256 or follow the [V11 and V13 desktop setup](v13.md#play-the-scored-buyer-in-desktop-practice)
+for the posterior-counteroffer player and the scored buyer.
+
 ## Reproduce a research comparison
 
 Start with [the research runner walkthrough](method.md#from-manifest-to-result). It explains which settings to freeze, how to run the comparison, and how to read the output.

@@ -86,6 +86,28 @@ def test_explicit_stock_v9_receives_its_directed_reply(monkeypatch):
     assert observed == [(40, 14, 2, False)]
 
 
+@pytest.mark.parametrize("dynamic", [False, True])
+def test_public_tabletop_bank_reaches_legacy_planner(dynamic, monkeypatch):
+    session = _Session("v8")
+    worker = DesktopMarketPolicy(session) if dynamic else session
+    selected_policy = worker.market if dynamic else session.policy
+    seen = []
+    monkeypatch.setattr(
+        selected_policy, "act", lambda view: seen.append(view) or view.legal_actions[0]
+    )
+    data = packet(41, board=True, propose=False)
+    if not dynamic:
+        data[22] = None
+    bank = [18, 19, 19, 19, 16]
+    data.extend((25, None, bank))
+    assert worker.choose(data) == (0,)
+    assert seen[0].bank == tuple(bank)
+
+    data[25] = [18, 19, 19, 19, 20]
+    with pytest.raises(ValueError, match="invalid public tabletop bank snapshot"):
+        worker.choose(data)
+
+
 @pytest.mark.parametrize("receipts", [[], [[41, 14, 0, 0]]], ids=["silence", "refusal"])
 def test_desktop_prices_up_after_an_unsuccessful_city_offer(receipts):
     # Native 3 has a settlement and is one ore short of a city. Only native 0

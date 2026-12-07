@@ -269,6 +269,12 @@ class _Session:
             if type(remaining) is not int or remaining < 0:
                 raise ValueError("invalid public development deck count")
             view = replace(view, development_cards_remaining=remaining)
+        if len(trade_replies) > 3:
+            bank = trade_replies[3]
+            if (not isinstance(bank, (list, tuple)) or len(bank) != len(RESOURCES)
+                    or any(type(n) is not int or not 0 <= n <= 19 for n in bank)):
+                raise ValueError("invalid public tabletop bank snapshot")
+            view = replace(view, bank=tuple(bank))
         if self.forecast is not None:
             if board is not None:
                 self.forecast = type(self.forecast)()

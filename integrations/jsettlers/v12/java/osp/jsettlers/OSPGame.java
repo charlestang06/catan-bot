@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import colonist.jsettlers.TabletopPractice;
 import soc.game.ResourceSet;
 import soc.game.SOCBoard;
 import soc.game.SOCCity;
@@ -159,6 +160,8 @@ public final class OSPGame
      */
     public synchronized void closeOffer()
     {
+        if (TabletopPractice.enabled(game))
+            return;  // The tabletop referee alone may cancel its invitation.
         int current = game.getCurrentPlayerNumber();
         if (current >= 0 && game.getPlayer(current).getCurrentOffer() != null)
         {
@@ -216,6 +219,16 @@ public final class OSPGame
      */
     public synchronized Map<String, Object> offer()
     {
+        if (TabletopPractice.enabled(game))
+        {
+            TabletopPractice.Offer live = TabletopPractice.snapshot(game);
+            if (live == null)
+                return null;
+            Map<String, Object> view = tabletopInvitation(live);
+            for (TabletopPractice.Reply reply : live.replies)
+                appendTabletopReply(view, reply);
+            return view;
+        }
         int current = game.getCurrentPlayerNumber();
         SOCTradeOffer standing = isOver() || current < 0 ? null : game.getPlayer(current).getCurrentOffer();
         // An offer standing before the roll stays closed for the protocol
@@ -279,6 +292,41 @@ public final class OSPGame
         return open ? written() : null;
     }
 
+    Map<String, Object> tabletopInvitation(TabletopPractice.Offer live)
+    {
+        List<Object> to = new ArrayList<>();
+        for (int seat = 0; seat < game.maxPlayers; seat++)
+            if ((live.audience & (1 << playerOf(seat))) != 0)
+                to.add((long) seat);
+        return Json.object("from", (long) seatOf(live.owner), "give", cardSet(live.give),
+            "get", cardSet(live.get), "to", to, "answers", new TreeMap<>());
+    }
+
+    @SuppressWarnings("unchecked")
+    void appendTabletopReply(Map<String, Object> offer, TabletopPractice.Reply reply)
+    {
+        if ("pending".equals(reply.kind))
+            return;
+        String seat = Integer.toString(seatOf(reply.seat));
+        Map<String, Object> answers = (Map<String, Object>) offer.get("answers");
+        switch (reply.kind)
+        {
+        case "willing":
+            answers.put(seat, "accept");
+            break;
+        case "declined":
+            answers.put(seat, "decline");
+            break;
+        case "counter":
+            answers.put(seat, "counter");
+            ((Map<String, Object>) offer.computeIfAbsent("counters", key -> new TreeMap<>())).put(
+                seat, Json.object("give", cardSet(reply.give), "get", cardSet(reply.get)));
+            break;
+        default:
+            throw new IllegalStateException("Unknown tabletop reply " + reply.kind);
+        }
+    }
+
     // The offer answered so far as the protocol writes it: its terms, the answers, the counteroffers
     private Map<String, Object> written()
     {
@@ -322,6 +370,22 @@ public final class OSPGame
         Map<String, Object> offer = offer();
         if (offer == null || Json.integer(offer.get("from")) != seat)
             return moves;
+        if (TabletopPractice.enabled(game))
+        {
+            TabletopPractice.Offer live = TabletopPractice.snapshot(game);
+            if (live.nextSeller(game.maxPlayers) != -1)
+                return moves;
+            for (int partner = 0; partner < game.maxPlayers; partner++)
+            {
+                TabletopPractice.Reply reply = live.reply(playerOf(partner));
+                if (reply != null && reply.payable()
+                    && game.getPlayer(playerOf(seat)).getResources().contains(reply.give)
+                    && game.getPlayer(reply.seat).getResources().contains(reply.get))
+                    moves.add(move("confirm", Json.object("partner", (long) partner)));
+            }
+            moves.add(move("cancel", null));
+            return moves;
+        }
         Map<String, Object> counters = (Map<String, Object>) offer.get("counters");
         if (counters != null)
             for (Map.Entry<String, Object> counter : counters.entrySet())
@@ -488,10 +552,20 @@ public final class OSPGame
                 "settlements", (long) player.getNumPieces(SOCPlayingPiece.SETTLEMENT), "cities", (long) player.getNumPieces(SOCPlayingPiece.CITY)));
             players.add(entry);
         }
-        // JSettlers has no resource bank (its ruleset says unlimited): the counts stop at 0, though it still pays
         Map<String, Object> bank = new LinkedHashMap<>();
         for (int type : RESOURCES)
-            bank.put(RESOURCE_NAMES[type], (long) Math.max(0, 19 - held[type]));
+        {
+            if (TabletopPractice.enabled(game))
+            {
+                int amount = TabletopPractice.bank(game, type);
+                if (amount < 0)
+                    throw new IllegalStateException("Authoritative tabletop bank is unavailable");
+                bank.put(RESOURCE_NAMES[type], (long) amount);
+            }
+            else
+                // Stock JSettlers has unlimited resources; these counts are only its OSP replica projection.
+                bank.put(RESOURCE_NAMES[type], (long) Math.max(0, 19 - held[type]));
+        }
         bank.put("development", (long) game.getNumDevCards());
 
         Map<String, Object> state = new LinkedHashMap<>();
@@ -652,16 +726,35 @@ public final class OSPGame
         if (game.canPlayRoadBuilding(pn) && ! roadSites(game.getPlayer(pn)).isEmpty())
             legal.add(move("play_road_building", null));
         if (game.canPlayDiscovery(pn))
-            for (int i = 0; i < RESOURCES.length; i++)
-                for (int j = i; j < RESOURCES.length; j++)
-                {
-                    List<Object> pick = Json.array(RESOURCE_NAMES[RESOURCES[i]], RESOURCE_NAMES[RESOURCES[j]]);
-                    pick.sort(null);
-                    legal.add(move("play_year_of_plenty", pick));
-                }
+            discoveryMoves(legal);
         if (game.canPlayMonopoly(pn))
             for (int type : RESOURCES)
                 legal.add(move("play_monopoly", RESOURCE_NAMES[type]));
+    }
+
+    private void discoveryMoves(List<Object> legal)
+    {
+        int count = TabletopPractice.discoveryPicks(game);
+        if (count == 1)
+        {
+            for (int type : RESOURCES)
+                if (TabletopPractice.bank(game, type) == 1)
+                    legal.add(move("play_year_of_plenty", Json.array(RESOURCE_NAMES[type])));
+        }
+        else if (count == 2)
+            for (int i = 0; i < RESOURCES.length; i++)
+                for (int j = i; j < RESOURCES.length; j++)
+                {
+                    int[] amounts = new int[SOCResourceConstants.WOOD + 1];
+                    amounts[RESOURCES[i]]++;
+                    amounts[RESOURCES[j]]++;
+                    if (TabletopPractice.discovery(game, resourceSet(cardSet(amounts))))
+                    {
+                        List<Object> pick = Json.array(RESOURCE_NAMES[RESOURCES[i]], RESOURCE_NAMES[RESOURCES[j]]);
+                        pick.sort(null);
+                        legal.add(move("play_year_of_plenty", pick));
+                    }
+                }
     }
 
     /** The discards of a seat that has to discard (JSettlers' players discard at the same time, whoever acts) */
