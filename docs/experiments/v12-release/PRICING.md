@@ -150,6 +150,29 @@ Bidding through the next move took 128.77 ms at p95, versus 124.31 ms for native
 
 Across 176 development boards in the same mixed field, native V12 won 246/704 to V11’s 173/704. The paired gain was +10.37 points (95% interval +6.11 to +14.77, resampling boards within each of the 14 stages). The 678 strict pairs without replica patches gave a gain of +9.73 points (+5.40 to +14.16). These totals compare the two releases across studies. The scored buyer played only the boards assigned to its own study. [176-board release comparison and grader](../v13-pricing/pooled-release-through-w10.zip)
 
+### Independent repeat for the scored buyer
+
+The same buyer played all four seats on 16 fresh boards. All 192 games finished. It met the repeat requirement of two more wins than each released player. The following comparisons pair the same physical board and seat and resample whole boards for each 95% interval.
+
+| Control | Buyer wins | Control wins | Buyer gains / reversals | Paired win-rate difference |
+| --- | ---: | ---: | ---: | ---: |
+| Native V12 | 21/64 | 18/64 | 4 / 1 | +4.69 pp [−3.13, +12.50] |
+| Released V11 | 21/64 | 13/64 | 16 / 8 | +12.50 pp [+1.56, +23.44] |
+
+The model reviewed 176 disagreements and changed 26 choices. The referee recorded seven payments at the original price, 13 payments at a revised price and six withdrawals. The 20 purchases exchanged 35 cards for 35. Those changes occurred on 25 buyer turns in 19 assignments. All four gains and the one reversal against native occurred in those 19 assignments. On the other 45, the buyer and native had the same win outcome each time.
+
+The scorer worked on all 16 boards with zero service errors or replica repairs. Two buyer games, three native games and two V11 games recorded a worker fallback. The strict comparison retained 61 pairs against native (20 wins to 17) and 60 against V11 (20 to 11). Bidding through the next move took 127.16 ms at p95 for the buyer and 125.56 ms for native. The additional warm review took 8.06 ms at p95. [Repeat games, payments and independent grader](../v13-pricing/w10-referee-screen-two.zip)
+
+Both sampled hands favored V11 on 18 of the repeat’s 26 changed choices. On the other eight, one hand favored V11 and its average advantage cleared the score margin. Across the two screens, native and V11 chose two different payable deals on 61 decisions. Walking away ranked above both deals twice. The scored buyer paid the native price on those two decisions. [Sampled-hand rankings and reproduction](../v13-pricing/scored-buyer-world-ranks.zip)
+
+Across the two development screens, the buyer won 34/112, native V12 won 30/112 and V11 won 23/112. The paired gain was +3.57 points against native (95% interval −1.79 to +8.93) and +9.82 against V11 (+1.79 to +17.86). These intervals resample whole boards separately within the 12-board and 16-board screens. [Two-screen comparison and reproducible calculation](../v13-pricing/w10-referee-cross-stage.zip)
+
+Both screens qualified the buyer for the 160-board confirmation. Each player gets 640 assignments on fresh boards. Against each release the registered criteria require at least an eight-point gain overall and a four-point gain on at least 608 strict pairs, with positive lower 95% bounds for both gains. Mean finishing place must also be at least as good as each release.
+
+### Released players across the mixed studies
+
+Across 192 development boards in 15 stages, released native V12 won 264/768 and released V11 won 186/768. Native gained 171 wins and gave up 93 on matched seats. Its paired lead was +10.16 percentage points (95% interval +6.12 to +14.32, resampling boards within each stage). On 734 strict pairs without replica patches, native won 245 to 174 for a gain of +9.67 points (+5.58 to +13.90). The scored buyer’s own strength screens cover 28 of these boards. [192-board release comparison and grader](../v13-pricing/pooled-release-through-w10-repeat.zip)
+
 ## Verify the results
 
 The [supplier-routing data](pricing-supplier-results.json.gz) contains the original checksummed registrations and result indexes, plus projected per-seat endpoints, worker health, trade counts, and timing samples. Each projected block records the original block checksum. The projection covers all 352 games. You can recalculate the board bootstrap, exact sign-flip test, healthy subsets, and timing percentiles using NumPy. The data file’s SHA-256 is `5c4e7ca5f8ea90212d5612bc9631ec340ea3102c3b13859658412ebbe18320ce`.
