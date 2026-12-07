@@ -39,3 +39,12 @@ def test_missing_and_mismatched_materials_leave_no_partial_evaluator(tmp_path):
         result = invoke("restore", target, "--materials", materials)
         assert result.returncode and material in result.stderr
         assert not target.exists() and not list(tmp_path.glob(".scored-buyer-*"))
+
+
+def test_all_paired_win_changes_were_on_assignments_with_an_actual_price_change():
+    result = invoke("compare")
+    assert result.returncode == 0, result.stderr
+    groups = json.loads(result.stdout)
+    assert groups["kept_all_native_prices"]["pairs"] == groups["kept_all_native_prices"]["same_place"] == 81
+    changed = groups["changed_native_price"]
+    assert (changed["pairs"], changed["wins_gained"], changed["wins_reversed"]) == (31, 6, 2)

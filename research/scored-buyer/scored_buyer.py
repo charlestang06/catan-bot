@@ -17,6 +17,7 @@ REPO = HERE.parents[1]
 REPEAT = REPO / "docs/experiments/v13-pricing/w10-referee-screen-two.zip"
 SOURCE_PIN = "e21858c128b022736a3fbf1de4c56867ee6801014503a8caeb907d3baabaedfd"
 REPEAT_PIN = "ea4b60503047a5a29f3ca90a9d5e4976a194a849e6d62ad33472730e66b3c638"
+FIRST_PIN = "8013018252a35c533ec1be0a9e21656af6145185c4df90900115a8ea6fd6be73"
 RECEIPTS_PIN = "7f6797d3ff9cb4ca48d0191392187fbbf02ba7d1a5d1b9e3ffe30f1d8a40ac64"
 MANIFEST_PIN = "d46bbc0ff08a56640c4a7395039a94a5ac6458013e01d65204c55362c2d791cb"
 SCORED = "native_singleton_buyer"
@@ -127,6 +128,37 @@ def public_cash(row):
     return game
 
 
+def price_kind(terms, invitation):
+    if terms is None:
+        return "pass"
+    return "original" if terms["offer_id"] == invitation else "revision"
+
+
+def compare():
+    """Pair completed development games by board and seat and describe actual interventions."""
+    totals = {label: Counter() for label in ("changed_native_price", "kept_all_native_prices")}
+    used = set()
+    for path, pin in ((REPEAT.with_name("w10-referee-screen-one.zip"), FIRST_PIN), (REPEAT, REPEAT_PIN)):
+        checked(path.read_bytes(), pin, path.name)
+        with ZipFile(path) as archive:
+            rows = json.loads(archive.read("numbers.json"))["rows"]
+        native = {(g["board"], g["seat"]): g for g in rows if g["arm"] == "v12"}
+        candidate = {(g["board"], g["seat"]): g for g in rows if g["arm"] == "candidate"}
+        require(native.keys() == candidate.keys() and not used.intersection(native),
+                "Development seats are unpaired or reused")
+        used.update(native)
+        for key, buyer in candidate.items():
+            baseline = native[key]
+            group = totals["changed_native_price" if buyer["changed_turns"] else "kept_all_native_prices"]
+            group.update({
+                "pairs": 1, "buyer_wins": int(buyer["won"]), "native_wins": int(baseline["won"]),
+                "wins_gained": int(buyer["won"] and not baseline["won"]),
+                "wins_reversed": int(baseline["won"] and not buyer["won"]),
+                "same_place": int(buyer["place"] == baseline["place"]),
+            })
+    return totals
+
+
 def replay(cache=None, show=None):
     index = inventory()
     checked(REPEAT.read_bytes(), REPEAT_PIN, REPEAT.name)
@@ -140,7 +172,7 @@ def replay(cache=None, show=None):
     seats = [(g["board"], g["game"]["seat"]) for g in games]
     require(len(seats) == len(set(seats)) == 64 and set(seats) == set(signed), "Repeat coverage differs")
 
-    totals, closed, examples = Counter(), Counter(), []
+    totals, closed, prices, examples = Counter(), Counter(), Counter(), []
     with TemporaryDirectory(prefix="scored-buyer-replay-") as tmp:
         root = Path(tmp)
         materialize(root, index)
@@ -161,21 +193,31 @@ def replay(cache=None, show=None):
                 original, = (row for row in block["rows"] if row["seat"] == seat)
                 require(public_cash(original) == game, "Public receipt differs from its original")
             counts = actor.verify_game_receipts(game)
-            recorded = signed[board, seat]["choices"]
-            require(all(counts.get(k, 0) == recorded.get(k, 0) for k in actor._STATUSES),
-                    "Repeat counts differ from actor replay")
             totals.update(counts)
+            transitions = Counter(counts)
+            changed_turns = set()
             for review in game[SCORED]["reviews"]:
                 chosen, invitation = review["chosen"], review["invitation"]
                 if review["status"] == "selected_v11":
-                    kind = "withdrawal" if chosen is None else (
-                        "original" if chosen["offer_id"] == invitation else "revision"
-                    )
-                    closed[kind] += 1
+                    old, new = price_kind(review["native"], invitation), price_kind(chosen, invitation)
+                    transitions[f"changed/{old}_to_{new}"] += 1
+                    changed_turns.add(review["turn"])
+                    closed["withdrawal" if chosen is None else new] += 1
+                    if chosen is not None:
+                        give, receive = tuple(chosen["give"]), tuple(chosen["receive"])
+                        transitions["changed_cards_paid"] += sum(give)
+                        transitions["changed_cards_received"] += sum(receive)
+                        prices[new, give, receive] += 1
                 if show and (board, seat, review["turn"]) == tuple(show):
                     examples.append({k: review[k] for k in (
                         "invitation", "native", "v11", "chosen", "status", "owner_scores"
                     )})
+            published = signed[board, seat]
+            require(dict(transitions) == published["choices"] and len(changed_turns) == published["changed_turns"],
+                    "Reviewed choices, cash or turns differ from the published repeat")
+    histogram = [{"role": role, "give": list(give), "receive": list(receive), "count": count}
+                 for (role, give, receive), count in sorted(prices.items())]
+    require(histogram == official["changed_paid_terms"], "Final price totals differ from the repeat")
     result = {"boards": len({b for b, _ in signed}), "buyer_assignments": len(signed),
               "reviewed_menus": totals.total(), "decision_counts": dict(totals),
               "changed_closures": dict(closed)}
@@ -189,6 +231,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("materials", help="List the eight local source inputs and fingerprints")
+    commands.add_parser("compare", help="Compare seat-matched wins with and without a price change")
     full = commands.add_parser("restore", help="Create a complete historical evaluator tree")
     full.add_argument("destination", type=Path)
     full.add_argument("--materials", type=Path, required=True)
@@ -202,6 +245,8 @@ def main():
         if args.command == "materials":
             index = inventory()
             result = {key: index["files"][key] for key in index["local_materials"]}
+        elif args.command == "compare":
+            result = compare()
         elif args.command == "restore":
             result = restore(args.destination, args.materials)
         elif args.command == "verify":
