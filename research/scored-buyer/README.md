@@ -58,7 +58,7 @@ export PYTHONDONTWRITEBYTECODE=1
 
 The checkpoint directory provides the buyer's `value-gptq4-g128.onnx` and the V11 control's `full-dynamic8.onnx` and `opening-prior-native` service. The verification reads their manifests and fingerprints without starting a game. The original evaluator fingerprint is `8cdd1fc437a3d1a862bf7028690404ab1a2376b550e49b22a4267b2c5186a4b2`. The complete runtime fingerprint includes the host, Python, dependencies and engine. An exact reproduction requires `matches_repeat_host_and_runtime` to be true. A run with a different fingerprint is a new measurement on the same boards.
 
-Run the scripted market tests in the restored source tree. The historical actor and production referee use scripted worker responses for these tests.
+Use the restored `src` directory as a Python import root in the prepared project environment. The scripted market tests exercise the historical actor and production referee with controlled worker responses.
 
 ```sh
 cd "$STUDY_TREE"
