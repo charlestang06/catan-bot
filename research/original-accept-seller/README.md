@@ -47,7 +47,7 @@ The evidence verifier uses the Python standard library. From the repository root
 python3 -B research/original-accept-seller/verify.py
 ```
 
-For live games, first restore and verify the positive-seller evaluator in its separate directory. Keep the documented native, model and Python environment settings. Set `seller_tree` to the restored directory and `RESEARCH_PY` to that environment’s Python executable. Then apply the original-acceptance source layer. The verifier checks all 258 evaluator files, the new fixtures and the installed assets used by both manifests. Its output identifies whether the host and runtime match the registered study. [Restore the parent evaluator](../positive-seller/README.md#restore-and-test-the-selector)
+For live games, follow the parent restoration steps in order. Restore the released scored-buyer evaluator, apply the public positive-seller patch in that separate directory, and verify the result. Keep the documented native, model and Python environment settings. Set `seller_tree` to the restored directory and `RESEARCH_PY` to that environment’s Python executable. Then apply the original-acceptance source layer. The verifier checks all 258 evaluator files, the new fixtures and the installed assets used by both manifests. Its output identifies whether the host and runtime match the registered study. [Restore the parent evaluator](../positive-seller/README.md#restore-and-test-the-selector)
 
 ```sh
 study="$PWD/research/original-accept-seller"
@@ -56,8 +56,12 @@ unzip -q "$study/source.zip" -d "$scratch"
 git -C "$seller_tree" apply --check "$scratch/source.patch"
 git -C "$seller_tree" apply "$scratch/source.patch"
 "$RESEARCH_PY" -B "$study/verify.py" --tree "$seller_tree"
-PYTHONPATH="$seller_tree/src" "$RESEARCH_PY" -B -m pytest -q \
-  "$seller_tree/tests/test_original_accept_seller.py"
+(
+  cd "$seller_tree" &&
+  PYTHONPATH=src "$RESEARCH_PY" -B -m pytest -q -p no:cacheprovider \
+    tests/test_original_accept_seller.py tests/test_native_positive_seller.py \
+    tests/test_public_seller_opportunity.py tests/test_native_singleton_buyer*.py
+)
 PYTHONPATH="$seller_tree/src" "$RESEARCH_PY" -B -m colonist_rl.v9_research \
   --manifest "$study/technical.json" --output "$seller_tree/results/original-accept/technical" \
   --cache "$seller_tree/results/cache" --workers 1
