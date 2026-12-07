@@ -259,3 +259,20 @@ def test_isolated_compact_transport_uses_stock_process(monkeypatch):
         osp.OpenSeatAgent.return_value
     )
     osp.OpenSeatAgent.assert_called_once_with("stock command", log)
+
+
+@pytest.mark.parametrize("mode", ["warm", "isolated"])
+def test_native_receipt_identifies_the_cpu_measurement_scope(monkeypatch, mode):
+    from colonist_rl.adapters.lanzenbrecher import LanzenTable
+
+    table = object.__new__(CompactTable)
+    table.peers = {0: (None, "game", None, [])}
+    table.identity = {"transport": {"mode": mode}}
+    receipt = {"seat": 0, "game_id": "game", "searches": 1, "iterations": runtime.VISITS,
+               "search": runtime.SEARCH_PROFILE, "cpu_seconds": 4, "search_seconds": 1}
+    monkeypatch.setattr(LanzenTable, "close", lambda *_: {"0": receipt})
+
+    report = table.close()["0"]
+    key = "shared_process_cpu_seconds" if mode == "warm" else "cpu_seconds"
+    assert {k: v for k, v in report.items() if "cpu_seconds" in k} == {key: 4}
+    assert report["search_seconds"] == 1
