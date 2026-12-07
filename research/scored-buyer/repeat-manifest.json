@@ -1,0 +1,40 @@
+{
+  "arms": {
+    "v12": "compact256-native",
+    "v11": "v11-posterior-counters",
+    "candidate": "compact256-native-v11-singleton-buyer"
+  },
+  "boards": [
+    902689200,
+    902689201,
+    902689202,
+    902689203,
+    902689204,
+    902689205,
+    902689206,
+    902689207,
+    902689208,
+    902689209,
+    902689210,
+    902689211,
+    902689212,
+    902689213,
+    902689214,
+    902689215
+  ],
+  "clockwise_trade_replies": true,
+  "hypothesis": "Follow V11's final price or pass only when its two-draw singleton buyer value exceeds every distinct alternative among native, V11 and pass.",
+  "leader_trade_audit": true,
+  "market_rules": "counteroffers-v1",
+  "max_game_steps": 4000,
+  "opponent_lineup": [
+    "compact256-native",
+    "v11-posterior-counters",
+    "v11-posterior-counters"
+  ],
+  "public_bank_and_discards": true,
+  "public_counter_terms": true,
+  "reference": "v12",
+  "role": "development",
+  "version": 1
+}
