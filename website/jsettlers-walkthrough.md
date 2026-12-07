@@ -16,6 +16,8 @@ Each player places two starting settlements and two roads. You receive the resou
 
 The turn prompt shows your next decision. After a roll, the engine gives out resources from matching tiles or handles the robber and any required discards on a seven. You can then spend cards to build, buy a development card, trade, or end your turn when you are done.
 
+When you move the robber after a seven or a Knight, look for opponents with a settlement or city beside the new tile and at least one resource card. If several qualify, **Choose a player to rob** opens. If only one qualifies, you draw from that player automatically. If nobody qualifies, the robber just blocks the tile. The card is drawn at random. **Activity** names the stolen resource for you and the player you robbed. Everyone else sees who stole from whom.
+
 Bots get their own view of the same game. When a move applies, the engine updates the board and each affected hand before asking for another decision. [Follow the same turn from the bot's seat.](architecture.md#follow-a-turn)
 
 ## From an offer to a build
