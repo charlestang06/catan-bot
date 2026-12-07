@@ -1,9 +1,47 @@
-```{include} ../docs/jsettlers-walkthrough.md
-:relative-images:
+# Play and follow an agent in JSettlers
+
+JSettlers is the game engine behind the local browser table. Once you [start the browser game](run.md#play-against-the-agent), choose **Play vs bots** to take one seat against three bots. You can follow this walkthrough even if you have yet to work with the code.
+
+## Opening placement
+
+![JSettlers Web during setup, with callouts for settlement sites, the turn prompt, and the player list](../docs/assets/jsettlers/opening.png)
+
+1. **Board.** Select a highlighted corner of a hex tile for your settlement. The tiles touching that corner determine which resources it can produce on future rolls.
+2. **Turn prompt.** After placing the settlement, select one of the highlighted edges to place its road. The road gives you a direction to expand in later.
+3. **Players.** The player list shows points and card totals. You can see your own resource types in your hand.
+
+Each player places two starting settlements and two roads. You receive the resources from the producing tiles next to your second settlement. See [the Catan concepts guide](concepts.md) for the rules that matter when building a bot.
+
+## From the roll to the end of a turn
+
+The turn prompt shows your next decision. After a roll, the engine gives out resources from matching tiles or handles the robber and any required discards on a seven. You can then spend cards to build, buy a development card, trade, or end your turn when you are done.
+
+Bots get their own view of the same game. When a move applies, the engine updates the board and each affected hand before asking for another decision. [Follow the same turn from the bot's seat.](architecture.md#follow-a-turn)
+
+## From an offer to a build
+
+Suppose you have wood, sheep, wheat, and a spare ore, with an open settlement site connected to your road. One brick completes the cost. You can offer the ore for brick and build once the payment clears, provided the site is still legal.
+
+![JSettlers Web with callouts for the offered cards, a willing partner, and the hand before payment](../docs/assets/jsettlers/trade.png)
+
+1. Open **Trade**. Pick the cards you give, the cards you want, and whom to invite. The screenshot shows a pending offer in a demonstration room.
+2. Select a checked seat to confirm the exchange after that player accepts. Their acceptance signals that they are willing to trade.
+3. Check your hand after confirmation. The engine rechecks the offer and both hands before moving the cards. In the example, the new brick lets you choose the settlement.
+
+In this browser flow, acceptance and payment are separate. [See how bot offers and simulator offers settle.](adapters.md#jsettlers-practice)
+
+## Inspect a game
+
+Enable traces and public replays when starting Practice:
+
+```sh
+CATAN_TRACE=true CATAN_REPLAY=true ./integrations/jsettlers/play.sh
 ```
+
+The terminal identifies the bot policy. Open the printed `runs/jsettlers/replays/practice-*.jsonl` path and follow an offer through the reply, payment, and next move. A public replay includes the revealed final scores in completed games.
 
 ## Follow a Practice game into the code
 
-The {repo}`Practice launcher <integrations/jsettlers/play.sh>` starts the local game. The {repo}`browser client <integrations/jsettlers/web/public/app.js>` displays the board and trade controls. The [adapter guide](adapters.md#follow-the-integration-code) connects those controls with the Java seat and the Python robot policy.
+The browser sends your choices to JSettlers. A separate robot connection sends each bot's choices to the same engine. Start with the [adapter diagram](adapters.md#jsettlers-practice), then open the {repo}`launcher <integrations/jsettlers/play.sh>` or the {repo}`browser code <integrations/jsettlers/web/public/app.js>`.
 
-See the {repo}`desktop and Practice README <integrations/jsettlers/README.md>` for launch flags and the {repo}`web README <integrations/jsettlers/web/README.md>` for the gateway and smoke test.
+For flags and setup options, see the {repo}`Practice launcher guide <integrations/jsettlers/README.md>` and {repo}`web client guide <integrations/jsettlers/web/README.md>`.

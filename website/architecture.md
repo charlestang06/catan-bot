@@ -1,65 +1,36 @@
 # How a turn works
 
-The **referee** knows the full game state and enforces the rules. The **policy** sees a snapshot from one player's seat and chooses what that player should do.
-
-```text
-                Referee
-                   |
-      board + own cards + legal moves
-                   v
-                Policy
-              /        \
-        choose a move   propose a trade
-              \        /
-                   v
-       Referee applies the result
-                   |
-          updated player view
-```
-
-The [adapter guide](adapters.md) traces the path from a JSettlers seat to the Python policy and back.
+The agent picks a move. The **referee** runs the game, checks legality, and applies the result. It gives the bot an **observation**, a snapshot of the board, the bot's own cards, public information about rivals, and the moves currently legal for that seat. The **policy** is the code or model that decides what to do with that view.
 
 ## Follow a turn
 
-Suppose the agent has wood, sheep, and wheat. It needs brick for a settlement and has an open site connected to its road. This is an illustrative position.
+Suppose the agent has wood, sheep, wheat, and a spare ore. It has a road to an open settlement site that meets the distance rule. It needs one brick to build there.
 
-1. **Read the position.** The agent can see the site, road, and cards in its own hand. It can see how many cards each rival holds.
-2. **Check the available moves.** Building the settlement becomes legal once it has brick. It can choose another legal move or try a trade.
-3. **Price the trade.** The market policy asks which rivals might have brick and what they might take in return. Selling the wheat would make the settlement unaffordable again.
-4. **Resolve the offer.** Invited players see their own copies of the offer and respond. The market can settle with one eligible partner per offer.
-5. **Read the board again.** After a trade or build, the agent gets a fresh view and chooses its next action. It can build, trade again within the turn limit, or end its turn.
+1. **Read the position.** The observation shows the road, site, current hand, and legal moves. A settlement at the site is still too expensive.
+2. **Make an offer.** The policy can offer the spare ore for brick. It decides whom to ask and whether the deal is worth making, including what the recipient could do with the ore.
+3. **Resolve the exchange.** Each invitee sees the offer from their own seat. The referee settles a valid exchange through the host's trade rules. If the offer goes unpaid, the bot may try a different price, choose another move, or end the turn.
+4. **Choose again.** After payment, a fresh observation shows the brick and the newly legal settlement. The policy can now build. After the build, the referee updates the board again.
+
+The [browser walkthrough](jsettlers-walkthrough.md#from-an-offer-to-a-build) shows how this trade looks to a person. The [adapter guide](adapters.md) shows how the referee and the policy pass decisions between them.
 
 ## What the agent can infer
 
-- A public trade reveals which cards changed hands. A hidden steal reveals a transfer without telling every observer the resource.
-- A **belief** represents possible rival hands consistent with information available to the acting player. The agent can use it to estimate whether someone can pay.
-- A rival who can pay can still decline. The trade policy treats ability to pay and willingness to trade as different questions.
-- Some native benchmark opponents receive privileged state. Check the rules of a matchup before interpreting its results.
+The agent can see the size of another player's hand. Visible rolls and completed trades help it estimate what is in that hand. A hidden steal leaves some uncertainty about which card moved. A **hand belief** describes the remaining possibilities. The bot can use it to estimate whether someone might have brick, while recognizing that a player who holds brick can still decline the offer. [Read more about the information a seat can use.](concepts.md#what-the-agent-sees)
 
 ## Where decisions go
 
-| Decision | Role |
+| Point in the game | What the policy decides |
 | --- | --- |
-| Starting settlement and road | Establish production and leave useful expansion routes. |
-| Roll or play a card | Handle the current phase, including possible Knight plays. |
-| Discard or move the robber | Keep useful resources, block production, and pick a legal victim. |
-| Build, buy, trade with the bank, or wait | Spend resources on points or future production. |
-| Make, answer, or settle a player trade | Decide what to exchange, with whom, and when to stop asking. |
-| Finish the game | Preserve a sequence that can win on this turn when the policy proves one. |
+| Starting placement | Where to produce resources and which direction to expand. |
+| Roll, discard, or robber prompt | How to act in the phase the referee presents. |
+| Spending after a roll | Whether to build, buy a card, trade with the bank, or save the hand. |
+| Negotiation | Whom to invite, which terms to offer, or how to reply. |
+| A possible win on this turn | Whether a sequence of legal moves can reach ten points now. |
 
-The [version guide](agents.md) shows which rule, model, or search handles each of these decisions.
-
-{repo}`Simulator source <src/colonist_rl/simulator.py>` · {repo}`Market source <src/colonist_rl/dynamic_market.py>` · [Python reference](reference.rst)
+Some bots use explicit rules. Others add a model that scores positions or a search that tries moves in a simulator. See [how these methods fit together](concepts.md#how-the-agent-chooses) and [which bot uses each one](agents.md).
 
 ### Follow an offer through the implementation
 
-The simulator reads a seat-specific {py:class}`~colonist_rl.contracts.Observation` with its current legal actions. {py:meth}`~colonist_rl.dynamic_market.Market.response_view` builds the invited seat’s view, then {py:meth}`~colonist_rl.dynamic_market.Market.select` checks the proposer’s choice before settling.
+In the simulator, the referee supplies a seat-specific {py:class}`~colonist_rl.contracts.Observation`. The market uses {py:meth}`~colonist_rl.dynamic_market.Market.response_view` to build an invited player's view and {py:meth}`~colonist_rl.dynamic_market.Market.select` to check the proposer's choice of partner.
 
-```{literalinclude} ../src/colonist_rl/dynamic_market.py
-:language: python
-:pyobject: Quote.for_seat
-:dedent:
-:caption: Quote.for_seat in dynamic_market.py
-```
-
-Follow {repo}`the simulator’s observation builder <src/colonist_rl/simulator.py::FourPlayerGame.observe>`, {repo}`the seat-specific offer conversion <src/colonist_rl/dynamic_market.py::Quote.for_seat>`, and {repo}`the test that settles one seller and then makes another trade <tests/test_dynamic_market.py::test_two_willing_sellers_one_settlement_then_another_trade_and_purchase>`.
+{repo}`Observation builder <src/colonist_rl/simulator.py::FourPlayerGame.observe>` · {repo}`Offer from either seat <src/colonist_rl/dynamic_market.py::Quote.for_seat>` · {repo}`Trade and purchase test <tests/test_dynamic_market.py::test_two_willing_sellers_one_settlement_then_another_trade_and_purchase>` · [Python API](reference.rst)

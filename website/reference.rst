@@ -1,24 +1,33 @@
 Python API reference
 ====================
 
-Start with :class:`~colonist_rl.contracts.Observation` for what a player
-can see, :class:`~colonist_rl.contracts.Action` for what it can do, and
-:class:`~colonist_rl.dynamic_market.Market` for exchanging cards.
-The source links beside API entries open the defining lines in GitHub.
-See the :doc:`turn guide <architecture>` for how they fit together.
+These Python types let the simulator, bots, and adapters describe the same game.
+Start with :class:`~colonist_rl.contracts.Observation` for what a seat can see
+and :class:`~colonist_rl.contracts.Action` for a choice it can make. The
+:class:`~colonist_rl.dynamic_market.Market` tracks player offers and payments
+in the simulator. See the :doc:`turn guide <architecture>` for the order in
+which a bot receives a view, chooses, and gets an updated view.
+
+The source link beside each documented object opens its definition in GitHub.
 
 Read an offer from either seat
 ------------------------------
+
+In the :doc:`turn example <architecture>`, the bot offers one ore for
+one brick. Every hand or payment uses the same five slots, in wood, brick,
+sheep, wheat, and ore order. The offer stores its terms from the proposer’s
+perspective. Use ``for_player`` to read them from either seat.
 
 .. code-block:: python
 
    from colonist_rl.contracts import TradeOffer
 
-   # Seat 0 offers one ore for one brick to seat 2.
-   offer = TradeOffer("example", 0, 2, (0, 0, 0, 0, 1), (0, 1, 0, 0, 0))
-   pay, get = offer.for_player(2)
-   assert pay == (0, 1, 0, 0, 0)  # Seat 2 pays one brick.
-   assert get == (0, 0, 0, 0, 1)  # Seat 2 receives one ore.
+   brick = (0, 1, 0, 0, 0)
+   ore = (0, 0, 0, 0, 1)
+   offer = TradeOffer("example", proposer=0, recipient=2, give=ore, receive=brick)
+
+   assert offer.for_player(0) == (ore, brick)
+   assert offer.for_player(2) == (brick, ore)
 
 ``colonist_rl.contracts``
 -------------------------
