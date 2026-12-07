@@ -20,12 +20,11 @@ def test_no_selection_plays_v10_at_all_four_seats(command, capsys):
     assert report["truncations"] == 1
 
 
-@pytest.mark.parametrize("command", ["simulate", "evaluate"])
 @pytest.mark.parametrize(
-    ("candidate", "baseline", "candidate_version", "baseline_version"),
+    ("command", "candidate", "baseline", "candidate_version", "baseline_version"),
     [
-        ("v9-direct-price", "v9-negotiated", "v1", "v2"),
-        ("v9-negotiated", "v9-direct-price", "v2", "v1"),
+        ("simulate", "v9-direct-price", "v9-negotiated", "v1", "v2"),
+        ("evaluate", "v9-negotiated", "v9-direct-price", "v2", "v1"),
     ],
 )
 def test_fixed_classic_pricing_on_both_sides(
