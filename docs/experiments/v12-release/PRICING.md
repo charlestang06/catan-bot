@@ -171,6 +171,18 @@ Both screens qualified the buyer for the 160-board confirmation. Each player get
 
 The published actor and receipt replay reproduce all 385 reviewed menus on the independent repeat. The replay verifies the predictions, the recorded final choice and the separate referee cash totals. An authorized installation can restore the 256-file evaluator and run the original manifest through the shared runner. [Reproduce the scored buyer and inspect one actual trade](../../../research/scored-buyer/README.md)
 
+### Which games did V11 win that both Compact256 players lost?
+
+V11 won 14 of the 112 matched board seats that both native V12 and the scored V13 buyer lost, seven on each development panel. That was 12.50% of all assignments (95% whole-board interval 7.14% to 17.86%). The two Compact256 players won 36 distinct assignments between them. Choosing the better of those two completed games for each seat in hindsight would have gained six wins over native. An eight-point gain on these boards would require nine.
+
+| Player on the 14 seats only V11 won | Offers sent | Purchases at original / revised prices | Sales at original / revised prices | Cities built | Development cards bought |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| V11 | 424 | 75 / 49 | 111 / 91 | 32 | 76 |
+| Native V12 | 204 | 52 / 55 | 67 / 49 | 20 | 55 |
+| Scored V13 buyer | 213 | 57 / 55 | 74 / 49 | 20 | 59 |
+
+A sale is a settled trade on another player’s invitation. V11 completed 202 sales on these 14 seats, compared with 116 for native V12 and 123 for V13. V11 also sold more often in the 89 games it lost. The three players made different placements and purchases as well as different pricing decisions. Measuring the contribution from seller pricing requires keeping the physical planner fixed. [Complete matched outcomes, signed trade totals and reproduction](../v13-pricing/three-player-win-overlap.zip)
+
 ### Desktop counteroffer replay
 
 Across three completed JSettlers Practice tables, 51 original offers settled immediately, 46 revised offers were paid and 31 buyer cancellations closed unpaid. Wallet changes reconciled for all 128 closures. Of 77 recorded buyer-choice frames, 75 had a live counteroffer. None still had a pending original acceptance.
