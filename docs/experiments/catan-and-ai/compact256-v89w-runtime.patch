@@ -1,0 +1,64 @@
+--- a/src/colonist_rl/training.py
++++ b/src/colonist_rl/training.py
+@@ -399,10 +399,11 @@
+         from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
+ 
+         from .adapters.catanatron_players import CATANATRON_PLAYERS, CatanatronMenuPlayer
++        from .adapters.v89w import V89W, V89wPlayer
+         from .adapters.compact256 import COMPACT256_NATIVE
+         from .adapters.lanzenbrecher import LANZENBRECHER
+ 
+-        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE) + CATANATRON_PLAYERS
++        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE) + CATANATRON_PLAYERS + (V89W,)
+     if len(value) != 3 or any(p not in allowed for p in value):
+         raise ValueError(
+             f"opponent_lineup requires three entries from {', '.join(allowed)}"
+@@ -446,6 +447,7 @@
+         from .planner.v9_presets import DYNAMIC_V9_BASES, HUMAN_PROXY, V9_PLAYERS, V9_PRESETS, v9_policy_type
+ 
+         from .adapters.catanatron_players import CATANATRON_PLAYERS, CatanatronMenuPlayer
++        from .adapters.v89w import V89W, V89wPlayer
+         from .adapters.compact256 import COMPACT256_NATIVE
+         from .adapters.lanzenbrecher import LANZENBRECHER
+ 
+@@ -487,6 +489,9 @@
+                 continue
+             if kind in CATANATRON_PLAYERS:
+                 self.policies[p] = CatanatronMenuPlayer(kind, p, seed * 97 + p)
++                continue
++            if kind == V89W:
++                self.policies[p] = V89wPlayer(env, p)
+                 continue
+             if kind == COMPACT256_NATIVE:
+                 self.policies[p] = self.compact256_seat(p)
+--- a/src/colonist_rl/v9_research.py
++++ b/src/colonist_rl/v9_research.py
+@@ -84,7 +84,11 @@
+ 
+     from .adapters.compact256 import COMPACT256_NATIVE, compact_identity
+ 
++    from .adapters.v89w import V89W, identity as v89w_identity
++
+     runtime = identity()
++    if V89W in opponents:
++        runtime[V89W] = v89w_identity()
+     if COMPACT256_NATIVE in compact:
+         runtime[COMPACT256_NATIVE] = compact_identity()
+     if "opening" in compact:
+@@ -121,6 +125,7 @@
+ 
+ 
+ def validate(spec):
++    from .adapters.v89w import V89W
+     from .adapters.catanatron_players import CATANATRON_PLAYERS
+     from .adapters.compact256 import COMPACT256_NATIVE, COMPACT256_POLICIES
+     from .adapters.lanzen_opening import SEARCH_OPENING
+@@ -149,7 +154,7 @@
+                    or p not in supported | {SEARCH_OPENING} | COMPACT256_POLICIES for n, p in arms.items())
+             or spec["reference"] not in arms):
+         raise ValueError("declare at least two named supported arms and a reference")
+-    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE, *CATANATRON_PLAYERS}
++    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE, V89W, *CATANATRON_PLAYERS}
+     lineup = spec["opponent_lineup"]
+     if (not isinstance(lineup, list) or len(lineup) != 3
+             or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):

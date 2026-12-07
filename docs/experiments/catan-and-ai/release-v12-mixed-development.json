@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "hypothesis": "Verify the released V12 selector against pinned external players with the current production market.",
+  "role": "development",
+  "boards": [
+    986120608
+  ],
+  "arms": {
+    "reference": "heuristic",
+    "v12": "v12"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "tsvrn9-v89w",
+    "catanrl-v2-4p",
+    "catanatron-weighted-random"
+  ],
+  "max_game_steps": 4000,
+  "market_rules": "counteroffers-v1",
+  "clockwise_trade_replies": true,
+  "public_counter_terms": true,
+  "public_bank_and_discards": true
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "hypothesis": "Compare native Compact256 and V11 against the pinned catanrl-v2 four-player release.",
+  "role": "development",
+  "boards": [
+    986120606
+  ],
+  "arms": {
+    "reference": "v11-posterior-counters",
+    "v12": "compact256-native"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "catanrl-v2-4p",
+    "catanrl-v2-4p",
+    "catanrl-v2-4p"
+  ],
+  "max_game_steps": 4000,
+  "market_rules": "counteroffers-v1",
+  "clockwise_trade_replies": true
+}

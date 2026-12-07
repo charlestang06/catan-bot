@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "hypothesis": "Estimate the paired Compact256 versus V11 win-rate difference on eight new layouts against the pinned four-player catanrl-v2 release.",
+  "role": "confirmation",
+  "boards": [
+    986120620,
+    986120621,
+    986120622,
+    986120623,
+    986120624,
+    986120625,
+    986120626,
+    986120627
+  ],
+  "arms": {
+    "reference": "v11-posterior-counters",
+    "v12": "compact256-native"
+  },
+  "reference": "reference",
+  "opponent_lineup": [
+    "catanrl-v2-4p",
+    "catanrl-v2-4p",
+    "catanrl-v2-4p"
+  ],
+  "max_game_steps": 4000,
+  "market_rules": "counteroffers-v1",
+  "clockwise_trade_replies": true
+}

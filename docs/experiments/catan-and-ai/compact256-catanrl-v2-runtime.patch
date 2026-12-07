@@ -1,0 +1,86 @@
+--- a/src/colonist_rl/training.py
++++ b/src/colonist_rl/training.py
+@@ -400,10 +400,11 @@
+ 
+         from .adapters.catanatron_players import CATANATRON_PLAYERS, CatanatronMenuPlayer
+         from .adapters.v89w import V89W, V89wPlayer
++        from .adapters.catanrl_v2 import CATANRL_V2
+         from .adapters.compact256 import COMPACT256_NATIVE
+         from .adapters.lanzenbrecher import LANZENBRECHER
+ 
+-        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE) + CATANATRON_PLAYERS + (V89W,)
++        allowed += V9_PLAYERS + NATIVE_IDS + (HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE) + CATANATRON_PLAYERS + (V89W, CATANRL_V2)
+     if len(value) != 3 or any(p not in allowed for p in value):
+         raise ValueError(
+             f"opponent_lineup requires three entries from {', '.join(allowed)}"
+@@ -489,6 +490,9 @@
+                 continue
+             if kind in CATANATRON_PLAYERS:
+                 self.policies[p] = CatanatronMenuPlayer(kind, p, seed * 97 + p)
++                continue
++            if kind == "catanrl-v2-4p":
++                self.policies[p] = self.catanrl_v2_seat()
+                 continue
+             if kind == V89W:
+                 self.policies[p] = V89wPlayer(env, p)
+--- a/src/colonist_rl/v9_research.py
++++ b/src/colonist_rl/v9_research.py
+@@ -86,7 +86,11 @@
+ 
+     from .adapters.v89w import V89W, identity as v89w_identity
+ 
++    from .adapters.catanrl_v2 import CATANRL_V2, identity as catanrl_v2_identity
++
+     runtime = identity()
++    if CATANRL_V2 in opponents:
++        runtime[CATANRL_V2] = catanrl_v2_identity()
+     if V89W in opponents:
+         runtime[V89W] = v89w_identity()
+     if COMPACT256_NATIVE in compact:
+@@ -125,6 +129,7 @@
+ 
+ 
+ def validate(spec):
++    from .adapters.catanrl_v2 import CATANRL_V2
+     from .adapters.v89w import V89W
+     from .adapters.catanatron_players import CATANATRON_PLAYERS
+     from .adapters.compact256 import COMPACT256_NATIVE, COMPACT256_POLICIES
+@@ -154,7 +159,7 @@
+                    or p not in supported | {SEARCH_OPENING} | COMPACT256_POLICIES for n, p in arms.items())
+             or spec["reference"] not in arms):
+         raise ValueError("declare at least two named supported arms and a reference")
+-    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE, V89W, *CATANATRON_PLAYERS}
++    supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, COMPACT256_NATIVE, V89W, CATANRL_V2, *CATANATRON_PLAYERS}
+     lineup = spec["opponent_lineup"]
+     if (not isinstance(lineup, list) or len(lineup) != 3
+             or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):
+--- a/src/colonist_rl/v9_matches.py
++++ b/src/colonist_rl/v9_matches.py
+@@ -69,7 +69,16 @@
+             self._compact256 = True
+         return self.lanzen.seat(seat)
+ 
++    def catanrl_v2_seat(self):
++        from .adapters.catanrl_v2 import CatanrlV2Worker
++
++        if not hasattr(self, "catanrl_v2"):
++            self.catanrl_v2 = CatanrlV2Worker(self.env)
++        return self.catanrl_v2
++
+     def close(self, winner=None):
++        if hasattr(self, "catanrl_v2"):
++            self.catanrl_v2.close()
+         if self.lanzen is None:
+             return {}
+         table, self.lanzen = self.lanzen, None
+--- a/src/colonist_rl/evaluation.py
++++ b/src/colonist_rl/evaluation.py
+@@ -657,7 +657,7 @@
+                 env.version >= max_game_steps and not terminated
+             )
+             winner = result.winner if result is not None else None
+-            lanzen_diagnostics = driver.close(winner) if lanzen_table else {}
++            lanzen_diagnostics = driver.close(winner) if v9_table else {}
+             # Private simulator diagnostics are read only after the game has ended.
+             row = {
+                 **({"opening_search": opening.metrics()} if opening is not None else {}),

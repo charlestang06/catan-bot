@@ -1,0 +1,204 @@
+{
+  "artifacts": {
+    "reference/986120608": "8498a121bdbc391602713184feb4e692753f63d5e98f793892c89742616e29a3",
+    "v12/986120608": "4d1346917719ec118b909e3762b9953f5000aa05bc3ae7ffec7192c91296893a"
+  },
+  "comparisons": {
+    "v12": {
+      "assignments": 4,
+      "resolved": true,
+      "unresolved_pairs": 0,
+      "win_rate_difference": 1.0,
+      "wins_gained": 4,
+      "wins_lost": 0
+    }
+  },
+  "note": "Descriptive paired outcomes; no automatic promotion or significance claim.",
+  "manifest_sha256": "795d5326d35a45a569d4c999908754b3c21047ade7378369c348e3270a0140d0",
+  "runtime_identity_sha256": "3e997ce251bb21c1030be36496c2c91d293d78cd4cd969fe8f58ce68f04e9024",
+  "policy_pins": {
+    "compact256-native": {
+      "bridge": {
+        "drive.py": "7e91613d437e0d592063daf5a666d1e3017db8752ca5b147bfc4ae96f39c93de",
+        "osp_board.py": "495ab3aedabb62878cdc6b0eb97efdfaef331c83e1a8c6e453429b27ea5796ac",
+        "osp_game.py": "838093bfd023e92ba52cb77e10d2915c37ac44b77b4f746a463c02eb5bee395b"
+      },
+      "buyer_offer_limit": 3,
+      "graph_sha256": "6246f2314ed3f370dd26e5931bf1103be55ca1882d8dde9f1be43d7ce8318cf5",
+      "leaf_batch": 16,
+      "manifest_sha256": "9618a53b899998f74d03dc6218f296792e3b4caa16e5eb2262991ef60ee0c2ce",
+      "protocol": "osp2-fair-truth-mirror",
+      "reply_order": "clockwise",
+      "selector": "compact256-native",
+      "transport": {
+        "host_sha256": "6d65db454fdcd000150cbb0179e64914a788ecb119b148ff556633c9b320b143",
+        "mode": "warm"
+      },
+      "upstream": "c78a3b38e5ab7506fbc8733fdfb5621e9b3ed81c",
+      "visits": 256
+    },
+    "tsvrn9-v89w": {
+      "files": {
+        "catan_engine.so": "4b8d62a1a014e2d5d287efba81ce3d3507f44c1cd26c669f748dd1dafc6b2c7f",
+        "catan_env.py": "7be9e962d7c039e4fb0fa4afcbff54e0c8c7796409a5205bfd28e14904ba0edc",
+        "fast_copy.py": "f11db4d04b33a844cea491c1e2d4194819f5e0b51162d70c37d79a937db22c79",
+        "rust_bridge.py": "83eb2d832ef7f97adf5e622a83ca9bf065fedbf4abf4e775b6d1932fe9661e6d",
+        "value_net.py": "fbb0e80a2d0f70fd92f5de498eb0dc8b75859aeb4c674c18f63ecfbc83908791",
+        "web/public/models/v89w.bin": "085374c3a099098a16c8ac800c74ba12dae2676c3c9c01f7cdf64ac6c96987f2"
+      },
+      "search": [
+        2,
+        3,
+        99,
+        40,
+        0,
+        0
+      ],
+      "upstream_commit": "d8f15330c14ecf7e63a310407adc2b6e7b18c265"
+    },
+    "catanrl-v2-4p": {
+      "checkpoint_sha256": "096bbe1af8a6c55c849cf42dd51f7e7612f7425dfb0ff680cd6169eba1187213",
+      "revision": "431eb35975f14184a555322b35da1b0afbb2d604",
+      "worker_sha256": "f253fe7f6c3ea759b2ca01573dac07aefa0a9d6bd5d03dcbe92e8365ed1e20fd"
+    }
+  },
+  "games": {
+    "reference/986120608": [
+      {
+        "seat": 0,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 213,
+        "decision_latency_ms_p95": 0.3150660195387892
+      },
+      {
+        "seat": 1,
+        "winner": 2,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 178,
+        "decision_latency_ms_p95": 0.44417471508495493
+      },
+      {
+        "seat": 2,
+        "winner": 3,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 243,
+        "decision_latency_ms_p95": 0.4566874471493064
+      },
+      {
+        "seat": 3,
+        "winner": 1,
+        "won": false,
+        "terminated": true,
+        "truncated": false,
+        "steps": 323,
+        "decision_latency_ms_p95": 0.4375000018626449
+      }
+    ],
+    "v12/986120608": [
+      {
+        "seat": 0,
+        "winner": 0,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 292,
+        "decision_latency_ms_p95": 328.0483294016449,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 13312
+        }
+      },
+      {
+        "seat": 1,
+        "winner": 1,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 259,
+        "decision_latency_ms_p95": 541.1144412006252,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 11520
+        }
+      },
+      {
+        "seat": 2,
+        "winner": 2,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 288,
+        "decision_latency_ms_p95": 327.96898954402417,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 14848
+        }
+      },
+      {
+        "seat": 3,
+        "winner": 3,
+        "won": true,
+        "terminated": true,
+        "truncated": false,
+        "steps": 242,
+        "decision_latency_ms_p95": 248.08402518974617,
+        "worker": {
+          "fallbacks": 0,
+          "lost": false,
+          "rebuilds": 0,
+          "resyncs": 0,
+          "iterations": 13312
+        }
+      }
+    ]
+  },
+  "arm_totals": {
+    "reference": {
+      "games": 4,
+      "wins": 0,
+      "unresolved": 0,
+      "per_game_decision_p95_ms_range": [
+        0.3150660195387892,
+        0.4566874471493064
+      ],
+      "worker_receipts": 0,
+      "fallbacks": null,
+      "lost": null,
+      "rebuilds": null,
+      "resyncs": null
+    },
+    "v12": {
+      "games": 4,
+      "wins": 4,
+      "unresolved": 0,
+      "per_game_decision_p95_ms_range": [
+        248.08402518974617,
+        541.1144412006252
+      ],
+      "worker_receipts": 4,
+      "fallbacks": 0,
+      "lost": 0,
+      "rebuilds": 0,
+      "resyncs": 0
+    }
+  },
+  "paired_win_rate_95_percent_whole_board_interval": {
+    "v12": null
+  }
+}

@@ -36,6 +36,8 @@ agents
 :maxdepth: 1
 
 experiments
+sota
+
 method
 ```
 

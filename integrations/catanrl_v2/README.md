@@ -41,3 +41,27 @@ The main checkout also registers `catanrl-v2-4p` as a shared research
 opponent. A separate four-seat local smoke against the heuristic focal
 policy resolved every game on board 986120607. The upstream bot won all
 four games. The V12 results use the Compact256 research runtime above.
+
+## Current V12 release referee
+
+The main evaluator accepts `catanrl-v2-4p` in a research manifest's
+`opponent_lineup`. The [release development manifest](../../docs/experiments/catan-and-ai/release-v12-mixed-development.json)
+seats it with TSVRN9 v89w and Catanatron Weighted Random. Both focal arms
+use the public counteroffer table. The older Compact256 overlays remain
+available to reproduce the frozen historical runs.
+
+Starting at the repository root, prepare both upstream checkpoints
+and the local Compact256 package, then run the shared evaluator.
+
+```sh
+export COLONIST_CATANRL_V2_HOME="/path/to/prepared/catanrl-v2"
+export COLONIST_CATANRL_V2_WORKER="$PWD/integrations/catanrl_v2/worker.py"
+export COLONIST_V89W_HOME="/path/to/prepared/tsvrn9-upstream"
+export COLONIST_COMPACT256_PACKAGE="/path/to/verified/compact256-package"
+PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  python -m colonist_rl.v9_research \
+  --manifest docs/experiments/catan-and-ai/release-v12-mixed-development.json \
+  --output runs/catan-ai-release-development --cache runs/research-cache --workers 1
+```
+
+[TSVRN9 worker setup](../v89w/README.md) · [V12 package setup](../../website/v12.md)
