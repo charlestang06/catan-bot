@@ -36,9 +36,11 @@ def _sha256(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def _pinned_manifest(root):
+def _pinned_manifest(root, pin=None):
+    if pin is None:
+        pin = MANIFEST_SHA256
     path = root / "manifest.json"
-    if not path.is_file() or path.is_symlink() or _sha256(path) != MANIFEST_SHA256:
+    if not path.is_file() or path.is_symlink() or _sha256(path) != pin:
         raise ValueError(f"Compact256 requires the pinned manifest at {path}")
     return json.loads(path.read_bytes())
 
@@ -58,9 +60,12 @@ def _file_matches(path, expected):
 
 
 def compact_identity(package=None):
+    return _verified_identity(_configuration() if package is None else Path(package).resolve(), MANIFEST_SHA256)
+
+
+def _verified_identity(package, manifest_pin):
     """Verify the external executable, assets and the GPL bridge before use."""
-    package = _configuration() if package is None else Path(package).resolve()
-    payload = _pinned_manifest(package)
+    payload = _pinned_manifest(package, manifest_pin)
     files = payload["files"]
     actual = set()
     for path in package.rglob("*"):
@@ -84,7 +89,7 @@ def compact_identity(package=None):
     return {
         "selector": COMPACT256_NATIVE,
         "transport": transport_identity(),
-        "manifest_sha256": MANIFEST_SHA256,
+        "manifest_sha256": manifest_pin,
         "graph_sha256": files[GRAPH],
         "bridge": BRIDGE_SHA256,
         "upstream": payload["upstream"],

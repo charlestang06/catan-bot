@@ -51,7 +51,6 @@ def scored_worker(incoming, outgoing):
     from colonist_rl.adapters.native_singleton_buyer import VALUE_GPTQ, warm_native_trade
     from tabletop_observer import PublicTable
 
-    package = Path(os.environ["COLONIST_COMPACT256_PACKAGE"]).expanduser().resolve()
     counts = Counter()
     observer = None
 
@@ -60,7 +59,7 @@ def scored_worker(incoming, outgoing):
 
     # Keep the original V12 wire stream, including truth packets for its fair
     # replica. The scoring path below separately reconstructs the owner's view.
-    with subprocess.Popen([sys.executable, "-B", str(package / "run.py"), "--visits", "256"],
+    with subprocess.Popen([sys.executable, "-B", "-m", "colonist_rl.adapters.compact256_practice"],
                           stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1) as native:
         try:
             for line in incoming:

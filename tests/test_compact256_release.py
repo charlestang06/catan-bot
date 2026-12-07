@@ -62,6 +62,30 @@ def test_bootstrap_assembles_local_files_and_rejects_mutation(tmp_path, monkeypa
     assert "worker/OpenSeat.dll" in capsys.readouterr().err
 
 
+def test_practice_selects_the_installed_worker_and_rejects_a_damaged_install(tmp_path, monkeypatch):
+    from colonist_rl.adapters import compact256_practice as practice
+
+    base = tmp_path / "native"
+    installed = practice.installed_package(base)
+    monkeypatch.setenv(runtime.PACKAGE_VARIABLE, str(base))
+    verify = Mock(wraps=runtime._verified_identity)
+    monkeypatch.setattr(runtime, "_verified_identity", verify)
+    monkeypatch.setattr(runtime, "worker_command", lambda package: [str(package / "run.py")])
+
+    with pytest.raises(ValueError, match="pinned manifest"):
+        practice.practice_command()
+    verify.assert_called_once_with(base, runtime.MANIFEST_SHA256)
+
+    installed.mkdir()
+    (installed / "manifest.json").write_text("{}")
+    with pytest.raises(ValueError, match="pinned manifest"):
+        practice.practice_command()
+    verify.assert_called_with(installed, practice.PRACTICE_PIN)
+
+    verify.side_effect = lambda package, pin: {"manifest_sha256": pin}
+    assert practice.practice_command() == [str(installed / "run.py")]
+
+
 def test_v12_requires_an_authorized_package(monkeypatch, capsys):
     monkeypatch.delenv(runtime.PACKAGE_VARIABLE, raising=False)
     with pytest.raises(SystemExit, match="2"):
