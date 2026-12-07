@@ -49,6 +49,24 @@ V11 checked 157 eligible positions, posted four bids, and saw all four close unp
 | Native Compact256 | 122.54 ms | 71.12 ms | 86.95 ms | 110.97 ms | 535.16 ms |
 | Rescue bid | 121.85 ms | 70.51 ms | 84.80 ms | 111.18 ms | 475.24 ms |
 
+## V11 review of native trades
+
+Both variants keep Compact256 for bidding and physical moves. The buyer can pass on a counteroffer that native would pay when it costs more cards than the buyer gets and V11 would decline. It keeps payments that secure a finish, open a scoring move or newly fund a development card. The seller can decline a native acceptance when V11 also declines and every buyer hand consistent with public information gains more immediate scoring potential than the seller. It accounts for the buyer’s bank and port exchanges.
+
+Each focal policy played all four seats against one native V12 and two V11 posterior opponents. Both seller variants advanced from the first 12 boards. Neither qualified on the next 16. The repeat required two extra wins against each release and at least six distinct turns with a verified seller refusal. The seller alone changed five turns and the combined player changed four.
+
+| Focal policy | First 12 boards | Fresh 16 boards | Repeat bid through next move, p95 |
+| --- | ---: | ---: | ---: |
+| Native V12 | 14/48 | 19/64 | 127.3 ms |
+| Posterior V11 | 15/48 | 12/64 | 12.7 ms |
+| Buyer review | 14/48 | 20/64 | 128.9 ms |
+| Seller review | 15/48 | 18/64 | 128.4 ms |
+| Both reviews | 15/48 | 19/64 | 129.7 ms |
+
+The combined player gained two wins and lost two against V12 on the repeat. Its paired win-rate difference was 0 percentage points (95% whole-board interval −6.25 to +6.25). The seller alone lost one win, a difference of −1.56 points (−4.69 to 0). Against V11 the differences were +10.94 points for the combined player (−3.13 to +23.44) and +9.38 for the seller (−4.69 to +23.44). All 560 games across the two screens finished. Seven game rows contained a fallback and four contained a replica patch. The strict repeat comparisons kept the same direction. [First screen and verifier](../v13-pricing/w6-screen-one.zip) · [Repeat games and verifier](../v13-pricing/w6-screen-two.zip)
+
+Across nine mixed-table development stages on 112 boards, native V12 won 153/448 and V11 won 112/448. The paired gap was +9.15 percentage points (+4.02 to +14.29), with +8.10 points (+2.98 to +13.38) on 432 strict pairs without a patch. These intervals resample whole boards within each development stage. Native pricing remains the V12 baseline. [First 96 boards](../v13-pricing/w6-screen-one-supplements.zip) · [112-board results and regrade](../v13-pricing/w6-repeat-supplements.zip)
+
 ## Verify the results
 
 The [supplier-routing data](pricing-supplier-results.json.gz) contains the original checksummed registrations and result indexes, plus projected per-seat endpoints, worker health, trade counts, and timing samples. Each projected block records the original block checksum. The projection covers all 352 games. You can recalculate the board bootstrap, exact sign-flip test, healthy subsets, and timing percentiles using NumPy. The data file’s SHA-256 is `5c4e7ca5f8ea90212d5612bc9631ec340ea3102c3b13859658412ebbe18320ce`.
