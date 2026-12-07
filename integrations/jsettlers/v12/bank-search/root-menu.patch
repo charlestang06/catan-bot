@@ -1,0 +1,121 @@
+--- a/OpenSeat/SeatAgent.cs
++++ b/OpenSeat/SeatAgent.cs
+@@ -470,5 +470,9 @@
+             SearchStatistics? previous = _agent!.LastSearch;
+             (_agent.Offers.Enabled, _agent.Offers.Counters) = TradesNamed(trades);
+-            Action chosen = Player.Act(_replica.State);
++            bool ExcludedBankTrade(Action action) =>
++                action is TwoToOneTradeAction or ThreeToOneTradeAction or FourToOneTradeAction
++                && !allowed.Contains(OSPCodec.Canonical(_replica.Codec.Move(action)));
++            Action chosen = _fair == null ? Player.Act(_replica.State)
++                : _fair.Act(_replica.State, CancellationToken.None, ExcludedBankTrade);
+             _searched++;
+             // A new statistics object means a search ran for this decision (the last one stays when Act needs none)
+--- a/Agents/MCTS/InformationSetMCTSAgent.cs
++++ b/Agents/MCTS/InformationSetMCTSAgent.cs
+@@ -109,5 +109,7 @@
+         public override Action Act(GameState state) => Act(state, CancellationToken.None);
+ 
+-        public override Action Act(GameState state, CancellationToken cancellation)
++        public override Action Act(GameState state, CancellationToken cancellation) => Act(state, cancellation, null);
++
++        public Action Act(GameState state, CancellationToken cancellation, Predicate<Action>? excludeRootMove)
+         {
+             _searched = null;
+@@ -127,11 +129,14 @@
+             // A single legal move needs no search
+             List<Action> legal = MCTSTree.GetValidActions(state);
++            bool restricted = excludeRootMove != null && legal.RemoveAll(excludeRootMove) > 0;
+             if (legal.Count == 1) return legal[0].Clone();
+ 
+             // Go on with the subtree the game reached since the last search (if HandleAction could follow every move), its
+             // statistics scaled down first if a decay is set
+-            ISNode? reused = ReuseTree ? _reusable : null;
++            // A subtree grown on an earlier turn may already have visits and cached moves at prices now excluded.
++            ISNode? reused = ReuseTree && !restricted ? _reusable : null;
+             if (reused != null && ReuseDecay < 1) reused.Decay(ReuseDecay);
+-            ISMCTSTree tree = new ISMCTSTree(state, _beliefs, _search.ExplorationParameter, _random.Next(), FullKnowledge, reused)
++            ISMCTSTree tree = new ISMCTSTree(state, _beliefs, _search.ExplorationParameter, _random.Next(), FullKnowledge, reused,
++                restricted ? excludeRootMove : null)
+             {
+                 FirstPlayReduction = _search.FirstPlayReduction,
+--- a/Agents/MCTS/ISearchTree.cs
++++ b/Agents/MCTS/ISearchTree.cs
+@@ -29,4 +29,6 @@
+         /// </summary>
+         GameState RootState { get; }
++
++        List<Action> PolicyMoves(GameState state, object? node = null) => MCTSTree.GetValidActions(state);
+ 
+         sbyte OwnerIndex { get; }
+--- a/Agents/MCTS/MCTSSearch.cs
++++ b/Agents/MCTS/MCTSSearch.cs
+@@ -215,5 +215,5 @@
+             _vectorizer.VectorizeInto(tree.RootState, features.Buffer.Span);
+             LeafValues values = await _evaluator.EvaluateAsync(features, false, withPolicy: true).ConfigureAwait(false);
+-            List<Action> moves = MCTSTree.GetValidActions(tree.RootState);
++            List<Action> moves = tree.PolicyMoves(tree.RootState);
+             float[] priors = Priors(values.PolicyQueries!, 0, moves);
+             LastRootPolicy = (float[])priors.Clone();
+@@ -309,5 +309,5 @@
+                     // The leaf's moves for its priors, unless it has them already (a leaf can be selected again before)
+                     if (usesPolicy && !tree.HasPolicyPriors(leaf))
+-                        moves[i] = MCTSTree.GetValidActions(leaf.State);
++                        moves[i] = tree.PolicyMoves(leaf.State, leaf.Node);
+                 }
+             }
+--- a/Agents/MCTS/ISMCTSTree.cs
++++ b/Agents/MCTS/ISMCTSTree.cs
+@@ -244,4 +244,13 @@
+         /// </summary>
+         public GameState RootState { get; }
++        private readonly Predicate<Action>? _excludeRootMove;
++
++        public List<Action> PolicyMoves(GameState state, object? node = null)
++        {
++            List<Action> moves = MCTSTree.GetValidActions(state);
++            if (_excludeRootMove != null && (ReferenceEquals(node, RootNode) || ReferenceEquals(state, RootState)))
++                moves.RemoveAll(_excludeRootMove);
++            return moves;
++        }
+ 
+         public sbyte OwnerIndex { get; }
+@@ -276,7 +285,9 @@
+         /// ISNode.Follow); its statistics come from worlds drawn from the seat's earlier beliefs, the new iterations draw them
+         /// from the current ones</param>
+-        public ISMCTSTree(GameState truth, BeliefTracker beliefs, double exploration = 1.414, int seed = 0, bool fullKnowledge = false, ISNode? root = null)
++        public ISMCTSTree(GameState truth, BeliefTracker beliefs, double exploration = 1.414, int seed = 0, bool fullKnowledge = false, ISNode? root = null,
++            Predicate<Action>? excludeRootMove = null)
+         {
+             MCTSTree.RefuseOpenTrade(truth);
++            _excludeRootMove = excludeRootMove;
+             // A reused node becomes the root: without its parent, backpropagation stops there
+             RootNode = root ?? new ISNode(null, null, false);
+@@ -312,5 +323,5 @@
+         public bool RootExpanded => RootNode.Children.Count > 0 || RootState.HasEnded;
+ 
+-        public void SetRootPriors(float[] priors) => RootNode.SetLogits(MCTSTree.GetValidActions(RootState), priors);
++        public void SetRootPriors(float[] priors) => RootNode.SetLogits(PolicyMoves(RootState), priors);
+ 
+         public SearchLeaf SelectLeaf()
+@@ -361,5 +372,5 @@
+         /// The legal moves at a node in a world: cached by the acting player's hand, the only part of the world that changes them
+         /// </summary>
+-        private static List<Action> Legal(ISNode node, GameState world)
++        private List<Action> Legal(ISNode node, GameState world)
+         {
+             int actor = 0;
+@@ -375,5 +386,5 @@
+             return node.LegalByHand.GetOrAdd((hand, news), _ =>
+             {
+-                List<Action> moves = MCTSTree.GetValidActions(world);
++                List<Action> moves = PolicyMoves(world, node);
+                 return MCTSTree.WinningMove(world, moves) is Action winning ? [winning] : moves;
+             });
+@@ -497,5 +508,5 @@
+                 .MaxBy(child => child.Visits);
+             // Without moves (a search cancelled before the root was expanded) the first legal move
+-            Action move = (best?.Move ?? legal?.FirstOrDefault() ?? MCTSTree.GetValidActions(RootState)[0]).Clone();
++            Action move = (best?.Move ?? legal?.FirstOrDefault() ?? PolicyMoves(RootState)[0]).Clone();
+             if (move is IReplayAction replay) replay.ClearHistory();
+             return move;
