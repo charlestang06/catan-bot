@@ -88,6 +88,8 @@ def _offer(proposer, audience, give, receive, answers=None):
 class LanzenTable:
     """Keep the external replicas in step with the one authoritative simulator."""
 
+    worker_label = "Lanzenbrecher"
+
     def __init__(self, env, seed):
         self.env = env
         self.seed = seed
@@ -139,7 +141,11 @@ class LanzenTable:
             state["prompt"] = "discard"
         return state
 
+    def _allows_generated_action(self, move, trades):
+        return trades is not None and len(move) == 2 and move[0] == "offer"
+
     def ask(self, seat, legal, *, pending=None, picking=False, trades=None):
+        """Send one decision frame and validate its reply against the advertised menu."""
         agent, game_id, _, times = self.peers[seat]
         state = self.state()
         if pending is not None:
@@ -153,10 +159,12 @@ class LanzenTable:
         reply = agent.receive(DECIDE_MS / 1000)
         times.append(1000 * (time.perf_counter() - start))
         if (reply.get("type"), reply.get("game_id"), reply.get("n")) != ("decide", game_id, self.n):
-            raise RuntimeError(f"Lanzenbrecher decision failed at move {self.n}: {reply.get('message', reply)}")
+            raise RuntimeError(
+                f"{self.worker_label} decision failed at move {self.n}: {reply.get('message', reply)}"
+            )
         move = reply["action"]
-        if move not in legal and not (trades is not None and len(move) == 2 and move[0] == "offer"):
-            raise RuntimeError(f"Lanzenbrecher sent an illegal move: {move}")
+        if move not in legal and not self._allows_generated_action(move, trades):
+            raise RuntimeError(f"{self.worker_label} sent an illegal move: {move}")
         return move
 
     def _step(self, seat, move, result=None, before=None):

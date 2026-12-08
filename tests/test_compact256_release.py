@@ -9,6 +9,7 @@ import pytest
 
 from colonist_rl.adapters import compact256_runtime as runtime
 from colonist_rl.adapters.compact256 import CompactPlayer, CompactTable
+from colonist_rl.adapters.lanzenbrecher import LanzenTable
 from colonist_rl.cli import main
 from colonist_rl.contracts import Action
 from colonist_rl.dynamic_market import QuoteRequest
@@ -300,3 +301,42 @@ def test_native_receipt_identifies_the_cpu_measurement_scope(monkeypatch, mode):
     key = "shared_process_cpu_seconds" if mode == "warm" else "cpu_seconds"
     assert {k: v for k, v in report.items() if "cpu_seconds" in k} == {key: 4}
     assert report["search_seconds"] == 1
+
+
+@pytest.mark.parametrize(
+    ("table_type", "move", "accepted"),
+    [
+        (LanzenTable, ["offer", {}], True),
+        (LanzenTable, ["counter", {}], False),
+        (CompactTable, ["offer", {}], False),
+        (CompactTable, ["counter", {}], True),
+    ],
+)
+def test_open_seat_decision_keeps_generated_action_rules(table_type, move, accepted):
+    table = object.__new__(table_type)
+    peer = Mock()
+    peer.receive.return_value = {"type": "decide", "game_id": "game", "n": 7, "action": move}
+    table.peers = {1: (peer, "game", None, [])}
+    table.n = 7
+    table.state = lambda: {}
+    table.osp = SimpleNamespace(state_hash=lambda _: "state-hash")
+    legal = [["respond", {"accept": False}]]
+    pending = {"from": 0}
+    trades = {"counter": {}}
+
+    if accepted:
+        assert table.ask(1, legal, pending=pending, trades=trades) == move
+    else:
+        with pytest.raises(RuntimeError, match="sent an illegal move"):
+            table.ask(1, legal, pending=pending, trades=trades)
+
+    peer.send.assert_called_once_with({
+        "type": "decide",
+        "game_id": "game",
+        "n": 7,
+        "seat": 1,
+        "legal": legal,
+        "hash": "state-hash",
+        "state": {"current": 1, "prompt": "answer_offer", "offer": pending},
+        "trades": trades,
+    })
