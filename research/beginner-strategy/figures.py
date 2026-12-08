@@ -356,6 +356,48 @@ def open_pair(d):
     save(fig, "paired")
 
 
+def opening_rates(rows):
+    """Show the same 64 boards under each opening rule, followed through turn four."""
+    by_outcome = {(row["seat"], row["outcome"]): row for row in rows}
+    for seat, filename, labels, opening_outcome, title in (
+        (
+            1,
+            "first-seat-rates",
+            ("Usual pick", "Buy-ready pick"),
+            "Purchased on turn one",
+            "Bought on turn one",
+        ),
+        (
+            4,
+            "fourth-seat-rates",
+            ("Usual order", "Road-ready order"),
+            "Wood + brick grant",
+            "Started with wood and brick",
+        ),
+    ):
+        fig, axes = canvas(2, 3.7)
+        fig.get_layout_engine().set(hspace=0.18)
+        for ax, (outcome, heading) in zip(
+            axes[:, 0],
+            (
+                (opening_outcome, title),
+                ("Scoring build by turn four", "Added a settlement or city by turn four"),
+            ),
+        ):
+            row = by_outcome[seat, outcome]
+            rates = [round(row[key], 1) for key in ("stock_pct", "alternative_pct")]
+            bars(ax, labels, rates, color=[GRAY, TEAL], suffix="%", maximum=100)
+            ax.set_title(heading)
+            delta = row["delta_pp"]
+            if delta:
+                direction = "Up" if delta > 0 else "Down"
+                note = f"{direction} {abs(delta):.1f} percentage points"
+            else:
+                note = "Same rate with either opening"
+            ax.set_xlabel(note, loc="left")
+        save(fig, filename)
+
+
 def race_robber(d, ex):
     fig, axs = canvas(2, height=4.7)
     labels = ["Rival already connected", "One more rival road", "No rival within one road"]
@@ -802,6 +844,7 @@ def main():
     draft_plot(d["draft"])
     purchases(d)
     open_pair(d)
+    opening_rates(d["paired"])
     d["robber_board"] = race_robber(d, ex)
     prices(d, "price")
     prices(d, "fill")

@@ -8,12 +8,12 @@ A road can reach the right intersection and still cost you the settlement if it 
 (what-should-your-first-two-settlements-do)=
 ## Draft a route to your third point
 
-Before you place the first road, name the intersection you want for your third settlement. If the road cannot reach a worthwhile site in time, look for a pair of starting settlements that can finance a city on one of them.
+**If your first road can reach a valuable site before a rival, then draft the resources to settle it.** If it takes two more roads to get there, compare that cost with upgrading one of your starting sites to a city.
 
 ```{figure} strategy-figures/purchases.svg
 :alt: Road then settlement led V13’s opening purchases. City then development card was the second most common pair.
 
-Road into settlement was V13’s most frequent opening. A city was common enough to plan for from the draft. The curves show when each route delivered a scoring build. [Purchase sequences and timing](strategy-methods.md#purchase-data)
+Road followed by settlement was V13’s most common pair of purchases. The two lines below the bars show how quickly a new settlement or a city came into play. [Purchase sequences and timing](strategy-methods.md#purchase-data)
 ```
 
 **Walkthrough**
@@ -23,38 +23,38 @@ Suppose your first site produces ore and wheat. One return pick adds wood and br
 ```{container} strategy-evidence
 **Research evidence**
 
-Road then settlement opened 315 of 752 V13 games. By personal turn four, V13 had built an extra settlement in 342 games and a city in 247. Those are opening frequencies across the entire field, including losses. [Draft strength by seat](strategy-methods.md#draft-data) · [Purchase counts](strategy-methods.md#purchase-data)
+By its fourth turn, V13 had added a settlement in about **45%** of games and built a city in about **33%**. Some games counted for both. A city opening is a realistic route to your third point when the best expansion site is far away. [Draft strength by seat](strategy-methods.md#draft-data) · [Purchase counts](strategy-methods.md#purchase-data)
 ```
 
 (what-can-first-and-fourth-seat-do-with-the-starting-hand)=
 ## In first seat, use an immediate purchase to break a close last pick
 
-On the eighth placement, lay out the grant from each finalist. If two sites offer comparable production, favor the hand that pays for a useful move before anyone else rolls. Give up a stronger number only when you can name what moving first secures.
+**If your last two sites produce about equally well, then choose the starting hand that buys a useful move this turn.** Before giving up a stronger number, point to the spot you could lose by waiting.
 
-```{figure} strategy-figures/first.svg
-:alt: The first-turn tactic produced 19 purchases in 64 games versus 11 with ordinary V13. Starting cards alone covered 17 versus six.
+```{figure} strategy-figures/first-seat-rates.svg
+:alt: On the same 64 boards, first seat bought on turn one in 17.2% of games with its usual pick and 29.7% with the buy-ready pick. Both reached a scoring build by turn four in 65.6%.
 
-The extra purchases came from the starting hand. In both groups, every first-turn purchase was affordable by the end of the roll. [First-turn funding](strategy-methods.md#first-data)
+Picking for the starting hand let V13 buy on turn one more often. By turn four, both openings had added a settlement or city equally often. [Opening results](strategy-methods.md#paired-data) · [How the first purchase was funded](strategy-methods.md#first-data)
 ```
 
 **Walkthrough**
 
-On one matched board, the ordinary return site had eight production dots and granted brick, sheep and ore. V13 bought nothing on turn one. The alternative had five dots and granted wood and brick. V13 immediately built a road. Choosing the road-ready site gave up three production dots, an expected three fewer cards per 36 rolls before upgrades or blocks. At your table, trace the road. Does it put you on a contested intersection or open a port before a rival can cut you off? If the route will stay open and its endpoint only duplicates a resource you already produce, keep the eight-dot site.
+On one board played both ways, the usual return site had eight production dots and granted brick, sheep and ore. V13 bought nothing on turn one. The alternative had five dots and granted wood and brick. V13 immediately built a road. Choosing the road-ready site gave up three production dots, an expected three fewer cards per 36 rolls before upgrades or blocks. At your table, trace the road. Does it put you on a contested intersection or open a port before a rival can cut you off? If the route will stay open and its endpoint only duplicates a resource you already produce, keep the eight-dot site.
 
 ```{container} strategy-evidence
 **Research evidence**
 
-The tactic raised first-turn buying by 12.5 percentage points on 64 matched boards (95% interval +1.6 to +23.4). Both openings reached a new settlement or city by turn four on 42 boards each. The alternative won 22 games and ordinary V13 won 23. [Matched outcomes and intervals](strategy-methods.md#paired-data) · [Walkthrough board](strategy-methods.md#walkthrough-positions)
+On the same 64 boards, V13 bought on turn one **17.2%** of the time with its usual pick and **29.7%** with the buy-ready pick. The gap is **12.5 percentage points**, or one extra game with a turn-one buy for every eight tested. The experiment showed no clear gain in wins. [Matched outcomes and intervals](strategy-methods.md#paired-data) · [Walkthrough board](strategy-methods.md#walkthrough-positions)
 ```
 
 ## In fourth seat, place the site that pays for your next move second
 
-Set both settlements and their roads in your mind before placing either. Compare the two grants. Take wood and brick second when a road would give you access to a site you want. If a city is your next purchase, do the same arithmetic with ore and wheat.
+**If you want a road and only one of your two sites gives you wood and brick, then place that site second.** You keep production from both sites whichever order you choose. If a city is the goal, compare how much ore and wheat each order puts in your hand.
 
-```{figure} strategy-figures/paired.svg
-:alt: The lower panel shows that reversing fourth seat’s fixed pair increased road-ready grants. The change in scoring builds by turn four was zero.
+```{figure} strategy-figures/fourth-seat-rates.svg
+:alt: Fourth seat started with wood and brick in 28.1% of usual openings and 40.6% when it reversed the sites where useful. Both openings added a settlement or city by turn four in 75% of games.
 
-Read the lower panel for fourth seat. Swapping the order produced more road-ready hands. The additional road materials bought no overall increase in scoring builds by turn four. [Paired opening results](strategy-methods.md#paired-data)
+Swapping the same sites put road materials in hand more often. Both orders reached a new settlement or city by turn four in **75%** of games. [Paired opening results](strategy-methods.md#paired-data)
 ```
 
 **Walkthrough**
@@ -70,18 +70,18 @@ The green marker moves with the second pick. The roads and future production sta
 ```{container} strategy-evidence
 **Research evidence**
 
-Championship players took the wood-and-brick hand on 50 of 52 boards where only one order offered it. In V13’s matched test, the swap changed eight starts and raised road-ready grants from 18 to 26 of 64. Both versions reached a scoring build by turn four in 48 games. [Human draft counts](strategy-methods.md#opening-board-data) · [Bot outcomes](strategy-methods.md#paired-data)
+Choosing the order for road materials raised the share of V13 games starting with both cards from **28.1% to 40.6%**, a gain of **12.5 percentage points** across the 64 boards. Championship players made that choice on 50 of the 52 boards where the order mattered. [Human draft counts](strategy-methods.md#opening-board-data) · [Bot outcomes](strategy-methods.md#paired-data)
 ```
 
 (when-is-a-settlement-worth-racing-for)=
 ## Fund the settlement before racing the road
 
-When a rival can settle on your target or next door, count the cards for the road **and** the settlement. If you can finish both this turn, claim the site before a discretionary purchase. If you can only build the road, inspect the rival’s legal placements before committing your last wood.
+**If a rival can close your site before your next turn, then count the cards for the road and the settlement together.** If you can afford both, claim the site now. If the road spends your last wood, check whether it still leads somewhere useful if the rival settles first.
 
 ```{figure} strategy-figures/race.svg
 :alt: Two of five directly threatened sites closed before V13’s next roll. All 60 observed sites where the rival needed one road stayed open.
 
-One rival claimed the target itself. Another settled next door. Either move erased the value of waiting to settle there. [Claims and closures](strategy-methods.md#race-data)
+A rival can close your site in two ways. In these games, one took the intersection and another settled next door. [Claims and closures](strategy-methods.md#race-data)
 ```
 
 **Walkthrough**
@@ -91,13 +91,13 @@ On its fifth turn in a recorded game, fourth seat held one wood, two brick, one 
 ```{container} strategy-evidence
 **Research evidence**
 
-Across 64 recorded games, two of five directly threatened opportunities closed before V13 rolled again. None of the 60 observed opportunities where a rival needed one more road closed in that window. Five direct threats support checking the map, but give an imprecise estimate of the risk at another table. [Opportunity counts](strategy-methods.md#race-data) · [Walkthrough position](strategy-methods.md#walkthrough-positions)
+When a rival was already in reach, **two of five sites closed** before V13 rolled again. When the rival needed another road, **all 60 stayed open** that turn. Five close races are too few to put reliable odds on yours. [Opportunity counts](strategy-methods.md#race-data) · [Walkthrough position](strategy-methods.md#walkthrough-positions)
 ```
 
 (where-should-the-robber-go)=
 ## Choose the robber hex before choosing the victim
 
-Compare the production you would shut down on two legal hexes, including your own. Then choose which adjacent opponent can least afford to lose a random card. A rival one purchase from ten can justify blocking a weaker number.
+**If two hexes let you steal from the same rival, then block the one that costs your opponents more production and spares your own.** If a rival is one purchase from ten, give extra weight to the resource that would pay for it.
 
 ```{figure} strategy-figures/robber-board.svg
 :alt: Hex A, a 6 brick, would block 15 rival cards per 36 rolls. Hex B would block 12. Both spare V13’s production.
@@ -107,23 +107,23 @@ Both marked hexes let V13 steal from the same five-point leader. The 6 brick blo
 
 **Walkthrough**
 
-Three units of rival production touched the 6 brick. Five of 36 dice combinations produce a six, so parking the robber there would deny 15 cards per 36 rolls. The other marked hex denied 12, and neither touched a V13 building. V13 chose the brick and robbed the leader. Before making the same move, check who needs brick. A leader who can finish with ore and wheat may give you a better target elsewhere. The block lasts only until the robber moves.
+Each six would have paid the rivals three brick. Over 36 rolls, you expect about five sixes. Leaving the robber there would block about 15 rival cards, three more than the other marked hex. Neither choice blocked V13. V13 chose the brick and robbed the leader. Before making the same move, check who needs brick. A leader who can finish with ore and wheat may give you a better target elsewhere. The block lasts only until the robber moves.
 
 ```{container} strategy-evidence
 **Research evidence**
 
-When both a sole public leader and a lower-scoring rival could be robbed somewhere on the board, V13 stole from the leader 70 times in 109 decisions. The remaining 39 show how often a score-only rule would choose differently. [Victim-choice graph and counts](strategy-methods.md#robber-data)
+When both the sole points leader and a trailing rival could be robbed somewhere on the board, V13 chose the leader about **two times in three**. Check the hex as well as the scoreboard. [Victim-choice graph and counts](strategy-methods.md#robber-data)
 ```
 
 (what-does-one-card-cost)=
 ## Reprice your surplus when the table shifts from settlements to cities
 
-Before quoting brick, look for a rival still building roads. Before selling wheat, count what your next upgrade needs. Use the stage of the game to find a likely trading partner, then set your price from the board in front of you.
+**If players are upgrading cities, then look for the player still building roads before you try to sell brick.** Keep the wheat your own upgrade needs. An early brick price can be a poor guide once the best settlement sites are taken.
 
 ```{figure} strategy-figures/price.svg
-:alt: Five resource-price curves show brick falling toward one-for-one in both cohorts while wheat held its price at the championship tables.
+:alt: Five resource-price curves show brick falling toward one-for-one in both human and bot trades while wheat held its price at the championship tables.
 
-Brick got cheaper between rounds 1–5 and 11–15 in both populations. Championship wheat stayed near 1.25 cards paid per wheat. Each dot is an average of completed deals. [Prices and sample sizes](strategy-methods.md#price-data)
+Championship buyers paid about **1¼ cards per brick** in rounds 1–5 and about **one card** in rounds 11–15. V13’s brick price fell too. Read each dot as the average price of deals that actually went through. [Prices and sample sizes](strategy-methods.md#price-data)
 ```
 
 **Walkthrough**
@@ -133,13 +133,13 @@ Suppose it is round 12. You hold three ore, a wheat and two brick. One more whea
 ```{container} strategy-evidence
 **Research evidence**
 
-Championship buyers paid 1.25 cards per brick early and 0.98 in rounds 11–15. V13 paid 1.28 and 1.02 in the same windows. Availability also mattered. In rounds 11–15, V13 secured ore on 13 of 37 requests and wheat on 18 of 25. Late prices describe the games still running. [Completed prices](strategy-methods.md#price-data) · [Offer-success graph](strategy-methods.md#fill-data)
+In rounds 11–15, **72% of V13’s requests for wheat** got wheat. Only **35% of its requests for ore** got ore, a gap of about **37 percentage points**. If your city depends on finding ore, have a port or bank payment ready in case nobody sells. [Completed prices](strategy-methods.md#price-data) · [Offer-success graph](strategy-methods.md#fill-data)
 ```
 
 (when-is-a-port-better-than-a-player-trade)=
 ## Reserve the build cards before choosing between a player, port or bank
 
-Set aside everything you already hold for the intended purchase. Compare what each exchange leaves in hand and what a player could do with your payment. Pay 4:1 when it completes a time-sensitive build and the cheaper offer would hand a rival the stronger turn.
+**If your port would take cards you need for the build, then offer a player your surplus first.** If that payment could give a rival the win, check whether a 4:1 bank trade lets you finish your own build safely.
 
 ```{figure} strategy-figures/trade.svg
 :alt: Two sheep to a player or four sheep to the bank left a city affordable. Two wheat to the matching port left the hand short two wheat.
@@ -156,18 +156,18 @@ Now change one detail. Suppose the seller is at nine points with a connected set
 ```{container} strategy-evidence
 **Research evidence**
 
-The player deal and city were observed in one game. The port, bank and waiting lines are hand calculations. In rounds 1–5, players supplied 195 of V13’s 227 completed exchanges on its own turns. [Exchange channels by port access](strategy-methods.md#channel-data) · [Recorded hand](strategy-methods.md#trade-data)
+In rounds 1–5, V13 got the card from another player in **86%** of the trades it completed on its own turn. In the hand above, we saw the two-sheep deal and the city. You can check the other choices by laying out the same cards. [Exchange channels by port access](strategy-methods.md#channel-data) · [Recorded hand](strategy-methods.md#trade-data)
 ```
 
 (how-does-the-plan-change-near-ten-points)=
 ## In midgame, choose the purchase that funds the point after it
 
-When several builds are affordable, compare what each adds to your next two turns. A city repeats the output of a known site. A settlement can add a missing number, resource or port. A development card earns its place when its possible draws advance a specific plan or defend a position worth keeping.
+**If a city doubles a site that produces what your next build needs, then consider upgrading before you buy a development card.** Favor a new settlement when it adds a missing resource or a useful port. Buy the card when a Knight or another draw would advance a plan you can name.
 
 ```{figure} strategy-figures/spend.svg
 :alt: Development cards made up 45 percent of V13 purchases at four or five visible points. Roads made up 46 percent at six or seven.
 
-V13’s spending shifted with its score. Use the alternatives in each band to question your default purchase. [Purchase mix by visible score](strategy-methods.md#spend-data)
+Follow the road line from four or five points to six or seven. More of V13’s purchases went toward roads as it got closer to ten. [Purchase mix by visible score](strategy-methods.md#spend-data)
 ```
 
 **Walkthrough**
@@ -177,17 +177,17 @@ At five visible points, one V13 hand held one wood, one brick, one sheep, two wh
 ```{container} strategy-evidence
 **Research evidence**
 
-Development cards accounted for 122 of 274 purchases at four or five visible points, including purchases by eventual losers. The city position comes from a single recorded game. The win rates for its unplayed alternatives are unknown. [Purchase counts](strategy-methods.md#spend-data) · [Walkthrough positions](strategy-methods.md#walkthrough-positions)
+Roads went from **31% of V13’s purchases** at four or five visible points to **46%** at six or seven, a rise of about **15 percentage points**. That tells you how V13 spent its cards. For your own road, name the site or award it would reach. [Purchase counts](strategy-methods.md#spend-data) · [Walkthrough positions](strategy-methods.md#walkthrough-positions)
 ```
 
 ## Near ten, count the whole winning turn before taking an award
 
-Count your hidden points, then lay out the roads, trades and scoring builds you can complete this turn. If the sequence needs someone to accept a trade, check a port or bank backup. Taking Longest Road is especially valuable when you can spend its two points before a rival gets a turn to take them back.
+**If an award puts you at nine, then set aside the cards for point ten before you spend on the award.** Count your hidden points too. If the finish needs another player to accept a trade, check for a port or bank route you control.
 
 ```{figure} strategy-figures/finish.svg
 :alt: Longest Road changed hands in 56 percent of games where it was awarded. Largest Army changed hands in 18 percent.
 
-Longest Road changed holders in 413 of 744 games where someone claimed it. A scoring line that ends the game immediately avoids that risk. [Awards and winning actions](strategy-methods.md#finish-data)
+Once awarded, Longest Road changed hands in about **56%** of games. Largest Army changed hands in about **18%** of games where it was awarded. [Awards and winning actions](strategy-methods.md#finish-data)
 ```
 
 **Walkthrough**
@@ -203,5 +203,5 @@ Follow the orange roads to the empty endpoint. The same three roads delivered th
 ```{container} strategy-evidence
 **Research evidence**
 
-The award-turnover counts cover 752 archived V13 games. The final-point breakdown follows 21 V13 wins with full move records. The orange route is one verified finish you can work through with the cards face up. [Scoring events](strategy-methods.md#finish-data) · [Study design and data](strategy-methods.md)
+In games where each title was awarded, Longest Road changed hands about **38 percentage points** more often than Largest Army. If you can take the road and score your last point on the same turn, nobody gets a chance to take the road back. [Scoring events](strategy-methods.md#finish-data) · [Study design and data](strategy-methods.md)
 ```

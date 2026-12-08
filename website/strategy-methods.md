@@ -111,6 +111,12 @@ Championship first seats averaged 11.6 dots on the first pick and 8.2 on the ret
 
 ## First data
 
+```{figure} strategy-figures/first.svg
+:alt: A first-turn purchase was covered by the starting hand in six usual openings and 17 buy-ready openings. The first roll covered five and two additional purchases, respectively.
+
+Each opening used the same 64 boards. This breakdown shows which first purchases were already affordable at setup.
+```
+
 {download}`Download affordability of the actual first purchase (CSV) <strategy-figures/first_hand.csv>`
 
 ```{csv-table} Affordability of the actual first purchase
@@ -120,6 +126,12 @@ Championship first seats averaged 11.6 dots on the first pick and 8.2 on the ret
 ```
 
 ## Paired data
+
+```{figure} strategy-figures/paired.svg
+:alt: Paired percentage-point differences and 95% intervals for the first- and fourth-seat opening rules, including each rule’s win rate.
+
+The dots show the alternative opening’s rate minus the usual opening’s rate. The horizontal lines show the 95% board-bootstrap intervals. For example, eight extra first-turn purchases across 64 boards produce a 12.5-percentage-point increase.
+```
 
 {download}`Download matched outcomes and 95% intervals (CSV) <strategy-figures/paired.csv>`
 
