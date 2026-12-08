@@ -2,9 +2,16 @@
 
 ## Featured article
 
-### [From the first settlement to the tenth point](catan-strategy.md)
+### From the first settlement to the tenth point
 
-Nine illustrated decisions for intermediate Catan players, from racing for a settlement to trading for the winning point.
+Nine decisions for intermediate Catan players, from a contested settlement to a three-road finish.
+
+[Read the strategy guide](catan-strategy.md)
+
+```{image} strategy-figures/closing-board.svg
+:class: strategy-cover-board
+:alt: The three roads that reached the winning settlement in a recorded V13 game.
+```
 
 ## Start here
 
