@@ -39,7 +39,7 @@ def localize_included_links(app, relative_path, parent_docname, source):
 
 
 def add_narrow_strategy_figures(app, doctree):
-    if app.env.docname != "catan-strategy" or app.builder.format != "html":
+    if app.env.docname not in {"catan-strategy", "strategy-methods"} or app.builder.format != "html":
         return
     for figure in doctree.findall(nodes.figure):
         wide = next(figure.findall(nodes.image), None)

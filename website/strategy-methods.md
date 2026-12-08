@@ -21,6 +21,9 @@ The original matched confirmation is a check on how broadly to read V13’s habi
 
 For the opening estimates, each observation is the difference between two games on the same board in the same seat. The whiskers are 95% percentile intervals from 10,000 whole-board resamples. A *gain* means only the alternative achieved the outcome on that board. A *loss* means only stock V13 did. The two seat tactics answer separate questions. The historical controls and championship boards do not contribute to these intervals.
 
+```{include} strategy-opening-results.inc
+```
+
 ```{include} strategy-panel-audit.inc
 ```
 
@@ -37,6 +40,20 @@ An offer counts as successful if it initially requests just one resource type an
 {repo}`Reproduce the figures and games <research/beginner-strategy/README.md>` · {repo}`Analysis code <research/beginner-strategy/analysis.py>` · {repo}`Plotting code <research/beginner-strategy/figures.py>`
 
 The per-game downloads preserve the inputs behind the figures. The enrollment record includes model and evaluator identities, rule manifests, and the cache keys for each board. {download}`752 archived games <../research/beginner-strategy/data/released.jsonl.gz>` · {download}`64 full game tapes <../research/beginner-strategy/data/observed.jsonl.gz>` · {download}`128 matched opening pairs <../research/beginner-strategy/data/pairs.jsonl.gz>` · {download}`Enrollment and identities <../research/beginner-strategy/data/enrollment.jsonl.gz>` · {download}`SHA-256 checksums <../research/beginner-strategy/data/SHA256SUMS>`
+
+## Walkthrough positions
+
+Use the board and draft seat to find each recorded example in the downloads above. Personal turns count from the end of setup. The two-road opening budget and round-12 wheat negotiation in the guide are illustrative hands.
+
+| Decision in the guide | Record | Where to look |
+| --- | --- | --- |
+| First seat’s last pick | Matched board 1976308102, seat 1 | Compare the second settlement’s grant, dots and first-turn purchase in the two arms. |
+| Fourth seat’s order | Championship replay `-Nrm7BoVvcNpjphoWSgU`, seat 4 | The fourth and fifth picks are consecutive. The player builds a road on their first turn. |
+| Contested settlement | Observed board 1976308005, seat 4, personal turn 5 | Road 20 reaches vertex 15. On the next turn seat 1 settles on neighboring vertex 4. |
+| Robber target | Observed board 1976308000, seat 1, personal turn 7 | Brick hex 3 and wood hex 4 both offer a steal from the five-point leader. |
+| Trade for a city | Observed board 1976308001, seat 2, personal turn 10 | The purchase of one ore for two sheep leaves the city affordable. |
+| Midgame city | Observed board 1976308000, seat 4, personal turn 9 | The hand covers a city, a settlement or a development card. V13 upgrades vertex 4. |
+| Finishing turn | Observed board 1976308002, seat 1, personal turn 13 | Three roads, two ore-port trades and a settlement take V13 from seven points to ten. |
 
 ## Opening board data
 
@@ -59,6 +76,12 @@ Across the 105 fourth-seat drafts, reversing the order keeps the same two sites.
 ```
 
 ## Draft data
+
+```{figure} strategy-figures/draft.svg
+:alt: Production dots by first and second pick, distinct resources and starting cards for four seats in championship and V13 games.
+
+Championship first seats averaged 11.6 dots on the first pick and 8.2 on the return. The fourth seat’s two picks averaged 10.3 and 9.9.
+```
 
 {download}`Download starting sites by seat (CSV) <strategy-figures/draft.csv>`
 
@@ -136,6 +159,12 @@ Across the 105 fourth-seat drafts, reversing the order keeps the same two sites.
 
 ## Robber data
 
+```{figure} strategy-figures/robber.svg
+:alt: V13 stole from the sole public leader in 70 of 109 eligible decisions and a joint leader in 55 of 84.
+
+This comparison requires a lower-scoring rival and a public leader somewhere on the legal robber menu. The two victims can be on different hexes.
+```
+
 {download}`Download eligible victim choices (CSV) <strategy-figures/robber.csv>`
 
 ```{csv-table} Eligible victim choices
@@ -156,6 +185,12 @@ Across the 105 fourth-seat drafts, reversing the order keeps the same two sites.
 
 ## Fill data
 
+```{figure} strategy-figures/fill.svg
+:alt: Five panels show the share of V13 requests for each resource that secured at least one card of that type by round.
+
+Unanswered offers count in these denominators. In rounds 11–15, 13 of 37 ore requests succeeded, compared with 18 of 25 wheat requests.
+```
+
 {download}`Download share of offers securing the requested resource (CSV) <strategy-figures/fill.csv>`
 
 ```{csv-table} Share of offers securing the requested resource
@@ -165,6 +200,12 @@ Across the 105 fourth-seat drafts, reversing the order keeps the same two sites.
 ```
 
 ## Channel data
+
+```{figure} strategy-figures/channels.svg
+:alt: Player, matching-port, generic-port and bank transactions by round, split by whether V13 held a port.
+
+Count transactions within each round window. Some games end before the later windows, and access to a port can change during play.
+```
 
 {download}`Download completed exchanges by access and round (CSV) <strategy-figures/channels.csv>`
 
