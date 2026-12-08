@@ -1,3 +1,35 @@
+#colonist-rl > #featured-article {
+  display: grid;
+  grid-template-columns: 6.25rem minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 1rem 0 2rem;
+  padding: 1.5rem;
+  border-block: 1px solid #c7c7cb;
+  border-block-start: 4px solid #002fa7;
+  background: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#featured-article > h2 {
+  margin: 0.3em 0 0;
+  color: #002fa7;
+  font: 700 0.75rem/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+#featured-article h3 {
+  margin: 0;
+  font: 700 clamp(1.65rem, 3vw, 2.25rem)/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -0.035em;
+}
+#featured-article h3 a.reference { color: #002fa7; border: 0; }
+#featured-article h3 a.reference:hover,
+#featured-article h3 a.reference:focus-visible { text-decoration: underline; text-underline-offset: 0.12em; }
+#featured-article h3 a.reference:focus-visible { outline: 2px solid #002fa7; outline-offset: 3px; }
+#featured-article p { margin: 0.75rem 0 0; line-height: 1.5; hyphens: manual; }
+@media (max-width: 700px) {
+  #colonist-rl > #featured-article { grid-template-columns: 1fr; gap: 0.6rem; padding: 1rem; }
+}
+
 /* Each paper graph has a second, narrow composition with stacked panels. */
 figure img.strategy-narrow { display: none; }
 :is(#from-the-first-settlement-to-the-tenth-point, #evidence-and-data-for-the-catan-strategy-paper) figcaption p {
