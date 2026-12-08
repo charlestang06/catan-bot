@@ -1,10 +1,15 @@
 # Colonist RL
 
-Colonist RL is a four-player Catan bot and a simulator for testing how it plays. The bot chooses where to build, what to buy, and what to trade using the information available from its own seat.
+## Featured article
+
+### [From the first settlement to the tenth point](catan-strategy.md)
+
+Nine illustrated decisions for intermediate Catan players, from racing for a settlement to trading for the winning point.
 
 ## Start here
 
-- **Sharpen your Catan strategy.** [From the first settlement to the tenth point](catan-strategy.md) gives intermediate players nine recommendations, each with a graph and a position to work through.
+Colonist RL is a four-player Catan bot and a simulator for testing how it plays. The bot chooses where to build, what to buy, and what to trade using the information available from its own seat.
+
 - **Run a game.** [Simulate one game](run.md) to see the output, or [play against three bots](jsettlers-walkthrough.md) in your browser.
 - **Follow a decision.** [See how a bot turns a trade into a settlement](architecture.md). The [concepts guide](concepts.md) explains the terms used in the code and studies.
 - **Test a change.** [Compare two bots on matched boards](method.md), then use the [repository map](repository.md) to find the code and tests for the behavior you want to change.
