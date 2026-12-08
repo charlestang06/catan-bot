@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import shlex
 import tempfile
-import time
 from collections import Counter
 
 from ..contracts import Action, resource_vector
@@ -19,6 +18,10 @@ from .lanzenbrecher import (
 
 
 class CompactTable(LanzenTable):
+    """Mirror public negotiations alongside ordinary referee actions."""
+
+    worker_label = "Compact256"
+
     def __init__(self, env, seed):
         self.env = env
         self.seed = seed
@@ -75,35 +78,9 @@ class CompactTable(LanzenTable):
         self.market_counts[seat] = Counter()
         return CompactPlayer(self, seat)
 
-    def ask(self, seat, legal, *, pending=None, picking=False, trades=None):
-        agent, game_id, _, times = self.peers[seat]
-        state = self.state()
-        if pending is not None:
-            state.update(
-                current=seat, prompt="pick_partner" if picking else "answer_offer", offer=pending
-            )
-        message = {
-            "type": "decide",
-            "game_id": game_id,
-            "n": self.n,
-            "seat": seat,
-            "legal": legal,
-            "hash": self.osp.state_hash(state),
-            "state": state,
-        }
-        if trades is not None:
-            message["trades"] = trades
-        started = time.perf_counter()
-        agent.send(message)
-        reply = agent.receive(DECIDE_MS / 1000)
-        times.append(1000 * (time.perf_counter() - started))
-        if (reply.get("type"), reply.get("game_id"), reply.get("n")) != ("decide", game_id, self.n):
-            raise RuntimeError(f"Compact256 failed at move {self.n}: {reply.get('message', reply)}")
-        move = reply["action"]
-        generated = len(move) == 2 and move[0] in (trades or {})
-        if move not in legal and not generated:
-            raise RuntimeError(f"Compact256 sent an illegal move: {move}")
-        return move
+    def _allows_generated_action(self, move, trades):
+        # V12 can generate either an offer or a counter, when advertised.
+        return len(move) == 2 and move[0] in (trades or {})
 
     def pending(self, quote_id):
         if self._quote is None or self._quote.quote_id != quote_id:

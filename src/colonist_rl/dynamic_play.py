@@ -7,7 +7,7 @@ import torch
 
 from .contracts import Action, Observation, ResourceVector, TradeOffer
 from .dynamic_counteroffers import CounterMarket
-from .dynamic_market import Market, QuoteRequest
+from .dynamic_market import Market, QuoteRequest, can_shop as _can_shop
 from .dynamic_trade_policy import DynamicTradePolicy
 from .e2e_game import EndToEndGame
 from .planner.human_opponent import HumanTournamentPolicy
@@ -161,21 +161,6 @@ def _player(role):
     if role in ("strict", "permissive"):
         return V9PlannerBase(exact_trades=role == "strict")
     raise ValueError(f"unknown market opponent {role!r}")
-
-
-def _can_shop(view):
-    ctx = view.context
-    return (
-        ctx.kind == "PLAY_TURN"
-        and ctx.actor == ctx.turn_owner == view.player_id
-        and ctx.has_rolled
-        and not ctx.free_roads
-        and not ctx.discard_remaining
-        and ctx.offer is None
-        and bool(ctx.eligible_partners)
-        and any(view.hand)
-        and Action("END_TURN") in view.legal_actions
-    )
 
 
 @torch.inference_mode()

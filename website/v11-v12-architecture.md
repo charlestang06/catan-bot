@@ -8,7 +8,10 @@ Follow the seat through setup and then through that trade. The positions and car
 
 ## Start with the seat’s view
 
-The **referee** holds the true game state and applies the rules. For each decision, it gives the player a **view** containing its own cards, visible board and player information, and the legal options for that phase. A **policy** is the code that chooses among those options. The market also gives the policy decisions such as whom to invite or which willing seller to pay.
+The **referee** holds the true game state and applies the rules. For each decision, it gives the player a **view** containing its own cards, visible board and player information, and the legal options for that phase. A **policy** is the code that chooses among those options. The market also asks whom to invite or which willing seller to pay.
+V11 tabletop Practice builds this view in Python from public steps and the seat's
+private cards. V12's bridge maintains a referee replica for the native worker.
+The worker's fair search samples hidden cards from the acting seat's evidence.
 
 ```text
 Public events and own cards
@@ -23,7 +26,7 @@ Public events and own cards
                     Updated seat view <-- Referee applies the result
 ```
 
-A player trade and an ordinary move can happen in the same turn. When a trade settles, the player gets a new view with the updated hand and legal moves. This is the interface that lets the experiments change pricing without changing the ordinary search code. [Follow the referee and adapter](architecture.md).
+A player trade and an ordinary move can happen in the same turn. When a trade settles, the player gets a new view with the updated hand and legal moves. The pricing crossover keeps the ordinary search code and swaps the market policy at this boundary. [Follow the referee and adapter](architecture.md).
 
 ## Place both settlements and roads
 

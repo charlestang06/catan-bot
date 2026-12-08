@@ -5,9 +5,8 @@ import time
 from collections import Counter
 
 from .adapters.lanzenbrecher import LanzenTable
-from .contracts import Action
 from .dynamic_counteroffers import COUNTEROFFER_RULES, CounterMarket
-from .dynamic_market import Market, QuoteRequest
+from .dynamic_market import Market, QuoteRequest, can_shop
 from .dynamic_play import Negotiation
 from .dynamic_trade_policy import DynamicTradePolicy
 from .race_action_effects import _key
@@ -94,19 +93,7 @@ class V9MatchDriver(_MatchDriver):
                 return
             return super().maybe_offer(deadline=deadline, focal_policy=focal_policy)
         view = self.view
-        ctx = view.context
-        if (
-            actor != ctx.turn_owner
-            or ctx.kind != "PLAY_TURN"
-            or Action("END_TURN") not in view.legal_actions
-            or not ctx.has_rolled
-            or ctx.free_roads
-            or ctx.discard_remaining
-            or ctx.offer is not None
-            or not ctx.eligible_partners
-            or not any(view.hand)
-            or self.env.version + 2 > self.env.max_steps
-        ):
+        if actor != view.player_id or not can_shop(view) or self.env.version + 2 > self.env.max_steps:
             return
         history = self.market.history_for(view)
         if not history.remaining:

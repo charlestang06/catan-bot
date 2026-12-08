@@ -3,7 +3,7 @@
 from collections import Counter
 
 from .immediate_turn_win import immediate_win_action
-from .v9_draft import NeuralDraftPolicy
+from .v9_draft import neural_opening_choice
 from .v9_learned import LearnedPolicy
 from .v9_search import KINDS, search_values
 
@@ -20,7 +20,7 @@ class V9Policy(LearnedPolicy):
         move = super().act(view)
         ctx = view.context
         if ctx.kind == "BUILD_INITIAL_SETTLEMENT":
-            return NeuralDraftPolicy.opening_choice(view, move)
+            return neural_opening_choice(view, move)
         if (
             ctx.kind != "PLAY_TURN"
             or not ctx.has_rolled

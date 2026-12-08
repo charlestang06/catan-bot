@@ -6,8 +6,7 @@ from itertools import combinations_with_replacement
 import numpy as np
 
 from .contracts import Observation
-from .dynamic_market import QuoteRequest, TurnHistory
-from .dynamic_play import _can_shop
+from .dynamic_market import QuoteRequest, TurnHistory, can_shop
 from .dynamic_trade_policy import DynamicTradePolicy, _public_hands, _Purchases
 from .planner.road_plan_value import board_production, maritime_ratios
 
@@ -137,7 +136,7 @@ class ExchangeLadder(DynamicTradePolicy):
 
     def propose_quote(self, view: Observation, history: TurnHistory) -> QuoteRequest | None:
         direct = super().propose_quote(view, history)
-        if history.remaining <= 0 or not _can_shop(view):
+        if history.remaining <= 0 or not can_shop(view):
             return direct
         if direct is None and self._has_finish(view):
             return None

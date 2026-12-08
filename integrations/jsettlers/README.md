@@ -118,11 +118,12 @@ and plays, road lengths, award holders and public points. A completed match
 ends with the server's final scores, including revealed victory points.
 Private draws and chat stay out of the file. Recording starts with a new game.
 
-## Play a desktop game against V12
+## Play V11 or V12 in tabletop Practice
 
 For the finite-bank server and a choice of accepted prices and counteroffers,
 run `./integrations/jsettlers/play.sh --tabletop --v12`. Add `--browser`
-before the version flag to play with the same rules in a browser. Substitute `--v8`, `--v9`,
+before the version flag to play with the same rules in a browser. Use `--v11`
+with the restored evaluator to play the posterior-counteroffer policy. Substitute `--v8`, `--v9`,
 or `--v10` to play a Python planner. The [tabletop walkthrough](../../website/run.md#play-tabletop-practice)
 and [V11/V13 setup](../../website/v13.md#play-the-scored-buyer-in-desktop-practice)
 cover the other installations. Developers can set `JSETTLERS_TABLETOP_SOURCE`

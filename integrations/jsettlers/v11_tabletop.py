@@ -15,6 +15,8 @@ from colonist_rl.dynamic_play import V11_COUNTER_INCUMBENT, dynamic_v11_player
 
 
 class V11Table(PublicTable):
+    """Use public referee steps to reconcile proposed and settled V11 trades."""
+
     def __init__(self, before, policy):
         super().__init__(before, policy)
         self.pending_post = None
@@ -34,28 +36,33 @@ class V11Table(PublicTable):
             if actor not in self.audience or actor in self.answers:
                 raise ValueError("Reply does not identify a new invited seller")
             self.answers[actor] = kind == "counter" or payload[0]["accept"]
-        no_partner = (kind == "respond" and len(self.answers) == len(self.audience)
-                      and not any(self.answers.values()))
+        all_declined = (
+            kind == "respond"
+            and len(self.answers) == len(self.audience)
+            and not any(self.answers.values())
+        )
         if own is not None and kind in {"confirm", "cancel"}:
             _, quote, _ = own
             if not self.offer or actor != quote.proposer or self.offer[0] != quote.quote_id:
                 raise ValueError("Settlement does not identify the live V11 invitation")
             if kind == "confirm":
                 seller = payload[0]["partner"]
-                pay, receive = self.counters.get(seller, (quote.give, quote.receive))
-                deal_id = quote.quote_id
-                if seller in self.counters:
-                    deal_id = f"{deal_id}-counter-{seller}"
-                    self.counts["bought_revised"] += 1
-                else:
+                revised_price = self.counters.get(seller)
+                if revised_price is None:
+                    resolved = quote.for_seat(seller)
                     self.counts["bought_original"] += 1
-                resolved = TradeOffer(deal_id, actor, seller, pay, receive)
+                else:
+                    give, receive = revised_price
+                    resolved = TradeOffer(
+                        f"{quote.quote_id}-counter-{seller}", actor, seller, give, receive
+                    )
+                    self.counts["bought_revised"] += 1
         elif kind == "confirm" and payload[0]["partner"] == self.seat:
             label = "sold_revised" if self.seat in self.counters else "sold_original"
             self.counts[label] += 1
 
         super().step(msg)
-        if kind in {"confirm", "cancel"} or no_partner:
+        if kind in {"confirm", "cancel"} or all_declined:
             if own is not None:
                 self.policy.observe_own_settlement(own[1], resolved)
             self.audience = ()
@@ -79,7 +86,7 @@ class V11Table(PublicTable):
             self.counts["offers"] += 1
             self.pending_post = None
         elif self.pending_post is not None and n >= self.pending_post[0]:
-            # A rejected proposal must never count against V11 or reserve a finish.
+            # Count proposals only after the referee broadcasts the matching offer.
             self.pending_post = None
 
     def _choose_price(self, msg):
