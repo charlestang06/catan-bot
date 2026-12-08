@@ -9,6 +9,15 @@ A regular checkout starts with the **individualized trade ladder (V10)**. To pla
 
 Use the exact variant name when reporting a bug or comparing games. The default V10 and the V10 release respond differently to failed offers. The V11 and V12 players also have different trading rules and runtime requirements. {repo}`Practice launcher options <integrations/jsettlers/play.sh>` · {repo}`Simulator options <src/colonist_rl/cli.py::main>`
 
+## Earlier planner versions
+
+V3 through V7 appear as historical planner configurations. Their setups and
+trade rules are documented with the original studies. Start with the
+[historical archive](archive.md) and use the exact revision and settings recorded
+in the study. The protected-price V2 prototype has its own archived protocol
+and source overlay. {repo}`Planner history <docs/experiments/README.md>` ·
+{repo}`Protected-price archive <docs/experiments/protected-price-confirmation/RESULT.md>`
+
 ## What each agent does
 
 (agent-v8)=
