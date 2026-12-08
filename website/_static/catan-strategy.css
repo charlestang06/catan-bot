@@ -1,0 +1,17 @@
+/* Each paper graph has a second, narrow composition with stacked panels. */
+figure img.strategy-narrow { display: none; }
+#from-the-first-settlement-to-the-tenth-point figcaption p {
+  text-align: left;
+  font-size: 0.94em;
+  line-height: 1.45;
+  hyphens: manual;
+}
+@media screen and (max-width: 580px) {
+  figure img.strategy-wide { display: none; }
+  figure img.strategy-narrow { display: block; width: 100%; height: auto; }
+  .document:has(#from-the-first-settlement-to-the-tenth-point) figure { margin-inline: 0; }
+}
+@media print {
+  figure img.strategy-narrow { display: none; }
+}
+#evidence-and-data-for-the-catan-strategy-paper table { display: block; max-width: 100%; overflow-x: auto; }

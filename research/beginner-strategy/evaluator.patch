@@ -1,0 +1,40 @@
+--- a/src/colonist_rl/evaluation.py
++++ b/src/colonist_rl/evaluation.py
+@@ -464,2 +464,4 @@
+             )
++            from .beginner_recorder import CONFIG, Recorder
++            paper = Recorder(CONFIG.get()) if CONFIG.get() is not None else None
+             opening = OpeningSearch(env, board_seed, seat) if uses_opening_search else None
+@@ -613,2 +615,6 @@
+                     break
++                if paper is not None:
++                    action = paper.choice(view, action, view.player_id == seat)
++                    paper.before(view, action, view.player_id == seat)
++                    group = driver.negotiation
+                 before_setup = opening.before_step(view) if opening is not None else None
+@@ -619,2 +625,4 @@
+                     result = driver.step(action, context=view.context)
++                if paper is not None and group is not None and group.done:
++                    paper.market(group)
+                 if before_setup is not None:
+@@ -677,2 +685,3 @@
+             row = {
++                **({"paper": paper.data()} if paper is not None else {}),
+                 **({"opening_search": opening.metrics()} if opening is not None else {}),
+--- a/src/colonist_rl/v9_research.py
++++ b/src/colonist_rl/v9_research.py
+@@ -141,3 +141,3 @@
+                 "opponent_lineup", "max_game_steps"}
+-    optional = {"forecast", "leader_trade_audit", "market_rules", "native_buyer_audit", *_COUNTER_RULE_FLAGS}
++    optional = {"paper", "forecast", "leader_trade_audit", "market_rules", "native_buyer_audit", *_COUNTER_RULE_FLAGS}
+     if (not isinstance(spec, dict) or set(spec) - optional != required
+@@ -271,2 +271,4 @@
+         native_buyer = capture_native_buyer()
++    from .beginner_recorder import CONFIG
++    CONFIG.set(binding.get("paper"))
+     with collection as tapes, audit, native_buyer:
+@@ -373,2 +375,4 @@
+                     binding["market_rules"] = spec["market_rules"]
++                if "paper" in spec:
++                    binding["paper"] = spec["paper"].get(str(board), {})
+                 if "forecast" in spec:
