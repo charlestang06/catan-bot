@@ -5,13 +5,13 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from colonist_rl.contracts import Action, Building, PublicPlayer
-from colonist_rl.dynamic_trade_policy import _Purchases
-from colonist_rl.planner.exact_trade import development_purchase_available, spend_options
-from colonist_rl.planner.v9_learned import COLUMNS, LocalEconomy
-from colonist_rl.planner.v9_search import _cards
-from colonist_rl.planner.v9_trade import _Economy
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.contracts import Action, Building, PublicPlayer
+from catan_bot.dynamic_trade_policy import _Purchases
+from catan_bot.planner.exact_trade import development_purchase_available, spend_options
+from catan_bot.planner.v9_learned import COLUMNS, LocalEconomy
+from catan_bot.planner.v9_search import _cards
+from catan_bot.planner.v9_trade import _Economy
+from catan_bot.simulator import FourPlayerGame
 
 
 @pytest.fixture
@@ -60,7 +60,7 @@ def test_explicit_stock_overrides_incomplete_public_history_and_stale_menu(view)
 
 
 def test_empty_deck_removes_only_dev_recipe_credit(view, monkeypatch):
-    import colonist_rl.planner.v9_learned as learned
+    import catan_bot.planner.v9_learned as learned
 
     empty = LocalEconomy(replace(view, development_cards_remaining=0), 0, view.hand).root
     full = LocalEconomy(replace(view, development_cards_remaining=1), 0, view.hand).root
@@ -129,8 +129,8 @@ def test_simulator_exposes_public_supply_without_card_order():
 def test_desktop_adapter_keeps_supply_and_legacy_receipts(dynamic, remaining, monkeypatch):
     from test_jsettlers_dynamic_worker import packet
 
-    from colonist_rl.adapters.jsettlers import _Session
-    from colonist_rl.adapters.jsettlers_market import DesktopMarketPolicy
+    from catan_bot.adapters.jsettlers import _Session
+    from catan_bot.adapters.jsettlers_market import DesktopMarketPolicy
 
     session = _Session("v9")
     worker = DesktopMarketPolicy(session) if dynamic else session
@@ -158,7 +158,7 @@ def test_desktop_adapter_keeps_supply_and_legacy_receipts(dynamic, remaining, mo
 def test_empty_deck_keeps_old_cards_playable(card, kind):
     from test_simulator import play_to_preroll
 
-    from colonist_rl.planner.v9 import V9Policy
+    from catan_bot.planner.v9 import V9Policy
 
     env = FourPlayerGame()
     view = play_to_preroll(env)
@@ -186,7 +186,7 @@ def test_buying_last_card_stops_recipe_saving_but_keeps_the_card(view):
 
 
 def test_empty_deck_keeps_sheep_and_wheat_settlement_use(view):
-    from colonist_rl.contracts import Road
+    from catan_bot.contracts import Road
 
     # A bare owned road supplies a connected legal endpoint.
     view = replace(view, development_cards_remaining=0, buildings=(), roads=(Road(0, 0),))
@@ -195,7 +195,7 @@ def test_empty_deck_keeps_sheep_and_wheat_settlement_use(view):
 
 
 def test_rival_forecast_respects_empty_deck_with_incomplete_history(view):
-    from colonist_rl.planner.rival_purchase import _deck_available, _menu
+    from catan_bot.planner.rival_purchase import _deck_available, _menu
 
     for stock in (0, 1):
         observed = replace(view, development_cards_remaining=stock)
@@ -204,13 +204,13 @@ def test_rival_forecast_respects_empty_deck_with_incomplete_history(view):
 
 
 def test_no_remaining_purchase_goals_have_zero_readiness():
-    from colonist_rl.planner.goal_trade import _readiness
+    from catan_bot.planner.goal_trade import _readiness
 
     assert _readiness((0, 0, 1, 1, 1), []) == 0
 
 
 def test_opening_economy_does_not_fund_empty_deck(view):
-    from colonist_rl.planner.opening_portfolios import _economy
+    from catan_bot.planner.opening_portfolios import _economy
 
     buy, wait = Action("BUY_DEVELOPMENT_CARD"), Action("END_TURN")
     for stock, expected in ((0, wait), (1, buy)):
@@ -221,7 +221,7 @@ def test_opening_economy_does_not_fund_empty_deck(view):
 
 
 def test_general_strategy_does_not_target_empty_deck(view):
-    from colonist_rl.strategy_controller import _choose_economic
+    from catan_bot.strategy_controller import _choose_economic
 
     buy, wait = Action("BUY_DEVELOPMENT_CARD"), Action("END_TURN")
     for stock, expected in ((0, wait), (1, buy)):
@@ -232,8 +232,8 @@ def test_general_strategy_does_not_target_empty_deck(view):
 def test_monopoly_payoff_does_not_credit_buying_from_empty_deck():
     from test_monopoly_policy import _position
 
-    from colonist_rl.planner.monopoly_policy import _payoff
-    from colonist_rl.planner.race_to_ten import _PublicRace
+    from catan_bot.planner.monopoly_policy import _payoff
+    from catan_bot.planner.race_to_ten import _PublicRace
 
     view = _position((0, 0, 1, 1, 1), ((0,) * 5,) * 3)
     hands = {b.player_id: b.lower for b in view.beliefs}
@@ -246,8 +246,8 @@ def test_monopoly_payoff_does_not_credit_buying_from_empty_deck():
 
 
 def test_opening_does_not_bank_trade_to_fund_an_exhausted_deck(view):
-    from colonist_rl.planner.opening_portfolios import _economy
-    from colonist_rl.strategy_controller import _choose_economic
+    from catan_bot.planner.opening_portfolios import _economy
+    from catan_bot.strategy_controller import _choose_economic
 
     exchange = Action("MARITIME_TRADE", give=(2, 0, 0, 0, 0), receive=(0, 0, 1, 0, 0))
     wait = Action("END_TURN")
@@ -263,9 +263,9 @@ def test_opening_does_not_bank_trade_to_fund_an_exhausted_deck(view):
 
 
 def test_dynamic_policy_does_not_quote_for_an_unavailable_purchase(view):
-    from colonist_rl.dynamic_market import TurnHistory
-    from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
-    from colonist_rl.planner.v9 import V9Policy
+    from catan_bot.dynamic_market import TurnHistory
+    from catan_bot.dynamic_trade_policy import DynamicTradePolicy
+    from catan_bot.planner.v9 import V9Policy
 
     view = replace(
         view,

@@ -1,6 +1,6 @@
 import numpy as np
 
-from colonist_rl.rewards import potential_rewards
+from catan_bot.rewards import potential_rewards
 
 
 def test_shaping_telescopes_and_award_cycles_cancel():

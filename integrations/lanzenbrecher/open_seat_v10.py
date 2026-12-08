@@ -360,7 +360,7 @@ def run(incoming, outgoing, *, policy_factory=lambda: dynamic_v9_player("v10-lad
         try:
             if kind == "handshake" and (message.get("protocol"), message.get("version")) == ("osp", 2):
                 reply = {"type": "handshake", "protocol": "osp", "version": 2,
-                         "name": "colonist-rl-v10-ladder", "rulesets": ["standard"],
+                         "name": "catan-bot-v10-ladder", "rulesets": ["standard"],
                          "observe": True, "needs": "view", "lean": False}
             elif kind == "handshake":
                 raise UnsupportedRules("requires Open Seat Protocol v2")
@@ -396,4 +396,4 @@ if __name__ == "__main__":
     import torch
 
     torch.set_num_threads(1)
-    raise SystemExit(run(sys.stdin, sys.stdout, receipts=os.environ.get("COLONIST_OSP_RECEIPTS")))
+    raise SystemExit(run(sys.stdin, sys.stdout, receipts=os.environ.get("CATAN_BOT_OSP_RECEIPTS", os.environ.get("COLONIST_OSP_RECEIPTS"))))

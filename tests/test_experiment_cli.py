@@ -11,8 +11,8 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from colonist_rl import experiment_cli as cli
-from colonist_rl.contracts import Action
+from catan_bot import experiment_cli as cli
+from catan_bot.contracts import Action
 
 
 def _manifest(seed=880001):
@@ -96,8 +96,8 @@ def _patch_runtime(monkeypatch):
 
 
 def test_public_option_arm_validates_and_factory_wraps_fresh_raw_parent(tmp_path):
-    from colonist_rl.public_option_purchase import PublicOptionPurchasePolicy
-    from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
+    from catan_bot.public_option_purchase import PublicOptionPurchasePolicy
+    from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
 
     manifest = _manifest()
     manifest["arms"]["option"] = {
@@ -123,8 +123,8 @@ def test_public_option_arm_validates_and_factory_wraps_fresh_raw_parent(tmp_path
 
 
 def test_public_round_arms_validate_and_wrap_fresh_raw_parent(tmp_path):
-    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
-    from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
+    from catan_bot.public_round_forecast import PublicRoundOptionPolicy
+    from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
 
     manifest = _manifest()
     manifest["arms"]["round_static"] = {
@@ -148,7 +148,7 @@ def test_public_round_arms_validate_and_wrap_fresh_raw_parent(tmp_path):
 
 
 def test_public_baseline_focal_arms_and_raw_observation_capture_are_manifest_bound(tmp_path):
-    from colonist_rl.paired_gameplay import BaselineFocalSpec
+    from catan_bot.paired_gameplay import BaselineFocalSpec
 
     manifest = _manifest()
     manifest["arms"] = {
@@ -177,8 +177,8 @@ def test_public_baseline_focal_arms_and_raw_observation_capture_are_manifest_bou
 
 
 def test_full_candidate_observation_is_public_and_only_on_selected_arm():
-    from colonist_rl.adapters.observation_io import observation_to_dict
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.adapters.observation_io import observation_to_dict
+    from catan_bot.simulator import FourPlayerGame
 
     view = FourPlayerGame().reset(seed=880001)
     event = NS(
@@ -454,7 +454,7 @@ def test_graph_checkpoint_hash_is_pinned_and_factory_returns_fresh_copies(tmp_pa
 
 
 def test_graph_only_three_arm_panel_uses_declared_neural_parent_reference(tmp_path, monkeypatch):
-    from colonist_rl.experiment_analysis import analyze_run
+    from catan_bot.experiment_analysis import analyze_run
 
     _patch_runtime(monkeypatch)
     checkpoint = tmp_path / "student.pt"

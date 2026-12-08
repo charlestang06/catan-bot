@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import numpy as np
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     ZERO,
     Action,
     Building,
@@ -12,7 +12,7 @@ from colonist_rl.contracts import (
     PublicPlayer,
     ResourceBelief,
 )
-from colonist_rl.planner.v10_race import _after_root, _produce, choose_race_action, race_scores
+from catan_bot.planner.v10_race import _after_root, _produce, choose_race_action, race_scores
 
 
 def _race(*, rival_points=9, own_points=9):

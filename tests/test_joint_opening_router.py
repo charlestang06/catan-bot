@@ -4,16 +4,16 @@ import json
 
 import pytest
 
-from colonist_rl.joint_opening_router import (
+from catan_bot.joint_opening_router import (
     FIRST_FEATURES,
     SETUP_FEATURES,
     JointOpeningBundle,
     Preference,
     fit_preference,
 )
-from colonist_rl.joint_strategy import first_placement
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.joint_strategy import first_placement
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.simulator import corrected_game
 
 
 def test_ridge_learns_paired_signed_preference():

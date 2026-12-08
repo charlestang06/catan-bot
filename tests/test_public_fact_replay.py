@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-import colonist_rl.simulator as simulator_module
-from colonist_rl.engine_identity import BACKEND_VERSION
+import catan_bot.simulator as simulator_module
+from catan_bot.engine_identity import BACKEND_VERSION
 from tools.public_fact_replay import audit_case, build_report, canonical_sha256
 
 CHECKOUT = Path(__file__).resolve().parents[1]
@@ -28,7 +28,7 @@ def replay_input(tmp_path_factory):
     assert hashlib.sha256(original).hexdigest() == FIXTURE_SHA256
     packet = json.loads(original)
     packet["source_files_sha256"] = {
-        name: hashlib.sha256((CHECKOUT / "src" / "colonist_rl" / name).read_bytes()).hexdigest()
+        name: hashlib.sha256((CHECKOUT / "src" / "catan_bot" / name).read_bytes()).hexdigest()
         for name in packet["source_files_sha256"]
     }
     encoded = json.dumps(packet).encode()

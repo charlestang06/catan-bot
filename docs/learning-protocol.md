@@ -1,6 +1,6 @@
 # Learning benchmark protocol
 
-Use `colonist_rl.evaluation.evaluate_blocks` for teacher and learned-policy
+Use `catan_bot.evaluation.evaluate_blocks` for teacher and learned-policy
 comparisons. Supply a nonempty explicit list (or tuple) of unique Python integer
 `board_seeds`; booleans, duplicate seeds, strings, sets, and empty lists are
 rejected. Each board runs four independent games, with the candidate in seats
@@ -10,7 +10,7 @@ candidate baseline is `random`; opponent baselines also support the existing
 `mixed` driver behavior. No heuristic parameters are tuned by this protocol.
 
 ```python
-from colonist_rl.evaluation import (
+from catan_bot.evaluation import (
     evaluate_blocks, paired_block_summary, validate_seed_splits,
 )
 
@@ -158,7 +158,7 @@ and import signatures.
 
 ## Persisted observation demonstrations and imitation
 
-Use `colonist_rl.imitation.collect_demonstrations` to collect teacher sequences,
+Use `catan_bot.imitation.collect_demonstrations` to collect teacher sequences,
 `save_demonstrations` / `load_demonstrations` for gzip JSON, `fit_imitation` to
 train, and `imitation_metrics` for validation. Collection accepts an ordered
 iterable of unique integer `board_seeds`, including a lazy iterator. Board index
@@ -169,7 +169,7 @@ uses `board_seed + 100`, and `_MatchDriver` uses `board_seed`. Default opponents
 are `mixed`; `heuristic` and `random` are also accepted.
 
 ```python
-from colonist_rl.imitation import (
+from catan_bot.imitation import (
     collect_demonstrations, save_demonstrations, load_demonstrations,
     fit_imitation, imitation_metrics,
 )
@@ -289,7 +289,7 @@ summaries remain undefined under the existing unresolved-game rules.
 Run a single reproducible pilot from a **clean committed checkout**:
 
 ```sh
-PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python -m colonist_rl experiment \
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 python -m catan_bot experiment \
   --output runs/learning-pilot-2026-11-04 --decisions 2500 --epochs 2 \
   --hidden-size 32 --wall-seconds 900
 ```

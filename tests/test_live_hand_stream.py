@@ -2,14 +2,14 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.contracts import Action, HandPosterior
-from colonist_rl.dynamic_counteroffers import CounterMarket
-from colonist_rl.dynamic_market import Market
-from colonist_rl.hand_forecast import ForecastLedger
-from colonist_rl.hand_forecast_benchmark import apply
-from colonist_rl.hand_forecast_collect import collect_forecasts
-from colonist_rl.opponents import HeuristicPolicy, public_recipe_goals
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.contracts import Action, HandPosterior
+from catan_bot.dynamic_counteroffers import CounterMarket
+from catan_bot.dynamic_market import Market
+from catan_bot.hand_forecast import ForecastLedger
+from catan_bot.hand_forecast_benchmark import apply
+from catan_bot.hand_forecast_collect import collect_forecasts
+from catan_bot.opponents import HeuristicPolicy, public_recipe_goals
+from catan_bot.simulator import FourPlayerGame
 
 WOOD = (1, 0, 0, 0, 0)
 BRICK = (0, 1, 0, 0, 0)
@@ -59,7 +59,7 @@ def test_optional_observers_keep_stock_summaries_and_explicit_reply_counts():
 
 
 def test_direct_offers_record_a_single_post_and_reply():
-    from colonist_rl.contracts import TradeOffer
+    from catan_bot.contracts import TradeOffer
     game = market_game([1])
     game.offer_trade(TradeOffer("direct", 0, 1, WOOD, WHEAT))
     game.step(Action("REJECT_TRADE", offer_id="direct"))
@@ -122,7 +122,7 @@ def test_live_tracks_the_frozen_replay_after_hidden_card_events():
 def test_production_worker_rotates_forecasting_opponent_and_focal_seats(
     monkeypatch, policy, opponents, forecast_offsets
 ):
-    from colonist_rl import v9_research as research
+    from catan_bot import v9_research as research
 
     monkeypatch.setenv('PYTHONHASHSEED', '917406')
     # Allow every rotated seat to receive an observation during setup.

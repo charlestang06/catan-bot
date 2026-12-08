@@ -9,17 +9,17 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.public_turn_planner import PlannedStep, TurnPlan, TurnPlannerConfig
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.public_turn_planner import PlannedStep, TurnPlan, TurnPlannerConfig
 
 
 def implementation():
-    assert importlib.util.find_spec("colonist_rl.public_option_purchase") is not None, (
+    assert importlib.util.find_spec("catan_bot.public_option_purchase") is not None, (
         "PublicOptionPurchasePolicy is not implemented"
     )
-    from colonist_rl.public_option_purchase import PublicOptionPurchasePolicy
+    from catan_bot.public_option_purchase import PublicOptionPurchasePolicy
     return PublicOptionPurchasePolicy
 
 

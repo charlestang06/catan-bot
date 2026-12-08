@@ -9,7 +9,7 @@ import torch
 from test_road_continuation import view
 from torch import nn
 
-from colonist_rl.contracts import Action
+from catan_bot.contracts import Action
 
 
 class CountingParent(nn.Module):
@@ -44,10 +44,10 @@ class StochasticParent(CountingParent):
 class RoadContinuationPolicyTests(unittest.TestCase):
     def policy_class(self):
         self.assertIsNotNone(
-            importlib.util.find_spec("colonist_rl.road_continuation_policy"),
+            importlib.util.find_spec("catan_bot.road_continuation_policy"),
             "opt-in road continuation policy wrapper is missing",
         )
-        module = importlib.import_module("colonist_rl.road_continuation_policy")
+        module = importlib.import_module("catan_bot.road_continuation_policy")
         return module.RoadContinuationPolicy
 
     def test_act_changes_zero_access_road_once_and_preserves_parent_and_memory(self):

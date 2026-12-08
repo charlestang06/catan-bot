@@ -1,6 +1,6 @@
 import pytest
 
-from colonist_rl.contracts import Action, TradeOffer, resource_vector
+from catan_bot.contracts import Action, TradeOffer, resource_vector
 
 
 def test_resource_vectors_reject_negative_and_fractional_counts():

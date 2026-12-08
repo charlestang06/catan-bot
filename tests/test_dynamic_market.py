@@ -4,9 +4,9 @@ from itertools import permutations
 
 import pytest
 
-from colonist_rl.contracts import Action, TradeOffer
-from colonist_rl.dynamic_market import Market, QuoteRequest, TurnHistory, TurnLedger
-from colonist_rl.simulator import corrected_game
+from catan_bot.contracts import Action, TradeOffer
+from catan_bot.dynamic_market import Market, QuoteRequest, TurnHistory, TurnLedger
+from catan_bot.simulator import corrected_game
 
 WOOD = (1, 0, 0, 0, 0)
 BRICK = (0, 1, 0, 0, 0)
@@ -34,8 +34,8 @@ def reply(quote, accept):
 
 
 def test_v9_and_market_controls_keep_the_recorded_opening_and_card_timing(monkeypatch):
-    from colonist_rl.dynamic_play import _player, dynamic_v9_player
-    from colonist_rl.planner import PlannerPolicy, policy
+    from catan_bot.dynamic_play import _player, dynamic_v9_player
+    from catan_bot.planner import PlannerPolicy, policy
 
     view = corrected_game().reset(917673003)
     holding_time = []
@@ -64,7 +64,7 @@ def test_v9_and_market_controls_keep_the_recorded_opening_and_card_timing(monkey
     [("first_accept", [3], 3), ("proposer_selects", [3, 2], 2)],
 )
 def test_default_policy_delivers_real_response_decisions(game, profile, recipients, seller):
-    from colonist_rl.dynamic_play import V9_IDENTITY, Negotiation, dynamic_v9_player
+    from catan_bot.dynamic_play import V9_IDENTITY, Negotiation, dynamic_v9_player
 
     player = dynamic_v9_player()
     assert V9_IDENTITY == f"{player.stock.identity}+{player.trade_identity}"
@@ -250,7 +250,7 @@ def test_adapter_ledger_retains_quote_position_and_ignores_old_receipts(game):
 
 
 def test_turn_owner_selects_off_turn_counter_among_other_willing_sellers(game):
-    from colonist_rl.dynamic_counteroffers import CounterMarket
+    from catan_bot.dynamic_counteroffers import CounterMarket
 
     market = CounterMarket(game, max_offers=1)
     before = tuple(game.observe(s).hand for s in range(4))
@@ -291,7 +291,7 @@ def test_turn_owner_selects_off_turn_counter_among_other_willing_sellers(game):
 
 
 def test_first_accept_expires_outstanding_counter(game):
-    from colonist_rl.dynamic_counteroffers import CounterMarket
+    from catan_bot.dynamic_counteroffers import CounterMarket
 
     market = CounterMarket(game, profile="first_accept")
     quote = market.post(0, game.version, (2, 3), SHEEP, ORE)
@@ -304,7 +304,7 @@ def test_first_accept_expires_outstanding_counter(game):
 
 
 def test_counter_rejection_withdrawal_and_unfundable_owner_leave_parent_consistent(game):
-    from colonist_rl.dynamic_counteroffers import CounterMarket
+    from catan_bot.dynamic_counteroffers import CounterMarket
 
     market = CounterMarket(game)
     before = tuple(game.observe(s).hand for s in range(4))
@@ -331,7 +331,7 @@ def test_counter_rejection_withdrawal_and_unfundable_owner_leave_parent_consiste
 def test_three_outstanding_counteroffers_pay_only_chosen_seller_in_every_arrival_order(
     game, arrival
 ):
-    from colonist_rl.dynamic_counteroffers import CounterMarket
+    from catan_bot.dynamic_counteroffers import CounterMarket
 
     market = CounterMarket(game, profile="first_accept")
     quote = market.post(0, game.version, (1, 2, 3), SHEEP, ORE)

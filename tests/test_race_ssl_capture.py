@@ -1,4 +1,4 @@
-from colonist_rl.race_ssl_capture import capture_episode, read_episode, write_episode
+from catan_bot.race_ssl_capture import capture_episode, read_episode, write_episode
 
 
 def test_capture_roundtrips_public_actions_and_censored_targets(tmp_path):

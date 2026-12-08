@@ -1,6 +1,6 @@
 from copy import deepcopy
 
-from colonist_rl.joint_strategy import GuardedStrategy
+from catan_bot.joint_strategy import GuardedStrategy
 from tools.joint_strategy_match import ChanceTape, finish_game, new_match, play_setup
 from tools.shared_prefix_match import finish_matched
 

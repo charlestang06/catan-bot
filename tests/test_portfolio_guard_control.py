@@ -1,7 +1,7 @@
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
 from tools.portfolio_guard_control import _guard
 
 

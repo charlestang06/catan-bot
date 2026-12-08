@@ -3,9 +3,9 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.cli import main
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.cli import main
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -14,9 +14,9 @@ from colonist_rl.contracts import (
     ResourceBelief,
     Road,
 )
-from colonist_rl.evaluation import evaluate_blocks
-from colonist_rl.planner.goal_trade import GoalTradePlannerPolicy
-from colonist_rl.trades import validate_trade_offer
+from catan_bot.evaluation import evaluate_blocks
+from catan_bot.planner.goal_trade import GoalTradePlannerPolicy
+from catan_bot.trades import validate_trade_offer
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)
@@ -110,8 +110,8 @@ def test_evaluation_rejects_goal_trades_when_all_offers_are_disabled():
 
 @pytest.mark.parametrize("flags", [(), ("--planner-trades",)], ids=["default", "explicit"])
 def test_simulate_routes_priced_planner_offers_and_acceptances(capsys, monkeypatch, flags):
-    from colonist_rl.planner import PlannerPolicy
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.planner import PlannerPolicy
+    from catan_bot.simulator import FourPlayerGame
 
     offers = []
     proposals = []

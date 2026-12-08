@@ -25,10 +25,10 @@ python3 research/neural-policy/build_archive.py runtime . imitation-1024 ../imit
 
 The runtime command creates a new import root containing the historical `colonist_rl` package. The index `frozen/runtimes.json` records every module for each runtime. Identical module versions use a single file in the archive. The terminal league used `league-factory`; the V9 whole-turn and public-event studies have their own named packages. Each entry in `SOURCE-CONTENTS.json` has a byte count and SHA-256 digest. The builder fixes member order, permissions, ownership and timestamps. Using the same Python/zlib compressor reproduces the published compressed bytes.
 
-The tagged release `neural-policy-experimental-2026-12-06` publishes the digest for `colonist-neural-research-source.tar.gz` in its checksum manifest. In an empty download directory, the following commands fetch both assets from that tag and verify the source archive against its entry. [Published SHA256SUMS](https://github.com/charlestang06/colonist-rl/releases/download/neural-policy-experimental-2026-12-06/SHA256SUMS)
+The tagged release `neural-policy-experimental-2026-12-06` publishes the digest for `colonist-neural-research-source.tar.gz` in its checksum manifest. In an empty download directory, the following commands fetch both assets from that tag and verify the source archive against its entry. [Published SHA256SUMS](https://github.com/charlestang06/catan-bot/releases/download/neural-policy-experimental-2026-12-06/SHA256SUMS)
 
 ```sh
-gh release download neural-policy-experimental-2026-12-06 --repo charlestang06/colonist-rl \
+gh release download neural-policy-experimental-2026-12-06 --repo charlestang06/catan-bot \
   --pattern SHA256SUMS --pattern colonist-neural-research-source.tar.gz
 awk '$2 == "colonist-neural-research-source.tar.gz" { print; n++ } END { if (n != 1) exit 1 }' \
   SHA256SUMS > neural-source.sha256 && shasum -a 256 -c neural-source.sha256

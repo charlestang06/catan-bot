@@ -2,8 +2,8 @@
 
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -12,7 +12,7 @@ from colonist_rl.contracts import (
     ResourceBelief,
     Road,
 )
-from colonist_rl.public_turn_planner import (
+from catan_bot.public_turn_planner import (
     TurnPlannerConfig,
     _Geometry,
     _initial_projection,
@@ -69,7 +69,7 @@ def _project(view):
 
 
 def test_four_roll_six_probability_and_robber_block():
-    from colonist_rl.public_round_forecast import TOTAL_ROLL_WEIGHT, point_affordability_mass
+    from catan_bot.public_round_forecast import TOTAL_ROLL_WEIGHT, point_affordability_mass
 
     view = _view()
     state, shape = _project(view)
@@ -82,7 +82,7 @@ def test_four_roll_six_probability_and_robber_block():
 
 
 def test_same_roll_wheat_and_ore_are_correlated():
-    from colonist_rl.public_round_forecast import point_affordability_mass
+    from catan_bot.public_round_forecast import point_affordability_mass
 
     board = BoardSpec.from_hexes(
         ((0, 0), (1, 0)), ("WHEAT", "ORE"), (6, 6)
@@ -96,7 +96,7 @@ def test_same_roll_wheat_and_ore_are_correlated():
 
 
 def test_bank_shortage_denies_every_player_for_that_resource():
-    from colonist_rl.public_round_forecast import point_affordability_mass
+    from catan_bot.public_round_forecast import point_affordability_mass
 
     view = _view(extra_buildings=(Building(2, 1),))
     state, shape = _project(view)
@@ -107,7 +107,7 @@ def test_bank_shortage_denies_every_player_for_that_resource():
 
 
 def test_no_eligible_point_piece_or_site_has_zero_mass():
-    from colonist_rl.public_round_forecast import point_affordability_mass
+    from catan_bot.public_round_forecast import point_affordability_mass
 
     view = _view()
     view = replace(
@@ -118,7 +118,7 @@ def test_no_eligible_point_piece_or_site_has_zero_mass():
 
 
 def test_public_beliefs_tighten_bank_endpoints_without_hidden_hands():
-    from colonist_rl.public_round_forecast import public_bank_bounds
+    from catan_bot.public_round_forecast import public_bank_bounds
 
     hand = (4, 0, 0, 1, 2)
     beliefs = (
@@ -134,7 +134,7 @@ def test_public_beliefs_tighten_bank_endpoints_without_hidden_hands():
 
 
 def test_batched_mass_matches_scalar_across_correlated_production_and_bank_shortage():
-    from colonist_rl.public_round_forecast import (
+    from catan_bot.public_round_forecast import (
         batch_point_affordability_masses,
         point_affordability_mass,
     )
@@ -165,7 +165,7 @@ def test_batched_mass_matches_scalar_across_correlated_production_and_bank_short
 
 
 def test_batched_mass_matches_scalar_for_city_settlement_robber_and_no_goal():
-    from colonist_rl.public_round_forecast import (
+    from catan_bot.public_round_forecast import (
         batch_point_affordability_masses,
         point_affordability_mass,
     )
@@ -200,7 +200,7 @@ def test_batched_mass_matches_scalar_for_city_settlement_robber_and_no_goal():
 
 
 def test_batched_mass_chunks_more_than_sixteen_endpoint_scenarios():
-    from colonist_rl.public_round_forecast import (
+    from catan_bot.public_round_forecast import (
         batch_point_affordability_masses,
         point_affordability_mass,
     )
@@ -217,7 +217,7 @@ def test_batched_mass_chunks_more_than_sixteen_endpoint_scenarios():
 
 
 def test_resourcewise_mass_matches_both_exact_references_across_bank_and_hand_scenarios():
-    from colonist_rl.public_round_forecast import (
+    from catan_bot.public_round_forecast import (
         batch_point_affordability_masses,
         point_affordability_mass,
         resourcewise_point_affordability_masses,
@@ -255,7 +255,7 @@ def test_resourcewise_mass_matches_both_exact_references_across_bank_and_hand_sc
 
 
 def test_resourcewise_mass_matches_scalar_for_robber_seven_ready_and_recipe_modes():
-    from colonist_rl.public_round_forecast import (
+    from catan_bot.public_round_forecast import (
         TOTAL_ROLL_WEIGHT,
         batch_point_affordability_masses,
         point_affordability_mass,
@@ -300,7 +300,7 @@ def test_resourcewise_mass_matches_scalar_for_robber_seven_ready_and_recipe_mode
 def test_resourcewise_mass_rejects_unbounded_scenarios():
     import pytest
 
-    from colonist_rl.public_round_forecast import resourcewise_point_affordability_masses
+    from catan_bot.public_round_forecast import resourcewise_point_affordability_masses
 
     view = _view()
     state, shape = _project(view)
@@ -325,7 +325,7 @@ def _bank_trade_view(*, opponent_count=0, points=1):
 
 class _EndParent:
     def __init__(self):
-        from colonist_rl.public_turn_planner import TurnPlannerConfig
+        from catan_bot.public_turn_planner import TurnPlannerConfig
 
         self.config = TurnPlannerConfig()
         self.evaluator = None
@@ -334,7 +334,7 @@ class _EndParent:
         self.last_plan = None
 
     def plan(self, view):
-        from colonist_rl.public_turn_planner import SearchDiagnostics, TurnPlan
+        from catan_bot.public_turn_planner import SearchDiagnostics, TurnPlan
 
         self.calls += 1
         index = next(i for i, action in enumerate(view.legal_actions) if action.kind == "END_TURN")
@@ -357,7 +357,7 @@ class _EndParent:
 
 
 def test_static_and_forecast_share_roots_but_forecast_selects_original_trade():
-    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+    from catan_bot.public_round_forecast import PublicRoundOptionPolicy
 
     view = _bank_trade_view()
     static_parent, forecast_parent = _EndParent(), _EndParent()
@@ -376,8 +376,8 @@ def test_static_and_forecast_share_roots_but_forecast_selects_original_trade():
 
 
 def test_forecast_reuses_resourcewise_endpoint_masses_once_with_scalar_exact_diagnostics(monkeypatch):
-    from colonist_rl import public_round_forecast as module
-    from colonist_rl.public_turn_planner import _root_transition
+    from catan_bot import public_round_forecast as module
+    from catan_bot.public_turn_planner import _root_transition
 
     view = _bank_trade_view()
     calls = []
@@ -416,7 +416,7 @@ def test_forecast_reuses_resourcewise_endpoint_masses_once_with_scalar_exact_dia
 
 
 def test_forecast_wrapper_matches_v2_batch_reference_and_keeps_original_roots(monkeypatch):
-    from colonist_rl import public_round_forecast as module
+    from catan_bot import public_round_forecast as module
 
     view = _bank_trade_view()
     v2_parent = _EndParent()
@@ -459,7 +459,7 @@ def test_forecast_wrapper_matches_v2_batch_reference_and_keeps_original_roots(mo
 
 
 def test_forecast_abstains_to_raw_end_for_nonstandard_root_menu():
-    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+    from catan_bot.public_round_forecast import PublicRoundOptionPolicy
 
     view = _bank_trade_view()
     oversized = replace(view, legal_actions=(view.legal_actions[0],) + (view.legal_actions[1],) * 21)
@@ -472,7 +472,7 @@ def test_forecast_abstains_to_raw_end_for_nonstandard_root_menu():
 
 
 def test_forecast_abstains_when_public_bank_endpoints_disagree():
-    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+    from catan_bot.public_round_forecast import PublicRoundOptionPolicy
 
     view = _bank_trade_view(opponent_count=18)
     parent = _EndParent()
@@ -484,7 +484,7 @@ def test_forecast_abstains_when_public_bank_endpoints_disagree():
 
 
 def test_one_anticipatory_trade_per_turn_then_reset_next_turn():
-    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+    from catan_bot.public_round_forecast import PublicRoundOptionPolicy
 
     view = _bank_trade_view()
     parent = _EndParent()
@@ -498,7 +498,7 @@ def test_one_anticipatory_trade_per_turn_then_reset_next_turn():
 
 
 def test_raw_planned_action_never_enters_bank_comparison():
-    from colonist_rl.public_round_forecast import PublicRoundOptionPolicy
+    from catan_bot.public_round_forecast import PublicRoundOptionPolicy
 
     view = _bank_trade_view()
     parent = _EndParent()

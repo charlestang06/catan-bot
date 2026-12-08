@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.jsettlers import _belief, _ClassicBoard
-from colonist_rl.board import RulesConfig
-from colonist_rl.consequences import PUBLIC_BUILD_COSTS
-from colonist_rl.contracts import (
+from catan_bot.adapters.jsettlers import _belief, _ClassicBoard
+from catan_bot.board import RulesConfig
+from catan_bot.consequences import PUBLIC_BUILD_COSTS
+from catan_bot.contracts import (
     ZERO,
     Action,
     Building,
@@ -18,9 +18,9 @@ from colonist_rl.contracts import (
     PublicPlayer,
     Road,
 )
-from colonist_rl.planner.human_opponent import HumanTournamentPolicy
-from colonist_rl.planner.opening_portfolios import _longest_trail, _port_ratios
-from colonist_rl.settlement_sites import connectable_road_edges, connected_settlement_sites
+from catan_bot.planner.human_opponent import HumanTournamentPolicy
+from catan_bot.planner.opening_portfolios import _longest_trail, _port_ratios
+from catan_bot.settlement_sites import connectable_road_edges, connected_settlement_sites
 
 FIXTURE = json.loads((Path(__file__).parent / "fixtures/orange-practice-builds.json").read_text())
 BOARD = _ClassicBoard(FIXTURE["tiles"], FIXTURE["ports"])

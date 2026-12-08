@@ -11,7 +11,7 @@ from docutils.utils import unescape
 
 from build_archive import ROOT, git, page_name
 
-REPOSITORY = "https://github.com/charlestang06/colonist-rl"
+REPOSITORY = "https://github.com/charlestang06/catan-bot"
 
 
 @cache

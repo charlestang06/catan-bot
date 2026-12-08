@@ -1,6 +1,6 @@
 # Bounded staged Colonist execution
 
-`colonist_rl.adapters.colonist.staged_execution.StagedBrowserAdapter` is an
+`catan_bot.adapters.colonist.staged_execution.StagedBrowserAdapter` is an
 policy-driven browser executor. Its original `execute` entry point handles
 placement and incoming trade willingness.
 The caller injects a transport, calibrated board geometry, and a reader of
@@ -224,10 +224,10 @@ decisions from setup to an engine-confirmed winner. Install the optional
 browser extra and Chromium as described in [the browser guide](browser.md).
 
 ```sh
-COLONIST_RL_BROWSER_GAME=1 uv run --extra dev --extra browser pytest -q tests/test_colonist_browser_game.py
+CATAN_BOT_BROWSER_GAME=1 uv run --extra dev --extra browser pytest -q tests/test_colonist_browser_game.py
 ```
 
-Set `COLONIST_RL_BROWSER_CHANNEL=chrome` to use a system Chrome installation.
+Set `CATAN_BOT_BROWSER_CHANNEL=chrome` to use a system Chrome installation.
 The fixture renders a version 1 `colonist-rl.rendered-browser-frame` in the
 visible `pre#browser-observation` panel. It includes the versioned player
 observation, UI state, and action stages. `RenderedFixtureReader` reads this

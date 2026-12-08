@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-from colonist_rl.adapters.compact256_practice import practice_command
+from catan_bot.adapters.compact256_practice import practice_command
 
 JOURNAL_SHA256 = "ac21e0811c9584287e017bc849e368cfc34c7b4d77f939351ff22fa01f2e6fd0"
 

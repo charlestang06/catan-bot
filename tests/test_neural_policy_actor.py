@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     ZERO,
     Action,
     DecisionContext,
@@ -15,9 +15,9 @@ from colonist_rl.contracts import (
     PublicPlayer,
     TradeOffer,
 )
-from colonist_rl.dynamic_market import Quote, TurnHistory
-from colonist_rl.neural_policy import POLICY_ID, load_policy, policy_identity
-from colonist_rl.neural_policy.prices import TERMS, price_menu
+from catan_bot.dynamic_market import Quote, TurnHistory
+from catan_bot.neural_policy import POLICY_ID, load_policy, policy_identity
+from catan_bot.neural_policy.prices import TERMS, price_menu
 
 
 class FixedPrior:
@@ -70,7 +70,7 @@ def public_view():
 
 
 def test_published_identity_and_checksum_are_verified(monkeypatch):
-    import colonist_rl.neural_policy.actor as implementation
+    import catan_bot.neural_policy.actor as implementation
 
     assert policy_identity() == {
         "policy_id": POLICY_ID,
@@ -172,10 +172,10 @@ def test_loading_preserves_rng_and_freezes_weights():
 
 
 def test_shuffling_public_seats_preserves_market_and_ordinary_inputs(actor, monkeypatch):
-    from colonist_rl.contracts import ResourceBelief
-    from colonist_rl.neural_policy import actor as implementation
-    from colonist_rl.neural_policy.observations import native_seat_order
-    from colonist_rl.neural_policy.projection import request
+    from catan_bot.contracts import ResourceBelief
+    from catan_bot.neural_policy import actor as implementation
+    from catan_bot.neural_policy.observations import native_seat_order
+    from catan_bot.neural_policy.projection import request
 
     original = public_view()
     players = tuple(replace(p, development_count=p.player_id) for p in original.players)
@@ -216,7 +216,7 @@ def test_shuffling_public_seats_preserves_market_and_ordinary_inputs(actor, monk
 
 
 def test_missing_rival_beliefs_have_an_explicit_prior_error():
-    from colonist_rl.neural_policy.projection import request
+    from catan_bot.neural_policy.projection import request
 
     view = public_view()
     assert view.beliefs == ()

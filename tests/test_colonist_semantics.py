@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.colonist.logs import normalize_snapshot
+from catan_bot.adapters.colonist.logs import normalize_snapshot
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -27,7 +27,7 @@ def source(*tokens):
 
 
 def test_all_resource_icons_and_repetitions_count_only_visible_icons():
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_row
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_row
 
     row = source(
         text("Eilis got "),
@@ -51,7 +51,7 @@ def test_all_resource_icons_and_repetitions_count_only_visible_icons():
 
 
 def test_split_adjacent_text_and_whitespace_match_without_changing_source():
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_row
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_row
 
     row = source(text(" \tEi"), text("lis\n g"), text("ot  "), icon("Ore"), text("\n"))
     result = project_row(row, (VisiblePlayerName("Eilis", 0),))
@@ -63,7 +63,7 @@ def test_split_adjacent_text_and_whitespace_match_without_changing_source():
 
 @pytest.mark.parametrize("duplicate_id", [0, 1])
 def test_duplicate_name_bindings_never_select_even_identical_ids(duplicate_id):
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_row
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_row
 
     result = project_row(
         source(text("Eilis got "), icon("Ore")),
@@ -74,7 +74,7 @@ def test_duplicate_name_bindings_never_select_even_identical_ids(duplicate_id):
 
 
 def test_missing_mapping_never_guesses_an_opponent_id():
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_row
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_row
 
     result = project_row(
         source(text("Unknown Person got "), icon("Brick")), [VisiblePlayerName("Eilis", 0)]
@@ -85,7 +85,7 @@ def test_missing_mapping_never_guesses_an_opponent_id():
 
 
 def test_card_backs_preserve_unknown_counts_in_both_resource_slots():
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_row
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_row
 
     result = project_row(
         source(
@@ -107,7 +107,7 @@ def test_card_backs_preserve_unknown_counts_in_both_resource_slots():
 
 @pytest.mark.parametrize("alt", ["MysteryOre", "DevelopmentCard", "road", "dice_2", ""])
 def test_unsupported_resource_icon_never_completes_an_amount(alt):
-    from colonist_rl.adapters.colonist.semantics import project_row
+    from catan_bot.adapters.colonist.semantics import project_row
 
     row = source(text("Eilis got "), icon("Ore"), icon(alt))
     result = project_row(row, ())
@@ -129,7 +129,7 @@ def test_unsupported_resource_icon_never_completes_an_amount(alt):
     ],
 )
 def test_resource_grammars_require_the_entire_row(tokens):
-    from colonist_rl.adapters.colonist.semantics import project_row
+    from catan_bot.adapters.colonist.semantics import project_row
 
     result = project_row(source(*tokens), ())
     assert result.candidate is None
@@ -149,7 +149,7 @@ def test_resource_grammars_require_the_entire_row(tokens):
     ],
 )
 def test_roll_requires_exactly_two_recognized_faces_and_no_extra_material(tail):
-    from colonist_rl.adapters.colonist.semantics import project_row
+    from catan_bot.adapters.colonist.semantics import project_row
 
     result = project_row(source(text("Kati rolled "), *tail), ())
     assert result.candidate is None
@@ -157,7 +157,7 @@ def test_roll_requires_exactly_two_recognized_faces_and_no_extra_material(tail):
 
 
 def test_roll_detaches_dice_and_never_produces_resource_counts():
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_row
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_row
 
     result = project_row(
         source(text("Kati rolled "), icon("dice_5"), text(" \n "), icon("dice_6")),
@@ -171,7 +171,7 @@ def test_roll_detaches_dice_and_never_produces_resource_counts():
 
 @pytest.mark.parametrize("fixture", ["colonist-log-001.json", "colonist-log-002.json"])
 def test_actual_dom_fixture_production_and_complete_roll_pairs(fixture):
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_snapshot
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_snapshot
 
     raw = json.loads((FIXTURES / fixture).read_text())
     snapshot = normalize_snapshot(**raw)
@@ -197,7 +197,7 @@ def test_actual_dom_fixture_production_and_complete_roll_pairs(fixture):
 
 
 def test_real_offer_is_not_a_transfer():
-    from colonist_rl.adapters.colonist.semantics import project_snapshot
+    from catan_bot.adapters.colonist.semantics import project_snapshot
 
     raw = json.loads((FIXTURES / "colonist-log-001.json").read_text())
     rows = project_snapshot(normalize_snapshot(**raw), ())
@@ -219,7 +219,7 @@ def test_real_offer_is_not_a_transfer():
     ],
 )
 def test_unsupported_rows_retain_evidence_without_transfers(tokens):
-    from colonist_rl.adapters.colonist.semantics import project_row
+    from catan_bot.adapters.colonist.semantics import project_row
 
     row = source(*tokens)
     result = project_row(row, ())
@@ -229,7 +229,7 @@ def test_unsupported_rows_retain_evidence_without_transfers(tokens):
 
 
 def test_synthetic_fixture_is_explicitly_synthetic_and_projects_bank_and_unknowns():
-    from colonist_rl.adapters.colonist.semantics import VisiblePlayerName, project_snapshot
+    from catan_bot.adapters.colonist.semantics import VisiblePlayerName, project_snapshot
 
     raw = json.loads((FIXTURES / "colonist-semantic-synthetic.json").read_text())
     assert raw["evidence_kind"] == "synthetic_ordered_tokens"
@@ -248,7 +248,7 @@ def test_synthetic_fixture_is_explicitly_synthetic_and_projects_bank_and_unknown
 
 
 def test_snapshot_preserves_duplicate_rows_independently_without_event_identity():
-    from colonist_rl.adapters.colonist.semantics import project_snapshot
+    from catan_bot.adapters.colonist.semantics import project_snapshot
 
     tokens = [text("Eilis got "), icon("Ore")]
     snapshot = normalize_snapshot([{"tokens": tokens}, {"tokens": tokens}])
@@ -263,7 +263,7 @@ def test_snapshot_preserves_duplicate_rows_independently_without_event_identity(
 
 
 def test_frozen_records_detach_sequences_and_validate_operation_invariants():
-    from colonist_rl.adapters.colonist.semantics import (
+    from catan_bot.adapters.colonist.semantics import (
         ResourceEvidence,
         RowProjection,
         SemanticCandidate,
@@ -327,10 +327,10 @@ def test_import_in_fresh_process_excludes_browser_simulator_policy_and_ledger():
             "-c",
             """
 import sys
-import colonist_rl.adapters.colonist.semantics
-forbidden = ('playwright', 'colonist_rl.browser', 'colonist_rl.simulator',
-    'colonist_rl.policy', 'colonist_rl.beliefs',
-    'colonist_rl.adapters.colonist.browser', 'colonist_rl.adapters.colonist.execution')
+import catan_bot.adapters.colonist.semantics
+forbidden = ('playwright', 'catan_bot.browser', 'catan_bot.simulator',
+    'catan_bot.policy', 'catan_bot.beliefs',
+    'catan_bot.adapters.colonist.browser', 'catan_bot.adapters.colonist.execution')
 assert not any(name == prefix or name.startswith(prefix + '.')
     for name in sys.modules for prefix in forbidden)
 print('offline imports only')

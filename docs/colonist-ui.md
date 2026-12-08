@@ -1,6 +1,6 @@
 # Offline Colonist UI evidence
 
-`colonist_rl.adapters.colonist.ui` holds immutable descriptions supplied by a
+`catan_bot.adapters.colonist.ui` holds immutable descriptions supplied by a
 caller and pure binding validators. UI metadata stays outside the shared
 `Observation`, whose schema remains version 1. The module does not capture or
 recognize screenshots, open a browser, issue gestures, contact services, or
@@ -50,8 +50,8 @@ establish the complete legal action and verified card-specific sequence before
 issuing gestures.
 
 ```python
-from colonist_rl.contracts import Action
-from colonist_rl.adapters.colonist.ui import UIControl, UIState, validate_confirmation
+from catan_bot.contracts import Action
+from catan_bot.adapters.colonist.ui import UIControl, UIState, validate_confirmation
 
 action = Action('BUILD_SETTLEMENT', target=4)
 confirm = UIControl('floating-house', 8, action, 'click')
@@ -125,7 +125,7 @@ Building interaction sequences, incoming-offer edits, and unobserved forced
 decisions are not certified by these records.
 
 `BrowserAdapter.execute` in
-`src/colonist_rl/adapters/colonist/execution.py` remains the unchanged one-click
+`src/catan_bot/adapters/colonist/execution.py` remains the unchanged one-click
 atomic compatibility path. It immediately requires a newer game observation
 with an action-specific committed change. Its current acceptance verifier still
 requires an exact immediate hand change and reported `DOMESTIC_TRADE` event.

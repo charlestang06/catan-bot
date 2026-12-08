@@ -1,6 +1,6 @@
 # Bounded fresh-PPO curriculum
 
-`colonist_rl.curriculum.run_curriculum(output_dir, initial_checkpoints={11: path,
+`catan_bot.curriculum.run_curriculum(output_dir, initial_checkpoints={11: path,
 29: path}, config=CurriculumConfig(...))` starts independent policies, new Adam
 optimizers and Python/NumPy/CPU Torch RNG streams from supplied checkpoints.
 Checkpoint metadata is preserved as input evidence; a legacy checkpoint with

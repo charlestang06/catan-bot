@@ -16,7 +16,7 @@ winner label. Persist true game outcomes separately through `on_game_end` and
 join them outside feature encoding; unresolved outcomes remain unresolved.
 
 ```python
-from colonist_rl.evaluation import CandidatePublicStep, evaluate_blocks
+from catan_bot.evaluation import CandidatePublicStep, evaluate_blocks
 
 
 def record(step: CandidatePublicStep) -> None:

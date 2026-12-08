@@ -7,7 +7,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from colonist_rl.contracts import RESOURCES, Action
+from catan_bot.contracts import RESOURCES, Action
 
 
 @dataclass(frozen=True)
@@ -51,7 +51,7 @@ class FixtureEnv:
 
 @pytest.fixture
 def gateway(monkeypatch):
-    from colonist_rl import native_opponents as native
+    from catan_bot import native_opponents as native
 
     calls = []
 
@@ -164,8 +164,8 @@ def test_bulk_discard_cache_only_hand_and_reject_trade(gateway):
 
 def test_native_not_learner_or_training_lineup(gateway):
     native, _ = gateway
-    from colonist_rl.evaluation import evaluate_blocks
-    from colonist_rl.training import _lineup
+    from catan_bot.evaluation import evaluate_blocks
+    from catan_bot.training import _lineup
 
     for identity in native.NATIVE_IDS:
         with pytest.raises(ValueError, match="candidate"):
@@ -176,7 +176,7 @@ def test_native_not_learner_or_training_lineup(gateway):
 
 
 def test_metadata_verification_rejects_unqualified_current_native_sources():
-    from colonist_rl.native_opponents import verify_native_installation
+    from catan_bot.native_opponents import verify_native_installation
 
     # The positive check runs with the 82aae93 engine in historical CI.
     with pytest.raises(RuntimeError, match="native source identity mismatch"):
@@ -185,8 +185,8 @@ def test_metadata_verification_rejects_unqualified_current_native_sources():
 
 def test_driver_explicit_native_evaluation_dispatch_and_default_parity(gateway):
     native, calls = gateway
-    from colonist_rl.opponents import HeuristicPolicy
-    from colonist_rl.training import _MatchDriver
+    from catan_bot.opponents import HeuristicPolicy
+    from catan_bot.training import _MatchDriver
 
     env = FixtureEnv()
     default = _MatchDriver(env, 0, 3, baseline="heuristic")
@@ -210,7 +210,7 @@ def test_driver_explicit_native_evaluation_dispatch_and_default_parity(gateway):
 
 def test_evaluation_native_identity_and_budget_validation_without_games(gateway):
     native, _ = gateway
-    from colonist_rl.evaluation import evaluate_blocks
+    from catan_bot.evaluation import evaluate_blocks
 
     with pytest.raises(ValueError, match="deadline"):
         evaluate_blocks(board_seeds=[1], baseline=native.NATIVE_IDS[0])
@@ -226,7 +226,7 @@ def test_evaluation_native_identity_and_budget_validation_without_games(gateway)
 
 
 def test_cli_native_selectors_parse_without_running_policy():
-    from colonist_rl.cli import parser
+    from catan_bot.cli import parser
 
     args = parser().parse_args(
         [
@@ -285,7 +285,7 @@ def test_native_runner_cannot_be_supplied_as_candidate_and_metadata_is_public(ga
     import json
 
     native, _ = gateway
-    from colonist_rl.evaluation import evaluate_blocks
+    from catan_bot.evaluation import evaluate_blocks
 
     runner = native.NativeOpponentRunner(FixtureEnv(), 2, native.NATIVE_IDS[0], planning_seed=2)
     with pytest.raises(TypeError, match="candidate"):
@@ -294,7 +294,7 @@ def test_native_runner_cannot_be_supplied_as_candidate_and_metadata_is_public(ga
 
 
 def test_bad_native_source_hash_is_rejected(monkeypatch):
-    from colonist_rl import native_opponents as native
+    from catan_bot import native_opponents as native
 
     monkeypatch.setattr(native, "_SOURCE_SHA256", {"players/value.py": "0" * 64})
     with pytest.raises(RuntimeError, match="source identity mismatch"):

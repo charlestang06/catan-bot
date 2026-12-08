@@ -11,17 +11,17 @@ from pathlib import Path
 import pytest
 import torch
 
-from colonist_rl.imitation import collect_demonstrations, save_demonstrations
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.simulator import FourPlayerGame
-from colonist_rl.training import load_checkpoint, save_checkpoint
+from catan_bot.imitation import collect_demonstrations, save_demonstrations
+from catan_bot.policy import GraphPolicy
+from catan_bot.simulator import FourPlayerGame
+from catan_bot.training import load_checkpoint, save_checkpoint
 
 
 def study():
-    assert importlib.util.find_spec("colonist_rl.behavioral_study") is not None, (
+    assert importlib.util.find_spec("catan_bot.behavioral_study") is not None, (
         "minimal behavioral acquisition driver and pure prefix selector are missing"
     )
-    return importlib.import_module("colonist_rl.behavioral_study")
+    return importlib.import_module("catan_bot.behavioral_study")
 
 
 @pytest.fixture
@@ -131,8 +131,8 @@ def setup(tmp_path, monkeypatch):
 
 
 def source_stub(monkeypatch, module, setup):
-    import colonist_rl.student_labels as labels
-    from colonist_rl import imitation
+    import catan_bot.student_labels as labels
+    from catan_bot import imitation
 
     source = lambda: {"revision": "a" * 40, "dirty": False}
     for target in (module, imitation, labels):
@@ -298,7 +298,7 @@ def test_missing_seed_and_nonlegacy_start_fail_before_output(setup, monkeypatch)
         module.run_behavioral_study(**setup)
     setup["initial_checkpoints"].pop(29)
     path = setup["initial_checkpoints"][11]
-    from colonist_rl.policy import consequence_from_legacy
+    from catan_bot.policy import consequence_from_legacy
 
     save_checkpoint(
         path, consequence_from_legacy(GraphPolicy(hidden_size=8), feature_set="hand_recipe")
@@ -517,7 +517,7 @@ def test_uncovered_new_phase_fails_before_any_fit(setup, monkeypatch):
     path = setup["training_components"][11][0]
     data = module.load_demonstrations(path)
     data["episodes"][0]["samples"] = data["episodes"][0]["samples"][:1]
-    from colonist_rl.imitation import _coverage
+    from catan_bot.imitation import _coverage
 
     data["coverage"] = _coverage(data["episodes"])
     save_demonstrations(path, data)

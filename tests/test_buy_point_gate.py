@@ -2,9 +2,9 @@ from dataclasses import replace
 
 from test_race_action_disagreement_probe import _slate
 
-from colonist_rl.buy_point_gate import prefer_point_path
-from colonist_rl.contracts import Action
-from colonist_rl.race_action_effects import BUY, END
+from catan_bot.buy_point_gate import prefer_point_path
+from catan_bot.contracts import Action
+from catan_bot.race_action_effects import BUY, END
 
 
 def test_public_buy_gate_uses_the_original_trade_that_funds_a_city():

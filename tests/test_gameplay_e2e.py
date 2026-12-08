@@ -8,11 +8,11 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.contracts import Action
-from colonist_rl.experiment_cli import main
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
-from colonist_rl.simulator import corrected_game
-from colonist_rl.turn_win_search import TurnWinPolicy
+from catan_bot.contracts import Action
+from catan_bot.experiment_cli import main
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.simulator import corrected_game
+from catan_bot.turn_win_search import TurnWinPolicy
 
 pytestmark = pytest.mark.gameplay
 

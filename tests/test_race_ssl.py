@@ -1,8 +1,8 @@
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.race_ssl import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.race_ssl import (
     BANK,
     DIRECT,
     NONE,

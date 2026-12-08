@@ -7,8 +7,8 @@ import pytest
 import torch
 from torch.nn import functional as F
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
 
 
 def point_view(*, hand=(5, 1, 1, 0, 0), roads=None, buildings=()):
@@ -33,7 +33,7 @@ def point_view(*, hand=(5, 1, 1, 0, 0), roads=None, buildings=()):
 
 
 def feature(view, index=0):
-    from colonist_rl.point_affordance import point_affordance_feature
+    from catan_bot.point_affordance import point_affordance_feature
 
     return point_affordance_feature(view, view.legal_actions[index])
 
@@ -96,7 +96,7 @@ def test_present_exchange_handles_unknown_bank_without_mutation_and_rejects_bad_
     original = deepcopy(observation)
     assert feature(replace(observation, bank=(0, 0, 0, 0, 0))).tolist() == [1.0]
     assert observation == original
-    from colonist_rl.point_affordance import point_affordance_feature
+    from catan_bot.point_affordance import point_affordance_feature
 
     with pytest.raises(ValueError, match="legal"):
         point_affordance_feature(observation, Action("ACCEPT_TRADE"))
@@ -112,7 +112,7 @@ def test_present_exchange_handles_unknown_bank_without_mutation_and_rejects_bad_
 
 
 def test_equal_but_distinct_action_is_not_the_original_legal_root():
-    from colonist_rl.point_affordance import point_affordance_feature
+    from catan_bot.point_affordance import point_affordance_feature
 
     observation = point_view()
     clone = replace(observation.legal_actions[0])
@@ -123,8 +123,8 @@ def test_equal_but_distinct_action_is_not_the_original_legal_root():
 
 
 def test_bank_menu_computes_site_eligibility_once_per_observation(monkeypatch):
-    from colonist_rl import point_affordance
-    from colonist_rl.policy import (
+    from catan_bot import point_affordance
+    from catan_bot.policy import (
         GraphPolicy,
         consequence_from_legacy,
         point_affordance_from_consequence,
@@ -160,7 +160,7 @@ def test_bank_menu_computes_site_eligibility_once_per_observation(monkeypatch):
 
 
 def test_point_branch_matches_batched_forward_and_receives_first_gradient():
-    from colonist_rl.policy import (
+    from catan_bot.policy import (
         GraphPolicy,
         consequence_from_legacy,
         point_affordance_from_consequence,
@@ -183,7 +183,7 @@ def test_point_branch_matches_batched_forward_and_receives_first_gradient():
 
 
 def test_zero_start_scalar_branch_copies_parent_and_changes_only_bank_logits():
-    from colonist_rl.policy import (
+    from catan_bot.policy import (
         GraphPolicy,
         consequence_from_legacy,
         point_affordance_from_consequence,
@@ -216,14 +216,14 @@ def test_zero_start_scalar_branch_copies_parent_and_changes_only_bank_logits():
 
 
 def test_strict_point_affordance_architecture_and_checkpoint_roundtrip(tmp_path):
-    from colonist_rl.policy import (
+    from catan_bot.policy import (
         GraphPolicy,
         consequence_from_legacy,
         point_affordance_from_consequence,
         policy_architecture,
         policy_from_architecture,
     )
-    from colonist_rl.training import load_checkpoint, save_checkpoint
+    from catan_bot.training import load_checkpoint, save_checkpoint
 
     parent = consequence_from_legacy(GraphPolicy(16))
     variant = point_affordance_from_consequence(parent)

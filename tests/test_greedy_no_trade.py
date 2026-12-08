@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import (
     RESOURCES,
     Action,
     Building,
@@ -21,11 +21,11 @@ from colonist_rl.contracts import (
     TradeOffer,
     VisibleEvent,
 )
-from colonist_rl.evaluation import evaluate_blocks
+from catan_bot.evaluation import evaluate_blocks
 
 
 def policy():
-    from colonist_rl.greedy_no_trade import GreedyNoTrade
+    from catan_bot.greedy_no_trade import GreedyNoTrade
 
     return GreedyNoTrade()
 
@@ -303,7 +303,7 @@ def test_input_rng_and_actions_are_unchanged_and_memory_is_dropped():
 
 
 def test_evaluator_uses_act_resets_memory_and_restores_rng_and_mode(monkeypatch):
-    from colonist_rl import evaluation
+    from catan_bot import evaluation
 
     seen = []
     base = type(policy())

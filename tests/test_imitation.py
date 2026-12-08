@@ -16,16 +16,16 @@ import pytest
 import torch
 from torch import nn
 
-from colonist_rl.policy import GraphPolicy, PolicyOutput
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.policy import GraphPolicy, PolicyOutput
+from catan_bot.simulator import FourPlayerGame
 
 
 def _imitation():
     # A missing interface is an explicit assertion failure in the initial RED run.
-    assert importlib.util.find_spec("colonist_rl.imitation") is not None, (
+    assert importlib.util.find_spec("catan_bot.imitation") is not None, (
         "persisted observation-only imitation interfaces are missing"
     )
-    return importlib.import_module("colonist_rl.imitation")
+    return importlib.import_module("catan_bot.imitation")
 
 
 def test_collector_keeps_actual_board_seeds_legal_choices_and_hard_caps():
@@ -243,7 +243,7 @@ def test_recurrent_chunks_replay_current_weight_prefixes_and_reset_episodes(phas
 
 def test_graph_policy_small_dataset_optimization_and_legacy_warmstart():
     imitation = _imitation()
-    from colonist_rl.training import imitation_warmstart
+    from catan_bot.training import imitation_warmstart
 
     torch.set_num_threads(1)
     torch.manual_seed(22)
@@ -375,12 +375,12 @@ def test_collection_deadline_after_proposal_prevents_offer_mutation(monkeypatch)
 def test_legacy_warmstart_runs_with_explicit_unavailable_provenance(
     monkeypatch, tmp_path, unavailable
 ):
-    from colonist_rl import experiments, training
+    from catan_bot import experiments, training
 
     imitation = _imitation()
     if unavailable == "installed_layout":
         monkeypatch.setattr(
-            imitation, "__file__", str(tmp_path / "site-packages" / "colonist_rl" / "imitation.py")
+            imitation, "__file__", str(tmp_path / "site-packages" / "catan_bot" / "imitation.py")
         )
     else:
 
@@ -404,7 +404,7 @@ def test_legacy_warmstart_runs_with_explicit_unavailable_provenance(
 def test_unavailable_source_roundtrips_but_mixed_provenance_is_rejected(monkeypatch, tmp_path):
     imitation = _imitation()
     monkeypatch.setattr(
-        imitation, "__file__", str(tmp_path / "site-packages" / "colonist_rl" / "imitation.py")
+        imitation, "__file__", str(tmp_path / "site-packages" / "catan_bot" / "imitation.py")
     )
     data = imitation.collect_demonstrations(board_seeds=[3], max_decisions=2)
     assert data["source"] == {"revision": None, "dirty": None}
@@ -423,8 +423,8 @@ def test_unavailable_source_roundtrips_but_mixed_provenance_is_rejected(monkeypa
 
 
 def test_legacy_warmstart_reports_completed_and_cap_interrupted_episodes(monkeypatch):
-    from colonist_rl.board import RulesConfig
-    from colonist_rl.training import imitation_warmstart
+    from catan_bot.board import RulesConfig
+    from catan_bot.training import imitation_warmstart
 
     imitation = _imitation()
     created = [0]
@@ -467,7 +467,7 @@ def test_legacy_warmstart_reports_completed_and_cap_interrupted_episodes(monkeyp
 def test_installed_layout_does_not_claim_an_ancestor_repository_revision(monkeypatch, tmp_path):
     imitation = _imitation()
     outer = tmp_path / "unrelated-checkout"
-    installed = outer / ".venv" / "lib" / "python3.13" / "site-packages" / "colonist_rl"
+    installed = outer / ".venv" / "lib" / "python3.13" / "site-packages" / "catan_bot"
     installed.mkdir(parents=True)
     subprocess.run(["git", "init", "-q", str(outer)], check=True)
     subprocess.run(

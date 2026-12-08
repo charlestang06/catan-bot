@@ -3,7 +3,7 @@ set -euo pipefail
 
 integration=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd -- "$integration/../.." && pwd)
-install_dir=${COLONIST_LANZENBRECHER_HOME:-"$repo/runs/lanzenbrecher"}
+install_dir=${CATAN_BOT_LANZENBRECHER_HOME:-${COLONIST_LANZENBRECHER_HOME:-"$repo/runs/lanzenbrecher"}}
 if [[ -d "$install_dir" ]]; then
     if [[ -x "$install_dir/dotnet/dotnet" && -f "$install_dir/worker/OpenSeat.dll" \
         && -f "$install_dir/arena/state_value_net-aru1cjq2.onnx" \

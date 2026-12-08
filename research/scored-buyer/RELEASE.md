@@ -10,4 +10,4 @@ uv sync --frozen --no-install-project
 .venv/bin/python -B v13.py compare
 ```
 
-For live games, use Apple Silicon macOS with Metal, the authorized Compact256 worker and model, the CPU value and opening services, and the eight fingerprinted local study inputs. Run `v13.py materials` to list the required files. The original 16-board repeat manifest is included. The V13 guide gives the environment, restore, verification and match commands. [V13 guide](https://charlestang06.github.io/colonist-rl/v13/) · [Third-party terms](https://github.com/charlestang06/colonist-rl/blob/v13.0.0/THIRD_PARTY.md)
+For live games, use Apple Silicon macOS with Metal, the authorized Compact256 worker and model, the CPU value and opening services, and the eight fingerprinted local study inputs. Run `v13.py materials` to list the required files. The original 16-board repeat manifest is included. The V13 guide gives the environment, restore, verification and match commands. [V13 guide](https://charlestang06.github.io/catan-bot/v13/) · [Third-party terms](https://github.com/charlestang06/catan-bot/blob/v13.0.0/THIRD_PARTY.md)

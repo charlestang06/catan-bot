@@ -1,15 +1,15 @@
 import pytest
 
-from colonist_rl.adapters.jsettlers import _Session
-from colonist_rl.adapters.jsettlers_market import DesktopMarketPolicy
-from colonist_rl.dynamic_play import dynamic_v9_player
-from colonist_rl.dynamic_trade_policy import DynamicTradePolicy, ForecastTradePolicy
-from colonist_rl.negotiated_pricing import NegotiatedPricePolicy
-from colonist_rl.planner.v9_discard_policy import DiscardValuePolicy
-from colonist_rl.planner.v9_presets import v9_market_type
-from colonist_rl.planner.v10 import V10Policy
-from colonist_rl.v10_market import ExchangeLadder, ForecastExchangeLadder, OpponentLadder
-from colonist_rl.v10_trade import ForecastV10TradePolicy, MarginalV10TradePolicy, V10TradePolicy
+from catan_bot.adapters.jsettlers import _Session
+from catan_bot.adapters.jsettlers_market import DesktopMarketPolicy
+from catan_bot.dynamic_play import dynamic_v9_player
+from catan_bot.dynamic_trade_policy import DynamicTradePolicy, ForecastTradePolicy
+from catan_bot.negotiated_pricing import NegotiatedPricePolicy
+from catan_bot.planner.v9_discard_policy import DiscardValuePolicy
+from catan_bot.planner.v9_presets import v9_market_type
+from catan_bot.planner.v10 import V10Policy
+from catan_bot.v10_market import ExchangeLadder, ForecastExchangeLadder, OpponentLadder
+from catan_bot.v10_trade import ForecastV10TradePolicy, MarginalV10TradePolicy, V10TradePolicy
 
 
 @pytest.mark.parametrize("selector, opening, race, rival, market", [

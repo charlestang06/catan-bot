@@ -8,9 +8,9 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl import evaluation, training
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot import evaluation, training
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
 
 
 class PublicPolicy:

@@ -1,7 +1,7 @@
 """Public-only second-settlement decision mechanics on a small literal board."""
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer
 
 
 def _view() -> Observation:
@@ -32,7 +32,7 @@ def _view() -> Observation:
 
 
 def test_public_features_count_tile_pips_and_second_pick_resources():
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, public_features
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, public_features
 
     view = _view()
     values = dict(zip(FEATURE_COLUMNS, public_features(view, view.legal_actions[1]), strict=True))
@@ -49,7 +49,7 @@ def test_public_features_count_tile_pips_and_second_pick_resources():
 
 
 def test_candidate_set_keeps_raw_root_then_publicly_diverse_legal_sites():
-    from colonist_rl.second_settlement_outcome import candidate_indices
+    from catan_bot.second_settlement_outcome import candidate_indices
 
     view = _view()
     # The raw production leader at index 1 covers all three tiles. A fixed
@@ -60,7 +60,7 @@ def test_candidate_set_keeps_raw_root_then_publicly_diverse_legal_sites():
 def test_public_opponent_position_changes_relative_candidate_value_features():
     from dataclasses import replace
 
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, public_features
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, public_features
 
     view = _view()
     action = view.legal_actions[1]
@@ -79,8 +79,8 @@ def test_public_opponent_position_changes_relative_candidate_value_features():
 def test_port_match_reflects_candidate_specific_conversion_option():
     from dataclasses import replace
 
-    from colonist_rl.board import Port
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, public_features
+    from catan_bot.board import Port
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, public_features
 
     view = _view()
     board_with_port = replace(view.board, ports=(Port((2, 9), "ORE", 2),))
@@ -94,7 +94,7 @@ def test_port_match_reflects_candidate_specific_conversion_option():
 
 
 def test_public_features_include_contested_sites_and_pair_complementarity():
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, public_features
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, public_features
 
     view = _view()
     values = dict(zip(FEATURE_COLUMNS, public_features(view, view.legal_actions[1]), strict=True))
@@ -108,8 +108,8 @@ def test_public_features_include_contested_sites_and_pair_complementarity():
 def test_value_wrapper_overrides_only_second_settlement_with_original_action():
     from dataclasses import replace
 
-    from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
-    from colonist_rl.second_settlement_outcome import (
+    from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
+    from catan_bot.second_settlement_outcome import (
         FEATURE_COLUMNS,
         FrozenSecondSettlementValue,
         SecondSettlementOutcomePolicy,
@@ -144,7 +144,7 @@ def test_value_wrapper_overrides_only_second_settlement_with_original_action():
 def test_public_features_expose_seat_dependent_candidate_interaction():
     from dataclasses import replace
 
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, public_features
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, public_features
 
     view = _view()
     seat_one = replace(
@@ -168,7 +168,7 @@ def test_frozen_model_loader_binds_exact_bytes_and_public_columns(tmp_path):
 
     import pytest
 
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
 
     bundle = {
         "schema": "second-settlement-outcome-linear/1",
@@ -202,14 +202,14 @@ def test_hidden_deck_and_chance_perturbation_cannot_change_public_second_pick():
     import copy
     import random
 
-    from colonist_rl.opponents import HeuristicPolicy
-    from colonist_rl.second_settlement_outcome import (
+    from catan_bot.opponents import HeuristicPolicy
+    from catan_bot.second_settlement_outcome import (
         FEATURE_COLUMNS,
         FrozenSecondSettlementValue,
         SecondSettlementOutcomePolicy,
         public_features,
     )
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
 
     game = FourPlayerGame(max_steps=100)
     view = game.reset(seed=7)  # Synthetic mechanics fixture, outside every study role.

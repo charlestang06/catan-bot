@@ -27,7 +27,7 @@ Save a manifest (use fresh boards for your own experiment):
 
 ```sh
 PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  .venv/bin/python -m colonist_rl.v9_research \
+  .venv/bin/python -m catan_bot.v9_research \
   --manifest runs/my-study.json --output runs/my-study \
   --cache runs/research-cache --workers 4
 ```

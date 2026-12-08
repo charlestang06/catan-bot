@@ -2,7 +2,7 @@
 
 
 def _zero_model(tmp_path):
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS
     from tools.second_settlement_counterfactual import write_exclusive_json
 
     width = len(FEATURE_COLUMNS)
@@ -66,7 +66,7 @@ def test_choices_gate_checks_exact_public_cases_and_original_indices(tmp_path):
 
     import pytest
 
-    from colonist_rl.second_settlement_outcome import load_frozen_model
+    from catan_bot.second_settlement_outcome import load_frozen_model
     from tools import run_second_settlement_validation as runner
     from tools.second_settlement_counterfactual import read_verified_json
     from tools.second_settlement_role import freeze_cases, verify_frozen_cases
@@ -117,7 +117,7 @@ def test_fresh_role_freeze_choice_then_run_writes_choice_bound_intent(tmp_path, 
     import hashlib
     import json
 
-    from colonist_rl.second_settlement_outcome import load_frozen_model
+    from catan_bot.second_settlement_outcome import load_frozen_model
     from tools import run_second_settlement_validation as runner
     from tools import second_settlement_role as role
     from tools.second_settlement_counterfactual import OpeningOutcome

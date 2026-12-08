@@ -13,11 +13,11 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from colonist_rl import evaluation as ev
-from colonist_rl import native_opponents as native_module
-from colonist_rl import simulator as simulator_module
-from colonist_rl.contracts import Action
-from colonist_rl.native_opponents import NATIVE_IDS
+from catan_bot import evaluation as ev
+from catan_bot import native_opponents as native_module
+from catan_bot import simulator as simulator_module
+from catan_bot.contracts import Action
+from catan_bot.native_opponents import NATIVE_IDS
 
 BACKGROUND = ("greedy_no_trade",) * 3
 SECRET = "PRIVATE_NATIVE_SENTINEL_MUST_NOT_ESCAPE"
@@ -272,7 +272,7 @@ def test_reference_rejects_invalid_identity_protocol_policy_and_label_callback_b
 
 
 def test_existing_public_legacy_and_training_native_gates_stay_closed(world):
-    from colonist_rl.training import _lineup, evaluate
+    from catan_bot.training import _lineup, evaluate
 
     for identity in NATIVE_IDS:
         with pytest.raises(ValueError, match="candidate"):

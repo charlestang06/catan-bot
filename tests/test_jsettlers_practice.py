@@ -59,11 +59,11 @@ def practice_client(tmp_path_factory):
             str(jar),
             "-d",
             str(tmp_path),
-            *sorted((adapter / "java/colonist/jsettlers").glob("*.java")),
+            *sorted((adapter / "java/catanbot/jsettlers").glob("*.java")),
             adapter / "test/soc/robot/PracticePlannerTest.java",
             adapter / "test/soc/server/PracticeReplayTest.java",
-            adapter / "test/colonist/jsettlers/MarketRepliesTest.java",
-            adapter / "test/colonist/jsettlers/ForecastMessagesTest.java",
+            adapter / "test/catanbot/jsettlers/MarketRepliesTest.java",
+            adapter / "test/catanbot/jsettlers/ForecastMessagesTest.java",
         ],
         check=True,
     )
@@ -72,12 +72,12 @@ def practice_client(tmp_path_factory):
 
 def test_hand_forecast_native_receipts(practice_client):
     _, classpath = practice_client
-    subprocess.run(["java", "-cp", classpath, "colonist.jsettlers.ForecastMessagesTest"], check=True)
+    subprocess.run(["java", "-cp", classpath, "catanbot.jsettlers.ForecastMessagesTest"], check=True)
 
 
 def test_dynamic_quote_native_receipts(practice_client):
     _, classpath = practice_client
-    subprocess.run(["java", "-cp", classpath, "colonist.jsettlers.MarketRepliesTest"], check=True)
+    subprocess.run(["java", "-cp", classpath, "catanbot.jsettlers.MarketRepliesTest"], check=True)
 
 
 @pytest.mark.gameplay
@@ -235,8 +235,8 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
         python = tmp_path / "observed-python"
         python.write_text(
             f"#!{sys.executable}\n"
-            "from colonist_rl.adapters import jsettlers\n"
-            "from colonist_rl.planner import human_opponent\n"
+            "from catan_bot.adapters import jsettlers\n"
+            "from catan_bot.planner import human_opponent\n"
             "import sys\n"
             "predict = human_opponent.spending_kind\n"
             "def observe(view):\n"
@@ -259,7 +259,7 @@ def test_launcher_selects_the_policy_for_each_practice_opponent(
         python = tmp_path / "check-forecast-stream"
         python.write_text(
             f"#!{sys.executable}\n"
-            "from colonist_rl.adapters import jsettlers, jsettlers_market\n"
+            "from catan_bot.adapters import jsettlers, jsettlers_market\n"
             "import sys\n"
             "choose = jsettlers_market.DesktopMarketPolicy.choose\n"
             "def observed(self, packet):\n"
@@ -403,7 +403,7 @@ def test_practice_worker_receives_public_card_and_spending_history(
         f"#!{sys.executable}\n"
         "import json, os\n"
         "from dataclasses import asdict\n"
-        "from colonist_rl.adapters import jsettlers\n"
+        "from catan_bot.adapters import jsettlers\n"
         "trace = jsettlers._Session._trace_hidden_vp\n"
         "def observe(self, view, native):\n"
         "    with open(os.environ['PRACTICE_TEST_CAPTURE'], 'w') as out:\n"

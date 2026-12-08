@@ -10,7 +10,7 @@ import colonist_rl.adapters
 
 # Archived replay runs snapshot the market code and use the release's original
 # parser and policy. Ordinary desktop games load the installed adapter directly.
-overlay = Path(__file__).resolve().parents[2] / "src" / "colonist_rl"
+overlay = Path(__file__).resolve().parents[2] / "src" / "catan_bot"
 for package, path in ((colonist_rl, overlay), (colonist_rl.adapters, overlay / "adapters")):
     if str(path) not in package.__path__:
         package.__path__.append(str(path))

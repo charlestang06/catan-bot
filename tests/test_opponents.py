@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -13,7 +13,7 @@ from colonist_rl.contracts import (
     PublicPlayer,
     TradeOffer,
 )
-from colonist_rl.opponents import HeuristicPolicy
+from catan_bot.opponents import HeuristicPolicy
 
 
 def baseline_view():

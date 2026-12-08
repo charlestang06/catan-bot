@@ -5,11 +5,11 @@ from copy import deepcopy
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.policy import GraphPolicy, consequence_from_legacy
-from colonist_rl.successor_features import SUCCESSOR_DIM, SUCCESSOR_SCHEMA
-from colonist_rl.training import load_checkpoint, save_checkpoint
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.policy import GraphPolicy, consequence_from_legacy
+from catan_bot.successor_features import SUCCESSOR_DIM, SUCCESSOR_SCHEMA
+from catan_bot.training import load_checkpoint, save_checkpoint
 
 
 def _view():
@@ -36,7 +36,7 @@ def _parent():
 
 
 def test_conversion_preserves_exact_parent_outputs_rng_parameters_and_mixed_modes():
-    from colonist_rl.policy import candidate_successor_from_consequence
+    from catan_bot.policy import candidate_successor_from_consequence
 
     torch.manual_seed(19)
     parent = _parent()
@@ -69,7 +69,7 @@ def test_conversion_preserves_exact_parent_outputs_rng_parameters_and_mixed_mode
 
 
 def test_candidate_features_receive_first_update_gradients_while_value_stays_inherited():
-    from colonist_rl.policy import candidate_successor_from_consequence
+    from catan_bot.policy import candidate_successor_from_consequence
 
     child = candidate_successor_from_consequence(_parent())
     output = child(_view())
@@ -80,7 +80,7 @@ def test_candidate_features_receive_first_update_gradients_while_value_stays_inh
 
 
 def test_conversion_preserves_mixed_parent_dtypes_and_exact_logits():
-    from colonist_rl.policy import candidate_successor_from_consequence
+    from catan_bot.policy import candidate_successor_from_consequence
 
     parent = _parent()
     parent.consequence.double()
@@ -97,7 +97,7 @@ def test_conversion_preserves_mixed_parent_dtypes_and_exact_logits():
 
 
 def test_conversion_constructs_on_cpu_under_ambient_meta_default():
-    from colonist_rl.policy import candidate_successor_from_consequence
+    from catan_bot.policy import candidate_successor_from_consequence
 
     parent = _parent()
     with torch.device("meta"):
@@ -110,7 +110,7 @@ def test_conversion_constructs_on_cpu_under_ambient_meta_default():
 
 @pytest.mark.skipif(not torch.backends.mps.is_available(), reason="MPS unavailable")
 def test_conversion_does_not_advance_ambient_mps_rng():
-    from colonist_rl.policy import candidate_successor_from_consequence
+    from catan_bot.policy import candidate_successor_from_consequence
 
     parent = _parent()
     before = torch.mps.get_rng_state().clone()
@@ -123,7 +123,7 @@ def test_conversion_does_not_advance_ambient_mps_rng():
 
 
 def test_new_checkpoint_has_strict_identity_and_roundtrips(tmp_path):
-    from colonist_rl.policy import (
+    from catan_bot.policy import (
         CandidateSuccessorPolicy,
         candidate_successor_from_consequence,
         policy_architecture,

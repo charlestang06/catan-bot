@@ -1,12 +1,12 @@
 # Controlled longer imitation study
 
-`colonist_rl.imitation_study` compares uniform and phase-balanced supervision
+`catan_bot.imitation_study` compares uniform and phase-balanced supervision
 without changing the policy, observations, teacher, action features or rewards.
 This is a Python API; sustained study compute requires independent review first.
 
 ```python
 from pathlib import Path
-from colonist_rl.imitation_study import run_imitation_study
+from catan_bot.imitation_study import run_imitation_study
 
 pilot = Path("runs/learning-pilot-2026-11-04")
 result = run_imitation_study(

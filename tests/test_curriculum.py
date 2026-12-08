@@ -6,14 +6,14 @@ from copy import deepcopy
 import pytest
 import torch
 
-from colonist_rl.opponents import HeuristicPolicy, RandomPolicy
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.training import PPOConfig, RolloutCollector, ppo_update, save_checkpoint
+from catan_bot.opponents import HeuristicPolicy, RandomPolicy
+from catan_bot.policy import GraphPolicy
+from catan_bot.training import PPOConfig, RolloutCollector, ppo_update, save_checkpoint
 
 
 def curriculum():
-    assert importlib.util.find_spec("colonist_rl.curriculum") is not None, "curriculum missing"
-    return importlib.import_module("colonist_rl.curriculum")
+    assert importlib.util.find_spec("catan_bot.curriculum") is not None, "curriculum missing"
+    return importlib.import_module("catan_bot.curriculum")
 
 
 @pytest.fixture(autouse=True)
@@ -294,7 +294,7 @@ def test_explicit_schedule_validated_and_legacy_mixed_stays_two_heuristics():
 
 
 def test_expired_constructor_and_collect_do_not_start_or_mutate_simulator(monkeypatch):
-    from colonist_rl import training
+    from catan_bot import training
 
     clock = [10.0]
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -308,7 +308,7 @@ def test_expired_constructor_and_collect_do_not_start_or_mutate_simulator(monkey
 
 
 def test_expiry_in_learner_forward_prevents_engine_action(monkeypatch):
-    from colonist_rl import training
+    from catan_bot import training
 
     clock = [0.0]
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -327,7 +327,7 @@ def test_expiry_in_learner_forward_prevents_engine_action(monkeypatch):
 
 
 def test_expiry_after_learner_action_drops_interval_and_stops(monkeypatch):
-    from colonist_rl import training
+    from catan_bot import training
 
     clock = [0.0]
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -350,9 +350,9 @@ def test_expiry_after_learner_action_drops_interval_and_stops(monkeypatch):
 
 
 def test_expiry_during_opponent_actor_or_proposal_prevents_engine_mutation(monkeypatch):
-    from colonist_rl import training
-    from colonist_rl.simulator import FourPlayerGame
-    from colonist_rl.training import _MatchDriver
+    from catan_bot import training
+    from catan_bot.simulator import FourPlayerGame
+    from catan_bot.training import _MatchDriver
 
     clock = [0.0]
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -390,7 +390,7 @@ def test_expiry_during_opponent_actor_or_proposal_prevents_engine_mutation(monke
 
 
 def test_ppo_deadline_before_optimizer_step_preserves_parameters_and_numeric_metrics(monkeypatch):
-    from colonist_rl import training
+    from catan_bot import training
 
     policy = GraphPolicy(16)
     records = RolloutCollector(policy, seed=4).collect(2)
@@ -486,7 +486,7 @@ def test_real_frozen_actor_memory_and_parameters_stay_separate_from_learner():
 
 
 def test_ppo_counts_finished_steps_when_next_update_hits_deadline(monkeypatch):
-    from colonist_rl import training
+    from catan_bot import training
 
     policy = GraphPolicy(16)
     records = RolloutCollector(policy, seed=3).collect(2)
@@ -561,7 +561,7 @@ def test_runner_failure_keeps_later_allocations_and_stops_after_compute_overrun(
 
 
 def test_strict_evaluator_exposes_explicit_current_stage_lineup():
-    from colonist_rl.evaluation import evaluate_blocks
+    from catan_bot.evaluation import evaluate_blocks
 
     result = evaluate_blocks(
         GraphPolicy(16),
@@ -575,7 +575,7 @@ def test_strict_evaluator_exposes_explicit_current_stage_lineup():
 
 
 def test_inflight_bootstrap_is_retained_and_reports_deadline(monkeypatch):
-    from colonist_rl import training
+    from catan_bot import training
 
     clock = [0.0]
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -601,7 +601,7 @@ def test_inflight_bootstrap_is_retained_and_reports_deadline(monkeypatch):
 def test_runner_decision_cap_counts_applied_actions_even_when_interval_is_dropped(
     tmp_path, monkeypatch
 ):
-    from colonist_rl.training import _MatchDriver
+    from catan_bot.training import _MatchDriver
 
     m = curriculum()
     initial = tmp_path / "initial.pt"
@@ -683,7 +683,7 @@ def test_curriculum_requires_explicit_typed_resolution_for_every_result(role, fi
 
 
 def test_curriculum_rejects_winner_and_win_flag_disagreement_without_changing_legacy():
-    from colonist_rl.evaluation import paired_block_summary
+    from catan_bot.evaluation import paired_block_summary
 
     m = curriculum()
     initial, fixed = evidence(), evidence(vp=9)
@@ -742,9 +742,9 @@ def test_selection_uses_one_common_panel_and_initial_reference(mismatch, reverse
 
 @pytest.mark.parametrize("graph_opponent", [False, True])
 def test_opponent_observation_expiry_does_not_launch_an_actor(monkeypatch, graph_opponent):
-    from colonist_rl import training
-    from colonist_rl.simulator import FourPlayerGame
-    from colonist_rl.training import _MatchDriver
+    from catan_bot import training
+    from catan_bot.simulator import FourPlayerGame
+    from catan_bot.training import _MatchDriver
 
     clock, starts = [0.0], []
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -780,9 +780,9 @@ def test_opponent_observation_expiry_does_not_launch_an_actor(monkeypatch, graph
 
 
 def test_proposal_observation_expiry_does_not_launch_proposal(monkeypatch):
-    from colonist_rl import training
-    from colonist_rl.simulator import FourPlayerGame
-    from colonist_rl.training import _MatchDriver
+    from catan_bot import training
+    from catan_bot.simulator import FourPlayerGame
+    from catan_bot.training import _MatchDriver
 
     clock, starts = [0.0], []
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -823,7 +823,7 @@ def test_proposal_observation_expiry_does_not_launch_proposal(monkeypatch):
 
 
 def test_bootstrap_observation_expiry_drops_and_seals_interval_without_critic(monkeypatch):
-    from colonist_rl import training
+    from catan_bot import training
 
     clock, starts = [0.0], []
     monkeypatch.setattr(training.time, "monotonic", lambda: clock[0])
@@ -854,8 +854,8 @@ def test_bootstrap_observation_expiry_drops_and_seals_interval_without_critic(mo
 
 
 def test_evaluator_observation_expiry_does_not_launch_learner_actor(monkeypatch):
-    from colonist_rl import evaluation, training
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation, training
+    from catan_bot.simulator import FourPlayerGame
 
     clock, starts = [0.0], []
     monkeypatch.setattr(evaluation.time, "monotonic", lambda: clock[0])

@@ -4,7 +4,7 @@
 def test_learned_full_game_uses_original_public_action_and_records_root(monkeypatch):
     from types import SimpleNamespace
 
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, FrozenSecondSettlementValue
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, FrozenSecondSettlementValue
     from tools import second_settlement_h_panel as panel
     from tools.second_settlement_counterfactual import capture_second_root
 
@@ -381,7 +381,7 @@ def test_h_confirmation_freeze_binds_explicit_positive_label_receipt(tmp_path, m
 def test_raw_second_settlement_latency_includes_raw_planning(monkeypatch):
     from types import SimpleNamespace
 
-    from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy as RealPlanner
+    from catan_bot.public_turn_planner import PublicTurnPlannerPolicy as RealPlanner
     from tools import second_settlement_h_panel as panel
     from tools.second_settlement_counterfactual import capture_second_root
 

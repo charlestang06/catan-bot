@@ -1,11 +1,11 @@
 from dataclasses import replace
 from unittest.mock import patch
 
-from colonist_rl.board import RulesConfig
-from colonist_rl.contracts import Road
-from colonist_rl.planner.road_opening_plan import choose_opening_road, plan_setup_road
-from colonist_rl.planner.road_plan_value import price_expansion_sites
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.board import RulesConfig
+from catan_bot.contracts import Road
+from catan_bot.planner.road_opening_plan import choose_opening_road, plan_setup_road
+from catan_bot.planner.road_plan_value import price_expansion_sites
+from catan_bot.simulator import FourPlayerGame
 
 
 def opening_position():
@@ -30,7 +30,7 @@ def test_opening_fallback_skips_draft_forecasts():
     view = opening_position()
     inland = next(a for a in view.legal_actions if a.target == 22)
     harbor = next(a for a in view.legal_actions if a.target == 21)
-    with patch("colonist_rl.planner.road_opening_plan._forecast_draft", side_effect=AssertionError):
+    with patch("catan_bot.planner.road_opening_plan._forecast_draft", side_effect=AssertionError):
         for observed, ordinary in (
             (view, harbor),
             (replace(view, rules=RulesConfig.extended()), inland),

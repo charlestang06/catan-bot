@@ -73,7 +73,7 @@ fi
 
 export PYTHONPATH="$root/src${PYTHONPATH:+:$PYTHONPATH}"
 if [[ "$native" == true ]]; then
-    "$python" -B -m colonist_rl v12 --verify >/dev/null
+    "$python" -B -m catan_bot v12 --verify >/dev/null
     if [[ "$native_policy" != v12 ]]; then
         export PYTHONHASHSEED=917406
         "$python" -B integrations/jsettlers/tabletop_worker.py "$native_policy" --verify >/dev/null
@@ -124,7 +124,7 @@ if [[ "$native" == true || -n "$check_policy" ]]; then
     build=$(mktemp -d "$runtime/v12-build.XXXXXX")
     trap 'rm -rf -- "$build"' EXIT
     javac --release 11 -encoding UTF-8 -cp "$classpath" -d "$build" \
-        integrations/jsettlers/java/colonist/jsettlers/*.java \
+        integrations/jsettlers/java/catanbot/jsettlers/*.java \
         integrations/jsettlers/java/soc/client/PlannerPractice.java \
         integrations/jsettlers/v12/java/{osp/jsettlers,soc/client}/*.java
     java_opts=(-Dosp.publicPracticeObservations=true "-Dosp.v12.python=$python")
@@ -155,7 +155,7 @@ if [[ "$native" == true || -n "$check_policy" ]]; then
 fi
 
 javac --release 8 -encoding UTF-8 -cp "$classpath" -d "$runtime/build" \
-    integrations/jsettlers/java/colonist/jsettlers/*.java \
+    integrations/jsettlers/java/catanbot/jsettlers/*.java \
     integrations/jsettlers/java/soc/client/PlannerPractice.java
 
 replay_dir=

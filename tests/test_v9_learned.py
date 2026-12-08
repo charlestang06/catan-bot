@@ -4,10 +4,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.planner import V9Policy
-from colonist_rl.planner.turn_win_search import search_turn_win
-from colonist_rl.planner.v9_learned import COLUMNS, LearnedPolicy, LocalEconomy, features, model
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.planner import V9Policy
+from catan_bot.planner.turn_win_search import search_turn_win
+from catan_bot.planner.v9_learned import COLUMNS, LearnedPolicy, LocalEconomy, features, model
 
 CASES = Path(__file__).parents[1] / "docs/experiments/finish-protected-pricing"
 

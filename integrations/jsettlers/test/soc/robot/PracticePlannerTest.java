@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package soc.robot;
 
-import colonist.jsettlers.PlannerClient;
+import catanbot.jsettlers.PlannerClient;
 import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.Collections;

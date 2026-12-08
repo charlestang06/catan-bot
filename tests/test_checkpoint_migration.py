@@ -10,20 +10,20 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.engine_identity import BACKEND_VERSION
-from colonist_rl.policy import (
+from catan_bot.engine_identity import BACKEND_VERSION
+from catan_bot.policy import (
     KINDS,
     ConsequenceGraphPolicy,
     GraphPolicy,
     policy_architecture,
 )
-from colonist_rl.training import load_checkpoint, save_checkpoint
+from catan_bot.training import load_checkpoint, save_checkpoint
 
 
 def bridge():
     # A missing feature should fail a test, rather than prevent collection.
-    assert importlib.util.find_spec("colonist_rl.checkpoint_migration") is not None
-    return importlib.import_module("colonist_rl.checkpoint_migration")
+    assert importlib.util.find_spec("catan_bot.checkpoint_migration") is not None
+    return importlib.import_module("catan_bot.checkpoint_migration")
 
 
 def rng_state():

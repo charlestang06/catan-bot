@@ -16,18 +16,18 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.imitation import collect_demonstrations, save_demonstrations
-from colonist_rl.opponents import HeuristicPolicy
-from colonist_rl.policy import GraphPolicy, policy_architecture
-from colonist_rl.simulator import FourPlayerGame
-from colonist_rl.training import save_checkpoint
+from catan_bot.imitation import collect_demonstrations, save_demonstrations
+from catan_bot.opponents import HeuristicPolicy
+from catan_bot.policy import GraphPolicy, policy_architecture
+from catan_bot.simulator import FourPlayerGame
+from catan_bot.training import save_checkpoint
 
 
 def labels():
-    assert importlib.util.find_spec("colonist_rl.student_labels") is not None, (
+    assert importlib.util.find_spec("catan_bot.student_labels") is not None, (
         "student-state labeling and immutable component corpus interfaces are missing"
     )
-    return importlib.import_module("colonist_rl.student_labels")
+    return importlib.import_module("catan_bot.student_labels")
 
 
 @pytest.fixture

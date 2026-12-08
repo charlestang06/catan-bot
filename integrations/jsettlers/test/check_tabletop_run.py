@@ -15,7 +15,7 @@ LEGACY_MODELS = {
     "v10": ("DesktopMarketPolicy", "v9-neural-economic-value+robber-forecast+discard-value+opponent-specific-premium-ladder"),
 }
 OSP_POLICIES = {
-    "v11": ("colonist-rl-v11-posterior-counters", "view"),
+    "v11": ("catan-bot-v11-posterior-counters", "view"),
     "v12": ("lanzenbrecher-ismcts-fair-256it-b16-serial", "truth"),
     "v13": ("compact256-v13-scored-buyer", "truth"),
 }

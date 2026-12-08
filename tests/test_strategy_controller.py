@@ -4,10 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
-from colonist_rl.strategy_controller import LinearSelector, StrategyPolicy
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.strategy_controller import LinearSelector, StrategyPolicy
 
 _BUILDINGS = (Building(0, 0),)
 

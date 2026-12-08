@@ -1,7 +1,7 @@
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     ZERO,
     Action,
     Building,
@@ -10,8 +10,8 @@ from colonist_rl.contracts import (
     PublicPlayer,
     Road,
 )
-from colonist_rl.dynamic_play import dynamic_v9_player
-from colonist_rl.planner.contested_sites import LearnedContest, contests, denial_probability, model
+from catan_bot.dynamic_play import dynamic_v9_player
+from catan_bot.planner.contested_sites import LearnedContest, contests, denial_probability, model
 
 END = Action("END_TURN")
 SETTLE = Action("BUILD_SETTLEMENT", target=2)
@@ -82,7 +82,7 @@ def test_bank_claim_expires_and_proven_wins_remain_protected(monkeypatch):
     )
     assert policy.choose(later, END) == END
     actor = dynamic_v9_player("v9-learned-contest").stock
-    monkeypatch.setattr("colonist_rl.planner.v9.V9Policy.act", lambda self, view: END)
+    monkeypatch.setattr("catan_bot.planner.v9.V9Policy.act", lambda self, view: END)
     monkeypatch.setattr(actor, "_safe", lambda view: True)
     assert actor.act(root) == END
     assert actor.contest.pending is None
@@ -90,9 +90,9 @@ def test_bank_claim_expires_and_proven_wins_remain_protected(monkeypatch):
 
 
 def test_contest_presets_use_classic_moves_and_the_production_market():
-    from colonist_rl.evaluation import evaluate_blocks
-    from colonist_rl.planner.v9_presets import CONTEST_PRESETS, HUMAN_PROXY
-    from colonist_rl.v9_research import validate
+    from catan_bot.evaluation import evaluate_blocks
+    from catan_bot.planner.v9_presets import CONTEST_PRESETS, HUMAN_PROXY
+    from catan_bot.v9_research import validate
 
     for preset in CONTEST_PRESETS:
         lineup = [HUMAN_PROXY, "v9-direct-price", "v9-direct-price"]

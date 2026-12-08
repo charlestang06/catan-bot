@@ -2,12 +2,12 @@
 
 ## Package layout
 
-The planner implementation lives in `src/colonist_rl/planner/`.
+The planner implementation lives in `src/catan_bot/planner/`.
 `policy.py` assembles the full-game policy, `public_turn_planner.py`
 handles the bounded trade and build search, and `immediate_turn_win.py`
 and `turn_win_search.py` handle verified finishes. Opening, road, robber,
 and Monopoly decisions have their own modules alongside the search.
-New code can import these modules through `colonist_rl.planner`.
+New code can import these modules through `catan_bot.planner`.
 Existing flat module imports still resolve to the same implementations.
 For studies that require an exact source hash, run from the recorded Git
 revision.
@@ -34,14 +34,14 @@ resources. It can save an early card with little payoff. Set `monopoly=False`
 to use the original card choice.
 
 ```python
-from colonist_rl.planner import PlannerPolicy
+from catan_bot.planner import PlannerPolicy
 
 planner = PlannerPolicy()
 action = planner.act(observation)
 ```
 
 ```sh
-uv run colonist-rl simulate --candidate planner --games 4
+uv run catan-bot simulate --candidate planner --games 4
 ```
 
 The simulator uses corrected road topology for this candidate and enables
@@ -50,7 +50,7 @@ Use `PlannerPolicy(learned_trades=False)` for protected v8 prices or
 `PlannerPolicy(road_building_finish=False, learned_trades=False)` to replay v7 with its original protected prices.
 Use `--no-planner-trades` to suppress the planner's outgoing offers. [Planner trading](trades.md#priced-planner-offers)
 
-When driving the simulator from Python, use `colonist_rl.simulator.corrected_game()`. To
+When driving the simulator from Python, use `catan_bot.simulator.corrected_game()`. To
 try the other study strategies, enable `robber_victim`,
 `destination_roads`, or `road_defense` when constructing the policy. The two
 road scores share one projected turn search. `turn_proof=False` disables
@@ -59,13 +59,13 @@ winning-sequence search while retaining the immediate-win check.
 
 ## Conservative current-turn search
 
-`colonist_rl.public_turn_planner` provides `TurnPlannerConfig`, `ProjectedTurn`,
+`catan_bot.public_turn_planner` provides `TurnPlannerConfig`, `ProjectedTurn`,
 `PlannedStep`, `TurnPlan`, pure `plan_turn(view, config)`, `HeuristicViewPolicy`
 (**H_view**), and `PublicTurnPlannerPolicy` (**H_view+planner**). This raw
 policy remains the published experiment control.
 
 ```python
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy, plan_turn
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy, plan_turn
 
 plan = plan_turn(observation)
 assert plan.first_action is observation.legal_actions[plan.root_index]

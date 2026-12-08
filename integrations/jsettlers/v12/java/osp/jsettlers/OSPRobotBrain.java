@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Colonist RL desktop Practice changes, December 2026.
+// Catan Bot desktop Practice changes, December 2026.
 package osp.jsettlers;
 
 import java.io.File;
@@ -11,7 +11,7 @@ import java.util.Objects;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import colonist.jsettlers.TabletopPractice;
+import catanbot.jsettlers.TabletopPractice;
 import soc.game.SOCCity;
 import soc.game.SOCDevCardConstants;
 import soc.game.SOCGame;
@@ -797,7 +797,7 @@ public class OSPRobotBrain extends SOCRobotBrain
         record = seen.log.seatRecord(seat);
         gapsAtDecision = seen.gaps;
         String tabletopWorker = System.getProperty("osp.tabletop.worker");
-        List<String> command = tabletopWorker == null ? List.of(python, "-B", "-m", "colonist_rl.adapters.compact256_practice")
+        List<String> command = tabletopWorker == null ? List.of(python, "-B", "-m", "catan_bot.adapters.compact256_practice")
             : List.of(python, "-B", tabletopWorker, System.getProperty("osp.tabletop.policy"));
         agent = new AgentProcess(command, log);
         agent.send(Json.object("type", "handshake", "protocol", "osp", "version", 2L));

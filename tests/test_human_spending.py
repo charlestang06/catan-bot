@@ -1,11 +1,11 @@
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, Tile
-from colonist_rl.contracts import Action, Building, Road, TradeOffer
-from colonist_rl.planner.human_opponent import HumanTournamentPolicy
-from colonist_rl.planner.human_spending import spending_kind
-from colonist_rl.planner.policy import PlannerPolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.board import BoardSpec, Tile
+from catan_bot.contracts import Action, Building, Road, TradeOffer
+from catan_bot.planner.human_opponent import HumanTournamentPolicy
+from catan_bot.planner.human_spending import spending_kind
+from catan_bot.planner.policy import PlannerPolicy
+from catan_bot.simulator import corrected_game
 
 
 def ordinary_view():
@@ -42,7 +42,7 @@ def test_human_opponent_takes_certified_win_before_scoring_spending(monkeypatch)
         buildings=(Building(0, view.player_id),),
         legal_actions=(*view.legal_actions, city),
     )
-    monkeypatch.setattr("colonist_rl.planner.human_opponent.spending_kind", lambda view: "END_TURN")
+    monkeypatch.setattr("catan_bot.planner.human_opponent.spending_kind", lambda view: "END_TURN")
     assert HumanTournamentPolicy().act(view) is city
 
 
@@ -76,7 +76,7 @@ def expansion_view(hand):
 
 def test_expansion_can_take_two_paid_roads_to_its_first_site(monkeypatch):
     view = expansion_view((2, 2, 0, 0, 0))
-    monkeypatch.setattr("colonist_rl.planner.human_opponent.spending_kind", lambda v: "BUILD_ROAD")
+    monkeypatch.setattr("catan_bot.planner.human_opponent.spending_kind", lambda v: "BUILD_ROAD")
     policy = HumanTournamentPolicy()
     assert policy.act(view) is view.legal_actions[2]
     view = replace(
@@ -123,5 +123,5 @@ def test_chosen_affordable_city_precedes_banking_for_an_unfunded_settlement(monk
         roads=(*view.roads, Road(1, seat), Road(2, seat)),
         legal_actions=(Action("END_TURN"), city, trade),
     )
-    monkeypatch.setattr("colonist_rl.planner.human_opponent.spending_kind", lambda v: "BUILD_CITY")
+    monkeypatch.setattr("catan_bot.planner.human_opponent.spending_kind", lambda v: "BUILD_CITY")
     assert HumanTournamentPolicy().act(view) is city

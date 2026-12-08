@@ -13,16 +13,16 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.imitation import collect_demonstrations
-from colonist_rl.policy import GraphPolicy, consequence_from_legacy
-from colonist_rl.supervised_fit import fit_sequences
+from catan_bot.imitation import collect_demonstrations
+from catan_bot.policy import GraphPolicy, consequence_from_legacy
+from catan_bot.supervised_fit import fit_sequences
 
 
 def scaling():
-    assert importlib.util.find_spec("colonist_rl.scaling_study") is not None, (
+    assert importlib.util.find_spec("catan_bot.scaling_study") is not None, (
         "component scaling driver is missing"
     )
-    return importlib.import_module("colonist_rl.scaling_study")
+    return importlib.import_module("catan_bot.scaling_study")
 
 
 @pytest.fixture
@@ -146,8 +146,8 @@ def launch(tmp_path, monkeypatch):
     module = scaling()
     import sys
 
-    from colonist_rl.engine_identity import verify_engine_installation
-    from colonist_rl.training import save_checkpoint
+    from catan_bot.engine_identity import verify_engine_installation
+    from catan_bot.training import save_checkpoint
 
     source = {"revision": "a" * 40, "dirty": False}
     monkeypatch.setattr(module, "_source", lambda: deepcopy(source))
@@ -270,7 +270,7 @@ def launch(tmp_path, monkeypatch):
             )
             sample["action_index"] = 0
             data["episodes"].append(episode)
-        from colonist_rl.imitation import _coverage
+        from catan_bot.imitation import _coverage
 
         data["coverage"] = _coverage(data["episodes"])
         return data
@@ -389,13 +389,13 @@ def test_component_loader_rejects_digest_typed_metadata_and_teacher_history(laun
             )
         elif change == "missing_history":
             bad["episodes"][0]["samples"].pop(0)
-            from colonist_rl.imitation import _coverage
+            from catan_bot.imitation import _coverage
 
             bad["coverage"] = _coverage(bad["episodes"])
         if change == "backend":
             import gzip
 
-            from colonist_rl.adapters.observation_io import observation_to_dict
+            from catan_bot.adapters.observation_io import observation_to_dict
 
             raw = deepcopy(bad)
             for episode in raw["episodes"]:
@@ -450,7 +450,7 @@ def test_streamed_fit_releases_every_component_and_preserves_rng(launch, tmp_pat
 
     monkeypatch.setattr(module, "_load_component", load)
     # Forbidden whole-corpus helper names cannot be reached through another adapter.
-    import colonist_rl.student_labels as corpus_api
+    import catan_bot.student_labels as corpus_api
 
     for name in ("write_corpus", "load_corpus", "corpus_sequences"):
         monkeypatch.setattr(
@@ -652,7 +652,7 @@ def test_real_expiry_during_component_keeps_prior_cursor_and_records_attempt(
     launch, tmp_path, monkeypatch
 ):
     module, protocol, _ = corpus_launch(launch, tmp_path)
-    import colonist_rl.supervised_fit as fitter
+    import catan_bot.supervised_fit as fitter
 
     original_expired = fitter._expired
     original_step = torch.optim.Adam.step

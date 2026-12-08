@@ -4,9 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl import public_turn_planner as p
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot import public_turn_planner as p
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     ZERO,
     Action,
     Building,

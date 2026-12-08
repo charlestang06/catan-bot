@@ -1,5 +1,5 @@
-from colonist_rl.adapters.catanrl_v2 import seat_document
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.adapters.catanrl_v2 import seat_document
+from catan_bot.simulator import FourPlayerGame
 
 
 def test_projection_hides_other_seats_cards_and_future_chance():
@@ -69,8 +69,8 @@ def test_robber_result_is_visible_only_to_the_two_parties():
 
 
 def test_evaluator_closes_one_worker_per_game(monkeypatch):
-    from colonist_rl.adapters import catanrl_v2
-    from colonist_rl.evaluation import evaluate_blocks
+    from catan_bot.adapters import catanrl_v2
+    from catan_bot.evaluation import evaluate_blocks
 
     workers = []
 

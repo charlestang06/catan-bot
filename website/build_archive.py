@@ -12,8 +12,8 @@ from mdit_py_plugins.anchors import anchors_plugin
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
-REPOSITORY = "https://github.com/charlestang06/colonist-rl"
-RAW = "https://raw.githubusercontent.com/charlestang06/colonist-rl"
+REPOSITORY = "https://github.com/charlestang06/catan-bot"
+RAW = "https://raw.githubusercontent.com/charlestang06/catan-bot"
 SOURCE_ROOTS = ("docs/", "datasets/", "integrations/", "research/")
 
 
@@ -146,7 +146,7 @@ def render_document(app, docname, revision, path, text):
         parts = urlsplit(url)
         suffix = (f"?{parts.query}" if parts.query else "") + (f"#{parts.fragment}" if parts.fragment else "")
         if parts.scheme in {"http", "https"} or parts.netloc:
-            match = re.fullmatch(r"/charlestang06/colonist-rl/blob/([^/]+)/(.+)", parts.path)
+            match = re.fullmatch(r"/charlestang06/(?:catan-bot|colonist-rl)/blob/([^/]+)/(.+)", parts.path)
             if parts.netloc != "github.com" or not match:
                 return url
             reference, target = match.groups()
@@ -156,6 +156,8 @@ def render_document(app, docname, revision, path, text):
         else:
             reference = revision
             target = posixpath.normpath(posixpath.join(posixpath.dirname(path), unquote(parts.path)))
+        if reference in {None, "main", app.repository_revision} and target.startswith("src/colonist_rl/"):
+            target = "src/catan_bot/" + target.removeprefix("src/colonist_rl/")
         if (reference, target) in app.repository_pinned:
             page = page_name(target, reference)
         elif reference in {None, "main", app.repository_revision} and target in app.repository_sources:

@@ -6,7 +6,7 @@ The dependency uses the full SHA and does not request Catanatron's gym extra;
 the project's `gymnasium>=1.0,<2` requirement remains in effect. Hatch permits
 this direct reference so ordinary project wheels retain the exact dependency.
 
-`colonist_rl.engine_identity.verify_engine_installation()` checks both the
+`catan_bot.engine_identity.verify_engine_installation()` checks both the
 installed distribution version and the PEP 610 Git `commit_id`. Missing,
 malformed, non-Git, or mismatched provenance fails closed, including another
 commit reporting the same release version. Its primitive result records the
@@ -59,8 +59,8 @@ no policy, restores no RNG, and does not certify source compatibility. For
 example, with an existing legacy source and a new destination:
 
 ```python
-from colonist_rl.checkpoint_migration import inspect_checkpoint, migrate_legacy_weights
-from colonist_rl.training import load_checkpoint
+from catan_bot.checkpoint_migration import inspect_checkpoint, migrate_legacy_weights
+from catan_bot.training import load_checkpoint
 
 identity = inspect_checkpoint("legacy-policy.pt")
 provenance = migrate_legacy_weights("legacy-policy.pt", "new-engine-policy.pt", seed=17)

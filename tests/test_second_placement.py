@@ -4,9 +4,9 @@ import json
 
 import pytest
 
-from colonist_rl.joint_strategy import first_placement
-from colonist_rl.opening_position_value import opening_slate, setup_stage
-from colonist_rl.second_placement import (
+from catan_bot.joint_strategy import first_placement
+from catan_bot.opening_position_value import opening_slate, setup_stage
+from catan_bot.second_placement import (
     FEATURES,
     SecondPlacementModel,
     candidate_features,

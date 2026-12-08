@@ -2,10 +2,10 @@
 
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.race_to_ten import RaceDecision, RaceRoot
-from colonist_rl.turn_win_search import TurnWinPolicy, prove_turn_route, search_turn_win
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.race_to_ten import RaceDecision, RaceRoot
+from catan_bot.turn_win_search import TurnWinPolicy, prove_turn_route, search_turn_win
 
 
 def _view(*, bank=None, points=9):
@@ -146,7 +146,7 @@ def test_reuse_static_search_only_for_the_exact_immutable_menu():
     from gc import collect
     from unittest.mock import patch
 
-    from colonist_rl.planner import turn_win_search as implementation
+    from catan_bot.planner import turn_win_search as implementation
 
     view = _view(bank=(6, 6, 6, 6, 7))
     same_values = replace(view, legal_actions=tuple(replace(a) for a in view.legal_actions))

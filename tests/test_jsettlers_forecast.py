@@ -1,8 +1,8 @@
 from dataclasses import replace
 
-from colonist_rl.adapters.jsettlers import _belief
-from colonist_rl.adapters.jsettlers_forecast import NativeHandForecast
-from colonist_rl.contracts import ZERO, DecisionContext, Observation, PublicPlayer
+from catan_bot.adapters.jsettlers import _belief
+from catan_bot.adapters.jsettlers_forecast import NativeHandForecast
+from catan_bot.contracts import ZERO, DecisionContext, Observation, PublicPlayer
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)

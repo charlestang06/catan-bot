@@ -4,8 +4,8 @@ from dataclasses import replace
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -14,7 +14,7 @@ from colonist_rl.contracts import (
     Road,
     TradeOffer,
 )
-from colonist_rl.policy import GraphPolicy
+from catan_bot.policy import GraphPolicy
 
 
 def exchange_view():
@@ -37,7 +37,7 @@ def exchange_view():
 
 
 def features(view, index=0):
-    from colonist_rl.consequences import consequence_features
+    from catan_bot.consequences import consequence_features
 
     return consequence_features(view, view.legal_actions[index])
 
@@ -158,7 +158,7 @@ def test_city_readiness_requires_own_settlement_available_piece_and_recipe(
 
 
 def test_unsupported_present_actions_are_zero_and_absent_actions_are_rejected():
-    from colonist_rl.consequences import consequence_features
+    from catan_bot.consequences import consequence_features
 
     observation = replace(
         exchange_view(), legal_actions=(Action("BUILD_ROAD", target=0), Action("ROLL"))
@@ -170,7 +170,7 @@ def test_unsupported_present_actions_are_zero_and_absent_actions_are_rejected():
 
 
 def test_zero_branch_copies_base_exactly_preserves_rng_outputs_and_has_first_gradient():
-    from colonist_rl.policy import consequence_from_legacy, policy_architecture
+    from catan_bot.policy import consequence_from_legacy, policy_architecture
 
     torch.manual_seed(19)
     legacy = GraphPolicy(32).eval()
@@ -201,7 +201,7 @@ def test_zero_branch_copies_base_exactly_preserves_rng_outputs_and_has_first_gra
 
 
 def test_additive_scorer_changes_scalar_and_batched_trade_logits_only_and_skips_prefix():
-    from colonist_rl.policy import consequence_from_legacy
+    from catan_bot.policy import consequence_from_legacy
 
     legacy = GraphPolicy(16)
     variant = consequence_from_legacy(legacy)
@@ -237,7 +237,7 @@ def test_additive_scorer_changes_scalar_and_batched_trade_logits_only_and_skips_
 
 
 def test_feature_sets_are_explicit_and_connectivity_coefficients_start_zero():
-    from colonist_rl.policy import consequence_from_legacy
+    from catan_bot.policy import consequence_from_legacy
 
     legacy = GraphPolicy(16)
     recipe = consequence_from_legacy(legacy)

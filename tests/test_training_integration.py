@@ -2,8 +2,8 @@ import math
 
 import torch
 
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.training import (
+from catan_bot.policy import GraphPolicy
+from catan_bot.training import (
     PPOConfig,
     RolloutCollector,
     advantages,
@@ -52,8 +52,8 @@ def test_bc_warmstart_uses_real_teacher_decisions():
 
 
 def test_collector_handles_incoming_learner_trade_without_opponent_lookup():
-    from colonist_rl.contracts import RESOURCES, TradeOffer
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.contracts import RESOURCES, TradeOffer
+    from catan_bot.opponents import HeuristicPolicy
 
     torch.set_num_threads(1)
     collector = RolloutCollector(GraphPolicy(hidden_size=16), seed=5)
@@ -109,7 +109,7 @@ def test_truncation_bootstrap_uses_actual_passive_learner_state():
 
 
 def test_evaluation_rotates_seats_and_reuses_each_board_block():
-    from colonist_rl.training import evaluate
+    from catan_bot.training import evaluate
 
     result = evaluate(games=4, seed=20, max_game_steps=30)
     assert [g["seat"] for g in result["outcomes"]] == [0, 1, 2, 3]

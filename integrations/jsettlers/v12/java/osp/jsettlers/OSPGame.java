@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Colonist RL desktop Practice changes, December 2026.
+// Catan Bot desktop Practice changes, December 2026.
 package osp.jsettlers;
 
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-import colonist.jsettlers.TabletopPractice;
+import catanbot.jsettlers.TabletopPractice;
 import soc.game.ResourceSet;
 import soc.game.SOCBoard;
 import soc.game.SOCCity;

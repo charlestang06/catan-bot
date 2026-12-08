@@ -32,11 +32,11 @@ A **manifest** records the inputs for a comparison, including the policies, boar
 The {repo}`example manifest <examples/neural-policy/manifest.json>` selects the [experimental neural player](neural.md) for a smoke test. For a strength test, prepare a separate manifest with your frozen policies and boards. Save it as `runs/my-study.json`, then run from the repository root.
 
 ```sh
-PYTHONHASHSEED=917406 uv run python -m colonist_rl.v9_research \
+PYTHONHASHSEED=917406 uv run python -m catan_bot.v9_research \
   --manifest runs/my-study.json --output runs/my-study \
   --cache runs/research-cache --workers 4
 ```
 
 Read the paired outcomes and timings in the output directory. Save that directory with the manifest and keep the cache for compatible future runs.
 
-{repo}`Runner protocol and cache guide <docs/v9-research.md>` · {repo}`Manifest validation <src/colonist_rl/v9_research.py::validate>` · {repo}`Board runner <src/colonist_rl/v9_research.py::run>` · {repo}`Result summarizer <src/colonist_rl/v9_research.py::summarize>` · {repo}`Runner tests <tests/test_v9_research.py>`
+{repo}`Runner protocol and cache guide <docs/v9-research.md>` · {repo}`Manifest validation <src/catan_bot/v9_research.py::validate>` · {repo}`Board runner <src/catan_bot/v9_research.py::run>` · {repo}`Result summarizer <src/catan_bot/v9_research.py::summarize>` · {repo}`Runner tests <tests/test_v9_research.py>`

@@ -2,9 +2,9 @@ from collections import Counter
 from dataclasses import replace
 from types import SimpleNamespace
 
-from colonist_rl.adapters.v89w import V89wPlayer
-from colonist_rl.contracts import Action, TradeOffer
-from colonist_rl.dynamic_market import TurnHistory
+from catan_bot.adapters.v89w import V89wPlayer
+from catan_bot.contracts import Action, TradeOffer
+from catan_bot.dynamic_market import TurnHistory
 
 
 def test_v89w_uses_best_legal_root(monkeypatch):
@@ -56,8 +56,8 @@ def test_v89w_routes_quote_reply_and_funded_settlement(monkeypatch):
 def test_v89w_native_state_redacts_rival_cards_and_deck_order():
     import pytest
 
-    from colonist_rl.adapters.v89w import MODEL, home
-    from colonist_rl.simulator import corrected_game
+    from catan_bot.adapters.v89w import MODEL, home
+    from catan_bot.simulator import corrected_game
 
     installation = home()
     if not (installation / MODEL).is_file() or not (installation / "catan_engine.so").is_file():

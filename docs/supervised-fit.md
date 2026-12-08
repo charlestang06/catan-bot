@@ -1,10 +1,10 @@
 # Observation-sequence supervised fitting
 
-`colonist_rl.supervised_fit` accepts ordered immutable observations and their
+`catan_bot.supervised_fit` accepts ordered immutable observations and their
 original legal-action indices, without collection metadata:
 
 ```python
-from colonist_rl.supervised_fit import fit_sequences, score_sequences
+from catan_bot.supervised_fit import fit_sequences, score_sequences
 
 # episodes: tuple[tuple[tuple[Observation, int], ...], ...]
 result = fit_sequences(policy, episodes, epochs=2, sequence_length=16)

@@ -33,6 +33,6 @@ Some bots use explicit rules. Others add a model that scores positions or a sear
 
 ### Follow an offer through the implementation
 
-In the simulator, the referee supplies a seat-specific {py:class}`~colonist_rl.contracts.Observation`. The market uses {py:meth}`~colonist_rl.dynamic_market.Market.response_view` to build an invited player's view and {py:meth}`~colonist_rl.dynamic_market.Market.select` to check the proposer's choice of partner.
+In the simulator, the referee supplies a seat-specific {py:class}`~catan_bot.contracts.Observation`. The market uses {py:meth}`~catan_bot.dynamic_market.Market.response_view` to build an invited player's view and {py:meth}`~catan_bot.dynamic_market.Market.select` to check the proposer's choice of partner.
 
-{repo}`Observation builder <src/colonist_rl/simulator.py::FourPlayerGame.observe>` · {repo}`Offer from either seat <src/colonist_rl/dynamic_market.py::Quote.for_seat>` · {repo}`Trade and purchase test <tests/test_dynamic_market.py::test_two_willing_sellers_one_settlement_then_another_trade_and_purchase>` · [Python API](reference.rst)
+{repo}`Observation builder <src/catan_bot/simulator.py::FourPlayerGame.observe>` · {repo}`Offer from either seat <src/catan_bot/dynamic_market.py::Quote.for_seat>` · {repo}`Trade and purchase test <tests/test_dynamic_market.py::test_two_willing_sellers_one_settlement_then_another_trade_and_purchase>` · [Python API](reference.rst)

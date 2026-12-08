@@ -4,8 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.public_turn_planner import PlannedStep, TurnPlannerConfig, plan_turn
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.public_turn_planner import PlannedStep, TurnPlannerConfig, plan_turn
 
 
 def test_completed_known_win_survives_geometry_limit():

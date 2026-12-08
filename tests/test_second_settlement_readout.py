@@ -142,7 +142,7 @@ def test_verified_loader_rejects_tampered_or_missing_games(tmp_path, monkeypatch
 
 
 def test_feasibility_gate_uses_board_unit_and_h_production_control():
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS
     from tools.second_settlement_readout import OpeningCaseData, feasibility_readout
 
     def feature(x):

@@ -53,7 +53,7 @@ def test_paired_candidate_order_cannot_change_complete_game_outcomes():
 
 
 def test_continuation_reuses_step_observation_without_a_third_public_rebuild(monkeypatch):
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
     from tools.second_settlement_counterfactual import (
         capture_second_root,
         run_candidate_world,

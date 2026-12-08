@@ -93,7 +93,7 @@ class V11TabletopTest(unittest.TestCase):
         self.assertEqual(run(incoming, output, policy_factory=Policy), 0)
         answer = json.loads(output.getvalue())
         self.assertEqual((answer["name"], answer["needs"], answer["observe"], answer["lean"]),
-                         ("colonist-rl-v11-posterior-counters", "view", True, False))
+                         ("catan-bot-v11-posterior-counters", "view", True, False))
 
     def test_original_keeps_policy_priority_after_clockwise_delivery(self):
         session, policy, msg = table()

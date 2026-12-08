@@ -12,8 +12,8 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
 
 
 @pytest.fixture
@@ -40,7 +40,7 @@ def photo_bytes(color="white"):
 
 
 def verified_annotation(observation, photo):
-    from colonist_rl.perception import observation_to_dict
+    from catan_bot.perception import observation_to_dict
 
     return {
         "format": "colonist-rl.capture",
@@ -75,15 +75,15 @@ def verified_annotation(observation, photo):
     ],
 )
 def test_legacy_perception_exports_preserve_object_identity(module, names):
-    legacy = importlib.import_module("colonist_rl.perception")
-    canonical = importlib.import_module(f"colonist_rl.adapters.{module}")
+    legacy = importlib.import_module("catan_bot.perception")
+    canonical = importlib.import_module(f"catan_bot.adapters.{module}")
     for name in names:
         assert getattr(legacy, name) is getattr(canonical, name)
 
 
 def test_legacy_browser_uses_the_same_launch_patch_boundary(monkeypatch):
-    legacy = importlib.import_module("colonist_rl.browser")
-    canonical = importlib.import_module("colonist_rl.adapters.colonist.browser")
+    legacy = importlib.import_module("catan_bot.browser")
+    canonical = importlib.import_module("catan_bot.adapters.colonist.browser")
 
     class LaunchStopped(RuntimeError):
         pass
@@ -106,10 +106,10 @@ import importlib
 import json
 import sys
 for name in ('errors', 'observation_io', 'calibration', 'capture', 'physical'):
-    importlib.import_module('colonist_rl.adapters.' + name)
+    importlib.import_module('catan_bot.adapters.' + name)
 forbidden = (
-    'playwright', 'torch', 'catanatron', 'colonist_rl.simulator',
-    'colonist_rl.browser', 'colonist_rl.adapters.colonist',
+    'playwright', 'torch', 'catanatron', 'catan_bot.simulator',
+    'catan_bot.browser', 'catan_bot.adapters.colonist',
 )
 loaded = [name for name in sys.modules
           if any(name == prefix or name.startswith(prefix + '.') for prefix in forbidden)]
@@ -126,8 +126,8 @@ print(json.dumps(loaded))
 def test_physical_photo_reads_complete_verified_state_through_injected_reader(
     tmp_path, photo_observation
 ):
-    from colonist_rl.adapters.capture import AnnotatedCaptureReader
-    from colonist_rl.adapters.physical import PhysicalBoardAdapter
+    from catan_bot.adapters.capture import AnnotatedCaptureReader
+    from catan_bot.adapters.physical import PhysicalBoardAdapter
 
     photo = photo_bytes()
     path = tmp_path / "board.png"
@@ -146,9 +146,9 @@ def test_physical_photo_reads_complete_verified_state_through_injected_reader(
     ids=("unregistered-photo", "unregistered-invalid-bytes"),
 )
 def test_physical_photo_rejects_unrecognized_images(tmp_path, photo_observation, photo):
-    from colonist_rl.adapters.capture import AnnotatedCaptureReader
-    from colonist_rl.adapters.errors import PerceptionError
-    from colonist_rl.adapters.physical import PhysicalBoardAdapter
+    from catan_bot.adapters.capture import AnnotatedCaptureReader
+    from catan_bot.adapters.errors import PerceptionError
+    from catan_bot.adapters.physical import PhysicalBoardAdapter
 
     known = photo_bytes()
     path = tmp_path / "unknown.png"
@@ -161,9 +161,9 @@ def test_physical_photo_rejects_unrecognized_images(tmp_path, photo_observation,
 
 
 def test_physical_photo_rejects_hash_matched_malformed_image(tmp_path, photo_observation):
-    from colonist_rl.adapters.capture import AnnotatedCaptureReader
-    from colonist_rl.adapters.errors import PerceptionError
-    from colonist_rl.adapters.physical import PhysicalBoardAdapter
+    from catan_bot.adapters.capture import AnnotatedCaptureReader
+    from catan_bot.adapters.errors import PerceptionError
+    from catan_bot.adapters.physical import PhysicalBoardAdapter
 
     invalid = b"not an image even with a matching annotation"
     path = tmp_path / "malformed.png"
@@ -177,8 +177,8 @@ def test_physical_photo_rejects_hash_matched_malformed_image(tmp_path, photo_obs
 
 @pytest.mark.parametrize("missing", ["hand", "context", "legal_actions"])
 def test_board_photo_annotation_cannot_fill_missing_player_state(photo_observation, missing):
-    from colonist_rl.adapters.capture import AnnotatedCaptureReader
-    from colonist_rl.adapters.errors import PerceptionError
+    from catan_bot.adapters.capture import AnnotatedCaptureReader
+    from catan_bot.adapters.errors import PerceptionError
 
     annotation = verified_annotation(photo_observation, photo_bytes())
     del annotation["observation"]["observation"][missing]
@@ -187,7 +187,7 @@ def test_board_photo_annotation_cannot_fill_missing_player_state(photo_observati
 
 
 def test_physical_adapter_requires_an_explicit_reader():
-    from colonist_rl.adapters.physical import PhysicalBoardAdapter
+    from catan_bot.adapters.physical import PhysicalBoardAdapter
 
     with pytest.raises(TypeError):
         PhysicalBoardAdapter()

@@ -11,7 +11,7 @@ PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   tests/test_simulator.py tests/test_dynamic_market.py tests/test_v10_market.py \
   tests/test_v9_trade_market.py tests/test_v9_research.py \
   tests/test_compact256_release.py tests/test_v9_default.py tests/test_evaluation.py tests/test_neural_production.py \
-  tests/test_research_archive.py
+  tests/test_research_archive.py tests/test_package_name.py
 ```
 
 The scheduled and manually dispatched extended job collects the full suite, including real games and archived replays. It enables the local Chromium smoke test and fetches the Git history needed by provenance tests. Use these commands to run that coverage locally.
@@ -19,13 +19,13 @@ The scheduled and manually dispatched extended job collects the full suite, incl
 ```sh
 uv sync --locked --extra dev --extra browser
 uv run --no-sync playwright install chromium
-COLONIST_RL_BROWSER_SMOKE=1 PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+CATAN_BOT_BROWSER_SMOKE=1 PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
   uv run --no-sync python -m pytest -q --durations=25
 ```
 
 The separate desktop job compiles and tests JSettlers with Java 17 and the checksummed 2.6.10 release jar. Set `JSETTLERS_JAR` if the jar lives outside the default directory. CUDA and MPS cases run on machines with those backends. Check the skip reasons with `-rs` when running the suite on those machines. [JSettlers setup](../integrations/jsettlers/README.md)
 
-The public-round training probe is available through `uv run python -m colonist_rl.public_round_probe`.
+The public-round training probe is available through `uv run python -m catan_bot.public_round_probe`.
 
 ## Historical checks
 

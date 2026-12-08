@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.TimeUnit;
 
-import colonist.jsettlers.TabletopPractice;
+import catanbot.jsettlers.TabletopPractice;
 import soc.baseclient.ServerConnectInfo;
 import soc.game.SOCGame;
 import soc.game.SOCGameOptionSet;

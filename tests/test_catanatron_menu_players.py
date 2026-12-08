@@ -2,13 +2,13 @@ from types import SimpleNamespace
 
 import pytest
 
-from colonist_rl.adapters.catanatron_players import (
+from catan_bot.adapters.catanatron_players import (
     CATANATRON_PLAYERS,
     CatanatronMenuPlayer,
 )
-from colonist_rl.contracts import Action
-from colonist_rl.simulator import FourPlayerGame
-from colonist_rl.training import _lineup
+from catan_bot.contracts import Action
+from catan_bot.simulator import FourPlayerGame
+from catan_bot.training import _lineup
 
 
 @pytest.mark.parametrize("name", CATANATRON_PLAYERS)

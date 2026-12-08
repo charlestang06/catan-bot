@@ -6,13 +6,13 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.planner import PlannerPolicy, priced_trade
-from colonist_rl.planner.immediate_turn_win import immediate_win_action
-from colonist_rl.planner.turn_win_search import search_turn_win
-from colonist_rl.trades import validate_trade_offer
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.planner import PlannerPolicy, priced_trade
+from catan_bot.planner.immediate_turn_win import immediate_win_action
+from catan_bot.planner.turn_win_search import search_turn_win
+from catan_bot.trades import validate_trade_offer
 
 _FIXTURES = Path(__file__).resolve().parents[1] / "docs/experiments/finish-protected-pricing"
 
@@ -141,7 +141,7 @@ def test_proposal_revalidates_but_never_consumes_a_carried_finish():
 
 @pytest.mark.gameplay
 def test_protected_policy_uses_normal_full_game_offer_dispatch():
-    from colonist_rl.race_action_effects import _key
+    from catan_bot.race_action_effects import _key
     from tools.joint_strategy_match import ChanceTape, new_match
 
     board, seat = 189201001, 0

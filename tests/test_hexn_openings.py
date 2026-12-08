@@ -3,8 +3,8 @@ import random
 
 import pytest
 
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.planner.opening_position_value import setup_stage
+from catan_bot.planner import PlannerPolicy
+from catan_bot.planner.opening_position_value import setup_stage
 from tools import hexn_openings as study
 
 

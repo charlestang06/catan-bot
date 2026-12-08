@@ -170,7 +170,7 @@ def run(incoming, outgoing, *, policy_factory=dynamic_v11_player):
                 if (msg.get("protocol"), msg.get("version")) != ("osp", 2):
                     raise UnsupportedRules("V11 tabletop requires Open Seat Protocol v2")
                 reply = {"type": "handshake", "protocol": "osp", "version": 2,
-                         "name": f"colonist-rl-{V11_COUNTER_INCUMBENT}", "rulesets": ["standard"],
+                         "name": f"catan-bot-{V11_COUNTER_INCUMBENT}", "rulesets": ["standard"],
                          "observe": True, "needs": "view", "lean": False}
             elif kind == "before":
                 session = V11Table(msg, policy_factory())

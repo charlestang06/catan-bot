@@ -2,11 +2,11 @@ from dataclasses import replace
 
 import numpy as np
 
-from colonist_rl.board import BoardSpec, Port
-from colonist_rl.contracts import Building, Road
-from colonist_rl.planner.v9_discard_search import _next_purchase, rerank_finalists
-from colonist_rl.planner.v9_neural_value import NeuralEconomy, inventory_values
-from colonist_rl.simulator import corrected_game
+from catan_bot.board import BoardSpec, Port
+from catan_bot.contracts import Building, Road
+from catan_bot.planner.v9_discard_search import _next_purchase, rerank_finalists
+from catan_bot.planner.v9_neural_value import NeuralEconomy, inventory_values
+from catan_bot.simulator import corrected_game
 
 
 def discard_view():

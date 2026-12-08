@@ -9,15 +9,15 @@ from urllib.parse import urlsplit
 
 import pytest
 
-from colonist_rl.adapters.calibration import ScreenCalibration
-from colonist_rl.adapters.colonist.browser import PlaywrightTransport
-from colonist_rl.adapters.colonist.rendered import RenderedFixtureReader
-from colonist_rl.adapters.colonist.staged_execution import StagedBrowserAdapter
-from colonist_rl.adapters.colonist.transitions import COMMIT_ACTIONS
-from colonist_rl.adapters.colonist.ui import UIControl, UIState
-from colonist_rl.adapters.observation_io import observation_to_dict
-from colonist_rl.opponents import HeuristicPolicy
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.adapters.calibration import ScreenCalibration
+from catan_bot.adapters.colonist.browser import PlaywrightTransport
+from catan_bot.adapters.colonist.rendered import RenderedFixtureReader
+from catan_bot.adapters.colonist.staged_execution import StagedBrowserAdapter
+from catan_bot.adapters.colonist.transitions import COMMIT_ACTIONS
+from catan_bot.adapters.colonist.ui import UIControl, UIState
+from catan_bot.adapters.observation_io import observation_to_dict
+from catan_bot.opponents import HeuristicPolicy
+from catan_bot.simulator import FourPlayerGame
 
 ORIGIN = "http://127.0.0.1:8765"
 
@@ -110,7 +110,7 @@ class BrowserGameFixture:
 
 
 @pytest.mark.skipif(
-    os.environ.get("COLONIST_RL_BROWSER_GAME") != "1",
+    os.environ.get("CATAN_BOT_BROWSER_GAME", os.environ.get("COLONIST_RL_BROWSER_GAME")) != "1",
     reason="opt-in full local browser game",
 )
 def test_playwright_browser_game_reaches_verified_terminal_state():
@@ -118,7 +118,7 @@ def test_playwright_browser_game_reaches_verified_terminal_state():
     fixture = BrowserGameFixture()
     policies = [HeuristicPolicy(7 + seat) for seat in range(4)]
     with playwright.sync_playwright() as runtime:
-        channel = os.environ.get("COLONIST_RL_BROWSER_CHANNEL")
+        channel = os.environ.get("CATAN_BOT_BROWSER_CHANNEL", os.environ.get("COLONIST_RL_BROWSER_CHANNEL"))
         with runtime.chromium.launch(headless=True, channel=channel) as browser:
             page = browser.new_page(viewport={"width": 920, "height": 480})
             page.route("**/*", fixture.handle)

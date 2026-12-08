@@ -4,9 +4,9 @@
 // Portions copyright (C) 2007-2021 Jeremy D Monin and 2012-2013 Paul Bilnoski.
 package soc.client;
 
-import colonist.jsettlers.PlannerClient;
-import colonist.jsettlers.PracticeReplayServer;
-import colonist.jsettlers.TabletopPractice;
+import catanbot.jsettlers.PlannerClient;
+import catanbot.jsettlers.PracticeReplayServer;
+import catanbot.jsettlers.TabletopPractice;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.nio.file.Paths;

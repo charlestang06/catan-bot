@@ -6,10 +6,10 @@ from copy import deepcopy
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.consequences import consequence_features
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.trading_context import trading_context_features
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.consequences import consequence_features
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.trading_context import trading_context_features
 
 
 @pytest.mark.parametrize(
@@ -28,10 +28,10 @@ from colonist_rl.trading_context import trading_context_features
 def test_shared_geometry_matches_literal_count_and_entire_feature_vectors(
     roads, buildings, count, normalized, city
 ):
-    assert importlib.util.find_spec("colonist_rl.settlement_sites") is not None, (
+    assert importlib.util.find_spec("catan_bot.settlement_sites") is not None, (
         "shared public settlement-site geometry helper missing"
     )
-    from colonist_rl.settlement_sites import connected_settlement_site_count
+    from catan_bot.settlement_sites import connected_settlement_site_count
 
     observation = Observation(
         10,
@@ -60,10 +60,10 @@ def test_shared_geometry_matches_literal_count_and_entire_feature_vectors(
 
 
 def test_shared_geometry_returns_unclipped_count_and_both_callers_keep_their_clipping():
-    assert importlib.util.find_spec("colonist_rl.settlement_sites") is not None, (
+    assert importlib.util.find_spec("catan_bot.settlement_sites") is not None, (
         "shared public settlement-site geometry helper missing"
     )
-    from colonist_rl.settlement_sites import connected_settlement_site_count
+    from catan_bot.settlement_sites import connected_settlement_site_count
 
     board = BoardSpec.standard()
     observation = Observation(

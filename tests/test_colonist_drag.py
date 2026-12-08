@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from colonist_rl.adapters.colonist.browser import BrowserConnectionError, PlaywrightTransport
+from catan_bot.adapters.colonist.browser import BrowserConnectionError, PlaywrightTransport
 
 
 class Page:

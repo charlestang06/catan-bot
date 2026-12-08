@@ -6,8 +6,8 @@ import unittest
 from copy import deepcopy
 from dataclasses import FrozenInstanceError, replace
 
-from colonist_rl.board import BoardSpec, RulesConfig, Tile
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig, Tile
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -51,10 +51,10 @@ def view(board=None, *, actions=None, roads=None, buildings=None, roads_left=14,
 class RoadContinuationTests(unittest.TestCase):
     def api(self):
         self.assertIsNotNone(
-            importlib.util.find_spec("colonist_rl.road_continuation"),
+            importlib.util.find_spec("catan_bot.road_continuation"),
             "pure road continuation selector is missing",
         )
-        return importlib.import_module("colonist_rl.road_continuation")
+        return importlib.import_module("catan_bot.road_continuation")
 
     def gains(self, api, observation):
         scores = api.road_access_scores(observation)

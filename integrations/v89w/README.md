@@ -4,7 +4,7 @@ Use `tsvrn9-v89w` as a focal arm or opponent in the shared V9 research runner. S
 
 ## Install the pinned engine
 
-From the colonist-rl checkout, with its Python environment set up and Rust and uv available:
+From the catan-bot checkout, with its Python environment set up and Rust and uv available:
 
 ```sh
 git clone https://github.com/TSVRN9/settlers_of_catan_rl runs/tsvrn9-upstream
@@ -16,7 +16,7 @@ PYO3_PYTHON="$PWD/../../.venv/bin/python" cargo rustc --release --locked --manif
 cp catan_engine/target/release/libcatan_engine.dylib catan_engine.so
 ```
 
-The linker flags and dylib name above apply on macOS. On Linux, build with `cargo build --release --locked --manifest-path catan_engine/Cargo.toml` and copy `libcatan_engine.so` to `catan_engine.so`. Set `COLONIST_V89W_HOME` to use an installation elsewhere. The runner binds the native artifact, Python bridge files, search settings and checked model digest into its cache.
+The linker flags and dylib name above apply on macOS. On Linux, build with `cargo build --release --locked --manifest-path catan_engine/Cargo.toml` and copy `libcatan_engine.so` to `catan_engine.so`. Set `CATAN_BOT_V89W_HOME` to use an installation elsewhere. The runner binds the native artifact, Python bridge files, search settings and checked model digest into its cache.
 
 ## Match rules
 
@@ -43,7 +43,7 @@ Save a manifest with fresh seeds. This example reproduces the paired development
 
 ```sh
 PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  .venv/bin/python -m colonist_rl.v9_research \
+  .venv/bin/python -m catan_bot.v9_research \
   --manifest runs/tsvrn9-match/confirmation.json \
   --output runs/tsvrn9-match/confirmation --cache runs/research-cache --workers 4
 ```

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.colonist.ui import (
+from catan_bot.adapters.colonist.ui import (
     UIControl,
     UIExecutionResult,
     UIState,
@@ -20,9 +20,9 @@ from colonist_rl.adapters.colonist.ui import (
     validate_trade_finalization,
     validate_trade_response,
 )
-from colonist_rl.adapters.errors import PerceptionError
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer, TradeOffer
+from catan_bot.adapters.errors import PerceptionError
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer, TradeOffer
 
 GIVE = (0, 0, 0, 0, 1)
 RECEIVE = (0, 0, 1, 0, 0)
@@ -476,9 +476,9 @@ def test_records_reject_missing_identity_malformed_vectors_and_mutable_payloads(
 def test_pure_module_imports_no_browser_execution_or_training_dependencies():
     code = """
 import importlib, json, sys
-importlib.import_module('colonist_rl.adapters.colonist.ui')
-forbidden = ('playwright', 'torch', 'catanatron', 'colonist_rl.simulator',
-             'colonist_rl.adapters.colonist.browser', 'colonist_rl.adapters.colonist.execution')
+importlib.import_module('catan_bot.adapters.colonist.ui')
+forbidden = ('playwright', 'torch', 'catanatron', 'catan_bot.simulator',
+             'catan_bot.adapters.colonist.browser', 'catan_bot.adapters.colonist.execution')
 print(json.dumps([name for name in sys.modules
                  if any(name == x or name.startswith(x + '.') for x in forbidden)]))
 """

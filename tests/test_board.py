@@ -4,7 +4,7 @@ from dataclasses import FrozenInstanceError
 
 import pytest
 
-from colonist_rl.board import BoardSpec, RulesConfig
+from catan_bot.board import BoardSpec, RulesConfig
 
 
 def test_standard_board_shares_vertices_and_edges():
@@ -108,7 +108,7 @@ def test_generated_board_red_tokens_do_not_touch():
 
 
 def test_port_endpoints_cannot_change_after_construction():
-    from colonist_rl.board import Port
+    from catan_bot.board import Port
 
     endpoints = [0, 1]
     port = Port(endpoints)

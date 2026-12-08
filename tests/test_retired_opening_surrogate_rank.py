@@ -5,7 +5,7 @@ def test_retired_source_bytes_and_public_ranking_match_old_policy():
     import hashlib
     from pathlib import Path
 
-    from colonist_rl import _retired_opening_draft_de857d3 as archived
+    from catan_bot import _retired_opening_draft_de857d3 as archived
     from tools.retired_opening_surrogate_rank import rank_same_menu, score_same_menu
     from tools.second_settlement_counterfactual import capture_second_root
 

@@ -2,10 +2,10 @@
 
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig, Tile
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.destination_roads import DestinationRoadPolicy, destination_evaluator
-from colonist_rl.public_turn_planner import _initial_projection
+from catan_bot.board import BoardSpec, Port, RulesConfig, Tile
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.destination_roads import DestinationRoadPolicy, destination_evaluator
+from catan_bot.public_turn_planner import _initial_projection
 
 
 def _graph(edges, tiles, ports=()):

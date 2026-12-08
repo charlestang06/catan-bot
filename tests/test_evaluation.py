@@ -10,10 +10,10 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.contracts import Observation
-from colonist_rl.evaluation import evaluate_blocks, paired_block_summary, validate_seed_splits
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.training import evaluate
+from catan_bot.contracts import Observation
+from catan_bot.evaluation import evaluate_blocks, paired_block_summary, validate_seed_splits
+from catan_bot.policy import GraphPolicy
+from catan_bot.training import evaluate
 
 
 @pytest.fixture(autouse=True)
@@ -209,8 +209,8 @@ def test_expired_deadline_has_no_complete_blocks():
 
 def test_deadline_mid_block_retains_partial_accounting(monkeypatch):
     # Expire after actual engine progress, independent of deadline-check frequency.
-    from colonist_rl import evaluation
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.simulator import FourPlayerGame
 
     now, completed_steps = [0.0], [0]
     step = FourPlayerGame.step
@@ -236,9 +236,9 @@ def test_deadline_mid_block_retains_partial_accounting(monkeypatch):
 
 
 def test_real_termination_is_distinct_from_a_step_limit(monkeypatch):
-    from colonist_rl import evaluation
-    from colonist_rl.board import RulesConfig
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.board import RulesConfig
+    from catan_bot.simulator import FourPlayerGame
 
     # Lower the target through the real simulator's public rules configuration.
     def short_game(*, max_steps):
@@ -260,8 +260,8 @@ def test_real_termination_is_distinct_from_a_step_limit(monkeypatch):
 
 
 def test_deadline_retains_completed_blocks_and_separates_partial_games(monkeypatch):
-    from colonist_rl import evaluation
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.simulator import FourPlayerGame
 
     now, completed_steps = [0.0], [0]
     step = FourPlayerGame.step
@@ -307,9 +307,9 @@ def test_truncated_strict_block_keeps_win_uncertainty_and_refuses_pairing():
 
 
 def test_mixed_resolved_and_unresolved_strict_results_have_no_win_estimate(monkeypatch):
-    from colonist_rl import evaluation
-    from colonist_rl.board import RulesConfig
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.board import RulesConfig
+    from catan_bot.simulator import FourPlayerGame
 
     games_created = 0
 
@@ -371,9 +371,9 @@ def test_legacy_numeric_report_is_labeled_and_keeps_raw_uncertainty():
 
 
 def test_evaluation_deadline_after_proposal_prevents_offer_mutation(monkeypatch):
-    from colonist_rl import evaluation
-    from colonist_rl.opponents import HeuristicPolicy
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.opponents import HeuristicPolicy
+    from catan_bot.simulator import FourPlayerGame
 
     now = [0.0]
     expired_proposals, offers_after_deadline = [], []
@@ -411,9 +411,9 @@ def test_evaluation_deadline_after_proposal_prevents_offer_mutation(monkeypatch)
 def test_evaluation_actor_deadline_prevents_later_step(
     monkeypatch, expiring_actor, expected_steps, learner_decisions
 ):
-    from colonist_rl import evaluation
-    from colonist_rl.opponents import HeuristicPolicy
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.opponents import HeuristicPolicy
+    from catan_bot.simulator import FourPlayerGame
 
     now = [0.0]
     steps_after_deadline = []
@@ -445,7 +445,7 @@ def test_evaluation_actor_deadline_prevents_later_step(
 
 
 def test_evaluation_offer_reaching_step_cap_has_no_following_action(monkeypatch):
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
 
     offer_versions = []
     offer_trade = FourPlayerGame.offer_trade
@@ -488,7 +488,7 @@ def test_game_callback_receives_isolated_completed_rows():
 
 
 def test_callback_deadline_keeps_raw_game_out_of_strict_partial_block_statistics(monkeypatch):
-    from colonist_rl import evaluation
+    from catan_bot import evaluation
 
     now, rows = [0.0], []
     monkeypatch.setattr(evaluation.time, "monotonic", lambda: now[0])
@@ -553,9 +553,9 @@ def test_legacy_evaluator_propagates_optional_game_callback():
 
 @pytest.mark.parametrize("failure_stage", ["seat startup", "report callback"])
 def test_native_match_closes_once_on_failure(monkeypatch, failure_stage):
-    from colonist_rl.adapters import compact256_runtime
-    from colonist_rl.opponents import HeuristicPolicy
-    from colonist_rl.v9_matches import V9MatchDriver
+    from catan_bot.adapters import compact256_runtime
+    from catan_bot.opponents import HeuristicPolicy
+    from catan_bot.v9_matches import V9MatchDriver
 
     closed = []
 

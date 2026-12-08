@@ -4,8 +4,8 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.planner import PlannerPolicy
+from catan_bot.simulator import corrected_game
 
 # Frozen held-out boards with the first three opponents' settlement/road pairs.
 CASES = (

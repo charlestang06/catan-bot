@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from colonist_rl.teacher_strength_readout import (
+from catan_bot.teacher_strength_readout import (
     paired_panel_summary,
     stage1_advance,
     stage2_interim_stop,

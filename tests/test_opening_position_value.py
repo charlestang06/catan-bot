@@ -2,14 +2,14 @@ from dataclasses import replace
 
 import numpy as np
 
-from colonist_rl.opening_position_value import (
+from catan_bot.opening_position_value import (
     FEATURE_NAMES,
     expected_recipe_access,
     fit_opening_estimator,
     opening_slate,
 )
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.simulator import corrected_game
 
 
 def test_setup_slate_keeps_incumbent_and_returns_exact_public_menu_objects():

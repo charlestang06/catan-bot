@@ -9,14 +9,14 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.cli import main
-from colonist_rl.contracts import Action
-from colonist_rl.evaluation import evaluate_blocks
-from colonist_rl.greedy_no_trade import GreedyNoTrade
-from colonist_rl.opponents import HeuristicPolicy, RandomPolicy
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.simulator import FourPlayerGame
-from colonist_rl.training import _MatchDriver, evaluate
+from catan_bot.cli import main
+from catan_bot.contracts import Action
+from catan_bot.evaluation import evaluate_blocks
+from catan_bot.greedy_no_trade import GreedyNoTrade
+from catan_bot.opponents import HeuristicPolicy, RandomPolicy
+from catan_bot.policy import GraphPolicy
+from catan_bot.simulator import FourPlayerGame
+from catan_bot.training import _MatchDriver, evaluate
 
 
 @pytest.fixture(autouse=True)
@@ -161,7 +161,7 @@ def test_driver_keeps_historical_graph_tuple_interface_with_greedy_lineup():
     ],
 )
 def test_invalid_greedy_route_combinations_fail_before_game_creation(monkeypatch, kwargs):
-    from colonist_rl import evaluation
+    from catan_bot import evaluation
 
     def unexpected_game(*args, **kwargs):
         pytest.fail("invalid configuration created a game")
@@ -228,7 +228,7 @@ def test_supplied_greedy_restores_rng_and_mode_even_on_failure(fail):
 def test_candidate_routes_bank_and_response_menus_without_model_forward(
     monkeypatch, supplied, reject_trades
 ):
-    from colonist_rl import evaluation
+    from catan_bot import evaluation
 
     base_view = FourPlayerGame().reset(seed=421)
     bank_menu = (

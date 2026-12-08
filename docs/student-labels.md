@@ -1,6 +1,6 @@
 # Student labels and component corpora
 
-`colonist_rl.student_labels` collects observation-only DAgger data with a frozen
+`catan_bot.student_labels` collects observation-only DAgger data with a frozen
 student checkpoint. The student chooses every learner action; the unchanged
 heuristic supplies a legal supervised target from the **same immutable own
 Observation**. Teacher agreement is a supervised diagnostic, not evidence of
@@ -11,13 +11,13 @@ import hashlib
 import time
 from pathlib import Path
 
-from colonist_rl.policy import policy_architecture
-from colonist_rl.student_labels import (
+from catan_bot.policy import policy_architecture
+from catan_bot.student_labels import (
     collect_student_labels, save_student_labels, write_corpus,
     load_corpus, corpus_sequences,
 )
-from colonist_rl.supervised_fit import fit_sequences
-from colonist_rl.training import load_checkpoint
+from catan_bot.supervised_fit import fit_sequences
+from catan_bot.training import load_checkpoint
 
 checkpoint = Path("runs/student.pt").resolve()
 policy, _ = load_checkpoint(checkpoint)

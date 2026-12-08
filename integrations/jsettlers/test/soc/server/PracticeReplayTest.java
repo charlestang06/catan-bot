@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package soc.server;
 
-import colonist.jsettlers.PracticeReplayServer;
+import catanbot.jsettlers.PracticeReplayServer;
 import java.nio.file.Paths;
 import java.util.Properties;
 import soc.game.SOCDevCardConstants;

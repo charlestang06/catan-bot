@@ -1,9 +1,9 @@
 from dataclasses import replace
 
-from colonist_rl.contracts import Action, Building, DecisionContext, ResourceBelief
-from colonist_rl.opponents import HeuristicPolicy
-from colonist_rl.simulator import corrected_game
-from colonist_rl.trades import validate_trade_offer
+from catan_bot.contracts import Action, Building, DecisionContext, ResourceBelief
+from catan_bot.opponents import HeuristicPolicy
+from catan_bot.simulator import corrected_game
+from catan_bot.trades import validate_trade_offer
 from tools.trade_offer_support_study import RecipeOfferOpponent, recipe_offer
 
 

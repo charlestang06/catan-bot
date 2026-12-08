@@ -8,11 +8,11 @@ from pathlib import Path
 import pytest
 from test_road_building_finish import card_game
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.planner.learned_trade import LearnedTradePlanner
-from colonist_rl.planner.road_building_finish import find_road_building_finish
-from colonist_rl.trades import validate_trade_offer
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.planner import PlannerPolicy
+from catan_bot.planner.learned_trade import LearnedTradePlanner
+from catan_bot.planner.road_building_finish import find_road_building_finish
+from catan_bot.trades import validate_trade_offer
 
 ROOT = Path(__file__).resolve().parents[1]
 

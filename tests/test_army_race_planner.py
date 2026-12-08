@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
+from catan_bot.adapters.observation_io import view_from_dict
 from tools import army_race_planner as model
 
 HERE = Path(__file__).resolve().parents[1] / "docs/experiments/largest-army-race"

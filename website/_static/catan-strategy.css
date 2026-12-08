@@ -1,5 +1,5 @@
 /* The cover uses the board half of the paper's annotated closing position. */
-#colonist-rl > #featured-article {
+#catan-bot > #featured-article {
   position: relative;
   isolation: isolate;
   display: grid;
@@ -61,7 +61,7 @@
   mix-blend-mode: multiply;
 }
 @media (max-width: 580px) {
-  #colonist-rl > #featured-article {
+  #catan-bot > #featured-article {
     grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 24vw, 7.5rem);
     grid-template-areas: "label label" "title board" "summary summary" "link link";
   }

@@ -5,14 +5,14 @@ from test_immediate_turn_win import _view as knight_view
 from test_monopoly_policy import _mono, _position
 from test_turn_win_search import _view as finish_view
 
-from colonist_rl.board import BoardSpec
-from colonist_rl.contracts import ZERO, Action, Building, ResourceBelief, Road
-from colonist_rl.planner.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.board import BoardSpec
+from catan_bot.contracts import ZERO, Action, Building, ResourceBelief, Road
+from catan_bot.planner.public_turn_planner import PublicTurnPlannerPolicy
 from tools.joint_strategy_match import new_match, play_setup
 
 
 def test_funding_follows_a_city_route_using_each_fresh_legal_menu(monkeypatch):
-    from colonist_rl.planner.policy import PlannerPolicy, _PlannerEconomy
+    from catan_bot.planner.policy import PlannerPolicy, _PlannerEconomy
 
     # Hold the incumbent at END_TURN to isolate the deployed funding layer.
     monkeypatch.setattr(_PlannerEconomy, "act", lambda _, view: view.legal_actions[-1])
@@ -45,7 +45,7 @@ def test_funding_follows_a_city_route_using_each_fresh_legal_menu(monkeypatch):
 
 
 def test_funding_presets_and_variant_rules(monkeypatch):
-    from colonist_rl.planner.policy import PlannerPolicy, _PlannerEconomy
+    from catan_bot.planner.policy import PlannerPolicy, _PlannerEconomy
 
     monkeypatch.setattr(_PlannerEconomy, "act", lambda _, view: view.legal_actions[-1])
     view = finish_view(points=4, bank=(6, 6, 6, 6, 7))
@@ -71,8 +71,8 @@ def test_funding_presets_and_variant_rules(monkeypatch):
 
 
 def test_default_names_the_exact_opening_route_and_returns_fresh_menu_actions():
-    from colonist_rl.planner import PlannerPolicy
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.planner import PlannerPolicy
+    from catan_bot.simulator import FourPlayerGame
 
     game = FourPlayerGame(corrected_topology=True)
     game.reset(255)
@@ -90,7 +90,7 @@ def test_default_names_the_exact_opening_route_and_returns_fresh_menu_actions():
 
 
 def test_previous_opening_remains_selectable_on_live_setup():
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     driver = new_match(169198001, 0, "mixed")
     planner = PlannerPolicy(draft_opening=False)
@@ -116,7 +116,7 @@ def test_previous_opening_remains_selectable_on_live_setup():
     ],
 )
 def test_v6_opening_reproduces_archived_planner_peer_drafts(board, seat, expected):
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     driver = new_match(board, seat, "heuristics")
     driver.policies = {p: PlannerPolicy(draft_opening=False) for p in driver.policies}
@@ -126,7 +126,7 @@ def test_v6_opening_reproduces_archived_planner_peer_drafts(board, seat, expecte
 
 
 def test_default_saves_a_near_funded_city_only_in_the_early_window(monkeypatch):
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     buy, end = Action("BUY_DEVELOPMENT_CARD"), Action("END_TURN")
     view = _position((0, 0, 1, 2, 2), (ZERO, ZERO, ZERO))
@@ -147,7 +147,7 @@ def test_default_saves_a_near_funded_city_only_in_the_early_window(monkeypatch):
 
 
 def test_planner_claims_winning_largest_army_before_rolling():
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     view = knight_view()
     assert PlannerPolicy().act(view) is view.legal_actions[1]
@@ -155,7 +155,7 @@ def test_planner_claims_winning_largest_army_before_rolling():
 
 
 def test_planner_default_can_steal_the_card_that_funds_a_city(monkeypatch):
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     board = BoardSpec.from_hexes(((0, 0), (2, 0)), ("WOOD", "DESERT"), (6, 0))
     baseline, ore_victim = (
@@ -206,7 +206,7 @@ def test_planner_default_can_steal_the_card_that_funds_a_city(monkeypatch):
 def test_planner_unblocks_own_production_before_rolling(
     owner, robber_tile, has_legal_knight, play_knight
 ):
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     board = BoardSpec.from_hexes(((0, 0), (2, 0)), ("ORE", "DESERT"), (6, 0))
     roll, knight = Action("ROLL"), Action("PLAY_KNIGHT_CARD")
@@ -224,7 +224,7 @@ def test_planner_unblocks_own_production_before_rolling(
 
 @pytest.mark.parametrize("has_monopoly", (False, True))
 def test_planner_takes_the_trade_that_certifies_a_road_win(has_monopoly):
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     view = finish_view(points=8, bank=(8, 8, 8, 8, 8))
     trade = Action("MARITIME_TRADE", give=(0, 0, 0, 4, 0), receive=(0, 1, 0, 0, 0))
@@ -262,7 +262,7 @@ def test_planner_takes_the_trade_that_certifies_a_road_win(has_monopoly):
 
 
 def test_planner_monopoly_picks_the_build_resource_over_the_largest_haul():
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     view = _position((0, 1, 0, 4, 0), ((0, 0, 0, 7, 4), ZERO, ZERO))
     assert PlannerPolicy().act(view) is _mono(view, "ORE")
@@ -270,7 +270,7 @@ def test_planner_monopoly_picks_the_build_resource_over_the_largest_haul():
 
 
 def test_planner_holds_an_early_low_value_monopoly_and_chooses_a_legal_road():
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     view = _position((1, 1, 0, 0, 0), ((1, 0, 0, 0, 0), ZERO, ZERO))
     road = Action("BUILD_ROAD", target=0)
@@ -281,8 +281,8 @@ def test_planner_holds_an_early_low_value_monopoly_and_chooses_a_legal_road():
 def test_planner_building_ceiling_accounts_for_known_vp_and_setup():
     from test_public_turn_planner_diagnostics import _view
 
-    from colonist_rl.contracts import DEVELOPMENT_CARDS
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.contracts import DEVELOPMENT_CARDS
+    from catan_bot.planner import PlannerPolicy
 
     end = Action("END_TURN")
     view = _view(ZERO, (end,))

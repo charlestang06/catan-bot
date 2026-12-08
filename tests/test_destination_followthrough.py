@@ -2,14 +2,14 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig, Tile
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.planner.destination_followthrough import DestinationFollowThrough
-from colonist_rl.planner.race_to_ten import _PublicRace
-from colonist_rl.planner.road_plan_value import price_expansion_sites
-from colonist_rl.settlement_sites import connectable_road_edges, connected_settlement_sites
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.board import BoardSpec, Port, RulesConfig, Tile
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.planner import PlannerPolicy
+from catan_bot.planner.destination_followthrough import DestinationFollowThrough
+from catan_bot.planner.race_to_ten import _PublicRace
+from catan_bot.planner.road_plan_value import price_expansion_sites
+from catan_bot.settlement_sites import connectable_road_edges, connected_settlement_sites
+from catan_bot.simulator import FourPlayerGame
 
 
 def paid_menu(v):

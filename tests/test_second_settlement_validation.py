@@ -42,7 +42,7 @@ def test_validation_gate_requires_win_margin_and_lower_regret_than_both_controls
 
 
 def test_public_choice_freeze_uses_original_menu_without_rollout_labels(tmp_path):
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
     from tools.second_settlement_counterfactual import capture_second_root, freeze_case_receipt
     from tools.second_settlement_validation import public_choices_from_receipt
 
@@ -77,7 +77,7 @@ def test_public_choice_packet_seals_before_any_outcome_and_refuses_rerun(tmp_pat
 
     import pytest
 
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
     from tools.second_settlement_counterfactual import write_exclusive_json
     from tools.second_settlement_role import freeze_cases
     from tools.second_settlement_validation import freeze_public_choices

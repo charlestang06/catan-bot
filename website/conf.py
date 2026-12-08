@@ -1,4 +1,4 @@
-"""Sphinx configuration for Colonist RL."""
+"""Sphinx configuration for Catan Bot."""
 
 from pathlib import Path
 import sys
@@ -12,13 +12,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from build_archive import archive_outdated, archive_source, localize_guide_links, prepare_archive, render_document
 from repository_links import linkcode_resolve, repository_role, revision
 
-project = "Colonist RL"
+project = "Catan Bot"
 extensions = ["myst_parser", "sphinx.ext.autodoc", "sphinx.ext.linkcode", "sphinx.ext.githubpages", "sphinxcontrib.mermaid"]
 exclude_patterns = ["_build", "README.md"]
 html_theme = "alabaster"
 html_static_path = ["_static"]
 html_css_files = ["catan-strategy.css"]
-html_baseurl = "https://charlestang06.github.io/colonist-rl/"
+html_baseurl = "https://charlestang06.github.io/catan-bot/"
 autodoc_typehints = "none"
 myst_heading_anchors = 3
 

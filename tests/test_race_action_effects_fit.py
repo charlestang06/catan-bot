@@ -1,7 +1,7 @@
 import numpy as np
 
-from colonist_rl.race_action_effects import BUY, TRADE
-from colonist_rl.race_action_effects_fit import fit_ridge, paired_differences
+from catan_bot.race_action_effects import BUY, TRADE
+from catan_bot.race_action_effects_fit import fit_ridge, paired_differences
 
 
 def test_targets_are_differenced_within_case_against_end_across_shared_replicates():

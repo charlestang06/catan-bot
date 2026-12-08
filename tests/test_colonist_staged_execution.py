@@ -10,18 +10,18 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.calibration import ScreenCalibration
-from colonist_rl.adapters.capture import CaptureObservation
-from colonist_rl.adapters.colonist.staged_execution import (
+from catan_bot.adapters.calibration import ScreenCalibration
+from catan_bot.adapters.capture import CaptureObservation
+from catan_bot.adapters.colonist.staged_execution import (
     ActionStage,
     LocatedUIControl,
     StagedBrowserAdapter,
     StagedCapture,
 )
-from colonist_rl.adapters.colonist.ui import UIControl, UIState, UITradeResponse, UITradeRow
-from colonist_rl.adapters.errors import PerceptionError
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.adapters.colonist.ui import UIControl, UIState, UITradeResponse, UITradeRow
+from catan_bot.adapters.errors import PerceptionError
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -588,9 +588,9 @@ def test_incoming_requires_explicit_row_and_funding():
 def test_import_does_not_start_browser_or_load_training_or_simulator():
     code = """
 import importlib, json, sys
-importlib.import_module('colonist_rl.adapters.colonist.staged_execution')
-forbidden = ('playwright', 'torch', 'catanatron', 'colonist_rl.simulator',
-             'colonist_rl.adapters.colonist.browser')
+importlib.import_module('catan_bot.adapters.colonist.staged_execution')
+forbidden = ('playwright', 'torch', 'catanatron', 'catan_bot.simulator',
+             'catan_bot.adapters.colonist.browser')
 print(json.dumps([name for name in sys.modules
                  if any(name == x or name.startswith(x + '.') for x in forbidden)]))
 """

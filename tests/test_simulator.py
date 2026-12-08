@@ -7,10 +7,10 @@ import pytest
 
 
 def simulator():
-    assert importlib.util.find_spec("colonist_rl.simulator") is not None, (
+    assert importlib.util.find_spec("catan_bot.simulator") is not None, (
         "simulator adapter missing"
     )
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
 
     return FourPlayerGame
 
@@ -18,7 +18,7 @@ def simulator():
 def test_reset_exposes_only_immutable_player_view():
     env = simulator()()
     view = env.reset(seed=0)
-    from colonist_rl.contracts import Action, Observation
+    from catan_bot.contracts import Action, Observation
 
     assert isinstance(view, Observation)
     assert view.player_id == env.current_player
@@ -50,7 +50,7 @@ def test_interleaved_seeded_games_are_reproducible_and_preserve_global_rng():
 
 def test_six_player_rules_fail_explicitly():
     cls = simulator()
-    from colonist_rl.board import RulesConfig
+    from catan_bot.board import RulesConfig
 
     with pytest.raises(NotImplementedError, match="six|6|four|4"):
         cls(rules=RulesConfig.extended())
@@ -58,7 +58,7 @@ def test_six_player_rules_fail_explicitly():
 
 def test_random_complete_game_and_resource_conservation():
     cls = simulator()
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.opponents import HeuristicPolicy
 
     env = cls(max_steps=15000)
     view = env.reset(seed=18)
@@ -76,7 +76,7 @@ def test_random_complete_game_and_resource_conservation():
 
 
 def play_to_main(env):
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.opponents import HeuristicPolicy
 
     policy = HeuristicPolicy(seed=17)
     view = env.reset(seed=17)
@@ -92,7 +92,7 @@ def play_to_main(env):
 
 
 def grant(env, player, vector):
-    from colonist_rl.contracts import RESOURCES
+    from catan_bot.contracts import RESOURCES
 
     before = [env._hand(p) for p in range(4)]
     for i, resource in enumerate(RESOURCES):
@@ -105,7 +105,7 @@ def grant(env, player, vector):
 @pytest.mark.parametrize("cache_observations", (False, True))
 def test_trade_rejection_is_identity_and_acceptance_is_atomic_once(cache_observations):
     cls = simulator()
-    from colonist_rl.contracts import Action, TradeOffer
+    from catan_bot.contracts import Action, TradeOffer
 
     env = cls(cache_observations=cache_observations)
     view = play_to_main(env)
@@ -154,7 +154,7 @@ def test_private_opponent_composition_and_deck_order_do_not_change_view():
 
 def test_road_building_places_two_roads_without_resource_cost():
     cls = simulator()
-    from colonist_rl.contracts import RESOURCES, Action
+    from catan_bot.contracts import RESOURCES, Action
 
     env = cls()
     view = play_to_main(env)
@@ -182,7 +182,7 @@ def test_road_building_places_two_roads_without_resource_cost():
 
 def test_bought_development_card_cannot_be_played_until_next_turn():
     cls = simulator()
-    from colonist_rl.contracts import Action
+    from catan_bot.contracts import Action
 
     env = cls()
     view = play_to_main(env)
@@ -195,7 +195,7 @@ def test_bought_development_card_cannot_be_played_until_next_turn():
 
 def test_forced_discard_is_player_chosen_and_private_to_discarder(monkeypatch):
     cls = simulator()
-    from colonist_rl.contracts import Action
+    from catan_bot.contracts import Action
 
     env = cls()
     view = play_to_main(env)
@@ -225,8 +225,8 @@ def test_forced_discard_is_player_chosen_and_private_to_discarder(monkeypatch):
 
 
 def test_robber_draw_identity_is_conditioned_only_for_thief_and_victim(monkeypatch):
-    from colonist_rl.beliefs import BeliefLedger
-    from colonist_rl.contracts import Action
+    from catan_bot.beliefs import BeliefLedger
+    from catan_bot.contracts import Action
 
     env = simulator()()
     play_to_main(env)
@@ -253,7 +253,7 @@ def test_robber_draw_identity_is_conditioned_only_for_thief_and_victim(monkeypat
 
 def test_random_policy_always_returns_a_visible_legal_action():
     cls = simulator()
-    from colonist_rl.opponents import RandomPolicy
+    from catan_bot.opponents import RandomPolicy
 
     env = cls(max_steps=600)
     policy = RandomPolicy(seed=10)
@@ -269,7 +269,7 @@ def test_random_policy_always_returns_a_visible_legal_action():
 
 
 def play_to_preroll(env):
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.opponents import HeuristicPolicy
 
     policy = HeuristicPolicy(seed=17)
     view = env.reset(seed=17)
@@ -290,7 +290,7 @@ def play_to_preroll(env):
     ],
 )
 def test_old_development_card_resolves_before_roll_without_advancing_turn(card, kind, monkeypatch):
-    from colonist_rl.contracts import DEVELOPMENT_CARDS, RESOURCES, Action
+    from catan_bot.contracts import DEVELOPMENT_CARDS, RESOURCES, Action
 
     env = simulator()()
     view = play_to_preroll(env)
@@ -357,7 +357,7 @@ def test_old_development_card_resolves_before_roll_without_advancing_turn(card, 
 
 
 def test_new_development_cards_stay_unplayable_before_rolling():
-    from colonist_rl.contracts import Action
+    from catan_bot.contracts import Action
 
     env = simulator()()
     view = play_to_preroll(env)
@@ -394,7 +394,7 @@ def test_observation_cache_tracks_seat_step_and_reset():
 def test_injected_dice_stream_is_local_to_each_copy():
     from copy import deepcopy
 
-    from colonist_rl.contracts import Action
+    from catan_bot.contracts import Action
 
     env = simulator()()
     play_to_preroll(env)

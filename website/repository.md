@@ -4,25 +4,25 @@ Start with the part of the game you want to change. The [turn guide](architectur
 
 | If you want to… | Start with |
 | --- | --- |
-| Run a game or inspect its options | [Quickstart](run.md), then the {repo}`command-line entry point <src/colonist_rl/cli.py::main>` and {repo}`simulator <src/colonist_rl/simulator.py>`. |
-| Change where a bot builds or what it buys | [Agent versions](agents.md) to find which bot handles the decision, then the {repo}`planner package <src/colonist_rl/planner>`. |
-| Change prices or offers | [The price ladder](v10.md) for an example policy, plus the {repo}`trade-policy code <src/colonist_rl/dynamic_trade_policy.py>` and {repo}`market code <src/colonist_rl/dynamic_market.py>`. |
+| Run a game or inspect its options | [Quickstart](run.md), then the {repo}`command-line entry point <src/catan_bot/cli.py::main>` and {repo}`simulator <src/catan_bot/simulator.py>`. |
+| Change where a bot builds or what it buys | [Agent versions](agents.md) to find which bot handles the decision, then the {repo}`planner package <src/catan_bot/planner>`. |
+| Change prices or offers | [The price ladder](v10.md) for an example policy, plus the {repo}`trade-policy code <src/catan_bot/dynamic_trade_policy.py>` and {repo}`market code <src/catan_bot/dynamic_market.py>`. |
 | Change a browser game or connect a new bot | [Environment adapters](adapters.md) for the host boundary and source for each integration. |
-| Train a model or compare playing strength | [Evaluation and training](method.md), then the {repo}`research runner <src/colonist_rl/v9_research.py::main>` and {repo}`manifest guide <docs/v9-research.md>`. |
+| Train a model or compare playing strength | [Evaluation and training](method.md), then the {repo}`research runner <src/catan_bot/v9_research.py::main>` and {repo}`manifest guide <docs/v9-research.md>`. |
 | Find recorded games or restore an experiment | [Experiment results](experiments.md), the {repo}`dataset guide <datasets/README.md>`, or the {repo}`reproduction guide <research/README.md>`. |
 | Edit the documentation | [Sphinx build instructions](repository-pages/website/README.rst). The curated pages and site configuration are in `website/`. |
 
 ## Find a CLI command
 
-Use `uv run colonist-rl --help` to see the command list. Add `--help` after a command to see its flags.
+Use `uv run catan-bot --help` to see the command list. Add `--help` after a command to see its flags.
 
 | Task | Command |
 | --- | --- |
-| Inspect the hexes and connections on a seeded board | `uv run colonist-rl board --players 4 --seed 0` |
-| Save a simulator seat's observation | `uv run colonist-rl export --seed 0 --output observation.json` |
-| Read a verified screenshot and annotation | `uv run colonist-rl capture --help` |
-| Inspect the training and comparison options | `uv run colonist-rl train --help` or `uv run colonist-rl evaluate --help` |
-| Find simulator-supported policy selectors | `uv run colonist-rl simulate --help` |
+| Inspect the hexes and connections on a seeded board | `uv run catan-bot board --players 4 --seed 0` |
+| Save a simulator seat's observation | `uv run catan-bot export --seed 0 --output observation.json` |
+| Read a verified screenshot and annotation | `uv run catan-bot capture --help` |
+| Inspect the training and comparison options | `uv run catan-bot train --help` or `uv run catan-bot evaluate --help` |
+| Find simulator-supported policy selectors | `uv run catan-bot simulate --help` |
 
 Use the [research runner workflow](method.md#from-manifest-to-result) when you need a versioned record of a comparison.
 

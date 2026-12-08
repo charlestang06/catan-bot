@@ -14,10 +14,10 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from colonist_rl import supervised_fit as fitter
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
-from colonist_rl.policy import PolicyOutput
+from catan_bot import supervised_fit as fitter
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.policy import PolicyOutput
 
 
 def sparse_api():

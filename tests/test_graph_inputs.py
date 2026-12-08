@@ -7,16 +7,16 @@ from dataclasses import replace
 import torch
 from test_policy import view
 
-from colonist_rl.board import BoardSpec
-from colonist_rl.contracts import Building, Road
-from colonist_rl.policy import graph_features
+from catan_bot.board import BoardSpec
+from catan_bot.contracts import Building, Road
+from catan_bot.policy import graph_features
 
 
 def inputs():
-    assert importlib.util.find_spec("colonist_rl.graph_inputs") is not None, (
+    assert importlib.util.find_spec("catan_bot.graph_inputs") is not None, (
         "bounded immutable graph-input cache is missing"
     )
-    return importlib.import_module("colonist_rl.graph_inputs")
+    return importlib.import_module("catan_bot.graph_inputs")
 
 
 def test_cache_clones_static_features_and_rebuilds_dynamic_links_degrees():
@@ -79,7 +79,7 @@ def test_cache_keys_full_board_schema_dtype_and_player_order_and_is_bounded():
 def test_cache_can_be_built_during_inference_then_used_for_training():
     module = inputs()
     module._static_graph.cache_clear()
-    from colonist_rl.policy import GraphPolicy
+    from catan_bot.policy import GraphPolicy
 
     policy = GraphPolicy(8)
     with torch.inference_mode():

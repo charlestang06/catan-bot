@@ -1,8 +1,8 @@
 from dataclasses import replace
 
-from colonist_rl.contracts import Action, Building, ResourceBelief
-from colonist_rl.robber_victim import select_victim
-from colonist_rl.simulator import corrected_game
+from catan_bot.contracts import Action, Building, ResourceBelief
+from catan_bot.robber_victim import select_victim
+from catan_bot.simulator import corrected_game
 
 
 def _root():

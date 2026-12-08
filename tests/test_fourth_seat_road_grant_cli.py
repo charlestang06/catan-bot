@@ -2,8 +2,8 @@ import json
 
 import pytest
 
-from colonist_rl.cli import main
-from colonist_rl.evaluation import evaluate_blocks
+from catan_bot.cli import main
+from catan_bot.evaluation import evaluate_blocks
 
 
 @pytest.mark.parametrize("command", ["simulate", "evaluate"])

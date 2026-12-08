@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.contracts import RESOURCES
-from colonist_rl.settlement_graph import (
+from catan_bot.contracts import RESOURCES
+from catan_bot.settlement_graph import (
     MODEL_TYPE,
     SettlementGraphPolicy,
     load_opening_policy,

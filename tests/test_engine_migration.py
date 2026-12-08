@@ -5,8 +5,8 @@ from catanatron.models.enums import Action as EngineAction
 from catanatron.models.enums import ActionPrompt, ActionType
 from test_simulator import grant, play_to_main
 
-from colonist_rl.contracts import Action
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.contracts import Action
+from catan_bot.simulator import FourPlayerGame
 
 
 @pytest.mark.parametrize("phase", [ActionPrompt.DECIDE_TRADE, ActionPrompt.DECIDE_ACCEPTEES])
@@ -34,7 +34,7 @@ def test_native_trade_payloads_are_never_collapsed_into_wrapper_actions(kind):
 
 
 def test_every_exposed_engine_action_kind_fits_unchanged_policy_vocabulary():
-    from colonist_rl.policy import KINDS
+    from catan_bot.policy import KINDS
 
     native = {"OFFER_TRADE", "ACCEPT_TRADE", "REJECT_TRADE", "CONFIRM_TRADE", "CANCEL_TRADE"}
     assert {a.name for a in ActionType} - native <= set(KINDS)
@@ -50,7 +50,7 @@ def test_every_exposed_engine_action_kind_fits_unchanged_policy_vocabulary():
 
 
 def test_reset_explicitly_uses_official_spiral_and_seed_offset(monkeypatch):
-    from colonist_rl import simulator
+    from catan_bot import simulator
 
     actual_game = simulator.Game
     calls = []
@@ -114,7 +114,7 @@ def test_bought_development_identity_stays_private_and_ages_natively():
         event = env.observe(observer).events[-1]
         assert event.kind == "BUY_DEVELOPMENT_CARD" and event.resource is None
         assert env.observe(observer).development[0] == (1 if observer == actor else 0)
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.opponents import HeuristicPolicy
 
     policy = HeuristicPolicy(seed=0)
     view = env.step(Action("END_TURN")).observation

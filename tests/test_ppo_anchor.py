@@ -11,17 +11,17 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl import training
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
-from colonist_rl.policy import (
+from catan_bot import training
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.policy import (
     ConsequenceGraphPolicy,
     ContextLinearConsequencePolicy,
     GraphPolicy,
     NonlinearConsequencePolicy,
 )
-from colonist_rl.simulator import BACKEND_VERSION
-from colonist_rl.training import EpisodeTrace, PPOConfig, Transition, ppo_update
+from catan_bot.simulator import BACKEND_VERSION
+from catan_bot.training import EpisodeTrace, PPOConfig, Transition, ppo_update
 
 BASE = "08004ea6a7a9afa3422e0a81761cc63d9ea6b371"
 
@@ -167,7 +167,7 @@ def test_zero_coefficient_is_bitwise_base_parity(tmp_path, required):
     path.write_bytes(
         subprocess.check_output(["git", "show", f"{BASE}:src/colonist_rl/training.py"])
     )
-    spec = importlib.util.spec_from_file_location("colonist_rl._anchor_base", path)
+    spec = importlib.util.spec_from_file_location("catan_bot._anchor_base", path)
     module = importlib.util.module_from_spec(spec)
     import sys
 

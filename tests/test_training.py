@@ -1,8 +1,8 @@
 import numpy as np
 import torch
 
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.training import advantages, load_checkpoint, save_checkpoint
+from catan_bot.policy import GraphPolicy
+from catan_bot.training import advantages, load_checkpoint, save_checkpoint
 
 
 def test_gae_bootstraps_cutoff_and_stops_at_episode_boundary():
@@ -26,7 +26,7 @@ def test_checkpoint_roundtrip_and_resume_optimizer(tmp_path):
 
 
 def test_opt_in_checkpoint_identities_roundtrip_with_optimizer_and_strict_parameters(tmp_path):
-    from colonist_rl.policy import consequence_from_legacy, policy_architecture
+    from catan_bot.policy import consequence_from_legacy, policy_architecture
 
     for feature_set in ("hand_recipe", "hand_recipe_and_connectivity"):
         policy = consequence_from_legacy(GraphPolicy(16), feature_set=feature_set)
@@ -60,7 +60,7 @@ def test_opt_in_checkpoint_identities_roundtrip_with_optimizer_and_strict_parame
 def test_architecture_dispatch_rejects_unknown_shapes_schema_feature_set_and_sizes():
     import pytest
 
-    from colonist_rl.policy import policy_from_architecture
+    from catan_bot.policy import policy_from_architecture
 
     tagged = {
         "kind": "graph_consequence_v1",
@@ -87,9 +87,9 @@ def test_architecture_dispatch_rejects_unknown_shapes_schema_feature_set_and_siz
 
 
 def test_curriculum_dispatch_and_frozen_history_preserve_zero_step_opt_in_checkpoint(tmp_path):
-    from colonist_rl import curriculum
-    from colonist_rl.policy import consequence_from_legacy, policy_architecture
-    from colonist_rl.training import RolloutCollector
+    from catan_bot import curriculum
+    from catan_bot.policy import consequence_from_legacy, policy_architecture
+    from catan_bot.training import RolloutCollector
 
     original = consequence_from_legacy(GraphPolicy(16), feature_set="hand_recipe_and_connectivity")
     path = tmp_path / "initial.pt"
@@ -115,7 +115,7 @@ def test_curriculum_dispatch_and_frozen_history_preserve_zero_step_opt_in_checkp
 def test_trading_residual_strict_architectures_and_malformed_identities():
     import pytest
 
-    from colonist_rl import policy
+    from catan_bot import policy
 
     assert hasattr(policy, "ContextLinearConsequencePolicy"), (
         "trading architecture dispatch missing"
@@ -162,7 +162,7 @@ def test_all_trading_checkpoint_roundtrips_without_git_and_strict_new_state_keys
 
     import pytest
 
-    from colonist_rl import policy
+    from catan_bot import policy
 
     assert hasattr(policy, "trading_residual_from_consequence"), (
         "trading checkpoint branches missing"

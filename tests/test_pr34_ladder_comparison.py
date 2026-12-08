@@ -1,10 +1,10 @@
-from colonist_rl.dynamic_play import dynamic_v9_player
-from colonist_rl.planner.v9_discard_policy import DiscardValuePolicy
-from colonist_rl.planner.v9_presets import HAND_FORECAST_PRESETS
-from colonist_rl.planner.v10 import V10Policy
-from colonist_rl.v9_research import validate
-from colonist_rl.v10_market import ExchangeLadder, ForecastExchangeLadder
-from colonist_rl.v10_trade import MarginalV10TradePolicy
+from catan_bot.dynamic_play import dynamic_v9_player
+from catan_bot.planner.v9_discard_policy import DiscardValuePolicy
+from catan_bot.planner.v9_presets import HAND_FORECAST_PRESETS
+from catan_bot.planner.v10 import V10Policy
+from catan_bot.v9_research import validate
+from catan_bot.v10_market import ExchangeLadder, ForecastExchangeLadder
+from catan_bot.v10_trade import MarginalV10TradePolicy
 
 
 def test_shared_runner_keeps_the_four_price_ladder_study_arms_distinct():

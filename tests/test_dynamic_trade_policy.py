@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import numpy as np
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -12,9 +12,9 @@ from colonist_rl.contracts import (
     ResourceBelief,
     TradeOffer,
 )
-from colonist_rl.dynamic_market import Quote, TurnHistory
-from colonist_rl.dynamic_trade_policy import DynamicTradePolicy, _prices_for_goals
-from colonist_rl.planner.policy import PlannerPolicy
+from catan_bot.dynamic_market import Quote, TurnHistory
+from catan_bot.dynamic_trade_policy import DynamicTradePolicy, _prices_for_goals
+from catan_bot.planner.policy import PlannerPolicy
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)

@@ -10,8 +10,8 @@ import pytest
 import torch
 from torch.nn import functional as F
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -20,21 +20,21 @@ from colonist_rl.contracts import (
     Road,
     TradeOffer,
 )
-from colonist_rl.policy import ConsequenceGraphPolicy, GraphPolicy, consequence_from_legacy
+from catan_bot.policy import ConsequenceGraphPolicy, GraphPolicy, consequence_from_legacy
 
 
 def api():
-    from colonist_rl import policy
+    from catan_bot import policy
 
     assert hasattr(policy, "trading_residual_from_consequence"), "trading residual upgrade missing"
     return policy
 
 
 def context(view):
-    assert importlib.util.find_spec("colonist_rl.trading_context") is not None, (
+    assert importlib.util.find_spec("catan_bot.trading_context") is not None, (
         "public trading context extractor missing"
     )
-    from colonist_rl.trading_context import trading_context_features
+    from catan_bot.trading_context import trading_context_features
 
     return trading_context_features(view)
 
@@ -86,7 +86,7 @@ def trained_parent():
 
 
 def test_literal_all_context_slots_resource_order_and_no_teacher_calls(monkeypatch):
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.opponents import HeuristicPolicy
 
     def forbidden(*args, **kwargs):
         raise AssertionError("context must not call teacher methods")
@@ -390,7 +390,7 @@ def test_same_hand_opposite_goal_states_nonlinear_can_reverse_trade_preference_l
 
 @pytest.mark.parametrize("kind", ["context_linear", "nonlinear"])
 def test_shared_hard_label_fitter_two_updates_with_frozen_graph_and_owned_adam(kind):
-    from colonist_rl.supervised_fit import fit_sequences
+    from catan_bot.supervised_fit import fit_sequences
 
     policy = api()
     parent = trained_parent()
@@ -440,7 +440,7 @@ def test_shared_hard_label_fitter_two_updates_with_frozen_graph_and_owned_adam(k
 
 
 def test_nonlinear_input_masks_parent_connectivity_slots_even_when_all_are_available():
-    from colonist_rl.consequences import consequence_features
+    from catan_bot.consequences import consequence_features
 
     parent = trained_parent()
     child = api().trading_residual_from_consequence(parent, kind="nonlinear")

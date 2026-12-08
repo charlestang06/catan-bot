@@ -2,10 +2,10 @@ from dataclasses import replace
 
 from test_dynamic_trade_policy import EMPTY, ORE, TWO_ORE, city_position
 
-from colonist_rl.contracts import Action, Building, TradeOffer
-from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
-from colonist_rl.planner.policy import PlannerPolicy
-from colonist_rl.v10_trade import V10TradePolicy
+from catan_bot.contracts import Action, Building, TradeOffer
+from catan_bot.dynamic_market import QuoteRequest, TurnHistory
+from catan_bot.planner.policy import PlannerPolicy
+from catan_bot.v10_trade import V10TradePolicy
 
 BRICK = (0, 1, 0, 0, 0)
 DOUBLE_BRICK = (0, 2, 0, 0, 0)

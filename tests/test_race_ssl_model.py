@@ -3,10 +3,10 @@ from copy import deepcopy
 import torch
 from test_race_ssl import view
 
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.race_ssl import DIRECT, ForecastRow, ForecastTargets
-from colonist_rl.race_ssl_capture import Episode
-from colonist_rl.race_ssl_model import (
+from catan_bot.policy import GraphPolicy
+from catan_bot.race_ssl import DIRECT, ForecastRow, ForecastTargets
+from catan_bot.race_ssl_capture import Episode
+from catan_bot.race_ssl_model import (
     ForecastModel,
     fit_forecast,
     load_pretrained_backbone,

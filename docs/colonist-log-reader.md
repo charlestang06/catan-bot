@@ -9,7 +9,7 @@ and image-alt tokens, then report conservative overlap between captures.
 Playwright, simulator, policy, or resource ledger. It does not create game events,
 infer private cards, assign event times, or fabricate stable row identities.
 
-**Files:** `src/colonist_rl/adapters/colonist/logs.py` contains the typed offline
+**Files:** `src/catan_bot/adapters/colonist/logs.py` contains the typed offline
 API; `tests/test_colonist_logs.py` covers normalization and history behavior; this
 document specifies the input and limitations. Existing modules stay untouched.
 
@@ -46,7 +46,7 @@ the underlying game events occurred. Equal row text is not a stable event ID.
 ## Input and normalization
 
 ```python
-from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
 snapshot = normalize_snapshot(
     [
@@ -138,6 +138,6 @@ stable IDs and conflicts, and the actual consecutive DOM captures:
 
 ```sh
 .venv/bin/python -m pytest tests/test_colonist_logs.py -q
-.venv/bin/ruff check src/colonist_rl/adapters/colonist/logs.py tests/test_colonist_logs.py
-.venv/bin/ruff format --check src/colonist_rl/adapters/colonist/logs.py tests/test_colonist_logs.py
+.venv/bin/ruff check src/catan_bot/adapters/colonist/logs.py tests/test_colonist_logs.py
+.venv/bin/ruff format --check src/catan_bot/adapters/colonist/logs.py tests/test_colonist_logs.py
 ```

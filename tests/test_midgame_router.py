@@ -4,10 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl import midgame_router
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer
-from colonist_rl.midgame_router import (
+from catan_bot import midgame_router
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer
+from catan_bot.midgame_router import (
     FEATURE_NAMES,
     MIN_TURN,
     MidgameModel,
@@ -123,8 +123,8 @@ def test_features_use_only_permitted_public_data_and_own_cards():
 
 
 def test_proved_trade_and_city_route_keeps_current_strategy(monkeypatch):
-    from colonist_rl.board import Port
-    from colonist_rl.turn_win_search import search_turn_win
+    from catan_bot.board import Port
+    from catan_bot.turn_win_search import search_turn_win
 
     board = replace(
         BoardSpec.from_hexes(((0, 0),)),

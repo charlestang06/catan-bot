@@ -1,9 +1,9 @@
 # Environment adapters
 
-The engine-independent contracts in `colonist_rl.contracts` and topology in
-`colonist_rl.board` define a common vocabulary for simulation, JSettlers Practice, Colonist, and
+The engine-independent contracts in `catan_bot.contracts` and topology in
+`catan_bot.board` define a common vocabulary for simulation, JSettlers Practice, Colonist, and
 verified physical-board input.
-Environment-specific code lives in `src/colonist_rl/adapters/`:
+Environment-specific code lives in `src/catan_bot/adapters/`:
 
 | Module | Responsibility |
 | --- | --- |
@@ -20,21 +20,21 @@ Environment-specific code lives in `src/colonist_rl/adapters/`:
 | `colonist.rendered` | Visible observation and control reader for the local browser-game fixture |
 | `physical` | Local photo ingestion through a supplied reader |
 
-New code can import these modules directly. Existing `colonist_rl.perception`
-and `colonist_rl.browser` imports remain supported and refer to the same objects.
+New code can import these modules directly. Existing `catan_bot.perception`
+and `catan_bot.browser` imports remain supported and refer to the same objects.
 The legacy browser module also retains its launch-factory patch boundary.
 Observation/capture format names and versions are unchanged.
 
 ## Colonist
 
 ```python
-from colonist_rl.adapters.colonist.browser import PlaywrightSession
-from colonist_rl.adapters.colonist.execution import BrowserAdapter
+from catan_bot.adapters.colonist.browser import PlaywrightSession
+from catan_bot.adapters.colonist.execution import BrowserAdapter
 ```
 
 Browser transport and execution still require the same explicit session setup,
 verified reader, calibration, controls, and authorization described in
-[browser integration](https://github.com/charlestang06/colonist-rl/blob/main/docs/browser.md) and [capture handling](https://github.com/charlestang06/colonist-rl/blob/main/docs/perception.md).
+[browser integration](https://github.com/charlestang06/catan-bot/blob/main/docs/browser.md) and [capture handling](https://github.com/charlestang06/catan-bot/blob/main/docs/perception.md).
 Importing the browser implementation does not launch Chromium or import
 Playwright until a session is opened.
 
@@ -48,8 +48,8 @@ own verified observations and action stages for that site's UI.
 import json
 from pathlib import Path
 
-from colonist_rl.adapters.capture import AnnotatedCaptureReader
-from colonist_rl.adapters.physical import PhysicalBoardAdapter
+from catan_bot.adapters.capture import AnnotatedCaptureReader
+from catan_bot.adapters.physical import PhysicalBoardAdapter
 
 annotation = json.loads(Path("board-annotation.json").read_text())
 adapter = PhysicalBoardAdapter(reader=AnnotatedCaptureReader([annotation]))
@@ -58,7 +58,7 @@ observation = capture.observation
 ```
 
 The annotation format is the existing `colonist-rl.capture` envelope documented
-in [capture handling](https://github.com/charlestang06/colonist-rl/blob/main/docs/perception.md). It binds complete, explicitly verified
+in [capture handling](https://github.com/charlestang06/catan-bot/blob/main/docs/perception.md). It binds complete, explicitly verified
 player state to the exact photo bytes by SHA-256. An unknown image, invalid image,
 unverified annotation, or missing required observation fields is rejected.
 
@@ -107,9 +107,9 @@ flowchart LR
    and hand. If a standard Practice worker fails, Java can fall back to the
    built-in strategy for planner moves and decline further domestic trades.
 
-[Java robot adapter](https://github.com/charlestang06/colonist-rl/blob/main/integrations/jsettlers/java/colonist/jsettlers) ·
-[Python observation mapping](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/adapters/jsettlers.py) ·
-[Market wrapper](https://github.com/charlestang06/colonist-rl/blob/main/src/colonist_rl/adapters/jsettlers_market.py) ·
+[Java robot adapter](https://github.com/charlestang06/catan-bot/blob/main/integrations/jsettlers/java/catanbot/jsettlers) ·
+[Python observation mapping](https://github.com/charlestang06/catan-bot/blob/main/src/catan_bot/adapters/jsettlers.py) ·
+[Market wrapper](https://github.com/charlestang06/catan-bot/blob/main/src/catan_bot/adapters/jsettlers_market.py) ·
 [Annotated browser walkthrough](jsettlers-walkthrough.md)
 
 | Host or mode | How a deal completes |
@@ -121,16 +121,16 @@ flowchart LR
 
 JSettlers uses an unlimited bank. The planner’s lookahead uses its standard
 resource-supply assumptions, and the live Java engine supplies the current
-trade menu. See the [Practice guide](https://github.com/charlestang06/colonist-rl/blob/main/integrations/jsettlers/README.md),
-[web trade guide](https://github.com/charlestang06/colonist-rl/blob/main/integrations/jsettlers/web/README.md), and
-[production research protocol](https://github.com/charlestang06/colonist-rl/blob/main/docs/v9-research.md) for the host-specific details.
+trade menu. See the [Practice guide](https://github.com/charlestang06/catan-bot/blob/main/integrations/jsettlers/README.md),
+[web trade guide](https://github.com/charlestang06/catan-bot/blob/main/integrations/jsettlers/web/README.md), and
+[production research protocol](https://github.com/charlestang06/catan-bot/blob/main/docs/v9-research.md) for the host-specific details.
 
 ## Simulator and Lanzenbrecher
 
-The [Catanatron-backed simulator](https://github.com/charlestang06/colonist-rl/blob/main/docs/simulator-report.md) supplies observations and
+The [Catanatron-backed simulator](https://github.com/charlestang06/catan-bot/blob/main/docs/simulator-report.md) supplies observations and
 legal moves directly to Python policies. It is also the host for the production
 V9 evaluator. Lanzenbrecher can join it as an external worker through the
-[Open Seat integration](https://github.com/charlestang06/colonist-rl/blob/main/integrations/lanzenbrecher/README.md). The bridge
+[Open Seat integration](https://github.com/charlestang06/catan-bot/blob/main/integrations/lanzenbrecher/README.md). The bridge
 synchronizes moves and settled trades to the worker’s replica. Its upstream
 fair-search mode receives full referee state for replica maintenance and
 samples hidden hands for search. In the other direction, a separate bridge
@@ -143,6 +143,6 @@ events.
 | --- | --- |
 | JSettlers and simulator parity | Grow replay fixtures around stale offers, counteroffer races, legal menus and post-payment moves. Document intentional host differences such as bank supply and settlement protocol alongside each fixture. |
 | Decision inspection | Link a public replay event to the corresponding policy choice, legal alternatives, intended purchase, observed outcome and wall time. Keep private draws and exact rival hands out of public exports. |
-| Colonist execution | Extend verified staged actions and pending-trade handling in authorized sessions. See the [staged execution design](https://github.com/charlestang06/colonist-rl/blob/main/docs/colonist-staged-execution.md). |
+| Colonist execution | Extend verified staged actions and pending-trade handling in authorized sessions. See the [staged execution design](https://github.com/charlestang06/catan-bot/blob/main/docs/colonist-staged-execution.md). |
 | Physical board input | Supply a reader for perspective correction and terrain, number and piece recognition. Keep exact private state and legal actions as explicit inputs where the photo cannot establish them. |
-| Policy confirmation | Evaluate candidates on disjoint confirmation boards with frozen policies, opponents and limits. Report paired outcomes, unresolved games, uncertainty and latency through the [V9 research workflow](https://github.com/charlestang06/colonist-rl/blob/main/docs/v9-research.md). |
+| Policy confirmation | Evaluate candidates on disjoint confirmation boards with frozen policies, opponents and limits. Report paired outcomes, unresolved games, uncertainty and latency through the [V9 research workflow](https://github.com/charlestang06/catan-bot/blob/main/docs/v9-research.md). |

@@ -122,7 +122,7 @@ def test_blind_packet_uses_only_public_roots_and_review_catches_learned_error(
 ):
     from dataclasses import asdict
 
-    from colonist_rl.second_settlement_outcome import public_features
+    from catan_bot.second_settlement_outcome import public_features
     from tools import second_settlement_h_readout as readout
     from tools.second_settlement_counterfactual import (
         _digest,
@@ -240,7 +240,7 @@ def test_h_panel_loader_binds_every_game_to_public_root_and_result(tmp_path, mon
 
     import pytest
 
-    from colonist_rl.second_settlement_outcome import public_features
+    from catan_bot.second_settlement_outcome import public_features
     from tools import second_settlement_h_panel as panel
     from tools import second_settlement_h_readout as readout
     from tools.second_settlement_counterfactual import (
@@ -339,7 +339,7 @@ def test_h_public_root_rejects_hidden_or_unexpected_fields(tmp_path):
 
     import pytest
 
-    from colonist_rl.second_settlement_outcome import public_features
+    from catan_bot.second_settlement_outcome import public_features
     from tools.second_settlement_counterfactual import _digest, capture_second_root
     from tools.second_settlement_h_readout import _read_public_root
 

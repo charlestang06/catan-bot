@@ -7,14 +7,14 @@ from unittest.mock import Mock
 
 import pytest
 
-from colonist_rl.adapters import compact256_runtime as runtime
-from colonist_rl.adapters.compact256 import CompactPlayer, CompactTable
-from colonist_rl.adapters.lanzenbrecher import LanzenTable
-from colonist_rl.cli import main
-from colonist_rl.contracts import Action
-from colonist_rl.dynamic_market import QuoteRequest
-from colonist_rl.simulator import corrected_game
-from colonist_rl.v9_matches import V9MatchDriver
+from catan_bot.adapters import compact256_runtime as runtime
+from catan_bot.adapters.compact256 import CompactPlayer, CompactTable
+from catan_bot.adapters.lanzenbrecher import LanzenTable
+from catan_bot.cli import main
+from catan_bot.contracts import Action
+from catan_bot.dynamic_market import QuoteRequest
+from catan_bot.simulator import corrected_game
+from catan_bot.v9_matches import V9MatchDriver
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)
@@ -64,7 +64,7 @@ def test_bootstrap_assembles_local_files_and_rejects_mutation(tmp_path, monkeypa
 
 
 def test_practice_selects_the_installed_worker_and_rejects_a_damaged_install(tmp_path, monkeypatch):
-    from colonist_rl.adapters import compact256_practice as practice
+    from catan_bot.adapters import compact256_practice as practice
 
     base = tmp_path / "native"
     installed = practice.installed_package(base)
@@ -223,8 +223,8 @@ def test_completed_discard_is_public_with_bank_but_partial_bundle_is_private():
 
 
 def test_v12_uses_the_qualified_seed_schema_with_unchanged_legacy_export():
-    from colonist_rl.adapters.observation_io import observation_to_dict, view_from_dict
-    from colonist_rl.planner.public_turn_planner import _json_fields
+    from catan_bot.adapters.observation_io import observation_to_dict, view_from_dict
+    from catan_bot.planner.public_turn_planner import _json_fields
 
     legacy = corrected_game().reset(42)
     public = corrected_game(public_bank_and_discards=True).reset(42)
@@ -236,7 +236,7 @@ def test_v12_uses_the_qualified_seed_schema_with_unchanged_legacy_export():
 
 
 def test_warm_compact_seats_share_host_across_nested_evaluations(monkeypatch):
-    from colonist_rl.adapters import compact256_warm as warm
+    from catan_bot.adapters import compact256_warm as warm
 
     monkeypatch.delenv(warm.TRANSPORT_VARIABLE, raising=False)
     transport = warm.transport_identity()
@@ -273,7 +273,7 @@ def test_warm_compact_seats_share_host_across_nested_evaluations(monkeypatch):
 
 
 def test_isolated_compact_transport_uses_stock_process(monkeypatch):
-    from colonist_rl.adapters import compact256_warm as warm
+    from catan_bot.adapters import compact256_warm as warm
 
     monkeypatch.setenv(warm.TRANSPORT_VARIABLE, "isolated")
     osp = SimpleNamespace(OpenSeatAgent=Mock())
@@ -288,7 +288,7 @@ def test_isolated_compact_transport_uses_stock_process(monkeypatch):
 
 @pytest.mark.parametrize("mode", ["warm", "isolated"])
 def test_native_receipt_identifies_the_cpu_measurement_scope(monkeypatch, mode):
-    from colonist_rl.adapters.lanzenbrecher import LanzenTable
+    from catan_bot.adapters.lanzenbrecher import LanzenTable
 
     table = object.__new__(CompactTable)
     table.peers = {0: (None, "game", None, [])}

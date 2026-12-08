@@ -3,9 +3,9 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from colonist_rl.contracts import Action
-from colonist_rl.opponents import HeuristicPolicy
-from colonist_rl.race_action_effects import (
+from catan_bot.contracts import Action
+from catan_bot.opponents import HeuristicPolicy
+from catan_bot.race_action_effects import (
     END,
     board_jobs,
     candidate_indices,
@@ -13,8 +13,8 @@ from colonist_rl.race_action_effects import (
     paired_outcomes,
     rank_metrics,
 )
-from colonist_rl.race_ssl import post_roll_decision, public_forecast_view
-from colonist_rl.simulator import corrected_game
+from catan_bot.race_ssl import post_roll_decision, public_forecast_view
+from catan_bot.simulator import corrected_game
 
 
 def _live_buy_root():

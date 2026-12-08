@@ -4,14 +4,14 @@ from itertools import product
 import numpy as np
 import pytest
 
-from colonist_rl.contracts import RESOURCES, Action, Building
-from colonist_rl.planner import v9_discard
-from colonist_rl.planner.v9_discard import (
+from catan_bot.contracts import RESOURCES, Action, Building
+from catan_bot.planner import v9_discard
+from catan_bot.planner.v9_discard import (
     DiscardPlanner,
     retained_hands,
 )
-from colonist_rl.planner.v9_neural_value import NeuralEconomy, inventory_values
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.planner.v9_neural_value import NeuralEconomy, inventory_values
+from catan_bot.simulator import FourPlayerGame
 
 
 def discard_view(hand, remaining):

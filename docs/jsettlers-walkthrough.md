@@ -10,7 +10,7 @@ Run the local web client from the repository root. Enter a name and choose
 The browser opens at [JSettlers Web](http://127.0.0.1:8765/). The launcher
 requires JDK 11 or newer and the project Python environment. Use
 `--desktop --v9` for Swing.
-See the [launcher guide](https://github.com/charlestang06/colonist-rl/blob/main/integrations/jsettlers/README.md) for prerequisites,
+See the [launcher guide](https://github.com/charlestang06/catan-bot/blob/main/integrations/jsettlers/README.md) for prerequisites,
 policy flags and troubleshooting.
 
 ## Opening placement
@@ -29,7 +29,7 @@ policy flags and troubleshooting.
 In V9 the opening graph network ranks legal settlement sites. Settlement and
 road are separate decisions. During setup the engine also determines the
 placement order and awards the resources adjacent to each second settlement.
-See the [V9 architecture](https://github.com/charlestang06/colonist-rl/blob/main/README.md#v9-architecture) for the policy entry points.
+See the [V9 architecture](https://github.com/charlestang06/catan-bot/blob/main/README.md#v9-architecture) for the policy entry points.
 
 ## From the roll to the end of a turn
 

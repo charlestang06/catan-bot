@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.observation_io import observation_from_dict
-from colonist_rl.contracts import Action
-from colonist_rl.planner.settlement_arrival import _ordered_arrival, forecast_settlement_arrival
+from catan_bot.adapters.observation_io import observation_from_dict
+from catan_bot.contracts import Action
+from catan_bot.planner.settlement_arrival import _ordered_arrival, forecast_settlement_arrival
 
 
 @pytest.fixture(scope="module")

@@ -2,9 +2,9 @@ from dataclasses import replace
 
 import torch
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer, TradeOffer
-from colonist_rl.policy import GraphPolicy
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer, TradeOffer
+from catan_bot.policy import GraphPolicy
 
 
 def view(players=4):
@@ -48,7 +48,7 @@ def test_trade_response_has_only_legal_choices():
 
 
 def test_arbitrary_player_ids_preserve_seat_order_and_policy_outputs():
-    from colonist_rl.policy import graph_features
+    from catan_bot.policy import graph_features
 
     original = replace(
         view(),
@@ -106,7 +106,7 @@ def test_off_turn_view_can_be_valued_without_legal_actions():
 
 
 def test_value_only_foreign_trade_offer_uses_no_own_trade_vectors():
-    from colonist_rl.policy import context_features
+    from catan_bot.policy import context_features
 
     observation = replace(
         view(),

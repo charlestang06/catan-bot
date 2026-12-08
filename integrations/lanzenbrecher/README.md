@@ -1,22 +1,22 @@
-# Lanzenbrecher and colonist-rl
+# Lanzenbrecher and Catan Bot
 
 ## Seat Lanzenbrecher in our simulator
 
 With the .NET 10 SDK installed, run the installer from the repository root.
 It pins the upstream source, verifies the `aru1cjq2` checkpoint, and builds the
 Open Seat worker and Arena into `runs/lanzenbrecher/`. The simulator starts
-the worker from that directory. Set `COLONIST_LANZENBRECHER_HOME` to its
+the worker from that directory. Set `CATAN_BOT_LANZENBRECHER_HOME` to its
 absolute path when calling from an installed wheel or sharing the installation
 with another checkout. Set `DOTNET` to the SDK executable if it is outside `PATH`.
 
 ```sh
 ./integrations/lanzenbrecher/install.sh
-.venv/bin/colonist-rl simulate --candidate v10 \
+.venv/bin/catan-bot simulate --candidate v10 \
   --opponent-lineup lanzenbrecher v10 v10 --games 1
 ```
 
 Use `--baseline lanzenbrecher` to fill all three opposing seats. The default
-budget is 64 search iterations per decision. `COLONIST_LANZENBRECHER_ITERATIONS`
+budget is 64 search iterations per decision. `CATAN_BOT_LANZENBRECHER_ITERATIONS`
 sets the budget, for example `16` for a quicker CPU game. The shared
 `v9_research` runner accepts `lanzenbrecher` in `opponent_lineup` and binds the
 local agent, checkpoint and settings into the cache identity.
@@ -45,14 +45,14 @@ stream. It uses the referee's legal actions and never substitutes a fallback.
 
 Add an entry to `OpenSeatAgents` in Lanzenbrecher's `settings.json`. Use the
 absolute paths to the release Python and the adapter. In the client, start a
-classic four-player game and pick **Colonist RL V10** for a seat from the start.
+classic four-player game and pick **Catan Bot V10** for a seat from the start.
 
 ```json
 {
   "OpenSeatAgents": [
     {
-      "Name": "Colonist RL V10",
-      "Command": "\"/path/to/v10/.venv/bin/python\" \"/path/to/colonist-rl/integrations/lanzenbrecher/open_seat_v10.py\""
+      "Name": "Catan Bot V10",
+      "Command": "\"/path/to/v10/.venv/bin/python\" \"/path/to/catan-bot/integrations/lanzenbrecher/open_seat_v10.py\""
     }
   ]
 }
@@ -80,7 +80,7 @@ dotnet "$ARENA_DLL" table \
   --iterations 64 --parallel 4 --max-games 4 --seed-base 932418100 --provider cpu
 ```
 
-Set `COLONIST_OSP_RECEIPTS` to a fresh directory to record game results and
+Set `CATAN_BOT_OSP_RECEIPTS` to a fresh directory to record game results and
 adapter decision latencies. Run the focused tests with the release Python.
 
 ```sh

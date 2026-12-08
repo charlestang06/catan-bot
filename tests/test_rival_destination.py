@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig, Tile
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, Port, RulesConfig, Tile
+from catan_bot.contracts import (
     ZERO,
     Action,
     Building,
@@ -14,9 +14,9 @@ from colonist_rl.contracts import (
     ResourceBelief,
     Road,
 )
-from colonist_rl.planner.destination_followthrough import DestinationFollowThrough
-from colonist_rl.planner.race_to_ten import _PublicRace
-from colonist_rl.planner.rival_destination import RivalDestinationPlanner, _project_view
+from catan_bot.planner.destination_followthrough import DestinationFollowThrough
+from catan_bot.planner.race_to_ten import _PublicRace
+from catan_bot.planner.rival_destination import RivalDestinationPlanner, _project_view
 
 
 def belief(seat, hand):

@@ -1,6 +1,6 @@
 # Sparse supervision with approved alternatives
 
-`colonist_rl.supervised_fit` supports an optional sparse target path alongside
+`catan_bot.supervised_fit` supports an optional sparse target path alongside
 its existing dense `(Observation, action_index)` interface. It learns from
 explicitly approved alternatives while retaining every real observation needed
 for recurrence. Default dense callers retain their behavior.

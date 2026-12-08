@@ -2,12 +2,12 @@ from collections import Counter
 from dataclasses import replace
 from types import SimpleNamespace
 
-from colonist_rl import v9_research
-from colonist_rl.adapters import lanzenbrecher
-from colonist_rl.contracts import Action, DecisionContext, TradeOffer
-from colonist_rl.dynamic_market import Quote, QuoteRequest, TurnHistory
-from colonist_rl.evaluation import evaluate_blocks
-from colonist_rl.simulator import corrected_game
+from catan_bot import v9_research
+from catan_bot.adapters import lanzenbrecher
+from catan_bot.contracts import Action, DecisionContext, TradeOffer
+from catan_bot.dynamic_market import Quote, QuoteRequest, TurnHistory
+from catan_bot.evaluation import evaluate_blocks
+from catan_bot.simulator import corrected_game
 
 
 WOOD = (1, 0, 0, 0, 0)
@@ -15,7 +15,7 @@ ORE = (0, 0, 0, 0, 1)
 
 
 def test_external_policy_uses_production_evaluator_and_closes_each_game(monkeypatch):
-    from colonist_rl import v9_matches
+    from catan_bot import v9_matches
 
     class Policy:
         def act(self, view):

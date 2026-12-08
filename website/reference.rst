@@ -2,9 +2,9 @@ Python API reference
 ====================
 
 These Python types let the simulator, bots, and adapters describe the same game.
-Start with :class:`~colonist_rl.contracts.Observation` for what a seat can see
-and :class:`~colonist_rl.contracts.Action` for a choice it can make. The
-:class:`~colonist_rl.dynamic_market.Market` tracks player offers and payments
+Start with :class:`~catan_bot.contracts.Observation` for what a seat can see
+and :class:`~catan_bot.contracts.Action` for a choice it can make. The
+:class:`~catan_bot.dynamic_market.Market` tracks player offers and payments
 in the simulator. See the :doc:`turn guide <architecture>` for the order in
 which a bot receives a view, chooses, and gets an updated view.
 
@@ -20,7 +20,7 @@ perspective. Use ``for_player`` to read them from either seat.
 
 .. code-block:: python
 
-   from colonist_rl.contracts import TradeOffer
+   from catan_bot.contracts import TradeOffer
 
    brick = (0, 1, 0, 0, 0)
    ore = (0, 0, 0, 0, 1)
@@ -29,37 +29,37 @@ perspective. Use ``for_player`` to read them from either seat.
    assert offer.for_player(0) == (ore, brick)
    assert offer.for_player(2) == (brick, ore)
 
-``colonist_rl.contracts``
+``catan_bot.contracts``
 -------------------------
 
 The observation and action types shared by the simulator, policies, and
 adapters. Resource vectors store counts in wood, brick, sheep, wheat, and ore
 order. Trade offer baskets are oriented to the proposer.
 
-.. automodule:: colonist_rl.contracts
+.. automodule:: catan_bot.contracts
    :members:
    :undoc-members:
    :member-order: bysource
 
-``colonist_rl.board``
+``catan_bot.board``
 ---------------------
 
 Hex topology and rules as immutable Python records. A board identifies tiles,
 vertices, and edges by integer index.
 
-.. automodule:: colonist_rl.board
+.. automodule:: catan_bot.board
    :members:
    :undoc-members:
    :member-order: bysource
 
-``colonist_rl.dynamic_market``
+``catan_bot.dynamic_market``
 ------------------------------
 
 The simulator market manages offers, responses, and settlements for one game.
-Policies propose a price and audience using :class:`~colonist_rl.dynamic_market.QuoteRequest`.
-The game loop owns the :class:`~colonist_rl.dynamic_market.Market` and serializes its calls.
+Policies propose a price and audience using :class:`~catan_bot.dynamic_market.QuoteRequest`.
+The game loop owns the :class:`~catan_bot.dynamic_market.Market` and serializes its calls.
 
-.. automodule:: colonist_rl.dynamic_market
+.. automodule:: catan_bot.dynamic_market
    :members:
    :undoc-members:
    :member-order: bysource

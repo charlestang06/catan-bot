@@ -4,9 +4,9 @@ import json
 
 import pytest
 
-from colonist_rl import evaluation, training
-from colonist_rl.cli import main
-from colonist_rl.policy import GraphPolicy
+from catan_bot import evaluation, training
+from catan_bot.cli import main
+from catan_bot.policy import GraphPolicy
 
 
 @pytest.mark.parametrize("command", ["simulate", "evaluate"])
@@ -28,7 +28,7 @@ def test_cli_runs_named_planner_candidate(command, capsys):
 
 
 def test_named_planner_runs_each_seat_with_a_fresh_actor_and_corrected_topology(monkeypatch):
-    from colonist_rl.planner import PlannerPolicy
+    from catan_bot.planner import PlannerPolicy
 
     games = []
     corrected_game = evaluation.corrected_game
@@ -60,8 +60,8 @@ def test_named_planner_runs_each_seat_with_a_fresh_actor_and_corrected_topology(
 
 @pytest.mark.parametrize("pricing", [None, "learned", "protected"])
 def test_cli_price_selection_controls_real_fallback_offers(capsys, monkeypatch, pricing):
-    from colonist_rl.planner.exact_trade import meets_trade_requirements
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.planner.exact_trade import meets_trade_requirements
+    from catan_bot.simulator import FourPlayerGame
 
     sent = []
     original = FourPlayerGame.offer_trade
@@ -124,7 +124,7 @@ def test_python_planner_evaluation_initiates_priced_offers_by_default(evaluate):
 
 
 def test_native_opponent_protocol_keeps_implicit_planner_offers_disabled():
-    from colonist_rl.native_opponents import NATIVE_IDS
+    from catan_bot.native_opponents import NATIVE_IDS
 
     result = evaluation.evaluate_blocks(
         board_seeds=[413], candidate="planner", baseline=NATIVE_IDS[0], deadline=0.0

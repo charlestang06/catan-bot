@@ -2,12 +2,12 @@ from copy import deepcopy
 
 import pytest
 
-from colonist_rl import v9_research as research
-from colonist_rl.beliefs import BeliefLedger
-from colonist_rl.hand_forecast import ForecastLedger
-from colonist_rl.hand_forecast_benchmark import BASKETS, apply, score_game
-from colonist_rl.hand_forecast_collect import collect_forecasts
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot import v9_research as research
+from catan_bot.beliefs import BeliefLedger
+from catan_bot.hand_forecast import ForecastLedger
+from catan_bot.hand_forecast_benchmark import BASKETS, apply, score_game
+from catan_bot.hand_forecast_collect import collect_forecasts
+from catan_bot.simulator import FourPlayerGame
 
 GOALS = (((1, 1, 1, 1, 0), 1.2), ((0, 0, 0, 2, 3), 1.3))
 
@@ -113,8 +113,8 @@ def test_research_forecast_configuration_and_cache_identity():
 
 
 def test_market_tape_distinguishes_unanswered_from_explicit_refusal():
-    from colonist_rl.contracts import Action
-    from colonist_rl.dynamic_market import Market
+    from catan_bot.contracts import Action
+    from catan_bot.dynamic_market import Market
     with collect_forecasts({'stride': 20}) as tapes:
         env = FourPlayerGame(corrected_topology=True, cache_observations=True)
         view = env.reset(0)
@@ -153,7 +153,7 @@ def test_forecast_tapes_have_separate_cache_binding(tmp_path, monkeypatch):
 
 
 def test_collection_does_not_change_hidden_event_gameplay():
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.opponents import HeuristicPolicy
     def play():
         env = FourPlayerGame(corrected_topology=True, max_steps=250, cache_observations=True)
         env.reset(873412903)

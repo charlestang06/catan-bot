@@ -2,9 +2,9 @@
 
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.race_to_ten import RaceToTenPolicy
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.race_to_ten import RaceToTenPolicy
 
 
 class EndParent:

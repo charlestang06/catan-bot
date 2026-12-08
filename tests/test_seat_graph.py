@@ -4,9 +4,9 @@ import pytest
 import torch
 from torch.nn import functional as F
 
-from colonist_rl.contracts import Action, ResourceBelief, TradeOffer
-from colonist_rl.seat_graph import SeatGraphPolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.contracts import Action, ResourceBelief, TradeOffer
+from catan_bot.seat_graph import SeatGraphPolicy
+from catan_bot.simulator import corrected_game
 
 
 @pytest.fixture(scope="module")

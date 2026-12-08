@@ -7,12 +7,12 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl import cli
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.contracts import Action
-from colonist_rl.evaluation import evaluate_blocks
-from colonist_rl.planner import PlannerPolicy, RivalResponsePlanner
-from colonist_rl.planner.rival_response import trade_exposure
+from catan_bot import cli
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.contracts import Action
+from catan_bot.evaluation import evaluate_blocks
+from catan_bot.planner import PlannerPolicy, RivalResponsePlanner
+from catan_bot.planner.rival_response import trade_exposure
 
 FIXTURE = Path(__file__).parent / "fixtures/rival_purchase_port_offer.json.gz"
 
@@ -84,7 +84,7 @@ def test_outgoing_offer_gets_the_recipient_direction_and_a_roll(port, monkeypatc
         ),
         legal_actions=(Action("END_TURN"),),
     )
-    from colonist_rl.planner import rival_response
+    from catan_bot.planner import rival_response
 
     original = rival_response.forecast_rival_purchase
     calls = []

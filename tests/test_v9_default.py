@@ -7,7 +7,7 @@ import sys
 
 import pytest
 
-from colonist_rl.cli import main
+from catan_bot.cli import main
 
 
 @pytest.mark.parametrize("command", ["simulate", "evaluate"])
@@ -84,8 +84,8 @@ def test_explicit_player_and_opponents_remain_selectable(options, candidate, bas
 
 
 def test_checkpoint_still_selects_graph_with_legacy_opponents(tmp_path, capsys):
-    from colonist_rl.policy import GraphPolicy
-    from colonist_rl.training import save_checkpoint
+    from catan_bot.policy import GraphPolicy
+    from catan_bot.training import save_checkpoint
 
     path = tmp_path / "policy.pt"
     save_checkpoint(path, GraphPolicy(hidden_size=8), steps=0)
@@ -127,7 +127,7 @@ def test_supply_aware_v9_game_on_historical_board(
         [
             sys.executable,
             "-m",
-            "colonist_rl",
+            "catan_bot",
             "simulate",
             "--candidate",
             preset,

@@ -4,9 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl import public_turn_planner as planner
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot import public_turn_planner as planner
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
 
 
 def _trade(give: int, receive: int, ratio: int) -> Action:

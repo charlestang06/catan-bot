@@ -1,6 +1,6 @@
 from dataclasses import replace
 
-from colonist_rl.contracts import Action
+from catan_bot.contracts import Action
 from tools import incumbent_turn_proof_study as study
 from tools.turn_win_study import _driver
 

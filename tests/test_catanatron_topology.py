@@ -13,8 +13,8 @@ from catanatron.state_functions import maintain_longest_road
 
 
 def corrected_board():
-    assert importlib.util.find_spec("colonist_rl.catanatron_topology") is not None
-    from colonist_rl.catanatron_topology import CorrectedBoard
+    assert importlib.util.find_spec("catan_bot.catanatron_topology") is not None
+    from catan_bot.catanatron_topology import CorrectedBoard
 
     return CorrectedBoard.from_board(Board())
 
@@ -108,7 +108,7 @@ def test_conversion_repairs_stale_component_before_a_second_enemy_cut():
         12, Color.RED
     ) == source._get_connected_component_index(6, Color.RED)
 
-    from colonist_rl.catanatron_topology import CorrectedBoard
+    from catan_bot.catanatron_topology import CorrectedBoard
 
     board = CorrectedBoard.from_board(source)
     assert board._get_connected_component_index(
@@ -167,7 +167,7 @@ def test_longest_road_tie_retains_incumbent_and_unheld_tie_stays_unheld():
         for edge in path:
             source.roads[edge] = color
             source.roads[edge[::-1]] = color
-    from colonist_rl.catanatron_topology import CorrectedBoard
+    from catan_bot.catanatron_topology import CorrectedBoard
 
     source.road_color = Color.RED
     tied = CorrectedBoard.from_board(source)
@@ -186,7 +186,7 @@ def test_longest_road_tie_retains_incumbent_and_unheld_tie_stays_unheld():
 
 
 def test_reconciliation_revokes_backend_award_when_no_one_qualifies():
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
 
     env = FourPlayerGame()
     env.reset(seed=7)
@@ -205,7 +205,7 @@ def test_reconciliation_revokes_backend_award_when_no_one_qualifies():
     maintain_longest_road(state, color, None, state.board.road_lengths)
     assert state.player_state[f"{key}_HAS_ROAD"]
 
-    from colonist_rl.catanatron_topology import reconcile_road_award
+    from catan_bot.catanatron_topology import reconcile_road_award
 
     reconcile_road_award(state)
     assert not state.player_state[f"{key}_HAS_ROAD"]
@@ -215,8 +215,8 @@ def test_reconciliation_revokes_backend_award_when_no_one_qualifies():
 
 
 def test_backend_transfer_is_not_double_counted_by_reconciliation():
-    from colonist_rl.catanatron_topology import reconcile_road_award
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.catanatron_topology import reconcile_road_award
+    from catan_bot.simulator import FourPlayerGame
 
     env = FourPlayerGame()
     env.reset(seed=7)
@@ -252,8 +252,8 @@ def test_backend_transfer_is_not_double_counted_by_reconciliation():
 
 
 def test_opt_in_simulator_has_distinct_identity_and_copyable_board():
-    from colonist_rl.catanatron_topology import CorrectedBoard
-    from colonist_rl.simulator import BACKEND_VERSION, FourPlayerGame
+    from catan_bot.catanatron_topology import CorrectedBoard
+    from catan_bot.simulator import BACKEND_VERSION, FourPlayerGame
 
     legacy = FourPlayerGame()
     corrected = FourPlayerGame(corrected_topology=True)
@@ -271,7 +271,7 @@ def test_opt_in_simulator_has_distinct_identity_and_copyable_board():
 
 
 def test_corrected_initial_road_length_is_public_immediately():
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
 
     env = FourPlayerGame(corrected_topology=True)
     view = env.reset(seed=7)
@@ -291,8 +291,8 @@ def test_simulator_step_cut_revokes_public_and_actual_longest_road_points():
     from catanatron.state_functions import build_road as record_road
     from catanatron.state_functions import build_settlement as record_settlement
 
-    from colonist_rl.contracts import RESOURCES
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.contracts import RESOURCES
+    from catan_bot.simulator import FourPlayerGame
 
     env = FourPlayerGame(corrected_topology=True)
     env.reset(seed=7)
@@ -345,8 +345,8 @@ def test_simulator_step_cut_revokes_public_and_actual_longest_road_points():
 
 
 def test_corrected_factory_assertion_and_source_digest_bind_role_engine():
-    from colonist_rl import catanatron_topology
-    from colonist_rl.simulator import FourPlayerGame, corrected_game, require_corrected_game
+    from catan_bot import catanatron_topology
+    from catan_bot.simulator import FourPlayerGame, corrected_game, require_corrected_game
 
     corrected = corrected_game(max_steps=123)
     assert corrected.max_steps == 123

@@ -9,11 +9,11 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl import training
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
-from colonist_rl.simulator import StepResult
-from colonist_rl.training import PPOConfig, RolloutCollector, Transition, ppo_update
+from catan_bot import training
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.simulator import StepResult
+from catan_bot.training import PPOConfig, RolloutCollector, Transition, ppo_update
 
 BOARD = BoardSpec.from_hexes([(0, 0)])
 RULES = RulesConfig.standard()
@@ -148,7 +148,7 @@ class ToyDriver:
 @pytest.fixture
 def toy(monkeypatch):
     # Its driver binding must be imported before the toy patches training.
-    importlib.import_module("colonist_rl.evaluation")
+    importlib.import_module("catan_bot.evaluation")
 
     def install(
         actors=(0, 1, 0, 1, 0),
@@ -702,7 +702,7 @@ def test_ppo_default_and_explicit_false_keep_parameters_and_rng_identical(toy):
 
 
 def test_real_policy_audited_prefix_matches_forward_after_real_update():
-    from colonist_rl.policy import GraphPolicy
+    from catan_bot.policy import GraphPolicy
 
     torch.manual_seed(24)
     policy = GraphPolicy(16)

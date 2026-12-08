@@ -1,6 +1,6 @@
 # Research workflow
 
-For new V9 full-game policy comparisons, use `python -m colonist_rl.v9_research`
+For new V9 full-game policy comparisons, use `python -m catan_bot.v9_research`
 with a frozen manifest and a shared results cache. Read `docs/v9-research.md`
 before starting. Use the production evaluator and its multi-offer market.
 Extend the shared runner when a new V9 policy needs support instead of creating

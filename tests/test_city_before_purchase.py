@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl import public_turn_planner as p
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot import public_turn_planner as p
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -22,10 +22,10 @@ from colonist_rl.contracts import (
 
 
 def implementation():
-    assert importlib.util.find_spec("colonist_rl.city_before_purchase") is not None, (
+    assert importlib.util.find_spec("catan_bot.city_before_purchase") is not None, (
         "CityBeforePurchasePolicy is not implemented"
     )
-    from colonist_rl.city_before_purchase import CityBeforePurchasePolicy
+    from catan_bot.city_before_purchase import CityBeforePurchasePolicy
     return CityBeforePurchasePolicy
 
 
@@ -306,7 +306,7 @@ def test_declared_margin_is_root_quality_floor():
 
 def test_unexpected_projection_and_parent_errors_propagate(monkeypatch):
     cls = implementation()
-    from colonist_rl import city_before_purchase as module
+    from catan_bot import city_before_purchase as module
     observation, parent, wrapper = make()
     def broken(*args):
         raise RuntimeError("programming fault")
@@ -336,7 +336,7 @@ def test_diagnostics_reset_act_replans_and_propose_delegates_once():
 
 def test_exact_train_fixture_envelope_and_real_public_funding_route():
     implementation()
-    from colonist_rl.adapters.observation_io import observation_from_dict
+    from catan_bot.adapters.observation_io import observation_from_dict
     envelope = json.loads((Path(__file__).parent / "fixtures/train001-seat0-own55-before.json").read_text())
     canonical = json.dumps(envelope, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     assert sha256(canonical).hexdigest() == "6e2e0ebf58b7c0d66627c71a21b6d9584c7efcc7cdce91c42cfced1bf57bcdc6"
@@ -369,7 +369,7 @@ def test_instrumented_parent_invalid_config_is_rejected_at_construction(name, va
 
 def test_expected_contract_exception_preserves_consumed_work(monkeypatch):
     implementation()
-    from colonist_rl import city_before_purchase as module
+    from catan_bot import city_before_purchase as module
     observation, parent, wrapper = make()
     def rejected(*args):
         raise p._PublicContract("test public contract")

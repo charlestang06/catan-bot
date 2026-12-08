@@ -4,13 +4,13 @@ import gzip
 import json
 from pathlib import Path
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.contracts import Action
-from colonist_rl.dynamic_play import dynamic_v9_player
-from colonist_rl.planner import V9Policy, v9_neural_value
-from colonist_rl.planner.v9_neural_value import NeuralValuePolicy
-from colonist_rl.planner.v9_robber import RobberPolicy
-from colonist_rl.planner.v9_robber_neural_value import RobberNeuralValuePolicy
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.contracts import Action
+from catan_bot.dynamic_play import dynamic_v9_player
+from catan_bot.planner import V9Policy, v9_neural_value
+from catan_bot.planner.v9_neural_value import NeuralValuePolicy
+from catan_bot.planner.v9_robber import RobberPolicy
+from catan_bot.planner.v9_robber_neural_value import RobberNeuralValuePolicy
 
 ARCHIVE = Path(__file__).resolve().parents[1] / "docs/experiments"
 

@@ -12,12 +12,13 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def configure():
-    if not os.environ.get("COLONIST_V13_EVALUATOR"):
-        raise ValueError("Set COLONIST_V13_EVALUATOR to the restored V13 evaluator directory")
-    evaluator = Path(os.environ["COLONIST_V13_EVALUATOR"]).expanduser().resolve()
+    location = os.environ.get("CATAN_BOT_V13_EVALUATOR", os.environ.get("COLONIST_V13_EVALUATOR"))
+    if not location:
+        raise ValueError("Set CATAN_BOT_V13_EVALUATOR to the restored V13 evaluator directory")
+    evaluator = Path(location).expanduser().resolve()
     if not (evaluator / "src/colonist_rl/adapters/native_singleton_buyer.py").is_file():
         raise ValueError(f"Missing released V13 buyer in {evaluator}")
-    os.environ.setdefault("COLONIST_COMPACT256_OSP_BRIDGE", str(ROOT / "src/colonist_rl/adapters/osp_catanatron"))
+    os.environ.setdefault("COLONIST_COMPACT256_OSP_BRIDGE", str(ROOT / "src/catan_bot/adapters/osp_catanatron"))
     sys.path[:0] = [str(evaluator / "src"), str(ROOT / "integrations/lanzenbrecher"),
                     str(ROOT / "research/scored-buyer")]
     return evaluator

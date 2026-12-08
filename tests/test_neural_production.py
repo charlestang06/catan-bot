@@ -8,9 +8,9 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
-from colonist_rl import v9_research as research
-from colonist_rl.contracts import Action
-from colonist_rl.neural_policy_id import POLICY_ID
+from catan_bot import v9_research as research
+from catan_bot.contracts import Action
+from catan_bot.neural_policy_id import POLICY_ID
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -22,13 +22,13 @@ def manifest():
 def test_installed_runner_binds_wheel_metadata_outside_a_checkout(tmp_path, monkeypatch):
     from hashlib import sha256
 
-    package = tmp_path / "site-packages/colonist_rl"
+    package = tmp_path / "site-packages/catan_bot"
     package.mkdir(parents=True)
     monkeypatch.setattr(research, "__file__", str(package / "v9_research.py"))
     monkeypatch.setenv("PYTHONHASHSEED", "917406")
-    metadata = {"METADATA": "Name: colonist-rl\nVersion: 0.1.0\n"}
+    metadata = {"METADATA": "Name: catan-bot\nVersion: 0.1.0\n"}
     def installed(name):
-        assert name == "colonist-rl"
+        assert name == "catan-bot"
         return SimpleNamespace(read_text=metadata.get)
     monkeypatch.setattr(research, "distribution", installed)
     first = research.identity()["source"]
@@ -41,7 +41,7 @@ def test_installed_runner_binds_wheel_metadata_outside_a_checkout(tmp_path, monk
 
 
 def test_neural_identity_authenticates_installed_tensors_together_with_prior(tmp_path, monkeypatch):
-    from colonist_rl.neural_policy import actor, prior
+    from catan_bot.neural_policy import actor, prior
 
     observed = {"sha256": {"onnx": "fixture-prior"}, "device": "CPU"}
     monkeypatch.setattr(prior, "prior_identity", lambda: observed)
@@ -56,7 +56,7 @@ def test_neural_identity_authenticates_installed_tensors_together_with_prior(tmp
 
 
 def test_command_line_selector_is_opt_in_and_checkpoint_free():
-    from colonist_rl.cli import main, parser
+    from catan_bot.cli import main, parser
 
     assert parser().parse_args(["simulate"]).candidate is None
     for command in ("evaluate", "simulate"):
@@ -97,7 +97,7 @@ def test_cache_binds_local_weights_and_external_prior_only_for_their_arm(tmp_pat
 
 
 def test_worker_rejects_changed_prior_during_a_block(monkeypatch):
-    from colonist_rl import evaluation
+    from catan_bot import evaluation
 
     spec = manifest()
     frozen = {"policy": "weights", "ordinary_prior": "original"}
@@ -111,13 +111,13 @@ def test_worker_rejects_changed_prior_during_a_block(monkeypatch):
 
 
 def test_public_actor_uses_group_market_for_an_actual_focal_proposal(monkeypatch):
-    from colonist_rl import v9_matches
-    from colonist_rl.dynamic_market import QuoteRequest
+    from catan_bot import v9_matches
+    from catan_bot.dynamic_market import QuoteRequest
 
     submitted = QuoteRequest((1, 2), (1, 0, 0, 0, 0), (0, 1, 0, 0, 0))
-    context = SimpleNamespace(turn_owner=0, kind="PLAY_TURN", has_rolled=True, free_roads=0,
+    context = SimpleNamespace(actor=0, turn_owner=0, kind="PLAY_TURN", has_rolled=True, free_roads=0,
                               discard_remaining=0, offer=None, eligible_partners=(1, 2), turn_number=9)
-    view = SimpleNamespace(context=context, hand=submitted.give, legal_actions=(Action("END_TURN"),))
+    view = SimpleNamespace(player_id=0, context=context, hand=submitted.give, legal_actions=(Action("END_TURN"),))
     history = SimpleNamespace(remaining=2)
     market = SimpleNamespace(history_for=lambda v: history, ledger=SimpleNamespace(max_offers=3))
     requests = []
@@ -145,7 +145,7 @@ def test_public_actor_uses_group_market_for_an_actual_focal_proposal(monkeypatch
 
 
 def test_normal_entrypoint_resets_every_seat_and_closes_on_observer_error(monkeypatch):
-    from colonist_rl.evaluation import evaluate_blocks
+    from catan_bot.evaluation import evaluate_blocks
 
     events = Counter()
     class Actor:
@@ -158,7 +158,7 @@ def test_normal_entrypoint_resets_every_seat_and_closes_on_observer_error(monkey
             return {"identity": self.identity, "resets": events["resets"]}
         def close(self):
             events["closed"] += 1
-    provider = ModuleType("colonist_rl.neural_policy")
+    provider = ModuleType("catan_bot.neural_policy")
     provider.load_policy = Actor
     monkeypatch.setitem(sys.modules, provider.__name__, provider)
     kwargs = {"board_seeds": [847001], "candidate": POLICY_ID, "opponent_lineup": ["heuristic"] * 3,

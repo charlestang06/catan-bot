@@ -7,8 +7,8 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -19,10 +19,10 @@ from colonist_rl.contracts import (
 
 
 def planner():
-    assert importlib.util.find_spec("colonist_rl.public_turn_planner") is not None, (
+    assert importlib.util.find_spec("catan_bot.public_turn_planner") is not None, (
         "public turn planner is not implemented"
     )
-    from colonist_rl import public_turn_planner
+    from catan_bot import public_turn_planner
 
     return public_turn_planner
 
@@ -59,7 +59,7 @@ def view(hand=(8, 0, 0, 1, 2), bank=None):
 
 
 def test_named_immutable_recipes_and_explicit_geometry_helpers():
-    from colonist_rl import consequences, settlement_sites
+    from catan_bot import consequences, settlement_sites
 
     assert hasattr(consequences, "PUBLIC_BUILD_COSTS"), "named recipes missing"
     costs = consequences.PUBLIC_BUILD_COSTS
@@ -442,9 +442,9 @@ def test_root_menu_all_supported_shapes_are_validated_before_planning():
 
 def engine_main_fixture(monkeypatch, hand=(8, 4, 3, 6, 6), port_ratio=None):
     """Replay just setup and one fixed roll, then arrange a public hand fixture."""
-    from colonist_rl.contracts import RESOURCES
-    from colonist_rl.opponents import HeuristicPolicy
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.contracts import RESOURCES
+    from catan_bot.opponents import HeuristicPolicy
+    from catan_bot.simulator import FourPlayerGame
 
     monkeypatch.setattr("catanatron.apply_action.roll_dice", lambda _rng: (2, 3))
     env = FourPlayerGame()
@@ -564,8 +564,8 @@ def test_hidden_engine_compositions_and_deck_do_not_change_plan_or_counters(monk
 
 
 def test_ephemeral_projection_cannot_enter_observation_export():
-    from colonist_rl.adapters.errors import PerceptionError
-    from colonist_rl.adapters.observation_io import observation_to_dict
+    from catan_bot.adapters.errors import PerceptionError
+    from catan_bot.adapters.observation_io import observation_to_dict
 
     state, _ = projection(view())
     assert not isinstance(state, Observation)
@@ -695,8 +695,8 @@ def test_geometry_cap_does_not_infer_a_win_from_projected_roads():
 
 def test_h_view_act_and_propose_match_production_h_with_separate_digest_domains():
     p = planner()
-    from colonist_rl.contracts import ResourceBelief
-    from colonist_rl.opponents import HeuristicPolicy
+    from catan_bot.contracts import ResourceBelief
+    from catan_bot.opponents import HeuristicPolicy
 
     observation = replace(
         view(),
@@ -860,8 +860,8 @@ def test_heuristic_seed_retains_original_canonical_encoding():
     from dataclasses import asdict
     from hashlib import sha256
 
-    from colonist_rl.contracts import HandPosterior
-    from colonist_rl.simulator import corrected_game
+    from catan_bot.contracts import HandPosterior
+    from catan_bot.simulator import corrected_game
 
     env = corrected_game()
     env.reset(413, forecast_seats=(0,))

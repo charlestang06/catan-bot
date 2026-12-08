@@ -7,7 +7,7 @@ A **policy** is the part of the bot that chooses a move or decides whether to tr
 
 A regular checkout starts with the **individualized trade ladder (V10)**. To play a game or run a simulation, follow the [quickstart](run.md). For the optional Apple Silicon player, see [how to run Compact256](v12.md#run-compact256-on-apple-silicon).
 
-Use the exact variant name when reporting a bug or comparing games. The default V10 and the V10 release respond differently to failed offers. The V11 and V12 players also have different trading rules and runtime requirements. {repo}`Practice launcher options <integrations/jsettlers/play.sh>` · {repo}`Simulator options <src/colonist_rl/cli.py::main>`
+Use the exact variant name when reporting a bug or comparing games. The default V10 and the V10 release respond differently to failed offers. The V11 and V12 players also have different trading rules and runtime requirements. {repo}`Practice launcher options <integrations/jsettlers/play.sh>` · {repo}`Simulator options <src/catan_bot/cli.py::main>`
 
 ## Earlier planner versions
 

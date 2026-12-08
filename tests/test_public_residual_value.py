@@ -10,16 +10,16 @@ from hashlib import sha256
 import pytest
 from test_public_turn_planner import chain_view, projection, replay, view
 
-from colonist_rl import public_position_value as old
-from colonist_rl import public_turn_planner as planner
-from colonist_rl.contracts import ResourceBelief, VisibleEvent
+from catan_bot import public_position_value as old
+from catan_bot import public_turn_planner as planner
+from catan_bot.contracts import ResourceBelief, VisibleEvent
 
 
 def runtime():
-    assert importlib.util.find_spec("colonist_rl.public_residual_value") is not None, (
+    assert importlib.util.find_spec("catan_bot.public_residual_value") is not None, (
         "public residual runtime missing"
     )
-    from colonist_rl import public_residual_value
+    from catan_bot import public_residual_value
 
     return public_residual_value
 

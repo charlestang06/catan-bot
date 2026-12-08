@@ -3,8 +3,8 @@ from dataclasses import replace
 import pytest
 from test_race_action_effects import _live_buy_root
 
-from colonist_rl.contracts import Action
-from colonist_rl.race_action_effects import BUY, END, TRADE
+from catan_bot.contracts import Action
+from catan_bot.race_action_effects import BUY, END, TRADE
 from tools.race_action_disagreement_probe import (
     board_jobs,
     fit_kind_means,

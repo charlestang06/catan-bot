@@ -16,17 +16,17 @@ TOKEN = f"3.3.0+git.{SHA}"
 
 
 def identity():
-    assert importlib.util.find_spec("colonist_rl.engine_identity") is not None, (
+    assert importlib.util.find_spec("catan_bot.engine_identity") is not None, (
         "exact engine provenance verifier is missing"
     )
-    return importlib.import_module("colonist_rl.engine_identity")
+    return importlib.import_module("catan_bot.engine_identity")
 
 
 def test_real_installation_has_exact_identity_and_isolated_import_origin():
     engine = identity()
     import catanatron
 
-    from colonist_rl.simulator import BACKEND_VERSION
+    from catan_bot.simulator import BACKEND_VERSION
 
     direct_url = json.loads(
         importlib.metadata.distribution("catanatron").read_text("direct_url.json")
@@ -104,13 +104,13 @@ def test_missing_distribution_fails_clearly(monkeypatch):
 def test_exact_token_flows_through_ordinary_checkpoint_and_dataset(tmp_path):
     import torch
 
-    from colonist_rl.imitation import (
+    from catan_bot.imitation import (
         collect_demonstrations,
         load_demonstrations,
         save_demonstrations,
     )
-    from colonist_rl.policy import GraphPolicy
-    from colonist_rl.training import load_checkpoint, save_checkpoint
+    from catan_bot.policy import GraphPolicy
+    from catan_bot.training import load_checkpoint, save_checkpoint
 
     path = tmp_path / "new.pt"
     save_checkpoint(path, GraphPolicy(hidden_size=16), steps=0)

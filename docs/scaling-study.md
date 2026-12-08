@@ -1,6 +1,6 @@
 # Shared nested-corpus scaling
 
-`colonist_rl.scaling_study` has three entry points, with no CLI or automatic
+`catan_bot.scaling_study` has three entry points, with no CLI or automatic
 launch. The approved experiment is hand_recipe hidden32, nested 10k/100k distinct
 non-forced learner observations, initializations 11/29, and five global epochs.
 A process holds one four-game component, one policy and one persistent Adam.
@@ -257,8 +257,8 @@ import sys
 import time
 from pathlib import Path
 import torch
-from colonist_rl.engine_identity import verify_engine_installation
-from colonist_rl.scaling_study import (
+from catan_bot.engine_identity import verify_engine_installation
+from catan_bot.scaling_study import (
     collect_scaling_corpus, fit_scaling_arm, evaluate_scaling_study,
 )
 

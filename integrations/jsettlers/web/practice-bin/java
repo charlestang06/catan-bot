@@ -9,7 +9,7 @@ main_index=$#
 if [[ "${!#}" == --smoke && $# -gt 1 ]]; then main_index=$((main_index - 1)); fi
 main=${!main_index}
 case "$main" in
-    soc.client.PlannerPractice) bot_class=colonist.jsettlers.PlannerClient ;;
+    soc.client.PlannerPractice) bot_class=catanbot.jsettlers.PlannerClient ;;
     soc.client.NativePractice) bot_class=osp.jsettlers.OSPRobotClient ;;
     *) exec "$real_java" "$@" ;;
 esac

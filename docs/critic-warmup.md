@@ -1,11 +1,11 @@
 # Critic-head warmup
 
-`colonist_rl.critic_warmup.warm_value_head` fits the independent value head
+`catan_bot.critic_warmup.warm_value_head` fits the independent value head
 against actual complete-terminal, gamma-1 reward suffixes. It does not change
 reward shaping or interpret the critic as a win probability.
 
 ```python
-from colonist_rl.critic_warmup import warm_value_head
+from catan_bot.critic_warmup import warm_value_head
 
 metrics, value_optimizer = warm_value_head(
     policy,

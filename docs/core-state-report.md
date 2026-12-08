@@ -2,7 +2,7 @@
 
 ## Delivered interfaces
 
-`src/colonist_rl/board.py` contains frozen `Tile`, `Port`, `BoardSpec`, and
+`src/catan_bot/board.py` contains frozen `Tile`, `Port`, `BoardSpec`, and
 `RulesConfig` records. Nested topology sequences are normalized to tuples even
 when the direct constructor receives lists.
 
@@ -20,7 +20,7 @@ when the direct constructor receives lists.
   cards. `RulesConfig.extended(player_count=6)` has `(24,)*5`, 34 dev cards,
   versioned special-building support, and a `special_build` phase.
 
-`src/colonist_rl/beliefs.py` contains `BeliefLedger` and
+`src/catan_bot/beliefs.py` contains `BeliefLedger` and
 `BeliefInconsistency(ValueError)`:
 
 ```python
@@ -57,14 +57,14 @@ The first board test run failed because the module was absent:
 
 ```text
 .venv/bin/python -m pytest tests/test_board.py -q
-ModuleNotFoundError: No module named 'colonist_rl.board'
+ModuleNotFoundError: No module named 'catan_bot.board'
 ```
 
 The first belief test run likewise failed on the missing module:
 
 ```text
 .venv/bin/python -m pytest tests/test_beliefs.py -q
-ModuleNotFoundError: No module named 'colonist_rl.beliefs'
+ModuleNotFoundError: No module named 'catan_bot.beliefs'
 ```
 
 Additional tests exposed mutable nested topology inputs and adjacent red
@@ -78,7 +78,7 @@ Final scoped verification:
 .....................                                                    [100%]
 21 passed in 0.02s
 
-.venv/bin/python -m ruff check src/colonist_rl/board.py src/colonist_rl/beliefs.py tests/test_board.py tests/test_beliefs.py
+.venv/bin/python -m ruff check src/catan_bot/board.py src/catan_bot/beliefs.py tests/test_board.py tests/test_beliefs.py
 All checks passed!
 ```
 

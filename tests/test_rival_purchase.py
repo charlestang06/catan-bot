@@ -2,10 +2,10 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.contracts import ZERO, Building, ResourceBelief, Road
-from colonist_rl.planner.rival_purchase import forecast_rival_purchase
-from colonist_rl.planner.road_plan_value import board_production
-from colonist_rl.simulator import corrected_game
+from catan_bot.contracts import ZERO, Building, ResourceBelief, Road
+from catan_bot.planner.rival_purchase import forecast_rival_purchase
+from catan_bot.planner.road_plan_value import board_production
+from catan_bot.simulator import corrected_game
 
 
 def position(hand, *, roads=2):

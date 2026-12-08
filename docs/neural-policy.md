@@ -11,7 +11,7 @@ uv sync --frozen
 ./integrations/neural-policy/install.sh
 ```
 
-To use the wheel in an existing Python environment, download it into the dated checkout and run the commands below from that directory. [Release downloads](https://github.com/charlestang06/colonist-rl/releases/tag/neural-policy-experimental-2026-12-06)
+To use the wheel in an existing Python environment, download it into the dated checkout and run the commands below from that directory. [Release downloads](https://github.com/charlestang06/catan-bot/releases/tag/neural-policy-experimental-2026-12-06)
 
 ```sh
 python -m pip install ./colonist_rl-0.1.0-py3-none-any.whl
@@ -63,4 +63,4 @@ The verifier reconstructs all 16 published paired intervals from compact board-l
 
 The macOS ARM64 port reproduced all 833 archived callback choices and all 11,829 conditional scores exactly. [Inference parity record](research/neural-policy/actor-parity.json)
 
-The CPU bridge includes Linux support using the native runtime for the installed architecture. Original training and experiment sources accompany the dated experimental release. [Release files](https://github.com/charlestang06/colonist-rl/releases/tag/neural-policy-experimental-2026-12-06)
+The CPU bridge includes Linux support using the native runtime for the installed architecture. Original training and experiment sources accompany the dated experimental release. [Release files](https://github.com/charlestang06/catan-bot/releases/tag/neural-policy-experimental-2026-12-06)

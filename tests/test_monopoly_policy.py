@@ -2,13 +2,13 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import Port
-from colonist_rl.contracts import RESOURCES, ZERO, Action, Building, ResourceBelief, VisibleEvent
-from colonist_rl.joint_strategy import GuardedStrategy
-from colonist_rl.multi_plan_policy import MultiPlanPolicy
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.planner.monopoly_policy import _development_points
-from colonist_rl.simulator import corrected_game
+from catan_bot.board import Port
+from catan_bot.contracts import RESOURCES, ZERO, Action, Building, ResourceBelief, VisibleEvent
+from catan_bot.joint_strategy import GuardedStrategy
+from catan_bot.multi_plan_policy import MultiPlanPolicy
+from catan_bot.planner import PlannerPolicy
+from catan_bot.planner.monopoly_policy import _development_points
+from catan_bot.simulator import corrected_game
 
 
 def _position(hand, rival_hands, *, points=(4, 4, 4, 4), port=None):

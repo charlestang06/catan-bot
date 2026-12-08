@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import numpy as np
 
-from colonist_rl.planner.human_opening import choose_opening, opening_features
-from colonist_rl.simulator import corrected_game
+from catan_bot.planner.human_opening import choose_opening, opening_features
+from catan_bot.simulator import corrected_game
 
 
 def test_championship_policy_uses_legal_setup_menu_and_public_board():

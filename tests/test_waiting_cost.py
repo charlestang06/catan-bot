@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.board import BoardSpec, Port, RulesConfig, Tile
-from colonist_rl.contracts import (
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.board import BoardSpec, Port, RulesConfig, Tile
+from catan_bot.contracts import (
     DEVELOPMENT_CARDS,
     Action,
     Building,
@@ -21,7 +21,7 @@ from colonist_rl.contracts import (
     Road,
     VisibleEvent,
 )
-from colonist_rl.planner.waiting_cost import (
+from catan_bot.planner.waiting_cost import (
     _line,
     _Path,
     _pay,
@@ -42,7 +42,7 @@ def test_optimized_interpreter_debits_the_first_purchase_and_returns_identical_q
             sys.executable,
             "-O",
             "-m",
-            "colonist_rl",
+            "catan_bot",
             "price-wait",
             "--observation",
             str(example),

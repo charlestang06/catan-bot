@@ -2,7 +2,7 @@
 
 
 def test_train_fit_selects_board_unit_regularization_and_loadable_model(tmp_path):
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS, load_frozen_model
     from tools.second_settlement_counterfactual import write_exclusive_json
     from tools.second_settlement_model_fit import fit_frozen_train_model
     from tools.second_settlement_readout import OpeningCaseData
@@ -41,7 +41,7 @@ def test_train_fit_selects_board_unit_regularization_and_loadable_model(tmp_path
 
 
 def test_offline_choice_matches_exact_public_actor_on_original_menu():
-    from colonist_rl.second_settlement_outcome import (
+    from catan_bot.second_settlement_outcome import (
         FEATURE_COLUMNS,
         FrozenSecondSettlementValue,
         SecondSettlementOutcomePolicy,
@@ -86,7 +86,7 @@ def test_fit_command_writes_one_source_bound_model_and_report(tmp_path, monkeypa
 
     import pytest
 
-    from colonist_rl.second_settlement_outcome import FEATURE_COLUMNS
+    from catan_bot.second_settlement_outcome import FEATURE_COLUMNS
     from tools import fit_second_settlement_model as command
 
     width = len(FEATURE_COLUMNS)

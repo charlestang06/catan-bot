@@ -4,11 +4,11 @@ import numpy as np
 import pytest
 from test_dynamic_trade_policy import EMPTY, ORE, WOOD, city_position
 
-from colonist_rl.contracts import TradeOffer
-from colonist_rl.dynamic_market import QuoteRequest, TurnHistory, TurnLedger
-from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
-from colonist_rl.negotiated_pricing import NegotiatedPricePolicy, _round, _select_price
-from colonist_rl.planner.policy import PlannerPolicy
+from catan_bot.contracts import TradeOffer
+from catan_bot.dynamic_market import QuoteRequest, TurnHistory, TurnLedger
+from catan_bot.dynamic_trade_policy import DynamicTradePolicy
+from catan_bot.negotiated_pricing import NegotiatedPricePolicy, _round, _select_price
+from catan_bot.planner.policy import PlannerPolicy
 
 BRICK = (0, 1, 0, 0, 0)
 TWO_BRICK = (0, 2, 0, 0, 0)

@@ -4,10 +4,10 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.race_distill import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.policy import GraphPolicy
+from catan_bot.race_distill import (
     DistilledRacePolicy,
     fit_matched_students,
     preference_loss,

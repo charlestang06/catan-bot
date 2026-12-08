@@ -8,7 +8,7 @@ from hashlib import sha256
 
 import pytest
 
-from colonist_rl import experiment_analysis as analysis
+from catan_bot import experiment_analysis as analysis
 
 
 def _action(kind="END_TURN", target=None):

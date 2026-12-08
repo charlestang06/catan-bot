@@ -5,12 +5,12 @@ import numpy as np
 import pytest
 from test_dynamic_trade_policy import EMPTY, ORE, WOOD, city_position
 
-from colonist_rl import dynamic_play, dynamic_trade_policy, v10_trade
-from colonist_rl.contracts import HandPosterior, ResourceBelief
-from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
-from colonist_rl.dynamic_play import dynamic_v9_player, play_market_game
-from colonist_rl.dynamic_trade_policy import DynamicTradePolicy, _best_quote, _Price, _public_hands
-from colonist_rl.v10_trade import _joint_round, _Offer
+from catan_bot import dynamic_play, dynamic_trade_policy, v10_trade
+from catan_bot.contracts import HandPosterior, ResourceBelief
+from catan_bot.dynamic_market import QuoteRequest, TurnHistory
+from catan_bot.dynamic_play import dynamic_v9_player, play_market_game
+from catan_bot.dynamic_trade_policy import DynamicTradePolicy, _best_quote, _Price, _public_hands
+from catan_bot.v10_trade import _joint_round, _Offer
 
 
 def _uncertain_sellers():
@@ -115,7 +115,7 @@ def test_multi_recipient_scoring_distinguishes_duplicate_and_exclusive_suppliers
 
 
 def test_historical_market_runner_cannot_silently_use_legacy_hands_for_forecast_seat():
-    with pytest.raises(ValueError, match="colonist_rl.v9_research"):
+    with pytest.raises(ValueError, match="catan_bot.v9_research"):
         play_market_game(10, roster=("stock", "v9-hand-forecast", "stock", "stock"))
 
 

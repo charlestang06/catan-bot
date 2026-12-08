@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from colonist_rl.browser import BrowserConnectionError, PlaywrightSession, PlaywrightTransport
+from catan_bot.browser import BrowserConnectionError, PlaywrightSession, PlaywrightTransport
 
 
 class FakePage:
@@ -165,7 +165,7 @@ def fake_runtime(*, fail_launch=False, fail_navigation=False):
 
 def test_session_is_headed_and_isolated_by_default_and_cleans_up(monkeypatch):
     runtime, calls = fake_runtime()
-    monkeypatch.setattr("colonist_rl.browser._start_playwright", lambda: runtime)
+    monkeypatch.setattr("catan_bot.browser._start_playwright", lambda: runtime)
     with PlaywrightSession() as session:
         assert session.page.url == "https://colonist.io/"
         assert session.transport.read_visible_text() == "Visible game controls"
@@ -181,7 +181,7 @@ def test_session_is_headed_and_isolated_by_default_and_cleans_up(monkeypatch):
 
 def test_persistent_profile_is_used_only_when_explicitly_supplied(monkeypatch, tmp_path):
     runtime, calls = fake_runtime()
-    monkeypatch.setattr("colonist_rl.browser._start_playwright", lambda: runtime)
+    monkeypatch.setattr("catan_bot.browser._start_playwright", lambda: runtime)
     with PlaywrightSession(
         url="http://localhost:1234/", headed=False, user_data_dir=tmp_path
     ) as session:
@@ -196,7 +196,7 @@ def test_failed_session_creation_releases_acquired_resources(monkeypatch, failur
     runtime, calls = fake_runtime(
         fail_launch=failure == "launch", fail_navigation=failure == "navigation"
     )
-    monkeypatch.setattr("colonist_rl.browser._start_playwright", lambda: runtime)
+    monkeypatch.setattr("catan_bot.browser._start_playwright", lambda: runtime)
     with pytest.raises(RuntimeError), PlaywrightSession():
         pytest.fail("failed session unexpectedly opened")
     assert "runtime_stop" in calls
@@ -206,14 +206,14 @@ def test_failed_session_creation_releases_acquired_resources(monkeypatch, failur
 
 def test_session_rejects_unknown_origin_before_launch(monkeypatch):
     monkeypatch.setattr(
-        "colonist_rl.browser._start_playwright", lambda: pytest.fail("unexpected launch")
+        "catan_bot.browser._start_playwright", lambda: pytest.fail("unexpected launch")
     )
     with pytest.raises(BrowserConnectionError), PlaywrightSession(url="https://other.test/"):
         pass
 
 
 @pytest.mark.skipif(
-    os.environ.get("COLONIST_RL_BROWSER_SMOKE") != "1", reason="opt-in local Chromium smoke test"
+    os.environ.get("CATAN_BOT_BROWSER_SMOKE", os.environ.get("COLONIST_RL_BROWSER_SMOKE")) != "1", reason="opt-in local Chromium smoke test"
 )
 def test_optional_local_html_playwright_smoke(tmp_path):
     if importlib.util.find_spec("playwright") is None:
@@ -278,7 +278,7 @@ def test_cleanup_attempts_all_resources_and_preserves_original_launch_error(monk
         raise RuntimeError("cleanup failed")
 
     context.close = broken_close
-    monkeypatch.setattr("colonist_rl.browser._start_playwright", lambda: runtime)
+    monkeypatch.setattr("catan_bot.browser._start_playwright", lambda: runtime)
     with pytest.raises(RuntimeError, match="navigation failed"), PlaywrightSession():
         pass
     assert "context_close" in calls and "browser_close" in calls and "runtime_stop" in calls

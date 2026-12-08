@@ -4,8 +4,8 @@ from time import monotonic
 
 import pytest
 
-from colonist_rl.contracts import DecisionContext, Observation, PublicPlayer, TradeOffer
-from colonist_rl.trades import (
+from catan_bot.contracts import DecisionContext, Observation, PublicPlayer, TradeOffer
+from catan_bot.trades import (
     TradeAssessment,
     TradeDecision,
     TradeOrchestrator,
@@ -440,8 +440,8 @@ def test_invalid_budgets_are_rejected_at_construction(kwargs):
 
 
 def test_enabled_plugins_propose_from_real_post_roll_simulator_observation():
-    from colonist_rl.opponents import HeuristicPolicy
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.opponents import HeuristicPolicy
+    from catan_bot.simulator import FourPlayerGame
 
     game = FourPlayerGame()
     current = game.reset(seed=17)

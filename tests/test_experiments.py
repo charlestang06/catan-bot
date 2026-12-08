@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl import experiments
+from catan_bot import experiments
 
 
 def evaluation(boards=8):
@@ -307,7 +307,7 @@ def test_gate_requires_exact_declared_student_and_variant_evidence(corruption):
 def test_completed_game_is_durable_before_later_interruption(
     tmp_path, monkeypatch, variant, interruption
 ):
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
 
     monkeypatch.setattr(
         experiments,

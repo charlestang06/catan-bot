@@ -1,6 +1,6 @@
 # Plain GreedyNoTrade v1
 
-`colonist_rl.greedy_no_trade.GreedyNoTrade` is the stateless deterministic baseline
+`catan_bot.greedy_no_trade.GreedyNoTrade` is the stateless deterministic baseline
 with immutable instance identity `plain-greedy-no-trade-v1`. It consumes only the
 normalized public `Observation` (including the player's own hand) and returns an
 original member of its legal-action tuple. It has no parameters, value head,
@@ -71,7 +71,7 @@ candidate does not change its opponents. For a bounded protocol smoke:
 import time
 import torch
 
-from colonist_rl.evaluation import evaluate_blocks
+from catan_bot.evaluation import evaluate_blocks
 
 torch.set_num_threads(1)
 result = evaluate_blocks(
@@ -105,8 +105,8 @@ Both CLI commands accept the opt-in opponent baseline while retaining a
 heuristic candidate when no checkpoint is supplied:
 
 ```sh
-colonist-rl simulate --baseline greedy_no_trade --games 1 --max-game-steps 32
-colonist-rl evaluate --baseline greedy_no_trade --games 1 --max-game-steps 32
+catan-bot simulate --baseline greedy_no_trade --games 1 --max-game-steps 32
+catan-bot evaluate --baseline greedy_no_trade --games 1 --max-game-steps 32
 ```
 
 The baseline itself enforces the no-trade restriction, including when the legacy

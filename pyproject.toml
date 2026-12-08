@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "colonist-rl"
+name = "catan-bot"
 version = "0.2.0"
 description = "Player-visible Catan reinforcement learning with extensible trade models"
 readme = "README.md"
@@ -16,7 +16,8 @@ dev = ["pytest>=8", "ruff>=0.9"]
 browser = ["playwright>=1.49,<2"]
 
 [project.scripts]
-colonist-rl = "colonist_rl.cli:main"
+catan-bot = "catan_bot.cli:main"
+colonist-rl = "catan_bot.cli:main"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -27,7 +28,7 @@ markers = ["gameplay: real simulator games and audited tactical replays"]
 line-length = 100
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/colonist_rl"]
+packages = ["src/catan_bot", "compat/colonist_rl"]
 
 [tool.hatch.metadata]
 allow-direct-references = true

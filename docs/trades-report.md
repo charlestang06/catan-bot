@@ -1,6 +1,6 @@
 # Trade plugin implementation report
 
-Implemented `src/colonist_rl/trades.py`, its usage guide in `docs/trades.md`, and
+Implemented `src/catan_bot/trades.py`, its usage guide in `docs/trades.md`, and
 44 trade-focused tests in `tests/test_trades.py`. No simulator, engine, learning,
 or contract files were modified by this worker.
 
@@ -60,7 +60,7 @@ Test-first evidence:
 
 ```text
 .venv/bin/python -m pytest -q tests/test_trades.py
-# Initial red: missing colonist_rl.trades module (collection failure).
+# Initial red: missing catan_bot.trades module (collection failure).
 # Follow-up regression red: no-trade diagnostics absent when plugins disabled.
 # After implementation:
 ............................................                             [100%]
@@ -74,10 +74,10 @@ Final focused verification:
 ..............................................                           [100%]
 46 passed in 0.07s
 
-.venv/bin/python -m ruff check src/colonist_rl/trades.py tests/test_trades.py
+.venv/bin/python -m ruff check src/catan_bot/trades.py tests/test_trades.py
 All checks passed!
 
-.venv/bin/python -m ruff format --check src/colonist_rl/trades.py tests/test_trades.py
+.venv/bin/python -m ruff format --check src/catan_bot/trades.py tests/test_trades.py
 2 files already formatted
 ```
 

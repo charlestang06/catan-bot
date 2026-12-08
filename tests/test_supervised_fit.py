@@ -11,15 +11,15 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from colonist_rl.imitation import collect_demonstrations, fit_imitation, imitation_metrics
-from colonist_rl.policy import GraphPolicy, PolicyOutput
+from catan_bot.imitation import collect_demonstrations, fit_imitation, imitation_metrics
+from catan_bot.policy import GraphPolicy, PolicyOutput
 
 
 def shared():
-    assert importlib.util.find_spec("colonist_rl.supervised_fit") is not None, (
+    assert importlib.util.find_spec("catan_bot.supervised_fit") is not None, (
         "shared observation-sequence fitter is missing"
     )
-    return importlib.import_module("colonist_rl.supervised_fit")
+    return importlib.import_module("catan_bot.supervised_fit")
 
 
 @pytest.fixture
@@ -106,8 +106,8 @@ def test_batch_one_matches_legacy_serial_updates_and_next_prefix_uses_new_weight
 def test_fit_local_graph_input_cache_preserves_exact_anchor_updates(monkeypatch):
     from test_policy import view as policy_view
 
-    from colonist_rl import graph_inputs
-    from colonist_rl.supervised_fit import ApprovedTarget
+    from catan_bot import graph_inputs
+    from catan_bot.supervised_fit import ApprovedTarget
 
     torch.set_num_threads(1)
     base = policy_view()

@@ -8,8 +8,8 @@ import shutil
 import subprocess
 import tempfile
 
-from colonist_rl.adapters import compact256_runtime as runtime
-from colonist_rl.adapters.compact256_practice import PRACTICE_PIN, installed_package
+from catan_bot.adapters import compact256_runtime as runtime
+from catan_bot.adapters.compact256_practice import PRACTICE_PIN, installed_package
 
 HERE = Path(__file__).resolve().parent
 RECIPE = Path("docs/experiments/v11-compact-policy/target/original-focal/current-publisher/"

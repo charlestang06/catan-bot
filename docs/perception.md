@@ -17,7 +17,7 @@ not label terrain or numbers from arbitrary screenshots or infer private hands.
 
 ```python
 import json
-from colonist_rl.perception import observation_to_dict, view_from_dict
+from catan_bot.perception import observation_to_dict, view_from_dict
 
 payload = observation_to_dict(observation)
 with open("observation.json", "w") as output:
@@ -56,7 +56,7 @@ vectors have their own visibility, allowing a public steal/discard count without
 revealing its resource to an uninvolved observer.
 
 ```python
-from colonist_rl.perception import visible_events_from_export
+from catan_bot.perception import visible_events_from_export
 
 export = {
     "format": "colonist-rl.visible-events",
@@ -89,7 +89,7 @@ An annotation binds the full observation export to the original image bytes:
 
 ```python
 import hashlib
-from colonist_rl.perception import AnnotatedCaptureReader, observation_to_dict
+from catan_bot.perception import AnnotatedCaptureReader, observation_to_dict
 
 annotation = {
     "format": "colonist-rl.capture", "version": 1,
@@ -114,7 +114,7 @@ state, and UI mode; image decoding alone does not establish their correctness.
 ## Calibration and action coordinates
 
 ```python
-from colonist_rl.perception import ScreenCalibration
+from catan_bot.perception import ScreenCalibration
 
 calibration = ScreenCalibration.fit([
     ((0, 0), (100, 200)),  # ((lattice x, lattice y), (pixel x, pixel y))
@@ -141,8 +141,8 @@ module; callers inject implementations for their explicitly authorized test or
 browser environment.
 
 ```python
-from colonist_rl.contracts import Action
-from colonist_rl.perception import BrowserAdapter
+from catan_bot.contracts import Action
+from catan_bot.perception import BrowserAdapter
 
 adapter = BrowserAdapter(
     enabled=True, authorized=True,

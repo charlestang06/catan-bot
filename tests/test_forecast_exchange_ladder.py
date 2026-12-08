@@ -2,11 +2,11 @@ from dataclasses import replace
 
 from test_dynamic_trade_policy import EMPTY, ORE, TWO_ORE, WOOD, city_position
 
-from colonist_rl.contracts import Building, HandPosterior, ResourceBelief
-from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
-from colonist_rl.dynamic_play import dynamic_v9_player
-from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
-from colonist_rl.planner.v9_presets import HAND_FORECAST_PRESETS
+from catan_bot.contracts import Building, HandPosterior, ResourceBelief
+from catan_bot.dynamic_market import QuoteRequest, TurnHistory
+from catan_bot.dynamic_play import dynamic_v9_player
+from catan_bot.dynamic_trade_policy import DynamicTradePolicy
+from catan_bot.planner.v9_presets import HAND_FORECAST_PRESETS
 
 TWO_BRICK = (0, 2, 0, 0, 0)
 TWO_WOOD = (2, 0, 0, 0, 0)

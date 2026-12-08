@@ -10,7 +10,7 @@ python -m http.server --directory website/_build/html 8000
 
 Open http://localhost:8000/. Edit the guides in MyST Markdown. The site uses the stock Sphinx Alabaster theme. The archive renders tracked repository Markdown as Sphinx pages. Links between published documents stay on the site. Release citations use Markdown from the referenced Git tag or commit. The API reference imports the lightweight contract, board, and market modules directly from `src/`.
 
-The [live site](https://charlestang06.github.io/colonist-rl/) is deployed from `main` by GitHub Actions. The repository's Pages publishing source is GitHub Actions.
+The [live site](https://charlestang06.github.io/catan-bot/) is deployed from `main` by GitHub Actions. The repository's Pages publishing source is GitHub Actions.
 
 ## Linking to the repository
 

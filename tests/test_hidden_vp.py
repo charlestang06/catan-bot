@@ -3,8 +3,8 @@ from math import comb
 
 import pytest
 
-from colonist_rl.contracts import VisibleEvent
-from colonist_rl.planner.hidden_vp import (
+from catan_bot.contracts import VisibleEvent
+from catan_bot.planner.hidden_vp import (
     estimate_hidden_vp,
     holding_features,
     holding_log_weight,
@@ -12,7 +12,7 @@ from colonist_rl.planner.hidden_vp import (
     unseen_development,
     vp_count_distribution,
 )
-from colonist_rl.simulator import corrected_game
+from catan_bot.simulator import corrected_game
 
 
 def test_deck_odds_respect_inventory_and_exhaustion():

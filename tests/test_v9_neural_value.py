@@ -3,10 +3,10 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from colonist_rl.planner import v9_neural_value as neural
-from colonist_rl.planner.v9_learned import COLUMNS, Inventory, model
-from colonist_rl.planner.v9_robber import _score_inventory, _SeatValue
-from colonist_rl.simulator import corrected_game
+from catan_bot.planner import v9_neural_value as neural
+from catan_bot.planner.v9_learned import COLUMNS, Inventory, model
+from catan_bot.planner.v9_robber import _score_inventory, _SeatValue
+from catan_bot.simulator import corrected_game
 
 
 def test_neural_residual_is_bounded_and_no_residual_reproduces_linear_score(monkeypatch):

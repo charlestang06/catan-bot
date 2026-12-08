@@ -11,7 +11,7 @@ def row(text, *, row_id=None):
 
 
 def test_normalization_preserves_order_raw_values_and_repeated_resources():
-    from colonist_rl.adapters.colonist.logs import normalize_snapshot
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
 
     raw = [
         {
@@ -52,7 +52,7 @@ def test_normalization_preserves_order_raw_values_and_repeated_resources():
 
 
 def test_unknown_and_nonresource_icons_never_become_resource_facts():
-    from colonist_rl.adapters.colonist.logs import normalize_snapshot
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
 
     labels = [
         "dice_2",
@@ -87,7 +87,7 @@ def test_unknown_and_nonresource_icons_never_become_resource_facts():
 
 
 def test_normalization_keeps_empty_rows_and_repeated_distinct_rows():
-    from colonist_rl.adapters.colonist.logs import normalize_snapshot
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
 
     snapshot = normalize_snapshot([row("built a Road"), row("built a Road"), {"tokens": []}])
     assert len(snapshot.rows) == 3
@@ -108,14 +108,14 @@ def test_normalization_keeps_empty_rows_and_repeated_distinct_rows():
     ],
 )
 def test_malformed_tokens_and_duplicate_explicit_ids_are_rejected(raw):
-    from colonist_rl.adapters.colonist.logs import normalize_snapshot
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
 
     with pytest.raises(ValueError):
         normalize_snapshot(raw)
 
 
 def test_actual_dom_fixture_preserves_placeholder_rows_dice_and_unknown_icons():
-    from colonist_rl.adapters.colonist.logs import normalize_snapshot
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
 
     path = Path(__file__).parent / "fixtures" / "colonist-log-001.json"
     captured = json.loads(path.read_text())
@@ -130,7 +130,7 @@ def test_actual_dom_fixture_preserves_placeholder_rows_dice_and_unknown_icons():
 
 
 def test_initial_history_is_incomplete_and_keeps_repeated_distinct_rows():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     snapshot = normalize_snapshot([row("built a Road"), row("built a Road")], capture_id="one")
@@ -143,7 +143,7 @@ def test_initial_history_is_incomplete_and_keeps_repeated_distinct_rows():
 
 
 def test_unique_overlap_appends_only_new_ordered_rows():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("A"), row("B"), row("C")]))
@@ -156,7 +156,7 @@ def test_unique_overlap_appends_only_new_ordered_rows():
 
 
 def test_exact_capture_replay_is_idempotent_without_rebasing_latest_window():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     first = normalize_snapshot([row("A"), row("B")], capture_id="one")
@@ -173,7 +173,7 @@ def test_exact_capture_replay_is_idempotent_without_rebasing_latest_window():
 
 
 def test_exact_anonymous_snapshot_replay_does_not_duplicate_rows():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("A"), row("A")]))
@@ -184,7 +184,7 @@ def test_exact_anonymous_snapshot_replay_does_not_duplicate_rows():
 
 
 def test_disjoint_windows_report_gap_and_keep_unresolved_evidence():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("A"), row("B")]))
@@ -201,7 +201,7 @@ def test_disjoint_windows_report_gap_and_keep_unresolved_evidence():
 
 
 def test_repeated_patterns_report_every_possible_overlap_without_guessing():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("A"), row("A")], capture_id="one"))
@@ -216,7 +216,7 @@ def test_repeated_patterns_report_every_possible_overlap_without_guessing():
 
 
 def test_equal_content_in_different_captures_is_not_a_fabricated_event_identity():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("A"), row("A")], capture_id="one"))
@@ -227,7 +227,7 @@ def test_equal_content_in_different_captures_is_not_a_fabricated_event_identity(
 
 
 def test_explicit_stable_ids_distinguish_equal_text_events():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("Road", row_id="1"), row("Road", row_id="2")]))
@@ -238,7 +238,7 @@ def test_explicit_stable_ids_distinguish_equal_text_events():
 
 
 def test_conflicting_stable_row_id_keeps_both_captures_and_reports_uncertainty():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("Road", row_id="1")]))
@@ -252,7 +252,7 @@ def test_conflicting_stable_row_id_keeps_both_captures_and_reports_uncertainty()
 
 
 def test_blank_placeholder_alone_is_not_an_overlap_anchor():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("A"), {"tokens": []}]))
@@ -265,7 +265,7 @@ def test_blank_placeholder_alone_is_not_an_overlap_anchor():
 
 
 def test_reused_capture_id_with_changed_contents_is_rejected_without_mutation():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     snapshot = normalize_snapshot([row("A")], capture_id="one")
@@ -276,7 +276,7 @@ def test_reused_capture_id_with_changed_contents_is_rejected_without_mutation():
 
 
 def test_actual_consecutive_dom_fixtures_have_one_overlap_and_one_new_offer():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     directory = Path(__file__).parent / "fixtures"
     history = LogHistory()
@@ -302,7 +302,7 @@ def test_actual_consecutive_dom_fixtures_have_one_overlap_and_one_new_offer():
 
 
 def test_previous_explicit_row_id_cannot_reappear_as_a_new_event():
-    from colonist_rl.adapters.colonist.logs import LogHistory, normalize_snapshot
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
     history = LogHistory()
     history.ingest(normalize_snapshot([row("A", row_id="1"), row("B", row_id="2")]))
@@ -315,7 +315,7 @@ def test_previous_explicit_row_id_cannot_reappear_as_a_new_event():
 
 
 def test_whitespace_only_rows_remain_uncertain_visible_evidence():
-    from colonist_rl.adapters.colonist.logs import normalize_snapshot
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
 
     snapshot = normalize_snapshot([row(" \n\t")])
     assert snapshot.rows[0].tokens[0].value == " \n\t"

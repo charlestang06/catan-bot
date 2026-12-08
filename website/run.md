@@ -1,6 +1,6 @@
 # Quickstart
 
-Run a Catan game in the terminal, or take a seat against three bots in your browser. Both start from a checkout of [Colonist RL](https://github.com/charlestang06/colonist-rl).
+Run a Catan game in the terminal, or take a seat against three bots in your browser. Both start from a checkout of [Catan Bot](https://github.com/charlestang06/catan-bot).
 
 ## Simulate one game
 
@@ -8,7 +8,7 @@ Install Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). From the repo
 
 ```sh
 uv sync --locked
-uv run colonist-rl simulate --games 1
+uv run catan-bot simulate --games 1
 ```
 
 The command plays one automated game and prints a JSON summary. Look for `games: 1` and `resolved_games: 1` to confirm that the game reached a winner. The `candidate` field names the bot in the seat being measured, and `wins` tells you whether that seat won. If `unresolved_games` is nonzero, the game stopped before a winner was recorded.
@@ -69,4 +69,4 @@ Use the [repository map](repository.md) to trace a bot decision, a browser actio
 
 ## Find a CLI command
 
-Run `uv run colonist-rl --help` to see the available commands. The [CLI task list](repository.md#find-a-cli-command) has examples for inspecting a board or exporting a player's view.
+Run `uv run catan-bot --help` to see the available commands. The [CLI task list](repository.md#find-a-cli-command) has examples for inspecting a board or exporting a player's view.

@@ -1,12 +1,12 @@
 # Audited acquisition comparison
 
-`colonist_rl.behavioral_study` implements only teacher-state versus student-state
+`catan_bot.behavioral_study` implements only teacher-state versus student-state
 acquisition and a pure full-history prefix selector. It consumes existing BC and
 feature evidence by exact byte identity. It never fits those controls, starts PPO,
 changes rewards, chooses an architecture from outcomes, or executes final boards.
 
 ```python
-from colonist_rl.behavioral_study import run_behavioral_study, select_choice_prefix
+from catan_bot.behavioral_study import run_behavioral_study, select_choice_prefix
 
 result = run_behavioral_study(
     output_dir,

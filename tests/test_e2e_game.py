@@ -2,9 +2,9 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.e2e_game import EndToEndGame, legal_offers
-from colonist_rl.opponents import HeuristicPolicy
-from colonist_rl.trades import validate_trade_offer
+from catan_bot.e2e_game import EndToEndGame, legal_offers
+from catan_bot.opponents import HeuristicPolicy
+from catan_bot.trades import validate_trade_offer
 
 
 def first_offer(game):

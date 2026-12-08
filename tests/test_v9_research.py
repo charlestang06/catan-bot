@@ -2,7 +2,7 @@ import copy
 
 import pytest
 
-from colonist_rl import v9_research as research
+from catan_bot import v9_research as research
 
 
 def spec():
@@ -24,7 +24,7 @@ def block(binding):
 
 
 def test_production_v9_presets_can_be_candidates_and_opponents():
-    from colonist_rl.planner.v9_presets import V9_PLAYERS
+    from catan_bot.planner.v9_presets import V9_PLAYERS
 
     assert {"v9-direct-price", "v9-negotiated", "v9-discard-heuristic"} <= set(V9_PLAYERS)
     for name in V9_PLAYERS:
@@ -35,7 +35,7 @@ def test_production_v9_presets_can_be_candidates_and_opponents():
 
 
 def test_neural_weight_change_invalidates_the_frozen_source(tmp_path, monkeypatch):
-    root = tmp_path / "src" / "colonist_rl"
+    root = tmp_path / "src" / "catan_bot"
     weights = root / "planner" / "v9_neural_value_weights.npz"
     weights.parent.mkdir(parents=True)
     (tmp_path / "pyproject.toml").write_text("")
@@ -168,7 +168,7 @@ def test_compact256_study_requires_explicit_shared_rules(selector):
 
 
 def test_v12_cache_identity_binds_native_runtime_and_common_rule_context(tmp_path, monkeypatch):
-    from colonist_rl.adapters import compact256_runtime
+    from catan_bot.adapters import compact256_runtime
 
     manifest = {**spec(), **research.PUBLIC_COUNTER_TABLE}
     manifest["arms"]["challenger"] = "v12"
@@ -198,7 +198,7 @@ def test_v12_cache_identity_binds_native_runtime_and_common_rule_context(tmp_pat
 
 
 def test_matched_control_uses_all_public_rules_and_rechecks_runtime(monkeypatch):
-    from colonist_rl.adapters import compact256_runtime
+    from catan_bot.adapters import compact256_runtime
 
     installed = {"manifest_sha256": "one"}
     monkeypatch.setattr(research, "identity", lambda: {"source": "base"})

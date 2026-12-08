@@ -9,9 +9,9 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from colonist_rl import paired_gameplay as paired
-from colonist_rl.contracts import Action
-from colonist_rl.public_turn_planner import PlannedStep, SearchDiagnostics, TurnPlan
+from catan_bot import paired_gameplay as paired
+from catan_bot.contracts import Action
+from catan_bot.public_turn_planner import PlannedStep, SearchDiagnostics, TurnPlan
 
 
 def _view(seat, version, actions, *, hand=(1, 2, 3, 4, 5), buildings=()):

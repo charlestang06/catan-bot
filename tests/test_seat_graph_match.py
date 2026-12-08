@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from colonist_rl.seat_graph import SeatGraphPolicy
+from catan_bot.seat_graph import SeatGraphPolicy
 from tools.seat_graph_match import frozen_model, summarize
 from tools.seat_graph_study import parameter_digest
 

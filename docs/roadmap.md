@@ -160,8 +160,8 @@ capture to evolve independently.
 errors into the shared adapter layer; move transport and UI execution into the
 Colonist package; add a small physical input entry point accepting an injected
 reader or complete verified annotation. Keep `contracts.py` and `board.py`
-backend independent. Retain legacy `colonist_rl.perception` and
-`colonist_rl.browser` imports as compatibility facades. Shared modules live at
+backend independent. Retain legacy `catan_bot.perception` and
+`catan_bot.browser` imports as compatibility facades. Shared modules live at
 the `adapters/` root.
 
 **Dependencies:** None. Complete the move before changing UI semantics.

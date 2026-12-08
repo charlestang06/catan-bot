@@ -2,7 +2,7 @@
 
 import pytest
 
-from colonist_rl.beliefs import BeliefInconsistency, BeliefLedger
+from catan_bot.beliefs import BeliefInconsistency, BeliefLedger
 
 
 def by_player(ledger):

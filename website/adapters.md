@@ -44,10 +44,10 @@ The physical adapter reads a photo and its verified annotation. The annotation s
 
 | If you are working on… | Start with |
 | --- | --- |
-| A robot move in Practice | {repo}`Java client <integrations/jsettlers/java/colonist/jsettlers/PlannerClient.java>` and {repo}`Python decision worker <src/colonist_rl/adapters/jsettlers.py::_Session.choose>` |
+| A robot move in Practice | {repo}`Java client <integrations/jsettlers/java/catanbot/jsettlers/PlannerClient.java>` and {repo}`Python decision worker <src/catan_bot/adapters/jsettlers.py::_Session.choose>` |
 | A browser move or payment | {repo}`Browser seat <integrations/jsettlers/web/java/soc/web/WebSeat.java>` and {repo}`offer confirmation <integrations/jsettlers/web/java/soc/web/TradeConfirmation.java>` |
-| A native simulator opponent | {repo}`Lanzenbrecher adapter <src/colonist_rl/adapters/lanzenbrecher.py>` |
-| A verified capture | {repo}`Capture records <src/colonist_rl/adapters/capture.py>` and {repo}`photo adapter <src/colonist_rl/adapters/physical/__init__.py::PhysicalBoardAdapter>` |
+| A native simulator opponent | {repo}`Lanzenbrecher adapter <src/catan_bot/adapters/lanzenbrecher.py>` |
+| A verified capture | {repo}`Capture records <src/catan_bot/adapters/capture.py>` and {repo}`photo adapter <src/catan_bot/adapters/physical/__init__.py::PhysicalBoardAdapter>` |
 
 The {repo}`full adapter reference <docs/adapters.md>` describes compatibility imports, host behavior, and capture examples.
 

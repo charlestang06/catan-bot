@@ -28,8 +28,8 @@ the same standardized logistic equation and [-35, 35] logit clipping as v3,
 returning rounded integer probability millionths in [0, 1,000,000].
 
 ```python
-from colonist_rl.public_position_value import probability_planner
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.public_position_value import probability_planner
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
 
 learned = probability_planner("/path/to/models.json", kind="public_linear")
 calibrated = probability_planner("/path/to/models.json", kind="calibrated_handcraft")

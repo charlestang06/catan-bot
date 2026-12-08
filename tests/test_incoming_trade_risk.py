@@ -1,12 +1,12 @@
 from dataclasses import replace
 
-from colonist_rl.contracts import Action, Building, DecisionContext, ResourceBelief, TradeOffer
-from colonist_rl.incoming_trade_risk import (
+from catan_bot.contracts import Action, Building, DecisionContext, ResourceBelief, TradeOffer
+from catan_bot.incoming_trade_risk import (
     IncomingTradeRiskPolicy,
     assess_incoming,
     protect_against_winning_trade,
 )
-from colonist_rl.simulator import corrected_game
+from catan_bot.simulator import corrected_game
 
 
 def _view():

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from colonist_rl.planner.learned_settlement import SettlementOpeningPlanner
+from catan_bot.planner.learned_settlement import SettlementOpeningPlanner
 from tools.hexn_openings import _match
 from tools.joint_strategy_match import SETUP_PROMPTS, ChanceTape
 from tools.seat_graph_opening_rl import Pair, SamplingOpener, update_batch

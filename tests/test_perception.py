@@ -6,8 +6,8 @@ from dataclasses import FrozenInstanceError, replace
 import pytest
 from PIL import Image
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -18,7 +18,7 @@ from colonist_rl.contracts import (
     TradeOffer,
     VisibleEvent,
 )
-from colonist_rl.perception import (
+from catan_bot.perception import (
     AnnotatedCaptureReader,
     BrowserAdapter,
     CaptureObservation,
@@ -436,7 +436,7 @@ def test_conflicting_annotations_and_high_residual_calibration_are_rejected():
 
 
 def test_actual_simulator_observation_is_a_supported_offline_export():
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot.simulator import FourPlayerGame
 
     game = FourPlayerGame()
     original = game.reset(seed=4)
@@ -507,7 +507,7 @@ def test_explicit_board_target_controls_execute_with_matching_verified_mode(kind
 
 
 def test_optional_hand_posterior_preserves_legacy_export_and_immutable_roundtrip():
-    from colonist_rl.contracts import HandPosterior
+    from catan_bot.contracts import HandPosterior
 
     original = observation()
     old = observation_to_dict(original)

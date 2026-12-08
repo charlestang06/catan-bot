@@ -4,9 +4,9 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.opening_portfolios import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.opening_portfolios import (
     ARMS,
     FEATURE_NAMES,
     OpeningPortfolio,
@@ -14,7 +14,7 @@ from colonist_rl.opening_portfolios import (
     opening_features,
     road_options,
 )
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
 
 BOARD = BoardSpec.from_hexes(
     ((0, 0), (1, 0), (0, 1), (-1, 1)),

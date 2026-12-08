@@ -1,6 +1,6 @@
 # Offline Colonist log semantic candidates
 
-`colonist_rl.adapters.colonist.semantics` projects explicitly supplied normalized
+`catan_bot.adapters.colonist.semantics` projects explicitly supplied normalized
 `LogRow` and `LogSnapshot` evidence. It reads ordered visible tokens only. It
 imports the shared resource contract and log record types; it starts no browser,
 queries no service, and reads no simulator, policy, private cards, or ledger.
@@ -8,8 +8,8 @@ queries no service, and reads no simulator, policy, private cards, or ledger.
 ## API
 
 ```python
-from colonist_rl.adapters.colonist.logs import normalize_snapshot
-from colonist_rl.adapters.colonist.semantics import (
+from catan_bot.adapters.colonist.logs import normalize_snapshot
+from catan_bot.adapters.colonist.semantics import (
     VisiblePlayerName, project_row, project_snapshot,
 )
 

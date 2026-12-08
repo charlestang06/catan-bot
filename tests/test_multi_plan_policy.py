@@ -1,7 +1,7 @@
-from colonist_rl.joint_strategy import GuardedStrategy
-from colonist_rl.multi_plan_policy import MultiPlanPolicy, compose_scores, recipe_placement
-from colonist_rl.opening_position_value import setup_stage
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.joint_strategy import GuardedStrategy
+from catan_bot.multi_plan_policy import MultiPlanPolicy, compose_scores, recipe_placement
+from catan_bot.opening_position_value import setup_stage
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
 from tools.joint_strategy_match import new_match, play_setup
 
 

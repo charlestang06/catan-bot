@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.jsettlers import _Session, main
-from colonist_rl.adapters.jsettlers_market import DesktopMarketPolicy
-from colonist_rl.contracts import TradeOffer
-from colonist_rl.dynamic_market import QuoteRequest, TurnHistory
-from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
-from colonist_rl.negotiated_pricing import NegotiatedPricePolicy
-from colonist_rl.planner.v9_presets import v9_market_type
+from catan_bot.adapters.jsettlers import _Session, main
+from catan_bot.adapters.jsettlers_market import DesktopMarketPolicy
+from catan_bot.contracts import TradeOffer
+from catan_bot.dynamic_market import QuoteRequest, TurnHistory
+from catan_bot.dynamic_trade_policy import DynamicTradePolicy
+from catan_bot.negotiated_pricing import NegotiatedPricePolicy
+from catan_bot.planner.v9_presets import v9_market_type
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)

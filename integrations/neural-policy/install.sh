@@ -3,12 +3,12 @@
 set -euo pipefail
 here=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 repo=$(cd -- "$here/../.." && pwd)
-install_dir=${COLONIST_LANZENBRECHER_HOME:-"$repo/runs/lanzenbrecher"}
-export COLONIST_LANZENBRECHER_HOME="$install_dir"
+install_dir=${CATAN_BOT_LANZENBRECHER_HOME:-${COLONIST_LANZENBRECHER_HOME:-"$repo/runs/lanzenbrecher"}}
+export CATAN_BOT_LANZENBRECHER_HOME="$install_dir"
 sdk=$(command -v "${DOTNET:-dotnet}") || { echo 'Set DOTNET to the .NET 10 SDK executable.' >&2; exit 1; }
 "$repo/integrations/lanzenbrecher/install.sh"
 install_dir=$(cd -- "$install_dir" && pwd)
-out=${COLONIST_NEURAL_PRIOR_DIR:-"$install_dir/neural-prior"}
+out=${CATAN_BOT_NEURAL_PRIOR_DIR:-${COLONIST_NEURAL_PRIOR_DIR:-"$install_dir/neural-prior"}}
 mkdir -p -- "$out"
 out=$(cd -- "$out" && pwd)
 # Publish the complete immutable build before switching the active pointer.

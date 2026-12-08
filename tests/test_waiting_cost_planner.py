@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.cli import main
-from colonist_rl.planner import PlannerPolicy, waiting_cost
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.cli import main
+from catan_bot.planner import PlannerPolicy, waiting_cost
 
 POSITION = Path(__file__).resolve().parents[1] / "docs/experiments/waiting-cost-pricer/site-49.json"
 

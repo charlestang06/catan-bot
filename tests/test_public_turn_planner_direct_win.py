@@ -5,8 +5,8 @@ import json
 from dataclasses import replace
 from pathlib import Path
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.public_turn_planner import (
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.public_turn_planner import (
     PlannedStep,
     PublicTurnPlannerPolicy,
     TurnPlannerConfig,

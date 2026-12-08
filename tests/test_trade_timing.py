@@ -5,11 +5,11 @@ import pytest
 from test_goal_trade import _view
 from test_simulator import grant, play_to_main
 
-from colonist_rl.contracts import Action, TradeOffer
-from colonist_rl.evaluation import evaluate_blocks
-from colonist_rl.planner.trade_timing import TradeRevisit
-from colonist_rl.simulator import FourPlayerGame, corrected_game
-from colonist_rl.training import _MatchDriver
+from catan_bot.contracts import Action, TradeOffer
+from catan_bot.evaluation import evaluate_blocks
+from catan_bot.planner.trade_timing import TradeRevisit
+from catan_bot.simulator import FourPlayerGame, corrected_game
+from catan_bot.training import _MatchDriver
 
 
 @pytest.mark.parametrize(

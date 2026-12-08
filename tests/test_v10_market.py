@@ -3,11 +3,11 @@ from dataclasses import replace
 import pytest
 from test_dynamic_trade_policy import EMPTY, ORE, TWO_ORE, WOOD, city_position
 
-from colonist_rl.contracts import Action, Building, TradeOffer
-from colonist_rl.dynamic_market import Quote, QuoteRequest, TurnHistory
-from colonist_rl.dynamic_trade_policy import DynamicTradePolicy
-from colonist_rl.dynamic_play import Negotiation
-from colonist_rl.v10_market import ExchangeLadder, OpponentLadder
+from catan_bot.contracts import Action, Building, TradeOffer
+from catan_bot.dynamic_market import Quote, QuoteRequest, TurnHistory
+from catan_bot.dynamic_trade_policy import DynamicTradePolicy
+from catan_bot.dynamic_play import Negotiation
+from catan_bot.v10_market import ExchangeLadder, OpponentLadder
 
 TWO_BRICK = (0, 2, 0, 0, 0)
 

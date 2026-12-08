@@ -2,9 +2,9 @@
 
 from dataclasses import replace
 
-from colonist_rl import short_pivot
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot import short_pivot
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -12,7 +12,7 @@ from colonist_rl.contracts import (
     PublicPlayer,
     VisibleEvent,
 )
-from colonist_rl.short_pivot import (
+from catan_bot.short_pivot import (
     FEATURE_NAMES,
     Opportunity,
     ShortPivotModel,

@@ -9,14 +9,14 @@ from pathlib import Path
 import pytest
 from test_turn_win_search import _view as public_turn
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.contracts import DEVELOPMENT_CARDS, RESOURCES, Action, Road, TradeOffer
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.planner.immediate_turn_win import immediate_win_action
-from colonist_rl.planner.road_building_finish import find_road_building_finish
-from colonist_rl.planner.turn_win_search import search_turn_win
-from colonist_rl.planner.v9 import V9Policy
-from colonist_rl.simulator import corrected_game
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.contracts import DEVELOPMENT_CARDS, RESOURCES, Action, Road, TradeOffer
+from catan_bot.planner import PlannerPolicy
+from catan_bot.planner.immediate_turn_win import immediate_win_action
+from catan_bot.planner.road_building_finish import find_road_building_finish
+from catan_bot.planner.turn_win_search import search_turn_win
+from catan_bot.planner.v9 import V9Policy
+from catan_bot.simulator import corrected_game
 
 FIXTURES = Path(__file__).with_name("fixtures")
 
@@ -177,7 +177,7 @@ def test_first_free_road_can_end_game_and_a_restricted_menu_is_respected():
 
 
 def test_winning_card_suppresses_otherwise_sendable_offer(monkeypatch):
-    from colonist_rl.planner import priced_trade
+    from catan_bot.planner import priced_trade
 
     view = card_game((0, 0, 0, 2, 3)).observe()
     public_vp = next(p.victory_points for p in view.players if p.player_id == view.player_id)

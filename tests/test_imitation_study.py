@@ -12,16 +12,16 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl import imitation
-from colonist_rl.policy import GraphPolicy
-from colonist_rl.training import load_checkpoint, save_checkpoint
+from catan_bot import imitation
+from catan_bot.policy import GraphPolicy
+from catan_bot.training import load_checkpoint, save_checkpoint
 
 
 def study():
-    assert importlib.util.find_spec("colonist_rl.imitation_study") is not None, (
+    assert importlib.util.find_spec("catan_bot.imitation_study") is not None, (
         "controlled imitation study is missing"
     )
-    return importlib.import_module("colonist_rl.imitation_study")
+    return importlib.import_module("catan_bot.imitation_study")
 
 
 def data_with_phases(seed=18):
@@ -132,9 +132,9 @@ def test_tiny_real_study_preserves_inputs_rng_validation_and_complete_budget(
     datasets, checkpoints = inputs(tmp_path)
     clean_source(monkeypatch, module)
     # Bound the existing simulator rather than replacing training/evaluation logic.
-    from colonist_rl import evaluation
-    from colonist_rl.board import RulesConfig
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.board import RulesConfig
+    from catan_bot.simulator import FourPlayerGame
 
     rules = (
         replace(RulesConfig.standard(), victory_points=1) if resolved else RulesConfig.standard()
@@ -242,9 +242,9 @@ def test_arms_reload_identical_initial_parameters_and_rng_with_independent_optim
 
     monkeypatch.setattr(module, "fit_imitation", observe_fit)
     # Fit and metrics remain real; bound actual evaluation to one resolved setup.
-    from colonist_rl import evaluation
-    from colonist_rl.board import RulesConfig
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.board import RulesConfig
+    from catan_bot.simulator import FourPlayerGame
 
     rules = replace(RulesConfig.standard(), victory_points=1)
     monkeypatch.setattr(
@@ -291,9 +291,9 @@ def test_one_incomplete_fit_suppresses_all_equal_budget_comparisons(tmp_path, mo
         return real_fit(policy, dataset, **kwargs)
 
     monkeypatch.setattr(module, "fit_imitation", interrupted_fit)
-    from colonist_rl import evaluation
-    from colonist_rl.board import RulesConfig
-    from colonist_rl.simulator import FourPlayerGame
+    from catan_bot import evaluation
+    from catan_bot.board import RulesConfig
+    from catan_bot.simulator import FourPlayerGame
 
     rules = replace(RulesConfig.standard(), victory_points=1)
     monkeypatch.setattr(

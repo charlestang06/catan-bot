@@ -4,11 +4,11 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-from colonist_rl.contracts import Action, TradeOffer
-from colonist_rl.incoming_trade_risk import protect_against_winning_trade
-from colonist_rl.opponents import HeuristicPolicy
-from colonist_rl.planner.policy import PlannerPolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.contracts import Action, TradeOffer
+from catan_bot.incoming_trade_risk import protect_against_winning_trade
+from catan_bot.opponents import HeuristicPolicy
+from catan_bot.planner.policy import PlannerPolicy
+from catan_bot.simulator import corrected_game
 
 
 def test_acceptance_gives_the_proposer_longest_road_and_the_game():

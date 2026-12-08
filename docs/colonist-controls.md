@@ -404,8 +404,8 @@ establish a complete before-and-after transition.
 ## Adapter implications — recommendations, not implemented
 
 The current `BrowserAdapter.execute` in
-`src/colonist_rl/adapters/colonist/execution.py` (also exported through
-`colonist_rl.perception`) performs one click and immediately requires a newer
+`src/catan_bot/adapters/colonist/execution.py` (also exported through
+`catan_bot.perception`) performs one click and immediately requires a newer
 observation with a committed
 action-specific change. Its transport protocol exposes screenshots and clicks,
 without a drag gesture. Its placement tests assume one-click commitment. Its

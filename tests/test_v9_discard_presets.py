@@ -2,16 +2,16 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.contracts import Action
-from colonist_rl.dynamic_play import dynamic_v9_identity, dynamic_v9_player
-from colonist_rl.simulator import FourPlayerGame
+from catan_bot.contracts import Action
+from catan_bot.dynamic_play import dynamic_v9_identity, dynamic_v9_player
+from catan_bot.simulator import FourPlayerGame
 
 
 @pytest.mark.parametrize(("name", "mode"), [
     ("v9", "value"), ("v9-discard-value", "value"), ("v9-discard-search", "search"),
 ])
 def test_dynamic_player_routes_only_actual_discards_to_the_selected_mode(monkeypatch, name, mode):
-    from colonist_rl.planner import v9_discard_policy
+    from catan_bot.planner import v9_discard_policy
 
     calls = []
 

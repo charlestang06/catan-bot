@@ -16,7 +16,7 @@ The [learned-score planner (V9)](v9.md) won more often when it could submit seve
 (v10-release)=
 ### Trying a series of prices
 
-The [price-ladder bot (V10)](v10.md) tries a better price first and can change the price or the group it asks. The released ladder increased wins in its matched test against the V9 planner. In a later screen, estimating opponents' hands made offers faster to evaluate and did not meet the requirement to advance on wins. [Release qualification](https://github.com/charlestang06/colonist-rl/blob/v10.0.0/docs/experiments/v10-strength/QUALIFICATION.md) · [Hand forecast screen](https://github.com/charlestang06/colonist-rl/blob/v10.0.0/docs/experiments/v10-pr34-compare/REPORT.md)
+The [price-ladder bot (V10)](v10.md) tries a better price first and can change the price or the group it asks. The released ladder increased wins in its matched test against the V9 planner. In a later screen, estimating opponents' hands made offers faster to evaluate and did not meet the requirement to advance on wins. [Release qualification](https://github.com/charlestang06/catan-bot/blob/v10.0.0/docs/experiments/v10-strength/QUALIFICATION.md) · [Hand forecast screen](https://github.com/charlestang06/catan-bot/blob/v10.0.0/docs/experiments/v10-pr34-compare/REPORT.md)
 
 (v10-on-main-adapt-prices-to-opponents)=
 ### Adapting prices to each opponent

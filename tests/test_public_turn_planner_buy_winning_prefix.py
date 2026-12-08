@@ -14,8 +14,8 @@ FLAG = "search_build_win_before_buy"
 
 
 def modules():
-    from colonist_rl import public_turn_planner as planner
-    from colonist_rl.adapters.observation_io import view_from_dict
+    from catan_bot import public_turn_planner as planner
+    from catan_bot.adapters.observation_io import view_from_dict
 
     return planner, view_from_dict
 
@@ -129,8 +129,8 @@ class BuyWinningPrefixTests(unittest.TestCase):
 
         # Manufactured one-hex public view, following basic-test construction only.
         # BUY is fixed as H fallback to isolate the branch; all search remains real.
-        from colonist_rl.board import BoardSpec, RulesConfig
-        from colonist_rl.contracts import (
+        from catan_bot.board import BoardSpec, RulesConfig
+        from catan_bot.contracts import (
             Action,
             Building,
             DecisionContext,
@@ -198,7 +198,7 @@ class BuyWinningPrefixTests(unittest.TestCase):
                 self.assert_buy(altered, plan)
                 self.assertEqual(plan.reason, reason)
                 self.assertEqual((plan.nodes, plan.geometry_visits, plan.evaluator_calls), (0, 0, 0))
-        from colonist_rl.contracts import Action
+        from catan_bot.contracts import Action
 
         knight = Action("PLAY_KNIGHT")
         altered = replace(observation, legal_actions=(knight, *observation.legal_actions))

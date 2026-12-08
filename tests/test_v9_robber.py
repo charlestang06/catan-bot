@@ -3,10 +3,10 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from colonist_rl.board import BoardSpec
-from colonist_rl.contracts import Action, Building, ResourceBelief
-from colonist_rl.planner.v9 import V9Policy
-from colonist_rl.planner.v9_robber import (
+from catan_bot.board import BoardSpec
+from catan_bot.contracts import Action, Building, ResourceBelief
+from catan_bot.planner.v9 import V9Policy
+from catan_bot.planner.v9_robber import (
     RobberPolicy,
     _buy,
     _forecast_income,
@@ -14,8 +14,8 @@ from colonist_rl.planner.v9_robber import (
     _income_by_tile,
     robber_values,
 )
-from colonist_rl.planner.v9_robber_neural_value import RobberNeuralValuePolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.planner.v9_robber_neural_value import RobberNeuralValuePolicy
+from catan_bot.simulator import corrected_game
 
 
 def menu():

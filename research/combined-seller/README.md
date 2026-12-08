@@ -21,7 +21,7 @@ Run `python3 -B research/combined-seller/verify_evidence.py` from the repository
 
 ## Restore and verify the research selector
 
-Set `V13_RELEASE_ZIP` to the downloaded official `v13.0.0-scored-buyer.zip`. Set `STUDY_INPUTS` to an authorized copy of the eight local inputs listed by the scored-buyer tool and use the documented research Python environment. From the repository root, the verifier restores V13 from the official archive and applies the three public seller layers in sequence. It checks the patch fingerprints, all 258 evaluator files and all seven test files. [Official V13 release](https://github.com/charlestang06/colonist-rl/releases/tag/v13.0.0) · [Local materials and runtime setup](../scored-buyer/README.md#restore-the-full-game-evaluator) · [Combined source patch](./source.zip)
+Set `V13_RELEASE_ZIP` to the downloaded official `v13.0.0-scored-buyer.zip`. Set `STUDY_INPUTS` to an authorized copy of the eight local inputs listed by the scored-buyer tool and use the documented research Python environment. From the repository root, the verifier restores V13 from the official archive and applies the three public seller layers in sequence. It checks the patch fingerprints, all 258 evaluator files and all seven test files. [Official V13 release](https://github.com/charlestang06/catan-bot/releases/tag/v13.0.0) · [Local materials and runtime setup](../scored-buyer/README.md#restore-the-full-game-evaluator) · [Combined source patch](./source.zip)
 
 ```sh
 RESEARCH_PY="$(python -c 'import sys; print(sys.executable)')"

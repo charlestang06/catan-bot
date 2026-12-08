@@ -7,14 +7,14 @@ from dataclasses import replace
 import pytest
 from test_public_turn_planner import chain_view, projection, replay, view
 
-from colonist_rl import public_turn_planner as p
+from catan_bot import public_turn_planner as p
 
 
 def runtime():
-    assert importlib.util.find_spec("colonist_rl.public_position_value") is not None, (
+    assert importlib.util.find_spec("catan_bot.public_position_value") is not None, (
         "frozen public position runtime is missing"
     )
-    from colonist_rl import public_position_value
+    from catan_bot import public_position_value
 
     return public_position_value
 

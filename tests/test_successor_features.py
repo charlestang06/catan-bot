@@ -6,10 +6,10 @@ from dataclasses import replace
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.settlement_sites import connectable_road_edges, connected_settlement_sites
-from colonist_rl.successor_features import (
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.settlement_sites import connectable_road_edges, connected_settlement_sites
+from catan_bot.successor_features import (
     SUCCESSOR_COLUMNS,
     SUCCESSOR_DIM,
     SUCCESSOR_SCHEMA,
@@ -380,7 +380,7 @@ def test_exact_legal_identity_menu_parity_finite_values_and_no_mutation():
 
 
 def test_full_menu_computes_each_candidate_once(monkeypatch):
-    from colonist_rl import successor_features as module
+    from catan_bot import successor_features as module
 
     observation = view()
     original = module._values

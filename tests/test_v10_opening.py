@@ -3,11 +3,11 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from colonist_rl.planner import v10_opening
-from colonist_rl.planner.opening_position_value import setup_stage
-from colonist_rl.planner.road_plan_value import board_production
-from colonist_rl.planner.v9_draft import NeuralDraftPolicy
-from colonist_rl.simulator import corrected_game
+from catan_bot.planner import v10_opening
+from catan_bot.planner.opening_position_value import setup_stage
+from catan_bot.planner.road_plan_value import board_production
+from catan_bot.planner.v9_draft import NeuralDraftPolicy
+from catan_bot.simulator import corrected_game
 
 
 def test_a_swap_must_complete_a_recipe_without_spending_bank_collateral_twice():

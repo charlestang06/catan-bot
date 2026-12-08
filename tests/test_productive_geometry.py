@@ -7,16 +7,16 @@ from dataclasses import replace
 import pytest
 from test_public_turn_planner import chain_view, replay, view
 
-from colonist_rl.board import BoardSpec, Port, Tile
-from colonist_rl.contracts import Action, Building, Road
-from colonist_rl.public_turn_planner import PlannedStep
+from catan_bot.board import BoardSpec, Port, Tile
+from catan_bot.contracts import Action, Building, Road
+from catan_bot.public_turn_planner import PlannedStep
 
 
 def encode(observation, projected=None):
-    assert importlib.util.find_spec("colonist_rl.productive_geometry") is not None, (
+    assert importlib.util.find_spec("catan_bot.productive_geometry") is not None, (
         "productive geometry runtime missing"
     )
-    from colonist_rl.productive_geometry import encode_productive_geometry
+    from catan_bot.productive_geometry import encode_productive_geometry
 
     return encode_productive_geometry(observation, projected)
 

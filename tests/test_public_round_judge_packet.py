@@ -6,7 +6,7 @@ from pathlib import Path
 
 from test_public_round_forecast import _bank_trade_view
 
-from colonist_rl.adapters.observation_io import observation_to_dict
+from catan_bot.adapters.observation_io import observation_to_dict
 
 
 def _packet_module():

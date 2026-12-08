@@ -4,10 +4,10 @@ import json
 
 import pytest
 
-from colonist_rl.cli import main
-from colonist_rl.planner.v9_neural_value import NeuralValuePolicy
-from colonist_rl.simulator import FourPlayerGame
-from colonist_rl.training import evaluate
+from catan_bot.cli import main
+from catan_bot.planner.v9_neural_value import NeuralValuePolicy
+from catan_bot.simulator import FourPlayerGame
+from catan_bot.training import evaluate
 
 
 @pytest.mark.parametrize(

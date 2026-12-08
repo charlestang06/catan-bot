@@ -2,8 +2,8 @@
 
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, Port, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, Port, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -12,8 +12,8 @@ from colonist_rl.contracts import (
     ResourceBelief,
     Road,
 )
-from colonist_rl.public_turn_planner import _initial_projection
-from colonist_rl.road_award_defense import assess_defense, defense_evaluator, minimum_defense
+from catan_bot.public_turn_planner import _initial_projection
+from catan_bot.road_award_defense import assess_defense, defense_evaluator, minimum_defense
 
 END = Action("END_TURN")
 EXTEND = Action("BUILD_ROAD", 6)
@@ -157,10 +157,10 @@ def test_corrected_live_cut_can_remove_award_or_preserve_it_after_one_road():
     from catanatron.state_functions import build_road as record_road
     from catanatron.state_functions import build_settlement as record_settlement
 
-    from colonist_rl.catanatron_topology import reconcile_road_award
-    from colonist_rl.contracts import RESOURCES
-    from colonist_rl.simulator import corrected_game
-    from colonist_rl.training import _MatchDriver
+    from catan_bot.catanatron_topology import reconcile_road_award
+    from catan_bot.contracts import RESOURCES
+    from catan_bot.simulator import corrected_game
+    from catan_bot.training import _MatchDriver
     from tools.joint_strategy_match import ChanceTape
     from tools.road_defense_study import _live_witness
 

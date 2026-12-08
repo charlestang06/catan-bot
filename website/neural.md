@@ -15,4 +15,4 @@ The released experimental checkpoint beat the [price-ladder bot (V10)](v10.md) i
 
 The simulator selector is `neural-turn-credit-experimental`. Use the installation guide for the CPU model prerequisites. The [manifest example](method.md#from-manifest-to-result) shows how to connect the policy to the shared multi-offer runner. {repo}`Install and run the neural policy <docs/neural-policy.md>`
 
-{repo}`Neural policy interface <src/colonist_rl/neural_policy/actor.py::NeuralPolicy>` · {repo}`Observation encoder <src/colonist_rl/neural_policy/observations.py>`
+{repo}`Neural policy interface <src/catan_bot/neural_policy/actor.py::NeuralPolicy>` · {repo}`Observation encoder <src/catan_bot/neural_policy/observations.py>`

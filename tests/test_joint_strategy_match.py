@@ -1,7 +1,7 @@
 from copy import deepcopy
 
-from colonist_rl.joint_strategy import GuardedStrategy, first_placement
-from colonist_rl.public_turn_planner import PublicTurnPlannerPolicy
+from catan_bot.joint_strategy import GuardedStrategy, first_placement
+from catan_bot.public_turn_planner import PublicTurnPlannerPolicy
 from tools.joint_strategy_match import ChanceTape, new_match, play_setup
 
 

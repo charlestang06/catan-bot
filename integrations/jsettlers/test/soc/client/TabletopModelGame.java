@@ -6,7 +6,7 @@ import java.lang.reflect.Method;
 import java.util.Properties;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
-import colonist.jsettlers.PlannerClient;
+import catanbot.jsettlers.PlannerClient;
 import osp.jsettlers.OSPRobotClient;
 import osp.jsettlers.OSPServer;
 import soc.robot.SOCRobotClient;

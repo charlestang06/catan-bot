@@ -1,6 +1,6 @@
 import json
 
-from colonist_rl.cli import main
+from catan_bot.cli import main
 
 
 def test_board_command_reports_both_supported_topologies(capsys):
@@ -58,13 +58,13 @@ def test_train_and_resume_restore_checkpoint_progress(tmp_path, capsys):
         )
         == 0
     )
-    from colonist_rl.training import load_checkpoint
+    from catan_bot.training import load_checkpoint
 
     assert load_checkpoint(checkpoint)[1]["steps"] == 8
 
 
 def test_export_command_produces_a_valid_player_observation(tmp_path):
-    from colonist_rl.perception import view_from_dict
+    from catan_bot.perception import view_from_dict
 
     output = tmp_path / "observation.json"
     assert main(["export", "--output", str(output)]) == 0
@@ -74,7 +74,7 @@ def test_export_command_produces_a_valid_player_observation(tmp_path):
 
 
 def test_experiment_command_keeps_reproducible_parameters(tmp_path, monkeypatch, capsys):
-    from colonist_rl import experiments
+    from catan_bot import experiments
 
     def bounded_run(output_dir, **kwargs):
         assert output_dir == tmp_path

@@ -5,13 +5,13 @@ from dataclasses import replace
 
 from test_public_round_forecast import _bank_trade_view
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.board import BoardSpec
-from colonist_rl.evaluation import CandidatePublicStep
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.board import BoardSpec
+from catan_bot.evaluation import CandidatePublicStep
 
 
 def test_capture_record_round_trips_full_public_before_and_filters_other_actions():
-    from colonist_rl.public_round_probe import public_end_record
+    from catan_bot.public_round_probe import public_end_record
 
     before = replace(
         _bank_trade_view(),
@@ -38,7 +38,7 @@ def test_capture_record_round_trips_full_public_before_and_filters_other_actions
 def test_train_collector_persists_public_views_and_source_hash_without_screen(
     tmp_path, monkeypatch
 ):
-    from colonist_rl import public_round_probe as probe
+    from catan_bot import public_round_probe as probe
 
     before = replace(
         _bank_trade_view(),
@@ -78,7 +78,7 @@ def test_train_collector_persists_public_views_and_source_hash_without_screen(
 
 
 def test_v3_probe_seeds_are_frozen_and_disjoint_from_both_stopped_probes():
-    from colonist_rl.public_round_probe import TRAIN_SEEDS
+    from catan_bot.public_round_probe import TRAIN_SEEDS
 
     assert TRAIN_SEEDS == tuple(range(138380000, 138380008))
     assert set(TRAIN_SEEDS).isdisjoint(range(138340000, 138340008))

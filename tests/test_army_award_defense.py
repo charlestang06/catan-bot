@@ -1,8 +1,8 @@
 from dataclasses import replace
 
-from colonist_rl.army_award_defense import choose_army_defense
-from colonist_rl.contracts import Action, Building
-from colonist_rl.simulator import corrected_game
+from catan_bot.army_award_defense import choose_army_defense
+from catan_bot.contracts import Action, Building
+from catan_bot.simulator import corrected_game
 
 
 def _root(*, rival_knights=2, rival_cards=3, rival_vp=7):

@@ -12,11 +12,11 @@ integrations/catanrl_v2/prepare.sh runs/catan-and-ai-upstream/catanrl-v2
 
 The smoke invokes the upstream `ViewAgent` in strict mode on an upstream
 four-player fixture and checks that the policy selects a legal opening.
-A match in the Colonist RL evaluator still needs a seat-view and action
+A match in the Catan Bot evaluator still needs a seat-view and action
 bridge for our board, domestic market, and public event stream.
 
 The strict smoke passed on the local Mac. The [decision worker](worker.py)
-also returned a valid menu index for the initial settlement on Colonist RL
+also returned a valid menu index for the initial settlement on Catan Bot
 board 986120605. It reads a seat view and its legal menu as one JSON line
 per decision and returns the selected menu index. The evaluator-side
 projection must redact hidden cards and dice state and validate post-opening
@@ -32,9 +32,9 @@ The Compact256 research experiment uses board 986120606 and rotates both
 V11 and V12 through the four seats against three copies of the release.
 Apply the [runtime patch](../../docs/experiments/catan-and-ai/compact256-catanrl-v2-runtime.patch)
 after the two earlier overlay patches and copy the
-`src/colonist_rl/adapters/catanrl_v2.py` module into that runtime.
-Set `COLONIST_CATANRL_V2_HOME` to the prepared checkout and
-`COLONIST_CATANRL_V2_WORKER` to the absolute path of this directory's
+`src/catan_bot/adapters/catanrl_v2.py` module into that runtime.
+Set `CATAN_BOT_CATANRL_V2_HOME` to the prepared checkout and
+`CATAN_BOT_CATANRL_V2_WORKER` to the absolute path of this directory's
 `worker.py`. Use the [frozen manifest](../../docs/experiments/catan-and-ai/compact256-vs-catanrl-v2.json).
 
 The main checkout also registers `catanrl-v2-4p` as a shared research
@@ -54,12 +54,12 @@ Starting at the repository root, prepare both upstream checkpoints
 and the local Compact256 package, then run the shared evaluator.
 
 ```sh
-export COLONIST_CATANRL_V2_HOME="/path/to/prepared/catanrl-v2"
-export COLONIST_CATANRL_V2_WORKER="$PWD/integrations/catanrl_v2/worker.py"
-export COLONIST_V89W_HOME="/path/to/prepared/tsvrn9-upstream"
-export COLONIST_COMPACT256_PACKAGE="/path/to/verified/compact256-package"
+export CATAN_BOT_CATANRL_V2_HOME="/path/to/prepared/catanrl-v2"
+export CATAN_BOT_CATANRL_V2_WORKER="$PWD/integrations/catanrl_v2/worker.py"
+export CATAN_BOT_V89W_HOME="/path/to/prepared/tsvrn9-upstream"
+export CATAN_BOT_COMPACT256_PACKAGE="/path/to/verified/compact256-package"
 PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
-  python -m colonist_rl.v9_research \
+  python -m catan_bot.v9_research \
   --manifest docs/experiments/catan-and-ai/release-v12-mixed-development.json \
   --output runs/catan-ai-release-development --cache runs/research-cache --workers 1
 ```

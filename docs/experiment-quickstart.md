@@ -6,8 +6,8 @@ resumes four-seat board blocks, and reuses compatible baseline blocks across
 challengers. The older runners below retain their original policy and game rules.
 
 Use one JSON manifest to compare public policies on the same board seeds and
-four focal seats. The [paired CLI](../src/colonist_rl/experiment_cli.py) calls
-the existing evaluator; the [analysis command](../src/colonist_rl/experiment_analysis.py)
+four focal seats. The [paired CLI](../src/catan_bot/experiment_cli.py) calls
+the existing evaluator; the [analysis command](../src/catan_bot/experiment_analysis.py)
 reads saved artifacts without replaying games. The
 [first search-budget screen](search-budget-results-2026-11-06.md) is a complete
 worked example. The [purchase-option](public-option-purchase-results-2026-11-06.md)
@@ -137,16 +137,16 @@ predictions, and teacher agreement are diagnostics, not playing-strength wins.
 From the repository root in an environment with the pinned dependencies:
 
 ```sh
-PYTHONPATH=src python -m colonist_rl.experiment_cli \
+PYTHONPATH=src python -m catan_bot.experiment_cli \
   --manifest /absolute/path/to/new-manifest.json \
   --output-root /absolute/path/to/experiment-runs
 
-PYTHONPATH=src python -m colonist_rl.experiment_analysis \
+PYTHONPATH=src python -m catan_bot.experiment_analysis \
   --run-dir /absolute/path/to/experiment-runs/paired-... \
   > /absolute/path/to/analysis.json
 
 # Add first-divergence turn paths when candidate steps were captured.
-PYTHONPATH=src python -m colonist_rl.experiment_analysis \
+PYTHONPATH=src python -m catan_bot.experiment_analysis \
   --run-dir /absolute/path/to/experiment-runs/paired-... \
   --followthrough --detail-limit 32 \
   > /absolute/path/to/followthrough-analysis.json

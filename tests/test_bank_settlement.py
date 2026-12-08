@@ -2,9 +2,9 @@ from types import SimpleNamespace as NS
 
 import pytest
 
-from colonist_rl.contracts import Action
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.planner.bank_settlement import BankSettlement
+from catan_bot.contracts import Action
+from catan_bot.planner import PlannerPolicy
+from catan_bot.planner.bank_settlement import BankSettlement
 
 END = Action("END_TURN")
 BANK = Action("MARITIME_TRADE", give=(0, 0, 0, 0, 4), receive=(1, 0, 0, 0, 0))

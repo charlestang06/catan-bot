@@ -1,8 +1,8 @@
 from dataclasses import replace
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer, Road
-from colonist_rl.immediate_turn_win import immediate_win_action
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer, Road
+from catan_bot.immediate_turn_win import immediate_win_action
 
 
 def _view(*, points=8):

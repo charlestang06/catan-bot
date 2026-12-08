@@ -4,8 +4,8 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from colonist_rl.planner import PlannerPolicy
-from colonist_rl.race_ssl import post_roll_decision
+from catan_bot.planner import PlannerPolicy
+from catan_bot.race_ssl import post_roll_decision
 from tools.joint_strategy_match import ChanceTape, new_match
 from tools.seat_graph_study import (
     Decision,

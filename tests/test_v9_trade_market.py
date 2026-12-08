@@ -7,17 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.contracts import Action, ResourceBelief, TradeOffer, VisibleEvent
-from colonist_rl.dynamic_play import dynamic_v9_player
-from colonist_rl.opponents import HeuristicPolicy
-from colonist_rl.planner import PlannerPolicy, V9Policy
-from colonist_rl.planner.turn_win_search import search_turn_win
-from colonist_rl.planner.v9_neural_value import NeuralValuePolicy
-from colonist_rl.planner.v9_robber import RobberPolicy
-from colonist_rl.planner.v9_robber_neural_value import RobberNeuralValuePolicy
-from colonist_rl.simulator import corrected_game
-from colonist_rl.trades import validate_trade_offer
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.contracts import Action, ResourceBelief, TradeOffer, VisibleEvent
+from catan_bot.dynamic_play import dynamic_v9_player
+from catan_bot.opponents import HeuristicPolicy
+from catan_bot.planner import PlannerPolicy, V9Policy
+from catan_bot.planner.turn_win_search import search_turn_win
+from catan_bot.planner.v9_neural_value import NeuralValuePolicy
+from catan_bot.planner.v9_robber import RobberPolicy
+from catan_bot.planner.v9_robber_neural_value import RobberNeuralValuePolicy
+from catan_bot.simulator import corrected_game
+from catan_bot.trades import validate_trade_offer
 
 FIXTURES = Path(__file__).resolve().parents[1] / "docs/experiments/finish-protected-pricing"
 

@@ -2,8 +2,8 @@ from dataclasses import replace
 
 import pytest
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import (
     Action,
     Building,
     DecisionContext,
@@ -12,7 +12,7 @@ from colonist_rl.contracts import (
     Road,
     TradeOffer,
 )
-from colonist_rl.planner.exact_trade import eligible_trade_partners, meets_trade_requirements
+from catan_bot.planner.exact_trade import eligible_trade_partners, meets_trade_requirements
 
 WOOD = (1, 0, 0, 0, 0)
 BRICK = (0, 1, 0, 0, 0)

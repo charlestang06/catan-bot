@@ -24,7 +24,7 @@ From the repository root with the frozen engine environment and packed policy av
 import gzip
 import json
 from pathlib import Path
-from colonist_rl.adapters.observation_io import view_from_dict
+from catan_bot.adapters.observation_io import view_from_dict
 
 part = Path("datasets/stac-decisions-v1/development")
 with gzip.open(part / "decisions.jsonl.gz", "rt") as decisions, \

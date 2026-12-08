@@ -11,8 +11,8 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
-from colonist_rl.adapters.observation_io import view_from_dict
-from colonist_rl.neural_policy import prior
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.neural_policy import prior
 
 
 def public_view():

@@ -10,23 +10,23 @@ import numpy as np
 import pytest
 import torch
 
-from colonist_rl.board import BoardSpec, RulesConfig
-from colonist_rl.contracts import Action, DecisionContext, Observation, PublicPlayer
-from colonist_rl.policy import (
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.policy import (
     ConsequenceGraphPolicy,
     ContextLinearConsequencePolicy,
     GraphPolicy,
     NonlinearConsequencePolicy,
 )
-from colonist_rl.simulator import BACKEND_VERSION
-from colonist_rl.training import EpisodeTrace, Transition
+from catan_bot.simulator import BACKEND_VERSION
+from catan_bot.training import EpisodeTrace, Transition
 
 BOARD = BoardSpec.from_hexes([(0, 0)])
 RULES = RulesConfig.standard()
 
 
 def api():
-    return importlib.import_module("colonist_rl.critic_warmup")
+    return importlib.import_module("catan_bot.critic_warmup")
 
 
 def view(version, forced=False):

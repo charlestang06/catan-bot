@@ -1,11 +1,11 @@
 # Optional real Playwright transport
 
-`colonist_rl.adapters.colonist.browser` supplies Playwright Chromium page control for the
+`catan_bot.adapters.colonist.browser` supplies Playwright Chromium page control for the
 user-requested web player. Importing it starts no browser and needs no Playwright
 installation. Using `PlaywrightSession` explicitly opens a browser. The transport
 uses public screenshot, mouse, locator, and browser lifecycle APIs; it does not
 use private game APIs, bot-evasion settings, or existing browser sessions.
-The original `colonist_rl.browser` import remains an identity-preserving alias.
+The original `catan_bot.browser` import remains an identity-preserving alias.
 Shared capture/calibration and the physical-photo reader are separate modules;
 see [adapter boundaries](adapters.md).
 
@@ -19,7 +19,7 @@ python -m playwright install chromium
 A headed browser with an isolated context is the default:
 
 ```python
-from colonist_rl.adapters.colonist.browser import PlaywrightSession
+from catan_bot.adapters.colonist.browser import PlaywrightSession
 
 with PlaywrightSession() as session:  # Defaults to https://colonist.io/.
     page = session.page
@@ -31,7 +31,7 @@ with PlaywrightSession() as session:  # Defaults to https://colonist.io/.
 An existing synchronous Playwright `Page` can instead be injected directly:
 
 ```python
-from colonist_rl.adapters.colonist.browser import PlaywrightTransport
+from catan_bot.adapters.colonist.browser import PlaywrightTransport
 
 transport = PlaywrightTransport(page, timeout_ms=10_000)
 png_bytes = transport.screenshot()
@@ -101,7 +101,7 @@ development-card decisions, and trade flows. It requires complete verified UI
 evidence for every gesture. The original one-click API is also available.
 
 ```python
-from colonist_rl.adapters.colonist.execution import BrowserAdapter
+from catan_bot.adapters.colonist.execution import BrowserAdapter
 
 with PlaywrightSession(url="https://colonist.io/") as session:
     adapter = BrowserAdapter(
@@ -121,7 +121,7 @@ capture output, isolated/headed defaults, explicit profiles, and failure cleanup
 A separate opt-in smoke test starts a loopback HTML fixture and actual Chromium:
 
 ```sh
-COLONIST_RL_BROWSER_SMOKE=1 python -m pytest -q tests/test_browser.py -k optional_local_html
+CATAN_BOT_BROWSER_SMOKE=1 python -m pytest -q tests/test_browser.py -k optional_local_html
 ```
 
 It skips when the package or Chromium executable is unavailable. The default
@@ -138,11 +138,11 @@ On November 4, 2026, the real Chromium fixture test was enabled and executed:
   before/after screenshot hashes were verified on a loopback page.
 
 The installed Chromium runtime for this run is at
-`/private/tmp/colonist-rl-browsers`. The following command reproduces it in this
+`/private/tmp/catan-bot-browsers`. The following command reproduces it in this
 local setup after installing the `browser` extra:
 
 ```sh
-COLONIST_RL_BROWSER_SMOKE=1 PLAYWRIGHT_BROWSERS_PATH=/private/tmp/colonist-rl-browsers \
+CATAN_BOT_BROWSER_SMOKE=1 PLAYWRIGHT_BROWSERS_PATH=/private/tmp/catan-bot-browsers \
   uv run --extra dev --extra browser pytest -q
 ```
 
