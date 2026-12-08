@@ -1,0 +1,353 @@
+{
+  "arms": {
+    "candidate": {
+      "fallback_games": 15,
+      "fault_count": 0,
+      "games": 640,
+      "mean_place": 2.29453125,
+      "patched_games": 4,
+      "repair_games": 0,
+      "resolved": 640,
+      "timings": {
+        "opening": {
+          "n": 2560,
+          "p50_ms": 95.7903,
+          "p95_ms": 260.93927999999977
+        },
+        "ordinary": {
+          "n": 24689,
+          "p50_ms": 0.1332,
+          "p95_ms": 140.85783999999987
+        },
+        "quote": {
+          "n": 25614,
+          "p50_ms": 51.5774,
+          "p95_ms": 180.15904499999974
+        },
+        "reply": {
+          "n": 26094,
+          "p50_ms": 38.3995,
+          "p95_ms": 137.348925
+        },
+        "startup": {
+          "n": 640,
+          "p50_ms": 1111.0555,
+          "p95_ms": 2773.939054999998
+        },
+        "through_move": {
+          "n": 19140,
+          "p50_ms": 97.9844,
+          "p95_ms": 254.204725
+        },
+        "wall": {
+          "n": 640,
+          "p50_ms": 14927.142333501251,
+          "p95_ms": 33360.131132957744
+        }
+      },
+      "wins": 231
+    },
+    "v11": {
+      "fallback_games": 8,
+      "fault_count": 0,
+      "games": 640,
+      "mean_place": 2.65078125,
+      "patched_games": 6,
+      "repair_games": 0,
+      "resolved": 640,
+      "timings": {
+        "opening": {
+          "n": 2560,
+          "p50_ms": 0.5902499999999999,
+          "p95_ms": 2.8978949999999934
+        },
+        "ordinary": {
+          "n": 26466,
+          "p50_ms": 2.28815,
+          "p95_ms": 7.4399750000000004
+        },
+        "quote": {
+          "n": 29573,
+          "p50_ms": 1.925,
+          "p95_ms": 7.5907599999999835
+        },
+        "reply": {
+          "n": 26778,
+          "p50_ms": 1.4644499999999998,
+          "p95_ms": 4.1772599999999995
+        },
+        "startup": {
+          "n": 640,
+          "p50_ms": 600.15125,
+          "p95_ms": 1532.9587299999992
+        },
+        "through_move": {
+          "n": 18350,
+          "p50_ms": 5.912599999999999,
+          "p95_ms": 26.53725999999998
+        },
+        "wall": {
+          "n": 640,
+          "p50_ms": 8476.102896005614,
+          "p95_ms": 20382.98985419965
+        }
+      },
+      "wins": 119
+    },
+    "v12": {
+      "fallback_games": 13,
+      "fault_count": 0,
+      "games": 640,
+      "mean_place": 2.26484375,
+      "patched_games": 2,
+      "repair_games": 0,
+      "resolved": 640,
+      "timings": {
+        "opening": {
+          "n": 2560,
+          "p50_ms": 93.71525,
+          "p95_ms": 247.9230799999999
+        },
+        "ordinary": {
+          "n": 24689,
+          "p50_ms": 0.1325,
+          "p95_ms": 137.41642
+        },
+        "quote": {
+          "n": 25583,
+          "p50_ms": 50.711,
+          "p95_ms": 175.49669999999998
+        },
+        "reply": {
+          "n": 26119,
+          "p50_ms": 38.4605,
+          "p95_ms": 134.88376999999997
+        },
+        "startup": {
+          "n": 640,
+          "p50_ms": 1097.34215,
+          "p95_ms": 2695.7975449999967
+        },
+        "through_move": {
+          "n": 19113,
+          "p50_ms": 95.9637,
+          "p95_ms": 241.33423999999974
+        },
+        "wall": {
+          "n": 640,
+          "p50_ms": 14714.874062512536,
+          "p95_ms": 33207.26521603937
+        }
+      },
+      "wins": 240
+    }
+  },
+  "boards": 160,
+  "changed_exposure": {
+    "all": {
+      "assignments": 186,
+      "boards": 125,
+      "matched_native_losses": 128,
+      "turns": 226
+    },
+    "patch_free": {
+      "assignments": 175,
+      "boards": 121,
+      "matched_native_losses": 120,
+      "turns": 212
+    },
+    "strict": {
+      "assignments": 178,
+      "boards": 123,
+      "matched_native_losses": 123,
+      "turns": 216
+    }
+  },
+  "changed_payments": {
+    "cancelled_unpaid": 58,
+    "changed_cards_paid": 286,
+    "changed_cards_received": 278,
+    "paid_original": 44,
+    "paid_revision": 139
+  },
+  "compared": {
+    "v11": {
+      "all_resolved": {
+        "boards": 160,
+        "ci95": [
+          0.13125,
+          0.21875
+        ],
+        "control_wins": 119,
+        "gains": 168,
+        "mean_place_delta": -0.35625,
+        "pairs": 640,
+        "reversals": 56,
+        "sign_flip_p": 1.902695588341169e-12,
+        "win_delta": 0.175,
+        "wins": 231
+      },
+      "assigned_win_delta_bounds": [
+        0.175,
+        0.175
+      ],
+      "assignments": 640,
+      "strict": {
+        "boards": 160,
+        "ci95": [
+          0.1308562197092084,
+          0.22204213938411668
+        ],
+        "control_wins": 114,
+        "gains": 163,
+        "mean_place_delta": -0.3557536466774716,
+        "pairs": 617,
+        "reversals": 54,
+        "sign_flip_p": 5.342148164596298e-12,
+        "win_delta": 0.1766612641815235,
+        "wins": 223
+      },
+      "strict_patch_free": {
+        "boards": 160,
+        "ci95": [
+          0.12624584717607973,
+          0.2180327868852459
+        ],
+        "control_wins": 113,
+        "gains": 159,
+        "mean_place_delta": -0.34893267651888343,
+        "pairs": 609,
+        "reversals": 54,
+        "sign_flip_p": 1.7084556843140824e-11,
+        "win_delta": 0.1724137931034483,
+        "wins": 218
+      },
+      "unresolved_pairs": 0
+    },
+    "v12": {
+      "all_resolved": {
+        "boards": 160,
+        "ci95": [
+          -0.0359375,
+          0.00625
+        ],
+        "control_wins": 240,
+        "gains": 19,
+        "mean_place_delta": 0.0296875,
+        "pairs": 640,
+        "reversals": 28,
+        "sign_flip_p": 0.2535850846179528,
+        "win_delta": -0.0140625,
+        "wins": 231
+      },
+      "assigned_win_delta_bounds": [
+        -0.0140625,
+        -0.0140625
+      ],
+      "assignments": 640,
+      "strict": {
+        "boards": 160,
+        "ci95": [
+          -0.03685897435897436,
+          0.004784688995215311
+        ],
+        "control_wins": 232,
+        "gains": 17,
+        "mean_place_delta": 0.036115569823434994,
+        "pairs": 623,
+        "reversals": 27,
+        "sign_flip_p": 0.17443885940338077,
+        "win_delta": -0.016051364365971106,
+        "wins": 222
+      },
+      "strict_patch_free": {
+        "boards": 160,
+        "ci95": [
+          -0.03715670436187399,
+          0.004807692307692308
+        ],
+        "control_wins": 230,
+        "gains": 17,
+        "mean_place_delta": 0.036348949919224556,
+        "pairs": 619,
+        "reversals": 27,
+        "sign_flip_p": 0.17443885940338077,
+        "win_delta": -0.01615508885298869,
+        "wins": 220
+      },
+      "unresolved_pairs": 0
+    }
+  },
+  "eligible_review_after_native": {
+    "n": 1848,
+    "p50_ms": 6.784375000279397,
+    "p95_ms": 20.12172116665169
+  },
+  "health": {
+    "complete": true,
+    "phases_sampled": true,
+    "repair_games": 0,
+    "valid_receipts": true
+  },
+  "scoring_health": {
+    "boards_with_scored_menu": 160,
+    "service_errors": 0,
+    "verified": true
+  },
+  "selection": {
+    "criteria": {
+      "healthy_native_and_referee": true,
+      "matched_through_move_speed": true,
+      "phases_sampled": true,
+      "v11/complete": true,
+      "v11/placement": true,
+      "v11/strict_coverage": true,
+      "v11/strict_win_gain": true,
+      "v11/strict_win_interval": true,
+      "v11/win_gain": true,
+      "v11/win_interval": true,
+      "v12/complete": true,
+      "v12/placement": false,
+      "v12/strict_coverage": true,
+      "v12/strict_win_gain": false,
+      "v12/strict_win_interval": false,
+      "v12/win_gain": false,
+      "v12/win_interval": false,
+      "verified_numeric_decisions": true
+    },
+    "passed": false
+  },
+  "service_acquisition": {
+    "first_in_process": {
+      "n": 1,
+      "p50_ms": 90.67787497770041,
+      "p95_ms": 90.67787497770041
+    },
+    "reused_in_process": {
+      "n": 571,
+      "p50_ms": 0.47679204726591706,
+      "p95_ms": 1.1394369648769498
+    }
+  },
+  "stage": "confirmation",
+  "verified_market_choices": {
+    "changed/original_to_original": 4,
+    "changed/original_to_revision": 8,
+    "changed/pass_to_original": 12,
+    "changed/pass_to_revision": 100,
+    "changed/revision_to_original": 28,
+    "changed/revision_to_pass": 58,
+    "changed/revision_to_revision": 31,
+    "changed_cards_paid": 286,
+    "changed_cards_received": 278,
+    "kept_native": 1607,
+    "same_selection": 2361,
+    "selected_v11": 241,
+    "unsupported_public_worlds": 1
+  },
+  "warm_eligible_review_after_native": {
+    "n": 1847,
+    "p50_ms": 6.784041994251311,
+    "p95_ms": 20.033258112380246
+  }
+}

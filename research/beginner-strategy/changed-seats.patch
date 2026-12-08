@@ -1,0 +1,43 @@
+--- a/src/colonist_rl/evaluation.py
++++ b/src/colonist_rl/evaluation.py
+@@ -86,4 +86,5 @@
+     waiting_cost: bool = False,
+     fourth_seat_road_grant: bool | None = None,
++    paper_seats=None,
+ ) -> dict:
+     """Evaluate all four seats per board; ``deadline`` is absolute monotonic time.
+@@ -124,5 +125,5 @@
+     return _evaluate_matches(
+         policy,
+-        [(seed, seat) for seed in seeds for seat in range(4)],
++        [(seed, seat) for seed in seeds for seat in (range(4) if paper_seats is None else paper_seats)],
+         board_seeds=seeds,
+         candidate=candidate,
+--- a/src/colonist_rl/v9_research.py
++++ b/src/colonist_rl/v9_research.py
+@@ -277,4 +277,5 @@
+             opponent_lineup=binding["opponents"], max_game_steps=binding["max_game_steps"],
+             corrected_topology=True, on_game_end=rows.append,
++            paper_seats=binding.get("paper", {}).get("seats"),
+             market_rules=binding.get("market_rules"),
+             **{flag: True for flag in _COUNTER_RULE_FLAGS if binding.get(flag)},
+@@ -307,7 +308,8 @@
+             verify_game_receipts(row)
+     audited = bool(binding.get("native_buyer_audit"))
+-    if (block["binding"] != binding or len(rows) != 4
++    expected_seats = set(binding.get("paper", {}).get("seats", range(4)))
++    if (block["binding"] != binding or len(rows) != len(expected_seats)
+             or any(("native_buyer_audit" in row) != audited for row in rows)
+-            or {r["seat"] for r in rows} != set(range(4))
++            or {r["seat"] for r in rows} != expected_seats
+             or any(r["board_seed"] != binding["board"] for r in rows)):
+         raise ValueError("cached block does not match its frozen assignment")
+@@ -324,5 +326,7 @@
+             left = {r["seat"]: r for r in blocks[reference, board]["rows"]}
+             right = {r["seat"]: r for r in blocks[arm, board]["rows"]}
+-            pairs.extend((left[s], right[s]) for s in range(4))
++            if set(left) != set(right):
++                raise ValueError("unmatched research seats")
++            pairs.extend((left[s], right[s]) for s in sorted(left))
+         resolved = all(type(r.get("won")) is bool and r.get("terminated") is True
+                        and r.get("truncated") is False for pair in pairs for r in pair)
