@@ -138,9 +138,10 @@ class PlannerPolicy:
         self._learned_trades = learned_trades
         if type(self).trade_identity in (_LEARNED_PRICING, _PROTECTED_PRICING):
             self.trade_identity = _LEARNED_PRICING if learned_trades else _PROTECTED_PRICING
-        enable_grant = self.identity == "public-planner-v8" if fourth_seat_road_grant is None else fourth_seat_road_grant
+        if fourth_seat_road_grant is None:
+            fourth_seat_road_grant = self.identity == "public-planner-v8"
         self._grant_opening = None
-        if enable_grant:
+        if fourth_seat_road_grant:
             from .road_grant import FourthSeatOpening
 
             self._grant_opening = FourthSeatOpening()
@@ -164,7 +165,7 @@ class PlannerPolicy:
         self._exact_trades = exact_trades
         if self._exact_trades:
             self.trade_identity += "+exact-need-v1"
-        if enable_grant:
+        if fourth_seat_road_grant:
             self.identity += "+fourth-seat-road-grant"
         self._city_saving = EarlyCitySaving() if draft_opening else None
         self._economy = self._economy_type(

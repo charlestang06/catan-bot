@@ -194,16 +194,19 @@ def _neural():
         )
 
 
+def neural_opening_choice(view, incumbent):
+    """Choose a setup settlement with the frozen opening network."""
+    if setup_stage(view) is None:
+        return incumbent
+    import torch
+
+    with torch.inference_mode():
+        return view.legal_actions[int(_neural()(view).logits.argmax())]
+
+
 class NeuralDraftPolicy(DraftPolicy):
     def __init__(self):
         super().__init__()
         self.identity = "v8+ssl-180-settlements"
 
-    @staticmethod
-    def opening_choice(view, incumbent):
-        if setup_stage(view) is None:
-            return incumbent
-        import torch
-
-        with torch.inference_mode():
-            return view.legal_actions[int(_neural()(view).logits.argmax())]
+    opening_choice = staticmethod(neural_opening_choice)

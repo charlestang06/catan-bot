@@ -112,9 +112,11 @@ class DesktopMarketPolicy:
         self._observe(request[22])
         self.sent = {key: sent for key, sent in self.sent.items() if key[0] == turn}
         self._selection = None
-        answer = self.session.choose(
-            request[:22] if len(request) == 23 else [*request[:22], None, *request[23:]]
-        )
+        # Extended requests still reserve the receipt slot in the base decoder.
+        base_request = request[:22]
+        if len(request) > 23:
+            base_request = [*base_request, None, *request[23:]]
+        answer = self.session.choose(base_request)
         if answer[0] != -1:
             return answer
         if self._selection is None:

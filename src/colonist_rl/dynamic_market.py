@@ -14,6 +14,22 @@ from .contracts import Action, Observation, ResourceVector, TradeOffer, resource
 from .trades import validate_trade_offer
 
 
+def can_shop(view: Observation) -> bool:
+    """Return whether the active seat can start a domestic negotiation."""
+    ctx = view.context
+    return (
+        ctx.kind == "PLAY_TURN"
+        and ctx.actor == ctx.turn_owner == view.player_id
+        and ctx.has_rolled
+        and not ctx.free_roads
+        and not ctx.discard_remaining
+        and ctx.offer is None
+        and bool(ctx.eligible_partners)
+        and any(view.hand)
+        and Action("END_TURN") in view.legal_actions
+    )
+
+
 @dataclass(frozen=True)
 class QuoteRequest:
     """Policy output. Both baskets are oriented to the player making the offer."""

@@ -168,7 +168,7 @@ def _received_mask(hands, pay, get, costs):
     return (need_matches & spare_payment).any(-1)
 
 
-class TradeMixin:
+class TradePolicy(V9PlannerBase):
     """Use the same seat-relative trade value on both sides of each exchange."""
 
     def __init__(self, *args, **kwargs):
@@ -348,7 +348,3 @@ class TradeMixin:
             self.trade_counts["proposed"] += 1
             self._pending_proposal = (ctx.version, ctx.turn_number, self.trade_quote)
         return selected
-
-
-class TradePolicy(TradeMixin, V9PlannerBase):
-    """Frozen v8 planner with experimental bargaining."""
