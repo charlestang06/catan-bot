@@ -175,6 +175,8 @@ def paired_tables(paired):
                     high_pp=hi,
                     boards=len(rows),
                     changed=sum(r["changed"] for r in rows),
+                    stock_pct=100 * a.mean(),
+                    alternative_pct=100 * b.mean(),
                 )
             )
         if seat == 0:
