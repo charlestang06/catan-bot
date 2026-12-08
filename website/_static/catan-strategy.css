@@ -1,33 +1,71 @@
+/* The cover uses the board half of the paper's annotated closing position. */
 #colonist-rl > #featured-article {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 6.25rem minmax(0, 1fr);
-  gap: 1.25rem;
-  margin: 1rem 0 2rem;
-  padding: 1.5rem;
-  border-block: 1px solid #c7c7cb;
-  border-block-start: 4px solid #002fa7;
-  background: #fff;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas: "label board" "title board" "summary board" "link board";
+  align-items: start;
+  column-gap: clamp(1rem, 3vw, 2rem);
+  margin: 1.25rem 0 2rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border-radius: 1rem;
+  color: #28392e;
+  background: #e8dcc7;
 }
+#featured-article > section { display: contents; }
 #featured-article > h2 {
-  margin: 0.3em 0 0;
-  color: #002fa7;
-  font: 700 0.75rem/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  letter-spacing: 0.075em;
-  text-transform: uppercase;
+  grid-area: label;
+  margin: 0 0 0.8rem;
+  color: #62452e;
+  font: italic 1rem/1.2 Georgia, serif;
 }
 #featured-article h3 {
+  grid-area: title;
   margin: 0;
-  font: 700 clamp(1.65rem, 3vw, 2.25rem)/1.1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: inherit;
+  font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.03;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
-#featured-article h3 a.reference { color: #002fa7; border: 0; }
-#featured-article h3 a.reference:hover,
-#featured-article h3 a.reference:focus-visible { text-decoration: underline; text-underline-offset: 0.12em; }
-#featured-article h3 a.reference:focus-visible { outline: 2px solid #002fa7; outline-offset: 3px; }
-#featured-article p { margin: 0.75rem 0 0; line-height: 1.5; hyphens: manual; }
-@media (max-width: 700px) {
-  #colonist-rl > #featured-article { grid-template-columns: 1fr; gap: 0.6rem; padding: 1rem; }
+#featured-article p {
+  grid-area: summary;
+  margin: 0.9rem 0 0;
+  line-height: 1.45;
+  hyphens: manual;
+}
+#featured-article p:has(> a.reference) {
+  grid-area: link;
+  margin-top: 1rem;
+}
+#featured-article a.reference {
+  color: #394c31;
+  border: none;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+#featured-article a.reference::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: 1rem; }
+#featured-article a.reference:focus-visible::after { outline: 3px solid #394c31; outline-offset: 3px; }
+#featured-article .strategy-cover-board {
+  grid-area: board;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.06;
+  object-fit: cover;
+  object-position: left center;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 580px) {
+  #colonist-rl > #featured-article {
+    grid-template-columns: minmax(0, 1fr) clamp(4.75rem, 24vw, 7.5rem);
+    grid-template-areas: "label label" "title board" "summary summary" "link link";
+  }
+  #featured-article h3 { font-size: clamp(1.6rem, 7.2vw, 2.15rem); }
 }
 
 /* Each paper graph has a second, narrow composition with stacked panels. */
