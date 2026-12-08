@@ -1,4 +1,4 @@
-# Reproduce the beginner strategy paper
+# Reproduce the Catan strategy paper
 
 The portable inputs and charts belong to the illustrated Sphinx paper [From the first settlement to the tenth point](../../website/catan-strategy.md). Its [protocol](PROTOCOL.md) fixes the two opening interventions and the market definitions.
 
