@@ -22,7 +22,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: uv sync --locked --extra dev
+      - run: git fetch --depth=1 origin tag v10.0.0
+      - run: uv sync --locked --extra dev --extra browser
       - run: >-
           uv run --no-sync python -m pytest -q -m 'not gameplay' --durations=15
           tests/test_simulator.py tests/test_dynamic_market.py tests/test_v10_market.py
