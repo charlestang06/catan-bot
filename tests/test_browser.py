@@ -46,7 +46,9 @@ def test_injected_page_uses_png_mouse_and_visible_body_public_apis():
     assert transport.read_visible_text() == "Visible game controls"
     assert ("click", 10.0, 20.0) in page.calls
     screenshot_call = next(call for call in page.calls if call[0] == "screenshot")
-    assert screenshot_call[1] == {"type": "png", "full_page": False, "timeout": 1234}
+    assert screenshot_call[1] == {
+        "type": "png", "full_page": False, "scale": "css", "timeout": 1234
+    }
     assert ("default_timeout", 1234) in page.calls
     transport.close()
     transport.close()

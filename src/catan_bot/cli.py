@@ -44,6 +44,12 @@ def parser():
     capture.add_argument("--annotation", type=Path, required=True)
     capture.add_argument("--screenshot", type=Path, required=True)
     capture.add_argument("--output", type=Path)
+    colonist = commands.add_parser(
+        "colonist-review", help="evaluate a verified position from a completed Colonist game"
+    )
+    colonist.add_argument("--annotation", type=Path, required=True)
+    colonist.add_argument("--screenshot", type=Path, required=True)
+    colonist.add_argument("--policy", choices=("v8", "v9"), default="v9")
     export = commands.add_parser("export", help="export a simulator player observation as JSON")
     export.add_argument("--seed", type=int, default=0)
     export.add_argument("--output", type=Path, required=True)
@@ -165,6 +171,41 @@ def main(argv=None):
             command(args.verify, args.assemble)
         except (ValueError, OSError) as error:
             command_parser.error(str(error))
+        return 0
+    if args.command == "colonist-review":
+        from dataclasses import asdict
+
+        from .adapters.capture import read_capture
+        from .adapters.colonist.review import review_decision
+        from .adapters.errors import PerceptionError
+
+        try:
+            capture = read_capture(args.annotation, args.screenshot)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            command_parser.error(f"could not read the review capture ({error})")
+        if args.policy == "v8":
+            from .planner.policy import PlannerPolicy
+
+            policy = PlannerPolicy()
+        else:
+            from .planner.v9 import V9Policy
+
+            policy = V9Policy()
+        try:
+            action = review_decision(capture, policy.act)
+        except PerceptionError as error:
+            command_parser.error(str(error))
+        view = capture.observation
+        result = {
+            "policy": args.policy,
+            "policy_identity": policy.identity,
+            "screenshot_sha256": capture.screenshot_sha256,
+            "observation_version": view.context.version,
+            "player_id": view.player_id,
+            "phase": view.context.kind,
+            "action": asdict(action),
+        }
+        print(json.dumps(result, indent=2, allow_nan=False))
         return 0
     if args.command in ("simulate", "evaluate"):
         if args.candidate is None:

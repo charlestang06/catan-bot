@@ -1,0 +1,340 @@
+"""Run the released Compact256 and V13 buyer against attached Colonist views."""
+
+import json
+import sys
+from collections import Counter
+from contextlib import ExitStack, contextmanager
+from dataclasses import asdict, replace
+from importlib import import_module, util
+from os import environ
+from pathlib import Path
+from random import Random
+from shlex import join
+from statistics import pvariance
+from tempfile import TemporaryFile
+
+from ...contracts import Action, TradeOffer, resource_vector
+from ...dynamic_market import QuoteRequest
+from ..errors import PerceptionError
+from ..observation_io import observation_to_dict
+from .open_seat import (
+    RESOURCE_NAMES,
+    OpenSeatBoard,
+    cards,
+    discard_menu,
+    open_seat_state,
+    public_hand_sample,
+)
+
+
+def _offer(owner, seats, give, receive):
+    return {"from": owner, "to": sorted(seats), "give": cards(give), "get": cards(receive), "answers": {}}
+
+
+class LiveV13:
+    def __init__(self, seat, compact, review, package, bridge, cleanup):
+        self.seat = seat
+        self.compact = compact
+        self.package = package
+        self.protocol = compact.upstream_driver(bridge)
+        self.cleanup = cleanup
+        self.review = review
+        self.worker = None
+        self.board = None
+        self.sequence = 0
+        self.game_id = f"colonist-live-{seat}"
+        self.ordinary = None
+        self.seats = None
+        self.buyer_reviews = Counter()
+        self.worker_log = None
+
+    def _ordered_view(self, view):
+        if self.seats is None:
+            occupancy = Counter(piece.owner for piece in view.buildings)
+            others = [seat for seat in range(4) if seat != self.seat]
+            rank = self.seat
+            if view.context.kind.startswith("BUILD_INITIAL"):
+                initial_road = view.context.kind == "BUILD_INITIAL_ROAD"
+                placements = occupancy[self.seat] - initial_road
+                before = [seat for seat in others if occupancy[seat] > 0]
+                if placements == 1:
+                    before = [seat for seat in others if occupancy[seat] == 1]
+                rank = len(before)
+                others = before + [seat for seat in others if seat not in before]
+            others.insert(rank, self.seat)
+            self.seats = {seat: index for index, seat in enumerate(others)}
+        seats = self.seats
+        return replace(
+            view,
+            player_id=seats[view.player_id],
+            context=replace(
+                view.context, actor=seats[view.context.actor], turn_owner=seats[view.context.turn_owner]
+            ),
+            players=tuple(replace(player, player_id=seats[player.player_id]) for player in view.players),
+            buildings=tuple(replace(piece, owner=seats[piece.owner]) for piece in view.buildings),
+            roads=tuple(replace(road, owner=seats[road.owner]) for road in view.roads),
+        )
+
+    def _receive(self, timeout):
+        try:
+            return self.worker.receive(timeout)
+        except self.protocol.AgentFailure as error:
+            raise PerceptionError(f"Compact256 worker failed: {error}") from error
+
+    def _request(self, view, legal, *, offer=None, picking=False, required=None, trades=None):
+        if self.board is None:
+            self.board = OpenSeatBoard(view.board)
+        view = self._ordered_view(view)
+        seats = self.seats
+        seat = seats[self.seat]
+        if offer is not None:
+            offer = {
+                **offer, "from": seats[offer["from"]], "to": sorted(seats[s] for s in offer["to"]),
+                **{key: {str(seats[int(s)]): value for s, value in offer[key].items()}
+                   for key in ("answers", "counters") if key in offer},
+            }
+        if trades and "offer" in trades:
+            trades = {"offer": {**trades["offer"], "to": sorted(seats[s] for s in trades["offer"]["to"])}}
+        state = open_seat_state(
+            view, self.board, seed=917406, offer=offer, picking=picking,
+            required={seats[s]: hand for s, hand in (required or {}).items()},
+        )
+        menu = []
+        for move in legal:
+            if move[0] in ("move_robber", "confirm"):
+                field = "victim" if move[0] == "move_robber" else "partner"
+                identity = move[1][field]
+                move = [move[0], {**move[1], field: None if identity is None else seats[identity]}]
+            menu.append(move)
+        if self.worker is None:
+            self.worker_log = self.cleanup.enter_context(
+                TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
+            )
+            command = join([sys.executable, "-B", str(self.package / "run.py"), "--visits", "256"])
+            self.worker = self.protocol.OpenSeatAgent(command, self.worker_log)
+            self.cleanup.callback(self.worker.close, wait=3)
+            if (self.worker.name, self.worker.needs, self.worker.observe) != (self.compact.WORKER_NAME, "truth", True):
+                raise PerceptionError("the installed worker is not the released Compact256 worker")
+            self.worker.send({
+                "type": "before", "game_id": self.game_id, "seat": seat, "players": 4,
+                "seed": 917406, "board": self.board.wire(view.robber_tile), "state": state,
+                "ruleset": {"preset": "catanatron", "player_trading": "rulebook",
+                            "offer_limit": 3, "counteroffers": True},
+                "budget": {"decide_ms": self.compact.DECIDE_MS, "game_ms": None, "threads": 1, "gpu": True},
+            })
+            if self._receive(60) != {"type": "ready", "game_id": self.game_id}:
+                raise PerceptionError("Compact256 could not initialize the visible Classic board")
+        request = {
+            "type": "decide", "game_id": self.game_id, "seat": seat, "n": self.sequence,
+            "legal": menu, "state": state,
+        }
+        if trades:
+            request["trades"] = trades
+        self.worker.send(request)
+        reply = self._receive(self.compact.DECIDE_MS / 1000)
+        if (reply.get("type"), reply.get("game_id"), reply.get("n")) != ("decide", self.game_id, self.sequence):
+            raise PerceptionError(f"Compact256 could not decide: {reply.get('message', reply)}")
+        self.sequence += 1
+        move = reply.get("action")
+        if move in menu:
+            return legal[menu.index(move)]
+        if not (
+            isinstance(move, list) and len(move) == 2 and move[0] in (trades or {})
+        ):
+            raise PerceptionError("Compact256 selected an action outside the visible menu")
+        if move[0] == "offer":
+            public = {v: k for k, v in seats.items()}
+            move = ["offer", {**move[1], "to": [public[s] for s in move[1]["to"]]}]
+        return move
+
+    def _menu(self, view):
+        if self.board is None:
+            self.board = OpenSeatBoard(view.board)
+        return [self.board.move(action) for action in view.legal_actions]
+
+    def act(self, view):
+        if len(view.legal_actions) == 1:
+            return view.legal_actions[0]
+        if view.context.offer is not None:
+            return self.reply_to_offer(view, allow_counter=False)
+        if self.ordinary is not None and self.ordinary[0] == view:
+            return self.ordinary[1]
+        menu = self._menu(view)
+        selected = self._request(view, menu)
+        return view.legal_actions[menu.index(selected)]
+
+    def reply_to_offer(self, view, *, allow_counter):
+        if len(view.legal_actions) == 1 and not allow_counter:
+            return view.legal_actions[0]
+        offer = view.context.offer
+        pending = _offer(offer.proposer, [self.seat], offer.give, offer.receive)
+        menu = self._menu(view)
+        selected = self._request(
+            view, menu, offer=pending, required={offer.proposer: offer.give},
+            trades={"counter": {}} if allow_counter else None,
+        )
+        if selected in menu:
+            return view.legal_actions[menu.index(selected)]
+        terms = selected[1]
+        give, receive = (
+            resource_vector(terms[key].get(card, 0) for card in RESOURCE_NAMES)
+            for key in ("get", "give")
+        )
+        if (give, receive) == (offer.receive, offer.give):
+            return next(action for action in view.legal_actions if action.kind == "ACCEPT_TRADE")
+        return Action("COUNTER_TRADE", partner=offer.proposer, give=give,
+                      receive=receive, offer_id=offer.offer_id)
+
+    def discard(self, view):
+        choices = discard_menu(view.hand, view.context.discard_remaining)
+        return self.act(replace(view, legal_actions=choices))
+
+    def propose_quote(self, view, history):
+        menu = self._menu(view)
+        seats = view.context.eligible_partners
+        selected = self._request(view, menu, trades={"offer": {"to": seats, "left": history.remaining}})
+        if selected in menu:
+            self.ordinary = view, view.legal_actions[menu.index(selected)]
+            return None
+        terms = selected[1]
+        give, receive = (
+            resource_vector(terms[key].get(name, 0) for name in RESOURCE_NAMES)
+            for key in ("give", "get")
+        )
+        audience = tuple(seat for seat in terms["to"] if seat in seats and
+                         (seat, give, receive) not in history.attempted)
+        return QuoteRequest(audience, give, receive) if audience else None
+
+    def choose_partner(self, view, quote, willing):
+        deal = self.choose_visible_deal(view, quote, willing, ())
+        return deal.recipient if deal else None
+
+    def choose_visible_deal(self, view, quote, willing, counters):
+        pending = _offer(self.seat, quote.audience, quote.give, quote.receive)
+        revisions = {offer.proposer: offer for offer in counters}
+        options = {seat: quote.for_seat(seat) for seat in willing} | revisions
+        if not options:
+            return None
+        pending["answers"] = {
+            str(seat): "counter" if seat in revisions else "accept" if seat in willing else "decline"
+            for seat in quote.audience
+        }
+        if revisions:
+            pending["counters"] = {
+                str(seat): {"give": cards(offer.receive), "get": cards(offer.give)}
+                for seat, offer in revisions.items()
+            }
+        legal = [["cancel"], *(["confirm", {"partner": seat}] for seat in sorted(options))]
+        required = dict.fromkeys(willing, quote.receive) | {seat: offer.give for seat, offer in revisions.items()}
+        choice = self._request(view, legal, offer=pending, picking=True, required=required)
+        native = None if choice[0] == "cancel" else options[choice[1]["partner"]]
+        if not revisions:
+            return native
+        choice, status = self.review(view, quote, willing, counters, native, required)
+        self.buyer_reviews[status] += 1
+        return choice
+
+    def finish_game(self, winner):
+        if self.worker is None:
+            # A resumed CLI can attach to a score the site already posted.
+            return {"policy": "v13", "native_decisions": 0, "buyer_reviews": {}}
+        self.worker.send({
+            "type": "after", "game_id": self.game_id, "winner": self.seats[winner], "truncated": False,
+        })
+        self.worker.close(wait=3)
+        self.worker_log.seek(0)
+        stats = next((json.loads(line) for line in self.worker_log if line.startswith('{"type":"stats"')), None)
+        if (
+            stats is None or stats.get("decisions") != self.sequence or stats.get("lost") is not False
+            or stats.get("fair") is not True or stats.get("iterations") != 256 * stats.get("searches", -1)
+        ):
+            raise PerceptionError("the completed match has no intact Compact256 worker receipt")
+        return {"policy": "v13", "native_decisions": self.sequence, "native_searches": stats["searches"],
+                "native_fallbacks": stats["fallbacks"], "buyer_reviews": dict(self.buyer_reviews)}
+
+
+def _released_review(name):
+    contracts = import_module(f"{name}.contracts")
+    market = import_module(f"{name}.dynamic_market")
+    buyer = import_module(f"{name}.adapters.native_singleton_buyer")
+    pricing = import_module(f"{name}.adapters.native_counter_price")
+    reader = import_module(f"{name}.adapters.observation_io").view_from_dict
+    buyer.singleton_identity()
+    service = None
+
+    def ask(request):
+        nonlocal service
+        if service is None:
+            service = buyer.warm_native_trade(model_name=buyer.VALUE_GPTQ)
+        return service.ask(request)
+
+    def review(view, quote, willing, counters, native, required):
+        willing = tuple(seat for seat in quote.audience if seat in willing)
+        counter_by_seat = {offer.proposer: offer for offer in counters}
+        counters = tuple(counter_by_seat[seat] for seat in quote.audience if seat in counter_by_seat)
+        rng = Random(view.context.version)
+        worlds = tuple(dict.fromkeys(public_hand_sample(view, required, rng) for _ in range(32)))
+        weights = (1 / len(worlds),) * len(worlds)
+        beliefs = tuple(
+            contracts.ResourceBelief(
+                seat, tuple(sum(draw) / len(worlds) for draw in cards_by_resource),
+                tuple(map(min, cards_by_resource)), tuple(map(max, cards_by_resource)),
+                tuple(map(pvariance, cards_by_resource)),
+                seat == view.player_id,
+            )
+            for seat in range(4)
+            for cards_by_resource in [tuple(zip(*(world[seat] for world in worlds), strict=True))]
+        )
+        visible = replace(
+            reader(observation_to_dict(view)), beliefs=beliefs,
+            hand_posterior=contracts.HandPosterior(tuple(range(4)), worlds, weights),
+        )
+        # Trade panels hide ordinary controls. The released buyer models the
+        # spending menu after the panel closes, using the same before-wallet.
+        cards_in_menu = tuple(action for action in visible.legal_actions if action.kind in pricing._UNCHANGED)
+        try:
+            ordinary = pricing._ordinary_menu(visible, visible.hand, cards_in_menu)
+        except pricing.UnsupportedProjection:
+            return native, "unsupported_menu"
+        visible = replace(visible, legal_actions=ordinary)
+        counter_options = tuple(
+            contracts.TradeOffer(**{**asdict(row), "offer_id": f"{quote.quote_id}-counter-{row.proposer}"})
+            for row in counters
+        )
+        public_options = dict(zip(counter_options, counters, strict=True))
+        proposal = market.Quote(**asdict(quote))
+        if native in counters:
+            fallback = next(wire for wire, public in public_options.items() if public == native)
+        else:
+            fallback = None if native is None else contracts.TradeOffer(**asdict(native))
+        result = buyer.review_menu(visible, proposal, willing, counter_options, fallback, ask)
+        if result.selection is None:
+            return None, result.status
+        if result.selection in public_options:
+            return public_options[result.selection], result.status
+        return TradeOffer(**asdict(result.selection)), result.status
+
+    return review
+
+
+@contextmanager
+def v13_live_policy():
+    root = Path(environ.get("COLONIST_V13_EVALUATOR", "")).expanduser() / "src" / "colonist_rl"
+    if not (root / "__init__.py").is_file():
+        raise PerceptionError("set COLONIST_V13_EVALUATOR to the restored V13.0.0 evaluator")
+    name = "_colonist_v13_release"
+    spec = util.spec_from_file_location(name, root / "__init__.py")
+    package_module = util.module_from_spec(spec)
+    sys.modules[name] = package_module
+    try:
+        spec.loader.exec_module(package_module)
+        compact = import_module(f"{name}.adapters.compact256")
+        package, bridge = compact._configuration()
+        compact.compact_identity(package, bridge)
+        review = _released_review(name)
+        with ExitStack() as cleanup:
+            yield lambda seat: LiveV13(seat, compact, review, package, bridge, cleanup)
+    finally:
+        for module in tuple(sys.modules):
+            if module == name or module.startswith(f"{name}."):
+                del sys.modules[module]

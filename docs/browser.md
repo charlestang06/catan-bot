@@ -86,14 +86,253 @@ while session cleanup owns the context and browser.
 
 ## Connecting the guarded adapter
 
-The transport is real page control; it does not solve general board recognition
-or autonomous play. Use `BrowserAdapter` with a reader that produces an actual
-verified, stable, confident current observation, calibrated controls, and the
-appropriate target mode. The adapter still requires explicit enablement and
-authorization, legal-action and offer/version checks, and a verified refreshed
-state after every action. Unknown screenshot states remain blocked by the
-annotated-capture reader. A game should not be described as played or completed
-based on opening the page or capturing an image.
+The browser watcher can play one configured seat from a local game's rendered
+observations and controls. It waits while another seat acts, checks the same
+decision on a fresh read before any input, and waits for a changed decision
+after posting an offer or marking willingness. An ambiguous result stops
+the watcher.
+
+```sh
+python -m catan_bot.adapters.colonist browser http://127.0.0.1:8765/0 \
+  --seat 0 --policy v9
+```
+
+Use a local page that serves the rendered fixture format described below.
+The example URL is the test fixture's address.
+
+## Official Play vs. Bots
+
+`solo --play` attaches to a guest match in Chrome and checks the visible roster
+for one guest and three bots. It reads the board directly from the canvas
+renderer and reads hands, trade offers, and controls from the rendered page.
+Gameplay uses no screenshots. A separate diagnostic command saves an opening
+image and its visible-text metadata:
+
+```sh
+python -m catan_bot.adapters.colonist solo --capture captures/official-opening.png
+```
+
+Add `--inspect-board` to print the public turn prompt, player and bank counters,
+and the decoded board from that capture. The board decoder recognizes the
+Classic base theme's tiles, number tokens, harbors, and standard piece colors.
+
+To exercise the built-in opening reader with a policy, run
+
+```sh
+python -m catan_bot.adapters.colonist solo --play-opening --policy v9 \
+  --attach 9222 "$colonist_match_url"
+```
+
+The command requests four verified commits in the guest's opening. The watcher
+checks the public counters against board occupancy, reads starting resources
+from the guest inventory, and checks the selected target's confirmation before
+each commit.
+
+Use `solo --play --policy v9` to exercise the built-in reader beyond setup.
+The normal-turn path covers dice, placement controls, funded maritime trades,
+development-card purchases, forced discards, turn passing, and robber placement
+with a victim chooser. The policy can still select shared hexes. If a legal
+placement leaves the guest's production open, the policy skips productive
+hexes that block only the guest. A discard stages the policy's individual card
+choices before a single confirmation and verifies the bank and game-feed
+receipt afterward. Visible terminal results require the game-end prompt and
+the winner's verified score.
+For player trades, the watcher uses the policy's quote and partner hooks.
+Colonist displays the proposal to the bots at the table. Finalization is
+restricted to the policy's intended audience and requires a willing marker on
+the same visible row, the exact hand delta, and a matching game-feed receipt.
+The watcher can withdraw that exact row if no intended bot becomes willing.
+Incoming acceptance and rejection use the policy's reply decision. A reply
+marker or closed panel acknowledges the click, while settlement requires the
+matching receipt and exact hand change. If the site leaves an unchanged offer
+unmarked after a rejection, the watcher reports the missing acknowledgment and
+retires that row. For a bot offer the policy rejects,
+the watcher evaluates a one-card price adjustment or substitutes funded
+payment when the original is unaffordable. It edits the original row's
+counter draft and confirms only while that row still matches. A fresh feed
+entry must name the intended bot and both exact baskets before the watcher
+reports a post. A transfer also requires the cards to move and a distinct
+payment receipt. If the original expires, the watcher can close the draft
+when it verifies the original draft and its close control.
+
+The watcher can evaluate a bot's counter while the guest's original proposal
+is open. A fresh, named counter receipt must match a unique visible row from
+a bot in the original audience. The policy evaluates the revised terms and a
+settlement requires the exact hand change and payment receipt. The watcher
+checks for an eligible acceptance of the original price first. A counter the
+policy declines is left alone while the original proposal can still resolve.
+If Colonist refuses the original proposal with **No one has wanted resource**,
+the watcher can close the verified draft and resume the turn.
+
+Local fixtures cover these paths, both unfunded draft layouts, a changed
+inventory, expiration before and during confirmation, and misaddressed or
+unrelated receipts. Bot counteroffers and counter settlements still need
+verification in an automated official match.
+
+The built-in reader also stages Knight, Monopoly, Year of Plenty, and Road
+Building. It checks the visible resource choices before confirming, uses the
+current bank to enumerate Year of Plenty, and uses the remaining road supply
+when placing free roads. Card execution and the terminal path have local fixture
+coverage, including one road left and one resource left across the bank. Those
+two edge cases still need verification on the live site.
+
+Complete Colonist's browser verification if it appears while starting the
+match. The full-game command prints the winner and verified score at game end.
+It reports an incomplete game if it reaches the action or idle limit first.
+
+### Attach to a match you started
+
+On macOS, open a separate Chrome window with a new profile and a debugging
+port on loopback. This gives local processes access to that browser, so keep
+the profile dedicated to Colonist and close the window when the run ends.
+
+```sh
+colonist_browser_profile=$(mktemp -d)
+open -na "Google Chrome" --args \
+  --user-data-dir="$colonist_browser_profile" \
+  --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 \
+  https://colonist.io/
+```
+
+To start a standard four-player bot match from an already open Colonist
+lobby, run the CLI with the exact lobby URL:
+
+```sh
+python -m catan_bot.adapters.colonist solo --play --policy v9 \
+  --attach 9222 https://colonist.io/
+```
+
+To attach to a match you started, copy its full URL from the address bar.
+Leave the guest's first settlement for the watcher to place.
+
+```sh
+python -m catan_bot.adapters.colonist solo --play --policy v9 \
+  --attach 9222 "$colonist_match_url"
+```
+
+Set `colonist_match_url` to the URL you copied. The watcher selects exactly
+that tab, checks that it contains one guest and three bots, and stops if
+the match or roster changes. Exiting the watcher leaves the browser open.
+Both `--play` and `--play-opening` use Chrome's rendered board objects and
+visible page controls. They read both in one browser call and take no
+screenshots, including while verifying actions.
+The watcher uses repeatable pauses of 250–500 ms for regular inputs and state
+reads. It uses 50–100 ms pauses for accepting or rejecting trades, sending or
+accepting counteroffers, finalizing trades, trading with the bank, and checking
+a draft after each card selection. `--action-pause` overrides the regular
+state-read pace.
+Attached play keeps checking the selected action through temporary browser or
+renderer delays. It retries a gesture when Chrome fails before dispatch, and
+can reselect an opening target or build tool when fresh frames show the
+selection cleared. Once a purchase, trade submission, or confirmation may
+have reached the game, the watcher looks for the outcome before doing anything
+else. An explicit `--idle-timeout` limits waits between decisions.
+To plug another model into the same watcher, pass
+`--model-factory package.module:create_policy` in place of `--policy v9`.
+The factory receives the seat ID and returns a policy with
+`act(observation) -> Action`. The watcher also uses optional policy hooks
+for offering a trade and choosing a partner.
+Use `--resume` to attach after the first placement. Resume requires a settled
+position with open drafts and board confirmations cleared. During Road Building,
+the watcher can resume any remaining placements when the visible feed identifies
+the card play and the preceding roll. If a watcher resumes on the guest's turn,
+it waits until the following guest turn to play held development cards because
+their purchase timing is unknown.
+
+For supervised V13 games, pass `--handoff-after 12` with attached `--play`
+and `--policy v13`.
+
+```sh
+python -m catan_bot.adapters.colonist solo --play --policy v13 \
+  --handoff-after 12 --attach 9222 "$colonist_match_url"
+```
+
+A stall in verifying the next step or action receipt
+opens a takeover panel in the same tab. The watcher keeps the session open
+while you use Colonist's regular controls. Read the intended action and check
+what the game has already accepted before repeating any input. Once the
+position is settled, click **Resume bot**. The watcher refreshes the same
+board and guest seat before taking control again. An explicitly configured
+`--idle-timeout` also prompts for a handoff in this mode. The handoff wait for
+a trade reply, counteroffer, finalization, or bank trade is capped at three seconds.
+
+The CLI records `human_handoff` and `human_resumed` events and reports the
+number of interventions at game end. Assisted games should be identified as
+such when measuring unattended reliability. The site's own turn clock keeps
+running during the handoff.
+
+An attached V9 run on official Colonist verified opening placement, paid roads,
+settlements and a city upgrade, a development-card purchase, a forced discard,
+Knight and Monopoly, robber victim selection, incoming trade settlement, outgoing
+proposals and finalization, and posting counteroffers. The CLI verified a
+10-point guest win. A second attached match verified Road Building, resuming
+a remaining free road, and another 10-point guest win. Both runs included
+watcher restarts.
+
+Earlier screenshot-based Chrome trials verified both opening settlements and roads, dice,
+paid roads and settlements, a city upgrade, a development-card purchase,
+a Knight play, maritime and bot trade settlement, a posted counteroffer, and
+a five-card discard on the official site. The trial included watcher restarts
+and reached eight points before the connection dropped and the site returned
+to the room. It exposed differences from the fixtures in Retina scaling,
+stacked card counts, building controls, award icons, and drafts that stay open
+after a trade or counteroffer. The board-only regression captures include road
+junctions, city silhouettes, dimmed terrain around a selection, a robber beside
+a road, a production marker obscuring a settlement, and a trade obscuring a
+harbor. A second match verified the full opening, incoming bot trade
+settlement, a complete Knight and robber sequence with a choice of victims,
+and a Year of Plenty draw that funded a road. The watcher earned Largest
+Army and reached eight points before another reconnect interrupted the run.
+This trial also included watcher restarts.
+
+With a calibrated screen reader installed, the same watcher and policy loaders
+used by the local fixture are available.
+
+```sh
+python -m catan_bot.adapters.colonist solo \
+  --reader-factory my_colonist_reader:create --seat 0 --policy v9
+```
+
+Here `create()` is an application-provided factory. Its result implements
+`read(screenshot: bytes) -> StagedCapture`, including the SHA-256 digest of
+the input screenshot and action bindings in browser viewport coordinates. Seat
+IDs come from that reader. This extension path is for custom screen readers.
+
+The built-in attached watcher verifies actions against both the rendered board
+and the page's visible counters and receipts. It stops when evidence for an
+action is ambiguous or when the site loads an unsupported renderer.
+
+### Run V13 on official Colonist
+
+Use the [V13 release guide](../website/v13.md) to restore the V13.0.0 evaluator
+and install its Compact256 worker, checkpoints, and value service. Set
+`COLONIST_V13_EVALUATOR`, `COLONIST_COMPACT256_PACKAGE`,
+`COLONIST_COMPACT_MODELS`, and `COLONIST_COMPACT_VALUE_BIN` as in that guide.
+Set `COLONIST_COMPACT256_OSP_BRIDGE` to the release kit's
+`src/colonist_rl/adapters/osp_catanatron` directory.
+
+```sh
+python -m catan_bot.adapters.colonist solo --play --policy v13 \
+  --idle-timeout 95 --attach 9222 https://colonist.io/
+```
+
+The watcher uses Compact256 for moves, complete discard baskets, offers,
+and seller replies. When bots quote a revised price, the released V13
+buyer can compare the available original and revised prices with passing.
+The adapter derives rival hand hypotheses from the visible bank, card counts,
+and funded offers. The native worker and scorer receive these hypotheses
+along with the guest's own hand. At game end the CLI reports the number of
+native decisions, searches and fallbacks, along with counts of buyer reviews.
+An official four-seat V13 run verified a 10-point guest win after watcher
+restarts. It verified paid building, domestic trades, maritime trades, a
+complete discard, robber victim choices, Knight, and both free roads from
+Road Building. The released value service also scored a saved trade menu
+containing both an original price and a counteroffer.
+
+Add `--trade-audit` to log new guest trade payments observed in the
+game feed. Action results separately record whether a submitted offer was
+posted, acknowledged, or verified as paid. This captures payments reported
+after the watcher has moved on from an offer.
 
 The [opt-in staged executor](colonist-staged-execution.md) can use a policy and
 reader-supplied click or drag stages for placement, ordinary turns, robber and

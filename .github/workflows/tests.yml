@@ -29,6 +29,7 @@ jobs:
           tests/test_v9_trade_market.py tests/test_v9_research.py
           tests/test_compact256_release.py tests/test_v9_default.py tests/test_evaluation.py tests/test_neural_production.py
           tests/test_research_archive.py tests/test_package_name.py
+          tests/test_browser.py tests/test_colonist*.py tests/test_v9_adapters.py
 
   extended:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

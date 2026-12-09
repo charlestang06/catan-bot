@@ -18,6 +18,8 @@ Environment-specific code lives in `src/catan_bot/adapters/`:
 | `colonist.execution` | Authorized UI actions and verified before/after transitions |
 | `colonist.staged_execution` | Policy actions through verified click, drag, and confirmation stages |
 | `colonist.rendered` | Visible observation and control reader for the local browser-game fixture |
+| `colonist.review` | Evaluate a policy choice on a verified position from a completed Colonist game |
+| `colonist.seat` | Run a policy seat over JSON Lines with a first-party game referee |
 | `physical` | Local photo ingestion through a supplied reader |
 
 New code can import these modules directly. Existing `catan_bot.perception`
@@ -26,6 +28,12 @@ The legacy browser module also retains its launch-factory patch boundary.
 Observation/capture format names and versions are unchanged.
 
 ## Colonist
+
+Use [Colonist decision review](colonist-review.md) to run a policy on saved
+player-visible evidence. The guide includes an annotated incoming trade from
+the completed guest walkthrough.
+Use the [referee worker](colonist-seat.md) when the game server can supply
+player observations and apply actions to a live bot seat.
 
 ```python
 from catan_bot.adapters.colonist.browser import PlaywrightSession
@@ -38,9 +46,9 @@ verified reader, calibration, controls, and authorization described in
 Importing the browser implementation does not launch Chromium or import
 Playwright until a session is opened.
 
-The [staged executor](colonist-staged-execution.md) can drive an entire local
-game through rendered browser controls. A native Colonist.io reader needs its
-own verified observations and action stages for that site's UI.
+The [staged executor](colonist-staged-execution.md) drives the local browser
+fixture. The [attached watcher](browser.md#official-play-vs-bots) uses the same
+executor against three built-in Colonist bots.
 
 ## Physical-board photos
 
@@ -116,6 +124,7 @@ flowchart LR
 | --- | --- |
 | Native JSettlers Practice bot offer | The first legal acceptance settles the deal through the engine. |
 | Browser player offer | Replies register interest. The proposer confirms a willing seat and the server rechecks the current offer and funds. |
+| Counter-enabled Practice | A revised price refers to a current offer. Withdrawal or replacement expires outstanding approvals, including identical-price reposts. |
 | Production V9 evaluator | The evaluator runs its multi-offer market and applies its configured partner selection. Use the frozen manifest to identify the exact rules. |
 | Historical neural checkpoint evaluator | The evaluator uses separate single-offer rules. Its results belong to that ruleset. |
 

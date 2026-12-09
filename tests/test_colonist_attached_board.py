@@ -1,0 +1,309 @@
+"""Exercise the screenshot-free renderer boundary with visible browser metadata."""
+
+import json
+from contextlib import contextmanager
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from catan_bot.adapters.calibration import ScreenCalibration
+from catan_bot.adapters.colonist import attached_frames, solo, staged_execution
+from catan_bot.adapters.colonist.attached_board import (
+    INSTALL_RENDER_OBSERVER,
+    read_attached_confirmation,
+    read_attached_position,
+)
+from catan_bot.adapters.colonist.attached_frames import AttachedFrames
+from catan_bot.adapters.colonist.canvas_ledger import CanvasLedger, CanvasPlayer
+from catan_bot.adapters.colonist.canvas_opening import _bindings
+from catan_bot.adapters.colonist.staged_execution import StagedBrowserAdapter
+from catan_bot.adapters.errors import PerceptionPending
+from catan_bot.contracts import ZERO, Action
+
+_FIXTURES = Path(__file__).with_name("fixtures")
+
+
+def _scene(name):
+    return json.loads((_FIXTURES / f"colonist-attached-{name}.json").read_text())
+
+
+def test_attached_scene_round_trips_public_board_and_preview():
+    initial = read_attached_position(_scene("board"))
+    assert initial.buildings == ((2, "blue", 1), (14, "green", 1))
+    assert initial.roads == ((1, "blue"), (23, "green"))
+    assert initial.robber_tile == 13
+    assert len(initial.board.tiles) == 19
+    assert len(initial.board.ports) == 9
+    assert {port.resource for port in initial.board.ports} == {
+        "WOOD", "BRICK", "SHEEP", "WHEAT", "ORE", None,
+    }
+    preview = _scene("preview")
+    assert read_attached_position(preview) == initial
+    target = Action("BUILD_SETTLEMENT", target=30)
+    points = {target: initial.vertex_points[30]}
+    assert read_attached_confirmation(_scene("board"), points, 66.78) is None
+    assert read_attached_confirmation(preview, points, 66.78) == (target, (192.9, 370.5))
+    assert read_attached_confirmation(preview, {target: initial.vertex_points[31]}, 66.78) is None
+
+
+def test_missing_terrain_keeps_attached_play_unverified():
+    frame = [item for item in _scene("board") if item["path"] != [0, 1, 1]]
+    with pytest.raises(PerceptionPending, match="tiles"):
+        read_attached_position(frame)
+
+
+@pytest.mark.parametrize("action_pause", (None, 1.0))
+def test_attached_action_pause_spaces_state_reads_and_starts_after_the_last_action(monkeypatch, action_pause):
+    now = 10.0
+    ledger = CanvasLedger("Your Turn", "red", (19,) * 5, 25, (CanvasPlayer("red", True, 0, 0, 0, 0, 0),))
+    reads = []
+
+    def read_frame():
+        reads.append(now)
+        return ledger, []
+
+    def wait(seconds):
+        nonlocal now
+        now += seconds
+
+    transport = SimpleNamespace(
+        _check=lambda: "https://colonist.io",
+        page=SimpleNamespace(evaluate=lambda script: script == INSTALL_RENDER_OBSERVER),
+        read_attached_frame=read_frame,
+    )
+    monkeypatch.setattr(attached_frames, "monotonic", lambda: now)
+    monkeypatch.setattr(attached_frames, "sleep", wait)
+    reader = AttachedFrames(transport, 0, normal=True, action_pause=action_pause)
+    assert reader.capture_evidence() == b"[]"
+    assert reader.capture_evidence() == b"[]"
+    now = 11.25
+    reader.after_action(SimpleNamespace(action=Action("ROLL"), status="committed"))
+    assert reader.capture_evidence() == b"[]"
+    if action_pause is None:
+        assert 0.25 <= reads[1] - reads[0] <= 0.50
+        assert 0.25 <= reads[2] - 11.25 <= 0.50
+    else:
+        assert reads == [10.0, 11.0, 12.25]
+
+
+def test_attached_robber_confirmation_matches_the_raised_destination_marker():
+    scene = _scene("robber-preview")
+    position = read_attached_position(scene)
+    action = Action("MOVE_ROBBER", target=3, partner=3)
+    points = {action: position.robber_targets[3]}
+    assert read_attached_confirmation(scene, points, 66.78) == (action, (159.5, 260.2))
+    assert read_attached_confirmation(scene, {action: position.robber_targets[4]}, 66.78) is None
+
+
+@pytest.mark.parametrize(("pace", "scenario"), (
+    (False, "normal"), (True, "normal"), (False, "shifted"),
+    (False, "missed selections"), (True, "deselected"), (False, "unmatched preview"),
+    (False, "retry limit"), (False, "unconfirmed placement"), (False, "persistent retries"),
+))
+def test_attached_watcher_stages_a_settlement_without_screenshot(monkeypatch, pace, scenario):
+    initial = _scene("board")
+    selected = _scene("preview")
+    shifted_scene = [{
+        **item,
+        "point": [item["point"][0], item["point"][1] - 500],
+        "bounds": [item["bounds"][0], item["bounds"][1] - 500, *item["bounds"][2:]],
+    } for item in selected]
+    placed = initial + [
+        {**next(item for item in selected if item["name"] == "settlement_red"), "path": [0, 302]}
+    ]
+    position = read_attached_position(initial)
+    x, y = position.vertex_points[30]
+    next(item for item in placed if item["path"] == [0, 302]).update({
+        "point": [x - 14.83, y - 19.28],
+        "bounds": [x - 14.83, y - 19.28, 29.66, 29.66],
+    })
+    unmatched_preview = [item for item in selected if item["name"] != "icon_highlight_circle_white"]
+    selections = {
+        "missed selections": 3,
+        "deselected": 2,
+        "unmatched preview": 2,
+        "persistent retries": 6,
+    }.get(scenario, 1)
+    now = 0.0
+
+    def wait(seconds):
+        nonlocal now
+        now += seconds
+
+    monkeypatch.setattr(staged_execution, "time", SimpleNamespace(monotonic=lambda: now))
+
+    class Transport:
+        def __init__(self):
+            self.clicks = []
+            self.trace = []
+            self.reads_since_click = 0
+            self.page = SimpleNamespace(evaluate=self.evaluate)
+            self.input_pause = (lambda: self.trace.append("pause")) if pace else None
+
+        def _check(self):
+            return "https://colonist.io"
+
+        def evaluate(self, script):
+            assert script == INSTALL_RENDER_OBSERVER
+            return True
+
+        def read_attached_frame(self):
+            self.trace.append("read")
+            self.reads_since_click += 1
+            count = len(self.clicks)
+            done = count == selections + 1 and scenario not in ("retry limit", "unconfirmed placement")
+            players = (
+                CanvasPlayer("red", True, int(done), 0, 0, 0, 0),
+                CanvasPlayer("blue", False, 1, 0, 0, 0, 1),
+                CanvasPlayer("orange", False, 0, 0, 0, 0, 0),
+                CanvasPlayer("green", False, 1, 0, 0, 0, 1),
+            )
+            ledger = CanvasLedger(
+                "Place Road" if done else "Place Settlement", "red", (19,) * 5, 25, players, ZERO
+            )
+            if done:
+                return ledger, placed
+            if scenario == "shifted" and count == self.reads_since_click == 1:
+                return ledger, shifted_scene
+            if scenario == "deselected" and count == self.reads_since_click == 1:
+                return ledger, selected
+            if scenario == "unmatched preview" and count == 1 and self.reads_since_click <= 4:
+                assert self.clicks == [points[target]]
+                return ledger, unmatched_preview
+            if scenario == "retry limit" or count < selections:
+                return ledger, initial
+            return ledger, selected
+
+        def click(self, x, y):
+            if scenario == "unmatched preview" and len(self.clicks) == 1:
+                assert self.reads_since_click > 4
+            self.trace.append("click")
+            self.clicks.append((x, y))
+            self.reads_since_click = 0
+
+    transport = Transport()
+    reader = AttachedFrames(transport, 0)
+    target = Action("BUILD_SETTLEMENT", target=30)
+    initial_view = reader.read(reader.capture_evidence()).capture.observation
+    points, _ = _bindings(initial_view, reader._position)
+    adapter = StagedBrowserAdapter(
+        transport=reader,
+        reader=reader,
+        calibration=ScreenCalibration(((1, 0, 0), (0, 1, 0))),
+        authorized=True,
+        enabled=True,
+        max_captures=24,
+        persistent_actions=scenario == "persistent retries",
+        poll_interval=1,
+        wait=wait,
+    )
+    outcome = adapter.play_action(SimpleNamespace(act=lambda _: target))
+    if scenario == "retry limit":
+        assert outcome.status == "ambiguous"
+        assert transport.clicks == [points[target]] * 4
+    else:
+        expected = "ambiguous" if scenario == "unconfirmed placement" else "committed"
+        assert outcome.status == expected, outcome.reason
+        assert transport.clicks == [points[target]] * selections + [(192.9, 370.5)]
+    if pace:
+        # Focus can change after the pause, so a planned click may be abandoned.
+        assert transport.trace.count("pause") >= len(transport.clicks)
+        for index, event in enumerate(transport.trace):
+            if event == "click":
+                assert transport.trace[index - 2:index] == ["pause", "read"]
+
+
+def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypatch):
+    transport = SimpleNamespace()
+    delays = []
+
+    @contextmanager
+    def match(_):
+        yield transport
+
+    def watcher(args, *_, **kwargs):
+        assert args.idle_timeout is None
+        assert kwargs["persistent_actions"]
+        for _ in range(5):
+            transport.input_pause()
+        return 0
+
+    monkeypatch.setattr(solo, "_official_match", match)
+    monkeypatch.setattr(solo, "AttachedFrames", lambda *args, **kwargs: SimpleNamespace(
+        close=lambda: None, after_action=None, with_policy=None, expire_quote=None,
+    ))
+    monkeypatch.setattr(solo, "run_watcher", watcher)
+    monkeypatch.setattr(solo, "sleep", delays.append)
+
+    def run():
+        delays.clear()
+        assert solo.main(["--play", "--attach", "9222", "https://colonist.io/#test"]) == 0
+        return tuple(delays)
+
+    first = run()
+    assert len(set(first)) > 1
+    assert all(0.25 <= delay <= 0.50 for delay in first)
+    assert first == run()
+
+
+def test_handback_discards_stale_intent_and_rechecks_the_attached_board():
+    scene = _scene("board")
+    players = tuple(
+        CanvasPlayer(color, color == "red", points, 0, 0, 0, points)
+        for color, points in (("red", 0), ("blue", 1), ("orange", 0), ("green", 1))
+    )
+    ledger = CanvasLedger("Place Settlement", "red", (19,) * 5, 25, players, ZERO)
+    transport = SimpleNamespace(
+        timeout_ms=500,
+        _check=lambda: None,
+        _check_read=lambda: None,
+        page=SimpleNamespace(evaluate=lambda script: script == INSTALL_RENDER_OBSERVER),
+        read_attached_frame=lambda: (ledger, scene),
+    )
+    reader = AttachedFrames(transport, 0, normal=True)
+    before = reader.read(reader.capture_evidence()).capture.observation
+    reader.intent = object()
+    seen = []
+    policy = SimpleNamespace(act=lambda view: view.legal_actions[0])
+
+    assert reader.resume_policy(policy, verify_handoff=seen.append) is reader.market
+    (after,) = seen
+    assert reader.intent is None
+    assert (after.board, after.player_id) == (before.board, before.player_id)
+    assert after.context.version > before.context.version
+    assert after.legal_actions == before.legal_actions
+
+
+@pytest.mark.parametrize("winner", ("red", "blue"))
+def test_attached_game_end_requires_the_visible_winning_score(winner):
+    scene = _scene("board")
+    position = read_attached_position(scene)
+    added = (7, 13, 18, 25, 31, 42, 50)
+    for vertex in added if winner == "red" else added[:-1]:
+        x, y = position.vertex_points[vertex]
+        scene.append({
+            "path": [0, 300 + vertex],
+            "name": f"city_{winner}" if vertex in (7, 13) else f"settlement_{winner}",
+            "point": [x - 14.83, y - 19.28],
+            "bounds": [x - 14.83, y - 19.28, 29.66, 29.66],
+            "alpha": 1,
+        })
+    players = (
+        CanvasPlayer("red", True, 9 if winner == "red" else 0, 0, int(winner == "red"), 0, 0),
+        CanvasPlayer("blue", False, 1 if winner == "red" else 9, 0, int(winner == "blue"), 0, 1),
+        CanvasPlayer("orange", False, 0, 0, 0, 0, 0),
+        CanvasPlayer("green", False, 1, 0, 0, 0, 1),
+    )
+    ledger = CanvasLedger(
+        "Game End", winner, (19,) * 5, 24, players, ZERO, (0, 0, 0, 0, int(winner == "red")),
+        winner_color=winner, winner_score=10 if winner == "blue" else None,
+    )
+    transport = SimpleNamespace(
+        _check=lambda: "https://colonist.io",
+        page=SimpleNamespace(evaluate=lambda script: script == INSTALL_RENDER_OBSERVER),
+        read_attached_frame=lambda: (ledger, scene),
+    )
+    reader = AttachedFrames(transport, 0, normal=True)
+    assert reader.read(reader.capture_evidence()).capture.observation.context.kind == "GAME_END"
+    assert (reader.winner, reader.winner_score) == ((0, 10) if winner == "red" else (1, 10))
