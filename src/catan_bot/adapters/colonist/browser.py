@@ -67,6 +67,7 @@ class PlaywrightTransport:
     def __init__(self, page: Any, *, timeout_ms: int = 10_000):
         self.page = page
         self.timeout_ms = _timeout(timeout_ms)
+        self.input_pause = None
         self._closed = False
         page.set_default_timeout(self.timeout_ms)
         page.set_default_navigation_timeout(self.timeout_ms)
@@ -79,9 +80,14 @@ class PlaywrightTransport:
             raise BrowserConnectionError("browser is disconnected")
         return _origin(self.page.url)
 
+    def _check_before_input(self) -> str:
+        return self._check()
+
     def screenshot(self) -> bytes:
         before_origin = self._check()
-        result = self.page.screenshot(type="png", full_page=False, timeout=self.timeout_ms)
+        result = self.page.screenshot(
+            type="png", full_page=False, scale="css", timeout=self.timeout_ms
+        )
         if self._check() != before_origin:
             raise BrowserConnectionError("page origin changed while capturing")
         if not isinstance(result, bytes) or not result.startswith(_PNG_SIGNATURE):
@@ -89,7 +95,7 @@ class PlaywrightTransport:
         return result
 
     def click(self, x: float, y: float) -> None:
-        self._check()
+        self._check_before_input()
         if any(
             isinstance(value, bool)
             or not isinstance(value, Real)
@@ -121,22 +127,25 @@ class PlaywrightTransport:
             raise ValueError("drag coordinates must be finite nonnegative numbers")
         if type(steps) is not int or steps <= 0:
             raise ValueError("drag steps must be a positive integer")
-        origin = self._check()
+        origin = self._check_before_input()
 
-        def check_origin() -> None:
-            if self._check() != origin:
+        def check_origin(*, before_input: bool = False) -> None:
+            check = self._check_before_input if before_input else self._check
+            if check() != origin:
                 raise BrowserConnectionError("page origin changed while dragging")
 
         pressed = False
         try:
-            check_origin()
+            check_origin(before_input=True)
             self.page.mouse.move(float(start_x), float(start_y))
-            check_origin()
-            check_origin()
+            check_origin(before_input=True)
+            check_origin(before_input=True)
             # A failing down call may already have pressed the public mouse.
             pressed = True
             self.page.mouse.down()
             check_origin()
+            if self.input_pause is not None:
+                self.input_pause()
             check_origin()
             self.page.mouse.move(float(end_x), float(end_y), steps=steps)
             check_origin()

@@ -139,12 +139,14 @@ class UITradeRow:
     revision: int
     responses: tuple[UITradeResponse, ...] = ()
     controls: tuple[UIControl, ...] = ()
+    parent_offer_id: str | None = None
 
     def __post_init__(self):
         _identity(self.row_id, "row_id")
         _identity(self.offer_id, "offer_id")
         _integer(self.proposer, "proposer")
         _integer(self.revision, "revision")
+        _optional_identity(self.parent_offer_id, "parent_offer_id")
         object.__setattr__(self, "give", resource_vector(self.give))
         object.__setattr__(self, "receive", resource_vector(self.receive))
         responses = _sequence(self.responses, UITradeResponse, "responses")

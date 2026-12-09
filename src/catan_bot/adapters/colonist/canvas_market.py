@@ -1,0 +1,456 @@
+"""Use the shared policy market hooks for visible Colonist player offers."""
+
+from __future__ import annotations
+
+from dataclasses import replace
+from time import monotonic
+
+from ...contracts import RESOURCES, Action, DecisionContext, TradeOffer
+from ...dynamic_market import Quote, QuoteRequest, TurnLedger
+from ...trades import validate_trade_offer
+from ..errors import PerceptionError
+from .canvas_counter import TAKE_COUNTER, choose_counter, counter_receipts, verify_counter_choice
+from .canvas_turn import robber_policy_view, tool_point
+from .seat import _valid_quote
+
+
+class CanvasMarket:
+    def __init__(self, policy):
+        self.policy = policy
+        self.history = TurnLedger()
+        self.skip_offer_turn = None
+        self.proposal = None
+        self.outstanding = None
+        self._proposal_key = None
+        self.resolve_after = None
+        self._partner_key = None
+        self._partner_action = None
+        self._quote_feed = None
+        self._counter_choices = {}
+        self.counter_selection = None
+        self.replied = set()
+        self._reply_view = None
+        self._reply_action = None
+        self._discard_view = None
+        self._discard_action = None
+
+    def discard(self, view):
+        if view == self._discard_view:
+            return self._discard_action
+        draft = list(view.hand)
+        roll = next((e for e in reversed(view.events) if e.kind == "DICE_ROLL"), None)
+        if roll is None or roll.actor is None or roll.count != 7:
+            raise PerceptionError("the live discard has no verified roll of seven")
+        discard = getattr(self.policy, "discard", None)
+        if callable(discard):
+            decision = replace(view, context=replace(view.context, turn_owner=roll.actor))
+            action = discard(decision)
+            if (
+                action.kind != "DISCARD_BATCH"
+                or sum(action.give) != view.context.discard_remaining
+                or any(count > held for count, held in zip(action.give, view.hand, strict=True))
+            ):
+                raise PerceptionError("policy selected a discard outside the remaining hand")
+            self._discard_view, self._discard_action = view, action
+            return action
+        for left in range(view.context.discard_remaining, 0, -1):
+            menu = tuple(
+                Action("DISCARD_RESOURCE", resource=resource)
+                for resource, n in zip(RESOURCES, draft, strict=True)
+                if n
+            )
+            decision = replace(
+                view,
+                hand=tuple(draft),
+                legal_actions=menu,
+                players=tuple(
+                    replace(player, resource_count=sum(draft))
+                    if player.player_id == view.player_id
+                    else player
+                    for player in view.players
+                ),
+                bank=(
+                    tuple(
+                        stock + before - current
+                        for stock, before, current in zip(
+                            view.bank,
+                            view.hand,
+                            draft,
+                            strict=True,
+                        )
+                    )
+                    if view.bank is not None
+                    else None
+                ),
+                context=replace(view.context, turn_owner=roll.actor, discard_remaining=left),
+            )
+            action = self.policy.act(decision)
+            if action not in menu:
+                raise PerceptionError("policy selected a discard outside the remaining hand")
+            draft[RESOURCES.index(action.resource)] -= 1
+        give = tuple(n - left for n, left in zip(view.hand, draft, strict=True))
+        self._discard_view = view
+        self._discard_action = Action("DISCARD_BATCH", give=give)
+        return self._discard_action
+
+    def incoming(self, view, ledger, ids):
+        guest_color = next(p.color for p in ledger.players if p.guest)
+        if self.outstanding is not None or ledger.prompt != "Answer Trade":
+            return None
+        incoming = [
+            row
+            for row in ledger.offers
+            if row.recipient == guest_color
+            and row.row_id
+            and row.replies
+            and row.row_id not in self.replied
+            and not any(color == guest_color for color, _ in row.responses)
+        ]
+        if not incoming:
+            return None
+        # A counteroffer during the guest's turn is a different negotiation.
+        roll = next((e for e in reversed(view.events) if e.kind == "DICE_ROLL"), None)
+        row = next(
+            (r for r in incoming if roll is not None and ids[r.proposer] == roll.actor), None
+        )
+        if row is None:
+            return None
+        proposer = ids[row.proposer]
+        offer = TradeOffer(row.row_id, proposer, view.player_id, row.give, row.receive)
+        context = DecisionContext(
+            "TRADE_RESPONSE",
+            view.player_id,
+            proposer,
+            view.context.version,
+            view.context.turn_number,
+            has_rolled=True,
+            offer=offer,
+        )
+        directed = replace(view, context=context, legal_actions=())
+        actions = {}
+        reply_assets = {"icon_check": "ACCEPT_TRADE", "icon_x": "REJECT_TRADE"}
+        for asset, point in row.replies:
+            kind = reply_assets.get(asset)
+            if kind is not None and (
+                kind != "ACCEPT_TRADE"
+                or validate_trade_offer(
+                    offer,
+                    directed,
+                    context,
+                )
+            ):
+                actions[Action(kind, offer_id=row.row_id)] = point
+        if not actions:
+            return None
+        directed = replace(directed, legal_actions=tuple(actions))
+        if directed != self._reply_view:
+            allow_counter = row.counter is not None and ledger.composer is None
+            reply = getattr(self.policy, "reply_to_offer", None)
+            if callable(reply):
+                selected = reply(directed, allow_counter=allow_counter)
+                if selected not in actions and (
+                    not allow_counter or not verify_counter_choice(directed, selected)
+                ):
+                    raise PerceptionError("policy returned an unavailable incoming trade reply")
+            else:
+                selected = self.policy.act(directed)
+                if selected not in actions:
+                    raise PerceptionError("policy returned an unavailable incoming trade reply")
+                if selected.kind == "REJECT_TRADE" and allow_counter:
+                    counter = choose_counter(self.policy, directed)
+                    if counter is not None:
+                        selected = counter
+            self._reply_view, self._reply_action = directed, selected
+        selected = self._reply_action
+        if selected not in actions:
+            if row.counter is None or ledger.composer is not None:
+                return None
+            directed = replace(directed, legal_actions=(selected,))
+            return directed, ((selected, row.counter),)
+        return directed, ((selected, actions[selected]),)
+
+    def offer_action(self, view, ledger):
+        if view.context.actor != view.player_id:
+            return None
+        if self.outstanding is not None:
+            return None
+        propose = getattr(self.policy, "propose_quote", None)
+        if (
+            not callable(propose)
+            or view.context.kind != "PLAY_TURN"
+            or not view.context.has_rolled
+            or view.context.free_roads
+            or view.context.offer
+            or self.skip_offer_turn == view.context.turn_number
+            or not any(view.hand)
+            or Action("END_TURN") not in view.legal_actions
+            or ledger.prompt != "Your Turn"
+            or ledger.composer
+            or ledger.offers
+            or tool_point(ledger, "icon_trade") is None
+        ):
+            return None
+        if view != self._proposal_key:
+            self._proposal_key = view
+            self.proposal = None
+            history = self.history.history_for(view)
+            if not history.remaining:
+                return None
+            terms = propose(view, history)
+            if terms is None:
+                return None
+            if not isinstance(terms, QuoteRequest):
+                raise PerceptionError("policy returned an invalid live quote")
+            quote = Quote(
+                "draft",
+                view.context.version,
+                view.context.turn_number,
+                view.player_id,
+                terms.audience,
+                terms.give,
+                terms.receive,
+            )
+            if not _valid_quote(view, quote):
+                raise PerceptionError("policy returned an unfunded or ineligible live quote")
+            if all(
+                (seat, terms.give, terms.receive) in history.attempted for seat in terms.audience
+            ):
+                return None
+            self.proposal = terms
+        if self.proposal is None:
+            return None
+        return Action("OFFER_TRADE", give=self.proposal.give, receive=self.proposal.receive)
+
+    def posted(self, view, action, row, *, feed):
+        terms = self.proposal
+        if (
+            self.outstanding is not None
+            or terms is None
+            or row.row_id is None
+            or (action.give, action.receive) != (terms.give, terms.receive)
+            or (row.give, row.receive) != (terms.give, terms.receive)
+        ):
+            raise PerceptionError("live offer was acknowledged without its submitted quote")
+        token = self.history.submitted(view, terms)
+        self.outstanding = (row.row_id, terms, token)
+        self._quote_feed = feed
+        self.resolve_after = monotonic() + 4
+        self.proposal = None
+
+    def refused(self, view, action):
+        terms = self.proposal
+        if (
+            self.outstanding is not None or terms is None
+            or (action.give, action.receive) != (terms.give, terms.receive)
+        ):
+            raise PerceptionError("refused offer does not match the prepared quote")
+        token = self.history.submitted(view, terms)
+        for seat in terms.audience:
+            self.history.decline(token, seat, terms.give, terms.receive)
+        self._proposal_key = self.proposal = None
+
+    def finalize(self, view, ledger, ids):
+        if self.outstanding is None or view.player_id != view.context.actor:
+            return None
+        row_id, terms, _ = self.outstanding
+        row = next((row for row in ledger.offers if row.row_id == row_id), None)
+        if row is None or ids[row.proposer] != view.player_id:
+            return None
+        if (row.give, row.receive) != (terms.give, terms.receive):
+            raise PerceptionError("the posted quote's visible terms changed")
+        willing = tuple(ids[color] for color, _ in row.willing if ids[color] in terms.audience)
+        key = (view, row.row_id, willing)
+        if key != self._partner_key:
+            self._partner_action = self._choose_partner(view, row, terms, willing)
+            self._partner_key = key
+        return self._partner_action
+
+    def _choose_partner(self, view, row, terms, willing):
+        if not willing:
+            return None
+        quote = Quote(
+            row.row_id,
+            view.context.version,
+            view.context.turn_number,
+            view.player_id,
+            terms.audience,
+            terms.give,
+            terms.receive,
+        )
+        if not _valid_quote(view, quote):
+            raise PerceptionError("the live quote is no longer funded")
+        choose = getattr(self.policy, "choose_partner", None)
+        partner = (
+            choose(view, quote, willing)
+            if callable(choose)
+            else next(seat for seat in terms.audience if seat in willing)
+        )
+        if partner is None:
+            return None
+        if partner not in willing or type(partner) is not int:
+            raise PerceptionError("policy selected a bot without a matching visible acceptance")
+        return Action(
+            "FINALIZE_TRADE",
+            partner=partner,
+            give=terms.give,
+            receive=terms.receive,
+            offer_id=row.row_id,
+        )
+
+    def _counter_inputs(self, view, ledger, ids):
+        if self.outstanding is None or view.context.actor != view.player_id:
+            return None
+        parent_id, terms, token = self.outstanding
+        if (
+            view.context.turn_number != token.turn
+            or view.context.turn_owner != view.player_id
+            or not view.context.has_rolled
+        ):
+            return None
+        parent = next((row for row in ledger.offers if row.row_id == parent_id), None)
+        if parent is None or ids[parent.proposer] != view.player_id or (
+            parent.give, parent.receive
+        ) != (terms.give, terms.receive):
+            return None
+        guest = next(p for p in ledger.players if p.guest)
+        names = {p.color: " ".join((p.name or "").split()) for p in ledger.players}
+        if len(set(names.values())) != len(names):
+            return None
+        receipts = counter_receipts(self._quote_feed, ledger.feed)
+        for row in ledger.offers:
+            if (
+                row.row_id in (None, parent_id)
+                or row.recipient != guest.color
+                or ids[row.proposer] not in terms.audience
+                or not names[guest.color]
+                or not names[row.proposer]
+                or (row.receive, row.give) == (terms.give, terms.receive)
+                or any(color == guest.color for color, _ in row.responses)
+                or sum(other.proposer == row.proposer and other.recipient == row.recipient
+                       and other.give == row.give and other.receive == row.receive
+                       for other in ledger.offers) != 1
+                or receipts.count(
+                    (names[row.proposer], names[guest.color], row.give, row.receive)
+                ) != 1
+            ):
+                continue
+            point = next((point for asset, point in row.replies if asset == "icon_check"), None)
+            if point is None:
+                continue
+            partner = ids[row.proposer]
+            offer = TradeOffer(row.row_id, partner, view.player_id, row.give, row.receive)
+            context = replace(view.context, kind="TRADE_RESPONSE", turn_owner=partner, offer=offer)
+            accept = Action("ACCEPT_TRADE", offer_id=row.row_id)
+            reject = Action("REJECT_TRADE", offer_id=row.row_id)
+            reply = replace(view, context=context, legal_actions=(reject, accept))
+            if not validate_trade_offer(offer, reply, context):
+                continue
+            yield row, point, offer, reply, accept
+
+    def accept_counter(self, view, ledger, ids):
+        self.counter_selection = None
+        for row, point, offer, reply, accept in self._counter_inputs(view, ledger, ids):
+            prior_view, response = self._counter_choices.get(row.row_id, (None, None))
+            if reply != prior_view:
+                response = self.policy.act(reply)
+                if response not in reply.legal_actions:
+                    raise PerceptionError("policy returned an unavailable counteroffer reply")
+                self._counter_choices[row.row_id] = (reply, response)
+            if response == accept:
+                action = Action(
+                    TAKE_COUNTER, offer_id=row.row_id, partner=offer.proposer,
+                    give=row.receive, receive=row.give,
+                )
+                self.counter_selection = (action, self.outstanding[0])
+                return action, point
+        return None
+
+    def select_live_deal(self, view, ledger, ids):
+        """Offer the policy both exact visible prices and the option to pass."""
+        row_id, terms, _ = self.outstanding
+        parent = next((row for row in ledger.offers if row.row_id == row_id), None)
+        if parent is None or view.context.actor != view.player_id:
+            return None
+        if (ids[parent.proposer], parent.give, parent.receive) != (view.player_id, terms.give, terms.receive):
+            raise PerceptionError("the posted quote's visible terms changed")
+        revisions = {offer: point for _, point, offer, _, _ in self._counter_inputs(view, ledger, ids)}
+        revised_seats = {offer.proposer for offer in revisions}
+        willing = {ids[color]: point for color, point in parent.willing
+                   if ids[color] in terms.audience and ids[color] not in revised_seats}
+        replied = revised_seats | willing.keys() | {ids[color] for color, _ in parent.responses}
+        if not set(terms.audience) <= replied and not self.withdrawable():
+            return None
+        if not willing and not revisions:
+            return None
+        quote = Quote(row_id, view.context.version, view.context.turn_number, view.player_id,
+                      terms.audience, terms.give, terms.receive)
+        if not _valid_quote(view, quote):
+            raise PerceptionError("the live quote is no longer funded")
+        key = (view, quote, tuple(willing), tuple(revisions))
+        if key != self._partner_key:
+            self._partner_action = self.policy.choose_visible_deal(view, quote, tuple(willing), tuple(revisions))
+            self._partner_key = key
+        chosen = self._partner_action
+        if chosen is None:
+            self.resolve_after = monotonic()
+            return None
+        if chosen in revisions:
+            action = Action(TAKE_COUNTER, offer_id=chosen.offer_id, partner=chosen.proposer,
+                            give=chosen.receive, receive=chosen.give)
+            self.counter_selection = (action, row_id)
+            return action, revisions[chosen]
+        if chosen not in tuple(quote.for_seat(seat) for seat in willing):
+            raise PerceptionError("policy selected a price outside the visible trade menu")
+        action = Action("FINALIZE_TRADE", partner=chosen.recipient, give=chosen.give,
+                        receive=chosen.receive, offer_id=row_id)
+        return action, willing[chosen.recipient]
+
+    def settled(self, result, *, counter_binding=None):
+        if self.outstanding is None:
+            raise PerceptionError("no tracked player quote matches the transfer")
+        row_id, terms, token = self.outstanding
+        action = result.action
+        bound = (
+            counter_binding == (action, row_id)
+            if action.kind == TAKE_COUNTER
+            else row_id == action.offer_id and (action.give, action.receive) == (terms.give, terms.receive)
+        )
+        if not bound or action.partner not in terms.audience:
+            raise PerceptionError("the player-trade transfer changed quote or partner")
+        quote = Quote(
+            action.offer_id,
+            result.starting_version,
+            result.observation.context.turn_number,
+            result.observation.player_id,
+            terms.audience,
+            action.give,
+            action.receive,
+        )
+        if not self.history.settle(token, quote.for_seat(action.partner)):
+            raise PerceptionError("the confirmed player trade has no pending ledger entry")
+        self.withdrawn()
+
+    def withdrawable(self):
+        return self.outstanding is not None and monotonic() >= self.resolve_after
+
+    def withdrawn(self):
+        self.outstanding = None
+        self.resolve_after = None
+        self.counter_selection = None
+        self._quote_feed = None
+        self._counter_choices.clear()
+
+    def act(self, view):
+        if view.context.kind == "MOVE_ROBBER":
+            return self.policy.act(robber_policy_view(view))
+        # Quote/partner hooks already made the market decisions from this exact frame.
+        if self._reply_view is not None and replace(
+            view, legal_actions=self._reply_view.legal_actions
+        ) == self._reply_view:
+            return self._reply_action
+        special = tuple(
+            a
+            for a in view.legal_actions
+            if a.kind in ("OFFER_TRADE", "FINALIZE_TRADE", TAKE_COUNTER, "DISCARD_BATCH")
+        )
+        return special[0] if len(special) == 1 else self.policy.act(view)

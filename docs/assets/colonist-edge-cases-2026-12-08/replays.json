@@ -1,0 +1,189 @@
+{
+  "format": "catan-bot.colonist-visible-cases",
+  "version": 1,
+  "capture_date": "2026-12-08",
+  "rules": "Base four-player",
+  "capture_scope": "Visible checkpoints in three human-controlled guest games against built-in bots",
+  "sessions": {
+    "guest-easy": "Play vs. Bots with three Easy bots",
+    "private": "Private room with one Hard and two Medium bots, Friendly Robber and Balanced Dice disabled",
+    "card-follow-up": "Private room with three Easy bots, visible bank, 12 points to win, discard threshold 20, Friendly Robber off, and Balanced Dice on"
+  },
+  "resource_order": ["WOOD", "BRICK", "SHEEP", "WHEAT", "ORE"],
+  "cases": [
+    {
+      "id": "counteroffer-submitted",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "counter-02-prefilled-composer.jpg", "observed": "The pencil opens a composer with the original price, giving one lumber and receiving one brick from the guest perspective."},
+        {"image": "counter-03-price-edited.jpg", "observed": "Adding another brick changes only the counter draft."},
+        {"image": "counter-08-reconnected.jpg", "observed": "After a later submission, the log identifies Darcey as the target of a counter offering one lumber for two brick. The original offer row is still displayed. No payment is visible."}
+      ],
+      "result": {"counter_give": [1, 0, 0, 0, 0], "counter_receive": [0, 2, 0, 0, 0], "payment_verified": false}
+    },
+    {
+      "id": "counteroffer-parent-closed",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "counter-03-price-edited.jpg", "observed": "The guest has an edited draft while the parent offer is visible."},
+        {"image": "counter-04-submitted.jpg", "observed": "Submitting after the row closed shows Original trade closed. The guest is now prompted to roll, with no transfer."}
+      ],
+      "result": {"message": "Original trade closed", "hand_delta": [0, 0, 0, 0, 0]}
+    },
+    {
+      "id": "counteroffer-unfunded-parent",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "counter-09-unfunded-original.jpg", "observed": "The original requests one brick the guest does not have. The accept check is disabled and the pencil is available."}
+      ]
+    },
+    {
+      "id": "withdraw-one-of-two-offers",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "proposal-03-second-price.jpg", "observed": "One offer gives ore for wool and a second gives lumber for wool. The first row already has a willing green partner."},
+        {"image": "proposal-04-only-second-withdrawn.jpg", "observed": "Using the second row's X removes that row and preserves the first row's willingness marker."},
+        {"image": "proposal-05-first-row-paid.jpg", "observed": "Choosing the green check on the first row pays one ore for one wool to Allain."}
+      ],
+      "result": {"hand_delta": [0, 0, 1, 0, -1]}
+    },
+    {
+      "id": "choose-among-willing-partners",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "proposal-06-two-willing-partners.jpg", "observed": "Darcey and Allain both have checks on the same wool-for-grain offer."},
+        {"image": "proposal-07-darcey-selected.jpg", "observed": "Choosing Darcey's check pays only Darcey. The log names Darcey as the counterparty."}
+      ],
+      "result": {"hand_delta": [0, 0, -1, 1, 0], "counterparty": "Darcey"}
+    },
+    {
+      "id": "offer-no-counterparty-has-resource",
+      "session": "private",
+      "frames": [
+        {"image": "proposal-08-no-one-has-wanted-resource.jpg", "observed": "Submitting a wool-for-ore draft shows No one has wanted resource. The draft remains visible and no new offer row or payment appears."}
+      ],
+      "result": {"message": "No one has wanted resource"}
+    },
+    {
+      "id": "discard-edit-cap-confirm",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "discard-01-eight-hand-four-required.jpg", "observed": "An opponent's seven opens a forced discard with four required from eight held cards."},
+        {"image": "discard-02-two-lumber-selected.jpg", "observed": "Two lumber are in the draft and the check is disabled."},
+        {"image": "discard-04-cap-at-four.jpg", "observed": "Two lumber and two ore enable confirmation. Attempting to add a fifth card leaves four selected."},
+        {"image": "discard-05-revised-to-three.jpg", "observed": "Clicking a selected ore returns it to the draft hand and drops the selection to three."},
+        {"image": "discard-06-confirmed.jpg", "observed": "Restoring the fourth card and confirming produces one discard log entry; the guest hand is now four and Darcey proceeds with the robber."}
+      ],
+      "result": {"hand_before": [3, 0, 2, 0, 3], "discarded": [2, 0, 0, 0, 2], "hand_after": [1, 0, 2, 0, 1]}
+    },
+    {
+      "id": "year-of-plenty-before-roll",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "plenty-01-pre-roll-resource-picker.jpg", "observed": "Focus and drag opens the resource picker before the dice roll."},
+        {"image": "plenty-02-one-selected.jpg", "observed": "One selected brick leaves confirmation disabled."},
+        {"image": "plenty-03-two-of-same.jpg", "observed": "Selecting brick again makes two brick and enables confirmation."},
+        {"image": "plenty-04-cancelled.jpg", "observed": "The X cancels the draft, retains the development card, and restores Roll Dice."},
+        {"image": "plenty-05-committed-two-brick.jpg", "observed": "Reopening, selecting two brick, and confirming consumes the card and grants two brick. The guest returns to Roll Dice."}
+      ],
+      "result": {"action": {"kind": "PLAY_YEAR_OF_PLENTY", "resource": "BRICK", "second_resource": "BRICK"}, "hand_delta": [0, 2, 0, 0, 0]}
+    },
+    {
+      "id": "robber-retarget-and-no-victim",
+      "session": "private",
+      "frames": [
+        {"image": "knight-01-buy-turn-blocked.jpg", "observed": "Attempting to play the Knight on its purchase turn displays the timing rejection."},
+        {"image": "robber-01-first-preview.jpg", "observed": "On a later turn, the played Knight opens robber placement. An ore tile is selected but unconfirmed."},
+        {"image": "robber-02-retargeted-desert.jpg", "observed": "Selecting the desert moves the unconfirmed target. No robber movement is logged yet."},
+        {"image": "robber-03-no-victim-returned-to-roll.jpg", "observed": "Confirming moves the robber to the desert, logs No player to steal from, and returns to Roll Dice."}
+      ],
+      "result": {"target_terrain": "DESERT", "partner": null, "hand_delta": [0, 0, 0, 0, 0], "phase_after": "Roll Dice"}
+    },
+    {
+      "id": "monopoly-zero-transfer",
+      "session": "private",
+      "frames": [
+        {"image": "monopoly-01-picker-ore-all-in-bank.jpg", "observed": "The Monopoly resource picker is open while all 19 ore are in the bank."},
+        {"image": "monopoly-02-ore-selected.jpg", "observed": "Selecting ore enables the check even though no opponent has ore."},
+        {"image": "monopoly-04-committed-hand-unchanged.jpg", "observed": "The card is consumed and use is logged. The player's hand stays at one wool and the turn returns to Roll Dice."}
+      ],
+      "result": {"action": {"kind": "PLAY_MONOPOLY", "resource": "ORE"}, "hand_delta": [0, 0, 0, 0, 0], "bank_ore_before": 19, "bank_ore_after": 19}
+    },
+    {
+      "id": "specific-grain-port",
+      "session": "guest-easy",
+      "frames": [
+        {"image": "port-01-grain-harbor-built.jpg", "observed": "The guest builds a settlement at the grain port."},
+        {"image": "port-02-one-grain-not-enough.jpg", "observed": "One grain for one brick leaves the Bank Trade button disabled."},
+        {"image": "port-03-two-grain-enables-bank.jpg", "observed": "The second grain enables Bank Trade."},
+        {"image": "port-05-confirmed-bank-receipt.jpg", "observed": "After a reconnect and recomposition, the game logs a bank exchange of two grain for one brick and clears the composer."}
+      ],
+      "result": {"action": {"kind": "MARITIME_TRADE", "give": [0, 0, 0, 2, 0], "receive": [0, 1, 0, 0, 0]}}
+    },
+    {
+      "id": "generic-port-and-mixed-payment",
+      "session": "private",
+      "frames": [
+        {"image": "plenty-06-post-roll-picker.jpg", "observed": "Year of Plenty opens after rolling. Its two ore fund the subsequent harbor trade."},
+        {"image": "port-06-two-ore-not-enough.jpg", "observed": "Two ore for one wool leave Bank Trade disabled."},
+        {"image": "port-07-three-ore-enables-bank.jpg", "observed": "Three ore enable Bank Trade at the generic port."},
+        {"image": "port-08-three-for-one-settled.jpg", "observed": "The log confirms three ore to the bank for one wool. The composer clears."},
+        {"image": "port-09-mixed-three-stays-disabled.jpg", "observed": "On a later turn, two grain and one wool for one ore leave Bank Trade disabled despite three total cards."}
+      ],
+      "result": {"action": {"kind": "MARITIME_TRADE", "give": [0, 0, 0, 0, 3], "receive": [0, 0, 1, 0, 0]}}
+    },
+    {
+      "id": "road-building-after-roll",
+      "session": "card-follow-up",
+      "frames": [
+        {"image": "road-01-confirmation-draft.jpg", "observed": "Focus and drag opens the Road Building card confirmation during Your Turn."},
+        {"image": "road-02-cancel-retains-both-cards.jpg", "observed": "Cancel leaves both development cards held and does not enter free placement."},
+        {"image": "road-03-play-enters-free-road-mode.jpg", "observed": "Confirming consumes a card, highlights the legal edges, and enters Place 2 Roads."},
+        {"image": "road-04-first-edge-committed.jpg", "annotation": "road-04-first-edge-committed.annotation.json", "observed": "The first edge click commits the road, reduces piece stock to 12, and updates the prompt to Place 1 Road and the set of highlighted edges."},
+        {"image": "road-05-second-edge-complete.jpg", "observed": "A newly legal edge accepts the second road in one click. Piece stock drops to 11, the hand remains three wool, and Your Turn resumes."}
+      ],
+      "result": {"actions": ["PLAY_ROAD_BUILDING", "BUILD_ROAD", "BUILD_ROAD"], "hand_delta": [0, 0, 0, 0, 0], "roads_left_before": 13, "roads_left_after": 11, "phase_after": "Your Turn"}
+    },
+    {
+      "id": "road-building-before-roll",
+      "session": "card-follow-up",
+      "frames": [
+        {"image": "road-06-pre-roll-confirmation.jpg", "observed": "A second mature Road Building card opens its confirmation at Roll Dice on a later turn."},
+        {"image": "road-07-pre-roll-second-edge-returns-to-roll.jpg", "observed": "Two single-click placements consume two road pieces and no resources. The log records both roads and the prompt reverts to Roll Dice."}
+      ],
+      "result": {"actions": ["PLAY_ROAD_BUILDING", "BUILD_ROAD", "BUILD_ROAD"], "hand_delta": [0, 0, 0, 0, 0], "roads_left_before": 11, "roads_left_after": 9, "phase_after": "Roll Dice"}
+    },
+    {
+      "id": "year-of-plenty-one-wool-left",
+      "session": "card-follow-up",
+      "frames": [
+        {"image": "plenty-follow-up-02-one-wool-bank-open.jpg", "observed": "After a 2:1 ore trade, the visible bank has one wool and all other piles have cards. Wool is enabled in the Year of Plenty picker."},
+        {"image": "plenty-follow-up-03-selected-last-wool.jpg", "observed": "Selecting the last wool disables wool in the picker. The bank and hand stay unchanged in the draft."},
+        {"image": "plenty-follow-up-04-second-wool-refused.jpg", "observed": "A second click on wool leaves the selection at one and the confirmation check disabled."},
+        {"image": "plenty-follow-up-05-mixed-pair-enabled.jpg", "observed": "Adding one grain enables confirmation. The draft was then canceled to preserve the card for a later test."}
+      ],
+      "result": {"bank_before": [13, 9, 1, 14, 10], "bank_after": [13, 9, 1, 14, 10], "hand_delta": [0, 0, 0, 0, 0], "committed": false}
+    },
+    {
+      "id": "year-of-plenty-empty-brick-pile",
+      "session": "card-follow-up",
+      "setup": "Four 2:1 ore-port trades took the final four brick in one turn.",
+      "observations": [
+        "Brick was disabled when the picker opened. Clicking it added no card.",
+        "One lumber plus an attempt to select brick left confirmation disabled. Adding ore enabled confirmation."
+      ],
+      "frames": [
+        {"image": "plenty-follow-up-06-empty-brick-receipt.jpg", "observed": "The receipt records Year of Plenty and the withdrawal of one lumber and one ore. Brick stays at zero and Your Turn resumes."}
+      ],
+      "result": {"action": {"kind": "PLAY_YEAR_OF_PLENTY", "resource": "WOOD", "second_resource": "ORE"}, "bank_before": [14, 0, 5, 16, 12], "bank_after": [13, 0, 5, 16, 11], "hand_delta": [1, 0, 0, 0, 1], "phase_after": "Your Turn"}
+    },
+    {
+      "id": "longest-road-award-passes-to-longer-road",
+      "session": "card-follow-up",
+      "frames": [
+        {"image": "road-follow-up-award-passes.jpg", "observed": "Kelvin extends his road to six, one longer than Tila's. The log records the transfer and the scoreboard shows Kelvin holding Longest Road."}
+      ],
+      "result": {"previous_owner": "Tila", "new_owner": "Kelvin", "previous_owner_vp_delta": -2, "new_owner_vp_delta": 2}
+    }
+  ]
+}

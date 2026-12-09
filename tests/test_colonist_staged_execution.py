@@ -19,7 +19,7 @@ from catan_bot.adapters.colonist.staged_execution import (
     StagedCapture,
 )
 from catan_bot.adapters.colonist.ui import UIControl, UIState, UITradeResponse, UITradeRow
-from catan_bot.adapters.errors import PerceptionError
+from catan_bot.adapters.errors import InputNotDispatched, PerceptionError, PerceptionPending
 from catan_bot.board import BoardSpec, RulesConfig
 from catan_bot.contracts import (
     Action,
@@ -1180,6 +1180,16 @@ class OnlyLegalAction:
         return action
 
 
+@pytest.mark.parametrize("actor", [0, 1])
+def test_policy_can_refresh_when_the_fresh_frame_has_no_own_decision(actor):
+    view = snapshot().capture.observation
+    view = replace(view, context=replace(view.context, actor=actor), legal_actions=())
+    instance, transport, _ = adapter([route_frame(view, 10)])
+    with pytest.raises(PerceptionPending):
+        instance.play_action(OnlyLegalAction())
+    assert transport.gestures == []
+
+
 def test_routed_policy_blocks_changed_control_coordinates_before_input():
     action = Action("ROLL")
     view = replace(snapshot().capture.observation, legal_actions=(action,))
@@ -1192,6 +1202,20 @@ def test_routed_policy_blocks_changed_control_coordinates_before_input():
     result = instance.play_action(OnlyLegalAction())
     assert result.status == "blocked"
     assert transport.gestures == []
+
+
+@pytest.mark.parametrize("same_target", [False, True])
+def test_policy_waits_for_stale_placement_preview_to_clear(same_target):
+    action = Action("BUILD_SETTLEMENT", target=5)
+    preview = action if same_target else replace(action, target=6)
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    frame = route_frame(view, 10, action=preview, step=1)
+    instance, transport, _ = adapter([frame])
+
+    with pytest.raises(PerceptionPending, match="fresh first control"):
+        instance.play_action(OnlyLegalAction())
+    assert transport.gestures == []
+    assert not instance.needs_review
 
 
 @pytest.mark.parametrize("wrong_victim", [False, True])
@@ -1231,6 +1255,188 @@ def test_policy_route_waits_for_stable_commit_at_same_ui_revision():
     instance, transport, _ = adapter(frames)
     assert instance.play_action(OnlyLegalAction()).status == "committed"
     assert transport.gestures == [("click", 150, 160)]
+
+
+def test_persistent_action_waits_through_delays_and_retries_only_undispatched_input():
+    action = Action("ROLL")
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    after = replace(
+        view, context=replace(view.context, version=13, has_rolled=True),
+        events=(VisibleEvent(13, "DICE_ROLL", 0, count=7),),
+    )
+    before = route_frame(view, 10, action=action)
+    slow = PerceptionPending("temporary Chrome delay")
+    frames = [before, slow, slow, before, before, *([before, slow] * 12), route_frame(after, 11)]
+    instance, transport, waits = adapter(
+        frames, persistent_actions=True, max_captures=2, action_timeout=0.01,
+    )
+    read, click = instance.reader.read, transport.click
+    attempts = 0
+    decisions = 0
+
+    def read_frame(evidence):
+        frame = read(evidence)
+        if isinstance(frame, PerceptionPending):
+            raise frame
+        return frame
+
+    def dispatch(x, y):
+        nonlocal attempts
+        attempts += 1
+        if attempts == 1:
+            raise InputNotDispatched("the original browser tab was still reconnecting")
+        click(x, y)
+
+    class Policy:
+        def act(self, observation):
+            nonlocal decisions
+            decisions += 1
+            assert observation == view
+            return action
+
+    instance.reader.read = read_frame
+    transport.click = dispatch
+    assert instance.play_action(Policy()).status == "committed"
+    assert decisions == 1
+    assert len(waits) > 20
+    assert attempts == 2
+    assert transport.gestures == [("click", 150, 160)]
+
+
+@pytest.mark.parametrize("dispatched", [False, True])
+def test_persistent_action_hands_off_with_dispatch_certainty(monkeypatch, dispatched):
+    from catan_bot.adapters.colonist import staged_execution
+
+    action = Action("ROLL")
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    first = route_frame(view, 10, action=action)
+    waiting = route_frame(view, 11)
+    next_frame = first if dispatched else waiting
+    clock = iter((0, 1, 1, 1, 4, 4, 4, 4))
+    monkeypatch.setattr(staged_execution.time, "monotonic", lambda: next(clock, 4))
+    instance, transport, _ = adapter(
+        [first, next_frame, waiting, waiting, waiting],
+        persistent_actions=True, handoff_after=2,
+    )
+
+    outcome = instance.play_action(OnlyLegalAction())
+
+    assert outcome.action == action
+    assert "waiting too long" in outcome.reason
+    assert outcome.status == ("ambiguous" if dispatched else "blocked")
+    assert instance.needs_review is dispatched
+    assert transport.gestures == ([("click", 150, 160)] if dispatched else [])
+
+
+@pytest.mark.parametrize("kind", ("FINALIZE_TRADE", "MARITIME_TRADE"))
+def test_trade_handoff_alerts_early_without_repeating_an_unverified_confirmation(monkeypatch, kind):
+    from catan_bot.adapters.colonist import staged_execution
+
+    if kind == "MARITIME_TRADE":
+        action = Action(kind, give=(4, 0, 0, 0, 0), receive=RECEIVE)
+    else:
+        action = Action(kind, partner=1, give=GIVE, receive=RECEIVE, offer_id="offer")
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    if kind == "MARITIME_TRADE":
+        before = route_frame(view, 10, action=action)
+    else:
+        control = UIControl("partner-check", 10, action, "click", "row", 1)
+        row = UITradeRow(
+            "row", "offer", 0, GIVE, RECEIVE, 10, (UITradeResponse(1, "willing"),), (control,),
+        )
+        before = route_frame(view, 10, action=action, rows=(row,))
+    clock = iter((0, 1, 1, 1, 4))
+    monkeypatch.setattr(staged_execution.time, "monotonic", lambda: next(clock, 4))
+    instance, transport, _ = adapter([before, before], persistent_actions=True, handoff_after=12)
+
+    outcome = instance.play_action(OnlyLegalAction())
+
+    assert outcome.status == "ambiguous"
+    assert "waiting too long for the next action step or confirmation" in outcome.reason
+    assert transport.gestures == [("click", 150, 160)]
+
+
+@pytest.mark.parametrize("after_dispatch", [False, True])
+def test_persistent_action_stops_when_another_action_changes_the_decision(after_dispatch):
+    action = Action("ROLL")
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    changed = replace(
+        view,
+        context=replace(view.context, version=13, actor=1, turn_owner=1),
+        legal_actions=(),
+    )
+    before = route_frame(view, 10, action=action)
+    frames = [before, *([before] if after_dispatch else []), route_frame(changed, 11)]
+    instance, transport, _ = adapter(frames, persistent_actions=True)
+    outcome = instance.play_action(OnlyLegalAction())
+    assert outcome.status == ("ambiguous" if after_dispatch else "blocked")
+    assert transport.gestures == ([("click", 150, 160)] if after_dispatch else [])
+
+
+@pytest.mark.parametrize("bank_updates", [False, True])
+def test_year_of_plenty_picker_with_empty_brick_pile(bank_updates):
+    action = Action("PLAY_YEAR_OF_PLENTY", resource="WOOD", second_resource="ORE")
+    view = snapshot(phase="PLAY_TURN").capture.observation
+    view = replace(
+        view,
+        hand=(0, 4, 8, 1, 0),
+        bank=(14, 0, 5, 16, 12),
+        development=(1, 1, 0, 0, 0),
+        legal_actions=(
+            Action("PLAY_YEAR_OF_PLENTY", resource="WOOD"),
+            Action("PLAY_YEAR_OF_PLENTY", resource="BRICK", second_resource="ORE"),
+            action,
+        ),
+    )
+    after = replace(
+        view,
+        hand=(1, 4, 8, 1, 1),
+        bank=(13, 0, 5, 16, 11) if bank_updates else view.bank,
+        development=(1, 0, 0, 0, 0),
+        context=replace(view.context, version=13, has_played_development_card=True),
+        events=(VisibleEvent(13, "PLAY_YEAR_OF_PLENTY", 0),),
+        legal_actions=(Action("END_TURN"),),
+    )
+    before = route_frame(view, 10, action=action)
+    drag = UIControl("card", 10, action, "drag")
+    before = replace(
+        before, stages=(ActionStage(LocatedUIControl(drag, (150, 160)), drag_to=(260, 250)),)
+    )
+    frames = [before, before]
+    choices = ((21, 418), (136, 418), (211, 468))
+    for step, point in enumerate(choices, start=1):
+        frame = route_frame(view, 10 + step, action=action, step=step)
+        stages = (ActionStage(LocatedUIControl(frame.stages[0].control.control, point), step),)
+        frames.append(replace(frame, stages=stages))
+    frames.append(route_frame(after, 14))
+    instance, transport, _ = adapter(frames, drag=True)
+    result = instance.play_action(OnlyLegalAction())
+    assert transport.gestures == [("drag", 150, 160, 260, 250), *[("click", *p) for p in choices]]
+    assert result.status == ("committed" if bank_updates else "ambiguous")
+    assert instance.needs_review is (not bank_updates)
+
+
+@pytest.mark.parametrize("mutation", [None, "hand", "piece", "phase"])
+def test_free_road_commit_checks_cost_and_remaining_placements(mutation):
+    action = Action("BUILD_ROAD", target=4)
+    view = snapshot(kind=action.kind, phase="PLAY_TURN").capture.observation
+    view = replace(view, context=replace(view.context, free_roads=2))
+    after = replace(
+        view,
+        context=replace(view.context, version=13, free_roads=2 if mutation == "phase" else 1),
+        players=(
+            replace(view.players[0], roads_left=15 if mutation == "piece" else 14),
+            *view.players[1:],
+        ),
+        roads=(Road(4, 0),),
+        hand=(0, 0, 1, 1, 2) if mutation == "hand" else view.hand,
+        legal_actions=(Action("BUILD_ROAD", target=5),),
+    )
+    before = route_frame(view, 10, action=action)
+    instance, transport, _ = adapter([before, before, route_frame(after, 11)])
+    result = instance.play_action(OnlyLegalAction())
+    assert transport.gestures == [("click", 150, 160)]
+    assert result.status == ("committed" if mutation is None else "ambiguous")
 
 
 def test_policy_route_offer_submission_waits_for_the_exact_new_visible_row():

@@ -1,0 +1,570 @@
+"""Launch and bind the browser watcher to an official four-seat bot match."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from contextlib import contextmanager
+from dataclasses import asdict, replace
+from importlib import import_module
+from math import isfinite
+from random import Random
+from time import monotonic, sleep
+from urllib.parse import urlsplit
+
+from ..errors import InputNotDispatched, PerceptionError, PerceptionPending
+from .attached_board import READ_RENDER_SCENE
+from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
+from .autoplay import add_policy_options, run_watcher
+from .browser import (
+    DEFAULT_URL,
+    BrowserConnectionError,
+    PlaywrightSession,
+    PlaywrightTransport,
+    _start_playwright,
+)
+from .canvas_board import read_canvas_position
+from .canvas_ledger import READ_LEDGER, parse_ledger
+from .handoff import HumanHandoff
+from .seat import SEAT_POLICIES
+from .staged_execution import StagedCapture
+
+_READ_ATTACHED_FRAME = f"""
+    root => ({{
+        ...({READ_LEDGER})(root, true),
+        scene: ({READ_RENDER_SCENE})(),
+    }})
+"""
+_MODE_CARD = '[class*="cardsList-"] > [class*="card-"]:visible'
+_SEAT_AVATAR = (
+    '#ui-game [class*="avatarAndPoints-"] button[aria-haspopup="dialog"]:visible'
+    ' img[alt="bot"]:visible, '
+    '#ui-game [class*="avatarAndPoints-"] button[aria-haspopup="dialog"]:visible'
+    ' img[alt="Player avatar"]:visible'
+)
+_MODE_COUNTS = """
+    card => Array.from(card.querySelectorAll('img[alt="Players"], img[alt="bot"]'))
+                 .map(img => [img.alt, img.parentElement.innerText.trim()])
+"""
+_READ_SEATS = """
+    avatars => avatars.map(img => {
+        const seat = img.closest('button').parentElement.parentElement;
+        return [
+            img.alt,
+            seat.querySelector('[class*="username-"]')?.innerText.trim() || '',
+            Boolean(seat.querySelector('[class*="currentUser-"]')),
+        ];
+    })
+"""
+_MANUAL_START_MS = 180_000
+
+
+def _is_match_url(url):
+    parts = urlsplit(url)
+    return (
+        parts.scheme == "https"
+        and parts.netloc == "colonist.io"
+        and parts.path == "/"
+        and not parts.query
+        and bool(parts.fragment)
+    )
+
+
+class OfficialSoloTransport(PlaywrightTransport):
+    """Check match identity and the visible bot roster before each operation."""
+
+    @classmethod
+    def launch(cls, transport, *, manual_start=False):
+        from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
+        if transport._check() != DEFAULT_URL.rstrip("/") or transport.page.url != DEFAULT_URL:
+            raise PerceptionError("start an official bot game from the Colonist home page")
+        if manual_start:
+            return cls._wait_for_match(transport, manual_start=True)
+        page = transport.page
+        bots = page.locator("button[aria-pressed]:visible").filter(
+            has=page.get_by_role("img", name="Bots", exact=True)
+        )
+        guest = page.get_by_role("button", name="Continue as Guest", exact=True)
+        landing = page.locator("#landingpage_cta_playonline:visible")
+        login = page.get_by_role("button", name="Login", exact=True)
+        update = page.locator('[role="dialog"]:visible').filter(
+            has_text=re.compile(r"\bNew Update v[0-9]+\b")
+        )
+        membership = page.get_by_role("dialog").filter(
+            has=page.get_by_role("heading", name=re.compile(r"^Become a Member!"))
+        )
+
+        def dismiss_lobby_notices():
+            if update.is_visible():
+                controls = update.locator("button:visible")
+                if controls.count() != 1:
+                    raise PerceptionError("the Colonist update notice has no unique dismiss control")
+                controls.click()
+                update.wait_for(state="hidden")
+            if membership.is_visible():
+                close = membership.get_by_role("button", name="Close", exact=True)
+                if close.count() != 1:
+                    raise PerceptionError("the Colonist membership notice has no unique close control")
+                close.click()
+                membership.wait_for(state="hidden")
+
+        notices = update.or_(membership)
+        bots.or_(guest).or_(landing).or_(notices).first.wait_for(state="visible")
+        dismiss_lobby_notices()
+        if landing.is_visible():
+            landing.click()
+            bots.or_(guest).or_(notices).first.wait_for(state="visible")
+            dismiss_lobby_notices()
+        if not guest.is_visible() and login.is_visible():
+            try:
+                login.click(timeout=1500)
+            except PlaywrightTimeout:
+                previous_game = page.locator("#top-notification-container").get_by_text(
+                    re.compile(r"^(?:Disconnected from|Playing) 4 player game with id: \S+$")
+                )
+                if not previous_game.is_visible() or not login.is_enabled():
+                    raise
+                # The previous game's non-modal banner can cover Login.
+                # Use the visible button's normal keyboard activation.
+                login.press("Enter")
+            guest.wait_for(state="visible")
+        if guest.is_visible():
+            guest.click()
+            bots.or_(notices).first.wait_for(state="visible")
+            dismiss_lobby_notices()
+        if bots.get_attribute("aria-pressed") != "true":
+            bots.click()
+        mode = (
+            page.locator(_MODE_CARD)
+            .filter(has=page.get_by_role("heading", name="4 Player", exact=True))
+            .filter(has=page.get_by_role("img", name="bot", exact=True))
+        )
+        mode.wait_for(state="visible")
+        if (
+            page.url != DEFAULT_URL
+            or bots.get_attribute("aria-pressed") != "true"
+            or mode.evaluate(_MODE_COUNTS) != [["Players", "1"], ["bot", "3"]]
+        ):
+            raise PerceptionError("the official mode must show one player and three bots")
+        selected = mode.and_(page.locator('[class^="selected-"], [class*=" selected-"]'))
+        if not selected.is_visible():
+            mode.get_by_role("heading", name="4 Player", exact=True).click()
+            selected.wait_for(state="visible")
+        if (
+            page.url != DEFAULT_URL
+            or bots.get_attribute("aria-pressed") != "true"
+            or not selected.is_visible()
+            or selected.evaluate(_MODE_COUNTS) != [["Players", "1"], ["bot", "3"]]
+        ):
+            raise PerceptionError("the selected official mode must show one player and three bots")
+        dismiss_lobby_notices()
+        page.get_by_role("button", name="Start Game", exact=True).click()
+        return cls._wait_for_match(transport, guest=guest)
+
+    @classmethod
+    def _wait_for_match(cls, transport, *, guest=None, manual_start=False):
+        from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
+        page = transport.page
+        canvas = page.locator("#game-canvas")
+        try:
+            if manual_start:
+                canvas.wait_for(state="visible", timeout=_MANUAL_START_MS)
+            else:
+                canvas.or_(guest).first.wait_for(state="visible")
+            if guest is not None and guest.is_visible():
+                guest.click()
+                canvas.wait_for(state="visible")
+            page.locator(_SEAT_AVATAR).nth(3).wait_for(state="visible")
+        except PlaywrightTimeout as error:
+            if manual_start:
+                message = "no visible four-player bot match appeared before the manual-start deadline"
+            else:
+                message = "the official Start Game flow did not reach a visible guest bot match"
+            raise BrowserConnectionError(message) from error
+        return cls(page, timeout_ms=transport.timeout_ms)
+
+    def __init__(self, page, *, timeout_ms):
+        super().__init__(page, timeout_ms=timeout_ms)
+        super()._check()
+        if not _is_match_url(page.url):
+            raise PerceptionError("the official lobby did not open a live match")
+        self.match_url = page.url
+        self.roster = self._roster()
+        self._guest_name = None
+        self._offer_nodes = []
+        self._offer_serial = 0
+
+    def require_first_placement(self):
+        deadline = monotonic() + self.timeout_ms / 1000
+        while True:
+            try:
+                ledger = self.read_ledger()
+            except PerceptionPending as error:
+                if monotonic() >= deadline:
+                    raise PerceptionError("the attached opening ledger did not settle") from error
+            else:
+                guest = next(player for player in ledger.players if player.guest)
+                if ledger.prompt == "Place Settlement" and ledger.turn_color == guest.color and not guest.points:
+                    return
+                waiting_for_opening = not guest.points and (
+                    ledger.prompt == "Connected to game"
+                    or (
+                        ledger.turn_color != guest.color
+                        and (
+                            ledger.prompt in ("Place Settlement", "Place Road")
+                            or ledger.prompt.endswith((" is Placing Settlement", " is Placing Road"))
+                        )
+                    )
+                )
+                if not waiting_for_opening or monotonic() >= deadline:
+                    raise PerceptionError("attach before making the guest's first settlement placement")
+            sleep(0.1)
+
+    def clear_hover(self):
+        if self.input_pause is not None:
+            self.input_pause()
+        self._check()
+        self.page.mouse.move(1, 1)
+        self._check()
+
+    def _roster(self):
+        rows = self.page.locator(_SEAT_AVATAR).evaluate_all(_READ_SEATS)
+        bots = sorted(name for avatar, name, local in rows if avatar == "bot" and not local)
+        players = [local for avatar, _, local in rows if avatar == "Player avatar"]
+        if (
+            len(rows) != 4
+            or len(bots) != 3
+            or not all(bots)
+            or len(set(bots)) != 3
+            or players != [True]
+        ):
+            raise PerceptionError("the live roster must show three bots and the current guest")
+        return tuple(bots)
+
+    def _check(self):
+        origin = super()._check()
+        if (
+            self.page.url != self.match_url
+            or self._roster() != self.roster
+            or self.page.url != self.match_url
+            or not self.page.locator("#game-canvas").is_visible()
+        ):
+            raise PerceptionError("the original official bot match is no longer visible")
+        return origin
+
+    def read_ledger(self):
+        ledger, _ = self._read_frame(include_scene=False)
+        return ledger
+
+    def read_attached_frame(self):
+        return self._read_frame(include_scene=True)
+
+    def _check_before_input(self):
+        from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
+        try:
+            return self._check_read()
+        except (PerceptionPending, PlaywrightTimeout) as error:
+            raise InputNotDispatched("Chrome did not verify the match before input") from error
+
+    def _check_read(self):
+        super()._check()
+        if self.page.url != self.match_url:
+            raise PerceptionError("the original official bot match is no longer visible")
+        reconnecting = self.page.get_by_text("Reconnecting, please wait...", exact=True)
+        if reconnecting.is_visible():
+            raise PerceptionPending("the official match is reconnecting")
+        return self._check()
+
+    def _read_frame(self, *, include_scene):
+        from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
+        try:
+            return self._read_frame_once(include_scene=include_scene)
+        except PlaywrightTimeout as error:
+            raise PerceptionPending("Chrome did not return a current match frame") from error
+
+    def _read_frame_once(self, *, include_scene):
+        self._check_read()
+        snapshot = self.page.locator("#ui-game").evaluate_handle(
+            _READ_ATTACHED_FRAME if include_scene else READ_LEDGER,
+            True,
+            timeout=self.timeout_ms,
+        )
+        try:
+            state = snapshot.get_property("state")
+            nodes = snapshot.get_property("offerNodes")
+            try:
+                raw = state.json_value()
+                self._bind_offer_nodes(raw["offers"], nodes)
+            finally:
+                state.dispose()
+                nodes.dispose()
+            scene = None
+            if include_scene:
+                scene_handle = snapshot.get_property("scene")
+                try:
+                    scene = scene_handle.json_value()
+                finally:
+                    scene_handle.dispose()
+        finally:
+            snapshot.dispose()
+        self._check_read()
+        try:
+            ledger = parse_ledger(raw)
+        except PerceptionError as error:
+            raise PerceptionPending(str(error)) from error
+        guest = next(player for player in ledger.players if player.guest)
+        if guest.name is not None:
+            if self._guest_name is not None and guest.name != self._guest_name:
+                raise PerceptionError("the guest's visible name changed in the attached match")
+            self._guest_name = guest.name
+        elif self._guest_name is not None:
+            # The bounded game feed can scroll past the last named guest action.
+            ledger = replace(ledger, players=tuple(
+                replace(player, name=self._guest_name) if player.guest else player
+                for player in ledger.players
+            ))
+        return ledger, scene
+
+    def _bind_offer_nodes(self, offers, nodes):
+        """Assign IDs only while a rendered row survives with the same terms."""
+        current = []
+        try:
+            for index, offer in enumerate(offers):
+                handle = nodes.get_property(str(index))
+                try:
+                    terms = (
+                        offer["proposer"],
+                        offer.get("recipient"),
+                        offer["give"],
+                        offer["receive"],
+                    )
+                    matched = [
+                        key
+                        for old, stored, key in self._offer_nodes
+                        if terms == stored
+                        and handle.evaluate("(node, old) => node.isSameNode(old)", old)
+                    ]
+                    if len(matched) > 1:
+                        raise PerceptionError("multiple browser identities for one trade row")
+                    if not matched:
+                        self._offer_serial += 1
+                    key = matched[0] if matched else f"row-{self._offer_serial}"
+                    offer["row_id"] = key
+                    current.append((handle, terms, key))
+                except BaseException:
+                    handle.dispose()
+                    raise
+        except BaseException:
+            for handle, _, _ in current:
+                handle.dispose()
+            raise
+        for old, _, _ in self._offer_nodes:
+            old.dispose()
+        self._offer_nodes = current
+
+
+@contextmanager
+def _official_match(args):
+    if args.attach is None:
+        with PlaywrightSession(
+            headed=not args.headless, user_data_dir=args.browser_profile
+        ) as session:
+            if args.manual_start:
+                print(
+                    "Start a four-player Bots match as a guest in the opened browser.",
+                    flush=True,
+                )
+            yield OfficialSoloTransport.launch(session.transport, manual_start=args.manual_start)
+        return
+
+    port, match_url = args.attach
+    if not port.isascii() or not port.isdecimal() or len(port) > 5 or not 1 <= int(port) <= 65535:
+        raise ValueError("attach requires a local Chromium debugging port")
+    from_lobby = (
+        match_url == DEFAULT_URL
+        and (getattr(args, "play", False) or getattr(args, "play_opening", False))
+        and not getattr(args, "resume", False)
+    )
+    if not from_lobby and not _is_match_url(match_url):
+        raise ValueError("attach requires an official Colonist match URL or the lobby for a new game")
+    runtime = _start_playwright()
+    try:
+        from playwright.sync_api import Error as PlaywrightError
+
+        try:
+            browser = runtime.chromium.connect_over_cdp(
+                f"http://127.0.0.1:{int(port)}", timeout=10_000
+            )
+        except PlaywrightError as error:
+            raise BrowserConnectionError("could not attach to the local Chromium browser") from error
+        pages = [
+            page for context in browser.contexts for page in context.pages
+            if not page.is_closed() and page.url == match_url
+        ]
+        if len(pages) != 1:
+            raise PerceptionError("attach requires exactly one open tab with that official URL")
+        if from_lobby:
+            transport = OfficialSoloTransport.launch(PlaywrightTransport(pages[0], timeout_ms=30_000))
+        else:
+            transport = OfficialSoloTransport(pages[0], timeout_ms=10_000)
+            if transport.match_url != match_url:
+                raise PerceptionError("the selected match tab navigated before attachment")
+        transport._check()
+        if not args.capture and not getattr(args, "resume", False):
+            transport.require_first_placement()
+        yield transport
+    finally:
+        # Release our debugging connection. The browser and its pages are user-owned.
+        runtime.stop()
+
+
+class _ScreenReader:
+    def __init__(self, reader):
+        if not callable(getattr(reader, "read", None)):
+            raise TypeError("reader factory must return a screenshot reader")
+        self.reader = reader
+
+    def read(self, screenshot):
+        frame = self.reader.read(screenshot)
+        if type(frame) is not StagedCapture or frame.capture.screenshot_sha256 is None:
+            raise PerceptionError("the official reader must bind evidence to the live screenshot")
+        return frame
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--capture", metavar="PNG", help="save one rendered frame")
+    mode.add_argument(
+        "--play-opening", action="store_true", help="play the four guest opening placements"
+    )
+    mode.add_argument("--play", action="store_true", help="play using the built-in canvas reader")
+    mode.add_argument(
+        "--reader-factory", help="importable module:callable returning a screen reader"
+    )
+    parser.add_argument("--seat", type=int, default=0, help="guest ID in the reader's observations")
+    parser.add_argument(
+        "--resume", action="store_true",
+        help="resume a settled position in the attached bot match",
+    )
+    parser.add_argument(
+        "--inspect-board", action="store_true", help="decode the public board in a capture"
+    )
+    parser.add_argument(
+        "--manual-start", action="store_true", help="wait for a bot match you start in the browser"
+    )
+    parser.add_argument(
+        "--browser-profile",
+        metavar="DIRECTORY",
+        help="reuse a dedicated Playwright profile for this bot watcher",
+    )
+    parser.add_argument(
+        "--attach",
+        nargs=2,
+        metavar=("PORT", "MATCH_URL"),
+        help="use an open solo match or lobby tab in a dedicated browser listening on loopback",
+    )
+    add_policy_options(parser, policies=(*SEAT_POLICIES, "v13"))
+    parser.add_argument("--trade-audit", action="store_true", help="emit newly observed guest trade receipts")
+    parser.add_argument(
+        "--handoff-after", type=float, metavar="SECONDS",
+        help="pause attached play for human control when action verification stalls",
+    )
+    parser.add_argument(
+        "--action-pause", type=float, metavar="SECONDS",
+        help="override regular attached state-read pacing (default: 0.25–0.5 seconds)",
+    )
+    parser.set_defaults(actions=None, idle_timeout=None)
+    args = parser.parse_args(argv)
+    if args.policy == "v13" and not (args.play or args.play_opening):
+        parser.error("V13 requires attached --play or --play-opening")
+    if args.trade_audit and not args.play:
+        parser.error("--trade-audit requires attached --play")
+    if args.handoff_after is not None:
+        if not isfinite(args.handoff_after) or args.handoff_after <= 0:
+            parser.error("--handoff-after must be finite and positive")
+        if not args.play or args.attach is None or args.reader_factory:
+            parser.error("--handoff-after requires attached --play")
+    if args.action_pause is not None:
+        if not isfinite(args.action_pause) or args.action_pause < 0:
+            parser.error("--action-pause must be a finite, nonnegative number")
+        if not (args.play or args.play_opening):
+            parser.error("--action-pause requires attached --play or --play-opening")
+    if args.inspect_board and not args.capture:
+        parser.error("--inspect-board requires --capture")
+    if (args.play or args.play_opening) and args.attach is None:
+        parser.error("official gameplay requires --attach PORT MATCH_URL")
+    if args.resume and not args.play:
+        parser.error("--resume requires --play with --attach")
+    if args.manual_start and args.headless:
+        parser.error("--manual-start requires a visible browser")
+    if args.attach and (args.manual_start or args.browser_profile is not None or args.headless):
+        parser.error("--attach uses an existing browser and cannot use launch options")
+    if args.actions is None:
+        args.actions = 1000 if args.play else 100
+    if args.idle_timeout is None and not (args.play or args.play_opening):
+        args.idle_timeout = 15.0
+    try:
+        reader = None
+        if args.reader_factory:
+            module, sep, name = args.reader_factory.partition(":")
+            if not sep or not module or not name:
+                raise ValueError("reader factory must be an importable module:callable")
+            factory = getattr(import_module(module), name, None)
+            if not callable(factory):
+                raise ValueError("reader factory is not callable")
+            reader = _ScreenReader(factory())
+        with _official_match(args) as transport:
+            if reader is not None:
+                return run_watcher(args, transport, reader)
+            if args.play_opening or args.play:
+                if args.play_opening:
+                    args.actions = min(args.actions, 4)
+                action_pause = args.action_pause
+                timing = Random(INPUT_DELAY_SEED)
+                transport.input_pause = lambda: sleep(timing.randint(*REGULAR_DELAY_MS) / 1000)
+                reader = AttachedFrames(transport, args.seat, normal=args.play, action_pause=action_pause)
+                if args.trade_audit:
+                    def report_trade(event):
+                        if args.seat in (event.actor, event.recipient):
+                            print(json.dumps({"status": "trade_receipt", **asdict(event)}), flush=True)
+
+                    reader.receipts.on_trade = report_trade
+                prepare_policy = reader.resume_policy if args.resume else reader.with_policy
+                try:
+                    return run_watcher(
+                        args,
+                        reader,
+                        reader,
+                        require_all=True,
+                        persistent_actions=True,
+                        human_handoff=HumanHandoff(reader, after=args.handoff_after)
+                        if args.handoff_after is not None else None,
+                        after_action=reader.after_action if args.play or action_pause != 0 else None,
+                        prepare_policy=prepare_policy if args.play else None,
+                        on_idle=reader.expire_quote if args.play else None,
+                        terminal_winner=(lambda: reader.winner) if args.play else None,
+                        terminal_score=(lambda: reader.winner_score) if args.play else None,
+                    )
+                finally:
+                    reader.close()
+            ledger = transport.read_ledger() if args.inspect_board else None
+            capture = transport.capture(args.capture)
+            result = {
+                "screenshot": str(capture.image_path),
+                "metadata": str(capture.metadata_path),
+            }
+            if ledger is not None:
+                if transport.read_ledger() != ledger:
+                    raise PerceptionError("the visible player ledger changed during the capture")
+                result["ledger"] = asdict(ledger)
+                result["position"] = asdict(read_canvas_position(capture.image_path.read_bytes()))
+            print(json.dumps(result))
+    except (ImportError, OSError, RuntimeError, TypeError, ValueError) as error:
+        parser.error(str(error))
+    return 0

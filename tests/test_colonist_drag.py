@@ -72,6 +72,20 @@ def test_drag_defaults_steps_and_preserves_old_click_and_screenshot():
     assert transport.screenshot() == b"\x89PNG\r\n\x1a\nsynthetic"
 
 
+def test_paced_drag_checks_origin_again_before_the_destination_move():
+    page = Page()
+    transport = PlaywrightTransport(page)
+
+    def pause():
+        assert page.calls == DRAG[:2]
+        page.url = "http://localhost:5678/other"
+
+    transport.input_pause = pause
+    with pytest.raises(BrowserConnectionError, match="origin changed"):
+        transport.drag(10, 20, 80, 90, steps=4)
+    assert page.calls == DRAG[:2]
+
+
 @pytest.mark.parametrize("coordinate", [True, -1, float("nan"), float("inf"), "10", None])
 @pytest.mark.parametrize("index", range(4))
 def test_drag_rejects_invalid_coordinate_before_input(coordinate, index):

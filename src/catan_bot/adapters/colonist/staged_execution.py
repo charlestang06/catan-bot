@@ -1,7 +1,7 @@
 """Bounded, explicitly authorized execution of verified browser gestures.
 
-The injected reader vouches for the complete screenshot, including UI coordinates.
-No gesture is retried and no resource transfer is inferred from UI progress.
+The injected reader vouches for the current browser evidence and UI coordinates.
+Retries are limited to reselecting an opening target or reopening a build tool.
 """
 
 from __future__ import annotations
@@ -10,6 +10,8 @@ import hashlib
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
+from functools import partial
+from itertools import chain, repeat
 from math import isfinite
 from numbers import Real
 from typing import Protocol
@@ -18,8 +20,10 @@ from ...contracts import Action, DecisionContext, Observation
 from ...trades import validate_trade_offer
 from ..calibration import Point, ScreenCalibration
 from ..capture import CaptureObservation
-from ..errors import PerceptionError
+from ..errors import InputNotDispatched, PerceptionError, PerceptionPending
 from ..observation_io import _validate_board, observation_to_dict, view_from_dict
+from .canvas_counter import COUNTER, QUICK_TRADE_ACTIONS, TAKE_COUNTER, verify_counter_choice
+from .decision import policy_observation
 from .execution import BrowserTransport, _expected_transition
 from .transitions import COMMIT_ACTIONS, verifies_commit
 from .ui import (
@@ -34,6 +38,11 @@ from .ui import (
     validate_trade_finalization,
     validate_trade_response,
 )
+
+PRE_INPUT_STALE = "game or exact UI evidence changed while the policy was deciding"
+_OPENING_PHASES = ("BUILD_INITIAL_SETTLEMENT", "BUILD_INITIAL_ROAD")
+_PLACEMENT_RETRY_DELAYS = (1.0, 2.0, 4.0)
+_TRADE_HANDOFF_SECONDS = 3.0
 
 
 def _point(value: object) -> Point:
@@ -152,6 +161,9 @@ class StagedBrowserAdapter:
         authorized: bool = False,
         min_confidence: float = 0.95,
         max_captures: int = 8,
+        action_timeout: float | None = None,
+        persistent_actions: bool = False,
+        handoff_after: float | None = None,
         poll_interval: float = 0.05,
         wait: Callable[[float], None] = time.sleep,
     ):
@@ -161,6 +173,22 @@ class StagedBrowserAdapter:
             raise TypeError("enablement and authorization must be booleans")
         if type(max_captures) is not int or max_captures < 1:
             raise ValueError("max_captures must be a positive integer")
+        if type(persistent_actions) is not bool:
+            raise TypeError("persistent_actions must be a boolean")
+        if handoff_after is not None and (
+            isinstance(handoff_after, bool)
+            or not isinstance(handoff_after, Real)
+            or not isfinite(handoff_after)
+            or handoff_after <= 0
+        ):
+            raise ValueError("handoff_after must be finite and positive")
+        if action_timeout is not None and (
+            isinstance(action_timeout, bool)
+            or not isinstance(action_timeout, Real)
+            or not isfinite(action_timeout)
+            or action_timeout <= 0
+        ):
+            raise ValueError("action_timeout must be finite and positive")
         for name, number in (("min_confidence", min_confidence), ("poll_interval", poll_interval)):
             if (
                 isinstance(number, bool)
@@ -171,21 +199,30 @@ class StagedBrowserAdapter:
                 raise ValueError(f"{name} must be finite and between zero and one")
         if not callable(wait):
             raise TypeError("wait must be callable")
-        if not callable(getattr(reader, "read", None)) or not all(
-            callable(getattr(transport, name, None)) for name in ("click", "screenshot")
+        capture_evidence = getattr(transport, "capture_evidence", None)
+        if capture_evidence is None:
+            capture_evidence = getattr(transport, "screenshot", None)
+        if (
+            not callable(getattr(reader, "read", None))
+            or not callable(getattr(transport, "click", None))
+            or not callable(capture_evidence)
         ):
             raise TypeError("reader and transport must implement the staged boundary")
         self.calibration, self.transport, self.reader = calibration, transport, reader
+        self._capture_evidence = capture_evidence
         self.enabled, self.authorized = enabled, authorized
         self.min_confidence, self.max_captures = min_confidence, max_captures
+        self.action_timeout = action_timeout
+        self.persistent_actions = persistent_actions
+        self.handoff_after = handoff_after
         self.poll_interval, self.wait = poll_interval, wait
         self.needs_review = False
 
     def _read(self) -> StagedCapture:
-        screenshot = self.transport.screenshot()
-        if type(screenshot) is not bytes:
-            raise PerceptionError("transport must supply screenshot bytes")
-        frame = self.reader.read(screenshot)
+        evidence = self._capture_evidence()
+        if type(evidence) is not bytes:
+            raise PerceptionError("transport must supply capture evidence bytes")
+        frame = self.reader.read(evidence)
         if type(frame) is not StagedCapture:
             raise PerceptionError("reader must return a complete StagedCapture")
         # Revalidate the immutable public boundary, including detached coordinates.
@@ -202,7 +239,7 @@ class StagedBrowserAdapter:
         ):
             raise PerceptionError("capture must be verified and confident")
         if capture.screenshot_sha256 is not None and (
-            capture.screenshot_sha256 != hashlib.sha256(screenshot).hexdigest()
+            capture.screenshot_sha256 != hashlib.sha256(evidence).hexdigest()
         ):
             raise PerceptionError("screenshot digest does not match the complete evidence")
         observation = capture.observation
@@ -296,16 +333,20 @@ class StagedBrowserAdapter:
         if (
             type(observation.context.actor) is not int
             or type(observation.player_id) is not int
-            or observation.context.actor != observation.player_id
         ):
             raise PerceptionError("policy requires an observation for its own seat")
-        if not observation.legal_actions:
-            raise PerceptionError("current observation has no decision")
-        action = policy.act(observation)
+        if observation.context.actor != observation.player_id:
+            raise PerceptionPending("the turn changed before policy input")
+        playable = policy_observation(observation)
+        if not playable.legal_actions:
+            raise PerceptionPending("current observation has no decision")
+        action = policy.act(playable)
         _action(action)
-        if action not in observation.legal_actions:
+        if action not in playable.legal_actions:
             raise PerceptionError("policy must select a legal action")
         stages = tuple(stage for stage in frame.stages if stage.control.control.action == action)
+        if (frame.stages or self.persistent_actions) and (not stages or stages[0].index != 0):
+            raise PerceptionPending("waiting for a fresh first control for the selected action")
         if not stages:
             row_id = None
             if action.kind == "ACCEPT_TRADE":
@@ -315,7 +356,7 @@ class StagedBrowserAdapter:
             return self.execute(
                 observation, action, expected_revision=frame.ui.revision, row_id=row_id
             )
-        if action.kind not in COMMIT_ACTIONS | {"OFFER_TRADE"}:
+        if action.kind not in COMMIT_ACTIONS | {"OFFER_TRADE", COUNTER, TAKE_COUNTER}:
             raise PerceptionError(f"no commitment check for {action.kind}")
         return self._execute_stages(frame, action, stages[0])
 
@@ -334,18 +375,64 @@ class StagedBrowserAdapter:
         revision = start.ui.revision
         index = 0
         gesture_revision = revision
-        stage = first_stage
         previous = start
         remaining = self.max_captures
+        deadline = (
+            None if self.persistent_actions or self.action_timeout is None
+            else time.monotonic() + self.action_timeout
+        )
+        handoff_after = self.handoff_after
+        if handoff_after is not None and action.kind in QUICK_TRADE_ACTIONS:
+            handoff_after = min(handoff_after, _TRADE_HANDOFF_SECONDS)
+        handoff_at = None if handoff_after is None else time.monotonic() + handoff_after
+        furthest_gesture = -1
+        input_pause = getattr(self.transport, "input_pause", None)
+        pause_action = getattr(self.transport, "pause_action_input", None)
+        if input_pause is not None and callable(pause_action):
+            input_pause = partial(pause_action, action)
+        should_pause_stage = getattr(self.transport, "should_pause_stage", None)
+        placement_selection_clear = getattr(self.reader, "placement_selection_clear", None)
+        opening = observation.context.kind in _OPENING_PHASES
+        building_tool = (
+            observation.context.kind == "PLAY_TURN"
+            and action.kind in ("BUILD_ROAD", "BUILD_SETTLEMENT", "BUILD_CITY")
+            and not observation.context.free_roads
+        )
+        paced_stage = None
+        retry_delays = (
+            chain(_PLACEMENT_RETRY_DELAYS, repeat(_PLACEMENT_RETRY_DELAYS[-1]))
+            if self.persistent_actions else iter(_PLACEMENT_RETRY_DELAYS)
+        )
+        retry_at = None
+        clear_frames = 0
+        retry_candidate = None
+        paced_retry = False
 
-        def gesture(current: StagedCapture) -> None:
-            if not remaining:
+        def handoff_due() -> bool:
+            return handoff_at is not None and time.monotonic() >= handoff_at
+
+        def can_capture() -> bool:
+            return not handoff_due() and (self.persistent_actions or bool(
+                remaining and (deadline is None or time.monotonic() < deadline)
+            ))
+
+        def capture_next() -> StagedCapture:
+            nonlocal remaining
+            if not self.persistent_actions:
+                remaining -= 1
+            return self._read()
+
+        def gesture(current: StagedCapture, stage: ActionStage, expected_index: int) -> bool:
+            nonlocal handoff_at, furthest_gesture
+            if not can_capture():
+                if handoff_due():
+                    raise TimeoutError("waiting too long for the next verified action step")
                 raise PerceptionError("no capture remaining to verify another gesture")
             control = stage.control.control
             if (
-                stage.index != index
+                stage.index != expected_index
                 or current.ui.selected_action not in (None, action)
-                or (index and current.ui.selected_action is None)
+                or (expected_index and current.ui.selected_action is None)
             ):
                 raise PerceptionError("gesture is not bound to the next exact action stage")
             if action.kind == "FINALIZE_TRADE":
@@ -381,26 +468,128 @@ class StagedBrowserAdapter:
                 or any(n < g for n, g in zip(observation.hand, action.give))
             ):
                 raise PerceptionError("offer must be a funded broadcast with exact terms")
-            if stage.drag_to is None:
-                self.needs_review = True
-                self.transport.click(*stage.control.point)
-            else:
-                drag = getattr(self.transport, "drag", None)
-                if not callable(drag):
-                    raise PerceptionError("transport does not support the verified drag stage")
-                self.needs_review = True
-                drag(*stage.control.point, *stage.drag_to)
+            if action.kind == COUNTER:
+                if not verify_counter_choice(observation, action):
+                    raise PerceptionError("counter lacks the original offer or exact funding")
+                parent = observation.context.offer
+                row = next(
+                    (row for row in current.ui.trade_rows if row.row_id == control.row_id), None
+                )
+                cancelling = current.ui.dialog_stage == "counter_cancel"
+                exact_parent = row is not None and (
+                    row.offer_id == parent.offer_id
+                    and row.revision == current.ui.revision
+                    and row.proposer == parent.proposer
+                    and (row.give, row.receive) == (parent.give, parent.receive)
+                )
+                bound = expected_index > 0 and row is None if cancelling else exact_parent
+                if control.row_id != parent.offer_id or not bound:
+                    raise PerceptionError("counter lacks the original offer or exact funding")
+            if action.kind == TAKE_COUNTER:
+                row = next(
+                    (row for row in current.ui.trade_rows if row.row_id == control.row_id), None
+                )
+                if (
+                    expected_index or row is None or control not in row.controls or row.offer_id != action.offer_id
+                    or row.revision != current.ui.revision
+                    or row.proposer != action.partner or row.proposer == actor
+                    or control.partner != action.partner
+                    or row.parent_offer_id == row.offer_id
+                    or (row.receive, row.give) != (action.give, action.receive)
+                    or not any(
+                        parent.offer_id == row.parent_offer_id and parent.proposer == actor
+                        and parent.revision == current.ui.revision
+                        for parent in current.ui.trade_rows
+                    )
+                    or any(n < g for n, g in zip(observation.hand, action.give, strict=True))
+                ):
+                    raise PerceptionError("counter acceptance lacks its exact price, parent, or funding")
+            previously_dispatched = self.needs_review
+            try:
+                if stage.drag_to is None:
+                    self.needs_review = True
+                    click_stage = getattr(self.transport, "click_stage", None)
+                    if callable(click_stage):
+                        click_stage(stage)
+                    else:
+                        self.transport.click(*stage.control.point)
+                else:
+                    drag_stage = getattr(self.transport, "drag_stage", None)
+                    drag = getattr(self.transport, "drag", None)
+                    if not (callable(drag_stage) or callable(drag)):
+                        raise PerceptionError("transport does not support the verified drag stage")
+                    self.needs_review = True
+                    if callable(drag_stage):
+                        drag_stage(stage)
+                    else:
+                        drag(*stage.control.point, *stage.drag_to)
+            except InputNotDispatched:
+                self.needs_review = previously_dispatched
+                return False
+            if handoff_after is not None and expected_index > furthest_gesture:
+                furthest_gesture = expected_index
+                handoff_at = time.monotonic() + handoff_after
+            return True
 
         try:
-            current = self._read()
-            remaining -= 1
-            if not current.capture.stable or self._stage_payload(current) != self._stage_payload(start):
-                raise PerceptionError("game or exact UI evidence changed while the policy was deciding")
-            gesture(current)
-            index += 1
-            while remaining:
-                current = self._read()
-                remaining -= 1
+            if input_pause is not None:
+                input_pause()
+            while can_capture():
+                try:
+                    current = capture_next()
+                except PerceptionPending:
+                    if not self.persistent_actions:
+                        raise
+                    self.wait(self.poll_interval)
+                    continue
+                if self.persistent_actions:
+                    if not current.capture.stable:
+                        self.wait(self.poll_interval)
+                        continue
+                    if current.capture.observation != observation:
+                        break
+                    available = next((
+                        candidate for candidate in current.stages
+                        if candidate.index == 0 and candidate.control.control.action == action
+                    ), None)
+                    if available is None or current.ui.selected_action not in (None, action):
+                        self.wait(self.poll_interval)
+                        continue
+                else:
+                    if not current.capture.stable or self._stage_payload(current) != self._stage_payload(start):
+                        break
+                    available = first_stage
+                if gesture(current, available, index):
+                    first_stage = available
+                    start = previous = current
+                    revision = gesture_revision = current.ui.revision
+                    index += 1
+                    break
+                self.wait(self.poll_interval)
+            if not index:
+                if handoff_due():
+                    raise TimeoutError("waiting too long for the first verified control")
+                return UIExecutionResult(
+                    "blocked", action, observation.context.version, revision,
+                    reason=PRE_INPUT_STALE,
+                )
+            if (
+                (opening or building_tool)
+                and first_stage.control.control.gesture == "click"
+                and callable(placement_selection_clear)
+            ):
+                retry_at = time.monotonic() + next(retry_delays)
+            last_pending = None
+            while can_capture():
+                try:
+                    current = capture_next()
+                except PerceptionPending as error:
+                    last_pending = error
+                    clear_frames = 0
+                    paced_retry = False
+                    self.wait(self.poll_interval)
+                    continue
+                last_pending = None
                 revision = current.ui.revision
                 game = current.capture.observation
                 if (
@@ -423,9 +612,67 @@ class StagedBrowserAdapter:
                     and game.buildings == observation.buildings and game.roads == observation.roads
                     and game.context.turn_number == observation.context.turn_number
                 )
-                if game != observation and not (committed or robber_wait):
+                opening_wait = (
+                    opening and replace(game, events=observation.events) == observation
+                )
+                if game != observation and not (committed or robber_wait or opening_wait):
                     raise PerceptionError("game changed without the expected action evidence")
+                next_stage = next((
+                    candidate for candidate in current.stages
+                    if candidate.control.control.action == action
+                ), None)
+                if retry_at is not None:
+                    clear_placement_stage = (
+                        current.capture.stable
+                        and (game == observation or opening_wait)
+                        and current.ui.selected_action is None
+                        and current.ui.dialog_stage is None
+                        and next_stage is not None
+                        and next_stage.index == 0
+                        and next_stage.control.control.gesture == "click"
+                        and placement_selection_clear()
+                    )
+                    if not clear_placement_stage or next_stage != retry_candidate:
+                        retry_candidate = next_stage if clear_placement_stage else None
+                        clear_frames = 0
+                        paced_retry = False
+                    if clear_placement_stage:
+                        clear_frames += 1
+                        if clear_frames >= 2 and can_capture() and time.monotonic() >= retry_at:
+                            if input_pause is not None and not paced_retry:
+                                input_pause()
+                                paced_retry = True
+                                previous = current
+                                continue
+                            if gesture(current, next_stage, 0):
+                                delay = next(retry_delays, None)
+                                retry_at = None if delay is None else time.monotonic() + delay
+                                gesture_revision = revision
+                                paced_stage = None
+                                clear_frames = 0
+                                paced_retry = False
                 if current.capture.stable and revision > gesture_revision:
+                    if action.kind == "END_TURN" and index == 1 and current.ui.dialog_stage == "turn_passed":
+                        self.needs_review = False
+                        return UIExecutionResult(
+                            "pending", action, observation.context.version, revision,
+                            evidence=("opponent's turn became visible",),
+                            reason="Turn advanced while the board was obscured",
+                        )
+                    if action.kind == COUNTER and current.ui.dialog_stage in (
+                        "counter_posted", "counter_expired"
+                    ):
+                        evidence = (
+                            "verified directed counteroffer receipt"
+                            if current.ui.dialog_stage == "counter_posted"
+                            else "original offer expired without a verified counteroffer"
+                        )
+                        self.needs_review = False
+                        return UIExecutionResult(
+                            "pending", action, observation.context.version, revision,
+                            evidence=(evidence,),
+                            reason=evidence if current.ui.dialog_stage == "counter_expired" else None,
+                        )
                     if committed:
                         result = UIExecutionResult(
                             "committed", action, observation.context.version, revision,
@@ -434,6 +681,21 @@ class StagedBrowserAdapter:
                         self.needs_review = False
                         return result
                     if action.kind == "OFFER_TRADE":
+                        if index > sum(action.give) + sum(action.receive) + 1 and (
+                            current.ui.dialog_stage in ("offer_refused", "offer_unacknowledged", "offer_closed")
+                            and not current.ui.trade_rows
+                        ):
+                            reason = {
+                                "offer_refused": "No one has wanted resource",
+                                "offer_unacknowledged": "No posting acknowledgement appeared for the prepared offer",
+                                "offer_closed": "The posted offer closed without a visible settlement",
+                            }[current.ui.dialog_stage]
+                            self.needs_review = False
+                            return UIExecutionResult(
+                                "pending", action, observation.context.version, revision,
+                                evidence=(reason,),
+                                reason=reason,
+                            )
                         old_ids = {row.offer_id for row in start.ui.trade_rows}
                         old_rows = {row.row_id for row in start.ui.trade_rows}
                         matching = tuple(
@@ -452,20 +714,71 @@ class StagedBrowserAdapter:
                             return result
                         if len(matching) > 1:
                             raise PerceptionError("offer submission produced ambiguous rows")
-                    next_stage = next((
-                        candidate for candidate in current.stages
-                        if candidate.control.control.action == action
-                    ), None)
-                    if next_stage is not None:
-                        stage = next_stage
-                        gesture(current)
-                        index += 1
-                        gesture_revision = revision
+                    if action.kind in ("ACCEPT_TRADE", "REJECT_TRADE") and game == observation:
+                        row = next((
+                            item for item in current.ui.trade_rows
+                            if item.row_id == first_stage.control.control.row_id
+                        ), None)
+                        status = "willing" if action.kind == "ACCEPT_TRADE" else "rejected"
+                        original = next(
+                            item for item in start.ui.trade_rows
+                            if item.row_id == first_stage.control.control.row_id
+                        )
+                        if row is not None and (
+                            row.offer_id, row.proposer, row.give, row.receive
+                        ) != (original.offer_id, original.proposer, original.give, original.receive):
+                            raise PerceptionError("the answered offer changed identity or terms")
+                        marker = row is not None and any(
+                            own.player_id == actor and own.status == status for own in row.responses
+                        )
+                        closed = row is None and current.ui.dialog_stage == "response_closed"
+                        unacknowledged = (
+                            row is not None and action.kind == "REJECT_TRADE"
+                            and current.ui.dialog_stage == "response_unacknowledged"
+                        )
+                        if marker or closed or unacknowledged:
+                            reason = "Rejection acknowledgement did not appear" if unacknowledged else None
+                            self.needs_review = False
+                            return UIExecutionResult(
+                                "pending", action, observation.context.version, revision,
+                                evidence=() if unacknowledged else (
+                                    "visible reply marker" if marker else "offer panel closed",
+                                ),
+                                reason=reason,
+                            )
+                    # A freshly attached renderer can still be displaying the
+                    # previous frame while the site prepares the next control.
+                    # Advance only to the next verified gesture.
+                    if next_stage is not None and next_stage.index >= index:
+                        if (
+                            input_pause is not None and paced_stage != next_stage.index
+                            and (should_pause_stage is None or should_pause_stage(next_stage))
+                        ):
+                            input_pause()
+                            paced_stage = next_stage.index
+                            previous = current
+                            continue
+                        if gesture(current, next_stage, index):
+                            index += 1
+                            gesture_revision = revision
+                            paced_stage = None
+                            retry_at = None
+                    else:
+                        paced_stage = None
                 previous = current
-                if remaining:
+                if can_capture():
                     self.wait(self.poll_interval)
-            raise PerceptionError("capture budget exhausted without verified outcome")
-        except Exception as error:  # noqa: BLE001 - input exceptions preserve the review lock
+            if handoff_due():
+                stop = "waiting too long for the next action step or confirmation"
+            else:
+                stop = "action verification timed out" if remaining else "capture budget exhausted"
+            if last_pending is not None:
+                raise PerceptionError(f"{stop}: {last_pending}") from last_pending
+            raise PerceptionError(f"{stop} without verified outcome")
+        except Exception as error:
+            # Once a gesture may have run, preserve the review lock.
+            if isinstance(error, PerceptionPending) and not self.needs_review:
+                raise
             return UIExecutionResult(
                 "ambiguous" if self.needs_review else "blocked",
                 action, observation.context.version, revision,

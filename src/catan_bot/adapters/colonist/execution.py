@@ -43,8 +43,24 @@ def _expected_transition(before: Observation, action: Action, after: Observation
             and Building(action.target, actor) in before.buildings
         )
     if action.kind == "BUILD_ROAD":
-        return Road(action.target, actor) in after.roads and not any(
+        road = Road(action.target, actor)
+        placed = road in after.roads and not any(
             r.edge == action.target for r in before.roads
+        )
+        if not placed or not before.context.free_roads:
+            return placed
+        stock_before = next(p.roads_left for p in before.players if p.player_id == actor)
+        stock_after = next(p.roads_left for p in after.players if p.player_id == actor)
+        return (
+            stock_before > 0
+            and stock_after == stock_before - 1
+            and after.hand == before.hand
+            and after.context.turn_owner == before.context.turn_owner
+            and after.context.turn_number == before.context.turn_number
+            and after.context.has_rolled == before.context.has_rolled
+            and after.context.free_roads in (0, before.context.free_roads - 1)
+            and (stock_after > 0 or after.context.free_roads == 0)
+            and set(after.roads) == {*before.roads, road}
         )
     if action.kind == "MOVE_ROBBER":
         return after.robber_tile == action.target and before.robber_tile != action.target
@@ -66,8 +82,14 @@ def _expected_transition(before: Observation, action: Action, after: Observation
         return after.hand == expected and any(
             event.kind == "DOMESTIC_TRADE"
             and event.recipient == actor
-            and event.give == give
-            and event.receive == receive
+            and (
+                (event.give == give and event.receive == receive)
+                or (
+                    event.actor == offer.proposer
+                    and event.give == offer.give
+                    and event.receive == offer.receive
+                )
+            )
             for event in events
         )
     if action.kind == "DISCARD_RESOURCE" and action.resource in RESOURCES:

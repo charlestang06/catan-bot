@@ -1,0 +1,1460 @@
+{
+  "format": "colonist-rl.capture",
+  "version": 1,
+  "verified": true,
+  "stable": true,
+  "confidence": 1.0,
+  "screenshot_sha256": "4f2915f9b8c40f344b2b30d84e8406321b03a3bff20e17a38ccfdb6159aa0ccd",
+  "target_mode": "BUILD_ROAD",
+  "observation": {
+    "format": "colonist-rl.observation",
+    "version": 1,
+    "observation": {
+      "player_id": 0,
+      "board": {
+        "tiles": [
+          {
+            "id": 0,
+            "q": 0,
+            "r": -2,
+            "resource": "DESERT",
+            "number": 0
+          },
+          {
+            "id": 1,
+            "q": 1,
+            "r": -2,
+            "resource": "SHEEP",
+            "number": 8
+          },
+          {
+            "id": 2,
+            "q": 2,
+            "r": -2,
+            "resource": "ORE",
+            "number": 4
+          },
+          {
+            "id": 3,
+            "q": -1,
+            "r": -1,
+            "resource": "WOOD",
+            "number": 5
+          },
+          {
+            "id": 4,
+            "q": 0,
+            "r": -1,
+            "resource": "WHEAT",
+            "number": 10
+          },
+          {
+            "id": 5,
+            "q": 1,
+            "r": -1,
+            "resource": "WOOD",
+            "number": 3
+          },
+          {
+            "id": 6,
+            "q": 2,
+            "r": -1,
+            "resource": "WHEAT",
+            "number": 11
+          },
+          {
+            "id": 7,
+            "q": -2,
+            "r": 0,
+            "resource": "WHEAT",
+            "number": 2
+          },
+          {
+            "id": 8,
+            "q": -1,
+            "r": 0,
+            "resource": "ORE",
+            "number": 9
+          },
+          {
+            "id": 9,
+            "q": 0,
+            "r": 0,
+            "resource": "WHEAT",
+            "number": 11
+          },
+          {
+            "id": 10,
+            "q": 1,
+            "r": 0,
+            "resource": "WOOD",
+            "number": 6
+          },
+          {
+            "id": 11,
+            "q": 2,
+            "r": 0,
+            "resource": "SHEEP",
+            "number": 12
+          },
+          {
+            "id": 12,
+            "q": -2,
+            "r": 1,
+            "resource": "BRICK",
+            "number": 6
+          },
+          {
+            "id": 13,
+            "q": -1,
+            "r": 1,
+            "resource": "BRICK",
+            "number": 4
+          },
+          {
+            "id": 14,
+            "q": 0,
+            "r": 1,
+            "resource": "ORE",
+            "number": 5
+          },
+          {
+            "id": 15,
+            "q": 1,
+            "r": 1,
+            "resource": "BRICK",
+            "number": 9
+          },
+          {
+            "id": 16,
+            "q": -2,
+            "r": 2,
+            "resource": "SHEEP",
+            "number": 3
+          },
+          {
+            "id": 17,
+            "q": -1,
+            "r": 2,
+            "resource": "WOOD",
+            "number": 8
+          },
+          {
+            "id": 18,
+            "q": 0,
+            "r": 2,
+            "resource": "SHEEP",
+            "number": 10
+          }
+        ],
+        "vertices": [
+          [
+            -2,
+            -8
+          ],
+          [
+            -1,
+            -7
+          ],
+          [
+            -1,
+            -5
+          ],
+          [
+            -2,
+            -4
+          ],
+          [
+            -3,
+            -5
+          ],
+          [
+            -3,
+            -7
+          ],
+          [
+            0,
+            -8
+          ],
+          [
+            1,
+            -7
+          ],
+          [
+            1,
+            -5
+          ],
+          [
+            0,
+            -4
+          ],
+          [
+            2,
+            -8
+          ],
+          [
+            3,
+            -7
+          ],
+          [
+            3,
+            -5
+          ],
+          [
+            2,
+            -4
+          ],
+          [
+            -2,
+            -2
+          ],
+          [
+            -3,
+            -1
+          ],
+          [
+            -4,
+            -2
+          ],
+          [
+            -4,
+            -4
+          ],
+          [
+            0,
+            -2
+          ],
+          [
+            -1,
+            -1
+          ],
+          [
+            2,
+            -2
+          ],
+          [
+            1,
+            -1
+          ],
+          [
+            4,
+            -4
+          ],
+          [
+            4,
+            -2
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            -3,
+            1
+          ],
+          [
+            -4,
+            2
+          ],
+          [
+            -5,
+            1
+          ],
+          [
+            -5,
+            -1
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            -2,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            5,
+            -1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            -2,
+            4
+          ],
+          [
+            -3,
+            5
+          ],
+          [
+            -4,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            -1,
+            5
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            -1,
+            7
+          ],
+          [
+            -2,
+            8
+          ],
+          [
+            -3,
+            7
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            2,
+            9
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            11,
+            12
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            8,
+            13
+          ],
+          [
+            7,
+            10
+          ],
+          [
+            3,
+            14
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            15,
+            16
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            14,
+            19
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            18,
+            21
+          ],
+          [
+            12,
+            22
+          ],
+          [
+            22,
+            23
+          ],
+          [
+            23,
+            24
+          ],
+          [
+            20,
+            24
+          ],
+          [
+            15,
+            25
+          ],
+          [
+            25,
+            26
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            27,
+            28
+          ],
+          [
+            16,
+            28
+          ],
+          [
+            19,
+            29
+          ],
+          [
+            29,
+            30
+          ],
+          [
+            25,
+            30
+          ],
+          [
+            21,
+            31
+          ],
+          [
+            31,
+            32
+          ],
+          [
+            29,
+            32
+          ],
+          [
+            24,
+            33
+          ],
+          [
+            33,
+            34
+          ],
+          [
+            31,
+            34
+          ],
+          [
+            23,
+            35
+          ],
+          [
+            35,
+            36
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            33,
+            37
+          ],
+          [
+            30,
+            38
+          ],
+          [
+            38,
+            39
+          ],
+          [
+            39,
+            40
+          ],
+          [
+            26,
+            40
+          ],
+          [
+            32,
+            41
+          ],
+          [
+            41,
+            42
+          ],
+          [
+            38,
+            42
+          ],
+          [
+            34,
+            43
+          ],
+          [
+            43,
+            44
+          ],
+          [
+            41,
+            44
+          ],
+          [
+            37,
+            45
+          ],
+          [
+            45,
+            46
+          ],
+          [
+            43,
+            46
+          ],
+          [
+            42,
+            47
+          ],
+          [
+            47,
+            48
+          ],
+          [
+            48,
+            49
+          ],
+          [
+            39,
+            49
+          ],
+          [
+            44,
+            50
+          ],
+          [
+            50,
+            51
+          ],
+          [
+            47,
+            51
+          ],
+          [
+            46,
+            52
+          ],
+          [
+            52,
+            53
+          ],
+          [
+            50,
+            53
+          ]
+        ],
+        "tile_vertices": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            6,
+            7,
+            8,
+            9,
+            2,
+            1
+          ],
+          [
+            10,
+            11,
+            12,
+            13,
+            8,
+            7
+          ],
+          [
+            4,
+            3,
+            14,
+            15,
+            16,
+            17
+          ],
+          [
+            2,
+            9,
+            18,
+            19,
+            14,
+            3
+          ],
+          [
+            8,
+            13,
+            20,
+            21,
+            18,
+            9
+          ],
+          [
+            12,
+            22,
+            23,
+            24,
+            20,
+            13
+          ],
+          [
+            16,
+            15,
+            25,
+            26,
+            27,
+            28
+          ],
+          [
+            14,
+            19,
+            29,
+            30,
+            25,
+            15
+          ],
+          [
+            18,
+            21,
+            31,
+            32,
+            29,
+            19
+          ],
+          [
+            20,
+            24,
+            33,
+            34,
+            31,
+            21
+          ],
+          [
+            23,
+            35,
+            36,
+            37,
+            33,
+            24
+          ],
+          [
+            25,
+            30,
+            38,
+            39,
+            40,
+            26
+          ],
+          [
+            29,
+            32,
+            41,
+            42,
+            38,
+            30
+          ],
+          [
+            31,
+            34,
+            43,
+            44,
+            41,
+            32
+          ],
+          [
+            33,
+            37,
+            45,
+            46,
+            43,
+            34
+          ],
+          [
+            38,
+            42,
+            47,
+            48,
+            49,
+            39
+          ],
+          [
+            41,
+            44,
+            50,
+            51,
+            47,
+            42
+          ],
+          [
+            43,
+            46,
+            52,
+            53,
+            50,
+            44
+          ]
+        ],
+        "tile_edges": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            6,
+            7,
+            8,
+            9,
+            1,
+            10
+          ],
+          [
+            11,
+            12,
+            13,
+            14,
+            7,
+            15
+          ],
+          [
+            3,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          [
+            9,
+            21,
+            22,
+            23,
+            16,
+            2
+          ],
+          [
+            14,
+            24,
+            25,
+            26,
+            21,
+            8
+          ],
+          [
+            27,
+            28,
+            29,
+            30,
+            24,
+            13
+          ],
+          [
+            18,
+            31,
+            32,
+            33,
+            34,
+            35
+          ],
+          [
+            23,
+            36,
+            37,
+            38,
+            31,
+            17
+          ],
+          [
+            26,
+            39,
+            40,
+            41,
+            36,
+            22
+          ],
+          [
+            30,
+            42,
+            43,
+            44,
+            39,
+            25
+          ],
+          [
+            45,
+            46,
+            47,
+            48,
+            42,
+            29
+          ],
+          [
+            38,
+            49,
+            50,
+            51,
+            52,
+            32
+          ],
+          [
+            41,
+            53,
+            54,
+            55,
+            49,
+            37
+          ],
+          [
+            44,
+            56,
+            57,
+            58,
+            53,
+            40
+          ],
+          [
+            48,
+            59,
+            60,
+            61,
+            56,
+            43
+          ],
+          [
+            55,
+            62,
+            63,
+            64,
+            65,
+            50
+          ],
+          [
+            58,
+            66,
+            67,
+            68,
+            62,
+            54
+          ],
+          [
+            61,
+            69,
+            70,
+            71,
+            66,
+            57
+          ]
+        ],
+        "ports": [
+          {
+            "vertices": [
+              0,
+              5
+            ],
+            "resource": null,
+            "ratio": 3
+          },
+          {
+            "vertices": [
+              6,
+              7
+            ],
+            "resource": "ORE",
+            "ratio": 2
+          },
+          {
+            "vertices": [
+              12,
+              22
+            ],
+            "resource": null,
+            "ratio": 3
+          },
+          {
+            "vertices": [
+              35,
+              36
+            ],
+            "resource": "WHEAT",
+            "ratio": 2
+          },
+          {
+            "vertices": [
+              45,
+              46
+            ],
+            "resource": "SHEEP",
+            "ratio": 2
+          },
+          {
+            "vertices": [
+              50,
+              51
+            ],
+            "resource": null,
+            "ratio": 3
+          },
+          {
+            "vertices": [
+              48,
+              49
+            ],
+            "resource": null,
+            "ratio": 3
+          },
+          {
+            "vertices": [
+              26,
+              40
+            ],
+            "resource": "BRICK",
+            "ratio": 2
+          },
+          {
+            "vertices": [
+              16,
+              17
+            ],
+            "resource": "WOOD",
+            "ratio": 2
+          }
+        ],
+        "version": "hex-v1"
+      },
+      "rules": {
+        "player_count": 4,
+        "bank_resources": [
+          19,
+          19,
+          19,
+          19,
+          19
+        ],
+        "development_cards": [
+          14,
+          2,
+          2,
+          2,
+          5
+        ],
+        "special_build": false,
+        "variant": "standard",
+        "version": "catan-base-2015-v1",
+        "supported_phases": [
+          "initial_settlement",
+          "initial_road",
+          "main",
+          "discard",
+          "robber",
+          "steal",
+          "trade_response"
+        ],
+        "victory_points": 12,
+        "robber_discard_threshold": 20
+      },
+      "context": {
+        "kind": "PLAY_TURN",
+        "actor": 0,
+        "turn_owner": 0,
+        "version": 1,
+        "turn_number": 0,
+        "has_rolled": true,
+        "has_played_development_card": true,
+        "offer": null,
+        "eligible_partners": [],
+        "discard_remaining": 0,
+        "free_roads": 1
+      },
+      "players": [
+        {
+          "player_id": 0,
+          "victory_points": 2,
+          "resource_count": 3,
+          "development_count": 1,
+          "roads_left": 12,
+          "settlements_left": 3,
+          "cities_left": 4,
+          "longest_road": 2,
+          "played_knights": 0,
+          "has_longest_road": false,
+          "has_largest_army": false
+        },
+        {
+          "player_id": 1,
+          "victory_points": 2,
+          "resource_count": 6,
+          "development_count": 0,
+          "roads_left": 12,
+          "settlements_left": 3,
+          "cities_left": 4,
+          "longest_road": 2,
+          "played_knights": 0,
+          "has_longest_road": false,
+          "has_largest_army": false
+        },
+        {
+          "player_id": 2,
+          "victory_points": 2,
+          "resource_count": 5,
+          "development_count": 0,
+          "roads_left": 12,
+          "settlements_left": 3,
+          "cities_left": 4,
+          "longest_road": 2,
+          "played_knights": 0,
+          "has_longest_road": false,
+          "has_largest_army": false
+        },
+        {
+          "player_id": 3,
+          "victory_points": 2,
+          "resource_count": 5,
+          "development_count": 0,
+          "roads_left": 12,
+          "settlements_left": 3,
+          "cities_left": 4,
+          "longest_road": 2,
+          "played_knights": 0,
+          "has_longest_road": false,
+          "has_largest_army": false
+        }
+      ],
+      "hand": [
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "development": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "buildings": [
+        {
+          "vertex": 2,
+          "owner": 2,
+          "level": 1
+        },
+        {
+          "vertex": 7,
+          "owner": 0,
+          "level": 1
+        },
+        {
+          "vertex": 19,
+          "owner": 0,
+          "level": 1
+        },
+        {
+          "vertex": 20,
+          "owner": 3,
+          "level": 1
+        },
+        {
+          "vertex": 25,
+          "owner": 1,
+          "level": 1
+        },
+        {
+          "vertex": 32,
+          "owner": 3,
+          "level": 1
+        },
+        {
+          "vertex": 38,
+          "owner": 2,
+          "level": 1
+        },
+        {
+          "vertex": 47,
+          "owner": 1,
+          "level": 1
+        }
+      ],
+      "roads": [
+        {
+          "edge": 1,
+          "owner": 2
+        },
+        {
+          "edge": 7,
+          "owner": 0
+        },
+        {
+          "edge": 9,
+          "owner": 2
+        },
+        {
+          "edge": 14,
+          "owner": 0
+        },
+        {
+          "edge": 30,
+          "owner": 3
+        },
+        {
+          "edge": 32,
+          "owner": 1
+        },
+        {
+          "edge": 36,
+          "owner": 0
+        },
+        {
+          "edge": 38,
+          "owner": 1
+        },
+        {
+          "edge": 40,
+          "owner": 3
+        },
+        {
+          "edge": 44,
+          "owner": 3
+        },
+        {
+          "edge": 49,
+          "owner": 2
+        },
+        {
+          "edge": 62,
+          "owner": 1
+        }
+      ],
+      "robber_tile": 13,
+      "legal_actions": [
+        {
+          "kind": "BUILD_ROAD",
+          "target": 6,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 15,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 8,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 13,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 24,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 23,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 22,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 37,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        },
+        {
+          "kind": "BUILD_ROAD",
+          "target": 41,
+          "resource": null,
+          "second_resource": null,
+          "partner": null,
+          "give": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "receive": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "offer_id": null
+        }
+      ],
+      "beliefs": [],
+      "events": [],
+      "schema_version": 1,
+      "bank": [
+        15,
+        19,
+        10,
+        16,
+        16
+      ],
+      "development_cards_remaining": 23
+    }
+  }
+}
