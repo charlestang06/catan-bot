@@ -665,7 +665,7 @@ class OpeningFrames:
                 ):
                     return intent.view, intent.points, intent.pitch, None, step
                 return None
-            if (ids[current.proposer], ids.get(current.recipient), current.give, current.receive) != (
+            if not current.exact or (ids[current.proposer], ids.get(current.recipient), current.give, current.receive) != (
                 offer.proposer,
                 offer.recipient,
                 offer.give,
@@ -727,7 +727,7 @@ class OpeningFrames:
             matches = [
                 row
                 for row in ledger.offers
-                if row.row_id
+                if row.exact and row.row_id
                 and row.row_id not in old_rows
                 and row.proposer == ledger.turn_color
                 and (row.give, row.receive) == (action.give, action.receive)
@@ -735,7 +735,7 @@ class OpeningFrames:
             if len(matches) != 1:
                 draft = ledger.composer
                 if (
-                    not ledger.offers and draft is not None
+                    not ledger.offers and draft is not None and draft.exact
                     and (draft.give, draft.receive) == (action.give, action.receive)
                 ):
                     if ledger.offer_refused and not intent.ledger.offer_refused:
@@ -826,7 +826,10 @@ class OpeningFrames:
             ids = _seat_ids(ledger, self.seat)
             names = {ids[p.color]: p.name for p in ledger.players}
             draft = ledger.composer
-            if (draft is None or (draft.give, draft.receive) == (action.give, action.receive)) and counter_posted(
+            matching_draft = draft is None or (
+                draft.exact and (draft.give, draft.receive) == (action.give, action.receive)
+            )
+            if matching_draft and counter_posted(
                 intent.ledger.feed, ledger.feed, action, names[self.seat], names[parent.proposer]
             ):
                 if (
@@ -852,10 +855,14 @@ class OpeningFrames:
                     raise PerceptionPending("waiting for the exact counteroffer posting receipt")
         prior = next(row for row in intent.ledger.offers if row.row_id == parent.offer_id)
         if current is not None and (
-            current.proposer, current.recipient, current.give, current.receive
-        ) != (prior.proposer, prior.recipient, parent.give, parent.receive):
+            not current.exact
+            or (current.proposer, current.recipient, current.give, current.receive)
+            != (prior.proposer, prior.recipient, parent.give, parent.receive)
+        ):
             raise PerceptionError("the original offer changed before counter submission")
         composer = ledger.composer
+        if composer is not None and not composer.exact:
+            raise PerceptionPending("waiting for the exact counter draft without wildcard cards")
         if current is None:
             # The bot can end its turn while the abandoned draft remains open.
             # Closing that exact draft cannot transfer cards, even if the next
@@ -945,6 +952,8 @@ class OpeningFrames:
                 replace(view, legal_actions=(action,)),
                 ((action, _discard_step(action, ledger.discard, 0)),),
             )
+        if ledger.composer is not None and not ledger.composer.exact:
+            return replace(view, legal_actions=()), ()
         ids = _seat_ids(ledger, self.seat)
         incoming = self.market.incoming(view, ledger, ids)
         if incoming is not None:
@@ -1001,7 +1010,7 @@ class OpeningFrames:
         ids = _seat_ids(ledger, self.seat)
         rows = []
         for row in ledger.offers:
-            if row.row_id is None:
+            if row.row_id is None or not row.exact:
                 continue
             responses = {ids[color]: "willing" for color, _ in row.willing}
             responses.update((ids[color], status) for color, status in row.responses)
@@ -1206,6 +1215,8 @@ class OpeningFrames:
         if kind not in ("MARITIME_TRADE", "FINALIZE_TRADE", TAKE_COUNTER) or result.status != "committed":
             return
         ledger = self.transport.read_ledger()
+        if ledger.composer is None:
+            return
         if ledger.hand != result.observation.hand:
             raise PerceptionError("the displayed hand changed after trade settlement")
         self._close_trade_draft(ledger, draft_give, draft_receive, settled=True)
@@ -1219,7 +1230,7 @@ class OpeningFrames:
             return False
         row = next((offer for offer in ledger.offers if offer.row_id == row_id), None)
         if row is not None:
-            if row.give != terms.give or row.receive != terms.receive:
+            if not row.exact or (row.give, row.receive) != (terms.give, terms.receive):
                 raise PerceptionError("the expiring live quote's terms have changed")
             if row.proposer != ledger.turn_color or row.withdraw is None:
                 return False
@@ -1253,7 +1264,8 @@ class OpeningFrames:
             # The retained draft may clamp its payment to the post-trade hand.
             allowed_give.add(funded_draft(give, ledger.hand))
         if (
-            ledger.composer.give not in allowed_give
+            not ledger.composer.exact
+            or ledger.composer.give not in allowed_give
             or ledger.composer.receive not in (ZERO, receive)
             or not allow_off_turn and not next(
                 player.guest for player in ledger.players if player.color == ledger.turn_color
@@ -1275,7 +1287,8 @@ class OpeningFrames:
         if current.composer is None:
             return
         if (
-            not _same_holdings(ledger, current)
+            not current.composer.exact
+            or not _same_holdings(ledger, current)
             or current.offers != ledger.offers
             or (current.composer.give, current.composer.receive)
             != (ledger.composer.give, ledger.composer.receive)
@@ -1338,7 +1351,10 @@ def _same_quote_frame(before, after):
     # Reserve exact matching for the row and terms. The unrelated draft card
     # controls can animate while the outstanding quote stays unchanged.
     drafts = [
-        None if ledger.composer is None else (ledger.composer.give, ledger.composer.receive)
+        None if ledger.composer is None else (
+            ledger.composer.give, ledger.composer.receive,
+            ledger.composer.give_any, ledger.composer.receive_any,
+        )
         for ledger in (before, after)
     ]
     return (
@@ -1379,7 +1395,7 @@ def _trade_step(intent, ledger):
     )
     for index in order[: intent.clicked]:
         expected[index] += 1
-    if (*composer.give, *composer.receive) != tuple(expected):
+    if not composer.exact or (*composer.give, *composer.receive) != tuple(expected):
         raise PerceptionPending("waiting for the exact bank-trade draft terms")
     if intent.clicked == len(order):
         asset = (

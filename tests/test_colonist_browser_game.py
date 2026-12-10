@@ -25,7 +25,7 @@ from catan_bot.adapters.colonist.solo import OfficialSoloTransport
 from catan_bot.adapters.colonist.staged_execution import StagedBrowserAdapter
 from catan_bot.adapters.colonist.transitions import COMMIT_ACTIONS
 from catan_bot.adapters.colonist.ui import UIControl, UIState, UITradeResponse, UITradeRow
-from catan_bot.adapters.errors import PerceptionError, PerceptionPending
+from catan_bot.adapters.errors import InputNotDispatched, PerceptionError, PerceptionPending
 from catan_bot.adapters.observation_io import observation_to_dict
 from catan_bot.contracts import DEVELOPMENT_CARDS, RESOURCES, Action, VisibleEvent
 from catan_bot.dynamic_market import Market
@@ -204,6 +204,8 @@ def test_human_handoff_panel_requires_a_real_resume_click(browser_page):
         ("roster", False),
         ("navigation", False),
         ("disconnect banner", False),
+        ("remount", False),
+        ("changed partial roster", False),
         ("roster", True),
         ("initial roster", True),
     ],
@@ -301,7 +303,30 @@ def test_official_solo_guard_requires_bot_only_match(browser_page, failure, manu
     solo = OfficialSoloTransport.launch(transport, manual_start=manual_start)
     assert solo.screenshot().startswith(b"\x89PNG")
     assert solo.roster == ("A", "B", "C")
-    if failure == "roster":
+    if failure in ("remount", "changed partial roster"):
+        bots = browser_page.locator('img[alt="bot"]')
+        bots.last.evaluate("(img) => { img.hidden = true }")
+        if failure == "remount":
+            canvas = browser_page.locator("#game-canvas")
+            with pytest.raises(PerceptionPending, match="roster is still rendering"):
+                solo.read_ledger()
+            with pytest.raises(InputNotDispatched):
+                solo.click(20, 20)
+            assert browser_page.title() == ""
+            browser_page.locator('img[alt="bot"][hidden]').evaluate("(img) => { img.hidden = false }")
+            canvas.evaluate("(el) => { el.hidden = true }")
+            with pytest.raises(PerceptionPending, match="canvas is still rendering"):
+                solo.read_ledger()
+            with pytest.raises(InputNotDispatched):
+                solo.click(20, 20)
+            assert browser_page.title() == ""
+            canvas.evaluate("(el) => { el.hidden = false }")
+            solo.click(20, 20)
+            assert browser_page.title() == "clicked"
+            return
+        browser_page.get_by_text("A", exact=True).evaluate("(el) => { el.textContent = 'D' }")
+        message = "live roster"
+    elif failure == "roster":
         browser_page.locator('img[alt="bot"]').first.evaluate(
             "(el) => { el.alt = 'Player avatar' }"
         )
@@ -1238,3 +1263,70 @@ def test_playwright_browser_watcher_builds_and_waits_for_its_next_turn(browser_p
     assert [result.status for result in results] == ["committed", "committed"]
     assert [result.action.kind for result in results] == ["BUILD_SETTLEMENT", "BUILD_ROAD"]
     assert fixture.game.current_player != 0
+
+
+def test_trade_row_reads_unnumbered_and_stacked_wildcards(browser_page):
+    from catan_bot.adapters.colonist.canvas_ledger import _visible_offer
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
+    from catan_bot.adapters.colonist.trade_terms import trade_posts
+
+    browser_page.route("**/*", lambda route: route.abort())
+    browser_page.set_content("""
+        <div id="ui-game">
+          <div class="avatarAndPoints-fixture">
+            <span class="currentUser-fixture"></span>
+            <button aria-haspopup="dialog"><span class="red-fixture">
+              <img alt="Player avatar" width="20" height="20">
+            </span></button>
+          </div>
+          <div class="gameTradeOffersWrapper-fixture">
+            <div>
+              <div class="givingHalfContainer-fixture">
+                <span class="red-fixture"><img alt="Player avatar" width="20" height="20"></span>
+                <div class="cardContainer-fixture">
+                  <img alt="Resource Card" width="20" height="20"
+                    src="https://example.invalid/card_rescardback.hash.svg">
+                </div>
+              </div>
+              <div class="receivingHalfContainer-fixture">
+                <span class="blue-fixture"><img alt="bot" width="20" height="20"></span>
+                <div class="cardContainer-fixture">
+                  <img alt="Lumber" width="20" height="20"
+                    src="https://example.invalid/card_lumber.hash.svg">1
+                </div>
+                <div class="cardStackContainer-fixture">
+                  <div class="cardContainer-fixture"><img alt="Any Resource" width="20" height="20">1</div>
+                  <div class="cardContainer-fixture"><img alt="Any Resource" width="20" height="20">2</div>
+                </div>
+              </div>
+              <button class="tradeButton-fixture">Reply</button>
+            </div>
+          </div>
+          <div class="feedMessage-fixture"><span class="messagePart-fixture">Earlier visible event</span></div>
+          <div class="feedMessage-fixture">
+            <span class="messagePart-fixture">Blue proposed counter offer to Guest, offering </span>
+            <span class="messagePart-fixture"><img alt="Resource Card" width="20" height="20"
+                  src="https://example.invalid/card_rescardback.hash.svg"></span>
+            <span class="messagePart-fixture"> for </span>
+            <span class="messagePart-fixture"><img alt="Lumber" width="20" height="20"></span>
+          </div>
+          <div class="feedMessage-fixture">
+            <span class="messagePart-fixture">Blue stole </span>
+            <span class="messagePart-fixture"><img alt="Resource Card" width="20" height="20"
+                  src="https://example.invalid/card_rescardback.hash.svg"></span>
+          </div>
+        </div>
+    """)
+    raw = browser_page.locator("#ui-game").evaluate(READ_LEDGER)
+    record, = raw["offers"]
+    offer = _visible_offer(record)
+    assert (offer.proposer, offer.recipient, offer.give, offer.give_any, offer.receive_any) == (
+        "blue", "red", (1, 0, 0, 0, 0), 2, 1,
+    )
+    before = normalize_snapshot(raw["feed"][:1])
+    after = normalize_snapshot(raw["feed"])
+    post, = trade_posts(before, after)
+    assert (post.proposer, post.recipient, post.give.wildcards, post.receive.wildcards) == (
+        "Blue", "Guest", 1, 0,
+    )
+    assert raw["feed"][-1]["tokens"][-1]["alt"] == "Resource Card"

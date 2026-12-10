@@ -140,9 +140,9 @@ class LogHistory:
     """Retain captures and report every possible suffix/prefix overlap.
 
     Equal row content is only an overlap candidate, never an event identity.
-    Multiple possible overlaps and disjoint windows retain unresolved evidence
-    without guessing which rows are new. Even a unique overlap cannot recover
-    events missing before or between captures, so history is never complete.
+    Multiple overlaps with visible content or explicit IDs retain unresolved
+    evidence, as do disjoint windows. Even a unique overlap cannot recover events
+    missing before or between captures.
     """
 
     def __init__(self):
@@ -198,11 +198,17 @@ class LogHistory:
                 for length in range(1, min(len(before), len(snapshot.rows)) + 1)
                 if before[-length:] == snapshot.rows[:length]
             )
+            first_anchor = next(
+                (length for length, row in enumerate(snapshot.rows, 1)
+                 if row.row_id is not None or any(token.value.strip() for token in row.tokens)),
+                len(snapshot.rows) + 1,
+            )
+            anchored = tuple(length for length in overlaps if length >= first_anchor)
             if not overlaps:
                 update = HistoryUpdate(
                     "gap", snapshot, unresolved_rows=snapshot.rows, issues=("history_gap",)
                 )
-            elif len(overlaps) > 1:
+            elif len(anchored) > 1:
                 update = HistoryUpdate(
                     "ambiguous",
                     snapshot,
@@ -210,10 +216,7 @@ class LogHistory:
                     overlap_lengths=overlaps,
                     issues=("ambiguous_overlap",),
                 )
-            elif not any(
-                row.row_id is not None or any(token.value.strip() for token in row.tokens)
-                for row in snapshot.rows[: overlaps[0]]
-            ):
+            elif not anchored:
                 update = HistoryUpdate(
                     "ambiguous",
                     snapshot,
@@ -223,7 +226,7 @@ class LogHistory:
                 )
             elif any(
                 row.row_id in self._row_ids
-                for row in snapshot.rows[overlaps[0] :]
+                for row in snapshot.rows[anchored[0] :]
                 if row.row_id is not None
             ):
                 update = HistoryUpdate(
@@ -237,7 +240,7 @@ class LogHistory:
                 update = HistoryUpdate(
                     "overlap",
                     snapshot,
-                    new_rows=snapshot.rows[overlaps[0] :],
+                    new_rows=snapshot.rows[anchored[0] :],
                     overlap_lengths=overlaps,
                 )
 

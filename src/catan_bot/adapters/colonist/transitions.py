@@ -44,6 +44,15 @@ def _accepted_trade_hand(before, offer, later_events):
     for event in later_events:
         if event.kind == "RESOURCE_GAIN" and event.actor == before.player_id:
             hand = [held + gain for held, gain in zip(hand, event.receive, strict=True)]
+        elif (
+            event.kind == "STEAL" and event.recipient == before.player_id
+            and event.actor not in (None, before.player_id) and event.count == 1
+            and event.resource in RESOURCES
+        ):
+            resource = RESOURCES.index(event.resource)
+            if not hand[resource]:
+                return None
+            hand[resource] -= 1
         elif (event.kind == "MONOPOLY_TRANSFER" and event.actor not in (None, before.player_id)
               and event.resource in RESOURCES):
             resource = RESOURCES.index(event.resource)
@@ -117,15 +126,28 @@ def verifies_commit(before: Observation, action: Action, after: Observation) -> 
             and next(p.played_knights for p in after.players if p.player_id == actor)
             == next(p.played_knights for p in before.players if p.player_id == actor) + 1
         )
-        if after.development != tuple(
-            n - (i == card) for i, n in enumerate(before.development)
-        ) or not (played_knight or any(e.kind == kind for e in own_events)):
+        if after.development != tuple(n - (i == card) for i, n in enumerate(before.development)):
             return False
         if kind in ("PLAY_ROAD_BUILDING", "PLAY_YEAR_OF_PLENTY") and (
             after.context.turn_owner != before.context.turn_owner
             or after.context.turn_number != before.context.turn_number
             or after.context.has_rolled != before.context.has_rolled
         ):
+            return False
+        if kind == "PLAY_ROAD_BUILDING":
+            return (
+                after.context.actor == actor
+                and not before.context.free_roads
+                and after.bank == before.bank
+                and after.hand == before.hand
+                and after.buildings == before.buildings
+                and after.roads == before.roads
+                and after.robber_tile == before.robber_tile
+                and after.context.free_roads in (1, 2)
+                and bool(after.legal_actions)
+                and all(edge.kind == "BUILD_ROAD" for edge in after.legal_actions)
+            )
+        if not (played_knight or any(e.kind == kind for e in own_events)):
             return False
         if kind == "PLAY_YEAR_OF_PLENTY":
             draw = year_of_plenty_draw(action)
@@ -136,14 +158,6 @@ def verifies_commit(before: Observation, action: Action, after: Observation) -> 
                 if min(remaining) < 0 or (after.bank is not None and after.bank != remaining):
                     return False
             return after.hand == tuple(n + picked for n, picked in zip(before.hand, draw))
-        if kind == "PLAY_ROAD_BUILDING":
-            return (
-                after.hand == before.hand
-                and after.roads == before.roads
-                and after.context.free_roads in (1, 2)
-                and bool(after.legal_actions)
-                and all(edge.kind == "BUILD_ROAD" for edge in after.legal_actions)
-            )
         if kind == "PLAY_MONOPOLY":
             # A visible declaration must identify the resource even when the transfer is zero.
             return any(

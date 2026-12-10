@@ -3,6 +3,7 @@ from random import Random
 
 import pytest
 
+from catan_bot.adapters.colonist.canvas_market import CanvasMarket
 from catan_bot.adapters.colonist.open_seat import (
     OpenSeatBoard,
     discard_menu,
@@ -12,7 +13,15 @@ from catan_bot.adapters.colonist.open_seat import (
 from catan_bot.adapters.colonist.v13_live import LiveV13
 from catan_bot.adapters.errors import PerceptionError
 from catan_bot.board import BoardSpec, RulesConfig
-from catan_bot.contracts import ZERO, Action, Building, DecisionContext, Observation, PublicPlayer
+from catan_bot.contracts import (
+    ZERO,
+    Action,
+    Building,
+    DecisionContext,
+    Observation,
+    PublicPlayer,
+    VisibleEvent,
+)
 
 
 def _view():
@@ -77,3 +86,38 @@ def test_native_opening_seat_follows_prior_visible_placements():
     ordered = policy._ordered_view(view)
     assert ordered.player_id == ordered.context.actor == 3
     assert tuple(piece.owner for piece in ordered.buildings) == (0, 1, 2)
+
+
+def test_guest_discard_survives_other_players_finishing_their_discards():
+    view = _view()
+    hand = (0, 2, 2, 5, 2)
+    roll = VisibleEvent(91, "DICE_ROLL", actor=0, count=7)
+    view = replace(
+        view, hand=hand, events=(roll,),
+        context=DecisionContext("DISCARD", 0, 0, 92, turn_number=37, discard_remaining=5),
+        players=tuple(PublicPlayer(seat, 0, count, 0) for seat, count in enumerate((11, 7, 7, 8))),
+        bank=(17, 13, 10, 7, 15),
+    )
+    calls = []
+    action = Action("DISCARD_BATCH", give=(0, 0, 0, 5, 0))
+
+    class Policy:
+        def discard(self, observation):
+            calls.append(observation)
+            return action
+
+    market = CanvasMarket(Policy())
+    assert market.discard(view) == action
+    later = replace(
+        view, context=replace(view.context, version=93),
+        players=(*view.players[:3], replace(view.players[3], resource_count=4)),
+        bank=(17, 13, 14, 7, 15),
+    )
+    assert market.discard(later) == action
+    assert calls == [view]
+    next_roll = replace(
+        later, events=(*later.events, replace(roll, sequence=110)),
+        context=replace(later.context, version=111, turn_number=41),
+    )
+    assert market.discard(next_roll) == action
+    assert calls == [view, next_roll]

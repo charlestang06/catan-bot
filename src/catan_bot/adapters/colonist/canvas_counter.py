@@ -1,13 +1,11 @@
 """Stage a directed counteroffer against a particular rendered parent."""
 
-import re
 from dataclasses import replace
 
 from ...contracts import RESOURCES, Action
 from ...trades import validate_trade_offer
 from ..errors import PerceptionError, PerceptionPending
-from .logs import LogHistory
-from .semantics import _parts, _resources
+from .trade_terms import trade_posts
 
 COUNTER = "COUNTER_TRADE"
 TAKE_COUNTER = "ACCEPT_COUNTER_TRADE"
@@ -113,7 +111,7 @@ def counter_draft(parent, action, clicked, initial_give):
 
 
 def counter_stage(composer, confirmation, parent, action, clicked, *, initial_give=None):
-    if composer is None:
+    if composer is None or not composer.exact:
         raise PerceptionPending("waiting for the prefilled counteroffer")
     initial_give = parent.receive if initial_give is None else initial_give
     edits = counter_edits(parent, action, initial_give=initial_give)
@@ -136,29 +134,11 @@ def counter_stage(composer, confirmation, parent, action, clicked, *, initial_gi
 
 def counter_receipts(before, after):
     """Read fresh counter posts with exact named parties and known terms."""
-    history = LogHistory()
-    history.ingest(before)
-    update = history.ingest(after)
-    receipts = []
-    for row in update.new_rows:
-        parts = _parts(row)
-        if not parts or not isinstance(parts[0], str):
-            continue
-        owner = re.fullmatch(r"(.+) proposed counter offer to (.+?)\s*, offering", parts[0])
-        if owner is None or owner[1] == owner[2]:
-            continue
-        if parts.count("for") != 1:
-            continue
-        separator = parts.index("for")
-        give, _ = _resources(parts[1:separator])
-        receive, _ = _resources(parts[separator + 1 :])
-        if (
-            give is not None
-            and receive is not None
-            and not (give.unknown_count or receive.unknown_count)
-        ):
-            receipts.append((*owner.groups(), give.known, receive.known))
-    return tuple(receipts)
+    return tuple(
+        (post.proposer, post.recipient, post.give.known, post.receive.known)
+        for post in trade_posts(before, after)
+        if post.recipient is not None and post.exact
+    )
 
 
 def counter_posted(before, after, action, guest, proposer):

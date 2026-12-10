@@ -5,9 +5,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ...contracts import ZERO
+from ...contracts import ZERO, TradeOffer, resource_vector
 from ..errors import PerceptionError
 from .logs import LogSnapshot, normalize_snapshot
+from .trade_terms import TradeBasket
 
 READ_LEDGER = """
     (root, includeNodes = false) => {
@@ -33,7 +34,8 @@ READ_LEDGER = """
         }));
         const bank = rendered(root, '#bank-container [class*="cardRow-"]');
         const inventory = rendered(root, '#player-card-inventory');
-        const holdings = (container, countUnnumbered = false, cards = rendered(container, '[class*="cardContainer-"]')) => {
+        const holdings = (container, countUnnumbered = false,
+                          cards = rendered(container, '[class*="cardContainer-"]'), assetOf = icon) => {
             const stacks = new Map();
             for (const card of cards) {
                 const count = text(card) || (countUnnumbered ? '1' : '');
@@ -41,7 +43,8 @@ READ_LEDGER = """
                 const stack = card.closest('[class*="cardStackContainer-"]');
                 const key = stack && container.contains(stack) ? stack : card;
                 const entries = stacks.get(key) || [];
-                entries.push([icon(rendered(card, 'img')[0]), count]);
+                const image = rendered(card, 'img')[0];
+                entries.push([assetOf(image), count]);
                 stacks.set(key, entries);
             }
             return [...stacks.values()].flatMap(entries => {
@@ -54,6 +57,18 @@ READ_LEDGER = """
                 return entries;
             });
         };
+        const tradeAsset = image => {
+            const asset = icon(image);
+            const label = image?.alt.trim().toLowerCase();
+            if (['card_rescardback', 'card_any_resource', 'card_anyresource'].includes(asset)
+                || ['any resource', 'any resource card', 'wildcard', '?'].includes(label)) {
+                return 'any-resource';
+            }
+            return asset;
+        };
+        const tradeHoldings = container => container
+            ? holdings(container, true, rendered(container, '[class*="cardContainer-"]'), tradeAsset)
+            : [];
         const center = (element, allowExposedEdge = false) => {
             if (!visible(element)) return null;
             const rect = element.getBoundingClientRect();
@@ -173,8 +188,8 @@ READ_LEDGER = """
                     offerNodes.push(row);
                     return [{
                         proposer: incoming ? receiver : giver,
-                        give: holdings(incoming ? receive[0] : give),
-                        receive: holdings(incoming ? give : receive[0]),
+                        give: tradeHoldings(incoming ? receive[0] : give),
+                        receive: tradeHoldings(incoming ? give : receive[0]),
                         recipient: incoming ? guestColor : null,
                         responses: rendered(row, 'img[alt="Trade accepted"], img[alt="Trade rejected"]')
                             .flatMap(marker => {
@@ -222,13 +237,16 @@ READ_LEDGER = """
                 }
                 return [];
             });
-        const inFeed = node => {
+        const inFeed = (node, tradePost) => {
             if (node.nodeType === Node.TEXT_NODE) {
                 return [{kind: 'text', text: node.textContent}];
             }
             if (!visible(node)) return [];
-            if (node.tagName === 'IMG') return [{kind: 'icon', alt: node.alt}];
-            return [...node.childNodes].flatMap(inFeed);
+            if (node.tagName === 'IMG') {
+                const alt = tradePost && tradeAsset(node) === 'any-resource' ? 'Any Resource' : node.alt;
+                return [{kind: 'icon', alt}];
+            }
+            return [...node.childNodes].flatMap(child => inFeed(child, tradePost));
         };
         const state = {
             status,
@@ -256,8 +274,8 @@ READ_LEDGER = """
                 const wanted = dialog.querySelector('[class*="proposalWantedHalfContainer-"]');
                 const picker = wrapper?.querySelector('[class*="wantedCardSelectorContainer-"]');
                 return {
-                    give: holdings(offered),
-                    receive: holdings(wanted),
+                    give: tradeHoldings(offered),
+                    receive: tradeHoldings(wanted),
                     giveButtons: rendered(wrapper, '#player-card-inventory [class*="cardContainer-"]')
                         .map(el => [icon(rendered(el, 'img')[0]), center(el, true)]),
                     receiveButtons: picker ? rendered(picker, '[class*="cardContainer-"]')
@@ -273,11 +291,13 @@ READ_LEDGER = """
             robbery,
             discard,
             offers: offerRows,
-            feed: messages.map(row => ({
-                tokens: Array.from(row.children)
+            feed: messages.map(row => {
+                const line = row.innerText.replace(/\\s+/g, ' ');
+                const tradePost = /(?: wants to give\\b| proposed counter offer to .+?,\\s*offering\\b)/.test(line);
+                return {tokens: Array.from(row.children)
                     .filter(part => part.matches('[class*="messagePart-"], [class*="messageWithTooltip-"]'))
-                    .flatMap(inFeed),
-            })),
+                    .flatMap(part => inFeed(part, tradePost))};
+            }),
             guestNames: messages.flatMap(row => {
                 if (!row.querySelector('img[alt="Player avatar"]')) return [];
                 const author = row.querySelector('[class*="messagePart-"] > span:first-child');
@@ -318,6 +338,7 @@ READ_LEDGER = """
 
 _CARD_ORDER = ("lumber", "brick", "wool", "grain", "ore", "devcardback")
 _COLORS = frozenset(("red", "blue", "orange", "green"))
+_WILDCARD_ASSETS = frozenset(("any-resource", "card_rescardback", "card_any_resource", "card_anyresource"))
 _RESOURCE_ASSETS = tuple(f"card_{name}" for name in _CARD_ORDER[:-1])
 _DEVELOPMENT_ASSETS = (
     "card_knight",
@@ -349,6 +370,12 @@ class CanvasComposer:
     receive_buttons: tuple[tuple[int, tuple[float, float]], ...]
     give_draft: tuple[tuple[int, tuple[float, float]], ...] = ()
     receive_draft: tuple[tuple[int, tuple[float, float]], ...] = ()
+    give_any: int = 0
+    receive_any: int = 0
+
+    @property
+    def exact(self):
+        return not (self.give_any or self.receive_any)
 
 
 @dataclass(frozen=True)
@@ -371,6 +398,34 @@ class CanvasOffer:
     replies: tuple[tuple[str, tuple[float, float]], ...] = ()
     responses: tuple[tuple[str, str], ...] = ()
     counter: tuple[float, float] | None = None
+    give_any: int = 0
+    receive_any: int = 0
+
+    @property
+    def exact(self):
+        return not (self.give_any or self.receive_any)
+
+    def concrete_offer(self, ids, *, visible_price=None):
+        """Use a complete row or exact terms from a separately verified control."""
+        if self.row_id is None or self.recipient is None or (visible_price is None and not self.exact):
+            return None
+        if visible_price is None:
+            give, receive = self.give, self.receive
+        else:
+            try:
+                give, receive = map(resource_vector, visible_price)
+            except (TypeError, ValueError):
+                return None
+            if any(g > 19 or r > 19 or (g and r) for g, r in zip(give, receive, strict=True)):
+                return None
+        if not self.contains_price(give, receive):
+            return None
+        return TradeOffer(self.row_id, ids[self.proposer], ids[self.recipient], give, receive)
+
+    def contains_price(self, give, receive):
+        return TradeBasket(self.give, self.give_any).matches(give) and TradeBasket(
+            self.receive, self.receive_any,
+        ).matches(receive)
 
 
 @dataclass(frozen=True)
@@ -599,9 +654,9 @@ def _robbery(dialog):
 
 def _visible_offer(row):
     proposer = row["proposer"]
-    give = _counts(row["give"], _RESOURCE_ASSETS, 19)
-    receive = _counts(row["receive"], _RESOURCE_ASSETS, 19)
-    if proposer not in _COLORS or not any(give) or not any(receive):
+    give = _trade_basket(row["give"])
+    receive = _trade_basket(row["receive"])
+    if proposer not in _COLORS or not all(sum(b.known) + b.wildcards for b in (give, receive)):
         raise PerceptionError("the trade row's owner or exact terms are unresolved")
     willing = tuple(
         (color, tuple(point))
@@ -625,8 +680,8 @@ def _visible_offer(row):
         raise PerceptionError("multiple counter controls appear on the same trade row")
     return CanvasOffer(
         proposer,
-        give,
-        receive,
+        give.known,
+        receive.known,
         willing,
         row.get("row_id"),
         tuple(withdraw[0]) if len(withdraw) == 1 else None,
@@ -634,7 +689,27 @@ def _visible_offer(row):
         replies,
         responses,
         tuple(counters[0]) if counters else None,
+        give.wildcards,
+        receive.wildcards,
     )
+
+
+def _trade_basket(rows):
+    known = []
+    wildcards = 0
+    supply = 19 * len(_RESOURCE_ASSETS)
+    for asset, display in rows:
+        if asset in _WILDCARD_ASSETS:
+            count = _number(display, supply)
+            if not count:
+                raise PerceptionError("a visible wildcard must represent at least one card")
+            wildcards += count
+        else:
+            known.append((asset, display))
+    cards = _counts(known, _RESOURCE_ASSETS, 19)
+    if sum(cards) + wildcards > supply:
+        raise PerceptionError("the displayed trade basket exceeds the base game's supply")
+    return TradeBasket(cards, wildcards)
 
 
 def _counts(rows, order, maximum, *, skip_unknown=False):
@@ -692,11 +767,14 @@ def _composer(rows):
             if point is not None and asset in _RESOURCE_ASSETS
         )
 
+    give, receive = (_trade_basket(row[side]) for side in ("give", "receive"))
     return CanvasComposer(
-        _counts(row["give"], _RESOURCE_ASSETS, 19),
-        _counts(row["receive"], _RESOURCE_ASSETS, 19),
+        give.known,
+        receive.known,
         buttons("giveButtons"),
         buttons("receiveButtons"),
         buttons("giveDraft"),
         buttons("receiveDraft"),
+        give.wildcards,
+        receive.wildcards,
     )

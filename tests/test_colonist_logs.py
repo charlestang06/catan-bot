@@ -264,6 +264,21 @@ def test_blank_placeholder_alone_is_not_an_overlap_anchor():
     assert update.new_rows == ()
 
 
+def test_blank_placeholder_does_not_obscure_a_uniquely_anchored_receipt():
+    from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
+
+    placeholder = {"tokens": []}
+    prior = [placeholder, row("Bot rolled the dice"), placeholder]
+    snapshot = normalize_snapshot([*prior, row("Guest used Road Building")])
+    history = LogHistory()
+    history.ingest(normalize_snapshot(prior))
+    update = history.ingest(snapshot)
+
+    assert update.status == "overlap"
+    assert update.overlap_lengths == (1, 3)
+    assert update.new_rows == snapshot.rows[-1:]
+
+
 def test_reused_capture_id_with_changed_contents_is_rejected_without_mutation():
     from catan_bot.adapters.colonist.logs import LogHistory, normalize_snapshot
 
