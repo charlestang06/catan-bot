@@ -207,10 +207,10 @@ def test_human_handoff_panel_requires_a_real_resume_click(browser_page):
         ("remount", False),
         ("changed partial roster", False),
         ("roster", True),
-        ("initial roster", True),
+        ("human opponent", True),
     ],
 )
-def test_official_solo_guard_requires_bot_only_match(browser_page, failure, manual_start):
+def test_official_solo_guard_verifies_match_identity(browser_page, failure, manual_start):
     from catan_bot.adapters.colonist.browser import DEFAULT_URL
 
     count = 2 if failure == "lobby count" else 3
@@ -220,7 +220,7 @@ def test_official_solo_guard_requires_bot_only_match(browser_page, failure, manu
         f'<img alt="{avatar}"></button></div></div>'
         for name, avatar in zip(
             ("A", "B", "C"),
-            ("bot", "bot", "Player avatar" if failure == "initial roster" else "bot"),
+            ("bot", "bot", "Player avatar" if failure == "human opponent" else "bot"),
             strict=True,
         )
     )
@@ -282,11 +282,6 @@ def test_official_solo_guard_requires_bot_only_match(browser_page, failure, manu
     )
     browser_page.goto(DEFAULT_URL)
     transport = PlaywrightTransport(browser_page)
-    if failure == "lobby count":
-        with pytest.raises(PerceptionError, match="official mode must show"):
-            OfficialSoloTransport.launch(transport)
-        assert browser_page.url == DEFAULT_URL
-        return
     if manual_start:
         browser_page.evaluate(
             """setTimeout(() => {
@@ -296,16 +291,14 @@ def test_official_solo_guard_requires_bot_only_match(browser_page, failure, manu
                 start.click();
             }, 200)"""
         )
-    if failure == "initial roster":
-        with pytest.raises(PerceptionError, match="live roster"):
-            OfficialSoloTransport.launch(transport, manual_start=True)
-        return
     solo = OfficialSoloTransport.launch(transport, manual_start=manual_start)
     assert solo.screenshot().startswith(b"\x89PNG")
     assert solo.roster == ("A", "B", "C")
+    if failure in ("lobby count", "human opponent"):
+        return
     if failure in ("remount", "changed partial roster"):
-        bots = browser_page.locator('img[alt="bot"]')
-        bots.last.evaluate("(img) => { img.hidden = true }")
+        seats = browser_page.locator('.avatarAndPoints-unit button')
+        seats.nth(2).evaluate("(button) => { button.hidden = true }")
         if failure == "remount":
             canvas = browser_page.locator("#game-canvas")
             with pytest.raises(PerceptionPending, match="roster is still rendering"):
@@ -313,7 +306,7 @@ def test_official_solo_guard_requires_bot_only_match(browser_page, failure, manu
             with pytest.raises(InputNotDispatched):
                 solo.click(20, 20)
             assert browser_page.title() == ""
-            browser_page.locator('img[alt="bot"][hidden]').evaluate("(img) => { img.hidden = false }")
+            seats.nth(2).evaluate("(button) => { button.hidden = false }")
             canvas.evaluate("(el) => { el.hidden = true }")
             with pytest.raises(PerceptionPending, match="canvas is still rendering"):
                 solo.read_ledger()
@@ -327,8 +320,8 @@ def test_official_solo_guard_requires_bot_only_match(browser_page, failure, manu
         browser_page.get_by_text("A", exact=True).evaluate("(el) => { el.textContent = 'D' }")
         message = "live roster"
     elif failure == "roster":
-        browser_page.locator('img[alt="bot"]').first.evaluate(
-            "(el) => { el.alt = 'Player avatar' }"
+        browser_page.locator('.username-unit').first.evaluate(
+            "(el) => { el.textContent = 'B' }"
         )
         message = "live roster"
     else:
@@ -397,10 +390,10 @@ def test_attach_captures_only_the_requested_solo_tab_and_leaves_it_open(tmp_path
             page.goto(match_url)
             target = tmp_path / "attached.png"
 
-            def capture(url):
+            def capture(*urls):
                 return subprocess.run(
-                    [sys.executable, "-m", "catan_bot.adapters.colonist", "solo",
-                     "--capture", str(target), "--attach", port, url],
+                    [sys.executable, "-m", "catan_bot.adapters.colonist",
+                     "--capture", str(target), "--attach", port, *urls],
                     check=False, capture_output=True, text=True, timeout=15,
                 )
 
@@ -408,7 +401,7 @@ def test_attach_captures_only_the_requested_solo_tab_and_leaves_it_open(tmp_path
             assert wrong_tab.returncode == 2
             assert "exactly one open tab" in wrong_tab.stderr
             assert not target.exists()
-            result = capture(match_url)
+            result = capture()
             assert result.returncode == 0, result.stderr
             assert target.read_bytes().startswith(b"\x89PNG")
             assert page.locator("#game-canvas").is_visible()
@@ -416,16 +409,15 @@ def test_attach_captures_only_the_requested_solo_tab_and_leaves_it_open(tmp_path
 
             duplicate = context.new_page()
             duplicate.goto(match_url)
-            duplicate_result = capture(match_url)
+            duplicate_result = capture()
             assert duplicate_result.returncode == 2
-            assert "exactly one open tab" in duplicate_result.stderr
+            assert "exactly one visible Colonist game tab" in duplicate_result.stderr
             assert not duplicate.is_closed()
             duplicate.close()
 
             page.locator('img[alt="bot"]').first.evaluate("(image) => image.alt = 'Player avatar'")
             mixed = capture(match_url)
-            assert mixed.returncode == 2
-            assert "three bots and the current guest" in mixed.stderr
+            assert mixed.returncode == 0, mixed.stderr
             assert page.locator("#game-canvas").is_visible()
         finally:
             process.terminate()

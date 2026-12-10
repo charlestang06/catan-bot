@@ -1,4 +1,4 @@
-"""Run the Colonist adapter for a referee seat or a saved replay."""
+"""Run the Colonist adapter for a live game, referee seat, or saved replay."""
 
 import argparse
 import sys
@@ -8,7 +8,10 @@ from . import autoplay, replay, seat, solo
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Use --play to attach to Chrome, or --play --help for live game options.",
+    )
     commands = {
         "seat": seat.main,
         "replay": replay.main,
@@ -16,6 +19,8 @@ def main(argv=None):
         "solo": solo.main,
     }
     parser.add_argument("command", choices=commands)
+    if args and args[0].startswith("-") and args[0] not in ("-h", "--help"):
+        return solo.main(args)
     command = parser.parse_args(args[:1]).command
     return commands[command](args[1:])
 
