@@ -9,6 +9,7 @@ from contextlib import contextmanager
 from dataclasses import asdict, replace
 from importlib import import_module
 from math import isfinite
+from os import environ
 from random import Random
 from time import monotonic, sleep
 from urllib.parse import urlsplit
@@ -37,21 +38,11 @@ _READ_ATTACHED_FRAME = f"""
     }})
 """
 _MODE_CARD = '[class*="cardsList-"] > [class*="card-"]:visible'
-_SEAT_AVATAR = (
-    '#ui-game [class*="avatarAndPoints-"] button[aria-haspopup="dialog"]:visible'
-    ' img[alt="bot"]:visible, '
-    '#ui-game [class*="avatarAndPoints-"] button[aria-haspopup="dialog"]:visible'
-    ' img[alt="Player avatar"]:visible'
-)
-_MODE_COUNTS = """
-    card => Array.from(card.querySelectorAll('img[alt="Players"], img[alt="bot"]'))
-                 .map(img => [img.alt, img.parentElement.innerText.trim()])
-"""
+_SEAT_BUTTON = '#ui-game [class*="avatarAndPoints-"] button[aria-haspopup="dialog"]:visible'
 _READ_SEATS = """
-    avatars => avatars.map(img => {
-        const seat = img.closest('button').parentElement.parentElement;
+    buttons => buttons.map(button => {
+        const seat = button.parentElement.parentElement;
         return [
-            img.alt,
             seat.querySelector('[class*="username-"]')?.innerText.trim() || '',
             Boolean(seat.querySelector('[class*="currentUser-"]')),
         ];
@@ -72,7 +63,7 @@ def _is_match_url(url):
 
 
 class OfficialSoloTransport(PlaywrightTransport):
-    """Check match identity and the visible bot roster before each operation."""
+    """Check match identity and the visible roster before each operation."""
 
     @classmethod
     def launch(cls, transport, *, manual_start=False):
@@ -145,9 +136,8 @@ class OfficialSoloTransport(PlaywrightTransport):
         if (
             page.url != DEFAULT_URL
             or bots.get_attribute("aria-pressed") != "true"
-            or mode.evaluate(_MODE_COUNTS) != [["Players", "1"], ["bot", "3"]]
         ):
-            raise PerceptionError("the official mode must show one player and three bots")
+            raise PerceptionError("the official Bots tab is no longer active")
         selected = mode.and_(page.locator('[class^="selected-"], [class*=" selected-"]'))
         if not selected.is_visible():
             mode.get_by_role("heading", name="4 Player", exact=True).click()
@@ -156,9 +146,8 @@ class OfficialSoloTransport(PlaywrightTransport):
             page.url != DEFAULT_URL
             or bots.get_attribute("aria-pressed") != "true"
             or not selected.is_visible()
-            or selected.evaluate(_MODE_COUNTS) != [["Players", "1"], ["bot", "3"]]
         ):
-            raise PerceptionError("the selected official mode must show one player and three bots")
+            raise PerceptionError("the official four-player bot mode is no longer selected")
         dismiss_lobby_notices()
         page.get_by_role("button", name="Start Game", exact=True).click()
         return cls._wait_for_match(transport, guest=guest)
@@ -177,7 +166,7 @@ class OfficialSoloTransport(PlaywrightTransport):
             if guest is not None and guest.is_visible():
                 guest.click()
                 canvas.wait_for(state="visible")
-            page.locator(_SEAT_AVATAR).nth(3).wait_for(state="visible")
+            page.locator(_SEAT_BUTTON).nth(3).wait_for(state="visible")
         except PlaywrightTimeout as error:
             if manual_start:
                 message = "no visible four-player bot match appeared before the manual-start deadline"
@@ -231,24 +220,18 @@ class OfficialSoloTransport(PlaywrightTransport):
         self._check()
 
     def _roster(self, *, allow_pending=False):
-        rows = self.page.locator(_SEAT_AVATAR).evaluate_all(_READ_SEATS)
-        bots = sorted(name for avatar, name, local in rows if avatar == "bot" and not local)
-        players = [local for avatar, _, local in rows if avatar == "Player avatar"]
-        named_bots = tuple(name for name in bots if name)
+        rows = self.page.locator(_SEAT_BUTTON).evaluate_all(_READ_SEATS)
+        opponents = [name for name, local in rows if not local]
+        local_count = len(rows) - len(opponents)
+        named = tuple(sorted(name for name in opponents if name))
         valid_shape = (
-            len(rows) == len(bots) + len(players)
-            and len(bots) <= 3
-            and len(set(named_bots)) == len(named_bots)
-            and players in ([], [True])
+            local_count <= 1 and len(opponents) <= 3 and len(set(named)) == len(named)
         )
-        if valid_shape and len(named_bots) == 3 and players:
-            return named_bots
-        if (
-            allow_pending and valid_shape
-            and all(name in self.roster for name in named_bots)
-        ):
-            raise PerceptionPending("the original bot roster is still rendering")
-        raise PerceptionError("the live roster must show three bots and the current guest")
+        if valid_shape and len(named) == 3 and local_count == 1:
+            return named
+        if allow_pending and valid_shape and all(name in self.roster for name in named):
+            raise PerceptionPending("the original roster is still rendering")
+        raise PerceptionError("the live roster must show three named opponents and the current player")
 
     def _check(self, *, allow_pending=False):
         origin = super()._check()
@@ -391,7 +374,8 @@ def _official_match(args):
             yield OfficialSoloTransport.launch(session.transport, manual_start=args.manual_start)
         return
 
-    port, match_url = args.attach
+    port, *urls = args.attach
+    match_url = urls[0] if urls else None
     if not port.isascii() or not port.isdecimal() or len(port) > 5 or not 1 <= int(port) <= 65535:
         raise ValueError("attach requires a local Chromium debugging port")
     from_lobby = (
@@ -399,7 +383,7 @@ def _official_match(args):
         and (getattr(args, "play", False) or getattr(args, "play_opening", False))
         and not getattr(args, "resume", False)
     )
-    if not from_lobby and not _is_match_url(match_url):
+    if match_url is not None and not from_lobby and not _is_match_url(match_url):
         raise ValueError("attach requires an official Colonist match URL or the lobby for a new game")
     runtime = _start_playwright()
     try:
@@ -410,11 +394,23 @@ def _official_match(args):
                 f"http://127.0.0.1:{int(port)}", timeout=10_000
             )
         except PlaywrightError as error:
-            raise BrowserConnectionError("could not attach to the local Chromium browser") from error
+            raise BrowserConnectionError(
+                f"could not attach to Chrome on port {port}; enable remote debugging on that port"
+            ) from error
         pages = [
             page for context in browser.contexts for page in context.pages
-            if not page.is_closed() and page.url == match_url
+            if not page.is_closed() and (
+                page.url == match_url if match_url is not None
+                else _is_match_url(page.url) and page.locator("#game-canvas").is_visible()
+            )
         ]
+        if match_url is None:
+            if len(pages) != 1:
+                raise PerceptionError(
+                    "automatic attachment requires exactly one visible Colonist game tab; "
+                    "use --attach PORT MATCH_URL to select a specific tab"
+                )
+            match_url = pages[0].url
         if len(pages) != 1:
             raise PerceptionError("attach requires exactly one open tab with that official URL")
         if from_lobby:
@@ -474,9 +470,9 @@ def main(argv=None):
     )
     parser.add_argument(
         "--attach",
-        nargs=2,
-        metavar=("PORT", "MATCH_URL"),
-        help="use an open solo match or lobby tab in a dedicated browser listening on loopback",
+        nargs="+",
+        metavar="PORT [MATCH_URL]",
+        help="use an existing Chrome debugging port and optionally select a specific tab",
     )
     add_policy_options(parser, policies=(*SEAT_POLICIES, "v13"))
     parser.add_argument("--trade-audit", action="store_true", help="emit newly observed guest trade receipts")
@@ -490,6 +486,12 @@ def main(argv=None):
     )
     parser.set_defaults(actions=None, idle_timeout=None)
     args = parser.parse_args(argv)
+    if args.attach is not None and len(args.attach) > 2:
+        parser.error("--attach accepts a port and an optional match URL")
+    if args.attach is None and (args.play or args.play_opening):
+        args.attach = [environ.get("CATAN_BOT_CHROME_PORT", "9222")]
+    if args.play and args.attach and len(args.attach) == 1:
+        args.resume = True
     if args.policy == "v13" and not (args.play or args.play_opening):
         parser.error("V13 requires attached --play or --play-opening")
     if args.trade_audit and not args.play:
@@ -506,8 +508,6 @@ def main(argv=None):
             parser.error("--action-pause requires attached --play or --play-opening")
     if args.inspect_board and not args.capture:
         parser.error("--inspect-board requires --capture")
-    if (args.play or args.play_opening) and args.attach is None:
-        parser.error("official gameplay requires --attach PORT MATCH_URL")
     if args.resume and not args.play:
         parser.error("--resume requires --play with --attach")
     if args.manual_start and args.headless:

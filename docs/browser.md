@@ -109,7 +109,7 @@ Gameplay uses no screenshots. A separate diagnostic command saves an opening
 image and its visible-text metadata:
 
 ```sh
-python -m catan_bot.adapters.colonist solo --capture captures/official-opening.png
+python -m catan_bot.adapters.colonist --capture captures/official-opening.png
 ```
 
 Add `--inspect-board` to print the public turn prompt, player and bank counters,
@@ -119,7 +119,7 @@ Classic base theme's tiles, number tokens, harbors, and standard piece colors.
 To exercise the built-in opening reader with a policy, run
 
 ```sh
-python -m catan_bot.adapters.colonist solo --play-opening --policy v9 \
+python -m catan_bot.adapters.colonist --play-opening --policy v9 \
   --attach 9222 "$colonist_match_url"
 ```
 
@@ -216,21 +216,26 @@ To start a standard four-player bot match from an already open Colonist
 lobby, run the CLI with the exact lobby URL:
 
 ```sh
-python -m catan_bot.adapters.colonist solo --play --policy v9 \
+python -m catan_bot.adapters.colonist --play --policy v9 \
   --attach 9222 https://colonist.io/
 ```
 
-To attach to a match you started, copy its full URL from the address bar.
-Leave the guest's first settlement for the watcher to place.
+With one Colonist game tab open in a Chrome session already listening on port
+9222, run:
 
 ```sh
-python -m catan_bot.adapters.colonist solo --play --policy v9 \
-  --attach 9222 "$colonist_match_url"
+python -m catan_bot.adapters.colonist --play --policy v9
 ```
 
-Set `colonist_match_url` to the URL you copied. The watcher selects exactly
-that tab, checks that it contains one guest and three bots, and stops if
-the match or roster changes. Exiting the watcher leaves the browser open.
+Use `--policy v13` to play with V13. The older `solo` subcommand still works.
+
+The watcher finds the tab by its game URL and visible board, then resumes
+from the current position. Set `CATAN_BOT_CHROME_PORT` or pass `--attach PORT`
+if Chrome listens on another port. If multiple games are open, pass
+`--attach PORT MATCH_URL --resume` to choose one. The watcher verifies the
+four-seat roster and leaves Chrome open when it exits. Chrome must already
+have remote debugging enabled on the selected port.
+
 Both `--play` and `--play-opening` use Chrome's rendered board objects and
 visible page controls. They read both in one browser call and take no
 screenshots, including while verifying actions.
@@ -262,7 +267,7 @@ For supervised V13 games, pass `--handoff-after 12` with attached `--play`
 and `--policy v13`.
 
 ```sh
-python -m catan_bot.adapters.colonist solo --play --policy v13 \
+python -m catan_bot.adapters.colonist --play --policy v13 \
   --handoff-after 12 --attach 9222 "$colonist_match_url"
 ```
 
@@ -308,7 +313,7 @@ With a calibrated screen reader installed, the same watcher and policy loaders
 used by the local fixture are available.
 
 ```sh
-python -m catan_bot.adapters.colonist solo \
+python -m catan_bot.adapters.colonist \
   --reader-factory my_colonist_reader:create --seat 0 --policy v9
 ```
 
@@ -331,7 +336,7 @@ Set `COLONIST_COMPACT256_OSP_BRIDGE` to the release kit's
 `src/colonist_rl/adapters/osp_catanatron` directory.
 
 ```sh
-python -m catan_bot.adapters.colonist solo --play --policy v13 \
+python -m catan_bot.adapters.colonist --play --policy v13 \
   --idle-timeout 95 --attach 9222 https://colonist.io/
 ```
 
