@@ -263,8 +263,8 @@ the card play and the preceding roll. If a watcher resumes on the guest's turn,
 it waits until the following guest turn to play held development cards because
 their purchase timing is unknown.
 
-For supervised V13 games, pass `--handoff-after 12` with attached `--play`
-and `--policy v13`.
+Attached V13 full-game play opens the takeover panel after a 12-second
+verification stall by default. Use `--handoff-after SECONDS` to change the wait.
 
 ```sh
 python -m catan_bot.adapters.colonist --play --policy v13 \
