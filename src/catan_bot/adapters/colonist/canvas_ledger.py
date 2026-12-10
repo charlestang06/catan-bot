@@ -506,6 +506,11 @@ def parse_ledger(raw) -> CanvasLedger:
     counts = raw["bank"]
     if tuple(icon for icon, _ in counts) != tuple(f"card_{name}" for name in _CARD_ORDER):
         raise PerceptionError("the displayed bank card labels have changed")
+    if any(value in (None, "") for _, value in counts):
+        raise PerceptionError(
+            "exact bank and development deck counts are hidden; "
+            "attached play requires a game with Hide Bank Cards disabled"
+        )
     bank = tuple(_number(value, 19) for _, value in counts[:-1])
     deck = _number(counts[-1][1], 25)
     rows = raw["players"]
