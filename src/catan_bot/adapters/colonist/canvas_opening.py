@@ -477,7 +477,7 @@ class OpeningFrames:
                     view = _setup_state(
                         ledger, position, self.seat, normal=self.normal, rolled_before_card=rolled,
                     )
-                self._validate_paid_build(view)
+                self._validate_paid_build(view, ledger)
             except PerceptionError as error:
                 if self._saw_turn_pass(ledger):
                     view, points, pitch = self.intent.view, self.intent.points, self.intent.pitch
@@ -530,7 +530,7 @@ class OpeningFrames:
         )
         if not active:
             observed = self._visible_inventory_receipt(ledger, observed, version)
-            self._verify_normal_receipt(observed, bool(changed))
+            self._verify_normal_receipt(observed, bool(changed), ledger)
             self.development.advance(observed)
             self._position = position
             if observed.context.kind == "GAME_END":
@@ -1061,7 +1061,7 @@ class OpeningFrames:
             )
         return tuple(rows)
 
-    def _validate_paid_build(self, view):
+    def _validate_paid_build(self, view, ledger):
         intent = self.intent
         if intent is None or intent.action.kind not in BUILD_ASSET:
             return
@@ -1076,7 +1076,9 @@ class OpeningFrames:
         if free_roads:
             if not placed or view.context.free_roads not in (0, free_roads - 1):
                 raise PerceptionPending("waiting for the exact free road and remaining placements")
-            if view.hand != intent.view.hand or view.bank != intent.view.bank:
+            if view.hand != intent.view.hand or (
+                intent.ledger.bank_visible and ledger.bank_visible and view.bank != intent.view.bank
+            ):
                 raise PerceptionPending("a free road cannot debit the player's cards or bank")
             self.intent = None
             return
@@ -1101,7 +1103,7 @@ class OpeningFrames:
         intent = self.intent
         if intent is None:
             return observed
-        if not (intent.ledger.bank_counts_hidden or ledger.bank_counts_hidden):
+        if all((intent.ledger.bank_visible, ledger.bank_visible, intent.ledger.deck_visible, ledger.deck_visible)):
             return observed
         before = intent.view
         action = intent.action
@@ -1109,7 +1111,10 @@ class OpeningFrames:
             if (
                 observed.context.turn_owner != before.context.turn_owner
                 or observed.context.turn_owner != self.seat
-                or observed.development_cards_remaining != before.development_cards_remaining - 1
+                or (
+                    intent.ledger.deck_visible and ledger.deck_visible
+                    and observed.development_cards_remaining != before.development_cards_remaining - 1
+                )
             ):
                 return observed
         elif action.kind == "DISCARD_BATCH":
@@ -1129,7 +1134,7 @@ class OpeningFrames:
             return candidate
         return observed
 
-    def _verify_normal_receipt(self, observed, changed):
+    def _verify_normal_receipt(self, observed, changed, ledger=None):
         intent = self.intent
         if intent is None or not changed or intent.action.kind in (*BUILD_ASSET, "OFFER_TRADE"):
             return
@@ -1138,7 +1143,9 @@ class OpeningFrames:
             intent.view,
             context=replace(intent.view.context, version=intent.version, turn_number=intent.turn),
         )
-        if kind == "MARITIME_TRADE":
+        bank_visible = intent.ledger.bank_visible and (ledger is None or ledger.bank_visible)
+        deck_visible = intent.ledger.deck_visible and (ledger is None or ledger.deck_visible)
+        if kind == "MARITIME_TRADE" and bank_visible:
             expect_bank = tuple(
                 n + give - receive
                 for n, give, receive in zip(
@@ -1150,22 +1157,22 @@ class OpeningFrames:
             )
             if observed.bank != expect_bank:
                 raise PerceptionPending("waiting for the exact bank-trade stock change")
-        if kind in ("FINALIZE_TRADE", TAKE_COUNTER) and observed.bank != previous.bank:
+        if kind in ("FINALIZE_TRADE", TAKE_COUNTER) and bank_visible and observed.bank != previous.bank:
             raise PerceptionPending("a player trade cannot change the bank")
         if kind == "BUY_DEVELOPMENT_CARD" and (
-            observed.development_cards_remaining != previous.development_cards_remaining - 1
-            or (
-                not intent.ledger.bank_counts_hidden
-                and observed.bank != tuple(
-                    count + paid
-                    for count, paid in zip(
-                        previous.bank, PUBLIC_BUILD_COSTS[kind], strict=True
-                    )
+            (deck_visible and observed.development_cards_remaining != previous.development_cards_remaining - 1)
+            or (bank_visible and observed.bank
+            != tuple(
+                count + paid
+                for count, paid in zip(
+                    previous.bank,
+                    PUBLIC_BUILD_COSTS[kind],
+                    strict=True,
                 )
-            )
+            ))
         ):
             raise PerceptionPending("waiting for the development-card bank and deck changes")
-        if kind == "DISCARD_BATCH" and not intent.ledger.bank_counts_hidden and any(
+        if kind == "DISCARD_BATCH" and bank_visible and any(
             after < before + count
             for after, before, count in zip(
                 observed.bank,
@@ -1175,12 +1182,20 @@ class OpeningFrames:
             )
         ):
             raise PerceptionPending("waiting for the discarded resources to enter the bank")
-        if kind == "PLAY_MONOPOLY":
+        if kind == "PLAY_MONOPOLY" and bank_visible:
             resource = RESOURCES.index(intent.action.resource)
             expect = 19 - previous.bank[resource]
             if observed.bank != previous.bank or observed.hand[resource] != expect:
                 raise PerceptionPending("waiting for all cards of the selected resource")
-        if not verifies_commit(previous, intent.action, observed):
+        # Estimates inform the policy, but only visible stock can prove a receipt.
+        availability = {}
+        if not bank_visible:
+            availability["bank"] = None
+        if not deck_visible:
+            availability["development_cards_remaining"] = None
+        if not verifies_commit(
+            replace(previous, **availability), intent.action, replace(observed, **availability)
+        ):
             raise PerceptionPending(f"waiting for the visible {kind} receipt")
         if kind == "BUY_DEVELOPMENT_CARD":
             self.development.bought(previous, observed)
@@ -1364,8 +1379,8 @@ class _Intent:
 def _same_holdings(before, after):
     return (
         before.turn_color == after.turn_color
-        and before.bank == after.bank
-        and before.deck == after.deck
+        and (not (before.bank_visible and after.bank_visible) or before.bank == after.bank)
+        and (not (before.deck_visible and after.deck_visible) or before.deck == after.deck)
         and before.hand == after.hand
         and tuple((p.color, p.points, p.cards, p.development) for p in before.players)
         == tuple((p.color, p.points, p.cards, p.development) for p in after.players)

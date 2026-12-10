@@ -481,7 +481,8 @@ class CanvasLedger:
     counter_closed: bool = False
     offer_refused: bool = False
     winner_score: int | None = None
-    bank_counts_hidden: bool = False
+    bank_visible: bool = True
+    deck_visible: bool = True
 
 
 def _number(value, upper):
@@ -680,7 +681,8 @@ def parse_ledger(raw) -> CanvasLedger:
         raw.get("counterClosed", False),
         raw.get("offerRefused", False),
         winner_score,
-        any(display in (None, "") for _, display in counts[:-1]),
+        all(value not in (None, "") for _, value in counts[:-1]),
+        counts[-1][1] not in (None, ""),
     )
 
 

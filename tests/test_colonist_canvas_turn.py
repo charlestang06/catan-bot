@@ -153,10 +153,12 @@ def test_passed_turn_can_be_acknowledged_while_the_new_board_is_obscured(monkeyp
 @pytest.mark.parametrize(
     "kind",
     ["ROLL", "BUILD_ROAD", "PAID_ROAD_LEDGER_FIRST", "MARITIME_TRADE", "BUY_DEVELOPMENT_CARD",
-     "PURCHASE_WITHOUT_FEED", "WINNING_PURCHASE", "ATTACHED_MARITIME_TRADE"],
+     "PURCHASE_WITHOUT_FEED", "WINNING_PURCHASE", "ATTACHED_MARITIME_TRADE",
+     "HIDDEN_BANK_MARITIME_TRADE"],
 )
 def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, kind):
-    attached = kind == "ATTACHED_MARITIME_TRADE"
+    hidden_bank = kind == "HIDDEN_BANK_MARITIME_TRADE"
+    attached = kind in ("ATTACHED_MARITIME_TRADE", "HIDDEN_BANK_MARITIME_TRADE")
     if attached:
         kind = "MARITIME_TRADE"
     winning = kind == "WINNING_PURCHASE"
@@ -244,7 +246,7 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
                 "Guest",
             )
             bots = tuple(
-                CanvasPlayer(color, False, 0, 0, 0, 0, 0, color)
+                CanvasPlayer(color, False, 0, int(hidden_bank and color == "blue"), 0, 0, 0, color)
                 for color in ("blue", "orange", "green")
             )
             prompt = (
@@ -289,10 +291,13 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
                     {"kind": "text", "text": " and took "},
                     _icon("Brick"),
                 )
+            bank = list(19 - n for n in hand)
+            if hidden_bank:
+                bank[4 if complete else 0] -= 1
             return CanvasLedger(
                 prompt,
                 "red",
-                tuple(19 - n for n in hand),
+                tuple(bank),
                 25 - int(buying and complete),
                 (guest, *bots),
                 hand,
@@ -302,6 +307,7 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
                 composer,
                 feed,
                 winner_color="red" if winning and complete else None,
+                bank_visible=not hidden_bank,
             )
 
         def click(self, x, y):
@@ -358,7 +364,7 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
     assert transport.clicks == len(expected_clicks)
     assert result.observation.hand == final_hand
     if attached:
-        assert result.observation.bank == (19, 18, 19, 19, 19)
+        assert result.observation.bank == (19, 18, 19, 19, 18 if hidden_bank else 19)
         assert all(0.05 <= later - earlier <= 0.20
                    for earlier, later in pairwise(click_times[:commit_count]))
     if winning:
