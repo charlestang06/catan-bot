@@ -310,9 +310,12 @@ class CanvasReceipts:
 
     def updated(self, ledger, ids, version, *, confirmed_monopoly=None, before_roll=None):
         update = self.history.ingest(ledger.feed)
-        names = tuple(VisiblePlayerName(p.name, ids[p.color]) for p in ledger.players if p.name)
-        if len({n.name for n in names}) != len(names):
-            raise PerceptionError("visible game-feed names are ambiguous")
+        player_names = [p.name for p in ledger.players if p.name]
+        names = tuple(
+            VisiblePlayerName(p.name, ids[p.color])
+            for p in ledger.players
+            if p.name and player_names.count(p.name) == 1
+        )
         appended = []
         prior_index = len(ledger.feed.rows) - len(update.new_rows) - 1
         prior = ledger.feed.rows[prior_index] if prior_index >= 0 else None

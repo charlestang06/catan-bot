@@ -74,9 +74,11 @@ def _setup_phase(ledger):
 def _seat_ids(ledger, seat):
     guest = next(player for player in ledger.players if player.guest)
     rivals = {player.color for player in ledger.players if not player.guest}
+    ordered_rivals = [color for color in PLAYER_COLORS if color in rivals]
+    ordered_rivals.extend(sorted(rivals.difference(PLAYER_COLORS)))
     return dict(
         zip(
-            (guest.color, *(color for color in PLAYER_COLORS if color in rivals)),
+            (guest.color, *ordered_rivals),
             (seat, *(i for i in range(4) if i != seat)),
             strict=True,
         )

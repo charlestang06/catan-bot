@@ -83,7 +83,7 @@ DETACH_RENDER_OBSERVER = """
 
 _RESOURCES = dict(zip(("lumber", "brick", "wool", "grain", "ore"), RESOURCES, strict=True))
 _TERRAIN = {**_RESOURCES, "desert": "DESERT"}
-_PIECE = re.compile(r"(settlement|city|road)_(red|blue|orange|green|black)")
+_PIECE = re.compile(r"(settlement|city|road)_([a-z][a-z0-9]*)")
 _TOKEN = re.compile(r"prob_([2-68-9]|1[012])")
 
 

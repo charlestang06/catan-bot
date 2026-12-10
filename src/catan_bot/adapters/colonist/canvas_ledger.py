@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
-from ...contracts import ZERO, TradeOffer, resource_vector
+from ...contracts import RESOURCES, ZERO, TradeOffer, resource_vector
 from ..errors import PerceptionError
 from .logs import LogSnapshot, normalize_snapshot
 from .trade_terms import TradeBasket
@@ -20,9 +20,15 @@ READ_LEDGER = """
         const text = node => visible(node) ? node.innerText.trim() : null;
         const icon = image => visible(image) ?
             image.currentSrc.split('/').at(-1).split('.')[0] : null;
-        const color = image => visible(image) ?
-            [...image.parentElement.classList].map(name => name.split('-')[0])
-                .find(name => ['red', 'blue', 'orange', 'green', 'black'].includes(name)) : null;
+        const color = image => {
+            if (!visible(image)) return null;
+            const classes = [...image.parentElement.classList];
+            const marker = classes.findIndex(name => name.startsWith('hasBackground-'));
+            const candidate = marker > 0 && classes[marker - 1].match(/^([a-z][a-z0-9]*)-/);
+            if (candidate && candidate[1] !== 'container') return candidate[1];
+            return classes.map(name => name.split('-')[0])
+                .find(name => ['red', 'blue', 'orange', 'green', 'black'].includes(name)) ?? null;
+        };
         const readCounters = container => Array.from(container?.children || [])
             .filter(visible).map(entry => [
                 icon(rendered(entry, 'img')[0]), text(entry),
@@ -229,7 +235,7 @@ READ_LEDGER = """
                             const background = icon(rendered(btn, 'img[class*="backgroundImage-"]')[0]);
                             if (!background?.startsWith('bg_button_')) return [];
                             const partner = background.slice('bg_button_'.length);
-                            if (!['red','blue','orange','green','black'].includes(partner)) return [];
+                            if (!avatars.some(image => color(image) === partner)) return [];
                             const [, asset, point] = button(btn);
                             return [[partner, asset, point]];
                         }),
@@ -496,35 +502,63 @@ def _public_score(value, guest):
     return _number(value, 20)
 
 
-def _bank_counts(counts, players, hand, prompt):
+def _opening_bank(feed, held):
+    distributed = dict.fromkeys(RESOURCES, 0)
+    recipients = set()
+    for row in feed.rows:
+        label = "".join(token.value for token in row.tokens if token.kind == "text")
+        match = re.fullmatch(r"(.+?) received starting resources\s*", label.strip())
+        if match is None:
+            continue
+        recipient = match[1]
+        cards = [token.resource for token in row.tokens if token.kind == "icon"]
+        if recipient in recipients or not 1 <= len(cards) <= 3 or None in cards:
+            return None
+        recipients.add(recipient)
+        for card in cards:
+            distributed[card] += 1
+    if sum(distributed.values()) == held:
+        return tuple(19 - distributed[resource] for resource in RESOURCES)
+    return None
+
+
+def _bank_counts(counts, players, hand, prompt, feed):
     bank = [
         None if display in (None, "") else _number(display, 19)
         for _, display in counts[:-1]
     ]
     deck_display = counts[-1][1]
     deck = None if deck_display in (None, "") else _number(deck_display, 25)
+    opening = (
+        prompt in ("Place Settlement", "Place Road")
+        or prompt.endswith((" is Placing Settlement", " is Placing Road"))
+    )
     missing = [index for index, count in enumerate(bank) if count is None]
     if missing:
         held = sum(player.cards for player in players)
+        inferred = _opening_bank(feed, held) if opening else None
+        if inferred is not None and all(
+            count is None or count == expected
+            for count, expected in zip(bank, inferred, strict=True)
+        ):
+            bank = list(inferred)
+            missing = []
         remaining = 95 - held - sum(count for count in bank if count is not None)
         upper = [19 - hand[index] if hand is not None else 19 for index in missing]
-        # Conservation gives each missing pile a lower and upper bound.
-        # Recover a count only when every feasible assignment agrees.
+        if not 0 <= remaining <= sum(upper):
+            raise PerceptionError("the visible hands and bank counts do not conserve resources")
+        # Spread the unknown holdings evenly, bounded by the guest's known hand.
         for index, limit in zip(missing, upper, strict=True):
-            low = max(0, remaining - (sum(upper) - limit))
-            high = min(limit, remaining)
-            if low == high:
-                bank[index] = low
-    if deck is None and (
-        prompt in ("Place Settlement", "Place Road")
-        or prompt.endswith((" is Placing Settlement", " is Placing Road"))
-    ):
-        deck = 25
-    if None in bank or deck is None:
-        raise PerceptionError(
-            "exact bank and development deck counts are hidden and cannot be "
-            "reconstructed from the visible position"
-        )
+            bank[index] = limit
+        for _ in range(sum(upper) - remaining):
+            index = max(missing, key=bank.__getitem__)
+            bank[index] -= 1
+    if deck is None:
+        # Held development cards and played knights are public. Other already
+        # played development cards may be outside the visible feed.
+        deck = 25 if opening else 25 - sum(player.development + player.army for player in players)
+        if deck < 0:
+            raise PerceptionError("visible development counters exceed the base game's supply")
     return tuple(bank), deck
 
 
@@ -534,7 +568,7 @@ def parse_ledger(raw) -> CanvasLedger:
     (status,) = raw["status"]
     color = status["color"]
     prompt = " ".join((status["text"] or "").split())
-    if not prompt or (color not in _COLORS and prompt != "Game End"):
+    if not prompt or (color is None and prompt != "Game End"):
         raise PerceptionError("the live turn prompt or its player color is missing")
     counts = raw["bank"]
     if tuple(icon for icon, _ in counts) != tuple(f"card_{name}" for name in _CARD_ORDER):
@@ -544,7 +578,7 @@ def parse_ledger(raw) -> CanvasLedger:
     if (
         len(rows) != 4
         or len(roster) != 4
-        or not roster <= _COLORS
+        or None in roster
         or sum(row["guest"] for row in rows) != 1
     ):
         raise PerceptionError("the displayed player colors and guest seat could not be verified")
@@ -564,7 +598,9 @@ def parse_ledger(raw) -> CanvasLedger:
         for row in rows
     )
     guest = next(player for player in players if player.guest)
-    if prompt == "Game End" and color not in _COLORS:
+    if color not in roster:
+        if prompt != "Game End":
+            raise PerceptionError("the live turn color does not match the roster")
         color = guest.color
     composer = _composer(raw.get("composer", []))
     discard_panels = raw.get("discard", ())
@@ -573,7 +609,8 @@ def parse_ledger(raw) -> CanvasLedger:
     discard = _discard(discard_panels[0]) if discard_panels else None
     draft = composer.give if composer else discard.selected if discard else ZERO
     hand, development, unreserved_hand = _inventory(raw["inventory"], guest, draft)
-    bank, deck = _bank_counts(counts, players, hand, prompt)
+    feed = normalize_snapshot(raw.get("feed", ()))
+    bank, deck = _bank_counts(counts, players, hand, prompt, feed)
     toolbar = tuple(
         CanvasButton(
             asset,
@@ -626,8 +663,8 @@ def parse_ledger(raw) -> CanvasLedger:
         toolbar,
         tuple(roll) if roll is not None else None,
         composer,
-        normalize_snapshot(raw.get("feed", ())),
-        tuple(_visible_offer(row) for row in raw.get("offers", ())),
+        feed,
+        tuple(_visible_offer(row, roster) for row in raw.get("offers", ())),
         winner,
         robbery,
         discard,
@@ -686,11 +723,11 @@ def _robbery(dialog):
     return CanvasRobbery(choices, tuple(confirm) if confirm is not None else None)
 
 
-def _visible_offer(row):
+def _visible_offer(row, roster=_COLORS):
     proposer = row["proposer"]
     give = _trade_basket(row["give"])
     receive = _trade_basket(row["receive"])
-    if proposer not in _COLORS or not all(sum(b.known) + b.wildcards for b in (give, receive)):
+    if proposer not in roster or not all(sum(b.known) + b.wildcards for b in (give, receive)):
         raise PerceptionError("the trade row's owner or exact terms are unresolved")
     willing = tuple(
         (color, tuple(point))
@@ -701,7 +738,7 @@ def _visible_offer(row):
         raise PerceptionError("the trade row repeats a willing partner")
     withdraw = row.get("withdraw", ())
     recipient = row.get("recipient")
-    if recipient is not None and (recipient not in _COLORS or recipient == proposer):
+    if recipient is not None and (recipient not in roster or recipient == proposer):
         raise PerceptionError("the visible offer recipient is unresolved")
     replies = tuple((asset, tuple(point)) for asset, point in row.get("replies", ()))
     if len({asset for asset, _ in replies}) != len(replies):
