@@ -495,6 +495,38 @@ def _public_score(value, guest):
     return _number(value, 20)
 
 
+def _bank_counts(counts, players, hand, prompt):
+    bank = [
+        None if display in (None, "") else _number(display, 19)
+        for _, display in counts[:-1]
+    ]
+    deck_display = counts[-1][1]
+    deck = None if deck_display in (None, "") else _number(deck_display, 25)
+    missing = [index for index, count in enumerate(bank) if count is None]
+    if missing:
+        held = sum(player.cards for player in players)
+        remaining = 95 - held - sum(count for count in bank if count is not None)
+        upper = [19 - hand[index] if hand is not None else 19 for index in missing]
+        # Conservation gives each missing pile a lower and upper bound.
+        # Recover a count only when every feasible assignment agrees.
+        for index, limit in zip(missing, upper, strict=True):
+            low = max(0, remaining - (sum(upper) - limit))
+            high = min(limit, remaining)
+            if low == high:
+                bank[index] = low
+    if deck is None and (
+        prompt in ("Place Settlement", "Place Road")
+        or prompt.endswith((" is Placing Settlement", " is Placing Road"))
+    ):
+        deck = 25
+    if None in bank or deck is None:
+        raise PerceptionError(
+            "exact bank and development deck counts are hidden and cannot be "
+            "reconstructed from the visible position"
+        )
+    return tuple(bank), deck
+
+
 def parse_ledger(raw) -> CanvasLedger:
     if len(raw["status"]) != 1:
         raise PerceptionError("the live turn prompt is not unique")
@@ -506,13 +538,6 @@ def parse_ledger(raw) -> CanvasLedger:
     counts = raw["bank"]
     if tuple(icon for icon, _ in counts) != tuple(f"card_{name}" for name in _CARD_ORDER):
         raise PerceptionError("the displayed bank card labels have changed")
-    if any(value in (None, "") for _, value in counts):
-        raise PerceptionError(
-            "exact bank and development deck counts are hidden; "
-            "attached play requires a game with Hide Bank Cards disabled"
-        )
-    bank = tuple(_number(value, 19) for _, value in counts[:-1])
-    deck = _number(counts[-1][1], 25)
     rows = raw["players"]
     if (
         len(rows) != 4
@@ -545,6 +570,7 @@ def parse_ledger(raw) -> CanvasLedger:
     discard = _discard(discard_panels[0]) if discard_panels else None
     draft = composer.give if composer else discard.selected if discard else ZERO
     hand, development, unreserved_hand = _inventory(raw["inventory"], guest, draft)
+    bank, deck = _bank_counts(counts, players, hand, prompt)
     toolbar = tuple(
         CanvasButton(
             asset,
