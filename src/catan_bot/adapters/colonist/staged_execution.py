@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 from functools import partial
 from itertools import chain, repeat
 from math import isfinite
@@ -625,12 +625,36 @@ class StagedBrowserAdapter:
                     action.kind == "OFFER_TRADE"
                     and index > sum(action.give) + sum(action.receive) + 1
                 )
-                offer_controls_changed = submitted_offer and replace(
-                    game, events=observation.events, legal_actions=observation.legal_actions,
-                    context=replace(game.context, version=observation.context.version),
-                ) == observation
+                offer_controls_changed = (
+                    submitted_offer
+                    and game.context.turn_owner == observation.context.turn_owner
+                    and game.context.actor == observation.context.actor
+                    and replace(
+                        game, events=observation.events, legal_actions=observation.legal_actions,
+                        context=observation.context,
+                    ) == observation
+                )
                 if not (same_position or committed or robber_wait or offer_controls_changed):
-                    raise PerceptionError("game changed without the expected action evidence")
+                    changed = [
+                        field.name for field in fields(Observation)
+                        if getattr(game, field.name) != getattr(observation, field.name)
+                    ]
+                    if "context" in changed:
+                        changed.extend(
+                            f"context.{field.name}" for field in fields(DecisionContext)
+                            if getattr(game.context, field.name) != getattr(observation.context, field.name)
+                        )
+                    placement = ""
+                    if action.kind in ("BUILD_SETTLEMENT", "BUILD_CITY"):
+                        added = sorted(
+                            piece.vertex for piece in set(game.buildings) - set(observation.buildings)
+                            if piece.owner == actor
+                        )
+                        placement = f"; expected vertex {action.target}, observed own vertices {added}"
+                    raise PerceptionError(
+                        f"game changed without the expected action evidence after {index} gestures "
+                        f"({', '.join(changed)}){placement}"
+                    )
                 next_stage = next((
                     candidate for candidate in current.stages
                     if candidate.control.control.action == action

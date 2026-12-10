@@ -52,6 +52,14 @@ def test_opponent_forced_actions_are_observable_without_guest_controls(prompt, r
     assert _normal_phase(SimpleNamespace(prompt=prompt), own=False) == ("PLAY_TURN", rolled)
 
 
+def test_other_players_discarding_hides_guest_play_controls():
+    from catan_bot.adapters.colonist.canvas_turn import _normal_menu
+
+    ledger = SimpleNamespace(prompt="Other Players Discarding")
+    assert _normal_phase(ledger, own=True) == ("PLAY_TURN", True)
+    assert _normal_menu(None, ledger) == ()
+
+
 def test_game_end_counters_can_include_revealed_opponent_victory_cards():
     from catan_bot.adapters.colonist.canvas_turn import public_players
     from catan_bot.adapters.errors import PerceptionPending
@@ -104,6 +112,18 @@ def test_domestic_receipt_binds_exact_cards_and_named_seats():
     audit.updated(ledger, {"red": 0, "green": 2}, 12)
     audit.updated(ledger, {"red": 0, "green": 2}, 13)
     assert payments == [event]
+
+
+def test_group_trade_prompt_binds_incoming_offer_to_latest_visible_roller():
+    from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer, _trade_turn_color
+
+    guest = CanvasPlayer("red", True, 0, 0, 0, 0, 0, "Guest")
+    rival = CanvasPlayer("blue", False, 0, 0, 0, 0, 0, "Blue")
+    offer = CanvasOffer("blue", (1, 0, 0, 0, 0), (0, 1, 0, 0, 0), (), recipient="red")
+    blue_roll = _feed("Blue rolled ", _icon("dice_1"), _icon("dice_6"))
+    guest_roll = _feed("Guest rolled ", _icon("dice_2"), _icon("dice_3"))
+    assert _trade_turn_color((guest, rival), guest, (offer,), blue_roll) == "blue"
+    assert _trade_turn_color((guest, rival), guest, (offer,), guest_roll) is None
 
 
 def test_closed_accepted_offer_can_be_verified_from_exact_public_and_private_changes():

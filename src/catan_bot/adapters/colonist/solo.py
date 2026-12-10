@@ -19,7 +19,7 @@ from ..errors import InputNotDispatched, PerceptionError, PerceptionPending
 from .attached_board import READ_RENDER_SCENE
 from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
-from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, WorkerCheckpoint
+from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, RELOAD_EXIT, WorkerCheckpoint
 from .browser import (
     DEFAULT_URL,
     BrowserConnectionError,
@@ -51,6 +51,10 @@ _READ_SEATS = """
     })
 """
 _MANUAL_START_MS = 180_000
+
+
+class _AttachmentReload(Exception):
+    pass
 
 
 def _is_match_url(url):
@@ -393,6 +397,7 @@ def _official_match(args):
     runtime = _start_playwright()
     try:
         from playwright.sync_api import Error as PlaywrightError
+        from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
         relay = getattr(args, "bridge_endpoint", None)
         try:
@@ -405,18 +410,34 @@ def _official_match(args):
             raise BrowserConnectionError(
                 f"could not attach to Chrome on port {port}; enable remote debugging on that port"
             ) from error
+        checkpoint = getattr(args, "bridge_checkpoint", None)
         deadline = monotonic() + (30 if args.play or args.play_opening else 0)
+        waiting_for_match = False
         while True:
+            if checkpoint is not None and checkpoint.request.exists():
+                raise _AttachmentReload
+            open_pages = [
+                page for context in browser.contexts for page in context.pages if not page.is_closed()
+            ]
             pages = [
-                page for context in browser.contexts for page in context.pages
-                if not page.is_closed() and (
-                    page.url == match_url if match_url is not None else _is_match_url(page.url)
-                )
+                page for page in open_pages
+                if (page.url == match_url if match_url is not None else _is_match_url(page.url))
             ]
             if len(pages) > 1 or (pages and (from_lobby or (match_url and args.capture))):
                 break
             if pages and pages[0].locator("#game-canvas").is_visible():
                 break
+            lobby = next((page for page in open_pages if page.url == DEFAULT_URL), None)
+            if checkpoint is not None and match_url is None and not pages and lobby is not None:
+                if not waiting_for_match:
+                    print(json.dumps({"status": "waiting_for_match"}), flush=True)
+                    waiting_for_match = True
+                deadline = monotonic() + 30
+                try:
+                    lobby.wait_for_url(_is_match_url, timeout=250, wait_until="commit")
+                except PlaywrightTimeoutError:
+                    pass
+                continue
             if monotonic() >= deadline:
                 if pages and (args.play or args.play_opening):
                     raise PerceptionError("the Colonist game board did not finish loading")
@@ -520,6 +541,7 @@ def main(argv=None):
         if not args.play or args.attach is not None:
             parser.error("the Chrome bridge runs --play and selects its own attachment")
         checkpoint = WorkerCheckpoint(Path(environ[DIRECTORY_ENV]))
+        args.bridge_checkpoint = checkpoint
         args.attach = [str(endpoint.port)]
         if checkpoint.match.exists():
             args.attach.append(checkpoint.match.read_text().strip())
@@ -592,7 +614,7 @@ def main(argv=None):
                 else:
                     prepare_policy = reader.resume_policy if args.resume else reader.with_policy
                 try:
-                    return run_watcher(
+                    result = run_watcher(
                         args,
                         reader,
                         reader,
@@ -610,6 +632,9 @@ def main(argv=None):
                         report_waits=checkpoint is not None,
                         resume_advanced_turn=reader.resume_advanced_turn if checkpoint is not None and args.no_handoff else None,
                     )
+                    if checkpoint is not None and result == 0 and reader.winner is not None:
+                        checkpoint.match.unlink(missing_ok=True)
+                    return result
                 finally:
                     reader.close()
             ledger = transport.read_ledger() if args.inspect_board else None
@@ -624,6 +649,8 @@ def main(argv=None):
                 result["ledger"] = asdict(ledger)
                 result["position"] = asdict(read_canvas_position(capture.image_path.read_bytes()))
             print(json.dumps(result))
+    except _AttachmentReload:
+        return RELOAD_EXIT
     except (ImportError, OSError, RuntimeError, TypeError, ValueError) as error:
         parser.error(str(error))
     return 0

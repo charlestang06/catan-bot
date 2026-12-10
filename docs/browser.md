@@ -359,22 +359,25 @@ To keep a regular Chrome window attached while editing the adapter, enable
 uv run --extra browser python -m catan_bot.adapters.colonist bridge
 ```
 
-Approve the Chrome connection once. The bridge defaults to V13 and waits up
-to 30 seconds for one open Colonist match to load. Use `--match-url MATCH_URL`
-to select a match explicitly. For Chrome started with a debugging port, use
-`bridge --chrome-port 9222`.
+Approve the Chrome connection once. The bridge defaults to V13. It can wait
+in the Colonist lobby and attach when a match opens, with up to 30 seconds for
+the board to load. Use `--match-url MATCH_URL` to select a match explicitly.
+For Chrome started with a debugging port, use `bridge --chrome-port 9222`.
 
 After editing the code, enter **r** in the bridge terminal. The worker waits
 for a verified action boundary with no unresolved input, trade, or draft.
 The bridge then starts a fresh worker on the same match and Chrome connection.
+After a verified game end, enter **r** to wait for another match on that connection.
 Enter **q** for a graceful stop. If a worker exits on an error, the bridge
 keeps Chrome attached so you can fix the error and enter **r**. Only the worker
 reloads. If Chrome itself disconnects, start the bridge again.
 
 The worker reports its wait state every five seconds while reading the board
 or verifying an action. The bridge worker defaults to a 12-second action
-verification limit. With `--no-handoff`, an unresolved action exits the worker
-with the reason in the log and leaves Chrome attached.
+verification limit. With `--no-handoff`, the worker can recover an unresolved
+placement when the expected piece is visible. For other unresolved actions,
+it waits for a different opponent turn. It checks the board and seat before
+continuing.
 
 Pass worker options after `--`, for example `bridge -- --no-handoff`.
 

@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 from catan_bot.adapters.calibration import ScreenCalibration
 from catan_bot.adapters.colonist import canvas_opening
 from catan_bot.adapters.colonist.canvas_board import CanvasPosition
-from catan_bot.adapters.colonist.canvas_ledger import CanvasComposer, CanvasLedger, CanvasPlayer
+from catan_bot.adapters.colonist.canvas_ledger import CanvasButton, CanvasComposer, CanvasLedger, CanvasPlayer
 from catan_bot.adapters.colonist.logs import normalize_snapshot
 from catan_bot.adapters.colonist.staged_execution import StagedBrowserAdapter
 from catan_bot.board import BoardSpec
@@ -95,6 +95,7 @@ def test_shared_executor_confirms_the_exact_canvas_placement(
                 notices.append({"tokens": [{"kind": "text", "text": "Guest has reconnected"}]})
             return CanvasLedger(
                 prompt, color, (19,) * 5, 25, (own, *others), no_cards,
+                toolbar=(CanvasButton("preview", (10, 10)),) if notices else (),
                 feed=normalize_snapshot(notices),
             )
 

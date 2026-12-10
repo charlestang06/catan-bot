@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from dataclasses import replace
 from math import isfinite
 from time import monotonic, sleep
 from urllib.parse import urlsplit
@@ -52,6 +53,20 @@ def watch_seat(
         deadline = idle_deadline()
         stalled_since = last_view = None
         pending.clear()
+
+    def recover_on_next_turn(view, result):
+        nonlocal policy, deadline, stalled_since, last_view
+        if recover_advanced_turn is None:
+            return False
+        resumed = recover_advanced_turn(view, result)
+        if resumed is None:
+            return False
+        policy = resumed
+        adapter.needs_review = False
+        pending.clear()
+        deadline = idle_deadline()
+        stalled_since = last_view = None
+        return True
 
     def retry(reason, result=None):
         nonlocal stalled_since
@@ -151,15 +166,8 @@ def watch_seat(
             continue
         if outcome.status == "pending":
             pending.add(key)
-        if outcome.status in ("blocked", "ambiguous") and recover_advanced_turn is not None:
-            resumed = recover_advanced_turn(view, outcome)
-            if resumed is not None:
-                policy = resumed
-                adapter.needs_review = False
-                pending.clear()
-                deadline = idle_deadline()
-                stalled_since = last_view = None
-                continue
+        if outcome.status in ("blocked", "ambiguous") and recover_on_next_turn(view, outcome):
+            continue
         yield outcome
         if outcome.status in ("blocked", "ambiguous"):
             if handoff is None:
@@ -172,6 +180,8 @@ def watch_seat(
             try:
                 after_action(outcome)
             except PerceptionError as error:
+                if recover_on_next_turn(view, replace(outcome, reason=str(error))):
+                    continue
                 if handoff is None:
                     raise
                 recover(str(error), outcome)
@@ -253,11 +263,14 @@ def run_watcher(
 
         def recover_advanced_turn(view, outcome):
             try:
-                resumed = resume_advanced_turn(raw_policy, view)
+                resumed = resume_advanced_turn(
+                    raw_policy, view, action=outcome.action,
+                    on_wait=lambda reason: report_wait("recovering", outcome.action.kind, reason),
+                )
             except PerceptionError:
                 return None
             print(json.dumps({
-                "status": "recovered_after_turn_change",
+                "status": "recovered_from_verified_state",
                 "action": outcome.action.kind,
                 "reason": outcome.reason,
             }), flush=True)

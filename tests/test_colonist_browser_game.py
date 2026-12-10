@@ -558,6 +558,28 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
         {"text": "", "color": None},
     ])
     ledger = parse_ledger(raw)
+    own_prompt = {**raw, "status": [{"text": "Your Turn", "color": None}]}
+    assert parse_ledger(own_prompt).turn_color == "red"
+    opponent_prompt = {**raw, "status": [{"text": "Blue is rolling dice", "color": None}]}
+    with pytest.raises(PerceptionError, match="player color is missing"):
+        parse_ledger(opponent_prompt)
+    group_prompt = {**raw, "status": [{"text": "Players Answering Trade", "color": None}]}
+    with pytest.raises(PerceptionError, match="player color is missing"):
+        parse_ledger(group_prompt)
+    group_prompt["offers"] = [{
+        "row_id": "offer", "proposer": "red", "partners": [], "withdraw": [[20, 40]],
+        "give": [["card_lumber", "1"]], "receive": [["card_brick", "1"]],
+    }]
+    assert parse_ledger(group_prompt).turn_color == "red"
+    discarding = {
+        **raw, "status": [{"text": "Other Players Discarding", "color": None}],
+        "players": [{**row, "name": row["color"]} for row in raw["players"]],
+        "feed": [{"tokens": [
+            {"kind": "text", "text": "blue rolled "},
+            {"kind": "icon", "alt": "dice_2"}, {"kind": "icon", "alt": "dice_5"},
+        ]}],
+    }
+    assert parse_ledger(discarding).turn_color == "blue"
     raw["status"].append({"text": "Place Road", "color": "red"})
     with pytest.raises(PerceptionError, match="turn prompt is not unique"):
         parse_ledger(raw)

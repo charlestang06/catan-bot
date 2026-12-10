@@ -247,6 +247,61 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
     assert first == run()
 
 
+def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path):
+    from catan_bot.adapters.colonist.bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV
+
+    url = "https://colonist.io/#next-game"
+    page = SimpleNamespace(
+        url=solo.DEFAULT_URL,
+        is_closed=lambda: False,
+        locator=lambda _: SimpleNamespace(is_visible=lambda: True),
+    )
+    browser = SimpleNamespace(contexts=[SimpleNamespace(pages=[page])])
+    runtime = SimpleNamespace(
+        chromium=SimpleNamespace(connect_over_cdp=lambda *_args, **_kwargs: browser),
+        stop=lambda: None,
+    )
+    clock = 0.0
+
+    def sleep(delay):
+        nonlocal clock
+        clock += delay
+        if clock >= 32:
+            page.url = url
+
+    def wait_for_url(predicate, *, timeout, wait_until):
+        from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
+        assert wait_until == "commit"
+        sleep(timeout / 1000)
+        if not predicate(page.url):
+            raise PlaywrightTimeoutError("still in lobby")
+
+    page.wait_for_url = wait_for_url
+
+    def watcher(*_args, **_kwargs):
+        assert clock >= 32
+        assert (tmp_path / "match").read_text() == url
+        return 0
+
+    monkeypatch.setenv(ENDPOINT_ENV, "ws://127.0.0.1:9222/worker/test")
+    monkeypatch.setenv(DIRECTORY_ENV, str(tmp_path))
+    monkeypatch.setattr(solo, "_start_playwright", lambda: runtime)
+    monkeypatch.setattr(solo, "monotonic", lambda: clock)
+    monkeypatch.setattr(solo, "sleep", sleep)
+    monkeypatch.setattr(solo, "OfficialSoloTransport", lambda page, **_: SimpleNamespace(
+        match_url=page.url, _check=lambda: None,
+    ))
+    monkeypatch.setattr(solo, "AttachedFrames", lambda *_args, **_kwargs: SimpleNamespace(
+        close=lambda: None, after_action=None, expire_quote=None,
+        resume_advanced_turn=None, winner=1,
+    ))
+    monkeypatch.setattr(solo, "run_watcher", watcher)
+
+    assert solo.main(["--play", "--no-handoff"]) == 0
+    assert not (tmp_path / "match").exists()
+
+
 def test_bridge_resume_clears_empty_unposted_trade_panel_on_the_guests_turn(monkeypatch):
     from dataclasses import replace
 
@@ -277,6 +332,73 @@ def test_bridge_resume_clears_empty_unposted_trade_panel_on_the_guests_turn(monk
     policy = SimpleNamespace(act=lambda view: view.legal_actions[0])
     assert reader.resume_policy(policy, clear_expired_draft=True) is reader.market
     assert closed == [CanvasComposer(ZERO, ZERO, (), ())]
+
+
+def test_unresolved_action_waits_for_a_different_turn_before_recovering(monkeypatch):
+    from catan_bot.adapters.colonist import attached_frames
+
+    players = tuple(
+        CanvasPlayer(color, color == "red", 0, 0, 0, 0, 0)
+        for color in ("red", "blue", "orange", "green")
+    )
+    ledgers = iter(
+        CanvasLedger("Roll Dice", color, (19,) * 5, 25, players)
+        for color in ("red", "red", "blue")
+    )
+    board = object()
+    before = SimpleNamespace(player_id=0, board=board, context=SimpleNamespace(turn_owner=0))
+    ready = SimpleNamespace(
+        player_id=0, board=board, context=SimpleNamespace(kind="PLAY_TURN", turn_owner=1),
+    )
+    policy = object()
+
+    def resume(candidate, *, verify_handoff, clear_expired_draft, on_wait):
+        assert candidate is policy and clear_expired_draft
+        verify_handoff(ready)
+        return candidate
+
+    reader = SimpleNamespace(
+        seat=0, transport=SimpleNamespace(read_ledger=lambda: next(ledgers)), resume_policy=resume,
+    )
+    waits = []
+    monkeypatch.setattr(attached_frames, "sleep", lambda _: None)
+    assert AttachedFrames.resume_advanced_turn(reader, policy, before, on_wait=waits.append) is policy
+    assert waits == ["waiting for an opponent's new turn"] * 2
+
+
+def test_recovery_closes_the_exact_retained_offer_and_resumes_the_same_turn(monkeypatch):
+    from dataclasses import replace
+
+    from catan_bot.adapters.colonist import attached_frames
+    from catan_bot.adapters.colonist.canvas_ledger import CanvasComposer, CanvasOffer
+
+    give, receive = (1, 0, 0, 0, 0), (0, 1, 0, 0, 0)
+    action = Action("OFFER_TRADE", give=give, receive=receive)
+    players = tuple(
+        CanvasPlayer(color, color == "red", 0, 0, 0, 0, 0)
+        for color in ("red", "blue", "orange", "green")
+    )
+    settled = CanvasLedger("Your Turn", "red", (11, 12, 13, 14, 15), 25, players, give, ZERO)
+    retained = replace(settled, composer=CanvasComposer(give, receive, (), ()))
+    posted = replace(retained, offers=(CanvasOffer("red", give, receive, (), row_id="row-1"),))
+    frames = iter((posted, retained, settled))
+    before = SimpleNamespace(
+        player_id=0, board=object(), context=SimpleNamespace(kind="PLAY_TURN", turn_owner=0),
+        buildings=(), roads=(), robber_tile=2, hand=give, development=ZERO,
+    )
+    policy, closed = object(), []
+
+    def resume(candidate, *, verify_handoff, **_):
+        assert closed == [(retained, give, receive)]
+        verify_handoff(before)
+        return candidate
+
+    reader = SimpleNamespace(
+        seat=0, _sample=(None, settled), transport=SimpleNamespace(read_ledger=lambda: next(frames)),
+        resume_policy=resume, _close_trade_draft=lambda *args: closed.append(args),
+    )
+    monkeypatch.setattr(attached_frames, "sleep", lambda _: None)
+    assert AttachedFrames.resume_advanced_turn(reader, policy, before, action=action) is policy
 
 
 def test_handback_discards_stale_intent_and_rechecks_the_attached_board():

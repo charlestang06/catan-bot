@@ -386,7 +386,9 @@ class OpeningFrames:
             active is None
             and previous
             and _setup_phase(ledger)
-            and replace(ledger, feed=previous[0].feed) == previous[0]
+            and ledger.prompt == previous[0].prompt
+            and _same_holdings(previous[0], ledger)
+            and not (ledger.composer or ledger.discard or ledger.card_dialog or ledger.robbery or ledger.offers)
         ):
             old_view, points, pitch = previous[1:4]
             selection = self._placement_preview(screenshot, points, pitch)

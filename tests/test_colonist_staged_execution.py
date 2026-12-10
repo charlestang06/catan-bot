@@ -1453,6 +1453,22 @@ def test_policy_route_offer_submission_waits_for_the_exact_new_visible_row():
     assert transport.gestures == [("click", 150, 160)]
 
 
+def test_submitted_offer_can_change_menu_and_context_without_resubmitting():
+    action = Action("OFFER_TRADE", give=GIVE, receive=RECEIVE)
+    view = replace(snapshot().capture.observation, legal_actions=(action,))
+    before = route_frame(view, 10, action=action)
+    stages = [route_frame(view, 10 + step, action=action, step=step) for step in (1, 2, 3)]
+    settled = replace(
+        view, context=replace(view.context, version=13, eligible_partners=()), legal_actions=(),
+    )
+    after = route_frame(settled, 14, rows=(UITradeRow("row", "offer", 0, GIVE, RECEIVE, 14),))
+    instance, transport, _ = adapter([before, before, *stages, after])
+    result = instance.play_action(OnlyLegalAction())
+    assert result.status == "pending", result.reason
+    assert result.evidence == ("visible offer offer",)
+    assert transport.gestures == [("click", 150, 160)] * 4
+
+
 @pytest.mark.parametrize("willing", [False, True])
 def test_policy_route_finalize_is_bound_to_the_willing_partner(willing):
     action = Action("FINALIZE_TRADE", partner=1, give=GIVE, receive=RECEIVE, offer_id="offer")

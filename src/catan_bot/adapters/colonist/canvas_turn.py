@@ -108,7 +108,10 @@ def _normal_phase(ledger, own):
         return "PLAY_TURN", False
     if prompt == "Select Cards to Discard" and own:
         return "DISCARD", True
-    if own and (prompt in ("Your Turn", "Answer Trade") or prompt in BUILD_PROMPTS):
+    if own and (
+        prompt in ("Your Turn", "Answer Trade", "Players Answering Trade", "Other Players Discarding")
+        or prompt in BUILD_PROMPTS
+    ):
         return "PLAY_TURN", True
     if not own:
         if prompt.casefold().endswith(" is rolling dice"):
@@ -148,7 +151,7 @@ def robber_policy_view(view):
 
 
 def _normal_menu(view, ledger):
-    if ledger.prompt == "Answer Trade":
+    if ledger.prompt in ("Answer Trade", "Players Answering Trade", "Other Players Discarding"):
         return ()
     own = next(p for p in view.players if p.player_id == view.player_id)
     color = ledger.turn_color
@@ -243,8 +246,12 @@ def _normal_menu(view, ledger):
 
 def normal_view(view, ledger, position, ids, *, rolled_before_card=None):
     players = public_players(ledger, ids, view.buildings, view.roads)
-    if ledger.hand is None or ledger.development is None or position.robber_tile is None:
-        raise PerceptionPending("the private hand, development cards, or robber is unresolved")
+    if ledger.hand is None:
+        raise PerceptionPending("the visible resource inventory disagrees with the player's card count")
+    if ledger.development is None:
+        raise PerceptionPending("the visible development cards disagree with the player's card count")
+    if position.robber_tile is None:
+        raise PerceptionPending("the robber's location is unresolved")
     if sum(ledger.bank) + sum(player.resource_count for player in players) != 95:
         raise PerceptionPending("resource counters have not settled")
     if ledger.winner_color is not None:

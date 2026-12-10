@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from ...contracts import RESOURCES, ZERO, TradeOffer, resource_vector
 from ..errors import PerceptionError
 from .logs import LogSnapshot, normalize_snapshot
+from .semantics import VisiblePlayerName, project_row
 from .trade_terms import TradeBasket
 
 READ_LEDGER = """
@@ -575,8 +576,6 @@ def parse_ledger(raw) -> CanvasLedger:
     if len(prompts) != 1:
         raise PerceptionError("the live turn prompt is not unique")
     ((prompt, color),) = prompts
-    if not prompt or (color is None and prompt != "Game End"):
-        raise PerceptionError("the live turn prompt or its player color is missing")
     counts = raw["bank"]
     if tuple(icon for icon, _ in counts) != tuple(f"card_{name}" for name in _CARD_ORDER):
         raise PerceptionError("the displayed bank card labels have changed")
@@ -606,6 +605,20 @@ def parse_ledger(raw) -> CanvasLedger:
         for row in rows
     )
     guest = next(player for player in players if player.guest)
+    offers = tuple(_visible_offer(row, roster) for row in raw.get("offers", ()))
+    feed = normalize_snapshot(raw.get("feed", ()))
+    if color is None and prompt in ("Your Turn", "Answer Trade", "Roll Dice"):
+        # These prompts address the local player even if the avatar is
+        # momentarily absent. The roster still has to identify one guest.
+        color = guest.color
+    if color is None and prompt == "Players Answering Trade":
+        color = _trade_turn_color(players, guest, offers, feed)
+    if color is None and prompt == "Other Players Discarding":
+        roll = _latest_visible_roll(players, feed)
+        if roll is not None and roll.actor is not None and sum(roll.dice) == 7:
+            color = players[roll.actor].color
+    if color is None and prompt != "Game End":
+        raise PerceptionError(f"the live turn player color is missing for {prompt!r}")
     if color not in roster:
         if prompt != "Game End":
             raise PerceptionError("the live turn color does not match the roster")
@@ -617,7 +630,6 @@ def parse_ledger(raw) -> CanvasLedger:
     discard = _discard(discard_panels[0]) if discard_panels else None
     draft = composer.give if composer else discard.selected if discard else ZERO
     hand, development, unreserved_hand = _inventory(raw["inventory"], guest, draft)
-    feed = normalize_snapshot(raw.get("feed", ()))
     bank, deck = _bank_counts(counts, players, hand, prompt, feed)
     toolbar = tuple(
         CanvasButton(
@@ -672,7 +684,7 @@ def parse_ledger(raw) -> CanvasLedger:
         tuple(roll) if roll is not None else None,
         composer,
         feed,
-        tuple(_visible_offer(row, roster) for row in raw.get("offers", ())),
+        offers,
         winner,
         robbery,
         discard,
@@ -732,6 +744,31 @@ def _robbery(dialog):
         raise PerceptionError("robber victim choices are ambiguous")
     confirm = dialog["confirm"]
     return CanvasRobbery(choices, tuple(confirm) if confirm is not None else None)
+
+
+def _trade_turn_color(players, guest, offers, feed):
+    if any(
+        row.proposer == guest.color and row.recipient is None and row.withdraw is not None
+        for row in offers
+    ):
+        # The guest's withdraw control identifies their posted primary offer.
+        return guest.color
+    proposers = {row.proposer for row in offers if row.recipient == guest.color}
+    if not proposers:
+        return None
+    roll = _latest_visible_roll(players, feed)
+    if roll is not None and roll.actor is not None and players[roll.actor].color in proposers:
+        return players[roll.actor].color
+    return None
+
+
+def _latest_visible_roll(players, feed):
+    names = tuple(VisiblePlayerName(p.name, seat) for seat, p in enumerate(players) if p.name)
+    for row in reversed(feed.rows):
+        roll = project_row(row, names).candidate
+        if roll is not None and roll.kind == "roll":
+            return roll
+    return None
 
 
 def _visible_offer(row, roster=_COLORS):

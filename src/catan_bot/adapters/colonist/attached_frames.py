@@ -18,6 +18,7 @@ from .canvas_counter import COUNTER, QUICK_TRADE_ACTIONS, counter_edits
 from .canvas_development import DevelopmentTurn
 from .canvas_opening import OpeningFrames, _seat_ids
 from .canvas_turn import BUILD_PROMPTS, CanvasReceipts
+from .transitions import verifies_commit
 
 INPUT_DELAY_SEED = 42
 REGULAR_DELAY_MS = (250, 500)
@@ -60,15 +61,65 @@ class AttachedFrames(OpeningFrames):
             and not any(item["name"] == "bg_button" for item in self._scene or ())
         )
 
-    def resume_advanced_turn(self, policy, previous):
-        def verify(current):
-            if (
-                (current.player_id, current.board) != (previous.player_id, previous.board)
-                or current.context.turn_owner in (previous.context.turn_owner, self.seat)
-            ):
-                raise PerceptionError("cannot recover an unresolved action in the same turn")
+    def resume_advanced_turn(self, policy, previous, *, action=None, on_wait=None):
+        can_prove_placement = action is not None and action.kind in (
+            "BUILD_SETTLEMENT", "BUILD_CITY", "BUILD_ROAD",
+        )
+        own_offer = (
+            action is not None and action.kind == "OFFER_TRADE"
+            and previous.context.turn_owner == self.seat
+        )
 
-        return self.resume_policy(policy, verify_handoff=verify)
+        def offer_has_no_live_row(ledger):
+            return (
+                own_offer and ledger.prompt == "Your Turn"
+                and not ledger.offers
+                and ledger.hand == previous.hand and ledger.development == previous.development
+            )
+
+        def verify(current):
+            if (current.player_id, current.board) != (previous.player_id, previous.board):
+                raise PerceptionError("the board or seat changed during automatic recovery")
+            if can_prove_placement and verifies_commit(previous, action, current):
+                return
+            if (
+                own_offer and offer_has_no_live_row(self._sample[1])
+                and self._sample[1].composer is None
+                and current.context.turn_owner == self.seat
+                and current.buildings == previous.buildings and current.roads == previous.roads
+                and current.robber_tile == previous.robber_tile
+            ):
+                return
+            if current.context.kind != "GAME_END" and current.context.turn_owner in (
+                previous.context.turn_owner, self.seat,
+            ):
+                raise PerceptionPending("waiting for an opponent's new turn")
+
+        while True:
+            try:
+                ledger = self.transport.read_ledger()
+                same_turn = _seat_ids(ledger, self.seat)[ledger.turn_color] in (
+                    previous.context.turn_owner, self.seat,
+                )
+                closed_offer = offer_has_no_live_row(ledger)
+                if closed_offer and ledger.composer is not None:
+                    draft = ledger.composer
+                    if draft.exact and (draft.give, draft.receive) == (action.give, action.receive):
+                        self._close_trade_draft(ledger, action.give, action.receive)
+                        continue
+                    closed_offer = False
+                if (
+                    ledger.winner_color is None and same_turn
+                    and not (can_prove_placement or closed_offer)
+                ):
+                    raise PerceptionPending("waiting for an opponent's new turn")
+                return self.resume_policy(
+                    policy, verify_handoff=verify, clear_expired_draft=True, on_wait=on_wait,
+                )
+            except PerceptionPending as error:
+                if on_wait is not None:
+                    on_wait(str(error))
+                sleep(0.25)
 
     def after_action(self, result):
         super().after_action(result)
@@ -126,7 +177,7 @@ class AttachedFrames(OpeningFrames):
             self._trade_read_delay = None
             self._schedule_read()
 
-    def resume_policy(self, policy, *, verify_handoff=None, clear_expired_draft=False):
+    def resume_policy(self, policy, *, verify_handoff=None, clear_expired_draft=False, on_wait=None):
         deadline = monotonic() + self.transport.timeout_ms / 1000
         dialog_deadline = max(deadline, monotonic() + 60) if clear_expired_draft else deadline
         while True:
@@ -153,13 +204,24 @@ class AttachedFrames(OpeningFrames):
                     continue
                 if ledger.composer or ledger.card_dialog or ledger.robbery:
                     if monotonic() < dialog_deadline:
+                        if on_wait is not None:
+                            on_wait(f"waiting for the browser dialog to close during {ledger.prompt!r}")
                         sleep(0.1)
                         continue
                     raise PerceptionPending("waiting for the current browser dialog to close before resuming")
                 if any(item["name"] == "bg_button" for item in self._scene):
+                    if clear_expired_draft:
+                        if monotonic() < dialog_deadline:
+                            if on_wait is not None:
+                                on_wait("waiting for the selected board preview to clear")
+                            sleep(0.1)
+                            continue
+                        raise PerceptionPending("waiting for the selected board preview to clear")
                     raise PerceptionError("clear the selected board preview before resuming")
                 if verify_handoff is not None:
                     if ledger.prompt in BUILD_PROMPTS or (ledger.discard and any(ledger.discard.selected)):
+                        if clear_expired_draft:
+                            raise PerceptionPending("waiting for the selected build or discard to clear")
                         raise PerceptionError("Finish or clear the selected build or discard before resuming")
                     known_board = self._position.board if self._position is not None else None
                     self._board_position(evidence, known_board)
@@ -173,9 +235,11 @@ class AttachedFrames(OpeningFrames):
                     self._resume_road_building(ledger)
                 frame = self.read(evidence)
                 break
-            except PerceptionPending:
+            except PerceptionPending as error:
                 if monotonic() >= deadline:
                     raise
+                if on_wait is not None:
+                    on_wait(str(error))
                 sleep(0.1)
         view = frame.capture.observation
         if verify_handoff is not None:
