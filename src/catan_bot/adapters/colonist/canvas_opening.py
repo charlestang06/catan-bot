@@ -36,6 +36,7 @@ from .canvas_counter import (
     funded_draft,
 )
 from .canvas_development import CARD_TITLES, DevelopmentTurn, card_stage
+from .canvas_ledger import PLAYER_COLORS
 from .canvas_market import CanvasMarket
 from .canvas_turn import (
     BUILD_ASSET,
@@ -52,7 +53,6 @@ from .ui import UIControl, UIState, UITradeResponse, UITradeRow
 
 _SETTLEMENT = "BUILD_INITIAL_SETTLEMENT"
 _ROAD = "BUILD_INITIAL_ROAD"
-_COLORS = ("red", "blue", "orange", "green")
 _RULES = RulesConfig.standard()
 _CYAN = np.array((110, 187, 208))
 _REPLIES = ("ACCEPT_TRADE", "REJECT_TRADE")
@@ -73,9 +73,10 @@ def _setup_phase(ledger):
 
 def _seat_ids(ledger, seat):
     guest = next(player for player in ledger.players if player.guest)
+    rivals = {player.color for player in ledger.players if not player.guest}
     return dict(
         zip(
-            (guest.color, *(color for color in _COLORS if color != guest.color)),
+            (guest.color, *(color for color in PLAYER_COLORS if color in rivals)),
             (seat, *(i for i in range(4) if i != seat)),
             strict=True,
         )

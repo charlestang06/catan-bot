@@ -22,7 +22,7 @@ READ_LEDGER = """
             image.currentSrc.split('/').at(-1).split('.')[0] : null;
         const color = image => visible(image) ?
             [...image.parentElement.classList].map(name => name.split('-')[0])
-                .find(name => ['red', 'blue', 'orange', 'green'].includes(name)) : null;
+                .find(name => ['red', 'blue', 'orange', 'green', 'black'].includes(name)) : null;
         const readCounters = container => Array.from(container?.children || [])
             .filter(visible).map(entry => [
                 icon(rendered(entry, 'img')[0]), text(entry),
@@ -229,7 +229,7 @@ READ_LEDGER = """
                             const background = icon(rendered(btn, 'img[class*="backgroundImage-"]')[0]);
                             if (!background?.startsWith('bg_button_')) return [];
                             const partner = background.slice('bg_button_'.length);
-                            if (!['red','blue','orange','green'].includes(partner)) return [];
+                            if (!['red','blue','orange','green','black'].includes(partner)) return [];
                             const [, asset, point] = button(btn);
                             return [[partner, asset, point]];
                         }),
@@ -337,7 +337,8 @@ READ_LEDGER = """
 """
 
 _CARD_ORDER = ("lumber", "brick", "wool", "grain", "ore", "devcardback")
-_COLORS = frozenset(("red", "blue", "orange", "green"))
+PLAYER_COLORS = ("red", "blue", "orange", "green", "black")
+_COLORS = frozenset(PLAYER_COLORS)
 _WILDCARD_ASSETS = frozenset(("any-resource", "card_rescardback", "card_any_resource", "card_anyresource"))
 _RESOURCE_ASSETS = tuple(f"card_{name}" for name in _CARD_ORDER[:-1])
 _DEVELOPMENT_ASSETS = (
@@ -539,9 +540,11 @@ def parse_ledger(raw) -> CanvasLedger:
     if tuple(icon for icon, _ in counts) != tuple(f"card_{name}" for name in _CARD_ORDER):
         raise PerceptionError("the displayed bank card labels have changed")
     rows = raw["players"]
+    roster = {row["color"] for row in rows}
     if (
         len(rows) != 4
-        or {row["color"] for row in rows} != _COLORS
+        or len(roster) != 4
+        or not roster <= _COLORS
         or sum(row["guest"] for row in rows) != 1
     ):
         raise PerceptionError("the displayed player colors and guest seat could not be verified")
