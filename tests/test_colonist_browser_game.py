@@ -529,6 +529,7 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
           <div class="currentStatus-fixture">
             <span class="red-fixture"><img alt="Player avatar"></span>
             <span class="messageContainer-fixture">Place Settlement</span>
+            <span>01:14</span>
           </div>
           <div id="bank-container"><div class="cardRow-fixture">{bank}</div></div>
           <div id="player-card-inventory">
@@ -558,6 +559,7 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
         {"text": "", "color": None},
     ])
     ledger = parse_ledger(raw)
+    assert ledger.turn_seconds == 74
     own_prompt = {**raw, "status": [{"text": "Your Turn", "color": None}]}
     assert parse_ledger(own_prompt).turn_color == "red"
     opponent_prompt = {**raw, "status": [{"text": "Blue is rolling dice", "color": None}]}
@@ -1288,7 +1290,8 @@ def test_playwright_browser_watcher_builds_and_waits_for_its_next_turn(browser_p
 
 
 def test_trade_row_reads_unnumbered_and_stacked_wildcards(browser_page):
-    from catan_bot.adapters.colonist.canvas_ledger import _visible_offer
+    from catan_bot.adapters.colonist.canvas_counter import WILDCARD_DRAFT_CARD
+    from catan_bot.adapters.colonist.canvas_ledger import _composer, _visible_offer
     from catan_bot.adapters.colonist.logs import normalize_snapshot
     from catan_bot.adapters.colonist.trade_terms import trade_posts
 
@@ -1324,6 +1327,16 @@ def test_trade_row_reads_unnumbered_and_stacked_wildcards(browser_page):
               <button class="tradeButton-fixture">Reply</button>
             </div>
           </div>
+          <div class="tradeCreatorContainer-fixture">
+            <div class="tradeCreatorProposalContainer-fixture">
+              <div class="proposalOfferedHalfContainer-fixture"></div>
+              <div class="proposalWantedHalfContainer-fixture">
+                <div class="cardContainer-fixture" style="width:24px;height:24px">
+                  <img alt="Any Resource" width="20" height="20">
+                </div>
+              </div>
+            </div>
+          </div>
           <div class="feedMessage-fixture"><span class="messagePart-fixture">Earlier visible event</span></div>
           <div class="feedMessage-fixture">
             <span class="messagePart-fixture">Blue proposed counter offer to Guest, offering </span>
@@ -1345,6 +1358,9 @@ def test_trade_row_reads_unnumbered_and_stacked_wildcards(browser_page):
     assert (offer.proposer, offer.recipient, offer.give, offer.give_any, offer.receive_any) == (
         "blue", "red", (1, 0, 0, 0, 0), 2, 1,
     )
+    composer = _composer(raw["composer"])
+    assert composer.receive_any == 1
+    assert [card for card, _ in composer.receive_draft] == [WILDCARD_DRAFT_CARD]
     before = normalize_snapshot(raw["feed"][:1])
     after = normalize_snapshot(raw["feed"])
     post, = trade_posts(before, after)

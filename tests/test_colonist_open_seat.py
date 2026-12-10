@@ -1,5 +1,6 @@
 from dataclasses import replace
 from random import Random
+from types import SimpleNamespace
 
 import pytest
 
@@ -22,6 +23,7 @@ from catan_bot.contracts import (
     PublicPlayer,
     VisibleEvent,
 )
+from catan_bot.dynamic_market import QuoteRequest
 
 
 def _view():
@@ -86,6 +88,43 @@ def test_native_opening_seat_follows_prior_visible_placements():
     ordered = policy._ordered_view(view)
     assert ordered.player_id == ordered.context.actor == 3
     assert tuple(piece.owner for piece in ordered.buildings) == (0, 1, 2)
+
+
+def test_finished_turn_quote_does_not_block_a_new_players_offer_with_the_same_row_id():
+    view = _view()
+    terms = QuoteRequest((1,), (1, 0, 0, 0, 0), (0, 1, 0, 0, 0))
+    action = Action("OFFER_TRADE", give=terms.give, receive=terms.receive)
+    row = SimpleNamespace(row_id="row-1", proposer="red", exact=True, give=terms.give, receive=terms.receive)
+    ledger = SimpleNamespace(composer=None, offers=(row,))
+    ids = {"red": 0, "blue": 1}
+    market = CanvasMarket(None)
+    market.proposal = terms
+    market.posted(view, action, row, feed=None)
+
+    market.clear_ended_turn_quote(view, ledger, ids)
+    assert market.outstanding is not None
+    next_turn = replace(view, context=replace(view.context, turn_owner=1, turn_number=1))
+    market.clear_ended_turn_quote(next_turn, ledger, ids)
+    assert market.outstanding is not None
+
+    ledger.offers = (SimpleNamespace(row_id=row.row_id, proposer="blue"),)
+    market.clear_ended_turn_quote(next_turn, ledger, ids)
+    assert market.outstanding is None
+
+
+def test_close_to_turn_deadline_skips_an_optional_player_offer():
+    view = _view()
+    view = replace(view, context=replace(view.context, eligible_partners=(1,)))
+    terms = QuoteRequest((1,), (1, 0, 0, 0, 0), (0, 1, 0, 0, 0))
+    market = CanvasMarket(SimpleNamespace(propose_quote=lambda *_: terms))
+    ledger = SimpleNamespace(
+        prompt="Your Turn", turn_seconds=8, composer=None, offers=(),
+        toolbar=(SimpleNamespace(asset="icon_trade", point=(10, 20)),),
+    )
+
+    assert market.offer_action(view, ledger) is None
+    ledger.turn_seconds = 30
+    assert market.offer_action(view, ledger) == Action("OFFER_TRADE", give=terms.give, receive=terms.receive)
 
 
 def test_guest_discard_survives_other_players_finishing_their_discards():

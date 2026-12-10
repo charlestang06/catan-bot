@@ -1,17 +1,19 @@
 """Stage a directed counteroffer against a particular rendered parent."""
 
 from dataclasses import replace
+from itertools import product
 
 from ...contracts import RESOURCES, Action
 from ...trades import validate_trade_offer
 from ..errors import PerceptionError, PerceptionPending
-from .trade_terms import trade_posts
+from .trade_terms import TradeBasket, trade_posts
 
 COUNTER = "COUNTER_TRADE"
 TAKE_COUNTER = "ACCEPT_COUNTER_TRADE"
 QUICK_TRADE_ACTIONS = frozenset({
     COUNTER, TAKE_COUNTER, "ACCEPT_TRADE", "REJECT_TRADE", "FINALIZE_TRADE", "MARITIME_TRADE",
 })
+WILDCARD_DRAFT_CARD = len(RESOURCES)
 
 
 def choose_counter(policy, view):
@@ -36,6 +38,33 @@ def choose_counter(policy, view):
                 give=alternative.receive,
                 receive=alternative.give,
             )
+    return None
+
+
+def choose_wildcard_counter(policy, view, row, ids):
+    """Evaluate funded concrete versions of the displayed open price."""
+    def prices(known, count):
+        if not count:
+            return (known,)
+        return tuple(
+            tuple(n + (count if i == resource else 0) for i, n in enumerate(known))
+            for resource in range(len(RESOURCES))
+        )
+
+    reject = Action("REJECT_TRADE", offer_id=row.row_id)
+    accept = Action("ACCEPT_TRADE", offer_id=row.row_id)
+    proposer = ids[row.proposer]
+    proposer_cards = next(p.resource_count for p in view.players if p.player_id == proposer)
+    for give, receive in product(prices(row.give, row.give_any), prices(row.receive, row.receive_any)):
+        if sum(give) > proposer_cards:
+            continue
+        offer = row.concrete_offer(ids, visible_price=(give, receive))
+        if offer is None:
+            continue
+        context = replace(view.context, offer=offer)
+        candidate = replace(view, context=context, legal_actions=(reject, accept))
+        if validate_trade_offer(offer, candidate, context) and policy.act(candidate) == accept:
+            return Action(COUNTER, partner=proposer, offer_id=row.row_id, give=receive, receive=give)
     return None
 
 
@@ -65,8 +94,24 @@ def _counter_prices(parent, hand):
                 yield replace(parent, **{side: tuple(cards)})
 
 
-def verify_counter_choice(view, action):
+def verify_counter_choice(view, action, *, row=None):
     parent = view.context.offer
+    if parent is None:
+        return (
+            row is not None
+            and view.context.kind == "TRADE_RESPONSE"
+            and row.recipient == view.context.actor == view.player_id
+            and row.proposer != row.recipient
+            and row.proposer == view.context.turn_owner
+            and bool(row.give_any or row.receive_any)
+            and action == Action(
+                COUNTER, partner=row.proposer, offer_id=row.offer_id,
+                give=action.give, receive=action.receive,
+            )
+            and TradeBasket(row.give, row.give_any).matches(action.receive)
+            and TradeBasket(row.receive, row.receive_any).matches(action.give)
+            and _funded_counter(view, action)
+        )
     return (
         view.context.kind == "TRADE_RESPONSE"
         and parent is not None
@@ -81,19 +126,24 @@ def verify_counter_choice(view, action):
             receive=action.receive,
         )
         and (action.give, action.receive) != (parent.receive, parent.give)
-        and any(action.give)
-        and any(action.receive)
-        and all(
-            g <= n and not (g and r) and r <= 19
-            for n, g, r in zip(view.hand, action.give, action.receive, strict=True)
-        )
+        and _funded_counter(view, action)
     )
 
 
-def counter_edits(parent, action, *, initial_give=None):
+def _funded_counter(view, action):
+    return any(action.give) and any(action.receive) and all(
+        g <= n and not (g and r) and r <= 19
+        for n, g, r in zip(view.hand, action.give, action.receive, strict=True)
+    )
+
+
+def counter_contents(composer):
+    return (*composer.give, *composer.receive, composer.give_any, composer.receive_any)
+
+
+def counter_edits(initial, action):
     """Clear unwanted selections before adding cards to either side."""
-    initial = (*(parent.receive if initial_give is None else initial_give), *parent.give)
-    desired = (*action.give, *action.receive)
+    desired = (*action.give, *action.receive, 0, 0)
     return tuple(
         (index, change)
         for change in (-1, 1)
@@ -102,30 +152,34 @@ def counter_edits(parent, action, *, initial_give=None):
     )
 
 
-def counter_draft(parent, action, clicked, initial_give):
-    edits = counter_edits(parent, action, initial_give=initial_give)
-    expected = [*initial_give, *parent.give]
+def counter_draft(initial, action, clicked):
+    edits = counter_edits(initial, action)
+    expected = list(initial)
     for index, change in edits[:clicked]:
         expected[index] += change
     return tuple(expected)
 
 
-def counter_stage(composer, confirmation, parent, action, clicked, *, initial_give=None):
-    if composer is None or not composer.exact:
+def counter_stage(composer, confirmation, initial, action, clicked):
+    if composer is None:
         raise PerceptionPending("waiting for the prefilled counteroffer")
-    initial_give = parent.receive if initial_give is None else initial_give
-    edits = counter_edits(parent, action, initial_give=initial_give)
-    if (*composer.give, *composer.receive) != counter_draft(parent, action, clicked, initial_give):
+    edits = counter_edits(initial, action)
+    if counter_contents(composer) != counter_draft(initial, action, clicked):
         raise PerceptionPending("waiting for the exact counteroffer draft")
     if clicked == len(edits):
         point = confirmation
     else:
         index, change = edits[clicked]
-        if change < 0:
+        if index >= 2 * len(RESOURCES):
+            buttons = composer.give_draft if index == 2 * len(RESOURCES) else composer.receive_draft
+            target = WILDCARD_DRAFT_CARD
+        elif change < 0:
             buttons = composer.give_draft if index < 5 else composer.receive_draft
+            target = index % len(RESOURCES)
         else:
             buttons = composer.give_buttons if index < 5 else composer.receive_buttons
-        options = {point for resource, point in buttons if resource == index % 5}
+            target = index % len(RESOURCES)
+        options = {point for resource, point in buttons if resource == target}
         point = next(iter(options)) if len(options) == 1 else None
     if point is None:
         raise PerceptionPending("waiting for one actionable counteroffer control")

@@ -372,6 +372,9 @@ class StagedBrowserAdapter:
     ) -> UIExecutionResult:
         observation = start.capture.observation
         actor = observation.player_id
+        counter_row = None
+        if action.kind == COUNTER:
+            counter_row = next((row for row in start.ui.trade_rows if row.row_id == action.offer_id), None)
         revision = start.ui.revision
         index = 0
         gesture_revision = revision
@@ -473,21 +476,28 @@ class StagedBrowserAdapter:
             ):
                 raise PerceptionError("offer must be a funded broadcast with exact terms")
             if action.kind == COUNTER:
-                if not verify_counter_choice(observation, action):
+                if counter_row is None or not verify_counter_choice(observation, action, row=counter_row):
                     raise PerceptionError("counter lacks the original offer or exact funding")
-                parent = observation.context.offer
                 row = next(
                     (row for row in current.ui.trade_rows if row.row_id == control.row_id), None
                 )
                 cancelling = current.ui.dialog_stage == "counter_cancel"
                 exact_parent = row is not None and (
-                    row.offer_id == parent.offer_id
-                    and row.revision == current.ui.revision
-                    and row.proposer == parent.proposer
-                    and (row.give, row.receive) == (parent.give, parent.receive)
+                    row.revision == current.ui.revision
+                    and all(
+                        getattr(row, field) == getattr(counter_row, field)
+                        for field in ("offer_id", "proposer", "recipient", "give", "receive", "give_any", "receive_any")
+                    )
+                    and row.proposer == action.partner
+                    and (observation.context.offer is None or (
+                        not (row.give_any or row.receive_any)
+                        and (row.give, row.receive) == (
+                            observation.context.offer.give, observation.context.offer.receive,
+                        )
+                    ))
                 )
                 bound = expected_index > 0 and row is None if cancelling else exact_parent
-                if control.row_id != parent.offer_id or not bound:
+                if control.row_id != action.offer_id or not bound:
                     raise PerceptionError("counter lacks the original offer or exact funding")
             if action.kind == TAKE_COUNTER:
                 row = next(
@@ -609,7 +619,7 @@ class StagedBrowserAdapter:
                     )
                 ):
                     raise PerceptionError("game identity or UI revision is inconsistent")
-                committed = verifies_commit(observation, action, game)
+                committed = verifies_commit(observation, action, game, counter_row=counter_row)
                 # The destination can commit before the victim dialog resolves.
                 robber_wait = (
                     action.kind == "MOVE_ROBBER" and action.partner is not None
@@ -740,6 +750,7 @@ class StagedBrowserAdapter:
                             row for row in current.ui.trade_rows
                             if row.proposer == actor and row.offer_id not in old_ids
                             and row.row_id not in old_rows
+                            and not (row.give_any or row.receive_any)
                             and row.give == action.give and row.receive == action.receive
                             and row.revision == revision
                         )
@@ -762,9 +773,10 @@ class StagedBrowserAdapter:
                             item for item in start.ui.trade_rows
                             if item.row_id == first_stage.control.control.row_id
                         )
-                        if row is not None and (
-                            row.offer_id, row.proposer, row.give, row.receive
-                        ) != (original.offer_id, original.proposer, original.give, original.receive):
+                        if row is not None and any(
+                            getattr(row, field) != getattr(original, field)
+                            for field in ("offer_id", "proposer", "recipient", "give", "receive", "give_any", "receive_any")
+                        ):
                             raise PerceptionError("the answered offer changed identity or terms")
                         marker = row is not None and any(
                             own.player_id == actor and own.status == status for own in row.responses

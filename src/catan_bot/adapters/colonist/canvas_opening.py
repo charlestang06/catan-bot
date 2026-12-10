@@ -30,6 +30,7 @@ from .canvas_board import _pixels, locate_canvas_robber, read_canvas_position
 from .canvas_counter import (
     COUNTER,
     TAKE_COUNTER,
+    counter_contents,
     counter_draft,
     counter_edits,
     counter_posted,
@@ -359,9 +360,9 @@ class OpeningFrames:
             elif stage.index != self.intent.clicked + 1:
                 raise PerceptionError("the live gesture is out of sequence")
             else:
-                initial_give = self.intent.counter_initial_give
+                initial_draft = self.intent.counter_initial_draft
                 if action.kind == COUNTER and stage.index == 1 and ledger.composer is not None:
-                    initial_give = ledger.composer.give
+                    initial_draft = counter_contents(ledger.composer)
                 submitted_at = self.intent.submitted_at
                 if action.kind == "OFFER_TRADE" and stage.index == (
                     sum(action.give) + sum(action.receive) + 1
@@ -370,7 +371,7 @@ class OpeningFrames:
                 self.intent = replace(
                     self.intent,
                     clicked=stage.index,
-                    counter_initial_give=initial_give,
+                    counter_initial_draft=initial_draft,
                     closing_counter=self._counter_status == "counter_cancel",
                     submitted_at=submitted_at,
                 )
@@ -675,9 +676,8 @@ class OpeningFrames:
             return self._counter_stage(ledger, intent, step)
         if action.kind in _REPLIES:
             self._reply_unacknowledged = False
-            offer = intent.view.context.offer
             ids = _seat_ids(ledger, self.seat)
-            current = next((row for row in ledger.offers if row.row_id == offer.offer_id), None)
+            current = next((row for row in ledger.offers if row.row_id == action.offer_id), None)
             if current is None:
                 # Rejecting cannot authorize a transfer. An expired row only
                 # closes the reply stage; the next frame rebuilds current holdings.
@@ -686,11 +686,10 @@ class OpeningFrames:
                 ):
                     return intent.view, intent.points, intent.pitch, None, step
                 return None
-            if not current.exact or (ids[current.proposer], ids.get(current.recipient), current.give, current.receive) != (
-                offer.proposer,
-                offer.recipient,
-                offer.give,
-                offer.receive,
+            original = next(row for row in intent.ledger.offers if row.row_id == action.offer_id)
+            if any(
+                getattr(current, field) != getattr(original, field)
+                for field in ("proposer", "recipient", "give", "receive", "give_any", "receive_any")
             ):
                 raise PerceptionError("the live incoming offer changed while answering it")
             addressed = tuple(
@@ -701,7 +700,7 @@ class OpeningFrames:
                 return intent.view, intent.points, intent.pitch, None, step
             if addressed:
                 raise PerceptionError("the visible reply disagrees with the selected response")
-            if ids[ledger.turn_color] not in (offer.proposer, offer.recipient):
+            if ledger.turn_color not in (original.proposer, original.recipient):
                 return None
             if (
                 action.kind == "REJECT_TRADE"
@@ -832,10 +831,10 @@ class OpeningFrames:
 
     def _counter_stage(self, ledger, intent, step):
         action = intent.action
-        parent = intent.view.context.offer
-        initial_give = intent.counter_initial_give
+        initial_draft = intent.counter_initial_draft
         self._counter_status = None
-        current = next((row for row in ledger.offers if row.row_id == parent.offer_id), None)
+        prior = next(row for row in intent.ledger.offers if row.row_id == action.offer_id)
+        current = next((row for row in ledger.offers if row.row_id == action.offer_id), None)
         if intent.closing_counter:
             if ledger.composer is not None:
                 raise PerceptionPending("waiting for the expired counter draft to close")
@@ -843,9 +842,7 @@ class OpeningFrames:
                 raise PerceptionError("the original offer reappeared while closing its expired draft")
             self._counter_status = "counter_expired"
             return intent.view, intent.points, intent.pitch, None, step
-        if initial_give is not None and intent.clicked > len(
-            counter_edits(parent, action, initial_give=initial_give)
-        ):
+        if initial_draft is not None and intent.clicked > len(counter_edits(initial_draft, action)):
             ids = _seat_ids(ledger, self.seat)
             names = {ids[p.color]: p.name for p in ledger.players}
             draft = ledger.composer
@@ -853,7 +850,7 @@ class OpeningFrames:
                 draft.exact and (draft.give, draft.receive) == (action.give, action.receive)
             )
             if matching_draft and counter_posted(
-                intent.ledger.feed, ledger.feed, action, names[self.seat], names[parent.proposer]
+                intent.ledger.feed, ledger.feed, action, names[self.seat], names[action.partner]
             ):
                 if (
                     ledger.hand != intent.ledger.hand
@@ -869,23 +866,32 @@ class OpeningFrames:
             if not explicitly_closed:
                 events = self._reply_events(ledger, intent, ids)
                 later_roll = any(
-                    event.kind == "DICE_ROLL" and event.actor not in (None, parent.proposer)
+                    event.kind == "DICE_ROLL" and event.actor not in (None, action.partner)
                     for event in events
                 )
                 if not later_roll or not self._reply_closed_without_transfer(
                     ledger, intent, ids, events=events
                 ):
                     raise PerceptionPending("waiting for the exact counteroffer posting receipt")
-        prior = next(row for row in intent.ledger.offers if row.row_id == parent.offer_id)
-        if current is not None and (
-            not current.exact
-            or (current.proposer, current.recipient, current.give, current.receive)
-            != (prior.proposer, prior.recipient, parent.give, parent.receive)
+        if current is not None and any(
+            getattr(current, field) != getattr(prior, field)
+            for field in ("proposer", "recipient", "give", "receive", "give_any", "receive_any")
         ):
             raise PerceptionError("the original offer changed before counter submission")
         composer = ledger.composer
-        if composer is not None and not composer.exact:
-            raise PerceptionPending("waiting for the exact counter draft without wildcard cards")
+        if composer is not None and initial_draft is None:
+            allowed_give = {prior.receive, funded_draft(prior.receive, intent.view.hand)}
+            allowed_receive = {prior.give}
+            if not prior.exact:
+                allowed_give.add(ZERO)
+                allowed_receive.add(ZERO)
+            if (
+                composer.give not in allowed_give or composer.receive not in allowed_receive
+                or composer.give_any not in (0, prior.receive_any)
+                or composer.receive_any not in (0, prior.give_any)
+            ):
+                raise PerceptionPending("waiting for the original offer's verified counter prefill")
+            initial_draft = counter_contents(composer)
         if current is None:
             # The bot can end its turn while the abandoned draft remains open.
             # Closing that exact draft cannot transfer cards, even if the next
@@ -893,14 +899,10 @@ class OpeningFrames:
             if composer is None:
                 self._counter_status = "counter_expired"
                 return intent.view, intent.points, intent.pitch, None, step
-            draft_give = composer.give if initial_give is None else initial_give
-            allowed = (parent.receive, funded_draft(parent.receive, intent.view.hand))
-            expected = counter_draft(parent, action, intent.clicked, draft_give)
             close = [b.point for b in ledger.toolbar if b.control_id == "action-button-trade"
                      and b.asset == "icon_x" and b.point is not None]
             if (
-                (initial_give is None and draft_give not in allowed)
-                or (*composer.give, *composer.receive) != expected
+                counter_contents(composer) != counter_draft(initial_draft, action, intent.clicked)
                 or len(close) != 1
             ):
                 raise PerceptionPending("waiting for the expired counter's exact close control")
@@ -908,11 +910,6 @@ class OpeningFrames:
             return intent.view, intent.points, intent.pitch, (action, close[0]), step
         if composer is None:
             raise PerceptionPending("waiting for the original offer's counter draft")
-        if initial_give is None:
-            allowed = (parent.receive, funded_draft(parent.receive, intent.view.hand))
-            if composer.give not in allowed or composer.receive != parent.give:
-                raise PerceptionPending("waiting for the original offer's exact prefill")
-            initial_give = composer.give
         holdings = ledger
         if ledger.hand is None and ledger.unreserved_hand is not None:
             # An unfunded prefill can contain cards that were never held.
@@ -926,10 +923,9 @@ class OpeningFrames:
         point = counter_stage(
             composer,
             tool_point(ledger, "icon_trade_opponents_check"),
-            parent,
+            initial_draft,
             action,
             intent.clicked,
-            initial_give=initial_give,
         )
         return intent.view, intent.points, intent.pitch, (action, point), step
 
@@ -978,6 +974,7 @@ class OpeningFrames:
         if ledger.composer is not None and not ledger.composer.exact:
             return replace(view, legal_actions=()), ()
         ids = _seat_ids(ledger, self.seat)
+        self.market.clear_ended_turn_quote(view, ledger, ids)
         incoming = self.market.incoming(view, ledger, ids)
         if incoming is not None:
             return incoming
@@ -1033,7 +1030,7 @@ class OpeningFrames:
         ids = _seat_ids(ledger, self.seat)
         rows = []
         for row in ledger.offers:
-            if row.row_id is None or not row.exact:
+            if row.row_id is None or (not row.exact and ids.get(row.recipient) != self.seat):
                 continue
             responses = {ids[color]: "willing" for color, _ in row.willing}
             responses.update((ids[color], status) for color, status in row.responses)
@@ -1050,10 +1047,12 @@ class OpeningFrames:
                     0,
                 )
                 for p in markers
-                if ids[row.proposer] == self.seat and p.status == "willing"
+                if row.exact and ids[row.proposer] == self.seat and p.status == "willing"
             )
             if row.recipient is not None and ids[row.recipient] == self.seat:
-                reply_assets = {"icon_check": "ACCEPT_TRADE", "icon_x": "REJECT_TRADE"}
+                reply_assets = {"icon_x": "REJECT_TRADE"}
+                if row.exact:
+                    reply_assets["icon_check"] = "ACCEPT_TRADE"
                 controls += tuple(
                     self._control(Action(reply_assets[asset], offer_id=row.row_id), 0)
                     for asset, _ in row.replies
@@ -1075,6 +1074,9 @@ class OpeningFrames:
                     markers,
                     controls,
                     parent_id,
+                    ids.get(row.recipient),
+                    row.give_any,
+                    row.receive_any,
                 )
             )
         return tuple(rows)
@@ -1311,8 +1313,14 @@ class OpeningFrames:
             availability["bank"] = None
         if not deck_visible:
             availability["development_cards_remaining"] = None
+        counter_row = None
+        if kind == COUNTER and previous.context.offer is None:
+            counter_row = next(
+                (row for row in self._offer_rows(intent.ledger) if row.row_id == intent.action.offer_id), None
+            )
         if not verifies_commit(
-            replace(previous, **availability), intent.action, replace(observed, **availability)
+            replace(previous, **availability), intent.action, replace(observed, **availability),
+            counter_row=counter_row,
         ):
             raise PerceptionPending(f"waiting for the visible {kind} receipt")
         if kind == "BUY_DEVELOPMENT_CARD":
@@ -1329,6 +1337,7 @@ class OpeningFrames:
         if kind == "END_TURN" and result.status == "pending" and self._turn_passed:
             self.intent = None
             self._turn_passed = False
+            self.development.reset()
         if kind in (*_REPLIES, COUNTER) and result.status in ("pending", "committed"):
             if kind == COUNTER and self._counter_status == "counter_posted":
                 for attempt in range(8):
@@ -1491,7 +1500,7 @@ class _Intent:
     clicked: int
     version: int
     turn: int
-    counter_initial_give: tuple[int, ...] | None = None
+    counter_initial_draft: tuple[int, ...] | None = None
     closing_counter: bool = False
     submitted_at: float | None = None
     card_dialog_step: int | None = None

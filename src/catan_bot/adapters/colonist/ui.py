@@ -140,6 +140,9 @@ class UITradeRow:
     responses: tuple[UITradeResponse, ...] = ()
     controls: tuple[UIControl, ...] = ()
     parent_offer_id: str | None = None
+    recipient: int | None = None
+    give_any: int = 0
+    receive_any: int = 0
 
     def __post_init__(self):
         _identity(self.row_id, "row_id")
@@ -147,6 +150,10 @@ class UITradeRow:
         _integer(self.proposer, "proposer")
         _integer(self.revision, "revision")
         _optional_identity(self.parent_offer_id, "parent_offer_id")
+        if self.recipient is not None:
+            _integer(self.recipient, "recipient")
+        _integer(self.give_any, "give_any")
+        _integer(self.receive_any, "receive_any")
         object.__setattr__(self, "give", resource_vector(self.give))
         object.__setattr__(self, "receive", resource_vector(self.receive))
         responses = _sequence(self.responses, UITradeResponse, "responses")
@@ -319,18 +326,27 @@ def _trade_control(row: UITradeRow, action: Action, partner: int) -> UIControl:
 def validate_trade_response(
     state: UIState,
     action: Action,
-    offer: TradeOffer,
+    offer: TradeOffer | None,
     *,
     row_id: str,
     expected_revision: int,
     player_id: int,
 ) -> UIControl:
-    """Bind canonical incoming ACCEPT_TRADE/REJECT_TRADE to a shared offer.
+    """Bind an incoming reply to its visible offer and addressed recipient.
 
-    Control.partner identifies the acting recipient; shared response Actions
-    contain only kind and offer_id. Terms always come from the supplied offer.
+    Wildcard offers expose only rejection until both prices are concrete.
     """
     _current(state, action, expected_revision)
+    if offer is None:
+        row = _row(state, row_id)
+        if (
+            type(player_id) is not int or player_id < 0
+            or row.recipient != player_id or row.proposer == player_id
+            or not (row.give_any or row.receive_any)
+            or action != Action("REJECT_TRADE", offer_id=row.offer_id)
+        ):
+            raise PerceptionError("only the acting recipient may decline a visible wildcard offer")
+        return _trade_control(row, action, player_id)
     if type(offer) is not TradeOffer or type(player_id) is not int or player_id < 0:
         raise PerceptionError("shared offer and acting recipient are required")
     if (
@@ -348,6 +364,7 @@ def validate_trade_response(
     if (
         row.offer_id != offer.offer_id
         or row.proposer != offer.proposer
+        or row.give_any or row.receive_any
         or row.give != offer.give
         or row.receive != offer.receive
     ):

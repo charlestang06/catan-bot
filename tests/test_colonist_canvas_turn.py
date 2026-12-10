@@ -244,6 +244,8 @@ def test_passed_turn_can_be_acknowledged_while_the_new_board_is_obscured(monkeyp
 
     monkeypatch.setattr(canvas_opening, "read_canvas_position", read_position)
     reader = canvas_opening.OpeningFrames(transport, 0, normal=True)
+    reader.development.last_use = "PLAY_KNIGHT_CARD"
+    reader.development.last_change = 0
     adapter = StagedBrowserAdapter(
         transport=reader, reader=reader,
         calibration=ScreenCalibration(((1, 0, 0), (0, 1, 0))),
@@ -262,6 +264,7 @@ def test_passed_turn_can_be_acknowledged_while_the_new_board_is_obscured(monkeyp
     assert not adapter.needs_review
     reader.after_action(result)
     assert reader.intent is None
+    assert reader.development.last_use is None
 
 
 @pytest.mark.parametrize(
@@ -779,7 +782,7 @@ def test_settled_trade_draft_can_clip_the_payment_to_the_remaining_hand():
     "mode", [
         "willing", "closed", "unacknowledged", "settled", "settled then production",
         "closed then production", "attached willingness", "settled then monopoly", "settled then theft",
-        "rejected after feed gap", "beside wildcard",
+        "rejected after feed gap", "beside wildcard", "wildcard", "wildcard declined",
     ],
 )
 def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypatch, mode):
@@ -800,7 +803,8 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     theft = mode == "settled then theft"
     after_trade = ZERO if monopoly or theft else (0, 1, 0, 1, 0) if later_roll else give
     without_trade = (0, 0, 1, 1, 0)
-    rejects = mode in ("closed", "unacknowledged") or feed_gap
+    wildcard = mode.startswith("wildcard")
+    rejects = mode in ("closed", "unacknowledged") or wildcard or feed_gap
     action_kind = "REJECT_TRADE" if rejects else "ACCEPT_TRADE"
     reply_point = (610, 220)
     initial_log = [
@@ -836,7 +840,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
             hand = after_trade if settled else without_trade if answered and later_roll else receive
             offer = CanvasOffer(
                 "blue",
-                give,
+                ZERO if wildcard else give,
                 receive,
                 (),
                 "row-23",
@@ -845,6 +849,8 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
                 if not answered
                 else (),
                 responses=(("red", "willing"),) if answered and (attached or mode in ("willing", "beside wildcard")) else (),
+                counter=(520, 220) if mode == "wildcard declined" else None,
+                give_any=int(wildcard),
             )
             players = (
                 CanvasPlayer("red", True, 1, sum(hand), 0, 0, 0, "Guest"),
@@ -913,6 +919,8 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     class Policy:
         def act(self, view):
             assert view.context.offer.proposer == 1
+            if mode == "wildcard declined":
+                return Action("REJECT_TRADE", offer_id=view.context.offer.offer_id)
             assert view.context.offer.give == give
             assert view.context.offer.receive == receive
             assert {a.kind for a in view.legal_actions} == {"ACCEPT_TRADE", "REJECT_TRADE"}
@@ -978,9 +986,11 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         "posted", "posted retained", "paid", "expired", "expired close", "closed on submit",
         "expired with gain", "next turn after submit", "same turn after submit",
         "wrong receipt", "unfunded", "attached edits", "clipped", "changed hand",
+        "wildcard prefill", "wildcard blank", "wildcard paid",
     ],
 )
 def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeypatch, scenario):
+    from catan_bot.adapters.colonist.canvas_counter import WILDCARD_DRAFT_CARD
     from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer
 
     board = BoardSpec.standard()
@@ -995,13 +1005,18 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
     pencil, add_brick, submit = (450, 220), (115, 475), (425, 538)
     close = (425, 575)
     remove_wool, add_wood = (125, 102), (125, 642)
+    remove_wildcard = (145, 102)
+    wildcard = scenario.startswith("wildcard")
     unfunded = scenario in ("unfunded", "attached edits", "clipped", "changed hand")
-    counter_receive = brick if unfunded else two_brick
+    counter_receive = brick if unfunded or wildcard else two_brick
     original_payment = wool if unfunded else wood
     retained = scenario == "posted retained"
     can_close_expired = scenario in ("expired close", "expired with gain")
     after_submit = scenario in ("next turn after submit", "same turn after submit")
-    if scenario in ("unfunded", "attached edits", "changed hand"):
+    if scenario == "wildcard prefill":
+        clicks = (pencil, remove_wildcard, add_brick, submit)
+        draft_gives = (wood, wood, wood)
+    elif scenario in ("unfunded", "attached edits", "changed hand"):
         clicks = (pencil, remove_wool, add_wood, submit)
         draft_gives = (wool, ZERO, wood)
     elif scenario == "clipped":
@@ -1038,27 +1053,34 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
             closed = self.clicks == len(clicks) and (can_close_expired or scenario == "closed on submit")
             submitted = self.clicks >= len(clicks)
             posted = submitted and not (closed or after_submit)
-            paid = posted and scenario == "paid"
+            paid = posted and scenario in ("paid", "wildcard paid")
             gained = scenario == "expired with gain" and self.clicks >= 2
             next_turn = gained or submitted and scenario == "next turn after submit"
             parent = CanvasOffer(
-                "blue", brick, original_payment, (), "row-23", recipient="red",
+                "blue", ZERO if wildcard else brick, original_payment, (), "row-23", recipient="red",
                 replies=(("icon_x", (590, 220)),) if unfunded else (
                     ("icon_check", (635, 220)), ("icon_x", (590, 220))
-                ), counter=pencil,
+                ), counter=pencil, give_any=int(wildcard),
             )
             players = (
-                CanvasPlayer("red", True, 1, 2 if paid or gained else 1, 0, 0, 0, "Guest"),
-                CanvasPlayer("blue", False, 0, 1 if paid else 2, 0, 0, 0, "Bot"),
+                CanvasPlayer("red", True, 1, sum(counter_receive) if paid else 2 if gained else 1, 0, 0, 0, "Guest"),
+                CanvasPlayer("blue", False, 0, 3 - sum(counter_receive) if paid else 2, 0, 0, 0, "Bot"),
                 CanvasPlayer("orange", False, 0, 0, 0, 0, 0, "B"),
                 CanvasPlayer("green", False, 0, 0, 0, 0, 0, "C"),
             )
             composer = None
             if 0 < self.clicks < len(clicks):
+                shows_placeholder = scenario == "wildcard prefill" and self.clicks == 1
+                adding = (2 if scenario == "wildcard prefill" else 1)
+                draft_receive = (ZERO if self.clicks <= adding else brick) if wildcard else (
+                    brick if unfunded or self.clicks == 1 else two_brick
+                )
                 composer = CanvasComposer(
                     draft_gives[self.clicks - 1],
-                    brick if unfunded or self.clicks == 1 else two_brick,
-                    ((0, add_wood),), ((1, add_brick),), ((2, remove_wool),)
+                    draft_receive,
+                    ((0, add_wood),), ((1, add_brick),), ((2, remove_wool),),
+                    receive_draft=((WILDCARD_DRAFT_CARD, remove_wildcard),) if shows_placeholder else (),
+                    receive_any=int(shows_placeholder),
                 )
             if retained and self.clicks == len(clicks):
                 composer = CanvasComposer(wood, counter_receive, (), ())
@@ -1079,7 +1101,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
             if paid:
                 feed = [*feed, {"tokens": [
                     {"kind": "text", "text": "Bot gave "},
-                    _icon("Brick"), _icon("Brick"),
+                    *(_icon("Brick") for _ in range(counter_receive[1])),
                     {"kind": "text", "text": " and got "},
                     _icon("Lumber"),
                     {"kind": "text", "text": " from Guest"},
@@ -1094,7 +1116,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
                     {"kind": "text", "text": "Guest got "}, _icon("Lumber"),
                 ]}]
             unreserved = None
-            hand = two_brick if paid else (2, 0, 0, 0, 0) if gained else wood
+            hand = counter_receive if paid else (2, 0, 0, 0, 0) if gained else wood
             if composer is not None and composer.give == wool:
                 hand = None
                 unreserved = brick if scenario == "changed hand" else wood
@@ -1155,13 +1177,16 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
     if scenario in (
         "posted", "posted retained", "paid", "unfunded", "attached edits", "clipped", "expired close",
         "closed on submit", "expired with gain", "next turn after submit",
+        "wildcard prefill", "wildcard blank", "wildcard paid",
     ):
-        assert outcome.status == ("committed" if scenario == "paid" else "pending"), outcome.reason
+        assert outcome.status == ("committed" if scenario.endswith("paid") else "pending"), outcome.reason
         assert transport.clicks == len(clicks)
-        if scenario == "paid":
-            assert outcome.observation.hand == two_brick
+        if scenario.endswith("paid"):
+            assert outcome.observation.hand == counter_receive
         else:
             assert outcome.observation is None
+        if scenario in ("wildcard prefill", "wildcard blank"):
+            assert outcome.evidence == ("verified directed counteroffer receipt",)
         if can_close_expired or scenario in ("closed on submit", "next turn after submit"):
             assert "expired without a verified counteroffer" in outcome.reason
         reader.after_action(outcome)
@@ -1190,7 +1215,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
 
 
 def test_counteroffer_removes_cards_from_the_prefill_before_confirming():
-    from catan_bot.adapters.colonist.canvas_counter import counter_stage
+    from catan_bot.adapters.colonist.canvas_counter import counter_contents, counter_stage
     from catan_bot.contracts import TradeOffer
 
     brick, wool = (0, 1, 0, 0, 0), (0, 0, 1, 0, 0)
@@ -1199,8 +1224,9 @@ def test_counteroffer_removes_cards_from_the_prefill_before_confirming():
     action = Action("COUNTER_TRADE", partner=1, offer_id=parent.offer_id, give=wool, receive=brick)
     remove_wool, confirm = (75, 230), (190, 230)
     composer = CanvasComposer(two_wool, brick, (), (), give_draft=((2, remove_wool),))
-    assert counter_stage(composer, confirm, parent, action, 0) == remove_wool
-    assert counter_stage(replace(composer, give=wool), confirm, parent, action, 1) == confirm
+    initial = counter_contents(composer)
+    assert counter_stage(composer, confirm, initial, action, 0) == remove_wool
+    assert counter_stage(replace(composer, give=wool), confirm, initial, action, 1) == confirm
 
 
 @pytest.mark.parametrize("kind", ["BUILD_SETTLEMENT", "BUILD_CITY"])

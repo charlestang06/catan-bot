@@ -515,6 +515,10 @@ def main(argv=None):
     )
     add_policy_options(parser, policies=(*SEAT_POLICIES, "v13"))
     parser.add_argument("--trade-audit", action="store_true", help="emit newly observed guest trade receipts")
+    parser.add_argument(
+        "--decision-audit", action=argparse.BooleanOptionalAction,
+        help="emit adapter menus, policy choices, and V13 requests as JSON (on by default during play)",
+    )
     handoff = parser.add_mutually_exclusive_group()
     handoff.add_argument(
         "--handoff-after", type=float, metavar="SECONDS",
@@ -556,6 +560,10 @@ def main(argv=None):
         parser.error("V13 requires attached --play or --play-opening")
     if args.trade_audit and not args.play:
         parser.error("--trade-audit requires attached --play")
+    if args.decision_audit is None:
+        args.decision_audit = args.play or args.play_opening
+    elif args.decision_audit and not (args.play or args.play_opening):
+        parser.error("--decision-audit requires attached --play or --play-opening")
     if args.play and args.policy == "v13" and args.handoff_after is None and not args.no_handoff:
         args.handoff_after = 12.0
     if args.handoff_after is not None:

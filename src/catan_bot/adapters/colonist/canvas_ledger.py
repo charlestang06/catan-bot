@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from ...contracts import RESOURCES, ZERO, TradeOffer, resource_vector
 from ..errors import PerceptionError
+from .canvas_counter import WILDCARD_DRAFT_CARD
 from .logs import LogSnapshot, normalize_snapshot
 from .semantics import VisiblePlayerName, project_row
 from .trade_terms import TradeBasket
@@ -39,6 +40,7 @@ READ_LEDGER = """
         const status = phase.map(entry => ({
             text: promptText(entry.querySelector('[class*="messageContainer-"]')),
             color: color(rendered(entry, 'img')[0]),
+            clock: text(entry),
         }));
         const bank = rendered(root, '#bank-container [class*="cardRow-"]');
         const inventory = rendered(root, '#player-card-inventory');
@@ -289,9 +291,9 @@ READ_LEDGER = """
                     receiveButtons: picker ? rendered(picker, '[class*="cardContainer-"]')
                         .map(el => [icon(rendered(el, 'img')[0]), center(el)]) : [],
                     giveDraft: offered ? rendered(offered, '[class*="cardContainer-"]')
-                        .map(el => [icon(rendered(el, 'img')[0]), center(el)]) : [],
+                        .map(el => [tradeAsset(rendered(el, 'img')[0]), center(el)]) : [],
                     receiveDraft: wanted ? rendered(wanted, '[class*="cardContainer-"]')
-                        .map(el => [icon(rendered(el, 'img')[0]), center(el)]) : [],
+                        .map(el => [tradeAsset(rendered(el, 'img')[0]), center(el)]) : [],
                 };
             }),
             toolbar: rendered(root, '[class*="actionButton-"]').map(button),
@@ -485,6 +487,7 @@ class CanvasLedger:
     bank_visible: bool = True
     deck_visible: bool = True
     displayed_bank: tuple[int | None, ...] | None = None
+    turn_seconds: int | None = field(default=None, compare=False)
 
 
 def _number(value, upper):
@@ -576,6 +579,12 @@ def parse_ledger(raw) -> CanvasLedger:
     if len(prompts) != 1:
         raise PerceptionError("the live turn prompt is not unique")
     ((prompt, color),) = prompts
+    clocks = {
+        int(minutes) * 60 + int(seconds)
+        for status in raw["status"]
+        for minutes, seconds in re.findall(r"(?<!\d)(\d{1,2}):([0-5]\d)(?!\d)", status.get("clock") or "")
+    }
+    turn_seconds = next(iter(clocks)) if len(clocks) == 1 else None
     counts = raw["bank"]
     if tuple(icon for icon, _ in counts) != tuple(f"card_{name}" for name in _CARD_ORDER):
         raise PerceptionError("the displayed bank card labels have changed")
@@ -697,6 +706,7 @@ def parse_ledger(raw) -> CanvasLedger:
         all(value not in (None, "") for _, value in counts[:-1]),
         counts[-1][1] not in (None, ""),
         tuple(None if value in (None, "") else int(value) for _, value in counts[:-1]),
+        turn_seconds,
     )
 
 
@@ -883,11 +893,11 @@ def _composer(rows):
         raise PerceptionError("more than one trade composer is visible")
     (row,) = rows
 
-    def buttons(key):
+    def buttons(key, *, draft=False):
         return tuple(
-            (_RESOURCE_ASSETS.index(asset), tuple(point))
+            (WILDCARD_DRAFT_CARD if asset == "any-resource" else _RESOURCE_ASSETS.index(asset), tuple(point))
             for asset, point in row.get(key, ())
-            if point is not None and asset in _RESOURCE_ASSETS
+            if point is not None and (asset in _RESOURCE_ASSETS or (draft and asset == "any-resource"))
         )
 
     give, receive = (_trade_basket(row[side]) for side in ("give", "receive"))
@@ -896,8 +906,8 @@ def _composer(rows):
         receive.known,
         buttons("giveButtons"),
         buttons("receiveButtons"),
-        buttons("giveDraft"),
-        buttons("receiveDraft"),
+        buttons("giveDraft", draft=True),
+        buttons("receiveDraft", draft=True),
         give.wildcards,
         receive.wildcards,
     )

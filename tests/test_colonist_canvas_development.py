@@ -248,12 +248,14 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
         assert adapter.observe().capture.observation.legal_actions == (Action("ROLL"),)
 
 
-def test_freshly_bought_card_and_same_turn_second_play_are_excluded():
+@pytest.mark.parametrize("visible_opponent_turn", [False, True])
+def test_only_older_cards_are_playable_once_per_turn(visible_opponent_turn):
     from types import SimpleNamespace
 
     memory = DevelopmentTurn()
     context = SimpleNamespace(
         actor=0,
+        turn_owner=0,
         kind="PLAY_TURN",
         free_roads=0,
         version=3,
@@ -275,9 +277,28 @@ def test_freshly_bought_card_and_same_turn_second_play_are_excluded():
     )
     memory.bought(before, drawn)
     assert memory.menu(drawn, ledger) == ()
-    drawn.events = (VisibleEvent(4, "DICE_ROLL", actor=1, count=9),)
+
+    def cross_turn(version):
+        if visible_opponent_turn:
+            context.turn_owner = 1
+            memory.advance(drawn)
+            context.turn_owner = 0
+        else:
+            drawn.events = (*drawn.events, VisibleEvent(version, "DICE_ROLL", actor=1, count=9))
+
+    cross_turn(4)
     memory.advance(drawn)
     assert memory.menu(drawn, ledger) == ((Action("PLAY_KNIGHT_CARD"), (1, 2)),)
     context.version = 5
+    context.has_rolled = False
     memory.played("PLAY_KNIGHT_CARD", drawn, drawn)
     assert memory.menu(drawn, ledger) == ()
+
+    context.has_rolled = True
+    drawn.events = (*drawn.events, VisibleEvent(6, "DICE_ROLL", actor=0, count=8))
+    memory.advance(drawn)
+    assert memory.menu(drawn, ledger) == ()
+
+    cross_turn(7)
+    memory.advance(drawn)
+    assert memory.menu(drawn, ledger) == ((Action("PLAY_KNIGHT_CARD"), (1, 2)),)

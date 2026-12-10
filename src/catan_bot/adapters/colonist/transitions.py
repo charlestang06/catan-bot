@@ -62,7 +62,7 @@ def _accepted_trade_hand(before, offer, later_events):
     return tuple(hand)
 
 
-def verifies_commit(before: Observation, action: Action, after: Observation) -> bool:
+def verifies_commit(before: Observation, action: Action, after: Observation, *, counter_row=None) -> bool:
     kind, actor = action.kind, before.player_id
     if after.context.version <= before.context.version:
         return False
@@ -196,7 +196,7 @@ def verifies_commit(before: Observation, action: Action, after: Observation) -> 
         )
     if kind in (COUNTER, TAKE_COUNTER):
         return (
-            (verify_counter_choice(before, action) if kind == COUNTER else (
+            (verify_counter_choice(before, action, row=counter_row) if kind == COUNTER else (
                 before.context.actor == before.context.turn_owner == before.player_id
                 and action in before.legal_actions
             ))

@@ -156,11 +156,9 @@ class AttachedFrames(OpeningFrames):
         intent = self.intent
         if (
             action.kind == COUNTER and intent is not None and intent.action == action
-            and intent.counter_initial_give is not None and self._counter_status != "counter_cancel"
+            and intent.counter_initial_draft is not None and self._counter_status != "counter_cancel"
         ):
-            return len(counter_edits(
-                intent.view.context.offer, action, initial_give=intent.counter_initial_give,
-            ))
+            return len(counter_edits(intent.counter_initial_draft, action))
         return 0
 
     def should_pause_stage(self, stage):

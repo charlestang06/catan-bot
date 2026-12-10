@@ -47,6 +47,7 @@ class LiveV13:
         self.seats = None
         self.buyer_reviews = Counter()
         self.worker_log = None
+        self.decision_audit = None
 
     def _ordered_view(self, view):
         if self.seats is None:
@@ -130,12 +131,23 @@ class LiveV13:
         }
         if trades:
             request["trades"] = trades
+        audit = getattr(self, "decision_audit", None)
+        if audit is not None:
+            audit("native_menu", {
+                "version": view.context.version, "sequence": self.sequence,
+                "native_actions": menu, "trade_options": trades, "offer": offer,
+                "browser_to_native_seat": seats,
+            })
         self.worker.send(request)
         reply = self._receive(self.compact.DECIDE_MS / 1000)
         if (reply.get("type"), reply.get("game_id"), reply.get("n")) != ("decide", self.game_id, self.sequence):
             raise PerceptionError(f"Compact256 could not decide: {reply.get('message', reply)}")
-        self.sequence += 1
         move = reply.get("action")
+        if audit is not None:
+            audit("native_selected", {
+                "version": view.context.version, "sequence": self.sequence, "selected": move,
+            })
+        self.sequence += 1
         if move in menu:
             return legal[menu.index(move)]
         if not (

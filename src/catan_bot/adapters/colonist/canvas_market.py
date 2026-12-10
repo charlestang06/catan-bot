@@ -9,9 +9,17 @@ from ...contracts import RESOURCES, Action, DecisionContext
 from ...dynamic_market import Quote, QuoteRequest, TurnLedger
 from ...trades import validate_trade_offer
 from ..errors import PerceptionError
-from .canvas_counter import TAKE_COUNTER, choose_counter, counter_receipts, verify_counter_choice
+from .canvas_counter import (
+    TAKE_COUNTER,
+    choose_counter,
+    choose_wildcard_counter,
+    counter_receipts,
+    verify_counter_choice,
+)
 from .canvas_turn import robber_policy_view, tool_point
 from .seat import _valid_quote
+
+_MIN_SECONDS_TO_POST_QUOTE = 15
 
 
 class CanvasMarket:
@@ -31,6 +39,7 @@ class CanvasMarket:
         self.replied = set()
         self._reply_view = None
         self._reply_action = None
+        self._wildcard_key = None
         self._discard_key = None
         self._discard_action = None
 
@@ -110,7 +119,7 @@ class CanvasMarket:
         incoming = [
             row
             for row in ledger.offers
-            if row.exact and row.recipient == guest_color
+            if row.recipient == guest_color
             and row.row_id
             and row.replies
             and row.row_id not in self.replied
@@ -118,6 +127,8 @@ class CanvasMarket:
         ]
         if not incoming:
             return None
+        exact = [row for row in incoming if row.exact]
+        incoming = exact or incoming
         # A counteroffer during the guest's turn is a different negotiation.
         roll = next((e for e in reversed(view.events) if e.kind == "DICE_ROLL"), None)
         row = next(
@@ -146,7 +157,7 @@ class CanvasMarket:
             kind = reply_assets.get(asset)
             if kind is not None and (
                 kind != "ACCEPT_TRADE"
-                or validate_trade_offer(
+                or row.exact and validate_trade_offer(
                     offer,
                     directed,
                     context,
@@ -155,14 +166,24 @@ class CanvasMarket:
                 actions[Action(kind, offer_id=row.row_id)] = point
         if not actions:
             return None
-        if unverified_turn:
-            # Declining the one addressed offer cannot authorize a transfer.
+        if unverified_turn or not row.exact:
             reject = Action("REJECT_TRADE", offer_id=row.row_id)
             if reject not in actions:
                 return None
-            directed = replace(directed, legal_actions=(reject,))
-            self._reply_view, self._reply_action = directed, reject
-            return directed, ((reject, actions[reject]),)
+            fallback = replace(directed, legal_actions=(reject,))
+            if unverified_turn or row.counter is None or ledger.composer is not None:
+                self._wildcard_key = None
+                self._reply_view, self._reply_action = fallback, reject
+                return fallback, ((reject, actions[reject]),)
+            key = (fallback, row.give, row.receive, row.give_any, row.receive_any)
+            if key != self._wildcard_key:
+                counter = choose_wildcard_counter(self.policy, directed, row, ids)
+                self._reply_action = counter or reject
+                self._reply_view = replace(directed, legal_actions=(self._reply_action,))
+                self._wildcard_key = key
+            action = self._reply_action
+            return self._reply_view, ((action, actions[reject] if action == reject else row.counter),)
+        self._wildcard_key = None
         directed = replace(directed, legal_actions=tuple(actions))
         if directed != self._reply_view:
             allow_counter = row.counter is not None and ledger.composer is None
@@ -206,6 +227,7 @@ class CanvasMarket:
             or not any(view.hand)
             or Action("END_TURN") not in view.legal_actions
             or ledger.prompt != "Your Turn"
+            or (ledger.turn_seconds is not None and ledger.turn_seconds <= _MIN_SECONDS_TO_POST_QUOTE)
             or ledger.composer
             or ledger.offers
             or tool_point(ledger, "icon_trade") is None
@@ -241,6 +263,16 @@ class CanvasMarket:
         if self.proposal is None:
             return None
         return Action("OFFER_TRADE", give=self.proposal.give, receive=self.proposal.receive)
+
+    def clear_ended_turn_quote(self, view, ledger, ids):
+        if self.outstanding is None or ledger.composer is not None:
+            return
+        row_id, _, token = self.outstanding
+        if view.context.turn_owner == token.proposer and view.context.turn_number <= token.turn:
+            return
+        if any(row.row_id == row_id and ids.get(row.proposer) == token.proposer for row in ledger.offers):
+            return
+        self.withdrawn()
 
     def posted(self, view, action, row, *, feed):
         terms = self.proposal

@@ -217,6 +217,7 @@ def test_attached_watcher_stages_a_settlement_without_screenshot(monkeypatch, pa
 def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypatch):
     transport = SimpleNamespace()
     delays = []
+    audit_options = []
 
     @contextmanager
     def match(_):
@@ -225,6 +226,7 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
     def watcher(args, *_, **kwargs):
         assert args.idle_timeout is None
         assert kwargs["persistent_actions"]
+        audit_options.append(args.decision_audit)
         for _ in range(5):
             transport.input_pause()
         return 0
@@ -236,15 +238,16 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
     monkeypatch.setattr(solo, "run_watcher", watcher)
     monkeypatch.setattr(solo, "sleep", delays.append)
 
-    def run():
+    def run(*options):
         delays.clear()
-        assert solo.main(["--play", "--attach", "9222", "https://colonist.io/#test"]) == 0
+        assert solo.main(["--play", "--attach", "9222", "https://colonist.io/#test", *options]) == 0
         return tuple(delays)
 
     first = run()
     assert len(set(first)) > 1
     assert all(0.25 <= delay <= 0.50 for delay in first)
-    assert first == run()
+    assert first == run("--no-decision-audit")
+    assert audit_options == [True, False]
 
 
 def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path):

@@ -21,20 +21,26 @@ class DevelopmentTurn:
     """Remember private purchases and the one play permitted on the current turn."""
 
     def __init__(self):
+        self.reset()
+
+    def reset(self):
         self.fresh = (0, 0, 0, 0, 0)
         self.last_use = None
         self.last_change = None
         self.rolled_before_play = None
 
     def advance(self, view):
-        if self.last_change is not None and any(
+        if self.last_change is None:
+            return
+        # The live turn indicator can establish a pass even when the feed
+        # has dropped the opponent's roll.
+        if view.context.turn_owner != view.player_id or any(
             event.kind == "DICE_ROLL"
             and event.actor not in (None, view.player_id)
             and event.sequence > self.last_change
             for event in view.events
         ):
-            self.fresh = (0, 0, 0, 0, 0)
-            self.last_use = self.last_change = self.rolled_before_play = None
+            self.reset()
 
     def bought(self, before, after):
         self.fresh = tuple(

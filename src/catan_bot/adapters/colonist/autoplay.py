@@ -2,11 +2,13 @@
 
 import argparse
 import json
-from dataclasses import replace
+from dataclasses import asdict, replace
 from math import isfinite
 from time import monotonic, sleep
 from urllib.parse import urlsplit
+from uuid import uuid4
 
+from ...contracts import Action
 from ..calibration import ScreenCalibration
 from ..errors import PerceptionError, PerceptionPending
 from .bridge_worker import RELOAD_EXIT
@@ -33,6 +35,7 @@ def watch_seat(
     stop_at_checkpoint=None,
     on_wait=None,
     recover_advanced_turn=None,
+    decision_audit=None,
 ):
     """Yield outcomes, with an optional human handback after a stalled decision."""
     if type(max_actions) is not int or max_actions < 1:
@@ -84,6 +87,7 @@ def watch_seat(
     deadline = idle_deadline()
     remaining = max_actions
     last_view = stalled_since = None
+    last_audited = None
     while remaining:
         while deadline is None or monotonic() < deadline:
             try:
@@ -107,6 +111,28 @@ def watch_seat(
             if stop_at_checkpoint is not None and not adapter.needs_review and stop_at_checkpoint():
                 return
             key = (view.context.version, view.context.offer, view.legal_actions)
+            if decision_audit is not None and view.context.actor == seat:
+                bound_actions = tuple(
+                    control.control.action
+                    for control in (*frame.controls, *(stage.control for stage in frame.stages))
+                )
+                audit_key = (key, view.context.kind, view.context.turn_owner, frame.ui.dialog_stage, bound_actions)
+                if audit_key != last_audited:
+                    last_audited = audit_key
+                    decision_audit("decision_menu", {
+                        "version": view.context.version,
+                        "context": asdict(view.context),
+                        "hand": view.hand,
+                        "development": view.development,
+                        "buildings": [asdict(piece) for piece in view.buildings],
+                        "roads": [asdict(piece) for piece in view.roads],
+                        "effective_bank": view.bank,
+                        "effective_deck_size": view.development_cards_remaining,
+                        "adapter_actions": [asdict(action) for action in view.legal_actions],
+                        "policy_actions": [asdict(action) for action in policy_observation(view).legal_actions],
+                        "bound_actions": [asdict(action) for action in bound_actions],
+                        "dialog_stage": frame.ui.dialog_stage,
+                    })
             if view.context.actor == seat and view.legal_actions and key not in pending:
                 break
             if on_idle is not None:
@@ -139,6 +165,11 @@ def watch_seat(
                 if current != self.expected:
                     raise PerceptionPending("the watched decision changed before input")
                 self.selected = policy.act(current)
+                if decision_audit is not None:
+                    decision_audit("decision_selected", {
+                        "version": current.context.version,
+                        "selected": asdict(self.selected) if isinstance(self.selected, Action) else None,
+                    })
                 return self.selected
 
         current_policy = CurrentPolicy(view)
@@ -221,15 +252,22 @@ def run_watcher(
     completion = {}
     checkpoint_reached = False
     last_report = monotonic()
+    audit_run = uuid4().hex if getattr(args, "decision_audit", False) else None
+
+    def report_decision(status, fields):
+        print(json.dumps({"status": status, "audit_run": audit_run, **fields}), flush=True)
 
     def report_wait(status, action, reason):
         nonlocal last_report
         now = monotonic()
         if now - last_report >= 5:
-            print(json.dumps({"status": status, "action": action, "reason": reason}), flush=True)
+            if audit_run is None:
+                print(json.dumps({"status": status, "action": action, "reason": reason}), flush=True)
+            else:
+                report_decision(status, {"action": action, "reason": reason})
             last_report = now
 
-    on_wait = report_wait if report_waits else None
+    on_wait = report_wait if report_waits or audit_run is not None else None
 
     def checkpoint():
         nonlocal checkpoint_reached
@@ -251,6 +289,8 @@ def run_watcher(
             on_wait=on_wait,
         )
         raw_policy = create(args.seat)
+        if audit_run is not None and hasattr(raw_policy, "decision_audit"):
+            raw_policy.decision_audit = report_decision
         finish = getattr(raw_policy, "finish_game", None)
 
         def recover(view, reason, result):
@@ -273,6 +313,7 @@ def run_watcher(
                 "status": "recovered_from_verified_state",
                 "action": outcome.action.kind,
                 "reason": outcome.reason,
+                **({"audit_run": audit_run, "version": outcome.starting_version} if audit_run is not None else {}),
             }), flush=True)
             return resumed
 
@@ -290,6 +331,7 @@ def run_watcher(
             stop_at_checkpoint=checkpoint if stop_at_checkpoint is not None else None,
             on_wait=on_wait,
             recover_advanced_turn=recover_advanced_turn if resume_advanced_turn else None,
+            decision_audit=report_decision if audit_run is not None else None,
         ):
             action = result.action
             trade = {}
@@ -307,6 +349,7 @@ def run_watcher(
                         "action": result.action.kind,
                         "version": result.starting_version,
                         "reason": result.reason,
+                        **({"audit_run": audit_run, "evidence": result.evidence} if audit_run is not None else {}),
                         **({"target": result.action.target} if result.action.target is not None else {}),
                         **({"partner": result.action.partner} if result.action.partner is not None else {}),
                         **trade,

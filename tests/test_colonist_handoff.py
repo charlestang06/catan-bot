@@ -115,3 +115,34 @@ def test_watcher_releases_the_input_lock_only_after_verified_human_handback():
     ))
     assert outcomes == (ambiguous, committed)
     assert calls == ["bot", "human", "bot"]
+
+
+def test_decision_audit_distinguishes_an_empty_menu_from_a_policy_selection():
+    action = Action("ROLL")
+    ready = observation(action)
+    empty = replace(ready, legal_actions=())
+    views = iter((empty, empty, ready))
+    events = []
+
+    def observe():
+        return SimpleNamespace(
+            capture=SimpleNamespace(observation=next(views)),
+            controls=(), stages=(), ui=SimpleNamespace(dialog_stage=None),
+        )
+
+    def play(policy):
+        after = replace(ready, context=replace(ready.context, has_rolled=True, version=5))
+        return UIExecutionResult("committed", policy.act(ready), 4, 7, after, ("dice rolled",))
+
+    adapter = SimpleNamespace(observe=observe, play_action=play)
+    list(watch_seat(
+        adapter, SimpleNamespace(act=lambda _: action), seat=0, max_actions=1, idle_timeout=2,
+        decision_audit=lambda status, record: events.append((status, record)),
+    ))
+
+    assert [status for status, _ in events] == ["decision_menu", "decision_menu", "decision_selected"]
+    assert events[0][1]["adapter_actions"] == []
+    (offered,) = events[1][1]["adapter_actions"]
+    assert offered["kind"] == "ROLL"
+    assert events[1][1]["policy_actions"] == [offered]
+    assert events[2][1]["selected"] == offered
