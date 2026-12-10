@@ -92,7 +92,7 @@ def _token(raw: Any) -> LogToken:
         return LogToken("icon", value, "resource", resource=_RESOURCES[value])
     if value in tuple(f"dice_{n}" for n in range(1, 7)):
         return LogToken("icon", value, "dice", dice=int(value[-1]))
-    return LogToken("icon", value, _ICONS.get(value, "unknown"))
+    return LogToken("icon", value, _ICONS.get(value, _ICONS.get(value.lower(), "unknown")))
 
 
 def normalize_snapshot(

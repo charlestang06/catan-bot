@@ -364,7 +364,8 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
     assert transport.clicks == len(expected_clicks)
     assert result.observation.hand == final_hand
     if attached:
-        assert result.observation.bank == (19, 18, 19, 19, 18 if hidden_bank else 19)
+        expected_bank = (18, 18, 19, 19, 19) if hidden_bank else (19, 18, 19, 19, 19)
+        assert result.observation.bank == expected_bank
         assert all(0.05 <= later - earlier <= 0.20
                    for earlier, later in pairwise(click_times[:commit_count]))
     if winning:

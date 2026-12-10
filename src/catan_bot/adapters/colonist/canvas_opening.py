@@ -49,6 +49,7 @@ from .canvas_turn import (
     visible_robber_destination,
 )
 from .staged_execution import ActionStage, LocatedUIControl, StagedCapture
+from .stock_belief import StockTracker
 from .transitions import verifies_commit
 from .ui import UIControl, UIState, UITradeResponse, UITradeRow
 
@@ -267,6 +268,7 @@ class OpeningFrames:
         self.pending_reason = None
         self.normal = normal
         self.receipts = CanvasReceipts()
+        self.stock = StockTracker()
         self.development = DevelopmentTurn()
         self.intent = None
         self._position = None
@@ -477,6 +479,16 @@ class OpeningFrames:
                     view = _setup_state(
                         ledger, position, self.seat, normal=self.normal, rolled_before_card=rolled,
                     )
+                if self.normal:
+                    opening = _setup_phase(ledger) is not None
+                    ledger = self.stock.observe(ledger, position, opening=opening)
+                    if (view.bank, view.development_cards_remaining) != (ledger.bank, ledger.deck):
+                        view = replace(view, bank=ledger.bank, development_cards_remaining=ledger.deck)
+                        if not opening:
+                            view = normal_view(
+                                view, ledger, position, _seat_ids(ledger, self.seat),
+                                rolled_before_card=rolled,
+                            )
                 self._validate_paid_build(view, ledger)
             except PerceptionError as error:
                 if self._saw_turn_pass(ledger):

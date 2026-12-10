@@ -483,6 +483,7 @@ class CanvasLedger:
     winner_score: int | None = None
     bank_visible: bool = True
     deck_visible: bool = True
+    displayed_bank: tuple[int | None, ...] | None = None
 
 
 def _number(value, upper):
@@ -683,6 +684,7 @@ def parse_ledger(raw) -> CanvasLedger:
         winner_score,
         all(value not in (None, "") for _, value in counts[:-1]),
         counts[-1][1] not in (None, ""),
+        tuple(None if value in (None, "") else int(value) for _, value in counts[:-1]),
     )
 
 
