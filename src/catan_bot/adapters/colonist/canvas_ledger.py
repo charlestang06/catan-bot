@@ -18,6 +18,7 @@ READ_LEDGER = """
         const rendered = (parent, selector) =>
             [...parent.querySelectorAll(selector)].filter(visible);
         const text = node => visible(node) ? node.innerText.trim() : null;
+        const promptText = node => text(node)?.replace(/\\s+/g, ' ') ?? null;
         const icon = image => visible(image) ?
             image.currentSrc.split('/').at(-1).split('.')[0] : null;
         const color = image => {
@@ -35,7 +36,7 @@ READ_LEDGER = """
             ]);
         const phase = rendered(root, '[class*="currentStatus-"]');
         const status = phase.map(entry => ({
-            text: text(entry.querySelector('[class*="messageContainer-"]')),
+            text: promptText(entry.querySelector('[class*="messageContainer-"]')),
             color: color(rendered(entry, 'img')[0]),
         }));
         const bank = rendered(root, '#bank-container [class*="cardRow-"]');
@@ -564,11 +565,14 @@ def _bank_counts(counts, players, hand, prompt, feed):
 
 
 def parse_ledger(raw) -> CanvasLedger:
-    if len(raw["status"]) != 1:
+    prompts = {
+        (" ".join((status["text"] or "").split()), status["color"])
+        for status in raw["status"]
+        if (status["text"] or "").strip()
+    }
+    if len(prompts) != 1:
         raise PerceptionError("the live turn prompt is not unique")
-    (status,) = raw["status"]
-    color = status["color"]
-    prompt = " ".join((status["text"] or "").split())
+    ((prompt, color),) = prompts
     if not prompt or (color is None and prompt != "Game End"):
         raise PerceptionError("the live turn prompt or its player color is missing")
     counts = raw["bank"]

@@ -552,7 +552,15 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
           {seats}
         </div>
     """)
-    ledger = parse_ledger(browser_page.locator("#ui-game").evaluate(READ_LEDGER))
+    raw = browser_page.locator("#ui-game").evaluate(READ_LEDGER)
+    raw["status"].extend([
+        {"text": "  Place\n Settlement  ", "color": "red"},
+        {"text": "", "color": None},
+    ])
+    ledger = parse_ledger(raw)
+    raw["status"].append({"text": "Place Road", "color": "red"})
+    with pytest.raises(PerceptionError, match="turn prompt is not unique"):
+        parse_ledger(raw)
     assert ledger.prompt == "Place Settlement"
     assert ledger.turn_color == "red"
     assert ledger.bank == (14, 0, 15, 18, 18)

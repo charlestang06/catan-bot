@@ -266,8 +266,10 @@ class OfficialSoloTransport(PlaywrightTransport):
         super()._check()
         if self.page.url != self.match_url:
             raise PerceptionError("the original official bot match is no longer visible")
-        reconnecting = self.page.get_by_text("Reconnecting, please wait...", exact=True)
-        if reconnecting.is_visible():
+        reconnecting = self.page.get_by_text(
+            re.compile(r"^reconnecting(?:[, ]+please wait)?[.\s…]*$", re.IGNORECASE)
+        )
+        if any(message.is_visible() for message in reconnecting.all()):
             raise PerceptionPending("the official match is reconnecting")
         return self._check(allow_pending=True)
 
@@ -398,13 +400,23 @@ def _official_match(args):
             raise BrowserConnectionError(
                 f"could not attach to Chrome on port {port}; enable remote debugging on that port"
             ) from error
-        pages = [
-            page for context in browser.contexts for page in context.pages
-            if not page.is_closed() and (
-                page.url == match_url if match_url is not None
-                else _is_match_url(page.url) and page.locator("#game-canvas").is_visible()
-            )
-        ]
+        deadline = monotonic() + (30 if args.play or args.play_opening else 0)
+        while True:
+            pages = [
+                page for context in browser.contexts for page in context.pages
+                if not page.is_closed() and (
+                    page.url == match_url if match_url is not None else _is_match_url(page.url)
+                )
+            ]
+            if len(pages) > 1 or (pages and (from_lobby or (match_url and args.capture))):
+                break
+            if pages and pages[0].locator("#game-canvas").is_visible():
+                break
+            if monotonic() >= deadline:
+                if pages and (args.play or args.play_opening):
+                    raise PerceptionError("the Colonist game board did not finish loading")
+                break
+            sleep(0.25)
         if match_url is None:
             if len(pages) != 1:
                 raise PerceptionError(
