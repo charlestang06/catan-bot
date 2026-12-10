@@ -14,8 +14,8 @@ from ...settlement_sites import connectable_road_edges, connected_settlement_sit
 from ..errors import PerceptionError, PerceptionPending
 from .canvas_development import CARD_TITLES
 from .logs import LogHistory, LogToken
-from .semantics import VisiblePlayerName, _parts, project_row
-from .trade_terms import trade_posts
+from .semantics import VisiblePlayerName, _parts, _resources, project_row
+from .trade_terms import trade_post, trade_posts
 
 BUILD_ASSET = {"BUILD_ROAD": "road", "BUILD_SETTLEMENT": "settlement", "BUILD_CITY": "city"}
 BUILD_PROMPTS = {
@@ -321,11 +321,14 @@ class CanvasReceipts:
     def __init__(self):
         self.history = LogHistory()
         self.events = ()
+        self.hand_events = ()
+        self.hand_continuous = False
         self.turns = 0
         self.on_trade = None
 
     def updated(self, ledger, ids, version, *, confirmed_monopoly=None, before_roll=None):
         update = self.history.ingest(ledger.feed)
+        self.hand_continuous = update.status in ("overlap", "unchanged")
         player_names = [p.name for p in ledger.players if p.name]
         names = tuple(
             VisiblePlayerName(p.name, ids[p.color])
@@ -388,6 +391,20 @@ class CanvasReceipts:
                 appended.append(discard)
                 continue
             parts = _parts(row)
+            concealed = _concealed_discard(parts, names, version)
+            if concealed is not None:
+                appended.append(concealed)
+                continue
+            if (post := trade_post(row)) is not None and post.exact:
+                actor = next(
+                    (name.player_id for name in names if " ".join(name.name.split()) == post.proposer),
+                    None,
+                )
+                if actor is not None:
+                    appended.append(VisibleEvent(
+                        version, "HAND_OFFER", actor=actor, give=post.give.known, receive=post.receive.known,
+                    ))
+                continue
             if len(parts) == 3 and (
                 isinstance(parts[0], str)
                 and isinstance(parts[1], LogToken)
@@ -442,7 +459,10 @@ class CanvasReceipts:
                 appended.append(
                     VisibleEvent(version, "DICE_ROLL", actor=current.actor, count=sum(current.dice))
                 )
-        self.events = (*self.events[-100:], *appended)
+        self.hand_events = tuple(appended)
+        self.events = (*self.events[-100:], *(
+            event for event in appended if event.kind not in ("HAND_OFFER", "HAND_HIDDEN_DISCARD")
+        ))
         return self.events
 
 
@@ -563,6 +583,26 @@ def _discard_receipt(row, names, version):
         return None
     give = tuple(sum(card.resource == resource for card in icons) for resource in RESOURCES)
     return VisibleEvent(version, "DISCARD_BATCH", actor=actors[0], count=sum(give), give=give)
+
+
+def _concealed_discard(parts, names, version):
+    if not parts or not isinstance(parts[0], str):
+        return None
+    match = re.fullmatch(r"(.+) discarded(?: ([1-9][0-9]?) cards?)?", parts[0])
+    if match is None:
+        return None
+    actor = next((n.player_id for n in names if " ".join(n.name.split()) == match[1]), None)
+    if actor is None:
+        return None
+    if match[2] is not None and len(parts) == 1:
+        return VisibleEvent(version, "HAND_HIDDEN_DISCARD", actor=actor, count=int(match[2]))
+    evidence, _ = _resources(parts[1:])
+    if evidence is not None and evidence.unknown_count:
+        return VisibleEvent(
+            version, "HAND_HIDDEN_DISCARD", actor=actor,
+            count=evidence.unknown_count, give=evidence.known,
+        )
+    return None
 
 
 def visible_offer_post(before, after, guest, action):

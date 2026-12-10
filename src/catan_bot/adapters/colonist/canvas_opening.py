@@ -547,6 +547,15 @@ class OpeningFrames:
             observed = self._visible_inventory_receipt(ledger, observed, version)
             observed = self._visible_domestic_receipt(ledger, observed, version)
             observed = self._visible_robber_receipt(ledger, observed, version)
+            observe_hands = getattr(getattr(self.market, "policy", None), "observe_hand_evidence", None)
+            if callable(observe_hands):
+                observe_hands(
+                    observed,
+                    self.receipts.hand_events,
+                    ledger.offers,
+                    _seat_ids(ledger, self.seat),
+                    continuous=self.receipts.hand_continuous,
+                )
             self._verify_normal_receipt(observed, bool(changed), ledger)
             self.development.advance(observed)
             self._position = position

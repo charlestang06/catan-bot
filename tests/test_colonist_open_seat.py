@@ -4,7 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
+from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer, CanvasPlayer
 from catan_bot.adapters.colonist.canvas_market import CanvasMarket
+from catan_bot.adapters.colonist.canvas_turn import CanvasReceipts
+from catan_bot.adapters.colonist.hand_memory import OpponentHandMemory
+from catan_bot.adapters.colonist.logs import normalize_snapshot
 from catan_bot.adapters.colonist.open_seat import (
     OpenSeatBoard,
     discard_menu,
@@ -21,9 +25,10 @@ from catan_bot.contracts import (
     DecisionContext,
     Observation,
     PublicPlayer,
+    TradeOffer,
     VisibleEvent,
 )
-from catan_bot.dynamic_market import QuoteRequest
+from catan_bot.dynamic_market import Quote, QuoteRequest
 
 
 def _view():
@@ -88,6 +93,93 @@ def test_native_opening_seat_follows_prior_visible_placements():
     ordered = policy._ordered_view(view)
     assert ordered.player_id == ordered.context.actor == 3
     assert tuple(piece.owner for piece in ordered.buildings) == (0, 1, 2)
+
+
+def test_closed_feed_offer_constrains_a_later_compact256_request():
+    view = replace(_view(), legal_actions=(Action("END_TURN"), Action("BUY_DEVELOPMENT_CARD")))
+    requests = []
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None, DECIDE_MS=1000), None, None, None, None)
+    policy.seats = {0: 0, 1: 2, 2: 1, 3: 3}
+    policy.worker = SimpleNamespace(
+        send=requests.append,
+        receive=lambda _: {"type": "decide", "game_id": policy.game_id, "n": 0, "action": ["end_turn"]},
+    )
+    ids = {"red": 0, "blue": 1, "green": 2, "orange": 3}
+    players = tuple(CanvasPlayer(color, seat == 0, 0, 0, 0, 0, 0, name)
+                    for (color, seat), name in zip(ids.items(), ("Guest", "Blue", "Green", "Orange"), strict=True))
+    receipts = CanvasReceipts()
+    roll = {"tokens": [{"kind": "text", "text": "Blue rolled "},
+                       {"kind": "icon", "alt": "dice_1"}, {"kind": "icon", "alt": "dice_2"}]}
+    post = {"tokens": [{"kind": "text", "text": "Blue wants to give "},
+                       {"kind": "icon", "alt": "Brick"}, {"kind": "text", "text": " for "},
+                       {"kind": "icon", "alt": "Ore"}]}
+    for rows in ([roll], [roll, post], [roll, post]):
+        ledger = SimpleNamespace(feed=normalize_snapshot(rows), players=players)
+        receipts.updated(ledger, ids, view.context.version)
+        policy.observe_hand_evidence(view, receipts.hand_events, (), ids, continuous=receipts.hand_continuous)
+
+    assert policy.act(view) == Action("END_TURN")
+    sampled_blue = next(player for player in requests[0]["state"]["players"] if player["seat"] == 2)
+    assert sampled_blue["hand"]["brick"] == 1
+    assert sampled_blue["hand"]["ore"] == 0
+
+
+def test_buyer_review_samples_with_both_remembered_and_current_funding():
+    view = _view()
+    brick, ore = (0, 1, 0, 0, 0), (0, 0, 0, 0, 1)
+    wood = (1, 0, 0, 0, 0)
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    policy.hand_memory.floors = {1: brick}
+    policy._request = lambda *_args, **_kwargs: ["cancel"]
+    route = Quote("offer", 1, 1, 0, (2,), wood, ore)
+    counter = TradeOffer("counter", 2, 0, ore, wood)
+
+    def review(view, quote, willing, counters, native, required):
+        sample = public_hand_sample(view, required, Random(4))
+        assert sample[1] == brick
+        assert sample[2] == ore
+        return native, "kept"
+
+    policy.review = review
+    assert policy.choose_visible_deal(view, route, (), (counter,)) is None
+    assert policy.buyer_reviews["kept"] == 1
+
+
+def test_hand_memory_weakens_on_hidden_losses_and_does_not_reapply_a_stale_row():
+    memory = OpponentHandMemory()
+    view = _view()
+    ids = {"blue": 1}
+    brick = (0, 2, 0, 0, 0)
+    ore = (0, 0, 0, 0, 1)
+    view = replace(view, players=tuple(
+        replace(player, resource_count=3) if player.player_id == 1 else player for player in view.players
+    ))
+    offer = CanvasOffer("blue", brick, ore, (), row_id="offer")
+    memory.observe(view, (), (offer,), ids, continuous=False)
+    assert memory.floors == {1: brick}
+
+    after_discard = replace(view, players=tuple(
+        replace(player, resource_count=2) if player.player_id == 1 else player for player in view.players
+    ))
+    discard = VisibleEvent(2, "HAND_HIDDEN_DISCARD", actor=1, count=1)
+    memory.observe(after_discard, (discard,), (offer,), ids, continuous=True)
+    assert memory.floors == {1: (0, 1, 0, 0, 0)}
+
+    settled = VisibleEvent(3, "DOMESTIC_TRADE", actor=1, recipient=2, give=(0, 1, 0, 0, 0), receive=ore)
+    memory.observe(after_discard, (settled,), (), ids, continuous=True)
+    assert memory.floors[1] == ore
+    memory.observe(after_discard, (), (offer,), ids, continuous=True)
+    assert memory.floors[1] == ore
+    memory.observe(after_discard, (), (), ids, continuous=False)
+    assert memory.floors == {}
+
+
+def test_current_funding_takes_precedence_when_remembered_cards_conflict_with_bank():
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    brick = (0, 1, 0, 0, 0)
+    policy.hand_memory.floors = {1: brick}
+    assert policy._required_hands(_view(), {})[1] == brick
+    assert policy._required_hands(_view(), {2: brick}) == {2: brick}
 
 
 def test_finished_turn_quote_does_not_block_a_new_players_offer_with_the_same_row_id():

@@ -81,30 +81,32 @@ def _price_sides(parts):
     return sides if len(sides) == 2 else None
 
 
+def trade_post(row):
+    parts = _parts(row)
+    if not parts or not isinstance(parts[0], str):
+        return None
+    author = re.match(r"(.+?) wants to give(?: |$)", parts[0])
+    counter = re.match(r"(.+?) proposed counter offer to (.+?)\s*, offering(?: |$)", parts[0])
+    if counter and counter[1] != counter[2]:
+        proposer, recipient = counter.groups()
+        end = counter.end()
+    elif author:
+        proposer, recipient = author[1], None
+        end = author.end()
+    else:
+        return None
+    remainder = parts[0][end:]
+    sides = _price_sides(([remainder] if remainder else []) + parts[1:])
+    if sides is None:
+        return None
+    give, receive = map(_feed_basket, sides)
+    if give is not None and receive is not None:
+        return TradePost(proposer, recipient, give, receive)
+    return None
+
+
 def trade_posts(before, after):
     """Read fresh offers and directed counters with their price still unresolved."""
     history = LogHistory()
     history.ingest(before)
-    posts = []
-    for row in history.ingest(after).new_rows:
-        parts = _parts(row)
-        if not parts or not isinstance(parts[0], str):
-            continue
-        author = re.match(r"(.+?) wants to give(?: |$)", parts[0])
-        counter = re.match(r"(.+?) proposed counter offer to (.+?)\s*, offering(?: |$)", parts[0])
-        if counter and counter[1] != counter[2]:
-            proposer, recipient = counter.groups()
-            end = counter.end()
-        elif author:
-            proposer, recipient = author[1], None
-            end = author.end()
-        else:
-            continue
-        remainder = parts[0][end:]
-        sides = _price_sides(([remainder] if remainder else []) + parts[1:])
-        if sides is None:
-            continue
-        give, receive = map(_feed_basket, sides)
-        if give is not None and receive is not None:
-            posts.append(TradePost(proposer, recipient, give, receive))
-    return tuple(posts)
+    return tuple(post for row in history.ingest(after).new_rows if (post := trade_post(row)) is not None)

@@ -13,10 +13,11 @@ from shlex import join
 from statistics import pvariance
 from tempfile import TemporaryFile
 
-from ...contracts import Action, TradeOffer, resource_vector
+from ...contracts import ZERO, Action, TradeOffer, resource_vector
 from ...dynamic_market import QuoteRequest
 from ..errors import PerceptionError
 from ..observation_io import observation_to_dict
+from .hand_memory import OpponentHandMemory
 from .open_seat import (
     RESOURCE_NAMES,
     OpenSeatBoard,
@@ -48,6 +49,33 @@ class LiveV13:
         self.buyer_reviews = Counter()
         self.worker_log = None
         self.decision_audit = None
+        self.hand_memory = OpponentHandMemory()
+
+    def observe_hand_evidence(self, view, events, offers, ids, *, continuous):
+        before = self.hand_memory.floors.copy()
+        self.hand_memory.observe(view, events, offers, ids, continuous=continuous)
+        if self.hand_memory.floors != before:
+            self.ordinary = None
+
+    def _required_hands(self, view, required):
+        """Use remembered evidence only when it fits the current stock and funding."""
+        if not self.hand_memory.floors or view.bank is None:
+            return required
+        rivals = tuple(player for player in view.players if player.player_id != view.player_id)
+        merged = {
+            player.player_id: tuple(map(
+                max,
+                required.get(player.player_id, ZERO),
+                self.hand_memory.floors.get(player.player_id, ZERO),
+            ))
+            for player in rivals
+        }
+        if any(sum(merged[player.player_id]) > player.resource_count for player in rivals):
+            return required
+        needed = tuple(map(sum, zip(*merged.values(), strict=True)))
+        if any(n > 19 - stock - own for n, stock, own in zip(needed, view.bank, view.hand, strict=True)):
+            return required
+        return merged
 
     def _ordered_view(self, view):
         if self.seats is None:
@@ -85,6 +113,7 @@ class LiveV13:
     def _request(self, view, legal, *, offer=None, picking=False, required=None, trades=None):
         if self.board is None:
             self.board = OpenSeatBoard(view.board)
+        required = self._required_hands(view, required or {})
         view = self._ordered_view(view)
         seats = self.seats
         seat = seats[self.seat]
@@ -98,7 +127,7 @@ class LiveV13:
             trades = {"offer": {**trades["offer"], "to": sorted(seats[s] for s in trades["offer"]["to"])}}
         state = open_seat_state(
             view, self.board, seed=917406, offer=offer, picking=picking,
-            required={seats[s]: hand for s, hand in (required or {}).items()},
+            required={seats[s]: hand for s, hand in required.items()},
         )
         menu = []
         for move in legal:
@@ -242,7 +271,9 @@ class LiveV13:
         native = None if choice[0] == "cancel" else options[choice[1]["partner"]]
         if not revisions:
             return native
-        choice, status = self.review(view, quote, willing, counters, native, required)
+        choice, status = self.review(
+            view, quote, willing, counters, native, self._required_hands(view, required),
+        )
         self.buyer_reviews[status] += 1
         return choice
 
