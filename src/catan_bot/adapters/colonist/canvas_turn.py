@@ -14,7 +14,8 @@ from ...settlement_sites import connectable_road_edges, connected_settlement_sit
 from ..errors import PerceptionError, PerceptionPending
 from .canvas_development import CARD_TITLES
 from .logs import LogHistory, LogToken
-from .semantics import VisiblePlayerName, _parts, _resources, project_row
+from .semantics import VisiblePlayerName, _parts, project_row
+from .trade_terms import trade_posts
 
 BUILD_ASSET = {"BUILD_ROAD": "road", "BUILD_SETTLEMENT": "settlement", "BUILD_CITY": "city"}
 BUILD_PROMPTS = {
@@ -105,11 +106,11 @@ def _normal_phase(ledger, own):
     if own and (prompt in ("Your Turn", "Answer Trade") or prompt in BUILD_PROMPTS):
         return "PLAY_TURN", True
     if not own:
-        if prompt.endswith(" is Rolling Dice"):
+        if prompt.casefold().endswith(" is rolling dice"):
             return "PLAY_TURN", False
         if prompt.endswith("'s Turn"):
             return "PLAY_TURN", True
-        if prompt.endswith((" is Placing Robber", " Moving Robber")):
+        if prompt.endswith((" is Placing Robber", " Moving Robber", " is Selecting Who to Rob")):
             return "MOVE_ROBBER", True
     raise PerceptionPending(f"normal-turn prompt is unresolved: {prompt}")
 
@@ -549,19 +550,12 @@ def visible_offer_post(before, after, guest, action):
     """Recognize the exact new offer in the rendered feed."""
     if not guest:
         return False
-    author = f"{' '.join(guest.split())} wants to give"
-    history = LogHistory()
-    history.ingest(before)
-    matches = 0
-    for row in history.ingest(after).new_rows:
-        parts = _parts(row)
-        if not parts or parts[0] != author or parts.count("for") != 1:
-            continue
-        separator = parts.index("for")
-        give, _ = _resources(parts[1:separator])
-        receive, _ = _resources(parts[separator + 1 :])
-        if give and receive and not (give.unknown_count or receive.unknown_count):
-            matches += (give.known, receive.known) == (action.give, action.receive)
+    author = " ".join(guest.split())
+    matches = sum(
+        post.proposer == author and post.recipient is None and post.exact
+        and post.give.matches(action.give) and post.receive.matches(action.receive)
+        for post in trade_posts(before, after)
+    )
     return matches == 1
 
 

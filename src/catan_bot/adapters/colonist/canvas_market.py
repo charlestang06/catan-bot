@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from time import monotonic
 
-from ...contracts import RESOURCES, Action, DecisionContext, TradeOffer
+from ...contracts import RESOURCES, Action, DecisionContext
 from ...dynamic_market import Quote, QuoteRequest, TurnLedger
 from ...trades import validate_trade_offer
 from ..errors import PerceptionError
@@ -31,16 +31,18 @@ class CanvasMarket:
         self.replied = set()
         self._reply_view = None
         self._reply_action = None
-        self._discard_view = None
+        self._discard_key = None
         self._discard_action = None
 
     def discard(self, view):
-        if view == self._discard_view:
-            return self._discard_action
-        draft = list(view.hand)
         roll = next((e for e in reversed(view.events) if e.kind == "DICE_ROLL"), None)
         if roll is None or roll.actor is None or roll.count != 7:
             raise PerceptionError("the live discard has no verified roll of seven")
+        # Opponents can finish their discards while the guest's selection is being
+        # verified. That changes their holdings, but the guest keeps one decision.
+        key = (view.context.turn_number, roll, view.hand, view.context.discard_remaining)
+        if key == self._discard_key:
+            return self._discard_action
         discard = getattr(self.policy, "discard", None)
         if callable(discard):
             decision = replace(view, context=replace(view.context, turn_owner=roll.actor))
@@ -51,8 +53,9 @@ class CanvasMarket:
                 or any(count > held for count, held in zip(action.give, view.hand, strict=True))
             ):
                 raise PerceptionError("policy selected a discard outside the remaining hand")
-            self._discard_view, self._discard_action = view, action
+            self._discard_key, self._discard_action = key, action
             return action
+        draft = list(view.hand)
         for left in range(view.context.discard_remaining, 0, -1):
             menu = tuple(
                 Action("DISCARD_RESOURCE", resource=resource)
@@ -89,7 +92,7 @@ class CanvasMarket:
                 raise PerceptionError("policy selected a discard outside the remaining hand")
             draft[RESOURCES.index(action.resource)] -= 1
         give = tuple(n - left for n, left in zip(view.hand, draft, strict=True))
-        self._discard_view = view
+        self._discard_key = key
         self._discard_action = Action("DISCARD_BATCH", give=give)
         return self._discard_action
 
@@ -100,7 +103,7 @@ class CanvasMarket:
         incoming = [
             row
             for row in ledger.offers
-            if row.recipient == guest_color
+            if row.exact and row.recipient == guest_color
             and row.row_id
             and row.replies
             and row.row_id not in self.replied
@@ -116,7 +119,7 @@ class CanvasMarket:
         if row is None:
             return None
         proposer = ids[row.proposer]
-        offer = TradeOffer(row.row_id, proposer, view.player_id, row.give, row.receive)
+        offer = row.concrete_offer(ids)
         context = DecisionContext(
             "TRADE_RESPONSE",
             view.player_id,
@@ -227,6 +230,7 @@ class CanvasMarket:
             self.outstanding is not None
             or terms is None
             or row.row_id is None
+            or not row.exact
             or (action.give, action.receive) != (terms.give, terms.receive)
             or (row.give, row.receive) != (terms.give, terms.receive)
         ):
@@ -254,7 +258,7 @@ class CanvasMarket:
             return None
         row_id, terms, _ = self.outstanding
         row = next((row for row in ledger.offers if row.row_id == row_id), None)
-        if row is None or ids[row.proposer] != view.player_id:
+        if row is None or not row.exact or ids[row.proposer] != view.player_id:
             return None
         if (row.give, row.receive) != (terms.give, terms.receive):
             raise PerceptionError("the posted quote's visible terms changed")
@@ -308,7 +312,7 @@ class CanvasMarket:
         ):
             return None
         parent = next((row for row in ledger.offers if row.row_id == parent_id), None)
-        if parent is None or ids[parent.proposer] != view.player_id or (
+        if parent is None or not parent.exact or ids[parent.proposer] != view.player_id or (
             parent.give, parent.receive
         ) != (terms.give, terms.receive):
             return None
@@ -319,14 +323,16 @@ class CanvasMarket:
         receipts = counter_receipts(self._quote_feed, ledger.feed)
         for row in ledger.offers:
             if (
-                row.row_id in (None, parent_id)
+                not row.exact
+                or row.row_id in (None, parent_id)
                 or row.recipient != guest.color
                 or ids[row.proposer] not in terms.audience
                 or not names[guest.color]
                 or not names[row.proposer]
                 or (row.receive, row.give) == (terms.give, terms.receive)
                 or any(color == guest.color for color, _ in row.responses)
-                or sum(other.proposer == row.proposer and other.recipient == row.recipient
+                or sum(other.exact and other.proposer == row.proposer
+                       and other.recipient == row.recipient
                        and other.give == row.give and other.receive == row.receive
                        for other in ledger.offers) != 1
                 or receipts.count(
@@ -338,7 +344,7 @@ class CanvasMarket:
             if point is None:
                 continue
             partner = ids[row.proposer]
-            offer = TradeOffer(row.row_id, partner, view.player_id, row.give, row.receive)
+            offer = row.concrete_offer(ids)
             context = replace(view.context, kind="TRADE_RESPONSE", turn_owner=partner, offer=offer)
             accept = Action("ACCEPT_TRADE", offer_id=row.row_id)
             reject = Action("REJECT_TRADE", offer_id=row.row_id)
@@ -369,7 +375,7 @@ class CanvasMarket:
         """Offer the policy both exact visible prices and the option to pass."""
         row_id, terms, _ = self.outstanding
         parent = next((row for row in ledger.offers if row.row_id == row_id), None)
-        if parent is None or view.context.actor != view.player_id:
+        if parent is None or not parent.exact or view.context.actor != view.player_id:
             return None
         if (ids[parent.proposer], parent.give, parent.receive) != (view.player_id, terms.give, terms.receive):
             raise PerceptionError("the posted quote's visible terms changed")

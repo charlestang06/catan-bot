@@ -28,6 +28,7 @@ from catan_bot.settlement_sites import connectable_road_edges
         ("KNIGHT_WITHOUT_FEED", 0, None),
         ("PLAY_ROAD_BUILDING", 1, None),
         ("PLAY_ROAD_BUILDING", 2, None),
+        ("ROAD_BUILDING_WITHOUT_FEED", 2, None),
     ],
 )
 def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
@@ -37,9 +38,11 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
     plenty_bank,
     opens_on_click,
 ):
-    missing_knight_receipt = kind == "KNIGHT_WITHOUT_FEED"
-    if missing_knight_receipt:
+    missing_receipt = kind.endswith("_WITHOUT_FEED")
+    if kind == "KNIGHT_WITHOUT_FEED":
         kind = "PLAY_KNIGHT_CARD"
+    if kind == "ROAD_BUILDING_WITHOUT_FEED":
+        kind = "PLAY_ROAD_BUILDING"
     board = BoardSpec.standard()
     vertices = tuple((260 + 40 * x, 260 + 23 * y) for x, y in board.vertices)
     edges = tuple(
@@ -145,7 +148,7 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
                 hand,
                 tuple(int(i == CARD_INDEX[kind] and not self.consumed) for i in range(5)),
                 roll=(580, 560) if prompt == "Roll Dice" else None,
-                feed=card_receipt if self.consumed and not missing_knight_receipt
+                feed=card_receipt if self.consumed and not missing_receipt
                 else normalize_snapshot(prior_feed),
                 card_tools=tools if not self.consumed else (),
                 card_dialog=dialog,

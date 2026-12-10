@@ -1304,7 +1304,8 @@ def test_persistent_action_waits_through_delays_and_retries_only_undispatched_in
 
 
 @pytest.mark.parametrize("dispatched", [False, True])
-def test_persistent_action_hands_off_with_dispatch_certainty(monkeypatch, dispatched):
+@pytest.mark.parametrize("timeout", ["handoff_after", "progress_timeout"])
+def test_persistent_action_times_out_with_dispatch_certainty(monkeypatch, dispatched, timeout):
     from catan_bot.adapters.colonist import staged_execution
 
     action = Action("ROLL")
@@ -1316,7 +1317,7 @@ def test_persistent_action_hands_off_with_dispatch_certainty(monkeypatch, dispat
     monkeypatch.setattr(staged_execution.time, "monotonic", lambda: next(clock, 4))
     instance, transport, _ = adapter(
         [first, next_frame, waiting, waiting, waiting],
-        persistent_actions=True, handoff_after=2,
+        persistent_actions=True, **{timeout: 2},
     )
 
     outcome = instance.play_action(OnlyLegalAction())

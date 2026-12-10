@@ -230,28 +230,37 @@ class OfficialSoloTransport(PlaywrightTransport):
         self.page.mouse.move(1, 1)
         self._check()
 
-    def _roster(self):
+    def _roster(self, *, allow_pending=False):
         rows = self.page.locator(_SEAT_AVATAR).evaluate_all(_READ_SEATS)
         bots = sorted(name for avatar, name, local in rows if avatar == "bot" and not local)
         players = [local for avatar, _, local in rows if avatar == "Player avatar"]
+        named_bots = tuple(name for name in bots if name)
+        valid_shape = (
+            len(rows) == len(bots) + len(players)
+            and len(bots) <= 3
+            and len(set(named_bots)) == len(named_bots)
+            and players in ([], [True])
+        )
+        if valid_shape and len(named_bots) == 3 and players:
+            return named_bots
         if (
-            len(rows) != 4
-            or len(bots) != 3
-            or not all(bots)
-            or len(set(bots)) != 3
-            or players != [True]
+            allow_pending and valid_shape
+            and all(name in self.roster for name in named_bots)
         ):
-            raise PerceptionError("the live roster must show three bots and the current guest")
-        return tuple(bots)
+            raise PerceptionPending("the original bot roster is still rendering")
+        raise PerceptionError("the live roster must show three bots and the current guest")
 
-    def _check(self):
+    def _check(self, *, allow_pending=False):
         origin = super()._check()
         if (
             self.page.url != self.match_url
-            or self._roster() != self.roster
+            or self._roster(allow_pending=allow_pending) != self.roster
             or self.page.url != self.match_url
-            or not self.page.locator("#game-canvas").is_visible()
         ):
+            raise PerceptionError("the original official bot match is no longer visible")
+        if not self.page.locator("#game-canvas").is_visible():
+            if allow_pending:
+                raise PerceptionPending("the original match canvas is still rendering")
             raise PerceptionError("the original official bot match is no longer visible")
         return origin
 
@@ -277,7 +286,7 @@ class OfficialSoloTransport(PlaywrightTransport):
         reconnecting = self.page.get_by_text("Reconnecting, please wait...", exact=True)
         if reconnecting.is_visible():
             raise PerceptionPending("the official match is reconnecting")
-        return self._check()
+        return self._check(allow_pending=True)
 
     def _read_frame(self, *, include_scene):
         from playwright.sync_api import TimeoutError as PlaywrightTimeout

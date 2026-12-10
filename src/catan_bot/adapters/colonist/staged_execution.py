@@ -164,6 +164,7 @@ class StagedBrowserAdapter:
         action_timeout: float | None = None,
         persistent_actions: bool = False,
         handoff_after: float | None = None,
+        progress_timeout: float | None = None,
         poll_interval: float = 0.05,
         wait: Callable[[float], None] = time.sleep,
     ):
@@ -175,20 +176,16 @@ class StagedBrowserAdapter:
             raise ValueError("max_captures must be a positive integer")
         if type(persistent_actions) is not bool:
             raise TypeError("persistent_actions must be a boolean")
-        if handoff_after is not None and (
-            isinstance(handoff_after, bool)
-            or not isinstance(handoff_after, Real)
-            or not isfinite(handoff_after)
-            or handoff_after <= 0
+        for name, timeout in (
+            ("handoff_after", handoff_after),
+            ("action_timeout", action_timeout),
+            ("progress_timeout", progress_timeout),
         ):
-            raise ValueError("handoff_after must be finite and positive")
-        if action_timeout is not None and (
-            isinstance(action_timeout, bool)
-            or not isinstance(action_timeout, Real)
-            or not isfinite(action_timeout)
-            or action_timeout <= 0
-        ):
-            raise ValueError("action_timeout must be finite and positive")
+            if timeout is not None and (
+                isinstance(timeout, bool) or not isinstance(timeout, Real)
+                or not isfinite(timeout) or timeout <= 0
+            ):
+                raise ValueError(f"{name} must be finite and positive")
         for name, number in (("min_confidence", min_confidence), ("poll_interval", poll_interval)):
             if (
                 isinstance(number, bool)
@@ -215,6 +212,7 @@ class StagedBrowserAdapter:
         self.action_timeout = action_timeout
         self.persistent_actions = persistent_actions
         self.handoff_after = handoff_after
+        self.progress_timeout = progress_timeout
         self.poll_interval, self.wait = poll_interval, wait
         self.needs_review = False
 
@@ -384,7 +382,11 @@ class StagedBrowserAdapter:
         handoff_after = self.handoff_after
         if handoff_after is not None and action.kind in QUICK_TRADE_ACTIONS:
             handoff_after = min(handoff_after, _TRADE_HANDOFF_SECONDS)
-        handoff_at = None if handoff_after is None else time.monotonic() + handoff_after
+        progress_limit = min(
+            (limit for limit in (handoff_after, self.progress_timeout) if limit is not None),
+            default=None,
+        )
+        progress_deadline = None if progress_limit is None else time.monotonic() + progress_limit
         furthest_gesture = -1
         input_pause = getattr(self.transport, "input_pause", None)
         pause_action = getattr(self.transport, "pause_action_input", None)
@@ -408,11 +410,11 @@ class StagedBrowserAdapter:
         retry_candidate = None
         paced_retry = False
 
-        def handoff_due() -> bool:
-            return handoff_at is not None and time.monotonic() >= handoff_at
+        def progress_expired() -> bool:
+            return progress_deadline is not None and time.monotonic() >= progress_deadline
 
         def can_capture() -> bool:
-            return not handoff_due() and (self.persistent_actions or bool(
+            return not progress_expired() and (self.persistent_actions or bool(
                 remaining and (deadline is None or time.monotonic() < deadline)
             ))
 
@@ -423,9 +425,9 @@ class StagedBrowserAdapter:
             return self._read()
 
         def gesture(current: StagedCapture, stage: ActionStage, expected_index: int) -> bool:
-            nonlocal handoff_at, furthest_gesture
+            nonlocal progress_deadline, furthest_gesture
             if not can_capture():
-                if handoff_due():
+                if progress_expired():
                     raise TimeoutError("waiting too long for the next verified action step")
                 raise PerceptionError("no capture remaining to verify another gesture")
             control = stage.control.control
@@ -526,9 +528,9 @@ class StagedBrowserAdapter:
             except InputNotDispatched:
                 self.needs_review = previously_dispatched
                 return False
-            if handoff_after is not None and expected_index > furthest_gesture:
+            if progress_limit is not None and expected_index > furthest_gesture:
                 furthest_gesture = expected_index
-                handoff_at = time.monotonic() + handoff_after
+                progress_deadline = time.monotonic() + progress_limit
             return True
 
         try:
@@ -567,7 +569,7 @@ class StagedBrowserAdapter:
                     break
                 self.wait(self.poll_interval)
             if not index:
-                if handoff_due():
+                if progress_expired():
                     raise TimeoutError("waiting too long for the first verified control")
                 return UIExecutionResult(
                     "blocked", action, observation.context.version, revision,
@@ -768,7 +770,7 @@ class StagedBrowserAdapter:
                 previous = current
                 if can_capture():
                     self.wait(self.poll_interval)
-            if handoff_due():
+            if progress_expired():
                 stop = "waiting too long for the next action step or confirmation"
             else:
                 stop = "action verification timed out" if remaining else "capture budget exhausted"

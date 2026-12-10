@@ -371,9 +371,9 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
 @pytest.mark.parametrize(
     "scenario",
     [
-        "original", "withdraw", "counter", "scored-menu", "rejected", "other bot",
+        "original", "withdraw", "counter", "scored-menu", "beside wildcard counter", "rejected", "other bot",
         "wrong receipt", "expired parent", "refused", "unacknowledged", "closed", "retained draft",
-        "attached pacing",
+        "attached pacing", "closed before next production",
     ],
 )
 def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
@@ -391,9 +391,11 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     revised_receive = (0, 2, 0, 0, 0)
     retained = scenario == "retained draft"
     attached = scenario == "attached pacing"
-    scored = scenario == "scored-menu"
+    scored = scenario in ("scored-menu", "beside wildcard counter")
     failed_post = scenario in ("refused", "unacknowledged", "closed")
-    counter = scenario not in ("original", "withdraw", "retained draft") and not (failed_post or attached)
+    counter = scenario not in (
+        "original", "withdraw", "retained draft", "closed before next production",
+    ) and not (failed_post or attached)
     withdraw = scenario in ("withdraw", "rejected", "other bot", "wrong receipt") or failed_post
     counter_point = (625, 185)
     trade, pay, pick, post, finalize = (350, 560), (120, 561), (122, 410), (350, 470), (650, 210)
@@ -462,6 +464,15 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
                         replies=(("icon_check", counter_point),),
                     )
                     offers = (row,) if scenario == "expired parent" else (offer, row)
+                    if scenario == "beside wildcard counter":
+                        unresolved = replace(row, row_id="wildcard-counter", give_any=1)
+                        offers = (offer, unresolved, row)
+                if scenario == "beside wildcard counter":
+                    log.append({"tokens": [
+                        {"kind": "text", "text": "C proposed counter offer to Guest, offering "},
+                        _icon("Brick"), _icon("Brick"), _icon("Any Resource"),
+                        {"kind": "text", "text": " for "}, _icon("Wool"),
+                    ]})
             if complete:
                 log.append({"tokens": [
                     {"kind": "text", "text": "Guest gave "},
@@ -595,8 +606,14 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     if counter:
         assert settled.action.kind == "ACCEPT_COUNTER_TRADE"
         assert settled.action.offer_id == "row-18"
+    if scenario == "closed before next production":
+        later = replace(transport.read_ledger(), hand=(1, *receive[1:]))
+        assert later.composer is None
+        monkeypatch.setattr(transport, "read_ledger", lambda: later)
     reader.after_action(settled)
     assert reader.market.outstanding is None
+    if scenario == "closed before next production":
+        assert transport.clicks == 5
     if retained:
         assert transport.clicks == 6
         assert transport.read_ledger().composer is None
@@ -636,8 +653,8 @@ def test_settled_trade_draft_can_clip_the_payment_to_the_remaining_hand():
 @pytest.mark.parametrize(
     "mode", [
         "willing", "closed", "unacknowledged", "settled", "settled then production",
-        "closed then production", "attached willingness", "settled then monopoly",
-        "rejected after feed gap",
+        "closed then production", "attached willingness", "settled then monopoly", "settled then theft",
+        "rejected after feed gap", "beside wildcard",
     ],
 )
 def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypatch, mode):
@@ -655,7 +672,8 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     later_roll = mode.endswith("then production") or feed_gap
     attached = mode == "attached willingness"
     monopoly = mode == "settled then monopoly"
-    after_trade = ZERO if monopoly else (0, 1, 0, 1, 0) if later_roll else give
+    theft = mode == "settled then theft"
+    after_trade = ZERO if monopoly or theft else (0, 1, 0, 1, 0) if later_roll else give
     without_trade = (0, 0, 1, 1, 0)
     rejects = mode in ("closed", "unacknowledged") or feed_gap
     action_kind = "REJECT_TRADE" if rejects else "ACCEPT_TRADE"
@@ -689,7 +707,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         def read_ledger(self):
             answered = self.clicks == 1
             settled = answered and mode.startswith("settled")
-            still_visible = not answered or attached or mode in ("willing", "unacknowledged")
+            still_visible = not answered or attached or mode in ("willing", "unacknowledged", "beside wildcard")
             hand = after_trade if settled else without_trade if answered and later_roll else receive
             offer = CanvasOffer(
                 "blue",
@@ -701,11 +719,11 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
                 replies=(("icon_check", reply_point), ("icon_x", (580, 220)))
                 if not answered
                 else (),
-                responses=(("red", "willing"),) if answered and (attached or mode == "willing") else (),
+                responses=(("red", "willing"),) if answered and (attached or mode in ("willing", "beside wildcard")) else (),
             )
             players = (
                 CanvasPlayer("red", True, 1, sum(hand), 0, 0, 0, "Guest"),
-                CanvasPlayer("blue", False, 0, 1 + int(answered and monopoly), 0, 0, 0, "Bot"),
+                CanvasPlayer("blue", False, 0, 1 + int(answered and (monopoly or theft)), 0, 0, 0, "Bot"),
                 CanvasPlayer("orange", False, 0, 0, 0, 0, 0, "B"),
                 CanvasPlayer("green", False, 0, 0, 0, 0, 0, "C"),
             )
@@ -735,8 +753,19 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
                     {"tokens": [{"kind": "text", "text": "Bot used Monopoly "}, _icon("Monopoly")]},
                     {"tokens": [{"kind": "text", "text": "Bot stole 2 "}, _icon("brick")]},
                 ]
+            if answered and theft:
+                events = [
+                    *events,
+                    {"tokens": [
+                        {"kind": "text", "text": "Bot stole "}, _icon("Brick"),
+                        {"kind": "text", "text": " from you"},
+                    ]},
+                ]
+            prompt = "B's Turn" if later_roll else "Bot's Turn"
+            if theft:
+                prompt = "Bot is Selecting Who to Rob"
             return CanvasLedger(
-                "Answer Trade" if not answered else "B's Turn" if later_roll else "Bot's Turn",
+                prompt if answered else "Answer Trade",
                 "red" if not answered else "orange" if later_roll else "blue",
                 (19, 18, 18, 18 if answered and later_roll else 19, 19),
                 25,
@@ -744,7 +773,10 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
                 hand,
                 ZERO,
                 feed=normalize_snapshot(events),
-                offers=(offer,) if still_visible else (),
+                offers=(
+                    (replace(offer, row_id="wildcard", receive_any=1), offer)
+                    if still_visible and mode == "beside wildcard" else (offer,) if still_visible else ()
+                ),
             )
 
         def click(self, x, y):
@@ -796,6 +828,9 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         if monopoly:
             assert outcome.observation.events[-1].kind == "MONOPOLY_TRANSFER"
             assert outcome.observation.events[-1].resource == "BRICK"
+        if theft:
+            assert outcome.observation.events[-1].kind == "STEAL"
+            assert outcome.observation.events[-1].recipient == 0
     else:
         assert outcome.observation is None
     if mode == "unacknowledged":

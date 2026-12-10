@@ -180,6 +180,24 @@ Complete Colonist's browser verification if it appears while starting the
 match. The full-game command prints the winner and verified score at game end.
 It reports an incomplete game if it reaches the action or idle limit first.
 
+### Open-ended player trades
+
+Colonist's question-mark card represents a wildcard in a player offer or
+counteroffer. The adapter retains the named cards and wildcard count for
+each side, including mixed prices such as one ore plus one wildcard. The
+rendered offer keeps its original row and parties. A fresh wildcard post in
+the game feed records proposed terms only. A face-down card elsewhere in
+the feed still represents undisclosed information.
+[Colonist trade guide](https://blog.colonist.io/improving-the-colonist-trade-system/#open-ended-trading)
+
+The policy receives ordinary five-resource baskets. A separately verified
+concrete price must preserve every named card and fill exactly the number
+of wildcard slots. Eligibility and available payment still need the
+current hand, and settling a trade still needs exact payment evidence.
+The attached watcher can continue evaluating exact rows beside a wildcard
+row. Automatic wildcard replies and settlement need a verified binding to
+the site's concrete selection controls.
+
 ### Attach to a match you started
 
 On macOS, open a separate Chrome window with a new profile and a debugging
@@ -226,7 +244,8 @@ renderer delays. It retries a gesture when Chrome fails before dispatch, and
 can reselect an opening target or build tool when fresh frames show the
 selection cleared. Once a purchase, trade submission, or confirmation may
 have reached the game, the watcher looks for the outcome before doing anything
-else. An explicit `--idle-timeout` limits waits between decisions.
+else. An explicit `--idle-timeout` also limits how long the watcher waits
+between verified action steps or for the final receipt.
 To plug another model into the same watcher, pass
 `--model-factory package.module:create_policy` in place of `--policy v9`.
 The factory receives the seat ID and returns a policy with

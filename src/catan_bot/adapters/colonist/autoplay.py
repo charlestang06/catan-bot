@@ -195,6 +195,7 @@ def run_watcher(
             action_timeout=args.idle_timeout if require_all else None,
             persistent_actions=persistent_actions,
             handoff_after=human_handoff.after if human_handoff is not None else None,
+            progress_timeout=args.idle_timeout if persistent_actions else None,
         )
         raw_policy = create(args.seat)
         finish = getattr(raw_policy, "finish_game", None)
