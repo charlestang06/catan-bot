@@ -478,7 +478,7 @@ def main(argv=None):
     parser.add_argument("--trade-audit", action="store_true", help="emit newly observed guest trade receipts")
     parser.add_argument(
         "--handoff-after", type=float, metavar="SECONDS",
-        help="pause attached play for human control when action verification stalls",
+        help="pause attached play for human control when action verification stalls (V13 default: 12 seconds)",
     )
     parser.add_argument(
         "--action-pause", type=float, metavar="SECONDS",
@@ -496,6 +496,8 @@ def main(argv=None):
         parser.error("V13 requires attached --play or --play-opening")
     if args.trade_audit and not args.play:
         parser.error("--trade-audit requires attached --play")
+    if args.play and args.policy == "v13" and args.handoff_after is None:
+        args.handoff_after = 12.0
     if args.handoff_after is not None:
         if not isfinite(args.handoff_after) or args.handoff_after <= 0:
             parser.error("--handoff-after must be finite and positive")
