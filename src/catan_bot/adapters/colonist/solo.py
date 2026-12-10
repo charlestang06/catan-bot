@@ -586,7 +586,11 @@ def main(argv=None):
                             print(json.dumps({"status": "trade_receipt", **asdict(event)}), flush=True)
 
                     reader.receipts.on_trade = report_trade
-                prepare_policy = reader.resume_policy if args.resume else reader.with_policy
+                if checkpoint is not None:
+                    def prepare_policy(policy):
+                        return reader.resume_policy(policy, clear_expired_draft=True)
+                else:
+                    prepare_policy = reader.resume_policy if args.resume else reader.with_policy
                 try:
                     return run_watcher(
                         args,
@@ -603,6 +607,8 @@ def main(argv=None):
                         terminal_score=(lambda: reader.winner_score) if args.play else None,
                         stop_at_checkpoint=(lambda: checkpoint.request.exists() and reader.can_reload())
                         if checkpoint is not None else None,
+                        report_waits=checkpoint is not None,
+                        resume_advanced_turn=reader.resume_advanced_turn if checkpoint is not None and args.no_handoff else None,
                     )
                 finally:
                     reader.close()

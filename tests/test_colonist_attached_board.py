@@ -247,6 +247,38 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
     assert first == run()
 
 
+def test_bridge_resume_clears_empty_unposted_trade_panel_on_the_guests_turn(monkeypatch):
+    from dataclasses import replace
+
+    from catan_bot.adapters.colonist.canvas_ledger import CanvasComposer
+
+    scene = _scene("board")
+    players = tuple(
+        CanvasPlayer(color, color == "red", points, 0, 0, 0, points)
+        for color, points in (("red", 0), ("blue", 1), ("orange", 0), ("green", 1))
+    )
+    board_ledger = CanvasLedger("Place Settlement", "red", (19,) * 5, 25, players, ZERO)
+    ledger = replace(board_ledger, composer=CanvasComposer(ZERO, ZERO, (), ()))
+    transport = SimpleNamespace(
+        timeout_ms=500, _check=lambda: None,
+        page=SimpleNamespace(evaluate=lambda script: script == INSTALL_RENDER_OBSERVER),
+        read_attached_frame=lambda: (ledger, scene),
+    )
+    reader = AttachedFrames(transport, 0, normal=True)
+    closed = []
+
+    def close(current, give, receive, **_):
+        nonlocal ledger
+        assert current is ledger and give == receive == ZERO
+        closed.append(current.composer)
+        ledger = board_ledger
+
+    monkeypatch.setattr(reader, "_close_trade_draft", close)
+    policy = SimpleNamespace(act=lambda view: view.legal_actions[0])
+    assert reader.resume_policy(policy, clear_expired_draft=True) is reader.market
+    assert closed == [CanvasComposer(ZERO, ZERO, (), ())]
+
+
 def test_handback_discards_stale_intent_and_rechecks_the_attached_board():
     scene = _scene("board")
     players = tuple(

@@ -45,16 +45,21 @@ def public_players(ledger, ids, buildings, roads):
         _award_candidates(ledger, field="road", threshold=5),
         _award_candidates(ledger, field="army", threshold=3),
     )
+
+    def score_agrees(player, road_owner, army_owner):
+        seat = ids[player.color]
+        public = settlements[seat] + 2 * cities[seat]
+        public += 2 * ((player.color == road_owner) + (player.color == army_owner))
+        if ledger.prompt == "Game End" and ledger.winner_color is not None and not player.guest:
+            # Colonist can reveal opponents' victory-point cards in the final
+            # seat counters. During play, these counters must reconcile exactly.
+            return 0 <= player.points - public <= 5
+        return player.points == public
+
     awards = [
         (road_owner, army_owner)
         for road_owner, army_owner in award_options
-        if all(
-            p.points
-            == settlements[ids[p.color]]
-            + 2 * cities[ids[p.color]]
-            + 2 * ((p.color == road_owner) + (p.color == army_owner))
-            for p in ledger.players
-        )
+        if all(score_agrees(p, road_owner, army_owner) for p in ledger.players)
     ]
     if len(awards) != 1 or any(occupied[ids[p.color]] < p.road for p in ledger.players):
         raise PerceptionPending("board pieces and public awards have not settled")
@@ -108,8 +113,12 @@ def _normal_phase(ledger, own):
     if not own:
         if prompt.casefold().endswith(" is rolling dice"):
             return "PLAY_TURN", False
-        if prompt.endswith("'s Turn"):
+        if prompt.endswith(("'s Turn", " Answering Trade", " Discarding")):
             return "PLAY_TURN", True
+        if re.search(r" Placing [12] Roads?$", prompt):
+            # Road Building can be played before the roll. The observer has
+            # no legal decision during the opponent's free placements.
+            return "PLAY_TURN", False
         if prompt.endswith((" is Placing Robber", " Moving Robber", " is Selecting Who to Rob")):
             return "MOVE_ROBBER", True
     raise PerceptionPending(f"normal-turn prompt is unresolved: {prompt}")

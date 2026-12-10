@@ -371,6 +371,11 @@ Enter **q** for a graceful stop. If a worker exits on an error, the bridge
 keeps Chrome attached so you can fix the error and enter **r**. Only the worker
 reloads. If Chrome itself disconnects, start the bridge again.
 
+The worker reports its wait state every five seconds while reading the board
+or verifying an action. The bridge worker defaults to a 12-second action
+verification limit. With `--no-handoff`, an unresolved action exits the worker
+with the reason in the log and leaves Chrome attached.
+
 Pass worker options after `--`, for example `bridge -- --no-handoff`.
 
 For a direct run against a Chrome instance started with a debugging port:

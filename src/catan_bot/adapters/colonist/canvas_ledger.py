@@ -814,10 +814,14 @@ def _inventory(containers, guest, draft):
     named_cards = ((_development_asset(asset), count) for asset, count in containers[0])
     development = _counts(named_cards, _DEVELOPMENT_ASSETS, 25, skip_unknown=True)
     hand = tuple(n + g for n, g in zip(unreserved, draft, strict=True))
+    if sum(unreserved) == guest.cards:
+        # A settled or refused draft may remain visible after its cards return
+        # to the inventory. The public count prevents counting them twice.
+        hand = unreserved
     return (
         hand if sum(hand) == guest.cards else None,
         development if sum(development) == guest.development else None,
-        unreserved if any(draft) else None,
+        unreserved if any(draft) and sum(unreserved) != guest.cards else None,
     )
 
 

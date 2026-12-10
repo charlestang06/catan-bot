@@ -36,16 +36,23 @@ class CanvasMarket:
 
     def discard(self, view):
         roll = next((e for e in reversed(view.events) if e.kind == "DICE_ROLL"), None)
-        if roll is None or roll.actor is None or roll.count != 7:
-            raise PerceptionError("the live discard has no verified roll of seven")
+        if roll is not None and (roll.actor is None or roll.count != 7):
+            roll = None
+        if (
+            view.context.kind != "DISCARD"
+            or sum(view.hand) <= view.rules.robber_discard_threshold
+            or view.context.discard_remaining != sum(view.hand) // 2
+        ):
+            raise PerceptionError("the visible discard requirement does not match the player's hand")
         # Opponents can finish their discards while the guest's selection is being
         # verified. That changes their holdings, but the guest keeps one decision.
-        key = (view.context.turn_number, roll, view.hand, view.context.discard_remaining)
+        key = (view.context.turn_number, view.hand, view.context.discard_remaining)
         if key == self._discard_key:
             return self._discard_action
+        turn_owner = roll.actor if roll is not None else view.context.turn_owner
         discard = getattr(self.policy, "discard", None)
         if callable(discard):
-            decision = replace(view, context=replace(view.context, turn_owner=roll.actor))
+            decision = replace(view, context=replace(view.context, turn_owner=turn_owner))
             action = discard(decision)
             if (
                 action.kind != "DISCARD_BATCH"
@@ -85,7 +92,7 @@ class CanvasMarket:
                     if view.bank is not None
                     else None
                 ),
-                context=replace(view.context, turn_owner=roll.actor, discard_remaining=left),
+                context=replace(view.context, turn_owner=turn_owner, discard_remaining=left),
             )
             action = self.policy.act(decision)
             if action not in menu:
@@ -116,8 +123,11 @@ class CanvasMarket:
         row = next(
             (r for r in incoming if roll is not None and ids[r.proposer] == roll.actor), None
         )
+        unverified_turn = row is None
         if row is None:
-            return None
+            if len(incoming) != 1:
+                return None
+            row = incoming[0]
         proposer = ids[row.proposer]
         offer = row.concrete_offer(ids)
         context = DecisionContext(
@@ -145,6 +155,14 @@ class CanvasMarket:
                 actions[Action(kind, offer_id=row.row_id)] = point
         if not actions:
             return None
+        if unverified_turn:
+            # Declining the one addressed offer cannot authorize a transfer.
+            reject = Action("REJECT_TRADE", offer_id=row.row_id)
+            if reject not in actions:
+                return None
+            directed = replace(directed, legal_actions=(reject,))
+            self._reply_view, self._reply_action = directed, reject
+            return directed, ((reject, actions[reject]),)
         directed = replace(directed, legal_actions=tuple(actions))
         if directed != self._reply_view:
             allow_counter = row.counter is not None and ledger.composer is None

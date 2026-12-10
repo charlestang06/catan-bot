@@ -30,6 +30,8 @@ def watch_seat(
     handoff=None,
     handoff_after=None,
     stop_at_checkpoint=None,
+    on_wait=None,
+    recover_advanced_turn=None,
 ):
     """Yield outcomes, with an optional human handback after a stalled decision."""
     if type(max_actions) is not int or max_actions < 1:
@@ -53,6 +55,8 @@ def watch_seat(
 
     def retry(reason, result=None):
         nonlocal stalled_since
+        if on_wait is not None:
+            on_wait("reading_board", None, reason)
         now = monotonic()
         if stalled_since is None:
             stalled_since = now
@@ -100,6 +104,9 @@ def watch_seat(
                     recover(str(error))
                     continue
             stalled_since = None
+            if on_wait is not None:
+                reason = "waiting for a verified decision" if view.context.actor == seat else "another seat is acting"
+                on_wait("waiting_for_turn", None, reason)
             wait_for_state()
         else:
             if handoff is None:
@@ -144,6 +151,15 @@ def watch_seat(
             continue
         if outcome.status == "pending":
             pending.add(key)
+        if outcome.status in ("blocked", "ambiguous") and recover_advanced_turn is not None:
+            resumed = recover_advanced_turn(view, outcome)
+            if resumed is not None:
+                policy = resumed
+                adapter.needs_review = False
+                pending.clear()
+                deadline = idle_deadline()
+                stalled_since = last_view = None
+                continue
         yield outcome
         if outcome.status in ("blocked", "ambiguous"):
             if handoff is None:
@@ -187,11 +203,23 @@ def run_watcher(
     terminal_score=None,
     human_handoff=None,
     stop_at_checkpoint=None,
+    report_waits=False,
+    resume_advanced_turn=None,
 ):
     committed = 0
     human_interventions = 0
     completion = {}
     checkpoint_reached = False
+    last_report = monotonic()
+
+    def report_wait(status, action, reason):
+        nonlocal last_report
+        now = monotonic()
+        if now - last_report >= 5:
+            print(json.dumps({"status": status, "action": action, "reason": reason}), flush=True)
+            last_report = now
+
+    on_wait = report_wait if report_waits else None
 
     def checkpoint():
         nonlocal checkpoint_reached
@@ -209,7 +237,8 @@ def run_watcher(
             action_timeout=args.idle_timeout if require_all else None,
             persistent_actions=persistent_actions,
             handoff_after=human_handoff.after if human_handoff is not None else None,
-            progress_timeout=args.idle_timeout if persistent_actions else None,
+            progress_timeout=(args.idle_timeout or (12 if report_waits else None)) if persistent_actions else None,
+            on_wait=on_wait,
         )
         raw_policy = create(args.seat)
         finish = getattr(raw_policy, "finish_game", None)
@@ -221,6 +250,19 @@ def run_watcher(
             return resumed
 
         policy = prepare_policy(raw_policy) if prepare_policy is not None else raw_policy
+
+        def recover_advanced_turn(view, outcome):
+            try:
+                resumed = resume_advanced_turn(raw_policy, view)
+            except PerceptionError:
+                return None
+            print(json.dumps({
+                "status": "recovered_after_turn_change",
+                "action": outcome.action.kind,
+                "reason": outcome.reason,
+            }), flush=True)
+            return resumed
+
         for result in watch_seat(
             adapter,
             policy,
@@ -233,6 +275,8 @@ def run_watcher(
             handoff=recover if human_handoff is not None else None,
             handoff_after=human_handoff.after if human_handoff is not None else None,
             stop_at_checkpoint=checkpoint if stop_at_checkpoint is not None else None,
+            on_wait=on_wait,
+            recover_advanced_turn=recover_advanced_turn if resume_advanced_turn else None,
         ):
             action = result.action
             trade = {}

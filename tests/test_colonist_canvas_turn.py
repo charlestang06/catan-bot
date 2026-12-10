@@ -16,7 +16,7 @@ from catan_bot.adapters.colonist.canvas_ledger import (
     CanvasPlayer,
 )
 from catan_bot.adapters.colonist.canvas_market import CanvasMarket
-from catan_bot.adapters.colonist.canvas_turn import CanvasReceipts
+from catan_bot.adapters.colonist.canvas_turn import CanvasReceipts, _normal_phase
 from catan_bot.adapters.colonist.logs import normalize_snapshot
 from catan_bot.adapters.colonist.staged_execution import StagedBrowserAdapter
 from catan_bot.adapters.errors import InputNotDispatched, PerceptionError
@@ -24,6 +24,48 @@ from catan_bot.board import BoardSpec, RulesConfig
 from catan_bot.contracts import RESOURCES, ZERO, Action, Building, DecisionContext, Observation
 
 _TRAIL = [{"tokens": [{"kind": "text", "text": "Guest placed a Road"}]}]
+
+
+@pytest.mark.parametrize("visible_wood", ["1", "2"])
+def test_retained_draft_does_not_double_count_already_returned_cards(visible_wood):
+    from catan_bot.adapters.colonist.canvas_ledger import _inventory
+
+    guest = CanvasPlayer("red", True, 0, 2, 0, 0, 0)
+    draft = (1, 0, 0, 0, 0)
+    hand, _, unreserved = _inventory([[("card_lumber", visible_wood)]], guest, draft)
+    assert hand == (2, 0, 0, 0, 0)
+    assert unreserved == (draft if visible_wood == "1" else None)
+
+
+@pytest.mark.parametrize("prompt", ["Opponent Answering Trade", "Opponent is Answering Trade"])
+def test_opponent_answering_trade_keeps_post_roll_phase(prompt):
+    assert _normal_phase(SimpleNamespace(prompt=prompt), own=False) == ("PLAY_TURN", True)
+
+
+@pytest.mark.parametrize(("prompt", "rolled"), [
+    ("Opponent Discarding", True),
+    ("Opponent is Discarding", True),
+    ("Opponent Placing 2 Roads", False),
+    ("Opponent is Placing 1 Road", False),
+])
+def test_opponent_forced_actions_are_observable_without_guest_controls(prompt, rolled):
+    assert _normal_phase(SimpleNamespace(prompt=prompt), own=False) == ("PLAY_TURN", rolled)
+
+
+def test_game_end_counters_can_include_revealed_opponent_victory_cards():
+    from catan_bot.adapters.colonist.canvas_turn import public_players
+    from catan_bot.adapters.errors import PerceptionPending
+
+    players = (
+        CanvasPlayer("red", True, 0, 0, 0, 0, 0),
+        CanvasPlayer("blue", False, 10, 0, 2, 3, 0),
+    )
+    buildings = tuple(Building(vertex, 1, 2) for vertex in (1, 3, 5))
+    ledger = CanvasLedger("Game End", "blue", (19,) * 5, 25, players, winner_color="blue")
+    ids = {"red": 0, "blue": 1}
+    assert public_players(ledger, ids, buildings, ())[1].victory_points == 10
+    with pytest.raises(PerceptionPending):
+        public_players(replace(ledger, prompt="Blue's Turn", winner_color=None), ids, buildings, ())
 
 
 def _feed(prefix, *tail):
@@ -62,6 +104,58 @@ def test_domestic_receipt_binds_exact_cards_and_named_seats():
     audit.updated(ledger, {"red": 0, "green": 2}, 12)
     audit.updated(ledger, {"red": 0, "green": 2}, 13)
     assert payments == [event]
+
+
+def test_closed_accepted_offer_can_be_verified_from_exact_public_and_private_changes():
+    from catan_bot.contracts import PublicPlayer, TradeOffer
+
+    wood = (1, 0, 0, 0, 0)
+    two_brick = (0, 2, 0, 0, 0)
+    offer = TradeOffer("row-1", 1, 0, two_brick, wood)
+    action = Action("ACCEPT_TRADE", offer_id=offer.offer_id)
+    before = Observation(
+        0, BoardSpec.standard(), RulesConfig.standard(),
+        DecisionContext("TRADE_RESPONSE", 0, 1, 4, offer=offer),
+        (PublicPlayer(0, 2, 1, 0), PublicPlayer(1, 2, 2, 0)),
+        wood, (0,) * 5, (), (), 0, (action,),
+    )
+    after = replace(
+        before, context=DecisionContext("PLAY_TURN", 1, 1, 5),
+        hand=two_brick, players=(PublicPlayer(0, 2, 2, 0), PublicPlayer(1, 2, 1, 0)),
+        legal_actions=(),
+    )
+    reader = SimpleNamespace(seat=0, intent=SimpleNamespace(action=action, view=before, version=4))
+    ledger = SimpleNamespace(offers=())
+    infer = canvas_opening.OpeningFrames._visible_domestic_receipt
+    (receipt,) = infer(reader, ledger, after, 5).events
+    assert (receipt.actor, receipt.recipient, receipt.give, receipt.receive) == (1, 0, two_brick, wood)
+    for mismatch in (replace(after, hand=wood), replace(after, players=before.players)):
+        assert infer(reader, ledger, mismatch, 5) == mismatch
+
+
+def test_no_roll_feed_fallback_declines_only_a_unique_addressed_offer():
+    from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer
+    from catan_bot.contracts import PublicPlayer
+
+    wood, brick = (1, 0, 0, 0, 0), (0, 1, 0, 0, 0)
+    view = Observation(
+        0, BoardSpec.standard(), RulesConfig.standard(), DecisionContext("PLAY_TURN", 0, 0, 4),
+        (PublicPlayer(0, 2, 1, 0), PublicPlayer(1, 2, 1, 0)), wood, ZERO, (), (), 0, (),
+    )
+    row = CanvasOffer(
+        "blue", brick, wood, (), row_id="row-1", recipient="red",
+        replies=(("icon_check", (10, 20)), ("icon_x", (30, 20))),
+    )
+    ledger = SimpleNamespace(
+        prompt="Answer Trade", offers=(row,), players=(SimpleNamespace(color="red", guest=True),),
+    )
+    market = CanvasMarket(None)
+    directed, bindings = market.incoming(view, ledger, {"red": 0, "blue": 1})
+    reject = Action("REJECT_TRADE", offer_id="row-1")
+    assert directed.legal_actions == (reject,)
+    assert bindings == ((reject, (30, 20)),)
+    ledger.offers = (row, replace(row, row_id="row-2"))
+    assert market.incoming(view, ledger, {"red": 0, "blue": 1}) is None
 
 
 @pytest.mark.parametrize("previous_roller", ["Bot", "Guest", None])
@@ -154,11 +248,12 @@ def test_passed_turn_can_be_acknowledged_while_the_new_board_is_obscured(monkeyp
     "kind",
     ["ROLL", "BUILD_ROAD", "PAID_ROAD_LEDGER_FIRST", "MARITIME_TRADE", "BUY_DEVELOPMENT_CARD",
      "PURCHASE_WITHOUT_FEED", "WINNING_PURCHASE", "ATTACHED_MARITIME_TRADE",
-     "HIDDEN_BANK_MARITIME_TRADE"],
+     "HIDDEN_BANK_MARITIME_TRADE", "HIDDEN_BANK_MARITIME_WITHOUT_FEED"],
 )
 def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, kind):
-    hidden_bank = kind == "HIDDEN_BANK_MARITIME_TRADE"
-    attached = kind in ("ATTACHED_MARITIME_TRADE", "HIDDEN_BANK_MARITIME_TRADE")
+    missing_trade_receipt = kind == "HIDDEN_BANK_MARITIME_WITHOUT_FEED"
+    hidden_bank = kind == "HIDDEN_BANK_MARITIME_TRADE" or missing_trade_receipt
+    attached = kind == "ATTACHED_MARITIME_TRADE" or hidden_bank
     if attached:
         kind = "MARITIME_TRADE"
     winning = kind == "WINNING_PURCHASE"
@@ -284,7 +379,7 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
                 feed = _feed("Guest rolled ", _icon("dice_2"), _icon("dice_4"))
             elif complete and buying and not missing_purchase_receipt:
                 feed = _feed("Guest bought ", _icon("Development Card"))
-            elif complete and trading:
+            elif complete and trading and not missing_trade_receipt:
                 feed = _feed(
                     "Guest gave bank ",
                     *[_icon("Lumber")] * 4,
@@ -365,7 +460,10 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
     assert result.observation.hand == final_hand
     if attached:
         expected_bank = (18, 18, 19, 19, 19) if hidden_bank else (19, 18, 19, 19, 19)
-        assert result.observation.bank == expected_bank
+        if missing_trade_receipt:
+            assert sum(result.observation.bank) == sum(expected_bank)
+        else:
+            assert result.observation.bank == expected_bank
         assert all(0.05 <= later - earlier <= 0.20
                    for earlier, later in pairwise(click_times[:commit_count]))
     if winning:
@@ -1244,7 +1342,8 @@ def test_robber_policy_skips_self_only_hex_when_a_legal_move_spares_our_producti
 
 
 @pytest.mark.parametrize("board_masked", [False, True])
-def test_multi_victim_robber_confirms_the_policy_selected_bot(monkeypatch, board_masked):
+@pytest.mark.parametrize("steal_in_feed", [False, True])
+def test_multi_victim_robber_confirms_the_policy_selected_bot(monkeypatch, board_masked, steal_in_feed):
     from catan_bot.adapters.colonist.canvas_ledger import CanvasRobbery
 
     board = BoardSpec.standard()
@@ -1311,7 +1410,7 @@ def test_multi_victim_robber_confirms_the_policy_selected_bot(monkeypatch, board
                     {"kind": "text", "text": " to "},
                     _icon(f"prob_{tile.number}"), _icon(f"{terrain} tile"),
                 ]})
-            if settled:
+            if settled and steal_in_feed:
                 log.append({"tokens": [
                     {"kind": "text", "text": "You stole "}, _icon("Brick"),
                     {"kind": "text", "text": " from Blue"},
@@ -1370,7 +1469,10 @@ def test_multi_victim_robber_confirms_the_policy_selected_bot(monkeypatch, board
 
 
 @pytest.mark.parametrize("followed_by_robbery", [False, True])
-def test_discard_stages_policy_choices_only_committing_at_the_check(monkeypatch, followed_by_robbery):
+@pytest.mark.parametrize("roll_visible", [False, True])
+def test_discard_stages_policy_choices_only_committing_at_the_check(
+    monkeypatch, followed_by_robbery, roll_visible,
+):
     from catan_bot.adapters.colonist.canvas_ledger import CanvasDiscard
 
     board = BoardSpec.standard()
@@ -1400,6 +1502,8 @@ def test_discard_stages_policy_choices_only_committing_at_the_check(monkeypatch,
             ]
         },
     ]
+    if not roll_visible:
+        feed = _TRAIL
 
     class Transport:
         stage = 0

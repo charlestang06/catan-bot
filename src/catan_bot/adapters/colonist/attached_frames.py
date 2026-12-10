@@ -60,6 +60,16 @@ class AttachedFrames(OpeningFrames):
             and not any(item["name"] == "bg_button" for item in self._scene or ())
         )
 
+    def resume_advanced_turn(self, policy, previous):
+        def verify(current):
+            if (
+                (current.player_id, current.board) != (previous.player_id, previous.board)
+                or current.context.turn_owner in (previous.context.turn_owner, self.seat)
+            ):
+                raise PerceptionError("cannot recover an unresolved action in the same turn")
+
+        return self.resume_policy(policy, verify_handoff=verify)
+
     def after_action(self, result):
         super().after_action(result)
         self._trade_read_delay = None
@@ -116,8 +126,9 @@ class AttachedFrames(OpeningFrames):
             self._trade_read_delay = None
             self._schedule_read()
 
-    def resume_policy(self, policy, *, verify_handoff=None):
+    def resume_policy(self, policy, *, verify_handoff=None, clear_expired_draft=False):
         deadline = monotonic() + self.transport.timeout_ms / 1000
+        dialog_deadline = max(deadline, monotonic() + 60) if clear_expired_draft else deadline
         while True:
             try:
                 if verify_handoff is not None:
@@ -126,8 +137,25 @@ class AttachedFrames(OpeningFrames):
                         raise PerceptionError("the official board renderer is unavailable")
                 evidence = self.capture_evidence()
                 ledger = self._sample[1]
+                if (
+                    clear_expired_draft and monotonic() < dialog_deadline
+                    and ledger.composer is not None
+                    and ledger.composer.exact and not ledger.offers
+                    and ledger.card_dialog is None and ledger.robbery is None
+                    and (
+                        not any((*ledger.composer.give, *ledger.composer.receive))
+                        or not any(player.guest and player.color == ledger.turn_color for player in ledger.players)
+                    )
+                ):
+                    self._close_trade_draft(
+                        ledger, ledger.composer.give, ledger.composer.receive, allow_off_turn=True,
+                    )
+                    continue
                 if ledger.composer or ledger.card_dialog or ledger.robbery:
-                    raise PerceptionError("finish or close the current browser dialog before resuming")
+                    if monotonic() < dialog_deadline:
+                        sleep(0.1)
+                        continue
+                    raise PerceptionPending("waiting for the current browser dialog to close before resuming")
                 if any(item["name"] == "bg_button" for item in self._scene):
                     raise PerceptionError("clear the selected board preview before resuming")
                 if verify_handoff is not None:

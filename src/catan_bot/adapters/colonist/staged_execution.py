@@ -165,6 +165,7 @@ class StagedBrowserAdapter:
         persistent_actions: bool = False,
         handoff_after: float | None = None,
         progress_timeout: float | None = None,
+        on_wait=None,
         poll_interval: float = 0.05,
         wait: Callable[[float], None] = time.sleep,
     ):
@@ -213,6 +214,7 @@ class StagedBrowserAdapter:
         self.persistent_actions = persistent_actions
         self.handoff_after = handoff_after
         self.progress_timeout = progress_timeout
+        self.on_wait = on_wait
         self.poll_interval, self.wait = poll_interval, wait
         self.needs_review = False
 
@@ -587,6 +589,8 @@ class StagedBrowserAdapter:
                     current = capture_next()
                 except PerceptionPending as error:
                     last_pending = error
+                    if self.on_wait is not None:
+                        self.on_wait("verifying_action", action.kind, str(error))
                     clear_frames = 0
                     paced_retry = False
                     self.wait(self.poll_interval)
@@ -614,10 +618,18 @@ class StagedBrowserAdapter:
                     and game.buildings == observation.buildings and game.roads == observation.roads
                     and game.context.turn_number == observation.context.turn_number
                 )
-                opening_wait = (
-                    opening and replace(game, events=observation.events) == observation
+                # The public feed can advance while an input is still settling.
+                # It does not prove a commitment or authorize another gesture.
+                same_position = replace(game, events=observation.events) == observation
+                submitted_offer = (
+                    action.kind == "OFFER_TRADE"
+                    and index > sum(action.give) + sum(action.receive) + 1
                 )
-                if game != observation and not (committed or robber_wait or opening_wait):
+                offer_controls_changed = submitted_offer and replace(
+                    game, events=observation.events, legal_actions=observation.legal_actions,
+                    context=replace(game.context, version=observation.context.version),
+                ) == observation
+                if not (same_position or committed or robber_wait or offer_controls_changed):
                     raise PerceptionError("game changed without the expected action evidence")
                 next_stage = next((
                     candidate for candidate in current.stages
@@ -626,7 +638,7 @@ class StagedBrowserAdapter:
                 if retry_at is not None:
                     clear_placement_stage = (
                         current.capture.stable
-                        and (game == observation or opening_wait)
+                        and (game == observation or (opening and same_position))
                         and current.ui.selected_action is None
                         and current.ui.dialog_stage is None
                         and next_stage is not None
@@ -769,6 +781,8 @@ class StagedBrowserAdapter:
                         paced_stage = None
                 previous = current
                 if can_capture():
+                    if self.on_wait is not None:
+                        self.on_wait("verifying_action", action.kind, "waiting for a verified action result")
                     self.wait(self.poll_interval)
             if progress_expired():
                 stop = "waiting too long for the next action step or confirmation"

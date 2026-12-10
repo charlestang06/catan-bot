@@ -542,6 +542,8 @@ class OpeningFrames:
         )
         if not active:
             observed = self._visible_inventory_receipt(ledger, observed, version)
+            observed = self._visible_domestic_receipt(ledger, observed, version)
+            observed = self._visible_robber_receipt(ledger, observed, version)
             self._verify_normal_receipt(observed, bool(changed), ledger)
             self.development.advance(observed)
             self._position = position
@@ -752,8 +754,10 @@ class OpeningFrames:
             if len(matches) != 1:
                 draft = ledger.composer
                 if (
-                    not ledger.offers and draft is not None and draft.exact
-                    and (draft.give, draft.receive) == (action.give, action.receive)
+                    not ledger.offers and _same_holdings(intent.ledger, ledger)
+                    and (draft is None or (
+                        draft.exact and (draft.give, draft.receive) == (action.give, action.receive)
+                    ))
                 ):
                     if ledger.offer_refused and not intent.ledger.offer_refused:
                         self._offer_status = "offer_refused"
@@ -761,10 +765,10 @@ class OpeningFrames:
                         intent.submitted_at is not None
                         and monotonic() - intent.submitted_at >= 4
                     ):
-                        if ledger.feed == intent.ledger.feed:
-                            self._offer_status = "offer_unacknowledged"
-                        elif self._visible_offer_post(ledger):
+                        if draft is None or self._visible_offer_post(ledger):
                             self._offer_status = "offer_closed"
+                        elif ledger.feed == intent.ledger.feed:
+                            self._offer_status = "offer_unacknowledged"
                     if self._offer_status is not None:
                         return intent.view, intent.points, intent.pitch, None, step
                 raise PerceptionPending("waiting for the exact newly posted player offer")
@@ -1111,6 +1115,87 @@ class OpeningFrames:
                 )
             self.intent = None
 
+    def _visible_robber_receipt(self, ledger, observed, version):
+        intent = self.intent
+        if intent is None or intent.action.kind != "MOVE_ROBBER":
+            return observed
+        action, before = intent.action, intent.view
+        if (
+            action.partner is None or ledger.robbery is not None
+            or observed.context.turn_owner != before.context.turn_owner
+            or observed.buildings != before.buildings or observed.roads != before.roads
+            or observed.development != before.development
+            or any(
+                event.kind == "STEAL" and event.sequence > intent.version
+                and self.seat in (event.actor, event.recipient)
+                for event in observed.events
+            )
+        ):
+            return observed
+        changes = tuple(after - old for after, old in zip(observed.hand, before.hand, strict=True))
+        if changes.count(1) != 1 or changes.count(0) != len(RESOURCES) - 1:
+            return observed
+        deltas = {self.seat: 1, action.partner: -1}
+        if any(
+            after.resource_count - old.resource_count != deltas.get(old.player_id, 0)
+            for old, after in zip(before.players, observed.players, strict=True)
+        ):
+            return observed
+        receipt = VisibleEvent(
+            version, "STEAL", actor=self.seat, recipient=action.partner,
+            resource=RESOURCES[changes.index(1)], count=1,
+        )
+        candidate = replace(observed, events=(*observed.events, receipt))
+        return candidate if verifies_commit(before, action, candidate) else observed
+
+    def _visible_domestic_receipt(self, ledger, observed, version):
+        intent = self.intent
+        if intent is None or intent.action.kind not in ("FINALIZE_TRADE", "ACCEPT_TRADE"):
+            return observed
+        action = intent.action
+        before = intent.view
+        if action.kind == "ACCEPT_TRADE":
+            offer = before.context.offer
+            if offer is None or (offer.offer_id, offer.recipient) != (action.offer_id, self.seat):
+                return observed
+            partner = offer.proposer
+            give, receive = offer.for_player(self.seat)
+            receipt = VisibleEvent(
+                version, "DOMESTIC_TRADE", actor=partner, recipient=self.seat,
+                give=receive, receive=give,
+            )
+        else:
+            partner = action.partner
+            if partner is None:
+                return observed
+            give, receive = action.give, action.receive
+            receipt = VisibleEvent(
+                version, "DOMESTIC_TRADE", actor=self.seat, recipient=partner,
+                give=give, receive=receive,
+            )
+        if (
+            observed.context.turn_owner != before.context.turn_owner
+            or any(row.row_id == action.offer_id for row in ledger.offers)
+            or observed.buildings != before.buildings
+            or observed.roads != before.roads
+            or observed.development != before.development
+            or any(
+                event.kind == "DOMESTIC_TRADE" and event.sequence > intent.version
+                and self.seat in (event.actor, event.recipient)
+                for event in observed.events
+            )
+        ):
+            return observed
+        paid = sum(give) - sum(receive)
+        deltas = {self.seat: -paid, partner: paid}
+        if any(
+            new.resource_count - old.resource_count != deltas.get(old.player_id, 0)
+            for old, new in zip(before.players, observed.players, strict=True)
+        ):
+            return observed
+        candidate = replace(observed, events=(*observed.events, receipt))
+        return candidate if verifies_commit(before, action, candidate) else observed
+
     def _visible_inventory_receipt(self, ledger, observed, version):
         intent = self.intent
         if intent is None:
@@ -1136,10 +1221,29 @@ class OpeningFrames:
                 or ledger.prompt == "Select Cards to Discard"
             ):
                 return observed
+        elif action.kind == "MARITIME_TRADE":
+            if (
+                intent.clicked <= sum(action.give) + sum(action.receive)
+                or observed.context.turn_owner != before.context.turn_owner
+                or observed.buildings != before.buildings or observed.roads != before.roads
+                or observed.development != before.development
+                or any(
+                    after.resource_count != previous.resource_count
+                    for previous, after in zip(before.players, observed.players, strict=True)
+                    if previous.player_id != self.seat
+                )
+                or any(
+                    event.kind == action.kind and event.actor == self.seat
+                    and event.sequence > intent.version
+                    for event in observed.events
+                )
+            ):
+                return observed
         else:
             return observed
         receipt = VisibleEvent(
-            version, action.kind, actor=self.seat, count=sum(action.give) or 1, give=action.give
+            version, action.kind, actor=self.seat, count=sum(action.give) or 1,
+            give=action.give, receive=action.receive,
         )
         candidate = replace(observed, events=(*observed.events, receipt))
         if verifies_commit(before, action, candidate):
@@ -1257,7 +1361,10 @@ class OpeningFrames:
                         self._offer_status == "offer_unacknowledged"
                         and ledger.feed != self.intent.ledger.feed
                     )
-                    or (self._offer_status == "offer_closed" and not self._visible_offer_post(ledger))
+                    or (
+                        self._offer_status == "offer_closed" and ledger.composer is not None
+                        and not self._visible_offer_post(ledger)
+                    )
                 ):
                     raise PerceptionError("the refused offer changed before its draft could close")
                 self._close_trade_draft(ledger, result.action.give, result.action.receive)
