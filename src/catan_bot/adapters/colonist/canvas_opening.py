@@ -21,6 +21,7 @@ from ...contracts import (
     Observation,
     PublicPlayer,
     Road,
+    VisibleEvent,
 )
 from ...settlement_sites import settlement_exclusion
 from ..capture import CaptureObservation
@@ -528,6 +529,7 @@ class OpeningFrames:
             context=replace(view.context, version=version, turn_number=self.receipts.turns),
         )
         if not active:
+            observed = self._visible_inventory_receipt(ledger, observed, version)
             self._verify_normal_receipt(observed, bool(changed))
             self.development.advance(observed)
             self._position = position
@@ -1095,6 +1097,38 @@ class OpeningFrames:
                 )
             self.intent = None
 
+    def _visible_inventory_receipt(self, ledger, observed, version):
+        intent = self.intent
+        if intent is None:
+            return observed
+        if not (intent.ledger.bank_counts_hidden or ledger.bank_counts_hidden):
+            return observed
+        before = intent.view
+        action = intent.action
+        if action.kind == "BUY_DEVELOPMENT_CARD":
+            if (
+                observed.context.turn_owner != before.context.turn_owner
+                or observed.context.turn_owner != self.seat
+                or observed.development_cards_remaining != before.development_cards_remaining - 1
+            ):
+                return observed
+        elif action.kind == "DISCARD_BATCH":
+            if (
+                intent.clicked < sum(action.give)
+                or ledger.discard is not None
+                or ledger.prompt == "Select Cards to Discard"
+            ):
+                return observed
+        else:
+            return observed
+        receipt = VisibleEvent(
+            version, action.kind, actor=self.seat, count=sum(action.give) or 1, give=action.give
+        )
+        candidate = replace(observed, events=(*observed.events, receipt))
+        if verifies_commit(before, action, candidate):
+            return candidate
+        return observed
+
     def _verify_normal_receipt(self, observed, changed):
         intent = self.intent
         if intent is None or not changed or intent.action.kind in (*BUILD_ASSET, "OFFER_TRADE"):
@@ -1120,18 +1154,18 @@ class OpeningFrames:
             raise PerceptionPending("a player trade cannot change the bank")
         if kind == "BUY_DEVELOPMENT_CARD" and (
             observed.development_cards_remaining != previous.development_cards_remaining - 1
-            or observed.bank
-            != tuple(
-                count + paid
-                for count, paid in zip(
-                    previous.bank,
-                    PUBLIC_BUILD_COSTS[kind],
-                    strict=True,
+            or (
+                not intent.ledger.bank_counts_hidden
+                and observed.bank != tuple(
+                    count + paid
+                    for count, paid in zip(
+                        previous.bank, PUBLIC_BUILD_COSTS[kind], strict=True
+                    )
                 )
             )
         ):
             raise PerceptionPending("waiting for the development-card bank and deck changes")
-        if kind == "DISCARD_BATCH" and any(
+        if kind == "DISCARD_BATCH" and not intent.ledger.bank_counts_hidden and any(
             after < before + count
             for after, before, count in zip(
                 observed.bank,

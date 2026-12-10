@@ -310,12 +310,13 @@ class OfficialSoloTransport(PlaywrightTransport):
         except PerceptionError as error:
             raise PerceptionPending(str(error)) from error
         guest = next(player for player in ledger.players if player.guest)
-        if guest.name is not None:
-            if self._guest_name is not None and guest.name != self._guest_name:
+        roster_name = next(row.get("name") for row in raw["players"] if row["guest"])
+        if roster_name:
+            if self._guest_name is not None and roster_name != self._guest_name:
                 raise PerceptionError("the guest's visible name changed in the attached match")
-            self._guest_name = guest.name
-        elif self._guest_name is not None:
-            # The bounded game feed can scroll past the last named guest action.
+            self._guest_name = roster_name
+        elif guest.name is None and self._guest_name is not None:
+            # Cache only the roster label. Feed-only guesses can change as rows scroll.
             ledger = replace(ledger, players=tuple(
                 replace(player, name=self._guest_name) if player.guest else player
                 for player in ledger.players
@@ -476,10 +477,12 @@ def main(argv=None):
     )
     add_policy_options(parser, policies=(*SEAT_POLICIES, "v13"))
     parser.add_argument("--trade-audit", action="store_true", help="emit newly observed guest trade receipts")
-    parser.add_argument(
+    handoff = parser.add_mutually_exclusive_group()
+    handoff.add_argument(
         "--handoff-after", type=float, metavar="SECONDS",
         help="pause attached play for human control when action verification stalls (V13 default: 12 seconds)",
     )
+    handoff.add_argument("--no-handoff", action="store_true", help="run without the takeover panel")
     parser.add_argument(
         "--action-pause", type=float, metavar="SECONDS",
         help="override regular attached state-read pacing (default: 0.25–0.5 seconds)",
@@ -496,7 +499,7 @@ def main(argv=None):
         parser.error("V13 requires attached --play or --play-opening")
     if args.trade_audit and not args.play:
         parser.error("--trade-audit requires attached --play")
-    if args.play and args.policy == "v13" and args.handoff_after is None:
+    if args.play and args.policy == "v13" and args.handoff_after is None and not args.no_handoff:
         args.handoff_after = 12.0
     if args.handoff_after is not None:
         if not isfinite(args.handoff_after) or args.handoff_after <= 0:

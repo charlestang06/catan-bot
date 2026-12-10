@@ -216,7 +216,19 @@ def verifies_commit(before: Observation, action: Action, after: Observation) -> 
             )
         )
     if kind == "ROLL":
-        return _expected_transition(before, action, after) and any(
+        if not _expected_transition(before, action, after):
+            return False
+        if any(
             e.kind == "DICE_ROLL" and 2 <= e.count <= 12 for e in own_events
+        ):
+            return True
+        # The screen can advance past the roll without retaining the feed row.
+        return (
+            before.context.turn_owner == after.context.turn_owner == actor
+            and before.context.turn_number == after.context.turn_number
+            and not any(e.kind == "DICE_ROLL" for e in events)
+            and before.buildings == after.buildings
+            and before.roads == after.roads
+            and before.robber_tile == after.robber_tile
         )
     return _expected_transition(before, action, after)
