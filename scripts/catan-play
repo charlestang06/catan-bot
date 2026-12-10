@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ ${1:-} == --help || ${1:-} == -h ]]; then
+    echo "Usage: ./scripts/catan-play [--policy v9|v13] [play options]"
+    echo "Defaults to V13. Pass --policy v9 to use V9."
+    echo "Open Chrome, sign in and start a game, then press Enter to attach."
+    exit 0
+fi
+
+cd "$(dirname "$0")/.."
+command -v uv >/dev/null || { echo "Install uv to run catan-play." >&2; exit 1; }
+
+profile=${CATAN_BOT_CHROME_PROFILE:-"$HOME/Library/Application Support/Colonist Bot Chrome"}
+port=${CATAN_BOT_CHROME_PORT:-9222}
+if [[ ! "$port" =~ ^[1-9][0-9]{0,4}$ ]] || (( port > 65535 )); then
+    echo "CATAN_BOT_CHROME_PORT must be a port from 1 to 65535." >&2
+    exit 1
+fi
+
+open -na "Google Chrome" --args \
+    --user-data-dir="$profile" \
+    --remote-debugging-address=127.0.0.1 --remote-debugging-port="$port" \
+    https://colonist.io/
+
+echo "Sign in if needed and start a four-player bot game in the Colonist Chrome window."
+read -r -p "When the board is visible, press Enter to attach. " </dev/tty
+
+exec uv run --extra browser python -m catan_bot.adapters.colonist \
+    --play --policy v13 "$@" --attach "$port"

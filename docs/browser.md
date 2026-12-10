@@ -200,6 +200,22 @@ the site's concrete selection controls.
 
 ### Attach to a match you started
 
+From the repository root on macOS, run:
+
+```sh
+./scripts/catan-play
+```
+
+The launcher uses `uv` and opens Colonist in a dedicated Chrome profile
+that keeps your sign-in between runs. Sign in if needed, start a four-player
+bot game, and press Enter in the terminal once the board is visible. The
+watcher attaches to the single visible game tab and plays with V13. Complete
+the [V13 setup](#run-v13-on-official-colonist) before running the launcher.
+Pass `--policy v9` to use V9.
+Close the dedicated Chrome window when you finish.
+
+#### Manual Chrome setup
+
 On macOS, open a separate Chrome window with a new profile and a debugging
 port on loopback. This gives local processes access to that browser, so keep
 the profile dedicated to Colonist and close the window when the run ends.
