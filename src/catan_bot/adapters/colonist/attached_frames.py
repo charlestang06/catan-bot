@@ -47,6 +47,19 @@ class AttachedFrames(OpeningFrames):
     def screenshot(self):
         raise PerceptionError("attached gameplay does not take screenshots")
 
+    def can_reload(self):
+        if self.intent is not None:
+            return False
+        if self._sample is None:
+            return True
+        ledger = self._sample[1]
+        return (
+            not (ledger.composer or ledger.card_dialog or ledger.robbery or ledger.offers)
+            and ledger.prompt not in BUILD_PROMPTS
+            and not (ledger.discard and any(ledger.discard.selected))
+            and not any(item["name"] == "bg_button" for item in self._scene or ())
+        )
+
     def after_action(self, result):
         super().after_action(result)
         self._trade_read_delay = None

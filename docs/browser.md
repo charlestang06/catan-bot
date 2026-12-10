@@ -351,6 +351,30 @@ and install its Compact256 worker, checkpoints, and value service. Set
 Set `COLONIST_COMPACT256_OSP_BRIDGE` to the release kit's
 `src/colonist_rl/adapters/osp_catanatron` directory.
 
+To keep a regular Chrome window attached while editing the adapter, enable
+**Allow remote debugging for this browser instance** at
+`chrome://inspect/#remote-debugging` and then run:
+
+```sh
+uv run --extra browser python -m catan_bot.adapters.colonist bridge
+```
+
+Approve the Chrome connection once. The bridge defaults to V13 and waits up
+to 30 seconds for one open Colonist match to load. Use `--match-url MATCH_URL`
+to select a match explicitly. For Chrome started with a debugging port, use
+`bridge --chrome-port 9222`.
+
+After editing the code, enter **r** in the bridge terminal. The worker waits
+for a verified action boundary with no unresolved input, trade, or draft.
+The bridge then starts a fresh worker on the same match and Chrome connection.
+Enter **q** for a graceful stop. If a worker exits on an error, the bridge
+keeps Chrome attached so you can fix the error and enter **r**. Only the worker
+reloads. If Chrome itself disconnects, start the bridge again.
+
+Pass worker options after `--`, for example `bridge -- --no-handoff`.
+
+For a direct run against a Chrome instance started with a debugging port:
+
 ```sh
 python -m catan_bot.adapters.colonist --play --policy v13 \
   --idle-timeout 95 --attach 9222 https://colonist.io/

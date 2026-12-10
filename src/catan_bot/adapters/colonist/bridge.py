@@ -1,0 +1,176 @@
+"""Keep Chrome attached while reloading the Colonist gameplay worker."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import signal
+import sys
+from contextlib import suppress
+from os import environ
+from pathlib import Path
+from secrets import token_urlsafe
+from tempfile import TemporaryDirectory
+from threading import Thread
+
+from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, RELOAD_EXIT, WorkerCheckpoint
+from .browser import BrowserConnectionError
+from .chrome_relay import LOOPBACK, MAX_MESSAGE, ChromeRelay, chrome_endpoint
+
+_MAC_CHROME = Path.home() / "Library/Application Support/Google/Chrome"
+
+
+def _console_commands(loop, commands):
+    for line in sys.stdin:
+        with suppress(RuntimeError):
+            loop.call_soon_threadsafe(commands.put_nowait, line.strip().lower())
+
+
+async def _run_worker(relay, endpoint, checkpoint, arguments, commands):
+    worker_env = {
+        **environ,
+        ENDPOINT_ENV: endpoint,
+        DIRECTORY_ENV: str(checkpoint.request.parent),
+    }
+    process = process_exit = None
+    start = True
+    requested = None
+    console = asyncio.create_task(commands.get())
+    try:
+        while True:
+            if start:
+                await relay.worker_released.wait()
+                checkpoint.request.unlink(missing_ok=True)
+                process = await asyncio.create_subprocess_exec(
+                    sys.executable, "-u", "-m", "catan_bot.adapters.colonist",
+                    "--play", "--policy", "v13", *arguments,
+                    env=worker_env, stdin=asyncio.subprocess.DEVNULL, start_new_session=True,
+                )
+                process_exit = asyncio.create_task(process.wait())
+                start = False
+                requested = None
+            listeners = (console,) if process_exit is None else (console, process_exit)
+            done, _ = await asyncio.wait(listeners, return_when=asyncio.FIRST_COMPLETED)
+            if console in done:
+                command = console.result()
+                console = asyncio.create_task(commands.get())
+                if command in ("r", "q"):
+                    if process_exit is None:
+                        if command == "q":
+                            return
+                        start = True
+                    elif requested != "q":
+                        requested = command
+                        checkpoint.request.touch()
+                        verb = "restart" if command == "r" else "stop"
+                        print(f"Worker will {verb} after the next verified action boundary.", flush=True)
+                elif command:
+                    print("Enter r to reload the worker or q to stop the bridge.", flush=True)
+            if process_exit in done:
+                code = process_exit.result()
+                process = process_exit = None
+                if requested == "q":
+                    return
+                if code == RELOAD_EXIT and requested == "r":
+                    print("Reloading the worker on the same Chrome connection.", flush=True)
+                    start = True
+                else:
+                    print(
+                        f"Worker exited with status {code}. Chrome is still attached. "
+                        "Enter r to start the worker again or q to quit.",
+                        flush=True,
+                    )
+    finally:
+        console.cancel()
+        if process is not None and process.returncode is None:
+            # Only abnormal bridge shutdown interrupts the worker directly.
+            with suppress(ProcessLookupError):
+                process.terminate()
+            try:
+                await asyncio.wait_for(process.wait(), timeout=5)
+            except TimeoutError:
+                with suppress(ProcessLookupError):
+                    process.kill()
+                await process.wait()
+
+
+async def _run(endpoint, match, arguments):
+    from websockets.asyncio.client import connect
+    from websockets.asyncio.server import serve
+
+    route = f"/worker/{token_urlsafe(24)}"
+    print("Connecting to Chrome. Approve the debugging request if Chrome prompts you.", flush=True)
+    async with connect(
+        endpoint, proxy=None, open_timeout=120, close_timeout=3, max_size=MAX_MESSAGE,
+    ) as chrome:
+        relay = ChromeRelay(chrome, route)
+        reader = asyncio.create_task(relay.read_chrome())
+        try:
+            async with serve(
+                relay.serve_worker, LOOPBACK, 0, origins=[None],
+                process_request=relay.authorize, close_timeout=3, max_size=MAX_MESSAGE,
+            ) as server:
+                port = server.sockets[0].getsockname()[1]
+                commands = asyncio.Queue()
+                loop = asyncio.get_running_loop()
+                loop.add_signal_handler(signal.SIGHUP, commands.put_nowait, "r")
+                Thread(target=_console_commands, args=(loop, commands), daemon=True).start()
+                with TemporaryDirectory(prefix="catan-chrome-bridge-") as state:
+                    checkpoint = WorkerCheckpoint(Path(state))
+                    if match is not None:
+                        checkpoint.match.write_text(match)
+                    print("Chrome connected. Enter r to reload the worker or q to quit.", flush=True)
+                    worker = asyncio.create_task(_run_worker(
+                        relay, f"ws://{LOOPBACK}:{port}{route}", checkpoint, arguments, commands,
+                    ))
+                    try:
+                        done, _ = await asyncio.wait((reader, worker), return_when=asyncio.FIRST_COMPLETED)
+                        if reader in done:
+                            reader.result()
+                            raise BrowserConnectionError("Chrome closed the debugging connection")
+                        worker.result()
+                    finally:
+                        worker.cancel()
+                        with suppress(asyncio.CancelledError):
+                            await worker
+                        loop.remove_signal_handler(signal.SIGHUP)
+        finally:
+            reader.cancel()
+            with suppress(asyncio.CancelledError):
+                await reader
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument(
+        "--chrome-profile", type=Path, default=_MAC_CHROME,
+        help="Chrome user data directory with a DevToolsActivePort file (default: full Chrome on macOS)",
+    )
+    source.add_argument(
+        "--chrome-port", type=int, help="launch-time debugging port with an HTTP discovery endpoint",
+    )
+    parser.add_argument("--match-url", help="select a specific open Colonist match")
+    parser.add_argument("worker_options", nargs=argparse.REMAINDER, help="worker options after --")
+    args = parser.parse_args(argv)
+    options = args.worker_options
+    if options and options[0] == "--":
+        options = options[1:]
+    if args.chrome_port is not None and not 1 <= args.chrome_port <= 65535:
+        parser.error("--chrome-port must be in the range 1–65535")
+    try:
+        from websockets.exceptions import WebSocketException
+    except ImportError:
+        parser.error("Install the browser extra with uv sync --extra browser")
+    try:
+        endpoint = chrome_endpoint(args.chrome_profile.expanduser(), args.chrome_port)
+        asyncio.run(_run(endpoint, args.match_url, options))
+    except (BrowserConnectionError, OSError, TimeoutError, WebSocketException) as error:
+        parser.error(f"Chrome bridge stopped: {error}")
+    except KeyboardInterrupt:
+        return 130
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

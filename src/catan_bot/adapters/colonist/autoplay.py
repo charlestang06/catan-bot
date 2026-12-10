@@ -8,6 +8,7 @@ from urllib.parse import urlsplit
 
 from ..calibration import ScreenCalibration
 from ..errors import PerceptionError, PerceptionPending
+from .bridge_worker import RELOAD_EXIT
 from .browser import PlaywrightSession
 from .decision import policy_observation
 from .rendered import RenderedFixtureReader
@@ -28,6 +29,7 @@ def watch_seat(
     after_action=None,
     handoff=None,
     handoff_after=None,
+    stop_at_checkpoint=None,
 ):
     """Yield outcomes, with an optional human handback after a stalled decision."""
     if type(max_actions) is not int or max_actions < 1:
@@ -69,6 +71,8 @@ def watch_seat(
                 frame = adapter.observe()
                 view = frame.capture.observation
             except PerceptionPending as error:
+                if stop_at_checkpoint is not None and not adapter.needs_review and stop_at_checkpoint():
+                    return
                 retry(str(error))
                 continue
             except PerceptionError as error:
@@ -80,6 +84,8 @@ def watch_seat(
                 raise PerceptionError("browser switched to a different seat")
             last_view = view
             if view.context.kind == "GAME_END":
+                return
+            if stop_at_checkpoint is not None and not adapter.needs_review and stop_at_checkpoint():
                 return
             key = (view.context.version, view.context.offer, view.legal_actions)
             if view.context.actor == seat and view.legal_actions and key not in pending:
@@ -180,10 +186,18 @@ def run_watcher(
     terminal_winner=None,
     terminal_score=None,
     human_handoff=None,
+    stop_at_checkpoint=None,
 ):
     committed = 0
     human_interventions = 0
     completion = {}
+    checkpoint_reached = False
+
+    def checkpoint():
+        nonlocal checkpoint_reached
+        checkpoint_reached = stop_at_checkpoint()
+        return checkpoint_reached
+
     with seat_policy_factory(args.policy, args.model_factory) as create:
         adapter = StagedBrowserAdapter(
             transport=transport,
@@ -218,6 +232,7 @@ def run_watcher(
             after_action=after_action,
             handoff=recover if human_handoff is not None else None,
             handoff_after=human_handoff.after if human_handoff is not None else None,
+            stop_at_checkpoint=checkpoint if stop_at_checkpoint is not None else None,
         ):
             action = result.action
             trade = {}
@@ -245,6 +260,8 @@ def run_watcher(
             if result.status in ("blocked", "ambiguous") and human_handoff is None:
                 return 2
             committed += result.status == "committed"
+        if checkpoint_reached:
+            return RELOAD_EXIT
         if callable(finish) and terminal_winner is not None and (winner := terminal_winner()) is not None:
             completion = finish(winner)
     if terminal_winner is not None and (winner := terminal_winner()) is not None:

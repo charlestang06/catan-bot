@@ -10,6 +10,7 @@ from dataclasses import asdict, replace
 from importlib import import_module
 from math import isfinite
 from os import environ
+from pathlib import Path
 from random import Random
 from time import monotonic, sleep
 from urllib.parse import urlsplit
@@ -18,6 +19,7 @@ from ..errors import InputNotDispatched, PerceptionError, PerceptionPending
 from .attached_board import READ_RENDER_SCENE
 from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
+from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, WorkerCheckpoint
 from .browser import (
     DEFAULT_URL,
     BrowserConnectionError,
@@ -392,11 +394,14 @@ def _official_match(args):
     try:
         from playwright.sync_api import Error as PlaywrightError
 
+        relay = getattr(args, "bridge_endpoint", None)
         try:
             browser = runtime.chromium.connect_over_cdp(
-                f"http://127.0.0.1:{int(port)}", timeout=10_000
+                relay or f"http://127.0.0.1:{int(port)}", timeout=10_000
             )
         except PlaywrightError as error:
+            if relay:
+                raise BrowserConnectionError("could not connect the worker to the Chrome bridge") from error
             raise BrowserConnectionError(
                 f"could not attach to Chrome on port {port}; enable remote debugging on that port"
             ) from error
@@ -501,6 +506,24 @@ def main(argv=None):
     )
     parser.set_defaults(actions=None, idle_timeout=None)
     args = parser.parse_args(argv)
+    args.bridge_endpoint = environ.get(ENDPOINT_ENV)
+    checkpoint = None
+    if args.bridge_endpoint:
+        endpoint = urlsplit(args.bridge_endpoint)
+        if not (
+            endpoint.scheme == "ws" and endpoint.hostname == "127.0.0.1"
+            and endpoint.port and endpoint.username is None
+            and endpoint.path.startswith("/worker/") and not (endpoint.query or endpoint.fragment)
+            and DIRECTORY_ENV in environ
+        ):
+            parser.error("invalid local Chrome bridge configuration")
+        if not args.play or args.attach is not None:
+            parser.error("the Chrome bridge runs --play and selects its own attachment")
+        checkpoint = WorkerCheckpoint(Path(environ[DIRECTORY_ENV]))
+        args.attach = [str(endpoint.port)]
+        if checkpoint.match.exists():
+            args.attach.append(checkpoint.match.read_text().strip())
+        args.resume = True
     if args.attach is not None and len(args.attach) > 2:
         parser.error("--attach accepts a port and an optional match URL")
     if args.attach is None and (args.play or args.play_opening):
@@ -546,6 +569,8 @@ def main(argv=None):
                 raise ValueError("reader factory is not callable")
             reader = _ScreenReader(factory())
         with _official_match(args) as transport:
+            if checkpoint is not None:
+                checkpoint.match.write_text(transport.match_url)
             if reader is not None:
                 return run_watcher(args, transport, reader)
             if args.play_opening or args.play:
@@ -576,6 +601,8 @@ def main(argv=None):
                         on_idle=reader.expire_quote if args.play else None,
                         terminal_winner=(lambda: reader.winner) if args.play else None,
                         terminal_score=(lambda: reader.winner_score) if args.play else None,
+                        stop_at_checkpoint=(lambda: checkpoint.request.exists() and reader.can_reload())
+                        if checkpoint is not None else None,
                     )
                 finally:
                     reader.close()
