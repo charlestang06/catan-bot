@@ -605,6 +605,11 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
         "give": [["card_lumber", "1"]], "receive": [["card_brick", "1"]],
     }]
     assert parse_ledger(group_prompt).turn_color == "red"
+    respondent = {**group_prompt, "status": [{"text": "Blue Answering Trade", "color": "blue"}]}
+    posted = parse_ledger(respondent)
+    assert (posted.prompt, posted.turn_color) == ("Players Answering Trade", "red")
+    without_own_offer = parse_ledger({**respondent, "offers": []})
+    assert (without_own_offer.prompt, without_own_offer.turn_color) == ("Blue Answering Trade", "blue")
     discarding = {
         **raw, "status": [{"text": "Other Players Discarding", "color": None}],
         "players": [{**row, "name": row["color"]} for row in raw["players"]],

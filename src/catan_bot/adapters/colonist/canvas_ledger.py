@@ -625,6 +625,13 @@ def parse_ledger(raw) -> CanvasLedger:
         # These prompts address the local player even if the avatar is
         # momentarily absent. The roster still has to identify one guest.
         color = guest.color
+    if prompt.endswith(" Answering Trade") and any(
+        row.exact and row.proposer == guest.color and row.recipient is None and row.withdraw is not None
+        for row in offers
+    ):
+        # The banner can show the respondent while the guest's posted offer
+        # still owns the turn. Only the host of that offer can withdraw it.
+        prompt, color = "Players Answering Trade", guest.color
     if color is None and prompt == "Players Answering Trade":
         color = _trade_turn_color(players, guest, offers, feed)
     if color is None and prompt == "Other Players Discarding":
