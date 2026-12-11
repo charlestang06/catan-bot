@@ -40,6 +40,7 @@ def watch_seat(
     recover_advanced_turn=None,
     decision_audit=None,
     on_observation=None,
+    on_selected=None,
     replay_archive=None,
 ):
     """Yield outcomes, with an optional human handback after a stalled decision."""
@@ -181,6 +182,8 @@ def watch_seat(
                 if replay_archive is not None:
                     replay_archive.record("policy_observation", {"observation": observation_to_dict(current)})
                 self.selected = policy.act(current)
+                if on_selected is not None:
+                    on_selected(current, self.selected)
                 if replay_archive is not None:
                     replay_archive.record("policy_selected", {"version": current.context.version, "action": asdict(self.selected) if isinstance(self.selected, Action) else None})
                 if decision_audit is not None:
@@ -198,6 +201,8 @@ def watch_seat(
             # selection that goes stale here can be refreshed without repeating a click.
             reason = str(error) or "The browser decision has not settled"
             intended = None
+            if on_selected is not None:
+                on_selected(view, None)
             if handoff is not None and current_policy.selected is not None:
                 intended = UIExecutionResult(
                     "blocked", current_policy.selected, view.context.version, frame.ui.revision,
@@ -211,11 +216,15 @@ def watch_seat(
             recover(str(error))
             continue
         if outcome.status == "blocked" and outcome.reason == PRE_INPUT_STALE:
+            if on_selected is not None:
+                on_selected(view, None)
             retry(outcome.reason, outcome)
             continue
         if outcome.status == "pending":
             pending.add(key)
         if outcome.status in ("blocked", "ambiguous"):
+            if on_selected is not None:
+                on_selected(view, None)
             if replay_archive is not None:
                 replay_archive.failure_evidence(adapter.last_replay_evidence, outcome.reason)
             if recover_on_next_turn(view, outcome):
@@ -381,6 +390,7 @@ def run_watcher(
             recover_advanced_turn=recover_advanced_turn if resume_advanced_turn else None,
             decision_audit=report_decision if audit_run is not None else None,
             on_observation=preview.observe if preview is not None else None,
+            on_selected=preview.show_opening if preview is not None else None,
             replay_archive=replay_archive,
         ):
             action = result.action

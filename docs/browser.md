@@ -403,6 +403,13 @@ and funded offers. The native worker and scorer receive these hypotheses
 along with the guest's own hand. At game end the CLI reports the number of
 native decisions, searches and fallbacks, along with counts of buyer reviews.
 
+During setup, the preview shows Compact256's actual settlement or road
+selection as soon as the policy returns it. The board planner compares other
+legal placements using production pips, resource coverage, scarcity, and
+expansion. For the second settlement it also shows starting cards and any
+new resources the site adds to the first. Road comparisons name the best
+open settlement site one more road away in each direction.
+
 The **Next turn** card shows a board planner's goal while the guest waits.
 It names a settlement site, city upgrade, or Longest Road route and shows what
 the whole project still costs. The planner compares production and funding

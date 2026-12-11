@@ -10,6 +10,7 @@ from ...planner.strategy_preview import HORIZON, forecast_strategy
 from ...planner.v9_planning import AWARD, CITY, plan_cost, strategic_goals
 from .canvas_turn import main_purchase_menu
 from .handoff import _bundle, _location
+from .opening_preview import SETUP, describe_opening
 
 _LOG = logging.getLogger(__name__)
 
@@ -39,6 +40,29 @@ _PANEL = """
                     [hidden] { display: none !important; }
                     #target, #move { font-size: 12px; color: #52573f; }
                     #funding { color: #475128; font-size: 12px; font-weight: 700; margin: 6px 0; }
+                    #opening { display: grid; gap: 6px; margin-top: 7px; font-size: 12px; }
+                    .choice { padding: 6px 8px; border-radius: 10px; border: 1px solid #8B9D83;
+                        background: #dfd1b4; }
+                    .choice.pick { background: #e5dfc2; border-color: #606C38; }
+                    .choice-head { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+                    .choice-head strong { color: #475128; }
+                    .choice-head span { color: #52573f; }
+                    .tiles { display: flex; gap: 5px; margin: 4px 0; }
+                    .tile { display: grid; grid-auto-flow: column; align-items: center;
+                        gap: 2px; border-radius: 6px; padding: 1px 3px; background: #D4B895;
+                        color: #272b20; font-size: 11px; }
+                    .tile[data-resource="lumber"] { background: #9CA989; }
+                    .tile[data-resource="brick"] { background: #D49479; }
+                    .tile[data-resource="wool"] { background: #C7C9A3; }
+                    .tile[data-resource="grain"] { background: #DFBC78; }
+                    .tile[data-resource="ore"] { background: #B0AD99; }
+                    .tile canvas { width: 19px; height: 19px; }
+                    .tile-number { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 13px; }
+                    .tile[data-hot] .tile-number { color: #7a3024; }
+                    .choice-metrics { color: #52573f; }
+                    .choice-note { margin: 3px 0 0; padding-left: 14px; }
+                    .choice-note li::before { display: none; }
+                    #comparison { color: #475128; margin: 7px 0 0; font-size: 12px; }
                     #cost, #stats, .step { display: flex; align-items: baseline; gap: 5px; }
                     #cost, #stats { flex-wrap: wrap; font-size: 12px; margin: 5px 0; }
                     .chip { background: #D4B895; border-radius: 16px; padding: 0 6px; }
@@ -67,9 +91,11 @@ _PANEL = """
                 </style>
                 <h2 id="goal"></h2>
                 <p id="target"></p>
+                <div id="opening"></div>
                 <div id="stats"></div>
                 <p id="funding"></p>
                 <div id="cost"></div>
+                <h3 id="comparison"></h3>
                 <ol id="steps" aria-label="Projected build order"></ol>
                 <p id="move"></p>
             `;
@@ -129,6 +155,42 @@ _PANEL = """
                 shape([[14, 15], [25, 15], [22, 24], [10, 25]], '#6c6455');
             }
         }
+        function illustration(resource) {
+            const art = document.createElement('canvas');
+            art.width = art.height = 60;
+            art.setAttribute('aria-hidden', 'true');
+            drawResource(art.getContext('2d'), resource);
+            return art;
+        }
+        const opening = root.getElementById('opening');
+        const choices = detail?.opening || [];
+        opening.hidden = !choices.length;
+        opening.replaceChildren(...choices.map(({tiles, direction, metrics, notes}, index) => {
+            const choice = make('div', '', index ? 'choice' : 'choice pick');
+            const heading = make('div', '', 'choice-head');
+            heading.append(make('strong', index ? `Option ${index}` : 'Compact256 pick'), make('span', direction));
+            const resources = make('div', '', 'tiles');
+            for (const {number, resource} of tiles) {
+                const tile = make('span', '', 'tile');
+                tile.dataset.resource = resource;
+                tile.setAttribute('aria-label', number ? `${number} ${resource}` : 'Desert');
+                tile.title = number ? `${number} ${resource}` : 'Desert';
+                if (number === 6 || number === 8) tile.dataset.hot = '';
+                if (resource !== 'desert') {
+                    tile.append(illustration(resource), make('span', number, 'tile-number'), make('span', resource));
+                } else {
+                    tile.append(make('span', 'Desert'));
+                }
+                resources.append(tile);
+            }
+            choice.append(heading, resources, make('div', metrics.join(' · '), 'choice-metrics'));
+            if (notes?.length) {
+                const why = make('ul', '', 'choice-note');
+                why.append(...notes.map(note => make('li', note)));
+                choice.append(why);
+            }
+            return choice;
+        }));
         write('goal', goal || 'Next turn');
         write('target', detail?.target);
         write('funding', detail?.funding);
@@ -145,17 +207,15 @@ _PANEL = """
             const [count, resource] = value.split(' ');
             const card = make('span', '', 'card');
             card.dataset.resource = resource;
-            const art = document.createElement('canvas');
-            art.width = art.height = 60;
-            art.setAttribute('aria-hidden', 'true');
-            drawResource(art.getContext('2d'), resource);
             const name = resource[0].toUpperCase() + resource.slice(1);
-            card.append(make('span', count, 'count'), art, make('span', name));
+            card.append(make('span', count, 'count'), illustration(resource), make('span', name));
             cards.append(card);
         }
         cost.replaceChildren(make('p', 'Need for this goal', 'cost-title'), cards);
         const steps = root.getElementById('steps');
         const rows = detail?.steps || [];
+        write('comparison', rows.length ? detail?.listLabel : null);
+        steps.setAttribute('aria-label', detail?.listLabel || 'Projected build order');
         steps.hidden = !rows.length;
         steps.replaceChildren(...rows.map(({label, location}) => {
             const line = make('li', '');
@@ -304,6 +364,7 @@ class TurnPreview:
         self.goal_key = None
         self.goal = None
         self.goal_text = (None, None)
+        self.opening = None
 
     def _show(self, goal=None, detail=None, move=None):
         message = (goal, detail, move)
@@ -315,6 +376,11 @@ class TurnPreview:
         if ui is not None and (ui.dialog_stage is not None or ui.trade_rows):
             self._show()
             return
+        if view is not None and view.context.kind in SETUP:
+            self._show(*(self.opening or ()))
+            return
+        if view is not None:
+            self.opening = None
         projected = projected_turn(view) if view is not None else None
         if projected is None:
             self._show()
@@ -352,6 +418,17 @@ class TurnPreview:
             self.requested = key
             self.pending = self.executor.submit(self.prepare_search(projected))
         self._show(goal, detail, move)
+
+    def show_opening(self, view, selected):
+        if view.context.kind not in SETUP:
+            return
+        self.opening = None
+        if isinstance(selected, Action):
+            try:
+                self.opening = describe_opening(view, selected)
+            except ValueError:
+                _LOG.debug("Opening preview could not compare this menu", exc_info=True)
+        self._show(*(self.opening or ()))
 
     def close(self):
         self.executor.shutdown(wait=False, cancel_futures=True)

@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from catan_bot.adapters.colonist import turn_preview
+from catan_bot.adapters.colonist.opening_preview import describe_opening
 from catan_bot.board import BoardSpec, RulesConfig
 from catan_bot.contracts import ZERO, Action, Building, DecisionContext, Observation, PublicPlayer
 from catan_bot.planner.strategy_preview import (
@@ -172,6 +173,42 @@ def test_funding_probability_matches_the_displayed_deadline():
         "~25% chance to afford within 6 turns"
     )
     assert turn_preview._funding_text(_summary(np.array([7] * 32), 6)) == "No samples funded within 6 turns"
+
+
+def test_opening_preview_preserves_the_selected_site_and_compares_legal_alternatives():
+    view = replace(
+        position(), context=DecisionContext("BUILD_INITIAL_SETTLEMENT", 0, 0, 1),
+        buildings=(), legal_actions=tuple(Action(SITE, target=i) for i in (9, 19, 29, 44)),
+    )
+    chosen = view.legal_actions[0]
+    title, detail = describe_opening(view, chosen)
+    assert title == "Settlement 1"
+    pick, *options = detail["opening"]
+    assert {"number": 6, "resource": "ore"} in pick["tiles"]
+    assert len(options) == 2
+    assert all(row["direction"] != pick["direction"] for row in options)
+
+    seen = []
+    preview = turn_preview.TurnPreview(None, lambda *args: seen.append(args))
+    try:
+        preview.show_opening(view, chosen)
+        preview.observe(replace(view, context=replace(view.context, actor=1, turn_owner=1), legal_actions=()))
+        assert len(seen) == 1 and seen[-1][0] == title
+        preview.show_opening(view, None)
+        assert seen[-1] == (None, None, None)
+    finally:
+        preview.close()
+
+
+def test_opening_road_compares_each_direction_from_the_selected_settlement():
+    view = position()
+    roads = tuple(Action("BUILD_ROAD", edge) for edge, ends in enumerate(view.board.edges) if 9 in ends)
+    view = replace(view, buildings=(view.buildings[0],), legal_actions=roads,
+                   context=DecisionContext("BUILD_INITIAL_ROAD", 0, 0, 1))
+    title, detail = describe_opening(view, roads[0])
+    assert title == "Opening road 1"
+    assert len(detail["opening"]) == len(roads)
+    assert any("site" in fact.lower() for fact in detail["opening"][0]["metrics"])
 
 
 def test_expansion_forecast_preserves_both_road_locations_before_the_settlement():
