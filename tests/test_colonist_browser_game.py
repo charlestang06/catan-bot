@@ -509,6 +509,37 @@ def test_repeat_uses_play_from_the_scoreboard_and_promotion(browser_page):
     assert browser_page.get_by_text("Searching for opponents...", exact=True).is_visible()
 
 
+@pytest.mark.parametrize("survey_already_open", [False, True])
+def test_repeat_dismisses_a_postgame_rating_survey(browser_page, survey_already_open):
+    match = "https://colonist.io/#finished"
+    open_survey = "survey.showModal();" if survey_already_open else ""
+    browser_page.route("https://colonist.io/", lambda route: route.fulfill(
+        content_type="text/html",
+        body=f"""<!doctype html>
+          <button id="next">Play</button>
+          <dialog id="survey">
+            <h2><span>How is your experience?</span><button id="dismiss" aria-label="Close"></button></h2>
+          </dialog>
+          <h2 id="search" hidden>Searching for opponents...</h2>
+          <script>
+            next.onclick = () => survey.showModal();
+            dismiss.onclick = () => {{
+              history.replaceState(null, "", "/");
+              survey.close();
+              next.hidden = true;
+              search.hidden = false;
+            }};
+            {open_survey}
+          </script>""",
+    ))
+    browser_page.goto(match)
+
+    solo._queue_next_match(SimpleNamespace(page=browser_page, match_url=match))
+
+    assert browser_page.url == solo.DEFAULT_URL
+    assert browser_page.get_by_text("Searching for opponents...", exact=True).is_visible()
+
+
 def test_public_ledger_reads_zero_and_visible_counters(browser_page):
     def icon(name):
         return f'<img src="https://example.invalid/{name}.hash.svg">'

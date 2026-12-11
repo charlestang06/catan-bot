@@ -379,22 +379,35 @@ def _queue_next_match(transport):
     finished_match = transport.match_url
     if page.url != finished_match:
         raise PerceptionError("the completed match tab changed before requeueing")
-    play = page.get_by_role("button", name="Play", exact=True)
+    play = page.get_by_role("button", name="Play", exact=True).filter(visible=True)
     offer = page.get_by_text("Explore new worlds", exact=True)
+    survey = page.get_by_text("How is your experience?", exact=True)
     searching = page.get_by_text("Searching for opponents...", exact=True)
-    play.click(timeout=5_000)
     deadline = monotonic() + 12
-    dismissed_offer = False
+    clicked_play = dismissed_offer = dismissed_survey = False
     while monotonic() < deadline:
         url = page.url
-        if url != finished_match and (_is_match_url(url) or searching.is_visible()):
+        if not dismissed_survey and survey.is_visible():
+            survey_panel = survey.locator(
+                "xpath=ancestor::*[.//button[@aria-label='Close' or normalize-space(.)='Close'"
+                " or .//img[@alt='Close']]][1]"
+            )
+            survey_panel.get_by_role("button", name="Close", exact=True).click(timeout=3_000)
+            dismissed_survey = True
+        elif searching.is_visible() or (url != finished_match and _is_match_url(url)):
             return
-        if not dismissed_offer and url == finished_match and offer.is_visible():
-            offer_panel = offer.locator("xpath=ancestor::*[.//button[@aria-label='Play' or normalize-space(.)='Play']][1]")
+        elif not dismissed_offer and url == finished_match and offer.is_visible():
+            offer_panel = offer.locator(
+                "xpath=ancestor::*[.//button[@aria-label='Play' or normalize-space(.)='Play']][1]"
+            )
             offer_panel.get_by_role("button", name="Play", exact=True).click(timeout=3_000)
-            dismissed_offer = True
-        sleep(0.1)
-    raise PerceptionError("Colonist did not show matchmaking after Play")
+            clicked_play = dismissed_offer = True
+        elif not clicked_play and url == finished_match and play.count() == 1:
+            play.click(timeout=3_000)
+            clicked_play = True
+        else:
+            sleep(0.1)
+    raise PerceptionError("Colonist did not show matchmaking after the completed game")
 
 
 @contextmanager
