@@ -109,8 +109,7 @@ def _view():
 def test_live_v13_posts_small_trade_offers(native_payment, native_request, give, receive, retry):
     view = _view()
     view = replace(view, hand=(3, 1, 1, 0, 0), context=replace(view.context, eligible_partners=(1, 2)))
-    policy = object.__new__(LiveV13)
-    policy.trade_searches = []
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
     policy._menu = lambda _: [["end_turn"]]
     policy._request = lambda *args, **kwargs: [
         "offer", {"to": [1, 2, 3], "give": native_payment, "get": native_request},
@@ -119,6 +118,42 @@ def test_live_v13_posts_small_trade_offers(native_payment, native_request, give,
     assert policy.propose_quote(view, TurnHistory(2)) == QuoteRequest((1, 2), give, receive)
     attempted = frozenset((seat, give, receive) for seat in (1, 2))
     assert policy.propose_quote(view, TurnHistory(1, attempted=attempted)) == retry
+
+
+@pytest.mark.parametrize("is_attempted", [False, True])
+def test_exact_trade_offer_uses_native_terms_and_visible_history(is_attempted):
+    view = _view()
+    view = replace(
+        view, hand=(2, 0, 1, 0, 0), bank=(17, 18, 18, 19, 18),
+        players=(replace(view.players[0], resource_count=3), *view.players[1:]),
+        context=replace(view.context, eligible_partners=(1, 2)),
+    )
+    requests = []
+    policy = LiveV13(
+        0, SimpleNamespace(upstream_driver=lambda _: None, DECIDE_MS=1000),
+        None, None, None, None, exact_offers=True,
+    )
+    policy.seats = {0: 0, 1: 2, 2: 3, 3: 1}
+    policy.worker = SimpleNamespace(
+        send=requests.append,
+        receive=lambda _: {
+            "type": "decide", "game_id": policy.game_id, "n": 0,
+            "action": ["offer", {"to": [2, 3], "give": {"lumber": 2}, "get": {"brick": 1, "ore": 1}}],
+        },
+    )
+    policy.worker_ready = True
+    give = (2, 0, 0, 0, 0)
+    receive = (0, 1, 0, 0, 1)
+    attempted = frozenset({(1, give, receive)}) if is_attempted else frozenset()
+    quote = policy.propose_quote(view, TurnHistory(2, attempted=attempted))
+
+    assert requests[0]["trades"]["offer"] == {
+        "to": [2, 3], "left": 2, "compare_builds": True, "exact_two_card_terms": True,
+        "attempted": [
+            ["offer", {"to": [2], "give": {"lumber": 2}, "get": {"brick": 1, "ore": 1}}],
+        ] if is_attempted else [],
+    }
+    assert quote == (None if is_attempted else QuoteRequest((1, 2), give, receive))
 
 
 def test_v13_keeps_prepared_trade_only_for_matching_position_and_attempts():

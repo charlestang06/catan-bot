@@ -1,0 +1,168 @@
+--- a/Agents/TradeOffers.cs
++++ b/Agents/TradeOffers.cs
+@@ -25,6 +25,13 @@
+         /// </summary>
+         public bool Enabled { get; set; } = true;
+
++        // Use the browser's exact offer sizes and compare the shortlisted offers with building first.
++        public bool ExactTwoCardTerms { get; set; }
++        public bool LookAhead { get; set; }
++        public byte OfferAudience { get; set; } = byte.MaxValue;
++        public IReadOnlyList<OfferTradeAction> AttemptedPrices { get; set; } = [];
++        private const int LookAheadOffers = 4;
++
+         /// <summary>
+         /// Mean gain in the agent's value an offer needs (more than for an answer: an offer shows cards and costs a round of answers)
+         /// </summary>
+@@ -117,17 +124,38 @@
+             // Every trade the own hand can pay (the heuristic only up to two cards a side) to everyone not about to win, if an
+             // offer is possible at all; without terms already offered this turn
+             (byte recipients, List<(CardSet<ResourceCardType> give, CardSet<ResourceCardType> get)> all) =
+-                OfferCandidates(state, player, TwoForTwo, utilities == null, ThreeForOne, utilities == null ? 2 : MaxCards, LeaderDistance);
++                OfferCandidates(state, player, ExactTwoCardTerms || TwoForTwo, utilities == null,
++                    !ExactTwoCardTerms && ThreeForOne, ExactTwoCardTerms || utilities == null ? 2 : MaxCards, LeaderDistance);
++            recipients &= OfferAudience;
+             if (recipients == 0) return null;
+             CardSet<ResourceCardType> hand = state.Players[player].ResourceCards;
+             List<(CardSet<ResourceCardType> give, CardSet<ResourceCardType> get)> candidates = all
+-                .Where(terms => !_offered.Any(o => o.give.Equals(terms.give) && o.get.Equals(terms.get))).ToList();
++                .Where(terms => !_offered.Any(o => o.give.Equals(terms.give) && o.get.Equals(terms.get))
++                    && !AttemptedPrices.Any(o => (o.Recipients & recipients) != 0
++                        && o.Give.Equals(terms.give) && o.Get.Equals(terms.get))).ToList();
+             if (candidates.Count == 0) return null;
+
+             // Each candidate's worth: the gain in hand value for the heuristic, else the mean gain over the worlds by the net
+-            double[] worth = utilities == null || worlds == null
+-                ? candidates.Select(c => (double)(TradeDecisions.HandValue(After(hand, c.give, c.get)) - TradeDecisions.HandValue(hand))).ToArray()
+-                : Pruned(worlds(Math.Max(1, Worlds)), candidates, Prune, (w, c) => ExpectedGains(w, player, recipients, c, utilities, PartnerFairness, Acceptance));
++            double[] worth;
++            if (utilities == null || worlds == null)
++            {
++                worth = candidates.Select(c => (double)(TradeDecisions.HandValue(After(hand, c.give, c.get)) - TradeDecisions.HandValue(hand))).ToArray();
++            }
++            else
++            {
++                var positions = worlds(Math.Max(1, Worlds));
++                worth = Pruned(positions, candidates, Prune,
++                    (w, c) => ExpectedGains(w, player, recipients, c, utilities, PartnerFairness, Acceptance));
++                if (LookAhead && Builds(state).Any())
++                {
++                    int[] finalists = Enumerable.Range(0, worth.Length).Where(i => worth[i] > 0)
++                        .OrderByDescending(i => worth[i]).Take(LookAheadOffers).ToArray();
++                    var terms = finalists.Select(i => candidates[i]).ToArray();
++                    var gains = BuildGains(positions, player, recipients, terms, utilities);
++                    Array.Fill(worth, double.NegativeInfinity);
++                    for (int i = 0; i < finalists.Length; i++) worth[finalists[i]] = gains[i];
++                }
++            }
+             // Hand values are on another scale than the net's utilities, so the heuristic has its own margin, and expected gains
+             // under an acceptance model have theirs
+             double margin = utilities == null || worlds == null ? TradeDecisions.HandMargin : Acceptance != null ? AcceptanceMargin : Margin;
+@@ -299,6 +327,91 @@
+                 double sum = 0;
+                 for (int w = 0; w < worlds.Count; w++) sum += best[w, c];
+                 gains[c] = sum / worlds.Count;
++            }
++            return gains;
++        }
++
++        private static IEnumerable<Common.Actions.Action> Builds(GameState state) =>
++            MCTS.MCTSTree.GetValidActions(state).Where(move => move is CityAction or SettlementAction or RoadAction);
++
++        // Evaluate playing immediately or after settling the exact offer. A refusal leaves the same
++        // options as building first. Seller replies still use the native model's view of the transfer.
++        private double[] BuildGains(IReadOnlyList<GameState> worlds, int player, byte recipients,
++            IReadOnlyList<(CardSet<ResourceCardType> give, CardSet<ResourceCardType> get)> candidates,
++            Func<IReadOnlyList<GameState>, double[]> utilities)
++        {
++            var gains = new double[candidates.Count];
++            if (candidates.Count == 0) return gains;
++            var (rows, bases, values) = CompactProposer.Evaluate(worlds, player, recipients, candidates);
++            if (rows.Count == 0) return gains;
++            const int players = 4;
++            List<GameState> builds = [];
++            List<(int start, int end, double current)> positions = [];
++
++            void AddContinuation(GameState state, double current)
++            {
++                int start = builds.Count;
++                foreach (var move in Builds(state))
++                {
++                    // The game can finish as soon as the acting seat builds.
++                    var built = new GameState(state);
++                    move.Clone().Apply(built);
++                    if (built.HasEnded) current = 1;
++                    else builds.Add(built);
++                }
++                positions.Add((start, builds.Count, current));
++            }
++
++            for (int w = 0; w < worlds.Count; w++)
++                AddContinuation(worlds[w], values[bases[w] * players + player]);
++            foreach (var (world, candidate, partner, row) in rows)
++            {
++                var (give, get) = candidates[candidate];
++                AddContinuation(TradeDecisions.AfterTrade(worlds[world], player, partner, give, get),
++                    values[row * players + player]);
++            }
++
++            double[] evaluations = utilities(builds);
++            double Best(int index)
++            {
++                var (start, end, current) = positions[index];
++                for (int i = start; i < end; i++) current = Math.Max(current, evaluations[i * players + player]);
++                return current;
++            }
++            double[] before = Enumerable.Range(0, worlds.Count).Select(Best).ToArray();
++            var partners = new List<(double gain, double probability)>[worlds.Count, candidates.Count];
++            for (int i = 0; i < rows.Count; i++)
++            {
++                var (world, candidate, partner, row) = rows[i];
++                double gain = Best(worlds.Count + i) - before[world];
++                if (gain <= TradeDecisions.ValueMargin) continue;
++                int baseline = bases[world] * players, traded = row * players;
++                double sellerGain = values[traded + partner] - values[baseline + partner];
++                double buyerGain = values[traded + player] - values[baseline + player];
++                double probability;
++                if (Acceptance is { } model)
++                {
++                    var points = worlds[world].Players[player].VictoryPoints;
++                    var (give, get) = candidates[candidate];
++                    probability = model.Probability(sellerGain, buyerGain, (int)(points.Total - points.DevelopmentCardPoints),
++                        (int)give.Count(), (int)get.Count());
++                }
++                else
++                {
++                    probability = sellerGain > TradeDecisions.ValueMargin && sellerGain >= PartnerFairness * buyerGain ? 1 : 0;
++                }
++                if (probability > 0) (partners[world, candidate] ??= []).Add((gain, probability));
++            }
++            for (int w = 0; w < worlds.Count; w++)
++            for (int c = 0; c < candidates.Count; c++)
++            {
++                if (partners[w, c] is not { } accepting) continue;
++                double declined = 1;
++                foreach (var (gain, probability) in accepting.OrderByDescending(p => p.gain))
++                {
++                    gains[c] += declined * probability * gain / worlds.Count;
++                    declined *= 1 - probability;
++                }
+             }
+             return gains;
+         }
+--- a/OpenSeat/SeatAgent.cs
++++ b/OpenSeat/SeatAgent.cs
+@@ -469,6 +469,13 @@
+             // The fair agent searches worlds drawn from its beliefs, not the true state it is given
+             SearchStatistics? previous = _agent!.LastSearch;
+             (_agent.Offers.Enabled, _agent.Offers.Counters) = TradesNamed(trades);
++            JsonNode? terms = trades?["offer"];
++            _agent.Offers.ExactTwoCardTerms = terms?["exact_two_card_terms"]?.GetValue<bool>() == true;
++            _agent.Offers.LookAhead = _agent.Offers.ExactTwoCardTerms && terms?["compare_builds"]?.GetValue<bool>() == true;
++            _agent.Offers.OfferAudience = _agent.Offers.ExactTwoCardTerms && terms?["to"] is JsonArray audience
++                ? (byte)SeatsOf(audience) : byte.MaxValue;
++            _agent.Offers.AttemptedPrices = _agent.Offers.ExactTwoCardTerms && terms?["attempted"] is JsonArray attempted
++                ? attempted.Select(move => OSPCodec.TradeAction(move, _seat)).OfType<OfferTradeAction>().ToArray() : [];
+             Action chosen = Player.Act(_replica.State);
+             _searched++;
+             // A new statistics object means a search ran for this decision (the last one stays when Act needs none)

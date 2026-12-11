@@ -23,6 +23,7 @@ from ...planner.turn_win_search import find_year_of_plenty_finish, search_turn_w
 from ..errors import PerceptionError
 from ..observation_io import observation_to_dict
 from .hand_memory import OpponentHandMemory
+from .offer_worker import live_offer_worker
 from .open_seat import (
     RESOURCE_NAMES,
     OpenSeatBoard,
@@ -40,10 +41,11 @@ def _offer(owner, seats, give, receive):
 
 
 class LiveV13:
-    def __init__(self, seat, compact, review, package, bridge, cleanup):
+    def __init__(self, seat, compact, review, package, bridge, cleanup, *, exact_offers=False):
         self.seat = seat
         self.compact = compact
         self.package = package
+        self.exact_offers = exact_offers
         self.bridge = bridge
         self.protocol = compact.upstream_driver(bridge)
         self.cleanup = cleanup
@@ -191,7 +193,10 @@ class LiveV13:
     def _warm_background(self):
         if self.background_policy is None:
             with ExitStack() as startup:
-                policy = LiveV13(self.seat, self.compact, None, self.package, self.bridge, startup)
+                policy = LiveV13(
+                    self.seat, self.compact, None, self.package, self.bridge, startup,
+                    exact_offers=self.exact_offers,
+                )
                 policy.warm_worker(timeout=5)
                 self.background_cleanup = policy.cleanup = startup.pop_all()
                 self.background_policy = policy
@@ -211,7 +216,14 @@ class LiveV13:
                    for key in ("answers", "counters") if key in offer},
             }
         if trades and "offer" in trades:
-            trades = {"offer": {**trades["offer"], "to": sorted(seats[s] for s in trades["offer"]["to"])}}
+            terms = trades["offer"]
+            native_terms = {**terms, "to": sorted(seats[s] for s in terms["to"])}
+            if "attempted" in terms:
+                native_terms["attempted"] = [
+                    ["offer", {**price, "to": [seats[s] for s in price["to"]]}]
+                    for price in terms["attempted"]
+                ]
+            trades = {**trades, "offer": native_terms}
         state = open_seat_state(
             view, self.board, seed=917406, offer=offer, picking=picking,
             required={seats[s]: hand for s, hand in required.items()},
@@ -451,9 +463,17 @@ class LiveV13:
             return quote
         menu = self._menu(view)
         seats = view.context.eligible_partners
-        selected = self._request(
-            view, menu, trades={"offer": {"to": seats, "left": history.remaining}}, timeout=timeout,
-        )
+        offer_menu = {"to": seats, "left": history.remaining}
+        if self.exact_offers:
+            offer_menu.update(
+                exact_two_card_terms=True, compare_builds=True,
+                attempted=[
+                    {"to": [partner], "give": cards(payment), "get": cards(receipt)}
+                    for partner, payment, receipt in sorted(history.attempted)
+                    if partner in seats
+                ],
+            )
+        selected = self._request(view, menu, trades={"offer": offer_menu}, timeout=timeout)
         if selected in menu:
             self.ordinary = view, view.legal_actions[menu.index(selected)]
             return None
@@ -463,6 +483,15 @@ class LiveV13:
             for key in ("give", "get")
         )
         if not any(give) or not any(receive):
+            return None
+        if self.exact_offers:
+            audience = tuple(terms["to"])
+            if (
+                audience and sum(give) <= 2 and sum(receive) <= 2
+                and all(count <= owned for count, owned in zip(give, view.hand, strict=True))
+                and all(seat in seats and (seat, give, receive) not in history.attempted for seat in audience)
+            ):
+                return QuoteRequest(audience, give, receive)
             return None
 
         # Keep the native terms when they fit. For smaller bundles, round the
@@ -663,10 +692,16 @@ def v13_live_policy():
         compact = import_module(f"{name}.adapters.compact256")
         package, bridge = compact._configuration()
         compact_identity = compact.compact_identity(package, bridge)
+        package, offer_identity = live_offer_worker(package)
+        if offer_identity is not None:
+            compact_identity = {**compact_identity, **offer_identity}
         with ExitStack() as cleanup:
             review, buyer_identity = _released_review(name, cleanup=cleanup)
             def create(seat):
-                policy = LiveV13(seat, compact, review, package, bridge, cleanup)
+                policy = LiveV13(
+                    seat, compact, review, package, bridge, cleanup,
+                    exact_offers=offer_identity is not None,
+                )
                 policy.replay_identity = {"native": compact_identity, "scorer": buyer_identity}
                 return policy
             yield create
