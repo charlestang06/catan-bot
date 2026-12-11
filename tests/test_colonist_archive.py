@@ -89,11 +89,11 @@ def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_
     worker = SimpleNamespace(
         send=requests.append, close=lambda **_: None,
         receive=lambda _: ready if requests[-1]["type"] == "before" else response,
-        name="fixture", needs="truth", observe=True,
+        name="lanzenbrecher-ismcts-fair-1024it-b16-serial", needs="truth", observe=True,
     )
     compact = SimpleNamespace(
         upstream_driver=lambda _: SimpleNamespace(OpenSeatAgent=lambda *_: worker),
-        DECIDE_MS=100, WORKER_NAME="fixture",
+        DECIDE_MS=100,
     )
 
     @contextmanager

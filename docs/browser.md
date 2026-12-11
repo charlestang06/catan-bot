@@ -351,6 +351,8 @@ Set `COLONIST_COMPACT256_OSP_BRIDGE` to the release kit's
 
 If the trade scorer files are missing, live V13 uses Compact256's native trade
 choices and records `model_unavailable` in the replay policy identity.
+Attached V13 uses 1,024 visits per native search. The replay policy identity
+records the active visit budget.
 
 To keep a regular Chrome window attached while editing the adapter, enable
 **Allow remote debugging for this browser instance** at

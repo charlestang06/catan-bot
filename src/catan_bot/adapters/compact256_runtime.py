@@ -137,6 +137,23 @@ def worker_command(package):
     return [sys.executable, "-B", str(package / "run.py"), "--visits", str(VISITS)]
 
 
+def worker_command_with_visits(package, *, visits):
+    # Reuse the verified launcher's environment and model flags. Its CLI only
+    # accepts the budgets shipped with the original package.
+    script = """
+import os
+from pathlib import Path
+import runpy
+import sys
+
+root = Path(sys.argv[1])
+launch = runpy.run_path(str(root / "run.py"))["launch"]
+argv, env = launch(root, int(sys.argv[2]), None)
+os.execve(argv[0], argv, env)
+"""
+    return [sys.executable, "-B", "-c", script, str(package), str(visits)]
+
+
 def command(verify=False, materials=None):
     package = _configuration()
     if materials is not None:

@@ -1,4 +1,4 @@
-"""Run the released Compact256 and V13 buyer against attached Colonist views."""
+"""Run the Compact256 engine and V13 buyer against attached Colonist views."""
 
 import json
 import logging
@@ -20,6 +20,7 @@ from ...dynamic_market import QuoteRequest
 from ...planner.immediate_turn_win import immediate_win_action, largest_army_build_finish
 from ...planner.road_building_finish import find_road_building_finish
 from ...planner.turn_win_search import find_year_of_plenty_finish, search_turn_win
+from ..compact256_runtime import worker_command_with_visits
 from ..errors import PerceptionError
 from ..observation_io import observation_to_dict
 from .hand_memory import OpponentHandMemory
@@ -33,6 +34,8 @@ from .open_seat import (
 )
 
 _LOG = logging.getLogger(__name__)
+_LIVE_VISITS = 1024
+_LIVE_WORKER_NAME = f"lanzenbrecher-ismcts-fair-{_LIVE_VISITS}it-b16-serial"
 
 
 def _offer(owner, seats, give, receive):
@@ -148,7 +151,7 @@ class LiveV13:
         self.worker_log = self.cleanup.enter_context(
             TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
         )
-        command = join([sys.executable, "-B", str(self.package / "run.py"), "--visits", "256"])
+        command = join(worker_command_with_visits(self.package, visits=_LIVE_VISITS))
         agent_type = self.protocol.OpenSeatAgent
         if timeout is not None:
             class PreviewAgent(agent_type):
@@ -164,8 +167,8 @@ class LiveV13:
             message = f"Compact256 could not start: {error}"
             raise PerceptionError(f"{message}\n{details}" if details else message) from error
         self.cleanup.callback(worker.close, wait=3)
-        if (worker.name, worker.needs, worker.observe) != (self.compact.WORKER_NAME, "truth", True):
-            raise PerceptionError("the installed worker is not the released Compact256 worker")
+        if (worker.name, worker.needs, worker.observe) != (_LIVE_WORKER_NAME, "truth", True):
+            raise PerceptionError(f"Compact256 did not start with the requested {_LIVE_VISITS}-visit budget")
         self.worker = worker
 
     def warm_workers(self):
@@ -540,11 +543,12 @@ class LiveV13:
         stats = next((json.loads(line) for line in self.worker_log if line.startswith('{"type":"stats"')), None)
         if (
             stats is None or stats.get("decisions") != self.sequence or stats.get("lost") is not False
-            or stats.get("fair") is not True or stats.get("iterations") != 256 * stats.get("searches", -1)
+            or stats.get("fair") is not True or stats.get("iterations") != _LIVE_VISITS * stats.get("searches", -1)
         ):
             raise PerceptionError("the completed match has no intact Compact256 worker receipt")
         return {"policy": "v13", "native_decisions": self.sequence, "native_searches": stats["searches"],
-                "native_fallbacks": stats["fallbacks"], "buyer_reviews": dict(self.buyer_reviews)}
+                "native_visits": _LIVE_VISITS, "native_fallbacks": stats["fallbacks"],
+                "buyer_reviews": dict(self.buyer_reviews)}
 
 
 def _released_review(name, *, cleanup=None):
@@ -662,7 +666,7 @@ def v13_live_policy():
         spec.loader.exec_module(package_module)
         compact = import_module(f"{name}.adapters.compact256")
         package, bridge = compact._configuration()
-        compact_identity = compact.compact_identity(package, bridge)
+        compact_identity = {**compact.compact_identity(package, bridge), "visits": _LIVE_VISITS}
         with ExitStack() as cleanup:
             review, buyer_identity = _released_review(name, cleanup=cleanup)
             def create(seat):
