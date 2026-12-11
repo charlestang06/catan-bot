@@ -1,5 +1,7 @@
 from dataclasses import replace
+from types import SimpleNamespace
 
+from catan_bot.adapters.colonist.v13_live import LiveV13
 from catan_bot.board import BoardSpec, RulesConfig
 from catan_bot.contracts import Action, DecisionContext, Observation, PublicPlayer, Road
 from catan_bot.immediate_turn_win import immediate_win_action
@@ -32,6 +34,15 @@ def test_exact_pre_roll_knight_must_exceed_the_largest_army_incumbent():
         immediate_win_action(replace(supported, players=(view.players[0], tied, *view.players[2:])))
         is None
     )
+
+
+def test_live_v13_takes_a_winning_knight_before_using_a_cached_roll():
+    view = _view()
+    roll, knight = view.legal_actions
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    policy.ordinary = view, roll
+    assert policy.propose_quote(view, history=None) is None
+    assert policy.act(view) is knight
 
 
 def test_road_must_beat_a_tie_against_the_road_incumbent():

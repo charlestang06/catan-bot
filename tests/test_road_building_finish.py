@@ -58,7 +58,7 @@ def test_attached_v13_plays_a_proven_road_building_finish_before_using_native_se
 
     assert policy.propose_quote(view, history=None) is None
     assert policy.act(view) == Action("PLAY_ROAD_BUILDING")
-    assert wire[0][0] == "road_building_finish"
+    assert wire[0][0] == "proven_finish"
     assert [step["kind"] for step in wire[0][1]["route"]] == ["PLAY_ROAD_BUILDING", "BUILD_ROAD", "BUILD_ROAD"]
 
 
