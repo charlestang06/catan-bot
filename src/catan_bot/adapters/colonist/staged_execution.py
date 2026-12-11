@@ -611,6 +611,7 @@ class StagedBrowserAdapter:
             ):
                 retry_at = time.monotonic() + next(retry_delays)
             last_pending = None
+            reread_opening_road = False
             while can_capture():
                 try:
                     current = capture_next()
@@ -672,6 +673,21 @@ class StagedBrowserAdapter:
                     ) == before_evidence
                 )
                 if not (same_position or committed or robber_wait or offer_controls_changed):
+                    if (
+                        self.persistent_actions and opening and action.kind == "BUILD_ROAD" and index == 2
+                        and not reread_opening_road and revision > gesture_revision
+                        and game.context.kind == "BUILD_INITIAL_SETTLEMENT"
+                        and game.buildings == observation.buildings and current.ui.selected_action is None
+                        and set(observation.roads) <= set(game.roads)
+                        and len(game.roads) == len(observation.roads) + 1
+                        and any(road.owner == actor and road not in observation.roads for road in game.roads)
+                    ):
+                        # The renderer can briefly place the new road on a neighboring edge.
+                        # Recheck the exact target before treating the handoff as ambiguous.
+                        reread_opening_road = True
+                        previous = current
+                        self.wait(self.poll_interval)
+                        continue
                     changed = [
                         field.name for field in fields(Observation)
                         if getattr(current_evidence, field.name) != getattr(before_evidence, field.name)

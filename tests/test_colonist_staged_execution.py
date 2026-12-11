@@ -1257,6 +1257,32 @@ def test_policy_route_waits_for_stable_commit_at_same_ui_revision():
     assert transport.gestures == [("click", 150, 160)]
 
 
+@pytest.mark.parametrize("settles_on_target", [True, False])
+def test_opening_road_rechecks_an_inconsistent_edge_after_confirmation(settles_on_target):
+    action = Action("BUILD_ROAD", target=4)
+    view = replace(
+        snapshot(kind="BUILD_ROAD", phase="BUILD_INITIAL_ROAD").capture.observation,
+        legal_actions=(action,),
+    )
+    next_turn = DecisionContext("BUILD_INITIAL_SETTLEMENT", 1, 1, 13)
+    edge_in_motion = replace(view, context=next_turn, roads=(Road(6, 0),), legal_actions=())
+    settled = replace(
+        edge_in_motion, roads=(Road(4 if settles_on_target else 6, 0),),
+        context=replace(next_turn, version=14),
+    )
+    initial = route_frame(view, 10, action=action)
+    frames = [
+        initial, initial, route_frame(view, 11, action=action, step=1),
+        route_frame(edge_in_motion, 12), route_frame(settled, 13),
+    ]
+    instance, transport, _ = adapter(frames, persistent_actions=True)
+
+    result = instance.play_action(OnlyLegalAction())
+
+    assert result.status == ("committed" if settles_on_target else "ambiguous")
+    assert transport.gestures == [("click", 150, 160), ("click", 150, 160)]
+
+
 def test_persistent_action_waits_through_delays_and_retries_only_undispatched_input():
     action = Action("ROLL")
     view = replace(snapshot().capture.observation, legal_actions=(action,))
