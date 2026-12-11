@@ -436,7 +436,8 @@ to a verified `.jsonl.gz` after the final score. An interrupted match keeps
 its readable `.jsonl` journal, including all complete records.
 
 The archive includes the rendered game feed, verified observations, action controls,
-policy selections, staged inputs and outcomes. For V13 it also records
+policy selections, staged inputs and outcomes. Frame records indicate whether
+the bank and development deck counts were visible. For V13 the archive also records
 the exact native and trade scorer requests and replies, the installed model
 identities, and the source revision and working-tree fingerprint. Raw
 capture evidence is saved for blocked or ambiguous actions and handoffs.
@@ -445,6 +446,7 @@ Sampled worlds are estimates of hidden information.
 
 ```sh
 uv run python -m catan_bot.adapters.colonist archive PATH
+uv run python -m catan_bot.adapters.colonist archive PATH --gameplay
 uv run python -m catan_bot.adapters.colonist archive PATH --events
 uv run python -m catan_bot.adapters.colonist archive PATH --native-wire
 ```

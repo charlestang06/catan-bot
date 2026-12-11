@@ -99,8 +99,9 @@ def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_
     assert [row["payload"] for row in saved if row["kind"] == "native_request"] == json.loads(json.dumps(requests))
     assert [row["payload"] for row in saved if row["kind"] == "native_reply"] == [ready, response]
     assert [request["type"] for request in requests] == ["before", "decide"]
-    frames = [view_from_dict(row["observation"]) for row in saved if row["kind"] == "frame"]
-    assert frames == [before, after]
+    frames = [row for row in saved if row["kind"] == "frame"]
+    assert [view_from_dict(row["observation"]) for row in frames] == [before, after]
+    assert [(row["bank_visible"], row["deck_visible"]) for row in frames] == [(True, True)] * 2
     policy_input = next(row["observation"] for row in saved if row["kind"] == "policy_observation")
     assert view_from_dict(policy_input) == before
     assert sum(row["kind"] == "input_dispatched" for row in saved) == 1
@@ -112,3 +113,19 @@ def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_
     wire = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
     assert [row["kind"] for row in wire] == ["native_request", "native_reply", "native_request", "native_reply"]
     assert wire[2]["payload"] == requests[1]
+
+
+def test_gameplay_summary_counts_visible_offers_and_keeps_waits_separate(tmp_path, capsys):
+    journal = archive.MatchArchive(tmp_path, MATCH, seat=0, policy="v13")
+    action = {"kind": "OFFER_TRADE", "give": [1, 0, 0, 0, 0], "receive": [0, 1, 0, 0, 0]}
+    for receipt in ([], ["visible offer row-1"], ["visible offer row-1"]):
+        journal.record("execution", {"action": action, "status": "pending", "evidence": receipt})
+    journal.record("wait", {"action": "ROLL", "reason": "waiting for a verified action result"})
+    journal.record("game_end", {"winner": 0})
+
+    assert archive.main([str(journal.finish()), "--gameplay"]) == 0
+    summary = json.loads(capsys.readouterr().out)
+    assert summary["result"]["winner"] == 0
+    assert summary["actions"] == {"OFFER_TRADE": {"pending": 3}}
+    assert summary["posted_offer_sizes"] == [{"cards_offered": 1, "cards_requested": 1, "count": 1}]
+    assert summary["action_waits"] == [{"action": "ROLL", "reason": "waiting for a verified action result", "count": 1}]

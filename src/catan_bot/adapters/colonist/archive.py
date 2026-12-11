@@ -112,7 +112,10 @@ class MatchArchive:
 
     def frame(self, frame):
         view = frame.capture.observation
-        signature = (view, frame.ui, frame.controls, frame.stages, frame.capture.stable, frame.capture.target_mode)
+        signature = (
+            view, frame.ui, frame.controls, frame.stages, frame.capture.stable,
+            frame.capture.target_mode, frame.bank_visible, frame.deck_visible,
+        )
         if signature == self._previous_frame:
             return
         self._previous_frame = signature
@@ -122,6 +125,7 @@ class MatchArchive:
             "controls": [asdict(control) for control in frame.controls],
             "stages": [asdict(stage) for stage in frame.stages],
             "stable": frame.capture.stable, "target_mode": frame.capture.target_mode,
+            "bank_visible": frame.bank_visible, "deck_visible": frame.deck_visible,
             "capture_sha256": frame.capture.screenshot_sha256,
         }, sync=turn != self._last_turn)
         self._last_turn = turn
@@ -181,17 +185,59 @@ def records(path: Path):
             yield json.loads(line)
 
 
+def gameplay_summary(header, timeline):
+    """Summarize observed action outcomes and offer sizes from one match."""
+    actions = {}
+    offer_sizes = Counter()
+    visible_offers = set()
+    wait_reasons = Counter()
+    result = None
+    for row in timeline:
+        if row["kind"] == "game_end":
+            result = row
+        elif row["kind"] == "wait" and row.get("action") and row.get("reason"):
+            wait_reasons[(row["action"], row["reason"])] += 1
+        elif row["kind"] == "execution":
+            action = row["action"]
+            actions.setdefault(action["kind"], Counter())[row["status"]] += 1
+            if action["kind"] == "OFFER_TRADE":
+                for evidence in row["evidence"]:
+                    if not evidence.startswith("visible offer "):
+                        continue
+                    identity = (row["worker"], evidence)
+                    if identity not in visible_offers:
+                        visible_offers.add(identity)
+                        offer_sizes[(sum(action["give"]), sum(action["receive"]))] += 1
+
+    return {
+        "url": header["url"],
+        "result": result,
+        "actions": actions,
+        "posted_offer_sizes": [
+            {"cards_offered": give, "cards_requested": receive, "count": count}
+            for (give, receive), count in sorted(offer_sizes.items())
+        ],
+        "action_waits": [
+            {"action": action, "reason": reason, "count": count}
+            for (action, reason), count in wait_reasons.most_common()
+        ],
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--events", action="store_true", help="emit all records as JSONL")
     mode.add_argument("--native-wire", action="store_true", help="emit exact native worker requests and replies")
+    mode.add_argument("--gameplay", action="store_true", help="summarize action outcomes, posted offers, and waits")
     args = parser.parse_args(argv)
     try:
         timeline = records(args.archive)
         header = next(timeline)
-        if args.events or args.native_wire:
+        if args.gameplay:
+            print(json.dumps(gameplay_summary(header, timeline)))
+        elif args.events or args.native_wire:
             if args.events:
                 print(json.dumps(header))
             for row in timeline:
