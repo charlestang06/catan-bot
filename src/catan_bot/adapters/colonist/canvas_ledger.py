@@ -184,6 +184,12 @@ READ_LEDGER = """
             }
         }
         const offerNodes = [];
+        const offerColor = half => {
+            const avatars = rendered(half, 'img[alt="Player avatar"], img[alt="bot"]');
+            const images = avatars.length ? avatars : rendered(half, 'img[alt]');
+            const colors = [...new Set(images.map(color).filter(Boolean))];
+            return colors.length === 1 ? colors[0] : null;
+        };
         const offerRows = rendered(root, '[class*="gameTradeOffersWrapper-"] '
             + '[class*="givingHalfContainer-"]').flatMap(give => {
                 for (let row = give.parentElement; row && !row.matches(
@@ -193,8 +199,8 @@ READ_LEDGER = """
                         .length !== 1) continue;
                     const buttons = rendered(row, '[class*="tradeButton-"]');
                     if (!buttons.length) continue;
-                    const giver = color(rendered(give, 'img[alt]')[0]);
-                    const receiver = color(rendered(receive[0], 'img[alt]')[0]);
+                    const giver = offerColor(give);
+                    const receiver = offerColor(receive[0]);
                     // The row is displayed from the guest's perspective.
                     const incoming = giver === guestColor && receiver && receiver !== guestColor;
                     offerNodes.push(row);

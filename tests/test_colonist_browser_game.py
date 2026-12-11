@@ -1358,17 +1358,22 @@ def test_trade_row_reads_unnumbered_and_stacked_wildcards(browser_page):
                 </div>
               </div>
               <div class="receivingHalfContainer-fixture">
-                <span class="blue-fixture"><img alt="bot" width="20" height="20"></span>
                 <div class="cardContainer-fixture">
                   <img alt="Lumber" width="20" height="20"
                     src="https://example.invalid/card_lumber.hash.svg">1
                 </div>
+                <span class="blue-fixture"><img alt="bot" width="20" height="20"></span>
                 <div class="cardStackContainer-fixture">
                   <div class="cardContainer-fixture"><img alt="Any Resource" width="20" height="20">1</div>
                   <div class="cardContainer-fixture"><img alt="Any Resource" width="20" height="20">2</div>
                 </div>
               </div>
-              <button class="tradeButton-fixture">Reply</button>
+              <button class="tradeButton-fixture">
+                <img class="backgroundImage-fixture" src="https://example.invalid/bg_button_trade.hash.svg"
+                  width="20" height="20">
+                <img class="buttonIcon-fixture" src="https://example.invalid/icon_check.hash.svg"
+                  width="20" height="20">
+              </button>
             </div>
           </div>
           <div class="tradeCreatorContainer-fixture">
@@ -1402,6 +1407,7 @@ def test_trade_row_reads_unnumbered_and_stacked_wildcards(browser_page):
     assert (offer.proposer, offer.recipient, offer.give, offer.give_any, offer.receive_any) == (
         "blue", "red", (1, 0, 0, 0, 0), 2, 1,
     )
+    assert [asset for asset, _ in offer.replies] == ["icon_check"]
     composer = _composer(raw["composer"])
     assert composer.receive_any == 1
     assert [card for card, _ in composer.receive_draft] == [WILDCARD_DRAFT_CARD]
