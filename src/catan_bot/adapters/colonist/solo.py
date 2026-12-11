@@ -388,7 +388,8 @@ def _queue_next_match(transport):
         if url != finished_match and (_is_match_url(url) or searching.is_visible()):
             return
         if not dismissed_offer and url == finished_match and offer.is_visible():
-            play.click(timeout=3_000)
+            offer_panel = offer.locator("xpath=ancestor::*[.//button[@aria-label='Play' or normalize-space(.)='Play']][1]")
+            offer_panel.get_by_role("button", name="Play", exact=True).click(timeout=3_000)
             dismissed_offer = True
         sleep(0.1)
     raise PerceptionError("Colonist did not show matchmaking after Play")

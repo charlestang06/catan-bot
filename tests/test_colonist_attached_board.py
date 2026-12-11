@@ -348,7 +348,10 @@ def test_finished_browser_match_queues_on_the_same_page(promotion):
         def get_by_text(self, text, *, exact):
             assert exact
             if text == "Explore new worlds":
-                return SimpleNamespace(is_visible=lambda: promotion and self.clicks == 1)
+                return SimpleNamespace(
+                    is_visible=lambda: promotion and self.clicks == 1,
+                    locator=lambda _: SimpleNamespace(get_by_role=self.get_by_role),
+                )
             assert text == "Searching for opponents..."
             return SimpleNamespace(is_visible=lambda: self.url == solo.DEFAULT_URL)
 

@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 import pytest
 
 from catan_bot.adapters.calibration import ScreenCalibration
-from catan_bot.adapters.colonist import autoplay
+from catan_bot.adapters.colonist import autoplay, solo
 from catan_bot.adapters.colonist.autoplay import watch_seat
 from catan_bot.adapters.colonist.browser import PlaywrightTransport
 from catan_bot.adapters.colonist.canvas_ledger import READ_LEDGER, parse_ledger
@@ -481,6 +481,32 @@ def test_browser_read_timeout_keeps_verification_pending():
     transport = SimpleNamespace(_read_frame_once=read_frame)
     with pytest.raises(PerceptionPending, match="current match frame"):
         OfficialSoloTransport._read_frame(transport, include_scene=True)
+
+
+def test_repeat_uses_play_from_the_scoreboard_and_promotion(browser_page):
+    match = "https://colonist.io/#finished"
+    browser_page.route("https://colonist.io/", lambda route: route.fulfill(
+        content_type="text/html",
+        body="""<!doctype html>
+          <div id="score"><p>Well Played!</p><button id="next">Play</button></div>
+          <dialog id="promo"><h2>Explore new worlds</h2><button id="queue">Play</button></dialog>
+          <h2 id="search" hidden>Searching for opponents...</h2>
+          <script>
+            next.onclick = () => promo.showModal();
+            queue.onclick = () => {
+              history.replaceState(null, "", "/");
+              promo.close();
+              score.hidden = true;
+              search.hidden = false;
+            };
+          </script>""",
+    ))
+    browser_page.goto(match)
+
+    solo._queue_next_match(SimpleNamespace(page=browser_page, match_url=match))
+
+    assert browser_page.url == solo.DEFAULT_URL
+    assert browser_page.get_by_text("Searching for opponents...", exact=True).is_visible()
 
 
 def test_public_ledger_reads_zero_and_visible_counters(browser_page):
