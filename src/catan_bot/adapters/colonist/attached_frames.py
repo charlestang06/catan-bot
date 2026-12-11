@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from random import Random
+from random import Random, uniform
 from time import monotonic, sleep
 
 from ...contracts import ZERO
@@ -24,7 +24,7 @@ from .transitions import verifies_commit
 INPUT_DELAY_SEED = 42
 REGULAR_DELAY_MS = (75, 150)
 _TRADE_COMPOSER_SETTLE_SECONDS = 0.2
-_TRADE_INPUT_PAUSE_SECONDS = 0.65
+_TRADE_INPUT_PAUSE_SECONDS = (1.0, 1.5)
 _UNPACED_TRADE_ACTIONS = QUICK_TRADE_ACTIONS | {"OFFER_TRADE"}
 
 
@@ -155,7 +155,7 @@ class AttachedFrames(OpeningFrames):
         if action.kind in _UNPACED_TRADE_ACTIONS:
             # Delay only the first gesture. The executor re-reads the offer
             # and its control before clicking in case the trade has expired.
-            sleep(_TRADE_INPUT_PAUSE_SECONDS)
+            sleep(uniform(*_TRADE_INPUT_PAUSE_SECONDS))
             return
         self.input_pause()
 

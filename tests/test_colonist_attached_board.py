@@ -89,6 +89,13 @@ def test_attached_action_pause_spaces_state_reads_and_starts_after_the_last_acti
 
 def test_attached_trade_pauses_before_input_and_keeps_followup_gestures_fast(monkeypatch):
     pauses = []
+    delays = iter((1.0, 1.1, 1.4, 1.5))
+
+    def uniform(low, high):
+        assert (low, high) == (1.0, 1.5)
+        return next(delays)
+
+    monkeypatch.setattr(attached_frames, "uniform", uniform)
     monkeypatch.setattr(attached_frames, "sleep", pauses.append)
     reader = object.__new__(AttachedFrames)
     reader.input_pause = lambda: pauses.append("regular")
@@ -98,7 +105,7 @@ def test_attached_trade_pauses_before_input_and_keeps_followup_gestures_fast(mon
         stage = SimpleNamespace(control=SimpleNamespace(control=SimpleNamespace(action=action)))
         assert not reader.should_pause_stage(stage)
     reader.pause_action_input(Action("ROLL"))
-    assert pauses == [0.65] * 4 + ["regular"]
+    assert pauses == [1.0, 1.1, 1.4, 1.5, "regular"]
 
 
 def test_attached_robber_confirmation_matches_the_raised_destination_marker():
