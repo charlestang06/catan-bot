@@ -20,22 +20,31 @@ def test_worker_reload_and_partial_write_keep_one_verified_match_archive(tmp_pat
     checkpoint = tmp_path / "worker"
     first = archive.MatchArchive(tmp_path, MATCH, seat=0, policy="v13", checkpoint=checkpoint)
     first.record("input_dispatched", {"control_id": "roll"})
+    first.record("execution", {"action": {"kind": "ROLL"}, "status": "committed"})
     first.close()
     with first.path.open("ab") as file:
         file.write(b'{"kind":"unfinished')
-    assert [record["kind"] for record in archive.records(first.path)] == ["match", "worker", "input_dispatched"]
+    assert [record["kind"] for record in archive.records(first.path)] == [
+        "match", "worker", "input_dispatched", "execution",
+    ]
 
     second = archive.MatchArchive(tmp_path, MATCH, seat=0, policy="v13", checkpoint=checkpoint)
     assert first.path == second.path
     assert first.worker != second.worker
-    second.record("game_end", {"winner": 0})
+    second.record("execution", {"action": {"kind": "END_TURN"}, "status": "committed"})
+    second.record("game_end", {"winner": 0, "committed": 1})
     expected = second.path.read_bytes()
     compressed = second.finish()
     assert gzip.decompress(compressed.read_bytes()) == expected
     assert not first.path.exists()
     assert [record["kind"] for record in archive.records(compressed)] == [
-        "match", "worker", "input_dispatched", "worker", "game_end",
+        "match", "worker", "input_dispatched", "execution", "worker", "execution", "game_end",
     ]
+    timeline = archive.records(compressed)
+    summary = archive.gameplay_summary(next(timeline), timeline)
+    assert summary["worker_sessions"] == 2
+    assert summary["committed_actions"] == 2
+    assert summary["result"]["committed"] == 1
 
 
 def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_wire(tmp_path, monkeypatch, capsys):

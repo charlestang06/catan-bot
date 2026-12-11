@@ -195,11 +195,14 @@ def gameplay_summary(header, timeline):
     wait_reasons = Counter()
     development_menus = Counter()
     development_selections = Counter()
+    worker_sessions = 0
     own_cards = None
     result = None
     for row in timeline:
         if row["kind"] == "game_end":
             result = row
+        elif row["kind"] == "worker":
+            worker_sessions += 1
         elif row["kind"] == "wait" and row.get("action") and row.get("reason"):
             wait_reasons[(row["action"], row["reason"])] += 1
         elif row["kind"] == "frame":
@@ -225,6 +228,8 @@ def gameplay_summary(header, timeline):
     return {
         "url": header["url"],
         "result": result,
+        "worker_sessions": worker_sessions,
+        "committed_actions": sum(outcomes["committed"] for outcomes in actions.values()),
         "actions": actions,
         "development_at_last_frame": (
             dict(zip(DEVELOPMENT_CARDS, own_cards, strict=True)) if own_cards is not None else None
