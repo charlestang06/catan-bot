@@ -16,6 +16,7 @@ from time import monotonic, sleep
 from urllib.parse import urlsplit
 
 from ..errors import InputNotDispatched, PerceptionError, PerceptionPending
+from .archive import MatchArchive
 from .attached_board import READ_RENDER_SCENE
 from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
@@ -515,6 +516,9 @@ def main(argv=None):
     )
     add_policy_options(parser, policies=(*SEAT_POLICIES, "v13"))
     parser.add_argument("--trade-audit", action="store_true", help="emit newly observed guest trade receipts")
+    parser.add_argument("--replay-dir", type=Path, default=Path("runs/colonist-replays"),
+                        help="local directory for durable attached-game replays")
+    parser.add_argument("--no-replay", action="store_true", help="disable attached-game replay archives")
     parser.add_argument(
         "--decision-audit", action=argparse.BooleanOptionalAction,
         help="emit adapter menus, policy choices, and V13 requests as JSON (on by default during play)",
@@ -621,7 +625,15 @@ def main(argv=None):
                         return reader.resume_policy(policy, clear_expired_draft=True)
                 else:
                     prepare_policy = reader.resume_policy if args.resume else reader.with_policy
+                archive = None
                 try:
+                    if not args.no_replay:
+                        archive = MatchArchive(
+                            args.replay_dir, transport.match_url, seat=args.seat, policy=args.policy,
+                            checkpoint=checkpoint.archive if checkpoint is not None else None,
+                        )
+                        reader.replay_archive = archive
+                        print(json.dumps({"status": "replay_recording", "path": str(archive.path)}), flush=True)
                     result = run_watcher(
                         args,
                         reader,
@@ -638,12 +650,16 @@ def main(argv=None):
                         stop_at_checkpoint=(lambda: checkpoint.request.exists() and reader.can_reload())
                         if checkpoint is not None else None,
                         report_waits=checkpoint is not None,
+                        replay_archive=archive,
                         resume_advanced_turn=reader.resume_advanced_turn if checkpoint is not None and args.no_handoff else None,
                     )
                     if checkpoint is not None and result == 0 and reader.winner is not None:
                         checkpoint.match.unlink(missing_ok=True)
+                        checkpoint.archive.unlink(missing_ok=True)
                     return result
                 finally:
+                    if archive is not None:
+                        archive.close()
                     reader.close()
             ledger = transport.read_ledger() if args.inspect_board else None
             capture = transport.capture(args.capture)

@@ -11,3 +11,4 @@ class WorkerCheckpoint:
     def __init__(self, directory: Path):
         self.request = directory / "reload"
         self.match = directory / "match"
+        self.archive = directory / "archive.json"

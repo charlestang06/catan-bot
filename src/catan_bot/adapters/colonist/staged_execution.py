@@ -9,7 +9,7 @@ from __future__ import annotations
 import hashlib
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, fields, replace
+from dataclasses import asdict, dataclass, fields, replace
 from functools import partial
 from itertools import chain, repeat
 from math import isfinite
@@ -166,6 +166,7 @@ class StagedBrowserAdapter:
         handoff_after: float | None = None,
         progress_timeout: float | None = None,
         on_wait=None,
+        replay_archive=None,
         poll_interval: float = 0.05,
         wait: Callable[[float], None] = time.sleep,
     ):
@@ -217,11 +218,15 @@ class StagedBrowserAdapter:
         self.on_wait = on_wait
         self.poll_interval, self.wait = poll_interval, wait
         self.needs_review = False
+        self.replay_archive = replay_archive
+        self.last_replay_evidence = None
 
     def _read(self) -> StagedCapture:
         evidence = self._capture_evidence()
         if type(evidence) is not bytes:
             raise PerceptionError("transport must supply capture evidence bytes")
+        if self.replay_archive is not None:
+            self.last_replay_evidence = evidence
         frame = self.reader.read(evidence)
         if type(frame) is not StagedCapture:
             raise PerceptionError("reader must return a complete StagedCapture")
@@ -247,6 +252,8 @@ class StagedBrowserAdapter:
         view_from_dict(observation_to_dict(observation))
         if frame.ui.phase != observation.context.kind:
             raise PerceptionError("UI phase does not match the game observation")
+        if self.replay_archive is not None:
+            self.replay_archive.frame(frame)
         return frame
 
     def observe(self) -> StagedCapture:
@@ -519,6 +526,8 @@ class StagedBrowserAdapter:
                 ):
                     raise PerceptionError("counter acceptance lacks its exact price, parent, or funding")
             previously_dispatched = self.needs_review
+            if self.replay_archive is not None:
+                self.replay_archive.record("input_attempt", {"stage": asdict(stage), "revision": current.ui.revision})
             try:
                 if stage.drag_to is None:
                     self.needs_review = True
@@ -539,7 +548,11 @@ class StagedBrowserAdapter:
                         drag(*stage.control.point, *stage.drag_to)
             except InputNotDispatched:
                 self.needs_review = previously_dispatched
+                if self.replay_archive is not None:
+                    self.replay_archive.record("input_not_dispatched", {"control_id": control.control_id})
                 return False
+            if self.replay_archive is not None:
+                self.replay_archive.record("input_dispatched", {"control_id": control.control_id})
             if progress_limit is not None and expected_index > furthest_gesture:
                 furthest_gesture = expected_index
                 progress_deadline = time.monotonic() + progress_limit

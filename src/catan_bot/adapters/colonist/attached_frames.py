@@ -285,6 +285,8 @@ class AttachedFrames(OpeningFrames):
         evidence = json.dumps(scene, separators=(",", ":")).encode("utf-8")
         self._scene = scene
         self._sample = evidence, ledger
+        if self.replay_archive is not None:
+            self.replay_archive.ledger(ledger)
         return evidence
 
     def _board_position(self, evidence, known_board=None):

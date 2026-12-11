@@ -3,7 +3,7 @@
 import argparse
 import sys
 
-from . import autoplay, bridge, replay, seat, solo
+from . import archive, autoplay, bridge, replay, seat, solo
 
 
 def main(argv=None):
@@ -15,6 +15,7 @@ def main(argv=None):
     commands = {
         "seat": seat.main,
         "replay": replay.main,
+        "archive": archive.main,
         "browser": autoplay.main,
         "bridge": bridge.main,
         "solo": solo.main,

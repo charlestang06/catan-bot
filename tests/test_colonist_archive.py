@@ -1,0 +1,114 @@
+import gzip
+import json
+from contextlib import ExitStack, contextmanager
+from dataclasses import replace
+from types import SimpleNamespace
+
+from catan_bot.adapters.capture import CaptureObservation
+from catan_bot.adapters.colonist import archive, autoplay
+from catan_bot.adapters.colonist.staged_execution import ActionStage, LocatedUIControl, StagedCapture
+from catan_bot.adapters.colonist.ui import UIControl, UIState
+from catan_bot.adapters.colonist.v13_live import LiveV13
+from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import ZERO, Action, DecisionContext, Observation, PublicPlayer
+
+MATCH = "https://colonist.io/#archive-test"
+
+
+def test_worker_reload_and_partial_write_keep_one_verified_match_archive(tmp_path):
+    checkpoint = tmp_path / "worker"
+    first = archive.MatchArchive(tmp_path, MATCH, seat=0, policy="v13", checkpoint=checkpoint)
+    first.record("input_dispatched", {"control_id": "roll"})
+    first.close()
+    with first.path.open("ab") as file:
+        file.write(b'{"kind":"unfinished')
+    assert [record["kind"] for record in archive.records(first.path)] == ["match", "worker", "input_dispatched"]
+
+    second = archive.MatchArchive(tmp_path, MATCH, seat=0, policy="v13", checkpoint=checkpoint)
+    assert first.path == second.path
+    assert first.worker != second.worker
+    second.record("game_end", {"winner": 0})
+    expected = second.path.read_bytes()
+    compressed = second.finish()
+    assert gzip.decompress(compressed.read_bytes()) == expected
+    assert not first.path.exists()
+    assert [record["kind"] for record in archive.records(compressed)] == [
+        "match", "worker", "input_dispatched", "worker", "game_end",
+    ]
+
+
+def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_wire(tmp_path, monkeypatch, capsys):
+    end = Action("END_TURN")
+    before = Observation(
+        player_id=0, board=BoardSpec.standard(), rules=RulesConfig.standard(),
+        context=DecisionContext("PLAY_TURN", 0, 0, 1, has_rolled=True),
+        players=tuple(PublicPlayer(seat, 0, 0, 0) for seat in range(4)),
+        hand=ZERO, development=ZERO, buildings=(), roads=(), robber_tile=0,
+        legal_actions=(end, Action("BUY_DEVELOPMENT_CARD")), bank=(19,) * 5,
+        development_cards_remaining=25,
+    )
+    after = replace(before, context=DecisionContext("GAME_END", 1, 1, 2), legal_actions=())
+    requests = []
+    response = {"type": "decide", "game_id": "colonist-live-0", "n": 0, "action": ["end_turn"]}
+    ready = {"type": "ready", "game_id": "colonist-live-0"}
+    worker = SimpleNamespace(
+        send=requests.append, close=lambda **_: None,
+        receive=lambda _: ready if requests[-1]["type"] == "before" else response,
+        name="fixture", needs="truth", observe=True,
+    )
+    compact = SimpleNamespace(
+        upstream_driver=lambda _: SimpleNamespace(OpenSeatAgent=lambda *_: worker),
+        DECIDE_MS=100, WORKER_NAME="fixture",
+    )
+
+    @contextmanager
+    def factory(*_):
+        with ExitStack() as cleanup:
+            policy = LiveV13(0, compact, None, tmp_path, None, cleanup)
+            policy.finish_game = lambda _: {"native_decisions": 1}
+            yield lambda _: policy
+
+    class Browser:
+        view = before
+
+        def screenshot(self):
+            return b"test frame"
+
+        def click(self, x, y):
+            assert (x, y) == (10, 20)
+            self.view = after
+
+        def read(self, _):
+            version = self.view.context.version
+            control = UIControl("end", version, end, "click")
+            stages = (ActionStage(LocatedUIControl(control, (10, 20))),) if self.view is before else ()
+            return StagedCapture(
+                CaptureObservation(self.view, 1.0, True, True),
+                UIState(version, version, self.view.context.kind), stages=stages,
+            )
+
+    monkeypatch.setattr(autoplay, "seat_policy_factory", factory)
+    browser = Browser()
+    journal = archive.MatchArchive(tmp_path, MATCH, seat=0, policy="v13")
+    args = SimpleNamespace(policy="v13", model_factory=None, seat=0, actions=1, idle_timeout=2)
+    assert autoplay.run_watcher(
+        args, browser, browser, terminal_winner=lambda: 1, terminal_score=lambda: 10, replay_archive=journal,
+    ) == 0
+    saved = list(archive.records(journal.path.with_suffix(".jsonl.gz")))
+    assert [row["payload"] for row in saved if row["kind"] == "native_request"] == json.loads(json.dumps(requests))
+    assert [row["payload"] for row in saved if row["kind"] == "native_reply"] == [ready, response]
+    assert [request["type"] for request in requests] == ["before", "decide"]
+    frames = [view_from_dict(row["observation"]) for row in saved if row["kind"] == "frame"]
+    assert frames == [before, after]
+    policy_input = next(row["observation"] for row in saved if row["kind"] == "policy_observation")
+    assert view_from_dict(policy_input) == before
+    assert sum(row["kind"] == "input_dispatched" for row in saved) == 1
+    assert next(row["status"] for row in saved if row["kind"] == "execution") == "committed"
+    assert saved[-1]["winner_score"] == 10
+
+    capsys.readouterr()
+    assert archive.main([str(journal.path.with_suffix(".jsonl.gz")), "--native-wire"]) == 0
+    wire = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [row["kind"] for row in wire] == ["native_request", "native_reply", "native_request", "native_reply"]
+    assert wire[2]["payload"] == requests[1]

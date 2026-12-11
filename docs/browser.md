@@ -406,6 +406,34 @@ game feed. Action results separately record whether a submitted offer was
 posted, acknowledged, or verified as paid. This captures payments reported
 after the watcher has moved on from an offer.
 
+### Durable attached-game replays
+
+Attached play writes a local replay journal to `runs/colonist-replays/` by
+default. Use `--replay-dir DIRECTORY` to change the location or `--no-replay`
+to disable recording. Bridge worker reloads continue writing the same match
+journal. The worker syncs it at observable turn boundaries and converts it
+to a verified `.jsonl.gz` after the final score. An interrupted match keeps
+its readable `.jsonl` journal, including all complete records.
+
+The archive includes the rendered game feed, verified observations, action controls,
+policy selections, staged inputs and outcomes. For V13 it also records
+the exact native and trade scorer requests and replies, the installed model
+identities, and the source revision and working-tree fingerprint. Raw
+capture evidence is saved for blocked or ambiguous actions and handoffs.
+The recordings contain the guest's hand and the model's sampled worlds.
+Sampled worlds are estimates of hidden information.
+
+```sh
+uv run python -m catan_bot.adapters.colonist archive PATH
+uv run python -m catan_bot.adapters.colonist archive PATH --events
+uv run python -m catan_bot.adapters.colonist archive PATH --native-wire
+```
+
+The wire export preserves initialization and requests in order for each
+worker. It supports rerunning a decision with the recorded model inputs.
+Outcomes after an alternative move require a simulator because a live
+archive only contains the path the match actually took.
+
 The [opt-in staged executor](colonist-staged-execution.md) can use a policy and
 reader-supplied click or drag stages for placement, ordinary turns, robber and
 development-card decisions, and trade flows. It requires complete verified UI

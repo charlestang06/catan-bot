@@ -240,7 +240,7 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
 
     def run(*options):
         delays.clear()
-        assert solo.main(["--play", "--attach", "9222", "https://colonist.io/#test", *options]) == 0
+        assert solo.main(["--play", "--no-replay", "--attach", "9222", "https://colonist.io/#test", *options]) == 0
         return tuple(delays)
 
     first = run()
@@ -301,7 +301,8 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
     ))
     monkeypatch.setattr(solo, "run_watcher", watcher)
 
-    assert solo.main(["--play", "--no-handoff"]) == 0
+    assert solo.main(["--play", "--no-handoff", "--replay-dir", str(tmp_path / "replays")]) == 0
+    assert len(list((tmp_path / "replays").glob("*.jsonl"))) == 1
     assert not (tmp_path / "match").exists()
 
 
