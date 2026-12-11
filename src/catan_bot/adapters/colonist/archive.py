@@ -286,6 +286,7 @@ def gameplay_summary(header, timeline):
                 receipt = next(iter(row.get("evidence", ())), None)
                 outcome = {
                     "visible reply marker": "reply_marked",
+                    "accept control cleared on the same offer": "accept_control_cleared",
                     "reject control cleared on the same offer": "reject_control_cleared",
                     "offer panel closed": "offer_closed",
                     "verified directed counteroffer receipt": "counter_posted",

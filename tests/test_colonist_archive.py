@@ -183,6 +183,7 @@ def test_gameplay_summary_counts_visible_offers_and_keeps_waits_separate(tmp_pat
 def test_gameplay_summary_distinguishes_trade_reply_receipts():
     receipts = [
         ("ACCEPT_TRADE", "pending", "visible reply marker", None),
+        ("ACCEPT_TRADE", "pending", "accept control cleared on the same offer", None),
         ("ACCEPT_TRADE", "committed", "verified ACCEPT_TRADE commitment", None),
         ("ACCEPT_TRADE", "pending", "offer panel closed", None),
         ("REJECT_TRADE", "pending", "reject control cleared on the same offer", None),
@@ -205,7 +206,7 @@ def test_gameplay_summary_distinguishes_trade_reply_receipts():
     summary = archive.gameplay_summary({"url": MATCH}, timeline)
 
     assert summary["trade_replies"] == {
-        "ACCEPT_TRADE": {"reply_marked": 1, "committed": 1, "offer_closed": 1},
+        "ACCEPT_TRADE": {"reply_marked": 1, "accept_control_cleared": 1, "committed": 1, "offer_closed": 1},
         "REJECT_TRADE": {"reject_control_cleared": 1, "unacknowledged": 1, "pending": 1},
         "COUNTER_TRADE": {"counter_row_visible": 1, "unacknowledged": 1},
     }

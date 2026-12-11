@@ -823,6 +823,9 @@ class StagedBrowserAdapter:
                             evidence = ("visible reply marker",)
                         elif closed:
                             evidence = ("offer panel closed",)
+                        elif row is not None and action.kind == "ACCEPT_TRADE":
+                            if current.ui.dialog_stage == "accept_control_cleared":
+                                evidence = ("accept control cleared on the same offer",)
                         elif row is not None and action.kind == "REJECT_TRADE":
                             if current.ui.dialog_stage == "reject_control_cleared":
                                 evidence = ("reject control cleared on the same offer",)

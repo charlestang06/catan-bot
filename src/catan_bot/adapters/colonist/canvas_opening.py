@@ -359,7 +359,7 @@ class OpeningFrames:
                     0,
                     self._version,
                     self.receipts.turns,
-                    submitted_at=started_at if action.kind == "REJECT_TRADE" else None,
+                    submitted_at=started_at if action.kind in _REPLIES else None,
                 )
             elif self.intent is None or action != self.intent.action:
                 raise PerceptionError("a live gesture has no matching prepared action")
@@ -727,6 +727,18 @@ class OpeningFrames:
                 raise PerceptionError("the visible reply disagrees with the selected response")
             if ledger.turn_color not in (original.proposer, original.recipient):
                 return None
+            if (
+                action.kind == "ACCEPT_TRADE"
+                and ledger.composer is None
+                and intent.submitted_at is not None
+                and any(asset == "icon_check" for asset, _ in original.replies)
+                and tuple(asset for asset, _ in current.replies) == ("icon_x",)
+                and self._reply_closed_without_transfer(ledger, intent, ids)
+            ):
+                # The row can drop Accept while keeping Reject available.
+                # Acknowledge the input while still requiring proof of payment.
+                self._reply_status = "accept_control_cleared"
+                return intent.view, intent.points, intent.pitch, None, step
             if (
                 action.kind == "REJECT_TRADE"
                 and ledger.composer is None
