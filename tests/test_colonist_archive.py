@@ -154,6 +154,10 @@ def test_gameplay_summary_counts_visible_offers_and_keeps_waits_separate(tmp_pat
     action = {"kind": "OFFER_TRADE", "give": [1, 0, 0, 0, 0], "receive": [0, 1, 0, 0, 0]}
     for receipt in ([], ["visible offer row-1"], ["visible offer row-1"]):
         journal.record("execution", {"action": action, "status": "pending", "evidence": receipt})
+    for status, row_id in (("committed", "row-1"), ("committed", "unknown"), ("pending", "row-2")):
+        journal.record("execution", {
+            "action": {"kind": "FINALIZE_TRADE", "offer_id": row_id}, "status": status, "evidence": [],
+        })
     journal.record("wait", {"action": "ROLL", "reason": "waiting for a verified action result"})
     journal.record("frame", {"observation": {"observation": {"development": [0, 0, 1, 0, 0]}}})
     journal.record("native_request", {"payload": {
@@ -165,11 +169,14 @@ def test_gameplay_summary_counts_visible_offers_and_keeps_waits_separate(tmp_pat
     assert archive.main([str(journal.finish()), "--gameplay"]) == 0
     summary = json.loads(capsys.readouterr().out)
     assert summary["result"]["winner"] == 0
-    assert summary["actions"] == {"OFFER_TRADE": {"pending": 3}}
+    assert summary["actions"] == {
+        "OFFER_TRADE": {"pending": 3}, "FINALIZE_TRADE": {"committed": 2, "pending": 1},
+    }
     assert summary["development_at_last_frame"]["MONOPOLY"] == 1
     assert summary["native_development_menus"] == {"play_knight": 1, "play_monopoly": 1}
     assert summary["native_development_selections"] == {"play_knight": 1}
     assert summary["posted_offer_sizes"] == [{"cards_offered": 1, "cards_requested": 1, "count": 1}]
+    assert summary["finalized_posted_offer_sizes"] == [{"cards_offered": 1, "cards_requested": 1, "count": 1}]
     assert summary["action_waits"] == [{"action": "ROLL", "reason": "waiting for a verified action result", "count": 1}]
 
 

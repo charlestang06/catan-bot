@@ -191,7 +191,8 @@ def gameplay_summary(header, timeline):
     """Summarize observed action outcomes and offer sizes from one match."""
     actions = {}
     offer_sizes = Counter()
-    visible_offers = set()
+    visible_offers = {}
+    finalized_offers = set()
     trade_replies = {}
     wait_reasons = Counter()
     development_menus = Counter()
@@ -264,12 +265,16 @@ def gameplay_summary(header, timeline):
                 for evidence in row["evidence"]:
                     if not evidence.startswith("visible offer "):
                         continue
-                    identity = (row["worker"], evidence)
+                    identity = (row["worker"], evidence.removeprefix("visible offer "))
                     if identity not in visible_offers:
-                        visible_offers.add(identity)
-                        offer_sizes[(sum(action["give"]), sum(action["receive"]))] += 1
+                        size = sum(action["give"]), sum(action["receive"])
+                        visible_offers[identity] = size
+                        offer_sizes[size] += 1
+            elif action["kind"] == "FINALIZE_TRADE" and row["status"] == "committed":
+                finalized_offers.add((row["worker"], action["offer_id"]))
 
     count_turn()
+    finalized_sizes = Counter(visible_offers[identity] for identity in finalized_offers & visible_offers.keys())
     return {
         "url": header["url"],
         "result": result,
@@ -286,6 +291,10 @@ def gameplay_summary(header, timeline):
         "posted_offer_sizes": [
             {"cards_offered": give, "cards_requested": receive, "count": count}
             for (give, receive), count in sorted(offer_sizes.items())
+        ],
+        "finalized_posted_offer_sizes": [
+            {"cards_offered": give, "cards_requested": receive, "count": count}
+            for (give, receive), count in sorted(finalized_sizes.items())
         ],
         "action_waits": [
             {"action": action, "reason": reason, "count": count}
