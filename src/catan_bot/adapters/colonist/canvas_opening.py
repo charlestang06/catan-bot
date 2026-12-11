@@ -280,7 +280,7 @@ class OpeningFrames:
         self._posted_offer = None
         self._offer_status = None
         self._counter_status = None
-        self._reply_unacknowledged = False
+        self._reply_status = None
         self._taken_counter = None
         self._turn_passed = False
         self.winner = None
@@ -339,7 +339,7 @@ class OpeningFrames:
             if stage.index == 0:
                 self._offer_status = None
                 self._counter_status = None
-                self._reply_unacknowledged = False
+                self._reply_status = None
                 self._turn_passed = False
                 if action.kind == TAKE_COUNTER:
                     self._taken_counter = self.market.counter_selection
@@ -623,8 +623,8 @@ class OpeningFrames:
             if self._offer_status is not None
             else self._counter_status
             if self._counter_status is not None
-            else "response_unacknowledged"
-            if active and self._reply_unacknowledged
+            else self._reply_status
+            if active and self._reply_status is not None
             else "response_closed"
             if closed_reply
             else "confirmation"
@@ -639,6 +639,8 @@ class OpeningFrames:
             ),
             ui,
             stages=stages,
+            bank_visible=ledger.bank_visible,
+            deck_visible=ledger.deck_visible,
         )
 
     def _stage(self, view, action, point, step):
@@ -694,7 +696,7 @@ class OpeningFrames:
         if action.kind == COUNTER:
             return self._counter_stage(ledger, intent, step)
         if action.kind in _REPLIES:
-            self._reply_unacknowledged = False
+            self._reply_status = None
             ids = _seat_ids(ledger, self.seat)
             current = next((row for row in ledger.offers if row.row_id == action.offer_id), None)
             if current is None:
@@ -725,11 +727,20 @@ class OpeningFrames:
                 action.kind == "REJECT_TRADE"
                 and ledger.composer is None
                 and intent.submitted_at is not None
+                and ledger.prompt != "Answer Trade"
+                and all(asset != "icon_x" for asset, _ in current.replies)
+            ):
+                self._reply_status = "reject_control_cleared"
+                return intent.view, intent.points, intent.pitch, None, step
+            if (
+                action.kind == "REJECT_TRADE"
+                and ledger.composer is None
+                and intent.submitted_at is not None
                 and monotonic() - intent.submitted_at >= _REJECT_ACK_WAIT_SECONDS
             ):
                 # A rejection cannot transfer cards. Let the turn continue and
                 # retire this exact row even if the site leaves it unmarked.
-                self._reply_unacknowledged = True
+                self._reply_status = "response_unacknowledged"
                 return intent.view, intent.points, intent.pitch, None, step
             raise PerceptionPending("waiting for the addressed trade reply")
         if not _same_holdings(intent.ledger, ledger):

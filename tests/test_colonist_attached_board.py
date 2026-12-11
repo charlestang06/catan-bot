@@ -253,6 +253,18 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
 def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path):
     from catan_bot.adapters.colonist.bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV
 
+    starts = []
+    policy = SimpleNamespace(warm_worker=lambda: starts.append("worker"))
+
+    @contextmanager
+    def policy_factory(name, model_factory):
+        assert (name, model_factory) == ("v13", None)
+        yield lambda _: policy
+
+    def start_browser():
+        starts.append("browser")
+        return runtime
+
     url = "https://colonist.io/#next-game"
     page = SimpleNamespace(
         url=solo.DEFAULT_URL,
@@ -284,12 +296,15 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
 
     def watcher(*_args, **_kwargs):
         assert clock >= 32
+        assert starts == ["worker", "browser"]
+        assert _kwargs["raw_policy"] is policy
         assert (tmp_path / "match").read_text() == url
         return 0
 
     monkeypatch.setenv(ENDPOINT_ENV, "ws://127.0.0.1:9222/worker/test")
     monkeypatch.setenv(DIRECTORY_ENV, str(tmp_path))
-    monkeypatch.setattr(solo, "_start_playwright", lambda: runtime)
+    monkeypatch.setattr(solo, "_start_playwright", start_browser)
+    monkeypatch.setattr(solo, "seat_policy_factory", policy_factory)
     monkeypatch.setattr(solo, "monotonic", lambda: clock)
     monkeypatch.setattr(solo, "sleep", sleep)
     monkeypatch.setattr(solo, "OfficialSoloTransport", lambda page, **_: SimpleNamespace(
@@ -301,9 +316,31 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
     ))
     monkeypatch.setattr(solo, "run_watcher", watcher)
 
-    assert solo.main(["--play", "--no-handoff", "--replay-dir", str(tmp_path / "replays")]) == 0
+    assert solo.main([
+        "--play", "--policy", "v13", "--no-handoff", "--replay-dir", str(tmp_path / "replays"),
+    ]) == 0
     assert len(list((tmp_path / "replays").glob("*.jsonl"))) == 1
     assert not (tmp_path / "match").exists()
+
+
+def test_v13_exits_before_attaching_if_native_worker_cannot_start(monkeypatch, capsys):
+    def warm_worker():
+        raise ValueError("Compact256 could not start")
+
+    @contextmanager
+    def policy_factory(*_):
+        yield lambda _: SimpleNamespace(warm_worker=warm_worker)
+
+    def attach(_):
+        pytest.fail("browser attachment started before V13 verified its worker")
+
+    monkeypatch.setattr(solo, "seat_policy_factory", policy_factory)
+    monkeypatch.setattr(solo, "_official_match", attach)
+    with pytest.raises(SystemExit) as error:
+        solo.main(["--play", "--policy", "v13", "--no-handoff"])
+
+    assert error.value.code == 2
+    assert "Compact256 could not start" in capsys.readouterr().err
 
 
 def test_bridge_resume_clears_empty_unposted_trade_panel_on_the_guests_turn(monkeypatch):

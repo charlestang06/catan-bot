@@ -777,7 +777,7 @@ def test_settled_trade_draft_can_clip_the_payment_to_the_remaining_hand():
 
 @pytest.mark.parametrize(
     "mode", [
-        "willing", "closed", "unacknowledged", "settled", "settled then production",
+        "willing", "closed", "reject control cleared", "unacknowledged", "settled", "settled then production",
         "closed then production", "attached willingness", "settled then monopoly", "settled then theft",
         "rejected after feed gap", "beside wildcard", "wildcard", "wildcard declined",
     ],
@@ -801,7 +801,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     after_trade = ZERO if monopoly or theft else (0, 1, 0, 1, 0) if later_roll else give
     without_trade = (0, 0, 1, 1, 0)
     wildcard = mode.startswith("wildcard")
-    rejects = mode in ("closed", "unacknowledged") or wildcard or feed_gap
+    rejects = mode in ("closed", "reject control cleared", "unacknowledged") or wildcard or feed_gap
     action_kind = "REJECT_TRADE" if rejects else "ACCEPT_TRADE"
     reply_point = (610, 220)
     initial_log = [
@@ -833,8 +833,15 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         def read_ledger(self):
             answered = self.clicks == 1
             settled = answered and mode.startswith("settled")
-            still_visible = not answered or attached or mode in ("willing", "unacknowledged", "beside wildcard")
+            still_visible = not answered or attached or mode in (
+                "willing", "reject control cleared", "unacknowledged", "beside wildcard",
+            )
             hand = after_trade if settled else without_trade if answered and later_roll else receive
+            replies = (("icon_check", reply_point), ("icon_x", (580, 220)))
+            if answered and mode == "reject control cleared":
+                replies = (("icon_check", reply_point),)
+            elif answered and mode != "unacknowledged":
+                replies = ()
             offer = CanvasOffer(
                 "blue",
                 ZERO if wildcard else give,
@@ -842,9 +849,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
                 (),
                 "row-23",
                 recipient="red",
-                replies=(("icon_check", reply_point), ("icon_x", (580, 220)))
-                if not answered
-                else (),
+                replies=replies,
                 responses=(("red", "willing"),) if answered and (attached or mode in ("willing", "beside wildcard")) else (),
                 counter=(520, 220) if mode == "wildcard declined" else None,
                 give_any=int(wildcard),
@@ -966,6 +971,8 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     if mode == "unacknowledged":
         assert outcome.reason == "Rejection acknowledgement did not appear"
         assert 0.50 <= now - click_times[0] <= 0.56
+    if mode == "reject control cleared":
+        assert outcome.evidence == ("reject control cleared on the same offer",)
     if attached:
         (click_at,) = click_times
         assert click_at == pytest.approx(read_times[0])

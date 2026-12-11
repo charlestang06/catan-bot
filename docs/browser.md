@@ -349,6 +349,9 @@ and install its Compact256 worker, checkpoints, and value service. Set
 Set `COLONIST_COMPACT256_OSP_BRIDGE` to the release kit's
 `src/colonist_rl/adapters/osp_catanatron` directory.
 
+If the trade scorer files are missing, live V13 uses Compact256's native trade
+choices and records `model_unavailable` in the replay policy identity.
+
 To keep a regular Chrome window attached while editing the adapter, enable
 **Allow remote debugging for this browser instance** at
 `chrome://inspect/#remote-debugging` and then run:
@@ -359,7 +362,9 @@ uv run --extra browser python -m catan_bot.adapters.colonist bridge
 
 Approve the Chrome connection once. The bridge defaults to V13. It can wait
 in the Colonist lobby and attach when a match opens, with up to 30 seconds for
-the board to load. Use `--match-url MATCH_URL` to select a match explicitly.
+the board to load. The V13 worker verifies its native engine before waiting
+for a match and keeps that process for the opening. Use `--match-url MATCH_URL`
+to select a match explicitly.
 For Chrome started with a debugging port, use `bridge --chrome-port 9222`.
 
 After editing the code, enter **r** in the bridge terminal. The worker waits

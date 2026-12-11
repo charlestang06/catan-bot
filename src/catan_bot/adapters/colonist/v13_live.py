@@ -42,6 +42,7 @@ class LiveV13:
         self.cleanup = cleanup
         self.review = review
         self.worker = None
+        self.worker_ready = False
         self.board = None
         self.sequence = 0
         self.game_id = f"colonist-live-{seat}"
@@ -127,6 +128,33 @@ class LiveV13:
         except self.protocol.AgentFailure as error:
             raise PerceptionError(f"Compact256 worker failed: {error}") from error
 
+    def warm_worker(self, *, timeout=None):
+        """Verify the worker handshake before waiting for a board."""
+        if self.worker is not None:
+            return
+        self.worker_log = self.cleanup.enter_context(
+            TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
+        )
+        command = join([sys.executable, "-B", str(self.package / "run.py"), "--visits", "256"])
+        agent_type = self.protocol.OpenSeatAgent
+        if timeout is not None:
+            class PreviewAgent(agent_type):
+                def receive(self, seconds):
+                    return super().receive(min(seconds, timeout))
+
+            agent_type = PreviewAgent
+        try:
+            worker = agent_type(command, self.worker_log)
+        except self.protocol.AgentFailure as error:
+            self.worker_log.seek(0)
+            details = self.worker_log.read(2048).strip()
+            message = f"Compact256 could not start: {error}"
+            raise PerceptionError(f"{message}\n{details}" if details else message) from error
+        self.cleanup.callback(worker.close, wait=3)
+        if (worker.name, worker.needs, worker.observe) != (self.compact.WORKER_NAME, "truth", True):
+            raise PerceptionError("the installed worker is not the released Compact256 worker")
+        self.worker = worker
+
     def _request(self, view, legal, *, offer=None, picking=False, required=None, trades=None, timeout=None):
         if self.board is None:
             self.board = OpenSeatBoard(view.board)
@@ -153,22 +181,8 @@ class LiveV13:
                 identity = move[1][field]
                 move = [move[0], {**move[1], field: None if identity is None else seats[identity]}]
             menu.append(move)
-        if self.worker is None:
-            self.worker_log = self.cleanup.enter_context(
-                TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
-            )
-            command = join([sys.executable, "-B", str(self.package / "run.py"), "--visits", "256"])
-            agent_type = self.protocol.OpenSeatAgent
-            if timeout is not None:
-                class PreviewAgent(agent_type):
-                    def receive(self, seconds):
-                        return super().receive(min(seconds, timeout))
-
-                agent_type = PreviewAgent
-            self.worker = agent_type(command, self.worker_log)
-            self.cleanup.callback(self.worker.close, wait=3)
-            if (self.worker.name, self.worker.needs, self.worker.observe) != (self.compact.WORKER_NAME, "truth", True):
-                raise PerceptionError("the installed worker is not the released Compact256 worker")
+        self.warm_worker(timeout=timeout)
+        if not self.worker_ready:
             self._send({
                 "type": "before", "game_id": self.game_id, "seat": seat, "players": 4,
                 "seed": 917406, "board": self.board.wire(view.robber_tile), "state": state,
@@ -178,6 +192,7 @@ class LiveV13:
             }, version=view.context.version)
             if self._receive(60 if timeout is None else timeout) != {"type": "ready", "game_id": self.game_id}:
                 raise PerceptionError("Compact256 could not initialize the visible Classic board")
+            self.worker_ready = True
         request = {
             "type": "decide", "game_id": self.game_id, "seat": seat, "n": self.sequence,
             "legal": menu, "state": state,
@@ -326,7 +341,7 @@ class LiveV13:
         return choice
 
     def finish_game(self, winner):
-        if self.worker is None:
+        if not self.worker_ready:
             # A resumed CLI can attach to a score the site already posted.
             return {"policy": "v13", "native_decisions": 0, "buyer_reviews": {}}
         self._send({
@@ -350,7 +365,13 @@ def _released_review(name):
     buyer = import_module(f"{name}.adapters.native_singleton_buyer")
     pricing = import_module(f"{name}.adapters.native_counter_price")
     reader = import_module(f"{name}.adapters.observation_io").view_from_dict
-    buyer_identity = buyer.singleton_identity()
+    try:
+        buyer_identity = buyer.singleton_identity()
+    except FileNotFoundError:
+        def review_without_scorer(view, quote, willing, counters, native, required, *, audit=None):
+            return native, "model_unavailable"
+
+        return review_without_scorer, {"status": "model_unavailable"}
     service = None
 
     def ask(request):

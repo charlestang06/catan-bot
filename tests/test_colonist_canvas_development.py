@@ -25,6 +25,7 @@ from catan_bot.settlement_sites import connectable_road_edges
         ("PLAY_YEAR_OF_PLENTY", 0, (0, 0, 1, 0, 0)),
         ("PLAY_YEAR_OF_PLENTY", 0, (19, 0, 2, 19, 19)),
         ("PLENTY_WITHOUT_FEED", 0, (19, 0, 1, 19, 19)),
+        ("PLENTY_WITH_HIDDEN_BANK", 0, (18, 2, 2, 19, 18)),
         ("PLAY_MONOPOLY", 0, None),
         ("PLAY_KNIGHT_CARD", 0, None),
         ("KNIGHT_WITHOUT_FEED", 0, None),
@@ -41,9 +42,10 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
     opens_on_click,
 ):
     missing_receipt = kind.endswith("_WITHOUT_FEED")
+    hidden_bank = kind == "PLENTY_WITH_HIDDEN_BANK"
     if kind == "KNIGHT_WITHOUT_FEED":
         kind = "PLAY_KNIGHT_CARD"
-    if kind == "PLENTY_WITHOUT_FEED":
+    if kind == "PLENTY_WITHOUT_FEED" or hidden_bank:
         kind = "PLAY_YEAR_OF_PLENTY"
     if kind == "ROAD_BUILDING_WITHOUT_FEED":
         kind = "PLAY_ROAD_BUILDING"
@@ -69,6 +71,9 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
         wool = plenty_bank[2]
         received = (int(sum(plenty_bank) > 1 and wool == 1), 0, wool, 0, 0)
     stock = tuple(n - taken for n, taken in zip(prior_bank, received, strict=True))
+    if hidden_bank:
+        # A revised estimate can move one card between types without changing the total.
+        stock = (stock[0], stock[1] - 1, stock[2] + 1, stock[3], stock[4])
     living_rivals = 95 - sum(prior_bank)
     if kind == "PLAY_YEAR_OF_PLENTY":
         if received[0]:
@@ -156,6 +161,7 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
                 else normalize_snapshot(prior_feed),
                 card_tools=tools if not self.consumed else (),
                 card_dialog=dialog,
+                bank_visible=not hidden_bank,
             )
 
         def drag(self, x, y, end_x, end_y):
@@ -196,6 +202,8 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
 
     monkeypatch.setattr(canvas_opening, "read_canvas_position", read_position)
     reader = canvas_opening.OpeningFrames(transport, 0, normal=True)
+    if hidden_bank:
+        monkeypatch.setattr(reader.stock, "observe", lambda ledger, *_args, **_kwargs: ledger)
     adapter = StagedBrowserAdapter(
         transport=reader,
         reader=reader,
@@ -216,8 +224,7 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
                 assert not any(
                     a.kind == kind
                     and (
-                        a.resource == "BRICK"
-                        or a.second_resource == "BRICK"
+                        (prior_bank[1] == 0 and "BRICK" in (a.resource, a.second_resource))
                         or (
                             prior_bank[2] < 2
                             and a.resource == "SHEEP"

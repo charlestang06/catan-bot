@@ -1374,8 +1374,9 @@ def test_persistent_action_stops_when_another_action_changes_the_decision(after_
     assert transport.gestures == ([("click", 150, 160)] if after_dispatch else [])
 
 
-@pytest.mark.parametrize("bank_updates", [False, True])
-def test_year_of_plenty_picker_with_empty_brick_pile(bank_updates):
+@pytest.mark.parametrize("stock", ["visible stale", "visible correct", "hidden fluctuating"])
+def test_year_of_plenty_picker_with_empty_brick_pile(stock):
+    visible = stock != "hidden fluctuating"
     action = Action("PLAY_YEAR_OF_PLENTY", resource="WOOD", second_resource="ORE")
     view = snapshot(phase="PLAY_TURN").capture.observation
     view = replace(
@@ -1392,7 +1393,7 @@ def test_year_of_plenty_picker_with_empty_brick_pile(bank_updates):
     after = replace(
         view,
         hand=(1, 4, 8, 1, 1),
-        bank=(13, 0, 5, 16, 11) if bank_updates else view.bank,
+        bank=(13, 0, 5, 16, 11) if stock == "visible correct" else view.bank,
         development=(1, 0, 0, 0, 0),
         context=replace(view.context, version=13, has_played_development_card=True),
         events=(VisibleEvent(13, "PLAY_YEAR_OF_PLENTY", 0),),
@@ -1401,20 +1402,22 @@ def test_year_of_plenty_picker_with_empty_brick_pile(bank_updates):
     before = route_frame(view, 10, action=action)
     drag = UIControl("card", 10, action, "drag")
     before = replace(
-        before, stages=(ActionStage(LocatedUIControl(drag, (150, 160)), drag_to=(260, 250)),)
+        before, stages=(ActionStage(LocatedUIControl(drag, (150, 160)), drag_to=(260, 250)),),
+        bank_visible=visible,
     )
     frames = [before, before]
     choices = ((21, 418), (136, 418), (211, 468))
     for step, point in enumerate(choices, start=1):
-        frame = route_frame(view, 10 + step, action=action, step=step)
+        picker_view = view if visible else replace(view, bank=(14, 0, 6, 15, 12))
+        frame = route_frame(picker_view, 10 + step, action=action, step=step)
         stages = (ActionStage(LocatedUIControl(frame.stages[0].control.control, point), step),)
-        frames.append(replace(frame, stages=stages))
-    frames.append(route_frame(after, 14))
+        frames.append(replace(frame, stages=stages, bank_visible=visible))
+    frames.append(replace(route_frame(after, 14), bank_visible=visible))
     instance, transport, _ = adapter(frames, drag=True)
     result = instance.play_action(OnlyLegalAction())
     assert transport.gestures == [("drag", 150, 160, 260, 250), *[("click", *p) for p in choices]]
-    assert result.status == ("committed" if bank_updates else "ambiguous")
-    assert instance.needs_review is (not bank_updates)
+    assert result.status == ("ambiguous" if stock == "visible stale" else "committed")
+    assert instance.needs_review is (stock == "visible stale")
 
 
 @pytest.mark.parametrize("mutation", [None, "hand", "piece", "phase"])

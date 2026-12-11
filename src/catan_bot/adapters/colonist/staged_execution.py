@@ -95,10 +95,14 @@ class StagedCapture:
     ui: UIState
     controls: tuple[LocatedUIControl, ...] = ()
     stages: tuple[ActionStage, ...] = ()
+    bank_visible: bool = True
+    deck_visible: bool = True
 
     def __post_init__(self):
         if type(self.capture) is not CaptureObservation or type(self.ui) is not UIState:
             raise TypeError("capture and UIState records are required")
+        if type(self.bank_visible) is not bool or type(self.deck_visible) is not bool:
+            raise TypeError("stock visibility flags must be booleans")
         _immutable(self.capture)
         _immutable(self.ui)
         if not isinstance(self.controls, Sequence) or isinstance(self.controls, (str, bytes)):
@@ -371,7 +375,7 @@ class StagedBrowserAdapter:
     def _stage_payload(frame: StagedCapture) -> tuple:
         return (
             frame.capture.observation, frame.capture.target_mode, frame.ui,
-            frame.controls, frame.stages,
+            frame.controls, frame.stages, frame.bank_visible, frame.deck_visible,
         )
 
     def _execute_stages(
@@ -632,7 +636,17 @@ class StagedBrowserAdapter:
                     )
                 ):
                     raise PerceptionError("game identity or UI revision is inconsistent")
-                committed = verifies_commit(observation, action, game, counter_row=counter_row)
+                availability = {}
+                if not (start.bank_visible and current.bank_visible):
+                    availability["bank"] = None
+                if not (start.deck_visible and current.deck_visible):
+                    availability["development_cards_remaining"] = None
+                # Hidden stock estimates can change while a menu is still open.
+                # Only visible stock can establish that the game position changed.
+                before_evidence = replace(observation, **availability)
+                current_evidence = replace(game, **availability)
+                same_evidence = current_evidence == before_evidence
+                committed = verifies_commit(before_evidence, action, current_evidence, counter_row=counter_row)
                 # The destination can commit before the victim dialog resolves.
                 robber_wait = (
                     action.kind == "MOVE_ROBBER" and action.partner is not None
@@ -643,7 +657,7 @@ class StagedBrowserAdapter:
                 )
                 # The public feed can advance while an input is still settling.
                 # It does not prove a commitment or authorize another gesture.
-                same_position = replace(game, events=observation.events) == observation
+                same_position = replace(current_evidence, events=observation.events) == before_evidence
                 submitted_offer = (
                     action.kind == "OFFER_TRADE"
                     and index > sum(action.give) + sum(action.receive) + 1
@@ -653,14 +667,14 @@ class StagedBrowserAdapter:
                     and game.context.turn_owner == observation.context.turn_owner
                     and game.context.actor == observation.context.actor
                     and replace(
-                        game, events=observation.events, legal_actions=observation.legal_actions,
+                        current_evidence, events=observation.events, legal_actions=observation.legal_actions,
                         context=observation.context,
-                    ) == observation
+                    ) == before_evidence
                 )
                 if not (same_position or committed or robber_wait or offer_controls_changed):
                     changed = [
                         field.name for field in fields(Observation)
-                        if getattr(game, field.name) != getattr(observation, field.name)
+                        if getattr(current_evidence, field.name) != getattr(before_evidence, field.name)
                     ]
                     if "context" in changed:
                         changed.extend(
@@ -685,7 +699,7 @@ class StagedBrowserAdapter:
                 if retry_at is not None:
                     clear_placement_stage = (
                         current.capture.stable
-                        and (game == observation or (opening and same_position))
+                        and (same_evidence or (opening and same_position))
                         and current.ui.selected_action is None
                         and current.ui.dialog_stage is None
                         and next_stage is not None
@@ -782,7 +796,7 @@ class StagedBrowserAdapter:
                             return result
                         if len(matching) > 1:
                             raise PerceptionError("offer submission produced ambiguous rows")
-                    if action.kind in ("ACCEPT_TRADE", "REJECT_TRADE") and game == observation:
+                    if action.kind in ("ACCEPT_TRADE", "REJECT_TRADE") and same_evidence:
                         row = next((
                             item for item in current.ui.trade_rows
                             if item.row_id == first_stage.control.control.row_id
@@ -801,19 +815,22 @@ class StagedBrowserAdapter:
                             own.player_id == actor and own.status == status for own in row.responses
                         )
                         closed = row is None and current.ui.dialog_stage == "response_closed"
-                        unacknowledged = (
-                            row is not None and action.kind == "REJECT_TRADE"
-                            and current.ui.dialog_stage == "response_unacknowledged"
-                        )
-                        if marker or closed or unacknowledged:
-                            reason = "Rejection acknowledgement did not appear" if unacknowledged else None
+                        evidence = ()
+                        reason = None
+                        if marker:
+                            evidence = ("visible reply marker",)
+                        elif closed:
+                            evidence = ("offer panel closed",)
+                        elif row is not None and action.kind == "REJECT_TRADE":
+                            if current.ui.dialog_stage == "reject_control_cleared":
+                                evidence = ("reject control cleared on the same offer",)
+                            elif current.ui.dialog_stage == "response_unacknowledged":
+                                reason = "Rejection acknowledgement did not appear"
+                        if evidence or reason is not None:
                             self.needs_review = False
                             return UIExecutionResult(
                                 "pending", action, observation.context.version, revision,
-                                evidence=() if unacknowledged else (
-                                    "visible reply marker" if marker else "offer panel closed",
-                                ),
-                                reason=reason,
+                                evidence=evidence, reason=reason,
                             )
                     # A freshly attached renderer can still be displaying the
                     # previous frame while the site prepares the next control.

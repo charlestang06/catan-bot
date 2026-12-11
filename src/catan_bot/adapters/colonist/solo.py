@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, replace
 from importlib import import_module
 from math import isfinite
@@ -31,7 +31,7 @@ from .browser import (
 from .canvas_board import read_canvas_position
 from .canvas_ledger import READ_LEDGER, parse_ledger
 from .handoff import HumanHandoff
-from .seat import SEAT_POLICIES
+from .seat import SEAT_POLICIES, seat_policy_factory
 from .staged_execution import StagedCapture
 from .turn_preview import browser_panel
 
@@ -604,7 +604,13 @@ def main(argv=None):
             if not callable(factory):
                 raise ValueError("reader factory is not callable")
             reader = _ScreenReader(factory())
-        with _official_match(args) as transport:
+        with ExitStack() as session:
+            raw_policy = None
+            if args.policy == "v13":
+                create = session.enter_context(seat_policy_factory(args.policy, args.model_factory))
+                raw_policy = create(args.seat)
+                raw_policy.warm_worker()
+            transport = session.enter_context(_official_match(args))
             if checkpoint is not None:
                 checkpoint.match.write_text(transport.match_url)
             if reader is not None:
@@ -656,6 +662,7 @@ def main(argv=None):
                         resume_advanced_turn=reader.resume_advanced_turn if checkpoint is not None and args.no_handoff else None,
                         publish_preview=browser_panel(transport)
                         if args.play and args.policy == "v13" and not args.no_next_turn_preview else None,
+                        raw_policy=raw_policy,
                     )
                     if checkpoint is not None and result == 0 and reader.winner is not None:
                         checkpoint.match.unlink(missing_ok=True)

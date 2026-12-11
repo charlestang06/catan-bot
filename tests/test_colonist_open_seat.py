@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from catan_bot.adapters.colonist import v13_live
 from catan_bot.adapters.colonist.canvas_development import DevelopmentTurn
 from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer, CanvasPlayer
 from catan_bot.adapters.colonist.canvas_market import CanvasMarket
@@ -31,6 +32,28 @@ from catan_bot.contracts import (
     VisibleEvent,
 )
 from catan_bot.dynamic_market import Quote, QuoteRequest
+
+
+@pytest.mark.parametrize("error", [FileNotFoundError("scorer graph"), ValueError("scorer checksum")])
+def test_v13_uses_native_trade_when_scorer_is_missing(monkeypatch, error):
+    def singleton_identity():
+        raise error
+
+    def import_module(name):
+        if name.endswith(".native_singleton_buyer"):
+            return SimpleNamespace(singleton_identity=singleton_identity)
+        return SimpleNamespace(view_from_dict=None)
+
+    monkeypatch.setattr(v13_live, "import_module", import_module)
+    if isinstance(error, ValueError):
+        with pytest.raises(ValueError, match="scorer checksum"):
+            v13_live._released_review("release")
+        return
+
+    review, identity = v13_live._released_review("release")
+    native_offer = object()
+    assert review(None, None, (), (), native_offer, {}) == (native_offer, "model_unavailable")
+    assert identity == {"status": "model_unavailable"}
 
 
 def _view():
@@ -143,6 +166,7 @@ def test_knight_ages_across_a_feed_gap_and_v13_logs_passing_on_it():
         send=requests.append,
         receive=lambda _: {"type": "decide", "game_id": policy.game_id, "n": 0, "action": ["roll"]},
     )
+    policy.worker_ready = True
     policy.decision_audit = lambda status, fields: audit.append((status, fields))
 
     assert policy.act(policy_observation(next_turn)) == Action("ROLL")
@@ -161,6 +185,7 @@ def test_closed_feed_offer_constrains_a_later_compact256_request():
         send=requests.append,
         receive=lambda _: {"type": "decide", "game_id": policy.game_id, "n": 0, "action": ["end_turn"]},
     )
+    policy.worker_ready = True
     ids = {"red": 0, "blue": 1, "green": 2, "orange": 3}
     players = tuple(CanvasPlayer(color, seat == 0, 0, 0, 0, 0, 0, name)
                     for (color, seat), name in zip(ids.items(), ("Guest", "Blue", "Green", "Orange"), strict=True))

@@ -269,6 +269,7 @@ def run_watcher(
     resume_advanced_turn=None,
     publish_preview=None,
     replay_archive=None,
+    raw_policy=None,
 ):
     committed = 0
     human_interventions = 0
@@ -302,7 +303,10 @@ def run_watcher(
         checkpoint_reached = stop_at_checkpoint()
         return checkpoint_reached
 
-    with seat_policy_factory(args.policy, args.model_factory) as create, ExitStack() as extras:
+    with ExitStack() as extras:
+        if raw_policy is None:
+            create = extras.enter_context(seat_policy_factory(args.policy, args.model_factory))
+            raw_policy = create(args.seat)
         adapter = StagedBrowserAdapter(
             transport=transport,
             reader=reader,
@@ -317,7 +321,6 @@ def run_watcher(
             on_wait=on_wait,
             replay_archive=replay_archive,
         )
-        raw_policy = create(args.seat)
         prepare_preview = getattr(raw_policy, "preview_search", None)
         preview = None
         if publish_preview is not None and callable(prepare_preview):
