@@ -502,6 +502,8 @@ class OpeningFrames:
                                 view, ledger, position, _seat_ids(ledger, self.seat),
                                 rolled_before_card=rolled,
                             )
+                    if self.stock.bank is not None:
+                        view = replace(view, bank_lower_bound=self.stock.bank.lower)
                 self._validate_paid_build(view, ledger)
             except PerceptionError as error:
                 if self._saw_turn_pass(ledger):

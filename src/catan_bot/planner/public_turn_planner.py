@@ -344,6 +344,8 @@ def _initial_projection(view: Observation) -> ProjectedTurn:
     if view.bank is not None:
         lower = upper = view.bank
     else:
+        if view.bank_lower_bound is not None:
+            lower = tuple(map(max, zip(lower, view.bank_lower_bound, strict=True)))
         # Maximum evidence from this menu, never sum and never re-inject deeper.
         lower = tuple(
             max(l, *(a.receive[i] for a in view.legal_actions if a.kind == "MARITIME_TRADE"))

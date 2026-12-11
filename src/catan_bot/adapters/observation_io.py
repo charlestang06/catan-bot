@@ -99,7 +99,7 @@ def _validate_board(board: BoardSpec) -> None:
 
 
 # Fields added to observation v1 with a backwards-compatible null default.
-OPTIONAL_OBSERVATION_FIELDS = frozenset({"hand_posterior", "legal_move_preset"})
+OPTIONAL_OBSERVATION_FIELDS = frozenset({"bank_lower_bound", "hand_posterior", "legal_move_preset"})
 
 
 def observation_to_dict(view: Observation) -> dict[str, Any]:
@@ -257,6 +257,7 @@ def view_from_dict(data: Mapping[str, Any]) -> Observation:
         if not _integer(body["robber_tile"]) or body["robber_tile"] >= len(board.tiles):
             raise PerceptionError("invalid robber tile")
         own = resource_vector(body["hand"])
+        bank_lower = body.get("bank_lower_bound")
         view = _record(
             Observation,
             body,
@@ -265,6 +266,7 @@ def view_from_dict(data: Mapping[str, Any]) -> Observation:
             context=context,
             players=players,
             hand=own,
+            bank_lower_bound=resource_vector(bank_lower) if bank_lower is not None else None,
             hand_posterior=_hand_posterior(
                 body.get("hand_posterior"), players, body["player_id"], own
             ),

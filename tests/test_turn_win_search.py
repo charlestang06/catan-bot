@@ -4,6 +4,7 @@ from dataclasses import replace
 from types import SimpleNamespace
 
 from catan_bot.adapters.colonist.v13_live import LiveV13
+from catan_bot.adapters.observation_io import observation_to_dict, view_from_dict
 from catan_bot.board import BoardSpec, Port, RulesConfig
 from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
 from catan_bot.race_to_ten import RaceDecision, RaceRoot
@@ -62,6 +63,11 @@ def test_live_v13_finishes_through_guaranteed_bank_stock_without_using_estimates
     cached_end = estimate.legal_actions[-1]
     policy.ordinary = estimate, cached_end
     assert policy.act(estimate) is cached_end
+
+    tracked = replace(estimate, bank_lower_bound=(0, 0, 0, 2, 0))
+    replayed = view_from_dict(observation_to_dict(tracked))
+    assert replayed.bank_lower_bound == tracked.bank_lower_bound
+    assert policy.act(replayed) is replayed.legal_actions[0]
 
     policy.ordinary = known_total, cached_end
     assert policy.propose_quote(known_total, history=None) is None

@@ -292,6 +292,8 @@ class LiveV13:
             max(0, supply - held - rival_cards)
             for supply, held in zip(view.rules.bank_resources, view.hand, strict=True)
         )
+        if view.bank_lower_bound is not None:
+            guaranteed = tuple(map(max, zip(guaranteed, view.bank_lower_bound, strict=True)))
         legal = tuple(
             action for action in view.legal_actions
             if action.kind != "MARITIME_TRADE"

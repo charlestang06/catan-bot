@@ -177,6 +177,8 @@ class Observation:
     development_cards_remaining: int | None = None
     hand_posterior: HandPosterior | None = None
     legal_move_preset: Literal["standard", "catanatron"] | None = None
+    # Per-resource stock guaranteed by the observer when bank is an estimate.
+    bank_lower_bound: ResourceVector | None = None
 
     def __post_init__(self):
         if self.legal_move_preset not in (None, "standard", "catanatron"):
