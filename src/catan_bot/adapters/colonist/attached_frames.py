@@ -24,6 +24,7 @@ from .transitions import verifies_commit
 INPUT_DELAY_SEED = 42
 REGULAR_DELAY_MS = (75, 150)
 _TRADE_COMPOSER_SETTLE_SECONDS = 0.2
+_TRADE_INPUT_PAUSE_SECONDS = 0.65
 _UNPACED_TRADE_ACTIONS = QUICK_TRADE_ACTIONS | {"OFFER_TRADE"}
 
 
@@ -151,8 +152,12 @@ class AttachedFrames(OpeningFrames):
         self._next_read = monotonic() + delay
 
     def pause_action_input(self, action):
-        if action.kind not in _UNPACED_TRADE_ACTIONS:
-            self.input_pause()
+        if action.kind in _UNPACED_TRADE_ACTIONS:
+            # Delay only the first gesture. The executor re-reads the offer
+            # and its control before clicking in case the trade has expired.
+            sleep(_TRADE_INPUT_PAUSE_SECONDS)
+            return
+        self.input_pause()
 
     def read(self, evidence):
         if (

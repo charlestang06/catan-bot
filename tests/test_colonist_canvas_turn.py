@@ -585,7 +585,7 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
                 composer = CanvasComposer(
                     give if self.clicks >= 2 else ZERO,
                     receive if self.clicks >= 3 else ZERO,
-                    ((2, (pay[0], pay[1] + 53) if attached and now < 0.2 else pay),),
+                    ((2, (pay[0], pay[1] + 53) if attached and now < click_times[0] + 0.2 else pay),),
                     ((1, (pick[0] + 3, pick[1]) if self.move_picker else pick),),
                 )
             offer = CanvasOffer(
@@ -718,7 +718,7 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     posted = adapter.play_action(policy)
     assert posted.status == "pending", posted.reason
     if attached:
-        assert click_times == pytest.approx([0, 0.2, 0.2, 0.2])
+        assert click_times == pytest.approx([0.65, 0.85, 0.85, 0.85])
     reader.after_action(posted)
     if failed_post:
         assert posted.reason == {
@@ -1021,7 +1021,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         assert outcome.evidence == ("accept control cleared on the same offer",)
     if attached:
         (click_at,) = click_times
-        assert click_at == pytest.approx(read_times[0])
+        assert click_at - read_times[0] == pytest.approx(0.65)
         assert read_times[-1] == pytest.approx(click_at)
     reader.after_action(outcome)
     next_frame = executor.observe()
@@ -1277,7 +1277,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
         if scenario == "next turn after submit":
             assert observed.context.actor == 2
         if scenario == "attached edits":
-            assert click_times == pytest.approx([0, 0, 0, 0])
+            assert click_times == pytest.approx([0.65] * 4)
         assert not executor.needs_review
     else:
         assert outcome.status == "ambiguous"
