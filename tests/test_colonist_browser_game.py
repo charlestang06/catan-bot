@@ -627,6 +627,15 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
           <div class="feedMessage-fixture">
             <span class="messagePart-fixture">Chat is being monitored. Please be respectful.</span>
           </div>
+          <div class="chatContainer-fixture">
+            <div class="feedMessage-fixture">
+              <span class="messagePart-fixture">red rolled </span>
+              <span class="messagePart-fixture">
+                <img alt="dice_6" width="14" height="20">
+                <img alt="dice_6" width="14" height="20">
+              </span>
+            </div>
+          </div>
           <div id="action-button-trade-players" class="actionButton-fixture"
                style="position:absolute;left:600px;top:200px;width:40px;height:40px">
             <img class="iconWrapper-fixture"

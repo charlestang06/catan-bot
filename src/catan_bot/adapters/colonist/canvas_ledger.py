@@ -315,7 +315,7 @@ READ_LEDGER = """
             robbery,
             discard,
             offers: offerRows,
-            feed: messages.map(row => {
+            feed: messages.filter(row => !row.closest('[class*="chatContainer-"]')).map(row => {
                 const line = row.innerText.replace(/\\s+/g, ' ');
                 const tradePost = /(?: wants to give\\b| proposed counter offer to .+?,\\s*offering\\b)/.test(line);
                 return {tokens: Array.from(row.children)
