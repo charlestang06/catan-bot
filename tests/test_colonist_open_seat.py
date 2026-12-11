@@ -126,6 +126,27 @@ def _view():
     )
 
 
+def test_v13_declines_verified_incoming_offer_when_inventory_is_inconsistent(tmp_path):
+    offer = TradeOffer(
+        offer_id="new-offer", proposer=1, recipient=0, give=(1, 0, 0, 0, 0), receive=(0, 0, 1, 0, 0),
+    )
+    reject = Action("REJECT_TRADE", offer_id=offer.offer_id)
+    accept = Action("ACCEPT_TRADE", offer_id=offer.offer_id)
+    view = replace(
+        _view(),
+        bank=(18, 17, 18, 19, 19),
+        context=DecisionContext("TRADE_RESPONSE", 0, 1, 7, has_rolled=True, offer=offer),
+        legal_actions=(reject, accept),
+    )
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, tmp_path, None, None)
+    events = []
+    policy.replay_audit = lambda kind, fields: events.append((kind, fields))
+    assert policy.reply_to_offer(view, allow_counter=True) == reject
+    assert events[0][0] == "incoming_trade_inventory_conflict"
+    assert events[0][1]["offer_id"] == offer.offer_id
+    assert policy.sequence == 0
+
+
 @pytest.mark.parametrize(("native_payment", "native_request", "give", "receive", "retry"), [
     ({"lumber": 2}, {"ore": 1}, (2, 0, 0, 0, 0), (0, 0, 0, 0, 1), None),
     ({"lumber": 2}, {"brick": 1, "ore": 1}, (2, 0, 0, 0, 0), (0, 1, 0, 0, 1),

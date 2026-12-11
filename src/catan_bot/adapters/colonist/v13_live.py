@@ -28,6 +28,7 @@ from .offer_worker import live_offer_worker
 from .open_seat import (
     RESOURCE_NAMES,
     OpenSeatBoard,
+    OpenSeatInventoryError,
     cards,
     discard_menu,
     open_seat_state,
@@ -440,10 +441,21 @@ class LiveV13:
         offer = view.context.offer
         pending = _offer(offer.proposer, [self.seat], offer.give, offer.receive)
         menu = self._menu(view)
-        selected = self._request(
-            view, menu, offer=pending, required={offer.proposer: offer.give},
-            trades={"counter": {}} if allow_counter else None,
-        )
+        try:
+            selected = self._request(
+                view, menu, offer=pending, required={offer.proposer: offer.give},
+                trades={"counter": {}} if allow_counter else None,
+            )
+        except OpenSeatInventoryError as error:
+            # A verified decline needs no hidden-card hypothesis.
+            reject = next((action for action in view.legal_actions if action.kind == "REJECT_TRADE"), None)
+            if reject is None:
+                raise
+            if self.replay_audit is not None:
+                self.replay_audit("incoming_trade_inventory_conflict", {
+                    "version": view.context.version, "offer_id": offer.offer_id, "reason": str(error),
+                })
+            return reject
         if selected in menu:
             return view.legal_actions[menu.index(selected)]
         terms = selected[1]

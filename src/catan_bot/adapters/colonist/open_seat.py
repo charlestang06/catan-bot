@@ -30,6 +30,10 @@ _PROMPTS = {
 _DEVELOPMENT_STOCK = (14, 2, 2, 2, 5)
 
 
+class OpenSeatInventoryError(PerceptionError):
+    """Visible or inferred card counts cannot be passed to the worker."""
+
+
 def cards(vector, *, zeros=False):
     return {
         name: count
@@ -115,7 +119,7 @@ def discard_menu(hand, count):
 
 def _allocate(pool, counts, rng):
     if min((*pool, *counts), default=0) < 0 or sum(counts) > sum(pool):
-        raise PerceptionError("public card counts cannot describe a legal Open Seat position")
+        raise OpenSeatInventoryError("public card counts cannot describe a legal Open Seat position")
     deck = [i for i, count in enumerate(pool) for _ in range(count)]
     rng.shuffle(deck)
     hands = []
@@ -130,16 +134,16 @@ def _allocate(pool, counts, rng):
 def public_hand_sample(view, required, rng):
     players = tuple(sorted(view.players, key=lambda player: player.player_id))
     if tuple(player.player_id for player in players) != (0, 1, 2, 3):
-        raise PerceptionError("Open Seat requires all four public seat counters")
+        raise OpenSeatInventoryError("Open Seat requires all four public seat counters")
     if view.bank is None:
-        raise PerceptionError("Open Seat requires the visible finite bank")
+        raise OpenSeatInventoryError("Open Seat requires the visible finite bank")
     own = view.player_id
     others = tuple(player for player in players if player.player_id != own)
     resources = [19 - stock - held for stock, held in zip(view.bank, view.hand, strict=True)]
     if players[own].resource_count != sum(view.hand) or (
         sum(resources) != sum(player.resource_count for player in others)
     ):
-        raise PerceptionError("visible hands and bank do not conserve resources")
+        raise OpenSeatInventoryError("visible hands and bank do not conserve resources")
     minima = [required.get(player.player_id, (0,) * 5) for player in others]
     rival_hands = _allocate(
         [count - sum(hand[i] for hand in minima) for i, count in enumerate(resources)],
@@ -163,7 +167,7 @@ def open_seat_state(view, board, *, seed, offer=None, picking=False, required=No
     own = view.player_id
     others = tuple(player for player in players if player.player_id != own)
     if view.development_cards_remaining is None:
-        raise PerceptionError("Open Seat requires the visible development card supply")
+        raise OpenSeatInventoryError("Open Seat requires the visible development card supply")
     rng = Random(seed)
     hands = public_hand_sample(view, required or {}, rng)
     development_pool = [
