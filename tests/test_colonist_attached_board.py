@@ -250,8 +250,8 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
     assert audit_options == [True, False]
 
 
-@pytest.mark.parametrize("repeat", [False, True])
-def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path, repeat):
+@pytest.mark.parametrize(("repeat", "resume_queue"), [(False, False), (True, False), (True, True)])
+def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path, repeat, resume_queue):
     from catan_bot.adapters.colonist.bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, REPEAT_ENV
 
     starts = []
@@ -267,6 +267,8 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
         return runtime
 
     url = "https://colonist.io/#next-game"
+    if resume_queue:
+        (tmp_path / "completed-match").write_text(url)
     page = SimpleNamespace(
         url=solo.DEFAULT_URL,
         is_closed=lambda: False,
@@ -296,6 +298,7 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
     page.wait_for_url = wait_for_url
 
     def watcher(*_args, **_kwargs):
+        assert not resume_queue
         assert clock >= 32
         assert starts == ["worker", "browser"]
         assert _kwargs["raw_policy"] is policy
@@ -322,6 +325,7 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
 
     def queue_next(transport):
         assert not (tmp_path / "match").exists()
+        assert (tmp_path / "completed-match").read_text() == transport.match_url
         queued.append(transport.match_url)
 
     monkeypatch.setattr(solo, "_queue_next_match", queue_next)
@@ -329,8 +333,9 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
         "--play", "--policy", "v13", "--no-handoff", "--replay-dir", str(tmp_path / "replays"),
     ]) == (QUEUED_EXIT if repeat else 0)
     assert queued == ([url] if repeat else [])
-    assert len(list((tmp_path / "replays").glob("*.jsonl"))) == 1
+    assert len(list((tmp_path / "replays").glob("*.jsonl"))) == int(not resume_queue)
     assert not (tmp_path / "match").exists()
+    assert not (tmp_path / "completed-match").exists()
 
 
 @pytest.mark.parametrize("promotion", [False, True])
@@ -343,10 +348,12 @@ def test_finished_browser_match_queues_on_the_same_page(promotion):
 
         def get_by_role(self, role, *, name, exact):
             assert (role, name, exact) == ("button", "Play", True)
-            return SimpleNamespace(click=self.play)
+            return SimpleNamespace(click=self.play, count=lambda: 1)
 
         def get_by_text(self, text, *, exact):
             assert exact
+            if text == "How is your experience?":
+                return SimpleNamespace(is_visible=lambda: False)
             if text == "Explore new worlds":
                 return SimpleNamespace(
                     is_visible=lambda: promotion and self.clicks == 1,

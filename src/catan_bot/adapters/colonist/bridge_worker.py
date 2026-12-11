@@ -16,3 +16,4 @@ class WorkerCheckpoint:
         self.request = directory / "reload"
         self.match = directory / "match"
         self.archive = directory / "archive.json"
+        self.completed_match = directory / "completed-match"

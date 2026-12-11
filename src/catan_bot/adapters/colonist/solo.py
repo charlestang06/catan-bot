@@ -379,7 +379,7 @@ def _queue_next_match(transport):
     finished_match = transport.match_url
     if page.url != finished_match:
         raise PerceptionError("the completed match tab changed before requeueing")
-    play = page.get_by_role("button", name="Play", exact=True).filter(visible=True)
+    play = page.get_by_role("button", name="Play", exact=True)
     offer = page.get_by_text("Explore new worlds", exact=True)
     survey = page.get_by_text("How is your experience?", exact=True)
     searching = page.get_by_text("Searching for opponents...", exact=True)
@@ -650,6 +650,13 @@ def main(argv=None):
                 raw_policy = create(args.seat)
                 raw_policy.warm_workers()
             transport = session.enter_context(_official_match(args))
+            repeat = checkpoint is not None and environ.get(REPEAT_ENV) == "1"
+            if repeat and checkpoint.completed_match.exists():
+                if checkpoint.completed_match.read_text() == transport.match_url:
+                    _queue_next_match(transport)
+                    checkpoint.completed_match.unlink(missing_ok=True)
+                    return QUEUED_EXIT
+                checkpoint.completed_match.unlink(missing_ok=True)
             if checkpoint is not None:
                 checkpoint.match.write_text(transport.match_url)
             if reader is not None:
@@ -707,9 +714,12 @@ def main(argv=None):
                     if checkpoint is not None and result == 0 and reader.winner is not None:
                         checkpoint.match.unlink(missing_ok=True)
                         checkpoint.archive.unlink(missing_ok=True)
-                        if environ.get(REPEAT_ENV) == "1" and not checkpoint.request.exists():
-                            _queue_next_match(transport)
-                            return QUEUED_EXIT
+                        if repeat:
+                            checkpoint.completed_match.write_text(transport.match_url)
+                            if not checkpoint.request.exists():
+                                _queue_next_match(transport)
+                                checkpoint.completed_match.unlink(missing_ok=True)
+                                return QUEUED_EXIT
                     return result
                 finally:
                     if archive is not None:
