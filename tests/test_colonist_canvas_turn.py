@@ -152,6 +152,16 @@ def test_closed_accepted_offer_can_be_verified_from_exact_public_and_private_cha
     for mismatch in (replace(after, hand=wood), replace(after, players=before.players)):
         assert infer(reader, ledger, mismatch, 5) == mismatch
 
+    reader.intent.clicked = 1
+    reader.intent.ledger = SimpleNamespace(bank_visible=True)
+    own_roll = replace(after, context=DecisionContext("PLAY_TURN", 0, 0, 5))
+    new_ledger = SimpleNamespace(offers=(), prompt="Roll Dice", bank_visible=True)
+    assert infer(reader, new_ledger, own_roll, 5).events == (receipt,)
+    rolled = replace(own_roll, context=replace(own_roll.context, has_rolled=True))
+    different_stock = replace(own_roll, bank=ZERO)
+    assert infer(reader, new_ledger, rolled, 5) == rolled
+    assert infer(reader, new_ledger, different_stock, 5) == different_stock
+
 
 def test_no_roll_feed_fallback_declines_only_a_unique_addressed_offer():
     from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer

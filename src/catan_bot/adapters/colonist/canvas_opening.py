@@ -1251,8 +1251,19 @@ class OpeningFrames:
                 version, "DOMESTIC_TRADE", actor=self.seat, recipient=partner,
                 give=give, receive=receive,
             )
+        same_turn = observed.context.turn_owner == before.context.turn_owner
+        own_roll_pending = (
+            not same_turn and action.kind == "ACCEPT_TRADE" and intent.clicked > 0
+            and observed.context.kind == "PLAY_TURN" and ledger.prompt == "Roll Dice"
+            and observed.context.actor == observed.context.turn_owner == self.seat
+            and not observed.context.has_rolled and observed.robber_tile == before.robber_tile
+            and (
+                not (intent.ledger.bank_visible and ledger.bank_visible)
+                or observed.bank == before.bank
+            )
+        )
         if (
-            observed.context.turn_owner != before.context.turn_owner
+            not (same_turn or own_roll_pending)
             or any(row.row_id == action.offer_id for row in ledger.offers)
             or observed.buildings != before.buildings
             or observed.roads != before.roads
