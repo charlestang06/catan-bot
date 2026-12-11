@@ -236,3 +236,22 @@ def test_gameplay_summary_counts_turn_receipts_across_subphases_and_worker_reloa
     assert summary["observed_regular_turns"] == {
         "rolled_and_ended": 1, "missing_end_receipt": 1, "interrupted": 1, "match_ended": 1,
     }
+
+
+def test_gameplay_summary_reports_own_score_and_terminal_frame_separately():
+    view = {
+        "player_id": 2,
+        "development": [1, 0, 0, 0, 2],
+        "context": {"kind": "PLAY_TURN"},
+        "players": [{"player_id": 2, "victory_points": 6}, {"player_id": 0, "victory_points": 8}],
+    }
+    frame = {"kind": "frame", "observation": {"observation": view}}
+    end = {"kind": "game_end", "winner": 0, "winner_score": 10}
+
+    last_live = archive.gameplay_summary({"url": MATCH}, (frame, end))
+    view["context"]["kind"] = "GAME_END"
+    terminal = archive.gameplay_summary({"url": MATCH}, (frame, end))
+
+    assert last_live["own_score_at_last_frame"] == {"public": 6, "hidden": 2, "total": 8, "terminal_frame": False}
+    assert terminal["own_score_at_last_frame"] == {"public": 6, "hidden": 2, "total": 8, "terminal_frame": True}
+    assert terminal["result"]["winner_score"] == 10

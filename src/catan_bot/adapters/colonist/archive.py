@@ -199,6 +199,7 @@ def gameplay_summary(header, timeline):
     development_selections = Counter()
     worker_sessions = 0
     own_cards = None
+    own_score = None
     result = None
     turns = Counter()
     turn = None
@@ -239,7 +240,17 @@ def gameplay_summary(header, timeline):
         elif row["kind"] == "wait" and row.get("action") and row.get("reason"):
             wait_reasons[(row["action"], row["reason"])] += 1
         elif row["kind"] == "frame":
-            own_cards = row["observation"]["observation"]["development"]
+            view = row["observation"]["observation"]
+            own_cards = view["development"]
+            own = next((p for p in view.get("players", ()) if p["player_id"] == view.get("player_id")), None)
+            if own is not None:
+                hidden = own_cards[DEVELOPMENT_CARDS.index("VICTORY_POINT")]
+                own_score = {
+                    "public": own["victory_points"],
+                    "hidden": hidden,
+                    "total": own["victory_points"] + hidden,
+                    "terminal_frame": view["context"]["kind"] == "GAME_END",
+                }
         elif row["kind"] == "native_request" and row["payload"].get("type") == "decide":
             development_menus.update({move[0] for move in row["payload"]["legal"]} & _NATIVE_DEVELOPMENT)
         elif row["kind"] == "native_reply" and row["payload"].get("type") == "decide":
@@ -282,6 +293,7 @@ def gameplay_summary(header, timeline):
         "committed_actions": sum(outcomes["committed"] for outcomes in actions.values()),
         "actions": actions,
         "observed_regular_turns": turns,
+        "own_score_at_last_frame": own_score,
         "trade_replies": trade_replies,
         "development_at_last_frame": (
             dict(zip(DEVELOPMENT_CARDS, own_cards, strict=True)) if own_cards is not None else None
