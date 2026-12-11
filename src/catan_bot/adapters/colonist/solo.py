@@ -13,7 +13,7 @@ from os import environ
 from pathlib import Path
 from random import Random
 from time import monotonic, sleep
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from ..errors import InputNotDispatched, PerceptionError, PerceptionPending
 from .archive import MatchArchive
@@ -71,6 +71,30 @@ def _is_match_url(url):
         and not parts.query
         and bool(parts.fragment)
     )
+
+
+def _resume_disconnected_match(page, match_url):
+    """Use Colonist's visible reconnect link only for the already pinned match."""
+    if not _is_match_url(match_url):
+        return False
+    target = f"{DEFAULT_URL}#reconnectgame={urlsplit(match_url).fragment}"
+    if page.url == target:
+        return True
+    if page.url != DEFAULT_URL:
+        return False
+    links = [
+        link for link in page.get_by_role("link", name="Reconnect", exact=True).all()
+        if link.is_visible() and urljoin(DEFAULT_URL, link.get_attribute("href") or "") == target
+    ]
+    if len(links) != 1:
+        return False
+    from playwright.sync_api import TimeoutError as PlaywrightTimeout
+
+    try:
+        links[0].click(timeout=2_000)
+    except PlaywrightTimeout:
+        return page.url in (target, match_url)
+    return True
 
 
 class OfficialSoloTransport(PlaywrightTransport):
@@ -276,6 +300,8 @@ class OfficialSoloTransport(PlaywrightTransport):
     def _check_read(self):
         super()._check()
         if self.page.url != self.match_url:
+            if _resume_disconnected_match(self.page, self.match_url):
+                raise PerceptionPending("reconnecting to the original official match")
             raise PerceptionError("the original official bot match is no longer visible")
         reconnecting = self.page.get_by_text(
             re.compile(r"^reconnecting(?:[, ]+please wait)?[.\s…]*$", re.IGNORECASE)
@@ -482,6 +508,12 @@ def _official_match(args):
                 break
             if pages and pages[0].locator("#game-canvas").is_visible():
                 break
+            if checkpoint is not None and match_url is not None and not pages:
+                if any(_resume_disconnected_match(page, match_url) for page in open_pages):
+                    if monotonic() >= deadline:
+                        raise PerceptionError("the original Colonist match did not reconnect")
+                    sleep(0.25)
+                    continue
             lobby = next((page for page in open_pages if page.url == DEFAULT_URL), None)
             if checkpoint is not None and match_url is None and not pages and lobby is not None:
                 if not waiting_for_match:

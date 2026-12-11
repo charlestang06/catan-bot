@@ -483,6 +483,26 @@ def test_browser_read_timeout_keeps_verification_pending():
         OfficialSoloTransport._read_frame(transport, include_scene=True)
 
 
+
+def test_reconnect_uses_only_the_link_for_the_pinned_match(browser_page):
+    match = "https://colonist.io/#pinned"
+    browser_page.route("https://colonist.io/", lambda route: route.fulfill(
+        content_type="text/html",
+        body="""<!doctype html>
+          <a href="/#reconnectgame=other">Reconnect</a>
+          <a href="/#reconnectgame=pinned">Reconnect</a>
+          <a href="/#reconnectgame=hidden" hidden>Reconnect</a>""",
+    ))
+    browser_page.goto(solo.DEFAULT_URL)
+    assert not solo._resume_disconnected_match(browser_page, "https://colonist.io/#hidden")
+    assert browser_page.url == solo.DEFAULT_URL
+
+    assert solo._resume_disconnected_match(browser_page, match)
+    assert browser_page.url == "https://colonist.io/#reconnectgame=pinned"
+    assert solo._resume_disconnected_match(browser_page, match)
+    assert not solo._resume_disconnected_match(browser_page, "https://colonist.io/#other")
+
+
 def test_repeat_uses_play_from_the_scoreboard_and_promotion(browser_page):
     match = "https://colonist.io/#finished"
     browser_page.route("https://colonist.io/", lambda route: route.fulfill(
