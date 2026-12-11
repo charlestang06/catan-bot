@@ -103,12 +103,14 @@ def _deck_prior(ledger, opening, known_other_plays) -> DeckBelief:
 
 
 def _account_for_incoming_offer(ledger, bank):
-    if bank.exact or ledger.prompt != "Answer Trade" or ledger.hand is None:
+    if ledger.bank_visible or ledger.prompt != "Answer Trade" or ledger.hand is None:
         return bank
     guest = next(player for player in ledger.players if player.guest)
     offers = [
         offer for offer in ledger.offers
-        if offer.recipient == guest.color and offer.exact and offer.replies
+        if offer.recipient == guest.color and offer.exact
+        and any(asset == "icon_x" for asset, _ in offer.replies)
+        and not any(color == guest.color for color, _ in offer.responses)
     ]
     if len(offers) != 1:
         return bank
@@ -116,11 +118,18 @@ def _account_for_incoming_offer(ledger, bank):
     proposer = next((player for player in ledger.players if player.color == offer.proposer), None)
     if proposer is None or proposer.guest or sum(offer.give) > proposer.cards:
         return bank
-    upper = tuple(
-        min(limit, supply - held - offered)
-        for limit, supply, held, offered in zip(bank.upper, _FULL_BANK, ledger.hand, offer.give, strict=True)
+    funded_upper = tuple(
+        supply - held - offered
+        for supply, held, offered in zip(_FULL_BANK, ledger.hand, offer.give, strict=True)
     )
-    return _constrain(sum(bank.estimate), bank.lower, upper, bank.estimate) or bank
+
+    def funded(bounds):
+        upper = tuple(map(min, bounds.upper, funded_upper))
+        return _constrain(sum(bank.estimate), bounds.lower, upper, bank.estimate)
+
+    # A current offer can expose drift in reconstructed stock. Keep the
+    # displayed counts and total when widening the inferred bounds.
+    return funded(bank) or funded(_bank_prior(ledger, opening=False)) or bank
 
 
 def _other_development_play(row):

@@ -231,3 +231,22 @@ def test_incoming_offer_constrains_hidden_stock_until_the_row_closes():
     assert estimate.bank[4] == 16
     assert sum(estimate.bank) == 90
     assert tracker.observe(ledger, position, opening=False).bank == ledger.bank
+
+
+def test_new_offer_overrides_hidden_stock_while_answered_row_is_visible():
+    tracker = StockTracker()
+    position = _position()
+    ledger = replace(_ledger(ZERO, 5, []), bank=(19, 18, 18, 18, 17))
+    tracker.observe(ledger, position, opening=False)
+
+    old = CanvasOffer(
+        "blue", (0, 1, 0, 0, 0), (0, 0, 0, 1, 0), (), row_id="old",
+        recipient="red", replies=(("icon_check", (10, 20)),),
+    )
+    live = replace(old, give=(1, 0, 0, 0, 0), row_id="live",
+                   replies=(("icon_x", (10, 40)), ("icon_check", (20, 40))))
+    offered = replace(ledger, prompt="Answer Trade", offers=(old, live))
+    adjusted = tracker.observe(offered, position, opening=False)
+    assert adjusted.bank[0] == 18
+    assert sum(adjusted.bank) == sum(ledger.bank)
+    assert tracker.observe(ledger, position, opening=False).bank == ledger.bank
