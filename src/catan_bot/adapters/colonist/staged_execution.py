@@ -735,16 +735,18 @@ class StagedBrowserAdapter:
                             reason="Turn advanced while the board was obscured",
                         )
                     if action.kind == COUNTER and current.ui.dialog_stage in (
-                        "counter_posted", "counter_expired", "counter_unacknowledged"
+                        "counter_posted", "counter_row_visible", "counter_expired", "counter_unacknowledged"
                     ):
                         stage = current.ui.dialog_stage
                         reason = {
                             "counter_posted": None,
+                            "counter_row_visible": None,
                             "counter_expired": "original offer expired without a verified counteroffer",
                             "counter_unacknowledged": "Counteroffer acknowledgement did not appear",
                         }[stage]
                         evidence = {
                             "counter_posted": ("verified directed counteroffer receipt",),
+                            "counter_row_visible": ("visible revised row matches the submitted counteroffer",),
                             "counter_expired": (reason,),
                             "counter_unacknowledged": (),
                         }[stage]

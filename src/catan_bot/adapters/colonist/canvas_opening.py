@@ -280,6 +280,7 @@ class OpeningFrames:
         self._posted_offer = None
         self._offer_status = None
         self._counter_status = None
+        self._counter_echo = None
         self._reply_status = None
         self._taken_counter = None
         self._turn_passed = False
@@ -339,6 +340,7 @@ class OpeningFrames:
             if stage.index == 0:
                 self._offer_status = None
                 self._counter_status = None
+                self._counter_echo = None
                 self._reply_status = None
                 self._turn_passed = False
                 if action.kind == TAKE_COUNTER:
@@ -899,6 +901,27 @@ class OpeningFrames:
                 self._counter_status = "counter_posted"
                 return intent.view, intent.points, intent.pitch, None, step
             if (
+                draft is not None and matching_draft and current is not None
+                and ledger.hand == intent.ledger.hand and ledger.development == intent.ledger.development
+                and any(
+                    b.control_id == "action-button-trade" and b.asset == "icon_x" and b.point is not None
+                    for b in ledger.toolbar
+                )
+            ):
+                known_ids = {row.row_id for row in intent.ledger.offers}
+                echoes = [
+                    row.row_id for row in ledger.offers
+                    if row.row_id is not None and row.row_id not in known_ids and row.exact
+                    and (row.proposer, row.recipient) == (prior.proposer, prior.recipient)
+                    and (row.give, row.receive) == (action.receive, action.give)
+                    and row.counter is None and not row.responses
+                    and tuple(asset for asset, _ in row.replies) == ("icon_x",)
+                ]
+                if len(echoes) == 1:
+                    self._counter_status = "counter_row_visible"
+                    self._counter_echo = echoes[0]
+                    return intent.view, intent.points, intent.pitch, None, step
+            if (
                 draft is None and not ledger.counter_closed and intent.submitted_at is not None
                 and monotonic() - intent.submitted_at >= _COUNTER_ACK_WAIT_SECONDS
                 and ledger.feed == intent.ledger.feed and _same_holdings(intent.ledger, ledger)
@@ -1405,7 +1428,7 @@ class OpeningFrames:
             self._turn_passed = False
             self.development.reset()
         if kind in (*_REPLIES, COUNTER) and result.status in ("pending", "committed"):
-            if kind == COUNTER and self._counter_status == "counter_posted":
+            if kind == COUNTER and self._counter_status in ("counter_posted", "counter_row_visible"):
                 for attempt in range(8):
                     try:
                         self._close_trade_draft(
@@ -1416,8 +1439,11 @@ class OpeningFrames:
                         if attempt == 7:
                             raise
                         sleep(0.1)
+            if kind == COUNTER and self._counter_echo is not None:
+                self.market.replied.add(self._counter_echo)
             self.market.replied.add(result.action.offer_id)
             self.intent = None
+            self._counter_echo = None
             self._counter_status = None
         if kind == "OFFER_TRADE" and result.status == "pending":
             if self.market is None or self.intent is None:
