@@ -210,12 +210,12 @@ def gameplay_summary(header, timeline):
             return
         if turn == {"ROLL", "END_TURN"}:
             turns["rolled_and_ended"] += 1
-        elif interrupted:
-            turns["interrupted"] += 1
         elif "END_TURN" in turn:
             turns["missing_roll_receipt"] += 1
         elif other_turn_started:
             turns["missing_end_receipt" if "ROLL" in turn else "missing_both_receipts"] += 1
+        elif interrupted:
+            turns["interrupted"] += 1
         elif result is not None:
             turns["match_ended"] += 1
         else:
@@ -262,14 +262,19 @@ def gameplay_summary(header, timeline):
             actions.setdefault(action["kind"], Counter())[row["status"]] += 1
             if turn is not None and row["status"] == "committed" and action["kind"] in ("ROLL", "END_TURN"):
                 turn.add(action["kind"])
-            if action["kind"] in ("ACCEPT_TRADE", "REJECT_TRADE"):
+            if action["kind"] in ("ACCEPT_TRADE", "REJECT_TRADE", "COUNTER_TRADE"):
                 receipt = next(iter(row.get("evidence", ())), None)
                 outcome = {
                     "visible reply marker": "reply_marked",
                     "reject control cleared on the same offer": "reject_control_cleared",
                     "offer panel closed": "offer_closed",
+                    "verified directed counteroffer receipt": "counter_posted",
+                    "visible revised row matches the submitted counteroffer": "counter_row_visible",
+                    "original offer expired without a verified counteroffer": "counter_expired",
                 }.get(receipt, row["status"])
-                if outcome == "pending" and row.get("reason") == "Rejection acknowledgement did not appear":
+                if outcome == "pending" and row.get("reason") in (
+                    "Rejection acknowledgement did not appear", "Counteroffer acknowledgement did not appear",
+                ):
                     outcome = "unacknowledged"
                 trade_replies.setdefault(action["kind"], Counter())[outcome] += 1
             if action["kind"] == "OFFER_TRADE":

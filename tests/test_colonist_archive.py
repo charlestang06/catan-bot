@@ -188,6 +188,8 @@ def test_gameplay_summary_distinguishes_trade_reply_receipts():
         ("REJECT_TRADE", "pending", "reject control cleared on the same offer", None),
         ("REJECT_TRADE", "pending", None, "Rejection acknowledgement did not appear"),
         ("REJECT_TRADE", "pending", None, None),
+        ("COUNTER_TRADE", "pending", "visible revised row matches the submitted counteroffer", None),
+        ("COUNTER_TRADE", "pending", None, "Counteroffer acknowledgement did not appear"),
     ]
     timeline = (
         {
@@ -205,6 +207,7 @@ def test_gameplay_summary_distinguishes_trade_reply_receipts():
     assert summary["trade_replies"] == {
         "ACCEPT_TRADE": {"reply_marked": 1, "committed": 1, "offer_closed": 1},
         "REJECT_TRADE": {"reject_control_cleared": 1, "unacknowledged": 1, "pending": 1},
+        "COUNTER_TRADE": {"counter_row_visible": 1, "unacknowledged": 1},
     }
 
 
@@ -228,13 +231,17 @@ def test_gameplay_summary_counts_turn_receipts_across_subphases_and_worker_reloa
         ledger("Roll Dice"),
         {"kind": "worker"},
         ledger("Roll Dice"),
+        ledger("Red is rolling dice"),
+        {"kind": "worker"},
+        ledger("Roll Dice"),
         {"kind": "game_end", "winner": 0},
     ]
 
     summary = archive.gameplay_summary({"url": MATCH}, timeline)
 
     assert summary["observed_regular_turns"] == {
-        "rolled_and_ended": 1, "missing_end_receipt": 1, "interrupted": 1, "match_ended": 1,
+        "rolled_and_ended": 1, "missing_end_receipt": 1, "interrupted": 1,
+        "missing_both_receipts": 1, "match_ended": 1,
     }
 
 
