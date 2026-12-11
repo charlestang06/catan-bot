@@ -351,6 +351,11 @@ Set `COLONIST_COMPACT256_OSP_BRIDGE` to the release kit's
 
 If the trade scorer files are missing, live V13 uses Compact256's native trade
 choices and records `model_unavailable` in the replay policy identity.
+The browser also accepts the verified local rebuild with the original
+value-checkpoint hash and service manifest
+`705b3e642588a26f783af9fa8a50005708fc021badcf7fb22dd14cbb791bb375`.
+Replays identify that service as `browser-rebuild`. The historical V13
+evaluator still checks the original service fingerprint.
 Attached V13 uses 2,048 visits per native search, with four inference threads
 and serial tree selection. The replay policy identity records the visit and
 inference thread budgets.
