@@ -212,6 +212,39 @@ def test_gameplay_summary_distinguishes_trade_reply_receipts():
     }
 
 
+def test_gameplay_summary_counts_transfers_after_a_trade_reply_without_double_counting_frames():
+    def trade(sequence, *, actor=1, recipient=0):
+        return {
+            "kind": "DOMESTIC_TRADE", "sequence": sequence, "actor": actor, "recipient": recipient,
+            "give": [0, 1, 0, 0, 0], "receive": [1, 0, 0, 0, 0],
+        }
+
+    def frame(*events):
+        return {"kind": "frame", "observation": {"observation": {
+            "player_id": 0, "development": [0, 0, 0, 0, 0], "events": events,
+        }}}
+
+    prior = trade(0)
+    paid_later = trade(8)
+    unrelated = trade(9, actor=1, recipient=2)
+    timeline = [
+        {"kind": "worker"},
+        frame(prior),
+        {"kind": "execution", "action": {"kind": "ACCEPT_TRADE"}, "status": "pending",
+         "evidence": ["accept control cleared on the same offer"]},
+        frame(prior, paid_later),
+        frame(prior, paid_later, unrelated),
+        {"kind": "worker"},
+        frame(trade(0)),
+        frame(trade(0), trade(4)),
+    ]
+
+    summary = archive.gameplay_summary({"url": MATCH}, timeline)
+
+    assert summary["verified_domestic_transfers"] == 2
+    assert summary["trade_replies"] == {"ACCEPT_TRADE": {"accept_control_cleared": 1}}
+
+
 def test_gameplay_summary_tracks_choices_when_development_cards_were_legal():
     def menu(version, rolled, *legal):
         return {

@@ -195,6 +195,8 @@ def gameplay_summary(header, timeline):
     visible_offers = {}
     finalized_offers = set()
     trade_replies = {}
+    domestic_transfers = 0
+    seen_transfers = None
     wait_reasons = Counter()
     development_menus = Counter()
     development_selections = Counter()
@@ -236,6 +238,7 @@ def gameplay_summary(header, timeline):
             turn = None
             other_turn_started = False
             policy_menu = None
+            seen_transfers = None
             worker_sessions += 1
         elif row["kind"] == "visible_ledger":
             prompt = row["ledger"]["prompt"]
@@ -251,6 +254,17 @@ def gameplay_summary(header, timeline):
             view = row["observation"]["observation"]
             context = view.get("context", {})
             player_id = view.get("player_id")
+            transfers = Counter(
+                (event["sequence"], event["actor"], event["recipient"], tuple(event["give"]), tuple(event["receive"]))
+                for event in view.get("events", ())
+                if event["kind"] == "DOMESTIC_TRADE" and player_id in (event["actor"], event["recipient"])
+            )
+            if seen_transfers is None:
+                # A newly attached worker can start with old transfers in its visible feed.
+                seen_transfers = transfers
+            else:
+                domestic_transfers += (transfers - seen_transfers).total()
+                seen_transfers |= transfers
             if (
                 check_post_roll_attach and prompt == "Your Turn" and turn is None
                 and context.get("kind") == "PLAY_TURN" and context.get("has_rolled")
@@ -336,6 +350,7 @@ def gameplay_summary(header, timeline):
         "observed_regular_turns": turns,
         "own_score_at_last_frame": own_score,
         "trade_replies": trade_replies,
+        "verified_domestic_transfers": domestic_transfers,
         "development_at_last_frame": (
             dict(zip(DEVELOPMENT_CARDS, own_cards, strict=True)) if own_cards is not None else None
         ),
