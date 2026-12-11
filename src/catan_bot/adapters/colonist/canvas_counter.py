@@ -55,8 +55,16 @@ def choose_wildcard_counter(policy, view, row, ids):
     accept = Action("ACCEPT_TRADE", offer_id=row.row_id)
     proposer = ids[row.proposer]
     proposer_cards = next(p.resource_count for p in view.players if p.player_id == proposer)
+    rival_supply = (
+        None if view.bank is None else tuple(
+            total - stock - held
+            for total, stock, held in zip(view.rules.bank_resources, view.bank, view.hand, strict=True)
+        )
+    )
     for give, receive in product(prices(row.give, row.give_any), prices(row.receive, row.receive_any)):
         if sum(give) > proposer_cards:
+            continue
+        if rival_supply is not None and any(n > stock for n, stock in zip(give, rival_supply, strict=True)):
             continue
         offer = row.concrete_offer(ids, visible_price=(give, receive))
         if offer is None:

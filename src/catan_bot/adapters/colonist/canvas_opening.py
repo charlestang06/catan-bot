@@ -725,8 +725,8 @@ class OpeningFrames:
                 return intent.view, intent.points, intent.pitch, None, step
             if addressed:
                 raise PerceptionError("the visible reply disagrees with the selected response")
-            if ledger.turn_color not in (original.proposer, original.recipient):
-                return None
+            # The banner can name a different respondent while this offer remains visible.
+            # The exact row and its controls still identify our reply.
             if (
                 action.kind == "ACCEPT_TRADE"
                 and ledger.composer is None
@@ -754,6 +754,8 @@ class OpeningFrames:
             ):
                 self._reply_status = "reject_control_cleared"
                 return intent.view, intent.points, intent.pitch, None, step
+            if ledger.turn_color not in (original.proposer, original.recipient):
+                return None
             if (
                 action.kind == "REJECT_TRADE"
                 and ledger.composer is None

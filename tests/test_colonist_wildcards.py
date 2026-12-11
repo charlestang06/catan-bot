@@ -1,14 +1,17 @@
 from dataclasses import replace
+from random import Random
 
 import pytest
 
-from catan_bot.adapters.colonist.canvas_counter import counter_posted, counter_receipts
+from catan_bot.adapters.colonist.canvas_counter import choose_wildcard_counter, counter_posted, counter_receipts
 from catan_bot.adapters.colonist.canvas_ledger import _composer, _visible_offer
 from catan_bot.adapters.colonist.canvas_turn import visible_offer_post
 from catan_bot.adapters.colonist.logs import normalize_snapshot
+from catan_bot.adapters.colonist.open_seat import public_hand_sample
 from catan_bot.adapters.colonist.trade_terms import TradeBasket, TradePost, trade_posts
 from catan_bot.adapters.errors import PerceptionError
-from catan_bot.contracts import ZERO, Action, TradeOffer
+from catan_bot.board import BoardSpec, RulesConfig
+from catan_bot.contracts import ZERO, Action, DecisionContext, Observation, PublicPlayer, TradeOffer
 
 WOOD = (1, 0, 0, 0, 0)
 ORE = (0, 0, 0, 0, 1)
@@ -70,6 +73,32 @@ def test_verified_concrete_price_bridges_to_unmodified_trade_offer():
     assert row.concrete_offer(IDS, visible_price=(ORE, exact)) is None
     assert row.concrete_offer(IDS, visible_price=(WOOD, (1, 0, 0, 0, 1))) is None
     assert replace(row, row_id=None).concrete_offer(IDS, visible_price=(WOOD, exact)) is None
+
+
+def test_wildcard_counter_skips_prices_incompatible_with_the_native_stock_sample():
+    row = _visible_offer({
+        "proposer": "blue", "recipient": "red", "row_id": "r1", "partners": [],
+        "give": [("card_any_resource", "1")], "receive": [("card_grain", "1")],
+    })
+    wheat = (0, 0, 0, 1, 0)
+    view = Observation(
+        0, BoardSpec.standard(), RulesConfig.standard(), DecisionContext("TRADE_RESPONSE", 0, 1, 7),
+        tuple(PublicPlayer(i, 2, int(i < 2), 0) for i in range(4)),
+        wheat, ZERO, (), (), 0, (), bank=(19, 19, 19, 18, 18),
+    )
+    evaluated = []
+
+    class Policy:
+        def act(self, candidate):
+            offer = candidate.context.offer
+            public_hand_sample(candidate, {offer.proposer: offer.give}, Random(0))
+            evaluated.append(offer.give)
+            return Action("ACCEPT_TRADE", offer_id="r1")
+
+    assert choose_wildcard_counter(Policy(), view, row, IDS) == Action(
+        "COUNTER_TRADE", partner=1, give=wheat, receive=ORE, offer_id="r1",
+    )
+    assert evaluated == [ORE]
 
 
 def test_fresh_feed_keeps_open_offer_and_counter_separate_from_exact_receipts():
