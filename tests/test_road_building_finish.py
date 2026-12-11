@@ -5,11 +5,13 @@ import hashlib
 import json
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from test_turn_win_search import _view as public_turn
 
 from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.adapters.colonist.v13_live import LiveV13
 from catan_bot.contracts import DEVELOPMENT_CARDS, RESOURCES, Action, Road, TradeOffer
 from catan_bot.planner import PlannerPolicy
 from catan_bot.planner.immediate_turn_win import immediate_win_action
@@ -45,6 +47,19 @@ def test_production_act_finds_both_observed_pre_roll_finishes(historical_roots, 
     assert V9Policy().act(view) is route[0]
     retry = replace(view, legal_actions=tuple(replace(a) for a in view.legal_actions))
     assert PlannerPolicy().act(retry) is next(a for a in retry.legal_actions if a == route[0])
+
+
+def test_attached_v13_plays_a_proven_road_building_finish_before_using_native_search(historical_roots):
+    view = replace(historical_roots[0], context=replace(historical_roots[0].context, kind="PLAY_TURN"))
+    policy = LiveV13(view.player_id, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    policy.ordinary = view, Action("ROLL")
+    wire = []
+    policy.replay_audit = lambda kind, fields: wire.append((kind, fields))
+
+    assert policy.propose_quote(view, history=None) is None
+    assert policy.act(view) == Action("PLAY_ROAD_BUILDING")
+    assert wire[0][0] == "road_building_finish"
+    assert [step["kind"] for step in wire[0][1]["route"]] == ["PLAY_ROAD_BUILDING", "BUILD_ROAD", "BUILD_ROAD"]
 
 
 def test_earlier_presets_keep_their_actions_unless_explicitly_enabled(historical_roots):

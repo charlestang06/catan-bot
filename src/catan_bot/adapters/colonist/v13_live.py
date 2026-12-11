@@ -17,6 +17,7 @@ from tempfile import TemporaryFile
 
 from ...contracts import DEVELOPMENT_CARDS, ZERO, Action, TradeOffer, resource_vector
 from ...dynamic_market import QuoteRequest
+from ...planner.road_building_finish import find_road_building_finish
 from ..errors import PerceptionError
 from ..observation_io import observation_to_dict
 from .hand_memory import OpponentHandMemory
@@ -276,6 +277,13 @@ class LiveV13:
             return view.legal_actions[0]
         if view.context.offer is not None:
             return self.reply_to_offer(view, allow_counter=False)
+        finish = find_road_building_finish(view)
+        if finish:
+            if self.replay_audit is not None:
+                self.replay_audit("road_building_finish", {
+                    "version": view.context.version, "route": tuple(map(asdict, finish)),
+                })
+            return finish[0]
         if self.ordinary is not None and self.ordinary[0] == view:
             return self.ordinary[1]
         prepared = self._prepared_trade(view)
@@ -397,6 +405,8 @@ class LiveV13:
         return self.act(replace(view, legal_actions=choices))
 
     def propose_quote(self, view, history, *, timeout=None):
+        if find_road_building_finish(view):
+            return None
         prepared = self._prepared_trade(view, history)
         if prepared is not None:
             quote, action = prepared
