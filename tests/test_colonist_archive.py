@@ -199,3 +199,33 @@ def test_gameplay_summary_distinguishes_trade_reply_receipts():
         "ACCEPT_TRADE": {"reply_marked": 1, "committed": 1, "offer_closed": 1},
         "REJECT_TRADE": {"reject_control_cleared": 1, "unacknowledged": 1, "pending": 1},
     }
+
+
+def test_gameplay_summary_counts_turn_receipts_across_subphases_and_worker_reload():
+    def ledger(prompt):
+        return {"kind": "visible_ledger", "ledger": {"prompt": prompt}}
+
+    def commit(action):
+        return {"kind": "execution", "action": {"kind": action}, "status": "committed"}
+
+    timeline = [
+        ledger("Roll Dice"),
+        ledger("Place Robber"),
+        ledger("Roll Dice"),
+        commit("ROLL"),
+        ledger("Red is rolling dice"),
+        commit("END_TURN"),  # The staged executor confirms after control passes.
+        ledger("Roll Dice"),
+        commit("ROLL"),
+        ledger("Red is rolling dice"),
+        ledger("Roll Dice"),
+        {"kind": "worker"},
+        ledger("Roll Dice"),
+        {"kind": "game_end", "winner": 0},
+    ]
+
+    summary = archive.gameplay_summary({"url": MATCH}, timeline)
+
+    assert summary["observed_regular_turns"] == {
+        "rolled_and_ended": 1, "missing_end_receipt": 1, "interrupted": 1, "match_ended": 1,
+    }

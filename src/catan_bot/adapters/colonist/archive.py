@@ -199,11 +199,42 @@ def gameplay_summary(header, timeline):
     worker_sessions = 0
     own_cards = None
     result = None
+    turns = Counter()
+    turn = None
+    other_turn_started = False
+
+    def count_turn(*, interrupted=False):
+        if turn is None:
+            return
+        if turn == {"ROLL", "END_TURN"}:
+            turns["rolled_and_ended"] += 1
+        elif interrupted:
+            turns["interrupted"] += 1
+        elif "END_TURN" in turn:
+            turns["missing_roll_receipt"] += 1
+        elif other_turn_started:
+            turns["missing_end_receipt" if "ROLL" in turn else "missing_both_receipts"] += 1
+        elif result is not None:
+            turns["match_ended"] += 1
+        else:
+            turns["in_progress"] += 1
+
     for row in timeline:
         if row["kind"] == "game_end":
             result = row
         elif row["kind"] == "worker":
+            count_turn(interrupted=True)
+            turn = None
+            other_turn_started = False
             worker_sessions += 1
+        elif row["kind"] == "visible_ledger":
+            prompt = row["ledger"]["prompt"]
+            if prompt == "Roll Dice" and (turn is None or other_turn_started or "END_TURN" in turn):
+                count_turn()
+                turn = set()
+                other_turn_started = False
+            elif prompt.casefold().endswith(" is rolling dice") and turn is not None:
+                other_turn_started = True
         elif row["kind"] == "wait" and row.get("action") and row.get("reason"):
             wait_reasons[(row["action"], row["reason"])] += 1
         elif row["kind"] == "frame":
@@ -217,6 +248,8 @@ def gameplay_summary(header, timeline):
         elif row["kind"] == "execution":
             action = row["action"]
             actions.setdefault(action["kind"], Counter())[row["status"]] += 1
+            if turn is not None and row["status"] == "committed" and action["kind"] in ("ROLL", "END_TURN"):
+                turn.add(action["kind"])
             if action["kind"] in ("ACCEPT_TRADE", "REJECT_TRADE"):
                 receipt = next(iter(row.get("evidence", ())), None)
                 outcome = {
@@ -236,12 +269,14 @@ def gameplay_summary(header, timeline):
                         visible_offers.add(identity)
                         offer_sizes[(sum(action["give"]), sum(action["receive"]))] += 1
 
+    count_turn()
     return {
         "url": header["url"],
         "result": result,
         "worker_sessions": worker_sessions,
         "committed_actions": sum(outcomes["committed"] for outcomes in actions.values()),
         "actions": actions,
+        "observed_regular_turns": turns,
         "trade_replies": trade_replies,
         "development_at_last_frame": (
             dict(zip(DEVELOPMENT_CARDS, own_cards, strict=True)) if own_cards is not None else None
