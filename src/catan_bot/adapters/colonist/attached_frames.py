@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import re
-from random import Random, uniform
+from random import Random
 from time import monotonic, sleep
 
 from ...contracts import ZERO
@@ -24,8 +24,8 @@ from .transitions import verifies_commit
 INPUT_DELAY_SEED = 42
 REGULAR_DELAY_MS = (75, 150)
 _TRADE_COMPOSER_SETTLE_SECONDS = 0.2
-_TRADE_INPUT_PAUSE_SECONDS = (1.0, 1.5)
-_UNPACED_TRADE_ACTIONS = QUICK_TRADE_ACTIONS | {"OFFER_TRADE"}
+INPUT_PAUSE_SECONDS = 0.5
+_TRADE_ACTIONS = QUICK_TRADE_ACTIONS | {"OFFER_TRADE"}
 
 
 class AttachedFrames(OpeningFrames):
@@ -42,6 +42,7 @@ class AttachedFrames(OpeningFrames):
         self._read_timing = Random(INPUT_DELAY_SEED)
         self._reading_trade = False
         self._trade_composer_ready_at = 0
+        self._next_trade_input = 0
 
     def close(self):
         page = self.transport.page
@@ -140,7 +141,7 @@ class AttachedFrames(OpeningFrames):
     def after_action(self, result):
         super().after_action(result)
         self._reading_trade = False
-        if result.action.kind in _UNPACED_TRADE_ACTIONS:
+        if result.action.kind in _TRADE_ACTIONS:
             self._next_read = monotonic()
         else:
             self._schedule_read()
@@ -152,10 +153,13 @@ class AttachedFrames(OpeningFrames):
         self._next_read = monotonic() + delay
 
     def pause_action_input(self, action):
-        if action.kind in _UNPACED_TRADE_ACTIONS:
-            # Delay only the first gesture. The executor re-reads the offer
-            # and its control before clicking in case the trade has expired.
-            sleep(uniform(*_TRADE_INPUT_PAUSE_SECONDS))
+        if action.kind in _TRADE_ACTIONS:
+            delay = INPUT_PAUSE_SECONDS
+            if self.intent is not None and self.intent.action == action:
+                # Count time spent waiting for the next control toward the gap.
+                delay = self._next_trade_input - monotonic()
+            if delay > 0:
+                sleep(delay)
             return
         self.input_pause()
 
@@ -166,20 +170,19 @@ class AttachedFrames(OpeningFrames):
         ):
             raise PerceptionPending("waiting for the trade composer to settle")
         frame = super().read(evidence)
-        if any(stage.index == 0 and stage.control.control.action.kind in _UNPACED_TRADE_ACTIONS
+        if any(stage.index == 0 and stage.control.control.action.kind in _TRADE_ACTIONS
                for stage in frame.stages):
             self._next_read = monotonic()
         return frame
-
-    def should_pause_stage(self, stage):
-        return stage.control.control.action.kind not in _UNPACED_TRADE_ACTIONS
 
     def click_stage(self, stage):
         super().click_stage(stage)
         kind = stage.control.control.action.kind
         if stage.index == 0 and kind in ("OFFER_TRADE", "MARITIME_TRADE"):
             self._trade_composer_ready_at = monotonic() + _TRADE_COMPOSER_SETTLE_SECONDS
-        trading = kind in _UNPACED_TRADE_ACTIONS
+        trading = kind in _TRADE_ACTIONS
+        if trading:
+            self._next_trade_input = monotonic() + INPUT_PAUSE_SECONDS
         if trading or self._reading_trade:
             self._reading_trade = trading
             self._schedule_read()

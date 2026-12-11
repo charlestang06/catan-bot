@@ -513,9 +513,8 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
             assert sum(result.observation.bank) == sum(expected_bank)
         else:
             assert result.observation.bank == expected_bank
-        assert click_times[1] - click_times[0] == pytest.approx(0.2)
-        assert all(later - earlier == pytest.approx(0)
-                   for earlier, later in pairwise(click_times[1:commit_count]))
+        assert all(later - earlier == pytest.approx(0.5)
+                   for earlier, later in pairwise(click_times[:commit_count]))
     if winning:
         assert result.observation.context.kind == "GAME_END"
         assert result.observation.own_victory_points == 10
@@ -718,8 +717,7 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     posted = adapter.play_action(policy)
     assert posted.status == "pending", posted.reason
     if attached:
-        assert 1.0 <= click_times[0] <= 1.5
-        assert click_times[1:] == pytest.approx([click_times[0] + 0.2] * 3)
+        assert click_times == pytest.approx([0.5, 1.0, 1.5, 2.0])
     reader.after_action(posted)
     if failed_post:
         assert posted.reason == {
@@ -1022,7 +1020,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         assert outcome.evidence == ("accept control cleared on the same offer",)
     if attached:
         (click_at,) = click_times
-        assert 1.0 <= click_at - read_times[0] <= 1.5
+        assert click_at - read_times[0] == pytest.approx(0.5)
         assert read_times[-1] == pytest.approx(click_at)
     reader.after_action(outcome)
     next_frame = executor.observe()
@@ -1278,8 +1276,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
         if scenario == "next turn after submit":
             assert observed.context.actor == 2
         if scenario == "attached edits":
-            assert 1.0 <= click_times[0] <= 1.5
-            assert click_times == pytest.approx([click_times[0]] * 4)
+            assert click_times == pytest.approx([0.5, 1.0, 1.5, 2.0])
         assert not executor.needs_review
     else:
         assert outcome.status == "ambiguous"

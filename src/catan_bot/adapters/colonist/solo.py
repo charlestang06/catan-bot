@@ -11,14 +11,13 @@ from importlib import import_module
 from math import isfinite
 from os import environ
 from pathlib import Path
-from random import Random
 from time import monotonic, sleep
 from urllib.parse import urljoin, urlsplit
 
 from ..errors import InputNotDispatched, PerceptionError, PerceptionPending
 from .archive import MatchArchive
 from .attached_board import READ_RENDER_SCENE
-from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
+from .attached_frames import INPUT_PAUSE_SECONDS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
 from .bridge_worker import (
     DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT,
@@ -712,8 +711,7 @@ def main(argv=None):
                 if args.play_opening:
                     args.actions = min(args.actions, 4)
                 action_pause = args.action_pause
-                timing = Random(INPUT_DELAY_SEED)
-                transport.input_pause = lambda: sleep(timing.randint(*REGULAR_DELAY_MS) / 1000)
+                transport.input_pause = lambda: sleep(INPUT_PAUSE_SECONDS)
                 reader = AttachedFrames(transport, args.seat, normal=args.play, action_pause=action_pause)
                 if args.trade_audit:
                     def report_trade(event):

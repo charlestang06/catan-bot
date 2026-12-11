@@ -87,27 +87,6 @@ def test_attached_action_pause_spaces_state_reads_and_starts_after_the_last_acti
         assert reads == [10.0, 11.0, 12.25]
 
 
-def test_attached_trade_pauses_before_input_and_keeps_followup_gestures_fast(monkeypatch):
-    pauses = []
-    delays = iter((1.0, 1.1, 1.4, 1.5))
-
-    def uniform(low, high):
-        assert (low, high) == (1.0, 1.5)
-        return next(delays)
-
-    monkeypatch.setattr(attached_frames, "uniform", uniform)
-    monkeypatch.setattr(attached_frames, "sleep", pauses.append)
-    reader = object.__new__(AttachedFrames)
-    reader.input_pause = lambda: pauses.append("regular")
-    for kind in ("OFFER_TRADE", "REJECT_TRADE", "FINALIZE_TRADE", "MARITIME_TRADE"):
-        action = Action(kind)
-        reader.pause_action_input(action)
-        stage = SimpleNamespace(control=SimpleNamespace(control=SimpleNamespace(action=action)))
-        assert not reader.should_pause_stage(stage)
-    reader.pause_action_input(Action("ROLL"))
-    assert pauses == [1.0, 1.1, 1.4, 1.5, "regular"]
-
-
 def test_attached_robber_confirmation_matches_the_raised_destination_marker():
     scene = _scene("robber-preview")
     position = read_attached_position(scene)
@@ -235,7 +214,7 @@ def test_attached_watcher_stages_a_settlement_without_screenshot(monkeypatch, pa
                 assert transport.trace[index - 2:index] == ["pause", "read"]
 
 
-def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypatch):
+def test_solo_inputs_pause_half_a_second_without_starting_a_browser(monkeypatch):
     transport = SimpleNamespace()
     delays = []
     audit_options = []
@@ -264,10 +243,7 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
         assert solo.main(["--play", "--no-replay", "--attach", "9222", "https://colonist.io/#test", *options]) == 0
         return tuple(delays)
 
-    first = run()
-    assert len(set(first)) > 1
-    assert all(0.075 <= delay <= 0.150 for delay in first)
-    assert first == run("--no-decision-audit")
+    assert run() == run("--no-decision-audit") == (0.5,) * 5
     assert audit_options == [True, False]
 
 
