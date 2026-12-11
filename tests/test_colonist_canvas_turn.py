@@ -1014,7 +1014,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     "scenario",
     [
         "posted", "posted retained", "paid", "expired", "expired close", "closed on submit",
-        "expired with gain", "next turn after submit", "same turn after submit",
+        "expired with gain", "next turn after submit", "same turn after submit", "play resumed with draft",
         "wrong receipt", "unacknowledged", "unfunded", "attached edits", "clipped", "changed hand",
         "wildcard prefill", "wildcard blank", "wildcard paid",
     ],
@@ -1043,6 +1043,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
     retained = scenario == "posted retained"
     can_close_expired = scenario in ("expired close", "expired with gain")
     after_submit = scenario in ("next turn after submit", "same turn after submit")
+    resume_with_draft = scenario == "play resumed with draft"
     if scenario == "wildcard prefill":
         clicks = (pencil, remove_wildcard, add_brick, submit)
         draft_gives = (wood, wood, wood)
@@ -1052,7 +1053,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
     elif scenario == "clipped":
         clicks = (pencil, add_wood, submit)
         draft_gives = (ZERO, wood)
-    elif scenario == "closed on submit":
+    elif scenario == "closed on submit" or resume_with_draft:
         clicks = (pencil, add_brick, submit, close)
         draft_gives = (wood, wood, wood)
     else:
@@ -1082,7 +1083,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
         def read_ledger(self):
             closed = self.clicks == len(clicks) and (can_close_expired or scenario == "closed on submit")
             submitted = self.clicks >= len(clicks)
-            posted = submitted and not (closed or after_submit or scenario == "unacknowledged")
+            posted = submitted and not (closed or resume_with_draft or after_submit or scenario == "unacknowledged")
             paid = posted and scenario in ("paid", "wildcard paid")
             gained = scenario == "expired with gain" and self.clicks >= 2
             next_turn = gained or submitted and scenario == "next turn after submit"
@@ -1115,8 +1116,9 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
             if retained and self.clicks == len(clicks):
                 composer = CanvasComposer(wood, counter_receive, (), ())
             rejected = self.clicks >= 3 and scenario == "closed on submit"
+            resumed = resume_with_draft and self.clicks >= 3
             expired = (
-                rejected or after_submit and submitted
+                rejected or resumed or after_submit and submitted
                 or self.clicks >= 2 and (can_close_expired or scenario == "expired")
             )
             feed = initial_feed
@@ -1151,13 +1153,13 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
                 hand = None
                 unreserved = brick if scenario == "changed hand" else wood
             toolbar = (CanvasButton("icon_trade_opponents_check", submit),)
-            if rejected or expired and can_close_expired:
+            if rejected or resumed or expired and can_close_expired:
                 toolbar += (CanvasButton("icon_x", close, control_id="action-button-trade"),)
             if retained and self.clicks == len(clicks):
                 toolbar += (CanvasButton("icon_x", close, control_id="action-button-trade"),)
             return CanvasLedger(
-                "B's Turn" if next_turn else "Bot's Turn" if paid or closed else "Answer Trade",
-                "orange" if next_turn else "blue" if paid or closed else "red",
+                "B's Turn" if next_turn else "Bot's Turn" if paid or closed or resumed else "Answer Trade",
+                "orange" if next_turn else "blue" if paid or closed or resumed else "red",
                 (17 if gained else 18, 17, 19, 19, 19), 25, players, hand, ZERO,
                 toolbar=toolbar,
                 composer=composer, feed=normalize_snapshot(feed),
@@ -1209,7 +1211,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
     )
     if scenario in (
         "posted", "posted retained", "paid", "unfunded", "attached edits", "clipped", "expired close",
-        "closed on submit", "expired with gain", "next turn after submit", "unacknowledged",
+        "closed on submit", "expired with gain", "next turn after submit", "unacknowledged", "play resumed with draft",
         "wildcard prefill", "wildcard blank", "wildcard paid",
     ):
         assert outcome.status == ("committed" if scenario.endswith("paid") else "pending"), outcome.reason
@@ -1220,7 +1222,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
             assert outcome.observation is None
         if scenario in ("wildcard prefill", "wildcard blank"):
             assert outcome.evidence == ("verified directed counteroffer receipt",)
-        if can_close_expired or scenario in ("closed on submit", "next turn after submit"):
+        if can_close_expired or resume_with_draft or scenario in ("closed on submit", "next turn after submit"):
             assert "expired without a verified counteroffer" in outcome.reason
         if scenario == "unacknowledged":
             assert outcome.reason == "Counteroffer acknowledgement did not appear"

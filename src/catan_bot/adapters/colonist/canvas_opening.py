@@ -914,7 +914,12 @@ class OpeningFrames:
                     event.kind == "DICE_ROLL" and event.actor not in (None, action.partner)
                     for event in events
                 )
-                if not later_roll or not self._reply_closed_without_transfer(
+                resumed_play = (
+                    not ledger.offers
+                    and matching_draft
+                    and (ledger.prompt == "Your Turn" or ledger.prompt.endswith("'s Turn"))
+                )
+                if not (later_roll or resumed_play) or not self._reply_closed_without_transfer(
                     ledger, intent, ids, events=events
                 ):
                     raise PerceptionPending("waiting for the exact counteroffer posting receipt")
