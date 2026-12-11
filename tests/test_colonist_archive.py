@@ -281,6 +281,37 @@ def test_gameplay_summary_counts_turn_receipts_across_subphases_and_worker_reloa
     }
 
 
+def test_gameplay_summary_includes_a_turn_first_seen_after_the_roll():
+    view = {
+        "player_id": 0,
+        "development": [0, 0, 0, 0, 0],
+        "context": {"kind": "PLAY_TURN", "actor": 0, "turn_owner": 0, "has_rolled": True},
+    }
+    own_turn = {"kind": "frame", "observation": {"observation": view}}
+    opponent_view = {**view, "context": {**view["context"], "actor": 1, "turn_owner": 1}}
+    opponent_turn = {"kind": "frame", "observation": {"observation": opponent_view}}
+    timeline = [
+        {"kind": "worker"},
+        {"kind": "visible_ledger", "ledger": {"prompt": "Your Turn"}},
+        own_turn,
+        own_turn,
+        {"kind": "execution", "status": "committed", "action": {"kind": "END_TURN"}},
+        {"kind": "visible_ledger", "ledger": {"prompt": "Blue is rolling dice"}},
+        opponent_turn,
+    ]
+
+    summary = archive.gameplay_summary({"url": MATCH}, timeline)
+
+    assert summary["observed_regular_turns"] == {"missing_roll_receipt": 1}
+    restarted_during_turn = [
+        {"kind": "visible_ledger", "ledger": {"prompt": "Roll Dice"}},
+        {"kind": "execution", "status": "committed", "action": {"kind": "ROLL"}},
+        *timeline,
+    ]
+    summary = archive.gameplay_summary({"url": MATCH}, restarted_during_turn)
+    assert summary["observed_regular_turns"] == {"interrupted": 1}
+
+
 def test_gameplay_summary_reports_own_score_and_terminal_frame_separately():
     view = {
         "player_id": 2,

@@ -207,6 +207,8 @@ def gameplay_summary(header, timeline):
     turns = Counter()
     turn = None
     other_turn_started = False
+    check_post_roll_attach = True
+    prompt = None
 
     def count_turn(*, interrupted=False):
         if turn is None:
@@ -228,6 +230,8 @@ def gameplay_summary(header, timeline):
         if row["kind"] == "game_end":
             result = row
         elif row["kind"] == "worker":
+            check_post_roll_attach = turn is None or other_turn_started or "END_TURN" in turn
+            prompt = None
             count_turn(interrupted=True)
             turn = None
             other_turn_started = False
@@ -245,15 +249,26 @@ def gameplay_summary(header, timeline):
             wait_reasons[(row["action"], row["reason"])] += 1
         elif row["kind"] == "frame":
             view = row["observation"]["observation"]
+            context = view.get("context", {})
+            player_id = view.get("player_id")
+            if (
+                check_post_roll_attach and prompt == "Your Turn" and turn is None
+                and context.get("kind") == "PLAY_TURN" and context.get("has_rolled")
+                and player_id is not None and player_id == context.get("actor") == context.get("turn_owner")
+            ):
+                # A worker can attach after the roll. Keep the observed turn
+                # without attributing a roll to this worker.
+                turn = set()
+            check_post_roll_attach = False
             own_cards = view["development"]
-            own = next((p for p in view.get("players", ()) if p["player_id"] == view.get("player_id")), None)
+            own = next((p for p in view.get("players", ()) if p["player_id"] == player_id), None)
             if own is not None:
                 hidden = own_cards[DEVELOPMENT_CARDS.index("VICTORY_POINT")]
                 own_score = {
                     "public": own["victory_points"],
                     "hidden": hidden,
                     "total": own["victory_points"] + hidden,
-                    "terminal_frame": view["context"]["kind"] == "GAME_END",
+                    "terminal_frame": context.get("kind") == "GAME_END",
                 }
         elif row["kind"] == "native_request" and row["payload"].get("type") == "decide":
             development_menus.update({move[0] for move in row["payload"]["legal"]} & _NATIVE_DEVELOPMENT)
