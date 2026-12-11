@@ -171,3 +171,31 @@ def test_gameplay_summary_counts_visible_offers_and_keeps_waits_separate(tmp_pat
     assert summary["native_development_selections"] == {"play_knight": 1}
     assert summary["posted_offer_sizes"] == [{"cards_offered": 1, "cards_requested": 1, "count": 1}]
     assert summary["action_waits"] == [{"action": "ROLL", "reason": "waiting for a verified action result", "count": 1}]
+
+
+def test_gameplay_summary_distinguishes_trade_reply_receipts():
+    receipts = [
+        ("ACCEPT_TRADE", "pending", "visible reply marker", None),
+        ("ACCEPT_TRADE", "committed", "verified ACCEPT_TRADE commitment", None),
+        ("ACCEPT_TRADE", "pending", "offer panel closed", None),
+        ("REJECT_TRADE", "pending", "reject control cleared on the same offer", None),
+        ("REJECT_TRADE", "pending", None, "Rejection acknowledgement did not appear"),
+        ("REJECT_TRADE", "pending", None, None),
+    ]
+    timeline = (
+        {
+            "kind": "execution",
+            "action": {"kind": action},
+            "status": status,
+            "evidence": [receipt] if receipt else [],
+            "reason": reason,
+        }
+        for action, status, receipt, reason in receipts
+    )
+
+    summary = archive.gameplay_summary({"url": MATCH}, timeline)
+
+    assert summary["trade_replies"] == {
+        "ACCEPT_TRADE": {"reply_marked": 1, "committed": 1, "offer_closed": 1},
+        "REJECT_TRADE": {"reject_control_cleared": 1, "unacknowledged": 1, "pending": 1},
+    }

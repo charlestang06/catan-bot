@@ -192,6 +192,7 @@ def gameplay_summary(header, timeline):
     actions = {}
     offer_sizes = Counter()
     visible_offers = set()
+    trade_replies = {}
     wait_reasons = Counter()
     development_menus = Counter()
     development_selections = Counter()
@@ -216,6 +217,16 @@ def gameplay_summary(header, timeline):
         elif row["kind"] == "execution":
             action = row["action"]
             actions.setdefault(action["kind"], Counter())[row["status"]] += 1
+            if action["kind"] in ("ACCEPT_TRADE", "REJECT_TRADE"):
+                receipt = next(iter(row.get("evidence", ())), None)
+                outcome = {
+                    "visible reply marker": "reply_marked",
+                    "reject control cleared on the same offer": "reject_control_cleared",
+                    "offer panel closed": "offer_closed",
+                }.get(receipt, row["status"])
+                if outcome == "pending" and row.get("reason") == "Rejection acknowledgement did not appear":
+                    outcome = "unacknowledged"
+                trade_replies.setdefault(action["kind"], Counter())[outcome] += 1
             if action["kind"] == "OFFER_TRADE":
                 for evidence in row["evidence"]:
                     if not evidence.startswith("visible offer "):
@@ -231,6 +242,7 @@ def gameplay_summary(header, timeline):
         "worker_sessions": worker_sessions,
         "committed_actions": sum(outcomes["committed"] for outcomes in actions.values()),
         "actions": actions,
+        "trade_replies": trade_replies,
         "development_at_last_frame": (
             dict(zip(DEVELOPMENT_CARDS, own_cards, strict=True)) if own_cards is not None else None
         ),
