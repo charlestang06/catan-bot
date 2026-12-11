@@ -12,9 +12,9 @@ from catan_bot.adapters.colonist.bridge_worker import BLOCKED_INPUT_EXIT
 from catan_bot.adapters.colonist.staged_execution import ActionStage, LocatedUIControl, StagedCapture
 from catan_bot.adapters.colonist.ui import UIControl, UIExecutionResult, UIState
 from catan_bot.adapters.colonist.v13_live import LiveV13
-from catan_bot.adapters.observation_io import view_from_dict
+from catan_bot.adapters.observation_io import observation_to_dict, view_from_dict
 from catan_bot.board import BoardSpec, RulesConfig
-from catan_bot.contracts import ZERO, Action, DecisionContext, Observation, PublicPlayer
+from catan_bot.contracts import ZERO, Action, DecisionContext, Observation, PublicPlayer, Road
 
 MATCH = "https://colonist.io/#archive-test"
 
@@ -362,3 +362,29 @@ def test_gameplay_summary_reports_own_score_and_terminal_frame_separately():
     assert last_live["own_score_at_last_frame"] == {"public": 6, "hidden": 2, "total": 8, "terminal_frame": False}
     assert terminal["own_score_at_last_frame"] == {"public": 6, "hidden": 2, "total": 8, "terminal_frame": True}
     assert terminal["result"]["winner_score"] == 10
+
+
+def test_gameplay_summary_reports_settlement_available_after_one_bank_trade():
+    board = BoardSpec.standard()
+    buy = Action("BUY_DEVELOPMENT_CARD")
+    brick_trade = Action("MARITIME_TRADE", give=(0, 0, 0, 4, 0), receive=(0, 1, 0, 0, 0))
+    ore_trade = replace(brick_trade, receive=(0, 0, 0, 0, 1))
+    view = Observation(
+        player_id=0, board=board, rules=RulesConfig.standard(),
+        context=DecisionContext("PLAY_TURN", 0, 0, 7, has_rolled=True),
+        players=tuple(PublicPlayer(seat, 0, 0, 0) for seat in range(4)),
+        hand=(2, 0, 1, 8, 1), development=ZERO, buildings=(), roads=(Road(0, 0),),
+        robber_tile=0, legal_actions=(buy, brick_trade, ore_trade), bank=(19,) * 5,
+    )
+    menu = {"kind": "policy_observation", "observation": observation_to_dict(view)}
+    select = {"kind": "policy_selected", "worker": "worker", "version": 7}
+    purchase = {"kind": buy.kind}
+    brick = {"kind": brick_trade.kind, "give": list(brick_trade.give), "receive": list(brick_trade.receive)}
+    ore = {"kind": ore_trade.kind, "give": list(ore_trade.give), "receive": list(ore_trade.receive)}
+    timeline = tuple(row for action in (purchase, brick, ore) for row in (menu, {**select, "action": action}))
+    summary = archive.gameplay_summary({"url": MATCH}, timeline)
+    assert summary["settlement_alternatives_at_purchase_or_trade"] == [
+        {"worker": "worker", "version": 7, "selected": action, "sites": tuple(sorted(board.edges[0])),
+         "trades": [{"give": brick_trade.give, "receive": brick_trade.receive}]}
+        for action in (purchase, ore)
+    ]

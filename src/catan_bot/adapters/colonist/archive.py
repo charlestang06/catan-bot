@@ -19,7 +19,9 @@ from time import time_ns
 from uuid import UUID, uuid4
 
 from ...contracts import DEVELOPMENT_CARDS
-from ..observation_io import observation_to_dict
+from ...consequences import PUBLIC_BUILD_COSTS
+from ...settlement_sites import connected_settlement_sites
+from ..observation_io import observation_to_dict, view_from_dict
 
 FORMAT = "catan-colonist-replay"
 VERSION = 1
@@ -188,6 +190,32 @@ def records(path: Path):
             yield json.loads(line)
 
 
+def _settlement_alternatives(encoded):
+    view = view_from_dict(encoded)
+    direct = [action.target for action in view.legal_actions if action.kind == "BUILD_SETTLEMENT"]
+    if direct:
+        return {"sites": direct, "trades": []}
+    own = next(player for player in view.players if player.player_id == view.player_id)
+    if not own.settlements_left:
+        return None
+    sites = connected_settlement_sites(view.board, view.buildings, view.roads, view.player_id)
+    if not sites:
+        return None
+    cost = PUBLIC_BUILD_COSTS["BUILD_SETTLEMENT"]
+    trades = [
+        {"give": action.give, "receive": action.receive}
+        for action in view.legal_actions
+        if action.kind == "MARITIME_TRADE"
+        and all(
+            owned - give + receive >= needed
+            for owned, give, receive, needed in zip(view.hand, action.give, action.receive, cost, strict=True)
+        )
+    ]
+    if trades:
+        return {"sites": sites, "trades": trades}
+    return None
+
+
 def gameplay_summary(header, timeline):
     """Summarize observed action outcomes and offer sizes from one match."""
     actions = {}
@@ -201,6 +229,7 @@ def gameplay_summary(header, timeline):
     development_menus = Counter()
     development_selections = Counter()
     development_decisions = {}
+    settlement_alternatives = []
     policy_menu = None
     worker_sessions = 0
     own_cards = None
@@ -297,14 +326,24 @@ def gameplay_summary(header, timeline):
             context = view["context"]
             phase = "after_roll" if context["has_rolled"] else "before_roll"
             legal = {action["kind"] for action in view["legal_actions"]} & _DEVELOPMENT_ACTIONS
-            policy_menu = (context["version"], phase, legal)
+            policy_menu = (context["version"], phase, legal, row["observation"])
         elif row["kind"] == "policy_selected":
             action = row["action"]
             if policy_menu is not None and row["version"] == policy_menu[0] and action is not None:
-                _, phase, legal = policy_menu
+                _, phase, legal, encoded = policy_menu
                 for card in sorted(legal):
                     choices = development_decisions.setdefault(card, {}).setdefault(phase, Counter())
                     choices[action["kind"]] += 1
+                if action["kind"] in ("BUY_DEVELOPMENT_CARD", "MARITIME_TRADE"):
+                    alternate = _settlement_alternatives(encoded)
+                    funds_settlement = alternate is not None and action["kind"] == "MARITIME_TRADE" and any(
+                        tuple(action["give"]) == trade["give"] and tuple(action["receive"]) == trade["receive"]
+                        for trade in alternate["trades"]
+                    )
+                    if alternate is not None and not funds_settlement:
+                        settlement_alternatives.append({
+                            "worker": row.get("worker"), "version": row["version"], "selected": action, **alternate,
+                        })
             policy_menu = None
         elif row["kind"] == "execution":
             action = row["action"]
@@ -357,6 +396,7 @@ def gameplay_summary(header, timeline):
         "native_development_menus": development_menus,
         "native_development_selections": development_selections,
         "development_decisions": development_decisions,
+        "settlement_alternatives_at_purchase_or_trade": settlement_alternatives,
         "posted_offer_sizes": [
             {"cards_offered": give, "cards_requested": receive, "count": count}
             for (give, receive), count in sorted(offer_sizes.items())
