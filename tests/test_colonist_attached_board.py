@@ -512,7 +512,8 @@ def test_unresolved_action_waits_for_a_different_turn_before_recovering(monkeypa
     assert waits == ["waiting for an opponent's new turn"] * 2
 
 
-def test_recovery_closes_the_exact_retained_offer_and_resumes_the_same_turn(monkeypatch):
+@pytest.mark.parametrize("draft_entered", [True, False])
+def test_recovery_closes_the_exact_retained_offer_and_resumes_the_same_turn(monkeypatch, draft_entered):
     from dataclasses import replace
 
     from catan_bot.adapters.colonist import attached_frames
@@ -525,7 +526,8 @@ def test_recovery_closes_the_exact_retained_offer_and_resumes_the_same_turn(monk
         for color in ("red", "blue", "orange", "green")
     )
     settled = CanvasLedger("Your Turn", "red", (11, 12, 13, 14, 15), 25, players, give, ZERO)
-    retained = replace(settled, composer=CanvasComposer(give, receive, (), ()))
+    draft = CanvasComposer(give, receive, (), ()) if draft_entered else CanvasComposer(ZERO, ZERO, (), ())
+    retained = replace(settled, composer=draft)
     posted = replace(retained, offers=(CanvasOffer("red", give, receive, (), row_id="row-1"),))
     frames = iter((posted, retained, settled))
     before = SimpleNamespace(

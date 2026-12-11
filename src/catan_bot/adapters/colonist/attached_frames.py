@@ -7,6 +7,7 @@ import re
 from random import Random
 from time import monotonic, sleep
 
+from ...contracts import ZERO
 from ..errors import PerceptionError, PerceptionPending
 from .attached_board import (
     DETACH_RENDER_OBSERVER,
@@ -22,6 +23,7 @@ from .transitions import verifies_commit
 
 INPUT_DELAY_SEED = 42
 REGULAR_DELAY_MS = (75, 150)
+_TRADE_COMPOSER_SETTLE_SECONDS = 0.2
 _UNPACED_TRADE_ACTIONS = QUICK_TRADE_ACTIONS | {"OFFER_TRADE"}
 
 
@@ -38,6 +40,7 @@ class AttachedFrames(OpeningFrames):
         self._next_read = 0
         self._read_timing = Random(INPUT_DELAY_SEED)
         self._reading_trade = False
+        self._trade_composer_ready_at = 0
 
     def close(self):
         page = self.transport.page
@@ -116,7 +119,7 @@ class AttachedFrames(OpeningFrames):
                 closed_offer = offer_has_no_live_row(ledger)
                 if closed_offer and ledger.composer is not None:
                     draft = ledger.composer
-                    if draft.exact and (draft.give, draft.receive) == (action.give, action.receive):
+                    if draft.exact and (draft.give, draft.receive) in ((ZERO, ZERO), (action.give, action.receive)):
                         self._close_trade_draft(ledger, action.give, action.receive)
                         continue
                     closed_offer = False
@@ -152,6 +155,11 @@ class AttachedFrames(OpeningFrames):
             self.input_pause()
 
     def read(self, evidence):
+        if (
+            self.intent is not None and self.intent.action.kind in ("OFFER_TRADE", "MARITIME_TRADE")
+            and self.intent.clicked == 0 and monotonic() < self._trade_composer_ready_at
+        ):
+            raise PerceptionPending("waiting for the trade composer to settle")
         frame = super().read(evidence)
         if any(stage.index == 0 and stage.control.control.action.kind in _UNPACED_TRADE_ACTIONS
                for stage in frame.stages):
@@ -163,7 +171,10 @@ class AttachedFrames(OpeningFrames):
 
     def click_stage(self, stage):
         super().click_stage(stage)
-        trading = stage.control.control.action.kind in _UNPACED_TRADE_ACTIONS
+        kind = stage.control.control.action.kind
+        if stage.index == 0 and kind in ("OFFER_TRADE", "MARITIME_TRADE"):
+            self._trade_composer_ready_at = monotonic() + _TRADE_COMPOSER_SETTLE_SECONDS
+        trading = kind in _UNPACED_TRADE_ACTIONS
         if trading or self._reading_trade:
             self._reading_trade = trading
             self._schedule_read()

@@ -508,8 +508,9 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
             assert sum(result.observation.bank) == sum(expected_bank)
         else:
             assert result.observation.bank == expected_bank
+        assert click_times[1] - click_times[0] == pytest.approx(0.2)
         assert all(later - earlier == pytest.approx(0)
-                   for earlier, later in pairwise(click_times[:commit_count]))
+                   for earlier, later in pairwise(click_times[1:commit_count]))
     if winning:
         assert result.observation.context.kind == "GAME_END"
         assert result.observation.own_victory_points == 10
@@ -579,7 +580,7 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
                 composer = CanvasComposer(
                     give if self.clicks >= 2 else ZERO,
                     receive if self.clicks >= 3 else ZERO,
-                    ((2, pay),),
+                    ((2, (pay[0], pay[1] + 53) if attached and now < 0.2 else pay),),
                     ((1, (pick[0] + 3, pick[1]) if self.move_picker else pick),),
                 )
             offer = CanvasOffer(
@@ -712,7 +713,7 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     posted = adapter.play_action(policy)
     assert posted.status == "pending", posted.reason
     if attached:
-        assert click_times == pytest.approx([0, 0, 0, 0])
+        assert click_times == pytest.approx([0, 0.2, 0.2, 0.2])
     reader.after_action(posted)
     if failed_post:
         assert posted.reason == {
