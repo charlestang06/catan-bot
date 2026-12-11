@@ -1,9 +1,21 @@
 from concurrent.futures import Future
 from dataclasses import replace
+from types import SimpleNamespace
+
+import numpy as np
 
 from catan_bot.adapters.colonist import turn_preview
 from catan_bot.board import BoardSpec, RulesConfig
 from catan_bot.contracts import ZERO, Action, Building, DecisionContext, Observation, PublicPlayer
+from catan_bot.planner.strategy_preview import (
+    _after_project,
+    _income,
+    _timing,
+    forecast_strategy,
+    project_steps,
+)
+from catan_bot.planner.v9_planning import CITY, SITE, Plan, Quote, board_goals
+from catan_bot.settlement_sites import connectable_road_edges
 
 
 def position():
@@ -12,11 +24,11 @@ def position():
         board=BoardSpec.standard(),
         rules=RulesConfig.standard(),
         context=DecisionContext("PLAY_TURN", 1, 1, 23, has_rolled=True),
-        players=(PublicPlayer(0, 1, 2, 0, settlements_left=4),
+        players=(PublicPlayer(0, 2, 2, 0, settlements_left=3),
                  *(PublicPlayer(i, 0, 0, 0) for i in range(1, 4))),
         hand=(1, 1, 0, 0, 0),
         development=ZERO,
-        buildings=(Building(0, 0, 1),),
+        buildings=(Building(9, 0, 1), Building(29, 0, 1)),
         roads=(),
         robber_tile=0,
         legal_actions=(),
@@ -54,6 +66,7 @@ def test_search_refreshes_and_cannot_publish_an_old_recommendation(monkeypatch):
     controller = turn_preview.TurnPreview(lambda view: lambda: view.legal_actions[0],
                                           lambda *message: messages.append(message))
     view = position()
+    view = replace(view, context=replace(view.context, actor=0, turn_owner=0, has_rolled=False))
     controller.observe(view)
     controller.observe(replace(view, context=replace(view.context, version=24)))
     assert len(jobs) == 1
@@ -63,21 +76,94 @@ def test_search_refreshes_and_cannot_publish_an_old_recommendation(monkeypatch):
     first.set_result(first_search())
     controller.observe(changed)
     assert len(jobs) == 2
-    assert messages[-1][0] == "Looking at your current hand…"
+    assert messages[-1][2] is None
 
     next_search, second = jobs[1]
     second.set_result(next_search())
     controller.observe(changed)
-    assert messages[-1][0].startswith("I’d build a road")
-    controller.observe(replace(changed, context=replace(changed.context, actor=0, turn_owner=0)))
-    assert messages[-1] == (None, None)
+    assert "Build a road" in messages[-1][2]
+    controller.observe(replace(changed, context=replace(changed.context, has_rolled=True)))
+    assert messages[-1] == (None, None, None)
     controller.close()
 
 
-def test_hold_reports_the_actual_shortfall_without_a_model_call():
+def test_goal_names_project_and_suppresses_generic_hold():
     view = replace(position(), hand=(1, 0, 0, 0, 0))
     projected = turn_preview.projected_turn(view)
     assert projected.legal_actions == (Action("END_TURN"),)
-    assert turn_preview.describe_preview(projected, Action("END_TURN")) == (
-        "I’d hold these cards.", "You’re 1 brick short of a road.",
-    )
+    assert turn_preview.describe_move(projected, Action("END_TURN")) is None
+    goal = turn_preview.select_goal(projected)
+    headline, detail = turn_preview.describe_goal(projected, goal)
+    assert headline.startswith(("Upgrade the settlement", "Settle ", "Race for Longest Road"))
+    assert "for the full goal" in detail
+
+
+def test_opponents_turn_shows_goal_but_trade_rows_and_dialogs_hide_it():
+    def unexpected_search(_):
+        raise AssertionError("Compact256 should only search at our roll prompt")
+
+    messages = []
+    preview = turn_preview.TurnPreview(unexpected_search, lambda *message: messages.append(message))
+    view = position()
+    try:
+        preview.observe(view)
+        goal = messages[-1]
+        assert goal[0] and goal[2] is None
+        preview.observe(view, ui=SimpleNamespace(dialog_stage=None, trade_rows=(object(),)))
+        assert messages[-1] == (None, None, None)
+        preview.observe(view, ui=SimpleNamespace(dialog_stage="counter_cancel", trade_rows=()))
+        assert len(messages) == 2
+        preview.observe(view, ui=SimpleNamespace(dialog_stage=None, trade_rows=()))
+        assert messages[-1] == goal
+    finally:
+        preview.close()
+
+
+def test_strategy_keeps_close_destination_and_drops_a_blocked_route(monkeypatch):
+    destination = Plan(SITE, 13, 10, 1, 1.4)
+    upgrade = Plan(CITY, 9, None, 0, 1.5)
+    quotes = [Quote(destination, Action("END_TURN"), 0.95, 1.0), Quote(upgrade, Action("END_TURN"), 1.0, 1.0)]
+    monkeypatch.setattr(turn_preview, "strategic_goals", lambda _: quotes)
+    view = turn_preview.projected_turn(position())
+    assert turn_preview.select_goal(view, destination).plan == destination
+    _, detail = turn_preview.describe_goal(view, quotes[0])
+    assert detail.startswith("1 road to go, starting")
+    assert "1 lumber, 1 brick, 1 wool, 1 grain for the full goal" in detail
+    quotes.pop(0)
+    assert turn_preview.select_goal(view, destination).plan == upgrade
+
+
+def test_follow_up_spends_first_build_and_collects_its_new_production():
+    view = replace(position(), hand=(0, 0, 0, 2, 3))
+    first = (Action(CITY, target=9),)
+    second = (Action(CITY, target=29),)
+    future = _after_project(view, Plan(CITY, 9, None, 0, 1.5), first)
+    assert future.own_victory_points == view.own_victory_points + 1
+    assert not any(plan.kind == CITY and plan.target == 9 for plan in board_goals(future))
+    rolls = np.array([[5, 5, 6, 6]])
+    original, boosted = _income(view, rolls), _income(future, rolls)
+    assert _timing(view.hand, first, second, original, boosted).tolist() == [[0, 1]]
+    assert _timing(view.hand, first, second, original, original).tolist() == [[0, 2]]
+
+
+def test_real_forecast_shows_a_follow_up_and_distinguishes_joint_funding():
+    view = turn_preview.projected_turn(replace(position(), hand=(0, 0, 0, 2, 3)))
+    primary = Plan(CITY, 9, None, 0, 1.5)
+    quote = Quote(primary, Action(CITY, target=9), 1.5, 1.0)
+    forecast = forecast_strategy(view, primary)
+    assert forecast.funding[0].majority_turn == 0
+    assert forecast.follow_up is not None
+    assert forecast.both.majority_turn != 0
+    _, detail = turn_preview.describe_goal(view, quote, forecast=forecast)
+    assert "1. Upgrade to a city · funded now" in detail
+    assert "Then " in detail and "Both goals:" in detail
+
+
+def test_expansion_forecast_preserves_both_road_locations_before_the_settlement():
+    view = position()
+    plan = next(plan for plan in board_goals(view) if plan.kind == SITE and plan.roads == 2)
+    first, second, settle = project_steps(view, plan)
+    assert (first.target, second.target) == plan.path
+    assert settle == Action(SITE, target=plan.target)
+    assert first.target in connectable_road_edges(view.board, view.buildings, view.roads, view.player_id)
+    assert not project_steps(view, replace(plan, target=view.buildings[0].vertex))

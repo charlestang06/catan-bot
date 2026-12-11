@@ -11,8 +11,8 @@ from uuid import uuid4
 
 from ...contracts import Action
 from ..calibration import ScreenCalibration
-from ..observation_io import observation_to_dict
 from ..errors import PerceptionError, PerceptionPending
+from ..observation_io import observation_to_dict
 from .bridge_worker import RELOAD_EXIT
 from .browser import PlaywrightSession
 from .decision import policy_observation
@@ -119,7 +119,7 @@ def watch_seat(
                 raise PerceptionError("browser switched to a different seat")
             last_view = view
             if on_observation is not None:
-                on_observation(view)
+                on_observation(view, ui=frame.ui)
             if view.context.kind == "GAME_END":
                 return
             if stop_at_checkpoint is not None and not adapter.needs_review and stop_at_checkpoint():

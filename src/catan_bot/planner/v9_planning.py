@@ -39,6 +39,8 @@ class Plan:
     first_edge: int | None
     roads: int
     payoff: float
+    path: tuple[int, ...] = ()
+    award_length: int = 0
 
 
 @dataclass(frozen=True)
@@ -50,8 +52,8 @@ class Quote:
 
 
 @lru_cache(maxsize=1024)
-def _award_edges(board, buildings, roads, actor, target, stock):
-    """Minimum added roads on a legal winning trail for each possible first edge."""
+def _award_paths(board, buildings, roads, actor, target, stock):
+    """Missing edges on a shortest winning trail for each possible first edge."""
     own = {r.edge for r in roads if r.owner == actor}
     limit = min(3, stock)
     if not limit or len(own) + limit < target:
@@ -65,8 +67,8 @@ def _award_edges(board, buildings, roads, actor, target, stock):
     def walk(vertex, length, used, missing):
         if length == target:
             for edge in missing:
-                if edge in firsts and len(missing) < best.get(edge, limit + 1):
-                    best[edge] = len(missing)
+                if edge in firsts and (edge not in best or len(missing) < len(best[edge])):
+                    best[edge] = missing
             return
         if length and vertex in blocked:
             return
@@ -85,7 +87,13 @@ def _award_edges(board, buildings, roads, actor, target, stock):
     return best
 
 
-def _plans(view, own, rivals, board, rates, ratios):
+@lru_cache(maxsize=1024)
+def _award_edges(board, buildings, roads, actor, target, stock):
+    """Minimum number of added roads per legal starting edge."""
+    return {edge: len(path) for edge, path in _award_paths(board, buildings, roads, actor, target, stock).items()}
+
+
+def _plans(view, own, rivals, board, rates, ratios, *, include_development):
     """Alternative uses of the same hand. A named site and an award can share a road."""
     roofs = [b for b in view.buildings if b.owner == view.player_id]
     routes = _routes(view, min(2, own.roads_left)) if own.settlements_left else {}
@@ -115,7 +123,7 @@ def _plans(view, own, rivals, board, rates, ratios):
             value = benefit * (0.77 if site in threatened and path else 1.0)
             # Paid roads use two cards that cannot buy later points after this
             # project completes. Price the extra materials of longer routes.
-            plans.append(Plan(SITE, site, first, len(path), value - 0.16 * len(path)))
+            plans.append(Plan(SITE, site, first, len(path), value - 0.16 * len(path), path))
     connected = {site for site, paths in routes.items() if not paths[0]}
     for site, paths in routes.items():
         # Adjacent potential settlements are mutually exclusive. When the new
@@ -131,7 +139,7 @@ def _plans(view, own, rivals, board, rates, ratios):
                 plans.append(
                     Plan(CITY, building.vertex, None, 0, 1.0 + 0.78 * quality[building.vertex])
                 )
-    if any(a.kind == CARD for a in view.legal_actions):
+    if include_development:
         # Five VP cards and fourteen Knights in the starting deck. Opposing
         # Knight counts and our already-held Knights affect the next draw's use.
         rival_knights = max(r.played_knights for r in rivals)
@@ -144,18 +152,18 @@ def _plans(view, own, rivals, board, rates, ratios):
         # A threshold reached on a tie is awarded when there is no current
         # holder only if the new trail is uniquely longest.
         retention = 0.88 if rival_length + 1 >= target else 1.0
-        additions = _award_edges(
+        additions = _award_paths(
             view.board, view.buildings, view.roads, view.player_id, target, own.roads_left
         )
-        for edge, length in additions.items():
+        for edge, path in additions.items():
             # Opening a producing alternative accumulates no immediate point.
             # Credit its option value once, only on the road that actually opens it.
-            value = 2.0 * retention - 0.16 * length + 0.24 * by_edge[edge]
-            plans.append(Plan(AWARD, None, edge, length, value))
+            value = 2.0 * retention - 0.16 * len(path) + 0.24 * by_edge[edge]
+            plans.append(Plan(AWARD, None, edge, len(path), value, (edge, *(e for e in path if e != edge)), target))
     return plans
 
 
-def _recipe(plan):
+def plan_cost(plan: Plan):
     base = (0, 0, 0, 0, 0) if plan.kind == AWARD else PUBLIC_BUILD_COSTS[plan.kind]
     return (base[0] + plan.roads, base[1] + plan.roads, *base[2:])
 
@@ -234,6 +242,37 @@ def evaluate_plans(view: Observation, ordinary: Action, previous=None):
         view.board, view.buildings, view.roads, own.player_id
     ):
         return []
+    return _score_plans(
+        view, own, rivals, direct, wait, previous,
+        include_development=any(a.kind == CARD for a in view.legal_actions),
+    )
+
+
+def strategic_goals(view: Observation) -> list[Quote]:
+    """Rank named board goals, including those beyond the current hand."""
+    if not _context_supported(view) or len(view.players) < 2:
+        return []
+    own = next(p for p in view.players if p.player_id == view.player_id)
+    rivals = tuple(p for p in view.players if p.player_id != own.player_id)
+    direct = {(a.kind, a.target): a for a in view.legal_actions if a.kind != BANK}
+    wait = direct.get((WAIT, None))
+    if wait is None:
+        return []
+    return _score_plans(view, own, rivals, direct, wait, None, include_development=False)
+
+
+def board_goals(view: Observation) -> list[Plan]:
+    """Enumerate follow-up projects from an already projected board and piece supply."""
+    own = next(p for p in view.players if p.player_id == view.player_id)
+    rivals = tuple(p for p in view.players if p.player_id != view.player_id)
+    board = board_production(view.board)
+    homes = [b for b in view.buildings if b.owner == view.player_id]
+    rates = sum((board.pips[b.vertex] * b.level for b in homes), start=np.zeros(5))
+    return _plans(view, own, rivals, board, rates, maritime_ratios(board.ports, [b.vertex for b in homes]),
+                  include_development=False)
+
+
+def _score_plans(view, own, rivals, direct, wait, previous, *, include_development):
     board = board_production(view.board)
     own_homes = [b for b in view.buildings if b.owner == own.player_id]
     production = np.zeros((13, 5), dtype=int)
@@ -244,15 +283,15 @@ def evaluate_plans(view: Observation, ordinary: Action, previous=None):
         if robber.number and home.vertex in view.board.tile_vertices[robber.id]:
             robber_loss[robber.number, RESOURCES.index(robber.resource)] += home.level
     ratios = maritime_ratios(board.ports, [b.vertex for b in own_homes])
-    plans = _plans(view, own, rivals, board, _PIPS @ production, ratios)
+    plans = _plans(view, own, rivals, board, _PIPS @ production, ratios, include_development=include_development)
     if not plans:
         return []
-    chances = _arrival(view, production, robber_loss, ratios, {_recipe(plan) for plan in plans})
+    chances = _arrival(view, production, robber_loss, ratios, {plan_cost(plan) for plan in plans})
     bank = [a for a in view.legal_actions if a.kind == BANK]
     quotes = []
     for plan in plans:
         action = _next_action(view, plan, direct, bank, wait)
-        payoff, reached = chances[_recipe(plan)]
+        payoff, reached = chances[plan_cost(plan)]
         if action is wait and sum(view.hand) > view.rules.robber_discard_threshold:
             payoff *= 0.86
         # Re-evaluate the previous intent; retain it only in a close comparison.

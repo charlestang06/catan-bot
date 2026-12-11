@@ -394,12 +394,17 @@ and funded offers. The native worker and scorer receive these hypotheses
 along with the guest's own hand. At game end the CLI reports the number of
 native decisions, searches and fallbacks, along with counts of buyer reviews.
 
-The **Next turn** card appears in the attached tab while the guest waits for
-their turn or roll. It shows Compact256's preferred build or bank trade if
-the guest's hand stays the same after the roll. A road recommendation names
-the edge and any settlement opportunity it opens. This preview uses an
-independent search and refreshes as the visible position changes. Use
-`--no-next-turn-preview` to hide it.
+The **Next turn** card shows a board planner's goal while the guest waits.
+It names a settlement site, city upgrade, or Longest Road route and shows what
+the whole project still costs. The planner compares production and funding
+over several turns and keeps the destination when alternatives are close.
+It forecasts the builds in order and, when another project looks fundable,
+suggests what to pursue with the first project's new production and the
+remaining cards. Timing comes from 32 hypothetical dice sequences over six
+future turns. The forecast omits trades and changes by opponents.
+At the guest's roll prompt, a separate Compact256 search can show a build or
+bank trade it would make with the current hand after the roll. The card hides
+during trade offers and dialogs. Use `--no-next-turn-preview` to hide it.
 
 An official four-seat V13 run verified a 10-point guest win after watcher
 restarts. It verified paid building, domestic trades, maritime trades, a
