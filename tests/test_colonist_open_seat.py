@@ -38,12 +38,12 @@ from catan_bot.dynamic_market import Quote, QuoteRequest, TurnHistory
 
 @pytest.mark.parametrize("error", [FileNotFoundError("scorer graph"), ValueError("scorer checksum")])
 def test_v13_uses_native_trade_when_scorer_is_missing(monkeypatch, error):
-    def singleton_identity():
+    def native_trade_identity(*, model_name):
         raise error
 
     def import_module(name):
         if name.endswith(".native_singleton_buyer"):
-            return SimpleNamespace(singleton_identity=singleton_identity)
+            return SimpleNamespace(native_trade_identity=native_trade_identity, VALUE_GPTQ="value")
         return SimpleNamespace(view_from_dict=None)
 
     monkeypatch.setattr(v13_live, "import_module", import_module)
@@ -68,7 +68,10 @@ def test_v13_starts_and_closes_single_scorer_with_the_session(monkeypatch):
 
     def import_module(name):
         if name.endswith(".native_singleton_buyer"):
-            return SimpleNamespace(singleton_identity=lambda: {"verified": True}, VALUE_GPTQ="value")
+            expected = {"manifest_sha256": "release", "checkpoint_sha256": "weights"}
+            return SimpleNamespace(
+                native_trade_identity=lambda **_: expected.copy(), SERVICE_ID=expected, VALUE_GPTQ="value",
+            )
         if name.endswith(".compact_native_trade"):
             return SimpleNamespace(prime_native_trade=prime)
         return SimpleNamespace(view_from_dict=None)
@@ -76,8 +79,33 @@ def test_v13_starts_and_closes_single_scorer_with_the_session(monkeypatch):
     monkeypatch.setattr(v13_live, "import_module", import_module)
     with ExitStack() as cleanup:
         _, identity = v13_live._released_review("release", cleanup=cleanup)
-        assert identity == {"verified": True}
+        assert identity == {"manifest_sha256": "release", "checkpoint_sha256": "weights"}
     assert calls == ["value", "close"]
+
+
+@pytest.mark.parametrize(("manifest", "checkpoint", "error"), [
+    (v13_live._REBUILT_VALUE_SERVICE, "weights", None),
+    ("unknown build", "weights", "approved builds"),
+    (v13_live._REBUILT_VALUE_SERVICE, "wrong weights", "audited checkpoint"),
+])
+def test_v13_browser_checks_the_rebuilt_scorer_fingerprint(monkeypatch, manifest, checkpoint, error):
+    observed = {"manifest_sha256": manifest, "checkpoint_sha256": checkpoint}
+    buyer = SimpleNamespace(
+        native_trade_identity=lambda **_: observed,
+        SERVICE_ID={"manifest_sha256": "release", "checkpoint_sha256": "weights"},
+        VALUE_GPTQ="value",
+    )
+
+    def import_module(name):
+        return buyer if name.endswith(".native_singleton_buyer") else SimpleNamespace(view_from_dict=None)
+
+    monkeypatch.setattr(v13_live, "import_module", import_module)
+    if error:
+        with pytest.raises(ValueError, match=error):
+            v13_live._released_review("release")
+    else:
+        _, identity = v13_live._released_review("release")
+        assert identity == {**observed, "service_build": "browser-rebuild"}
 
 
 def _view():

@@ -38,6 +38,7 @@ _LOG = logging.getLogger(__name__)
 _LIVE_VISITS = 2048
 _LIVE_INFERENCE_THREADS = 4
 _LIVE_WORKER_NAME = f"lanzenbrecher-ismcts-fair-{_LIVE_VISITS}it-b16-serial"
+_REBUILT_VALUE_SERVICE = "705b3e642588a26f783af9fa8a50005708fc021badcf7fb22dd14cbb791bb375"
 
 
 def _offer(owner, seats, give, receive):
@@ -593,12 +594,19 @@ def _released_review(name, *, cleanup=None):
     pricing = import_module(f"{name}.adapters.native_counter_price")
     reader = import_module(f"{name}.adapters.observation_io").view_from_dict
     try:
-        buyer_identity = buyer.singleton_identity()
+        buyer_identity = buyer.native_trade_identity(model_name=buyer.VALUE_GPTQ)
     except FileNotFoundError:
         def review_without_scorer(view, quote, willing, counters, native, required, *, audit=None):
             return native, "model_unavailable"
 
         return review_without_scorer, {"status": "model_unavailable"}
+    if buyer_identity["checkpoint_sha256"] != buyer.SERVICE_ID["checkpoint_sha256"]:
+        raise ValueError("installed V13 value checkpoint differs from the audited checkpoint")
+    manifest = buyer_identity["manifest_sha256"]
+    if manifest == _REBUILT_VALUE_SERVICE:
+        buyer_identity = {**buyer_identity, "service_build": "browser-rebuild"}
+    elif manifest != buyer.SERVICE_ID["manifest_sha256"]:
+        raise ValueError("installed V13 value service differs from the approved builds")
     if cleanup is None:
         def get_service():
             return buyer.warm_native_trade(model_name=buyer.VALUE_GPTQ)
