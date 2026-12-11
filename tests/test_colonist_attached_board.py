@@ -250,9 +250,15 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
     assert audit_options == [True, False]
 
 
-@pytest.mark.parametrize(("repeat", "resume_queue"), [(False, False), (True, False), (True, True)])
-def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path, repeat, resume_queue):
-    from catan_bot.adapters.colonist.bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, REPEAT_ENV
+@pytest.mark.parametrize(("repeat", "resume_queue", "queue_pending"), [
+    (False, False, False), (True, False, False), (True, True, False), (True, True, True),
+])
+def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(
+    monkeypatch, tmp_path, repeat, resume_queue, queue_pending,
+):
+    from catan_bot.adapters.colonist.bridge_worker import (
+        DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT,
+    )
 
     starts = []
     policy = SimpleNamespace(warm_workers=lambda: starts.append("worker"))
@@ -327,15 +333,17 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
         assert not (tmp_path / "match").exists()
         assert (tmp_path / "completed-match").read_text() == transport.match_url
         queued.append(transport.match_url)
+        if queue_pending:
+            raise solo.PerceptionError("matchmaking has not loaded")
 
     monkeypatch.setattr(solo, "_queue_next_match", queue_next)
     assert solo.main([
         "--play", "--policy", "v13", "--no-handoff", "--replay-dir", str(tmp_path / "replays"),
-    ]) == (QUEUED_EXIT if repeat else 0)
+    ]) == (REQUEUE_RETRY_EXIT if queue_pending else QUEUED_EXIT if repeat else 0)
     assert queued == ([url] if repeat else [])
     assert len(list((tmp_path / "replays").glob("*.jsonl"))) == int(not resume_queue)
     assert not (tmp_path / "match").exists()
-    assert not (tmp_path / "completed-match").exists()
+    assert (tmp_path / "completed-match").exists() == queue_pending
 
 
 @pytest.mark.parametrize("promotion", [False, True])
@@ -373,18 +381,19 @@ def test_finished_browser_match_queues_on_the_same_page(promotion):
     assert page.clicks == (2 if promotion else 1)
 
 
-@pytest.mark.parametrize("scenario", ["queue", "blocked twice", "ambiguous", "next match resets retry"])
-def test_repeat_bridge_restarts_only_for_a_queue_or_one_blocked_input(monkeypatch, tmp_path, scenario):
+@pytest.mark.parametrize("scenario", ["queue", "queue pending twice", "blocked twice", "ambiguous", "next match resets retry"])
+def test_repeat_bridge_restarts_after_queue_or_one_recoverable_failure(monkeypatch, tmp_path, scenario):
     import asyncio
 
     from catan_bot.adapters.colonist import bridge
     from catan_bot.adapters.colonist.bridge_worker import (
-        BLOCKED_INPUT_EXIT, QUEUED_EXIT, REPEAT_ENV, RETRY_ENV, WorkerCheckpoint,
+        BLOCKED_INPUT_EXIT, QUEUED_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT, RETRY_ENV, WorkerCheckpoint,
     )
 
     exits = {
         "queue": (QUEUED_EXIT, 0),
         "blocked twice": (BLOCKED_INPUT_EXIT, BLOCKED_INPUT_EXIT),
+        "queue pending twice": (REQUEUE_RETRY_EXIT, REQUEUE_RETRY_EXIT),
         "ambiguous": (2,),
         "next match resets retry": (BLOCKED_INPUT_EXIT, QUEUED_EXIT, BLOCKED_INPUT_EXIT, 0),
     }[scenario]

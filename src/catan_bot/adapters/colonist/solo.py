@@ -21,7 +21,8 @@ from .attached_board import READ_RENDER_SCENE
 from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
 from .bridge_worker import (
-    DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, RETRY_ENV, WorkerCheckpoint,
+    DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT,
+    RETRY_ENV, WorkerCheckpoint,
 )
 from .browser import (
     DEFAULT_URL,
@@ -410,6 +411,19 @@ def _queue_next_match(transport):
     raise PerceptionError("Colonist did not show matchmaking after the completed game")
 
 
+
+def _resume_matchmaking(transport, checkpoint):
+    from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+
+    try:
+        _queue_next_match(transport)
+    except (PerceptionError, PlaywrightTimeoutError) as error:
+        print(json.dumps({"status": "requeue_pending", "reason": str(error)}), flush=True)
+        return REQUEUE_RETRY_EXIT
+    checkpoint.completed_match.unlink(missing_ok=True)
+    return QUEUED_EXIT
+
+
 @contextmanager
 def _official_match(args):
     if args.attach is None:
@@ -653,9 +667,7 @@ def main(argv=None):
             repeat = checkpoint is not None and environ.get(REPEAT_ENV) == "1"
             if repeat and checkpoint.completed_match.exists():
                 if checkpoint.completed_match.read_text() == transport.match_url:
-                    _queue_next_match(transport)
-                    checkpoint.completed_match.unlink(missing_ok=True)
-                    return QUEUED_EXIT
+                    return _resume_matchmaking(transport, checkpoint)
                 checkpoint.completed_match.unlink(missing_ok=True)
             if checkpoint is not None:
                 checkpoint.match.write_text(transport.match_url)
@@ -717,9 +729,7 @@ def main(argv=None):
                         if repeat:
                             checkpoint.completed_match.write_text(transport.match_url)
                             if not checkpoint.request.exists():
-                                _queue_next_match(transport)
-                                checkpoint.completed_match.unlink(missing_ok=True)
-                                return QUEUED_EXIT
+                                return _resume_matchmaking(transport, checkpoint)
                     return result
                 finally:
                     if archive is not None:

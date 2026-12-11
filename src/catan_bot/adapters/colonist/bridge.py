@@ -15,7 +15,7 @@ from threading import Thread
 
 from .bridge_worker import (
     BLOCKED_INPUT_EXIT, DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV,
-    RETRY_ENV, WorkerCheckpoint,
+    REQUEUE_RETRY_EXIT, RETRY_ENV, WorkerCheckpoint,
 )
 from .browser import BrowserConnectionError
 from .chrome_relay import LOOPBACK, MAX_MESSAGE, ChromeRelay, chrome_endpoint
@@ -40,7 +40,7 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
     process = process_exit = None
     start = True
     requested = None
-    tried_recovery = False
+    tried_recovery = tried_requeue = False
     console = asyncio.create_task(commands.get())
     try:
         while True:
@@ -62,7 +62,7 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
                 console = asyncio.create_task(commands.get())
                 if command in ("r", "q"):
                     if command == "r":
-                        tried_recovery = False
+                        tried_recovery = tried_requeue = False
                     if process_exit is None:
                         if command == "q":
                             return
@@ -81,7 +81,11 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
                     return
                 if code == QUEUED_EXIT and repeat:
                     print("Next match queued. Starting the worker on the same Chrome connection.", flush=True)
-                    tried_recovery = False
+                    tried_recovery = tried_requeue = False
+                    start = True
+                elif code == REQUEUE_RETRY_EXIT and repeat and not tried_requeue:
+                    print("Retrying postgame matchmaking on the same Chrome connection.", flush=True)
+                    tried_requeue = True
                     start = True
                 elif code == BLOCKED_INPUT_EXIT and repeat and not tried_recovery:
                     print("The action was blocked before input. Restarting the worker once on the same Chrome connection.", flush=True)
