@@ -419,6 +419,7 @@ def main(argv=None):
     mode.add_argument("--events", action="store_true", help="emit all records as JSONL")
     mode.add_argument("--native-wire", action="store_true", help="emit exact native worker requests and replies")
     mode.add_argument("--win-odds", action="store_true", help="emit four-player win estimates by verified position")
+    mode.add_argument("--search-depth", action="store_true", help="emit recorded native search depths as JSONL")
     mode.add_argument("--gameplay", action="store_true", help="summarize action outcomes, posted offers, and waits")
     args = parser.parse_args(argv)
     try:
@@ -426,6 +427,14 @@ def main(argv=None):
         header = next(timeline)
         if args.gameplay:
             print(json.dumps(gameplay_summary(header, timeline)))
+        elif args.search_depth:
+            for row in timeline:
+                if row["kind"] == "native_reply" and row["payload"].get("search_depth") is not None:
+                    payload = row["payload"]
+                    print(json.dumps({
+                        "worker": row["worker"], "game_id": payload["game_id"], "n": payload["n"],
+                        "action": payload["action"], "search_depth": payload["search_depth"],
+                    }))
         elif args.win_odds:
             for row in timeline:
                 if row["kind"] == "win_odds":

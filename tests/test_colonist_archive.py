@@ -84,16 +84,19 @@ def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_
     )
     after = replace(before, context=DecisionContext("GAME_END", 1, 1, 2), legal_actions=())
     requests = []
-    response = {"type": "decide", "game_id": "colonist-live-0", "n": 0, "action": ["end_turn"]}
+    depth = {"visits": 2048, "max_turns": 2, "mean_turns": 1.125, "max_actions": 6, "mean_actions": 3.5}
+    response = {
+        "type": "decide", "game_id": "colonist-live-0", "n": 0, "action": ["end_turn"], "search_depth": depth,
+    }
     ready = {"type": "ready", "game_id": "colonist-live-0"}
     worker = SimpleNamespace(
         send=requests.append, close=lambda **_: None,
         receive=lambda _: ready if requests[-1]["type"] == "before" else response,
-        name="fixture", needs="truth", observe=True,
+        name="lanzenbrecher-ismcts-fair-2048it-b16-serial", needs="truth", observe=True,
     )
     compact = SimpleNamespace(
         upstream_driver=lambda _: SimpleNamespace(OpenSeatAgent=lambda *_: worker),
-        DECIDE_MS=100, WORKER_NAME="fixture",
+        DECIDE_MS=100,
     )
 
     @contextmanager
@@ -133,6 +136,7 @@ def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_
     assert [row["payload"] for row in saved if row["kind"] == "native_request"] == json.loads(json.dumps(requests))
     assert [row["payload"] for row in saved if row["kind"] == "native_reply"] == [ready, response]
     assert [request["type"] for request in requests] == ["before", "decide"]
+    assert requests[0]["budget"]["threads"] == 4
     frames = [row for row in saved if row["kind"] == "frame"]
     assert [view_from_dict(row["observation"]) for row in frames] == [before, after]
     assert [(row["bank_visible"], row["deck_visible"]) for row in frames] == [(True, True)] * 2
@@ -147,6 +151,11 @@ def test_attached_watcher_archives_policy_input_browser_result_and_exact_native_
     wire = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
     assert [row["kind"] for row in wire] == ["native_request", "native_reply", "native_request", "native_reply"]
     assert wire[2]["payload"] == requests[1]
+    assert archive.main([str(journal.path.with_suffix(".jsonl.gz")), "--search-depth"]) == 0
+    assert json.loads(capsys.readouterr().out) == {
+        "worker": wire[3]["worker"], "game_id": "colonist-live-0", "n": 0, "action": ["end_turn"],
+        "search_depth": depth,
+    }
 
 
 def test_gameplay_summary_counts_visible_offers_and_keeps_waits_separate(tmp_path, capsys):

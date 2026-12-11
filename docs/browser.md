@@ -351,6 +351,9 @@ Set `COLONIST_COMPACT256_OSP_BRIDGE` to the release kit's
 
 If the trade scorer files are missing, live V13 uses Compact256's native trade
 choices and records `model_unavailable` in the replay policy identity.
+Attached V13 uses 2,048 visits per native search, with four inference threads
+and serial tree selection. The replay policy identity records the visit and
+inference thread budgets.
 
 To keep a regular Chrome window attached while editing the adapter, enable
 **Allow remote debugging for this browser instance** at
@@ -468,7 +471,15 @@ uv run python -m catan_bot.adapters.colonist archive PATH
 uv run python -m catan_bot.adapters.colonist archive PATH --gameplay
 uv run python -m catan_bot.adapters.colonist archive PATH --events
 uv run python -m catan_bot.adapters.colonist archive PATH --native-wire
+uv run python -m catan_bot.adapters.colonist archive PATH --search-depth
 ```
+
+With a depth-enabled Compact256 worker, `--search-depth` prints one record per
+native search with the visit count and the mean and maximum depth across visits.
+Action depth counts simulated actions, including dice rolls. Turn depth counts
+simulated end-turn actions from the root. The older pinned worker and decisions
+that bypass the tree produce no depth records. See the
+[native worker instrumentation](experiments/v12-release/README.md#search-depth-logging).
 
 The wire export preserves initialization and requests in order for each
 worker. It supports rerunning a decision with the recorded model inputs.

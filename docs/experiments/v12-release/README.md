@@ -32,6 +32,20 @@ The recorded native searches used 256 iterations each. The V10 games had no fall
 
 V9 met the predeclared strength criteria for the two legacy comparisons, including the exact board sign-flip threshold of 0.025. The two-sided p-values were 0.00342 against V9 and 0.3125 against V10.
 
+## Search depth logging
+
+Apply [the depth patch](search-depth.patch) to the Compact256 native worker
+source and rebuild `OpenSeat/OpenSeat.csproj` with the worker's normal Release
+build. Instrumented Open Seat decisions include a `search_depth` object with
+`visits`, `max_turns`, `mean_turns`, `max_actions`, and `mean_actions`. Depth
+is measured from the current root to each selected leaf. An end-turn action
+counts toward both turn and action depth. A roll or trade reply counts toward
+action depth only. Decisions without tree search omit the object.
+
+For a release, package the rebuilt worker and update the expected manifest
+pin in the evaluator. The Colonist archive already preserves the full
+native reply and can export these records with `archive PATH --search-depth`.
+
 ## Verify the results
 
 A separate end-to-end check ran the tagged desktop bridge with four V12 workers under JSettlers 2.6.10. Seat 0 reached ten points in 620 actions. All 43 paid trades reconciled with the four wallets, including 23 purchases at a counteroffer price. The table announced all 51 counters and four completed discards. Every worker used 256 visits per search, with zero fallbacks, forced turns, record gaps, or replica corrections. This game checks desktop compatibility. [Desktop receipt](desktop-receipt.json) · [Compressed referee replay](desktop-game.jsonl.gz)

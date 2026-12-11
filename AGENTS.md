@@ -13,6 +13,17 @@ in `research/scored-buyer/README.md` on `origin/main`. Choose the policy,
 revision and market rules from the relevant study before selecting a runner.
 For questions about existing work, begin with the recorded evidence and results.
 
+## Preserve the installed Compact256 runtime
+
+Do not delete the pinned Compact256 package at
+`~/Library/Application Support/catan-bot/compact256-9618a53b` or its installed
+variants in that directory. These are required local runtimes. During cleanup,
+preserve their files and any paths configured through
+`COLONIST_COMPACT256_PACKAGE` or `CATAN_BOT_COMPACT256_PACKAGE`, including runtime
+symlinks under `runs/` such as `runs/colonist-v13-repeat.4gLqYD/recovered-compact256`.
+Only remove a runtime or a configured link if the user explicitly requests
+that specific removal.
+
 ## Production V9 full-game comparisons
 
 For new V9 full-game policy comparisons, use `python -m catan_bot.v9_research`

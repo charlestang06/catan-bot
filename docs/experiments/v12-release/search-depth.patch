@@ -1,0 +1,128 @@
+--- a/Agents/MCTS/ISearchTree.cs
++++ b/Agents/MCTS/ISearchTree.cs
+@@ -6,7 +6,7 @@
+     /// <summary>
+     /// A leaf the search selected: the tree's node (opaque to the search) and the state to evaluate there
+     /// </summary>
+-    public readonly record struct SearchLeaf(object Node, GameState State);
++    public readonly record struct SearchLeaf(object Node, GameState State, int Actions, int Turns);
+ 
+     /// <summary>
+     /// An agent whose search can be shown while it thinks: the root moves of its current tree and the position they belong to
+--- a/Agents/MCTS/ISMCTSTree.cs
++++ b/Agents/MCTS/ISMCTSTree.cs
+@@ -332,6 +332,7 @@
+             GameState world = DrawWorld(random);
+ 
+             ISNode node = RootNode;
++            int actions = 0, turns = 0;
+             while (!world.HasEnded && node.Visits > 0)
+             {
+                 List<Action> legal = Legal(node, world);
+@@ -343,11 +344,13 @@
+                 // repeats and the game's own random numbers stay untouched); the tree follows it as the seat sees it
+                 Action move = chosen.IsChance ? DrawOutcome(chosen.Move!, world, random) : chosen.Move!.Clone();
+                 move.Apply(world);
++                actions++;
++                if (move is EndTurnAction) turns++;
+                 node = chosen.IsChance ? chosen.Outcome(BranchHiddenOutcomes ? move : move.RedactedFor(OwnerIndex)) : chosen;
+             }
+ 
+             for (ISNode? pending = node; pending != null; pending = pending.Parent) pending.MarkPendingVisit();
+-            return new SearchLeaf(node, world);
++            return new SearchLeaf(node, world, actions, turns);
+         }
+ 
+         /// <summary>
+--- a/Agents/MCTS/MCTSTree.cs
++++ b/Agents/MCTS/MCTSTree.cs
+@@ -139,7 +139,14 @@
+             }
+ 
+             MarkPendingPath(leafNode);
+-            return new SearchLeaf(leafNode, stateAtLeaf);
++            int actions = 0, turns = 0;
++            for (MCTSNode node = leafNode; node != RootNode && node.Parent != null; node = node.Parent)
++            {
++                if (node.IsOutputRandomnessGroup || node.LastAction == null) continue;
++                actions++;
++                if (node.LastAction is EndTurnAction) turns++;
++            }
++            return new SearchLeaf(leafNode, stateAtLeaf, actions, turns);
+         }
+ 
+         // Priors waiting for the node's expansion count too: a new root holds its noised priors there, which its own
+--- a/Agents/MCTS/MCTSSearch.cs
++++ b/Agents/MCTS/MCTSSearch.cs
+@@ -11,7 +11,7 @@
+     /// the time spent selecting, evaluating and backpropagating (evaluation overlaps the other two) and waiting for evaluations
+     /// </summary>
+     public record SearchStatistics(long Iterations, long DistinctLeaves, double Seconds, double SelectionSeconds, double EvaluationSeconds, double BackpropagationSeconds,
+-        double EvaluationWaitSeconds)
++        double EvaluationWaitSeconds, int MaxActions, double MeanActions, int MaxTurns, double MeanTurns)
+     {
+         public double IterationsPerSecond => Iterations / Seconds;
+         public double DistinctLeafShare => Iterations == 0 ? 0 : (double)DistinctLeaves / Iterations;
+@@ -167,11 +167,19 @@
+             LeafBatch? evaluatedBatch = null;
+             Task<BatchResults>? evaluation = null;
+ 
+-            long iterationCounter = 0;
++            long iterationCounter = 0, actionDepthSum = 0, turnDepthSum = 0;
++            int maxActions = 0, maxTurns = 0;
+             int batchesForRoot = 0;
+             do
+             {
+                 LeafBatch selectedBatch = SelectBatch(tree);
++                foreach (SearchLeaf leaf in selectedBatch.Leaves)
++                {
++                    actionDepthSum += leaf.Actions;
++                    turnDepthSum += leaf.Turns;
++                    maxActions = Math.Max(maxActions, leaf.Actions);
++                    maxTurns = Math.Max(maxTurns, leaf.Turns);
++                }
+ 
+                 BatchResults? previousResults = null;
+                 if (evaluation != null)
+@@ -203,7 +211,8 @@
+ 
+             LastSearch = new SearchStatistics(iterationCounter, _distinctLeaves, stopwatch.Elapsed.TotalSeconds,
+                 _selectionTime.Elapsed.TotalSeconds, _evaluationTime.Elapsed.TotalSeconds, _backpropagationTime.Elapsed.TotalSeconds,
+-                _evaluationWaitTime.Elapsed.TotalSeconds);
++                _evaluationWaitTime.Elapsed.TotalSeconds, maxActions, (double)actionDepthSum / iterationCounter,
++                maxTurns, (double)turnDepthSum / iterationCounter);
+         }
+ 
+         /// <summary>
+--- a/OpenSeat/SeatAgent.cs
++++ b/OpenSeat/SeatAgent.cs
+@@ -413,7 +413,13 @@
+             _decisions++;
+             JsonArray legal = decide["legal"]!.AsArray();
+             HashSet<string> allowed = legal.Select(OSPCodec.Canonical).ToHashSet();
+-            JsonNode Answer(JsonNode move) => new JsonObject { ["type"] = "decide", ["game_id"] = decide["game_id"]!.DeepClone(), ["n"] = decide["n"]!.DeepClone(), ["action"] = move.DeepClone() };
++            JsonObject? searchDepth = null;
++            JsonNode Answer(JsonNode move)
++            {
++                var answer = new JsonObject { ["type"] = "decide", ["game_id"] = decide["game_id"]!.DeepClone(), ["n"] = decide["n"]!.DeepClone(), ["action"] = move.DeepClone() };
++                if (searchDepth != null) answer["search_depth"] = searchDepth;
++                return answer;
++            }
+ 
+             if (decide["state"] is JsonNode referees && (_stale || _replica!.FirstDifference(referees, $"move {decide["n"]}") is not null))
+             {
+@@ -478,6 +484,14 @@
+             // A new statistics object means a search ran for this decision (the last one stays when Act needs none)
+             if (_agent.LastSearch is SearchStatistics search && !ReferenceEquals(search, previous))
+             {
++                searchDepth = new JsonObject
++                {
++                    ["visits"] = search.Iterations,
++                    ["max_actions"] = search.MaxActions,
++                    ["mean_actions"] = search.MeanActions,
++                    ["max_turns"] = search.MaxTurns,
++                    ["mean_turns"] = search.MeanTurns,
++                };
+                 _searches++;
+                 _iterations += search.Iterations;
+                 _distinctLeaves += search.DistinctLeaves;
