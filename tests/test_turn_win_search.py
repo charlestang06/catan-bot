@@ -68,6 +68,29 @@ def test_live_v13_finishes_through_guaranteed_bank_stock_without_using_estimates
     assert policy.act(known_total) is known_total.legal_actions[0]
 
 
+def test_live_v13_uses_year_of_plenty_for_a_proven_city_finish():
+    base = _view()
+    plenty = Action("PLAY_YEAR_OF_PLENTY", resource="WHEAT", second_resource="WHEAT")
+    end = Action("END_TURN")
+    own = replace(base.players[0], resource_count=3, development_count=1)
+    estimate = replace(
+        base,
+        hand=(0, 0, 0, 0, 3),
+        development=(0, 1, 0, 0, 0),
+        players=(own, *(replace(rival, resource_count=6) for rival in base.players[1:])),
+        bank=(15, 15, 15, 15, 14),
+        legal_actions=(plenty, end),
+    )
+    enough = replace(
+        estimate,
+        players=(own, *(replace(rival, resource_count=5) for rival in base.players[1:])),
+    )
+
+    assert LiveV13._winning_route(estimate) is None
+    assert LiveV13._winning_route(enough) == (plenty, Action("BUILD_CITY", target=0))
+    assert LiveV13._winning_route(replace(enough, context=replace(enough.context, has_rolled=False))) is None
+
+
 def test_tied_longest_road_preserves_rival_incumbent():
     view = _view(points=8)
     road = Action("BUILD_ROAD", target=4)

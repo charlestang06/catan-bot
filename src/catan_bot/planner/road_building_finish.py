@@ -8,9 +8,9 @@ from dataclasses import replace
 from ..board import RulesConfig
 from ..consequences import PUBLIC_BUILD_COSTS
 from ..contracts import DEVELOPMENT_CARDS, Action, Observation, Road
-from .public_turn_planner import PlannedStep, _PublicContract
-from .race_to_ten import _as_intention, _PublicRace
-from .turn_win_search import _Position, _project
+from .public_turn_planner import _PublicContract
+from .race_to_ten import _PublicRace
+from .turn_win_search import _Position, _winning_paid_build
 
 _STANDARD = RulesConfig.standard()
 _CARD = Action("PLAY_ROAD_BUILDING")
@@ -38,27 +38,6 @@ def _eligible(view: Observation) -> bool:
         and 1 <= view.rules.victory_points - view.own_victory_points <= 3
         and sum(p.has_longest_road for p in view.players) <= 1
     )
-
-
-def _paid_build(turn: _PublicRace, prior: _Position) -> Action | None:
-    """Exactly one funded and stock-backed build after the free effect resolves."""
-    state = prior.state
-    shape = turn._geometry(state.buildings, state.roads)
-    for kind, stock, targets in (
-        ("BUILD_CITY", state.cities_left, shape.cities),
-        ("BUILD_SETTLEMENT", state.settlements_left, shape.sites),
-        ("BUILD_ROAD", state.roads_left, shape.edges),
-    ):
-        if stock <= 0 or any(
-            held < cost for held, cost in zip(state.hand, PUBLIC_BUILD_COSTS[kind], strict=True)
-        ):
-            continue
-        for target in targets:
-            step = PlannedStep(kind, target)
-            after = _project(turn, prior, step)
-            if after is not None and turn.points(after.state, after.holder) >= turn.target:
-                return _as_intention(step)
-    return None
 
 
 def find_road_building_finish(view: Observation) -> tuple[Action, ...] | None:
@@ -125,7 +104,7 @@ def find_road_building_finish(view: Observation) -> tuple[Action, ...] | None:
                     seen.add((pos, left - 1))
                     queue.append((pos, left - 1, path))
         elif prior != initial and context.has_rolled:
-            paid = _paid_build(turn, prior)
+            paid = _winning_paid_build(turn, prior)
             if paid is not None:
                 return (*route, paid)
     return None

@@ -19,7 +19,7 @@ from ...contracts import DEVELOPMENT_CARDS, ZERO, Action, TradeOffer, resource_v
 from ...dynamic_market import QuoteRequest
 from ...planner.immediate_turn_win import immediate_win_action
 from ...planner.road_building_finish import find_road_building_finish
-from ...planner.turn_win_search import search_turn_win
+from ...planner.turn_win_search import find_year_of_plenty_finish, search_turn_win
 from ..errors import PerceptionError
 from ..observation_io import observation_to_dict
 from .hand_memory import OpponentHandMemory
@@ -297,8 +297,9 @@ class LiveV13:
             if action.kind != "MARITIME_TRADE"
             or all(need <= stock for need, stock in zip(action.receive, guaranteed, strict=True))
         )
-        proof = search_turn_win(replace(view, bank=None, legal_actions=legal)).proof
-        return proof.route if proof is not None else None
+        planning_view = replace(view, bank=None, legal_actions=legal)
+        proof = search_turn_win(planning_view).proof
+        return proof.route if proof is not None else find_year_of_plenty_finish(planning_view)
 
     def act(self, view):
         if len(view.legal_actions) == 1:

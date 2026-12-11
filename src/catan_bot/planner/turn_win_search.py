@@ -29,6 +29,8 @@ _ROAD_COST = PUBLIC_BUILD_COSTS["BUILD_ROAD"]
 _SETTLEMENT_COST = PUBLIC_BUILD_COSTS["BUILD_SETTLEMENT"]
 _CITY_COST = PUBLIC_BUILD_COSTS["BUILD_CITY"]
 _MAX_NODES = 1536
+_PLENTY = "PLAY_YEAR_OF_PLENTY"
+_PLENTY_INDEX = DEVELOPMENT_CARDS.index("YEAR_OF_PLENTY")
 
 
 @dataclass(frozen=True)
@@ -63,7 +65,7 @@ class TurnWinDecision:
     nodes: int = 0
 
 
-def _supports_proof(view: Observation) -> bool:
+def _supports_proof(view: Observation, *, allow_year_of_plenty: bool = False) -> bool:
     if not _context_supported(view) or view.rules != RulesConfig.standard():
         return False
     if len(view.players) != 4 or {player.player_id for player in view.players} != set(range(4)):
@@ -80,13 +82,15 @@ def _supports_proof(view: Observation) -> bool:
     if sum(player.has_longest_road for player in view.players) > 1:
         return False
     return any(
-        action.kind in _DETERMINISTIC or action.kind == "PLAY_KNIGHT_CARD"
+        action.kind in _DETERMINISTIC
+        or action.kind == "PLAY_KNIGHT_CARD"
+        or (allow_year_of_plenty and action.kind == _PLENTY)
         for action in view.legal_actions
     )
 
 
-def _public_turn(view: Observation) -> _PublicRace | None:
-    if not _supports_proof(view):
+def _public_turn(view: Observation, *, allow_year_of_plenty: bool = False) -> _PublicRace | None:
+    if not _supports_proof(view, allow_year_of_plenty=allow_year_of_plenty):
         return None
     try:
         return _PublicRace(view)
@@ -110,6 +114,62 @@ def _project(turn: _PublicRace, position: _Position, step: PlannedStep) -> _Posi
     if after is None:
         return None
     return _Position(after, turn._award_after(after, position.holder, step.kind))
+
+
+def _winning_paid_build(turn: _PublicRace, prior: _Position) -> Action | None:
+    state = prior.state
+    shape = turn._geometry(state.buildings, state.roads)
+    for kind, stock, targets in (
+        ("BUILD_CITY", state.cities_left, shape.cities),
+        ("BUILD_SETTLEMENT", state.settlements_left, shape.sites),
+        ("BUILD_ROAD", state.roads_left, shape.edges),
+    ):
+        if stock <= 0 or any(
+            held < cost for held, cost in zip(state.hand, PUBLIC_BUILD_COSTS[kind], strict=True)
+        ):
+            continue
+        for target in targets:
+            step = PlannedStep(kind, target)
+            after = _project(turn, prior, step)
+            if after is not None and turn.points(after.state, after.holder) >= turn.target:
+                return _as_intention(step)
+    return None
+
+
+def find_year_of_plenty_finish(view: Observation) -> tuple[Action, Action] | None:
+    """Find an executable card draw that guarantees one winning paid build."""
+    if view.context.has_played_development_card or not any(
+        action.kind == _PLENTY for action in view.legal_actions
+    ):
+        return None
+    turn = _public_turn(view, allow_year_of_plenty=True)
+    if turn is None or not view.development[_PLENTY_INDEX]:
+        return None
+    state = turn.initial
+    draw_count = min(2, sum(view.rules.bank_resources) - sum(p.resource_count for p in view.players))
+    for action in view.legal_actions:
+        if (
+            action.kind != _PLENTY
+            or action.resource not in RESOURCES
+            or action.second_resource not in (None, *RESOURCES)
+        ):
+            continue
+        selected = (action.resource, action.second_resource)
+        draw = tuple(selected.count(resource) for resource in RESOURCES)
+        if sum(draw) != draw_count or any(
+            need > stock for need, stock in zip(draw, state.bank_lower, strict=True)
+        ):
+            continue
+        received = replace(
+            state,
+            hand=tuple(held + need for held, need in zip(state.hand, draw, strict=True)),
+            bank_lower=tuple(stock - need for stock, need in zip(state.bank_lower, draw, strict=True)),
+            bank_upper=tuple(stock - need for stock, need in zip(state.bank_upper, draw, strict=True)),
+        )
+        position = _Position(received, turn.holder)
+        if (winning := _winning_paid_build(turn, position)) is not None:
+            return action, winning
+    return None
 
 
 def _proof(
