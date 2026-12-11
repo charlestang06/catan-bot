@@ -18,10 +18,12 @@ from tempfile import NamedTemporaryFile
 from time import time_ns
 from uuid import UUID, uuid4
 
+from ...contracts import DEVELOPMENT_CARDS
 from ..observation_io import observation_to_dict
 
 FORMAT = "catan-colonist-replay"
 VERSION = 1
+_NATIVE_DEVELOPMENT = {"play_knight", "play_year_of_plenty", "play_monopoly", "play_road_building"}
 
 
 def _source_identity():
@@ -191,12 +193,23 @@ def gameplay_summary(header, timeline):
     offer_sizes = Counter()
     visible_offers = set()
     wait_reasons = Counter()
+    development_menus = Counter()
+    development_selections = Counter()
+    own_cards = None
     result = None
     for row in timeline:
         if row["kind"] == "game_end":
             result = row
         elif row["kind"] == "wait" and row.get("action") and row.get("reason"):
             wait_reasons[(row["action"], row["reason"])] += 1
+        elif row["kind"] == "frame":
+            own_cards = row["observation"]["observation"]["development"]
+        elif row["kind"] == "native_request" and row["payload"].get("type") == "decide":
+            development_menus.update({move[0] for move in row["payload"]["legal"]} & _NATIVE_DEVELOPMENT)
+        elif row["kind"] == "native_reply" and row["payload"].get("type") == "decide":
+            action = row["payload"].get("action")
+            if action and action[0] in _NATIVE_DEVELOPMENT:
+                development_selections[action[0]] += 1
         elif row["kind"] == "execution":
             action = row["action"]
             actions.setdefault(action["kind"], Counter())[row["status"]] += 1
@@ -213,6 +226,11 @@ def gameplay_summary(header, timeline):
         "url": header["url"],
         "result": result,
         "actions": actions,
+        "development_at_last_frame": (
+            dict(zip(DEVELOPMENT_CARDS, own_cards, strict=True)) if own_cards is not None else None
+        ),
+        "native_development_menus": development_menus,
+        "native_development_selections": development_selections,
         "posted_offer_sizes": [
             {"cards_offered": give, "cards_requested": receive, "count": count}
             for (give, receive), count in sorted(offer_sizes.items())
