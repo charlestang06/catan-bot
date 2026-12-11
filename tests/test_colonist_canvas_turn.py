@@ -124,6 +124,11 @@ def test_group_trade_prompt_binds_incoming_offer_to_latest_visible_roller():
     guest_roll = _feed("Guest rolled ", _icon("dice_2"), _icon("dice_3"))
     assert _trade_turn_color((guest, rival), guest, (offer,), blue_roll) == "blue"
     assert _trade_turn_color((guest, rival), guest, (offer,), guest_roll) is None
+    empty = normalize_snapshot(())
+    assert _trade_turn_color((guest, rival), guest, (offer,), empty, previous_turn_color="blue") == "blue"
+    assert _trade_turn_color((guest, rival), guest, (), empty, previous_turn_color="blue") == "blue"
+    assert _trade_turn_color((guest, rival), guest, (offer,), empty, previous_turn_color="red") is None
+    assert _trade_turn_color((guest, rival), guest, (offer,), empty, previous_turn_color="orange") is None
 
 
 def test_closed_accepted_offer_can_be_verified_from_exact_public_and_private_changes():

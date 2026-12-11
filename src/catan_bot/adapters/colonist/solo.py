@@ -218,6 +218,7 @@ class OfficialSoloTransport(PlaywrightTransport):
         self.match_url = page.url
         self.roster = self._roster()
         self._guest_name = None
+        self._last_normal_turn_color = None
         self._offer_nodes = []
         self._offer_serial = 0
 
@@ -345,7 +346,7 @@ class OfficialSoloTransport(PlaywrightTransport):
             snapshot.dispose()
         self._check_read()
         try:
-            ledger = parse_ledger(raw)
+            ledger = parse_ledger(raw, previous_turn_color=self._last_normal_turn_color)
         except PerceptionError as error:
             raise PerceptionPending(str(error)) from error
         guest = next(player for player in ledger.players if player.guest)
@@ -360,6 +361,8 @@ class OfficialSoloTransport(PlaywrightTransport):
                 replace(player, name=self._guest_name) if player.guest else player
                 for player in ledger.players
             ))
+        if ledger.prompt in ("Roll Dice", "Your Turn") or ledger.prompt.endswith((" is rolling dice", "'s Turn")):
+            self._last_normal_turn_color = ledger.turn_color
         return ledger, scene
 
     def _bind_offer_nodes(self, offers, nodes):

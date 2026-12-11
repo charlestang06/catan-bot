@@ -584,7 +584,7 @@ def _bank_counts(counts, players, hand, prompt, feed):
     return tuple(bank), deck
 
 
-def parse_ledger(raw) -> CanvasLedger:
+def parse_ledger(raw, *, previous_turn_color=None) -> CanvasLedger:
     prompts = {
         (" ".join((status["text"] or "").split()), status["color"])
         for status in raw["status"]
@@ -646,7 +646,7 @@ def parse_ledger(raw) -> CanvasLedger:
         # still owns the turn. Only the host of that offer can withdraw it.
         prompt, color = "Players Answering Trade", guest.color
     if color is None and prompt == "Players Answering Trade":
-        color = _trade_turn_color(players, guest, offers, feed)
+        color = _trade_turn_color(players, guest, offers, feed, previous_turn_color=previous_turn_color)
     if color is None and prompt == "Other Players Discarding":
         roll = _latest_visible_roll(players, feed)
         if roll is not None and roll.actor is not None and sum(roll.dice) == 7:
@@ -781,7 +781,7 @@ def _robbery(dialog):
     return CanvasRobbery(choices, tuple(confirm) if confirm is not None else None)
 
 
-def _trade_turn_color(players, guest, offers, feed):
+def _trade_turn_color(players, guest, offers, feed, *, previous_turn_color=None):
     if any(
         row.proposer == guest.color and row.recipient is None and row.withdraw is not None
         for row in offers
@@ -789,11 +789,16 @@ def _trade_turn_color(players, guest, offers, feed):
         # The guest's withdraw control identifies their posted primary offer.
         return guest.color
     proposers = {row.proposer for row in offers if row.recipient == guest.color}
-    if not proposers:
-        return None
     roll = _latest_visible_roll(players, feed)
     if roll is not None and roll.actor is not None and players[roll.actor].color in proposers:
         return players[roll.actor].color
+    # The latest roll can scroll out while several offers are answered.
+    # An earlier named opponent turn still corroborates the matching offer.
+    if (
+        any(player.color == previous_turn_color and not player.guest for player in players)
+        and (not proposers or previous_turn_color in proposers)
+    ):
+        return previous_turn_color
     return None
 
 

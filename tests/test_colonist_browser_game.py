@@ -680,6 +680,7 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
     group_prompt = {**raw, "status": [{"text": "Players Answering Trade", "color": None}]}
     with pytest.raises(PerceptionError, match="player color is missing"):
         parse_ledger(group_prompt)
+    assert parse_ledger(group_prompt, previous_turn_color="blue").turn_color == "blue"
     group_prompt["offers"] = [{
         "row_id": "offer", "proposer": "red", "partners": [], "withdraw": [[20, 40]],
         "give": [["card_lumber", "1"]], "receive": [["card_brick", "1"]],
