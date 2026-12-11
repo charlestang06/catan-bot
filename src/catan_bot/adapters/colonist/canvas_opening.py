@@ -272,6 +272,7 @@ class OpeningFrames:
         self.receipts = CanvasReceipts()
         self.stock = StockTracker()
         self.development = DevelopmentTurn()
+        self.replay_archive = None
         self.intent = None
         self._position = None
         self.market = None
@@ -314,6 +315,8 @@ class OpeningFrames:
 
     def click(self, x, y):
         self.transport.click(x, y)
+        if self.replay_archive is not None:
+            self.replay_archive.record("browser_click", {"point": (x, y)})
 
     def click_stage(self, stage):
         started_at = monotonic()

@@ -11,6 +11,7 @@ from uuid import uuid4
 
 from ...contracts import Action
 from ..calibration import ScreenCalibration
+from ..observation_io import observation_to_dict
 from ..errors import PerceptionError, PerceptionPending
 from .bridge_worker import RELOAD_EXIT
 from .browser import PlaywrightSession
@@ -39,6 +40,7 @@ def watch_seat(
     recover_advanced_turn=None,
     decision_audit=None,
     on_observation=None,
+    replay_archive=None,
 ):
     """Yield outcomes, with an optional human handback after a stalled decision."""
     if type(max_actions) is not int or max_actions < 1:
@@ -107,6 +109,9 @@ def watch_seat(
                 continue
             except PerceptionError as error:
                 if handoff is None:
+                    if replay_archive is not None:
+                        replay_archive.record("worker_error", {"reason": str(error)})
+                        replay_archive.failure_evidence(adapter.last_replay_evidence, str(error))
                     raise
                 recover(str(error))
                 continue
@@ -173,7 +178,11 @@ def watch_seat(
                 # The staged adapter reads again before handing the menu to the model.
                 if current != self.expected:
                     raise PerceptionPending("the watched decision changed before input")
+                if replay_archive is not None:
+                    replay_archive.record("policy_observation", {"observation": observation_to_dict(current)})
                 self.selected = policy.act(current)
+                if replay_archive is not None:
+                    replay_archive.record("policy_selected", {"version": current.context.version, "action": asdict(self.selected) if isinstance(self.selected, Action) else None})
                 if decision_audit is not None:
                     decision_audit("decision_selected", {
                         "version": current.context.version,
@@ -206,8 +215,11 @@ def watch_seat(
             continue
         if outcome.status == "pending":
             pending.add(key)
-        if outcome.status in ("blocked", "ambiguous") and recover_on_next_turn(view, outcome):
-            continue
+        if outcome.status in ("blocked", "ambiguous"):
+            if replay_archive is not None:
+                replay_archive.failure_evidence(adapter.last_replay_evidence, outcome.reason)
+            if recover_on_next_turn(view, outcome):
+                continue
         yield outcome
         if outcome.status in ("blocked", "ambiguous"):
             if handoff is None:
@@ -256,6 +268,7 @@ def run_watcher(
     report_waits=False,
     resume_advanced_turn=None,
     publish_preview=None,
+    replay_archive=None,
 ):
     committed = 0
     human_interventions = 0
@@ -274,13 +287,15 @@ def run_watcher(
         nonlocal last_report
         now = monotonic()
         if now - last_report >= 5:
+            if replay_archive is not None:
+                replay_archive.record("wait", {"status": status, "action": action, "reason": reason})
             if audit_run is None:
                 print(json.dumps({"status": status, "action": action, "reason": reason}), flush=True)
             else:
                 report_decision(status, {"action": action, "reason": reason})
             last_report = now
 
-    on_wait = report_wait if report_waits or audit_run is not None else None
+    on_wait = report_wait if report_waits or audit_run is not None or replay_archive is not None else None
 
     def checkpoint():
         nonlocal checkpoint_reached
@@ -300,6 +315,7 @@ def run_watcher(
             handoff_after=human_handoff.after if human_handoff is not None else None,
             progress_timeout=(args.idle_timeout or (12 if report_waits else None)) if persistent_actions else None,
             on_wait=on_wait,
+            replay_archive=replay_archive,
         )
         raw_policy = create(args.seat)
         prepare_preview = getattr(raw_policy, "preview_search", None)
@@ -309,10 +325,16 @@ def run_watcher(
             extras.callback(preview.close)
         if audit_run is not None and hasattr(raw_policy, "decision_audit"):
             raw_policy.decision_audit = report_decision
+        if replay_archive is not None and hasattr(raw_policy, "replay_audit"):
+            raw_policy.replay_audit = replay_archive.record
+            replay_archive.record("policy_identity", raw_policy.replay_identity)
         finish = getattr(raw_policy, "finish_game", None)
 
         def recover(view, reason, result):
             nonlocal human_interventions
+            if replay_archive is not None:
+                replay_archive.record("handoff", {"reason": reason})
+                replay_archive.failure_evidence(adapter.last_replay_evidence, reason)
             resumed = human_handoff.recover(raw_policy, view, reason, result)
             human_interventions += 1
             return resumed
@@ -327,6 +349,10 @@ def run_watcher(
                 )
             except PerceptionError:
                 return None
+            if replay_archive is not None:
+                replay_archive.record("recovery", {
+                    "reason": outcome.reason, "action": asdict(outcome.action), "version": outcome.starting_version,
+                })
             print(json.dumps({
                 "status": "recovered_from_verified_state",
                 "action": outcome.action.kind,
@@ -351,8 +377,15 @@ def run_watcher(
             recover_advanced_turn=recover_advanced_turn if resume_advanced_turn else None,
             decision_audit=report_decision if audit_run is not None else None,
             on_observation=preview.observe if preview is not None else None,
+            replay_archive=replay_archive,
         ):
             action = result.action
+            if replay_archive is not None:
+                replay_archive.record("execution", {
+                    "status": result.status, "action": asdict(action), "version": result.starting_version,
+                    "reason": result.reason, "evidence": result.evidence,
+                    "observation": observation_to_dict(result.observation) if result.observation is not None else None,
+                }, sync=result.status in ("blocked", "ambiguous") or action.kind == "END_TURN")
             trade = {}
             if action.kind in ("OFFER_TRADE", "COUNTER_TRADE", "ACCEPT_TRADE",
                                "FINALIZE_TRADE", "ACCEPT_COUNTER_TRADE"):
@@ -390,6 +423,10 @@ def run_watcher(
         if terminal_score is not None and (score := terminal_score()) is not None:
             report["winner_score"] = score
         print(json.dumps(report), flush=True)
+        if replay_archive is not None:
+            replay_archive.record("game_end", report, sync=True)
+            path = replay_archive.finish()
+            print(json.dumps({"status": "replay_archived", "path": str(path)}), flush=True)
         return 0
     if require_all and (committed < args.actions or terminal_winner is not None):
         reason = getattr(reader, "pending_reason", None)

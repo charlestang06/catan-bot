@@ -1,0 +1,210 @@
+"""Durable, compressed logs of observed Colonist games and policy exchanges."""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+from base64 import b64encode
+from collections import Counter
+from dataclasses import asdict
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from time import time_ns
+from uuid import UUID, uuid4
+
+from ..observation_io import observation_to_dict
+
+FORMAT = "catan-colonist-replay"
+VERSION = 1
+
+
+def _source_identity():
+    root = Path(__file__).resolve().parents[4]
+    try:
+        def git(*args):
+            return subprocess.check_output(("git", *args), cwd=root, stderr=subprocess.DEVNULL)
+        revision = git("rev-parse", "HEAD").decode().strip()
+        diff = git("diff", "--binary", "HEAD")
+        untracked = git("ls-files", "--others", "--exclude-standard", "-z", "--", "src")
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    digest = hashlib.sha256(diff)
+    for path in filter(None, untracked.split(b"\0")):
+        contents = (root / os.fsdecode(path)).read_bytes()
+        digest.update(path + b"\0" + hashlib.sha256(contents).digest())
+    return {"revision": revision, "worktree_sha256": digest.hexdigest()}
+
+
+def _digest(stream):
+    return hashlib.file_digest(stream, "sha256").digest()
+
+
+class MatchArchive:
+    def __init__(self, directory: Path, match_url: str, *, seat: int, policy: str, checkpoint=None):
+        directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        match_id = uuid4().hex
+        if checkpoint is not None and checkpoint.exists():
+            previous = json.loads(checkpoint.read_text())
+            if previous["url"] == match_url and previous["seat"] == seat:
+                match_id = UUID(previous["id"]).hex
+        self.path = directory / f"{match_id}.jsonl"
+        self.worker = uuid4().hex
+        self._previous_frame = None
+        self._previous_ledger = None
+        self._last_turn = None
+        self._last_evidence = None
+        if self.path.with_suffix(".jsonl.gz").exists():
+            # A verified terminal can be followed by a crash before the bridge clears the pin.
+            match_id = uuid4().hex
+            self.path = directory / f"{match_id}.jsonl"
+        self.stream = open(os.open(self.path, os.O_RDWR | os.O_CREAT | os.O_APPEND, 0o600), "r+b")
+        try:
+            size = self.stream.seek(0, os.SEEK_END)
+            # A killed writer can leave a partial last record. Keep every complete record.
+            while size:
+                self.stream.seek(max(0, size - 8192))
+                block = self.stream.read(min(size, 8192))
+                newline = block.rfind(b"\n")
+                if newline >= 0:
+                    self.stream.truncate(max(0, size - 8192) + newline + 1)
+                    break
+                size -= len(block)
+            else:
+                self.stream.truncate(0)
+                self.record("match", {
+                    "format": FORMAT, "schema": VERSION, "match_id": match_id,
+                    "url": match_url, "seat": seat,
+                }, sync=True)
+            if size:
+                self.stream.seek(0)
+                header = json.loads(self.stream.readline())
+                if (header.get("format"), header.get("schema"), header.get("match_id"),
+                    header.get("url"), header.get("seat")) != (FORMAT, VERSION, match_id, match_url, seat):
+                    raise ValueError("archive header does not match the attached game")
+            if checkpoint is not None:
+                staged = checkpoint.with_suffix(".tmp")
+                staged.write_text(json.dumps({"id": match_id, "url": match_url, "seat": seat}))
+                staged.replace(checkpoint)
+            self.record("worker", {
+                "policy": policy, "python": sys.version.split()[0], "source": _source_identity(),
+            }, sync=True)
+        except BaseException:
+            self.stream.close()
+            raise
+
+    def record(self, kind, fields, *, sync=False):
+        row = {"kind": kind, "worker": self.worker, "time_ns": time_ns(), **fields}
+        self.stream.write((json.dumps(row, separators=(",", ":"), allow_nan=False) + "\n").encode())
+        self.stream.flush()
+        if sync:
+            os.fsync(self.stream.fileno())
+
+    def ledger(self, ledger):
+        if ledger != self._previous_ledger:
+            self._previous_ledger = ledger
+            self.record("visible_ledger", {"ledger": asdict(ledger)})
+
+    def frame(self, frame):
+        view = frame.capture.observation
+        signature = (view, frame.ui, frame.controls, frame.stages, frame.capture.stable, frame.capture.target_mode)
+        if signature == self._previous_frame:
+            return
+        self._previous_frame = signature
+        turn = (view.context.turn_number, view.context.turn_owner)
+        self.record("frame", {
+            "observation": observation_to_dict(view), "ui": asdict(frame.ui),
+            "controls": [asdict(control) for control in frame.controls],
+            "stages": [asdict(stage) for stage in frame.stages],
+            "stable": frame.capture.stable, "target_mode": frame.capture.target_mode,
+            "capture_sha256": frame.capture.screenshot_sha256,
+        }, sync=turn != self._last_turn)
+        self._last_turn = turn
+
+    def failure_evidence(self, evidence, reason):
+        if evidence is None:
+            return
+        digest = hashlib.sha256(evidence).hexdigest()
+        if digest == self._last_evidence:
+            return
+        self._last_evidence = digest
+        self.record("failure_evidence", {
+            "reason": reason, "sha256": digest, "base64": b64encode(evidence).decode("ascii"),
+        })
+
+    def close(self):
+        if not self.stream.closed:
+            try:
+                os.fsync(self.stream.fileno())
+            finally:
+                self.stream.close()
+
+    def finish(self):
+        self.close()
+        target = self.path.with_suffix(".jsonl.gz")
+        staged = NamedTemporaryFile(dir=target.parent, prefix=f".{target.name}.", delete=False)
+        temporary = Path(staged.name)
+        try:
+            with staged:
+                with gzip.GzipFile(fileobj=staged, mode="wb", filename="", mtime=0) as packed, self.path.open("rb") as raw:
+                    shutil.copyfileobj(raw, packed)
+                staged.flush()
+                os.fsync(staged.fileno())
+            with self.path.open("rb") as raw, gzip.open(temporary, "rb") as unpacked:
+                if _digest(raw) != _digest(unpacked):
+                    raise OSError("replay archive verification failed")
+            temporary.replace(target)
+            self.path.unlink()
+        finally:
+            temporary.unlink(missing_ok=True)
+        return target
+
+
+def records(path: Path):
+    compressed = path.suffix == ".gz"
+    open_archive = gzip.open if compressed else open
+    with open_archive(path, "rb") as stream:
+        header = json.loads(stream.readline())
+        if (header.get("kind"), header.get("format"), header.get("schema")) != ("match", FORMAT, VERSION):
+            raise ValueError("unsupported Colonist replay archive")
+        yield header
+        for line in stream:
+            if not line.endswith(b"\n"):
+                if compressed:
+                    raise ValueError("compressed replay ends inside a record")
+                break
+            yield json.loads(line)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--events", action="store_true", help="emit all records as JSONL")
+    mode.add_argument("--native-wire", action="store_true", help="emit exact native worker requests and replies")
+    args = parser.parse_args(argv)
+    try:
+        timeline = records(args.archive)
+        header = next(timeline)
+        if args.events or args.native_wire:
+            if args.events:
+                print(json.dumps(header))
+            for row in timeline:
+                if args.events or row["kind"] in ("native_request", "native_reply"):
+                    print(json.dumps(row))
+        else:
+            counts = Counter()
+            result = None
+            for row in timeline:
+                counts[row["kind"]] += 1
+                if row["kind"] == "game_end":
+                    result = row
+            print(json.dumps({"match_id": header["match_id"], "url": header["url"], "counts": counts, "result": result}))
+    except (OSError, ValueError, EOFError) as error:
+        parser.error(str(error))
+    return 0

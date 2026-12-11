@@ -50,6 +50,8 @@ class LiveV13:
         self.buyer_reviews = Counter()
         self.worker_log = None
         self.decision_audit = None
+        self.replay_audit = None
+        self.replay_identity = {}
         self.hand_memory = OpponentHandMemory()
 
     def observe_hand_evidence(self, view, events, offers, ids, *, continuous):
@@ -109,9 +111,19 @@ class LiveV13:
             ),
         )
 
+    def _send(self, request, *, version=None):
+        if self.replay_audit is not None:
+            self.replay_audit("native_request", {
+                "version": version, "browser_to_native_seat": self.seats, "payload": request,
+            })
+        self.worker.send(request)
+
     def _receive(self, timeout):
         try:
-            return self.worker.receive(timeout)
+            response = self.worker.receive(timeout)
+            if self.replay_audit is not None:
+                self.replay_audit("native_reply", {"payload": response})
+            return response
         except self.protocol.AgentFailure as error:
             raise PerceptionError(f"Compact256 worker failed: {error}") from error
 
@@ -157,13 +169,13 @@ class LiveV13:
             self.cleanup.callback(self.worker.close, wait=3)
             if (self.worker.name, self.worker.needs, self.worker.observe) != (self.compact.WORKER_NAME, "truth", True):
                 raise PerceptionError("the installed worker is not the released Compact256 worker")
-            self.worker.send({
+            self._send({
                 "type": "before", "game_id": self.game_id, "seat": seat, "players": 4,
                 "seed": 917406, "board": self.board.wire(view.robber_tile), "state": state,
                 "ruleset": {"preset": "catanatron", "player_trading": "rulebook",
                             "offer_limit": 3, "counteroffers": True},
                 "budget": {"decide_ms": self.compact.DECIDE_MS, "game_ms": None, "threads": 1, "gpu": True},
-            })
+            }, version=view.context.version)
             if self._receive(60 if timeout is None else timeout) != {"type": "ready", "game_id": self.game_id}:
                 raise PerceptionError("Compact256 could not initialize the visible Classic board")
         request = {
@@ -179,7 +191,7 @@ class LiveV13:
                 "native_actions": menu, "trade_options": trades, "offer": offer,
                 "browser_to_native_seat": seats,
             })
-        self.worker.send(request)
+        self._send(request, version=view.context.version)
         reply = self._receive(self.compact.DECIDE_MS / 1000 if timeout is None else timeout)
         if (reply.get("type"), reply.get("game_id"), reply.get("n")) != ("decide", self.game_id, self.sequence):
             raise PerceptionError(f"Compact256 could not decide: {reply.get('message', reply)}")
@@ -300,9 +312,16 @@ class LiveV13:
         native = None if choice[0] == "cancel" else options[choice[1]["partner"]]
         if not revisions:
             return native
-        choice, status = self.review(
-            view, quote, willing, counters, native, self._required_hands(view, required),
-        )
+        review_input = (view, quote, willing, counters, native, self._required_hands(view, required))
+        if self.replay_audit is None:
+            choice, status = self.review(*review_input)
+        else:
+            choice, status = self.review(*review_input, audit=self.replay_audit)
+            self.replay_audit("buyer_selection", {
+                "version": view.context.version, "status": status,
+                "native": asdict(native) if native is not None else None,
+                "selected": asdict(choice) if choice is not None else None,
+            })
         self.buyer_reviews[status] += 1
         return choice
 
@@ -310,7 +329,7 @@ class LiveV13:
         if self.worker is None:
             # A resumed CLI can attach to a score the site already posted.
             return {"policy": "v13", "native_decisions": 0, "buyer_reviews": {}}
-        self.worker.send({
+        self._send({
             "type": "after", "game_id": self.game_id, "winner": self.seats[winner], "truncated": False,
         })
         self.worker.close(wait=3)
@@ -331,7 +350,7 @@ def _released_review(name):
     buyer = import_module(f"{name}.adapters.native_singleton_buyer")
     pricing = import_module(f"{name}.adapters.native_counter_price")
     reader = import_module(f"{name}.adapters.observation_io").view_from_dict
-    buyer.singleton_identity()
+    buyer_identity = buyer.singleton_identity()
     service = None
 
     def ask(request):
@@ -340,7 +359,7 @@ def _released_review(name):
             service = buyer.warm_native_trade(model_name=buyer.VALUE_GPTQ)
         return service.ask(request)
 
-    def review(view, quote, willing, counters, native, required):
+    def review(view, quote, willing, counters, native, required, *, audit=None):
         willing = tuple(seat for seat in quote.audience if seat in willing)
         counter_by_seat = {offer.proposer: offer for offer in counters}
         counters = tuple(counter_by_seat[seat] for seat in quote.audience if seat in counter_by_seat)
@@ -379,14 +398,24 @@ def _released_review(name):
             fallback = next(wire for wire, public in public_options.items() if public == native)
         else:
             fallback = None if native is None else contracts.TradeOffer(**asdict(native))
-        result = buyer.review_menu(visible, proposal, willing, counter_options, fallback, ask)
+        def score(request):
+            if audit is not None:
+                audit("scorer_request", {"version": view.context.version, "payload": request})
+            response = ask(request)
+            if audit is not None:
+                audit("scorer_reply", {"version": view.context.version, "payload": response})
+            return response
+
+        result = buyer.review_menu(visible, proposal, willing, counter_options, fallback, score)
+        if audit is not None:
+            audit("buyer_review", {"version": view.context.version, "result": asdict(result)})
         if result.selection is None:
             return None, result.status
         if result.selection in public_options:
             return public_options[result.selection], result.status
         return TradeOffer(**asdict(result.selection)), result.status
 
-    return review
+    return review, buyer_identity
 
 
 @contextmanager
@@ -402,10 +431,14 @@ def v13_live_policy():
         spec.loader.exec_module(package_module)
         compact = import_module(f"{name}.adapters.compact256")
         package, bridge = compact._configuration()
-        compact.compact_identity(package, bridge)
-        review = _released_review(name)
+        compact_identity = compact.compact_identity(package, bridge)
+        review, buyer_identity = _released_review(name)
         with ExitStack() as cleanup:
-            yield lambda seat: LiveV13(seat, compact, review, package, bridge, cleanup)
+            def create(seat):
+                policy = LiveV13(seat, compact, review, package, bridge, cleanup)
+                policy.replay_identity = {"native": compact_identity, "scorer": buyer_identity}
+                return policy
+            yield create
     finally:
         for module in tuple(sys.modules):
             if module == name or module.startswith(f"{name}."):
