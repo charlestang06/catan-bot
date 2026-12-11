@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from contextlib import ExitStack
 from dataclasses import asdict, replace
 from math import isfinite
 from time import monotonic, sleep
@@ -17,6 +18,7 @@ from .decision import policy_observation
 from .rendered import RenderedFixtureReader
 from .seat import SEAT_POLICIES, seat_policy_factory
 from .staged_execution import PRE_INPUT_STALE, StagedBrowserAdapter
+from .turn_preview import TurnPreview
 from .ui import UIExecutionResult
 
 
@@ -36,6 +38,7 @@ def watch_seat(
     on_wait=None,
     recover_advanced_turn=None,
     decision_audit=None,
+    on_observation=None,
 ):
     """Yield outcomes, with an optional human handback after a stalled decision."""
     if type(max_actions) is not int or max_actions < 1:
@@ -51,6 +54,8 @@ def watch_seat(
 
     def recover(reason, result=None):
         nonlocal policy, deadline, stalled_since, last_view
+        if on_observation is not None:
+            on_observation(None)
         policy = handoff(last_view, reason, result)
         adapter.needs_review = False
         deadline = idle_deadline()
@@ -94,6 +99,8 @@ def watch_seat(
                 frame = adapter.observe()
                 view = frame.capture.observation
             except PerceptionPending as error:
+                if on_observation is not None:
+                    on_observation(None)
                 if stop_at_checkpoint is not None and not adapter.needs_review and stop_at_checkpoint():
                     return
                 retry(str(error))
@@ -106,6 +113,8 @@ def watch_seat(
             if view.player_id != seat:
                 raise PerceptionError("browser switched to a different seat")
             last_view = view
+            if on_observation is not None:
+                on_observation(view)
             if view.context.kind == "GAME_END":
                 return
             if stop_at_checkpoint is not None and not adapter.needs_review and stop_at_checkpoint():
@@ -246,6 +255,7 @@ def run_watcher(
     stop_at_checkpoint=None,
     report_waits=False,
     resume_advanced_turn=None,
+    publish_preview=None,
 ):
     committed = 0
     human_interventions = 0
@@ -253,8 +263,11 @@ def run_watcher(
     checkpoint_reached = False
     last_report = monotonic()
     audit_run = uuid4().hex if getattr(args, "decision_audit", False) else None
+    development_audit = getattr(reader, "development_audit", None)
 
     def report_decision(status, fields):
+        if status == "decision_menu" and callable(development_audit):
+            fields = {**fields, "development_evidence": development_audit()}
         print(json.dumps({"status": status, "audit_run": audit_run, **fields}), flush=True)
 
     def report_wait(status, action, reason):
@@ -274,7 +287,7 @@ def run_watcher(
         checkpoint_reached = stop_at_checkpoint()
         return checkpoint_reached
 
-    with seat_policy_factory(args.policy, args.model_factory) as create:
+    with seat_policy_factory(args.policy, args.model_factory) as create, ExitStack() as extras:
         adapter = StagedBrowserAdapter(
             transport=transport,
             reader=reader,
@@ -289,6 +302,11 @@ def run_watcher(
             on_wait=on_wait,
         )
         raw_policy = create(args.seat)
+        prepare_preview = getattr(raw_policy, "preview_search", None)
+        preview = None
+        if publish_preview is not None and callable(prepare_preview):
+            preview = TurnPreview(prepare_preview, publish_preview)
+            extras.callback(preview.close)
         if audit_run is not None and hasattr(raw_policy, "decision_audit"):
             raw_policy.decision_audit = report_decision
         finish = getattr(raw_policy, "finish_game", None)
@@ -332,6 +350,7 @@ def run_watcher(
             on_wait=on_wait,
             recover_advanced_turn=recover_advanced_turn if resume_advanced_turn else None,
             decision_audit=report_decision if audit_run is not None else None,
+            on_observation=preview.observe if preview is not None else None,
         ):
             action = result.action
             trade = {}

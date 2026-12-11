@@ -44,6 +44,7 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
     private BoardView board;
     private TabletopWire.Market tabletopMarket, tabletopClosure;
     private long tabletopReplySent;
+    private NextTurnPreview nextTurnPreview;
 
     WebSeat(String socket, String room, String name, TradeConfirmation trades) throws IOException {
         super(new ServerConnectInfo(socket, null), false);
@@ -346,7 +347,7 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
             for (int i = 0; i < scores.length; i++)
                 if (winner < 0 || scores[i] > scores[winner]) winner = i;
         }
-        return object("room", room, "seat", seat, "turn", turn, "round", game.getRoundCount(),
+        Map<String, Object> result = object("room", room, "seat", seat, "turn", turn, "round", game.getRoundCount(),
                 "phase", phase, "players", players, "host", host, "practice", practice,
                 "starting", startRequested || state == SOCGame.READY, "winner", winner, "roll", lastRoll,
                 "hand", amounts(me.getResources()), "cards", cards, "deck", game.getNumDevCards(),
@@ -360,6 +361,11 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
                 "board", board == null ? null : board.geometry(),
                 "robber", game.getBoard().getRobberHex(), "pieces", BoardView.pieces(game),
                 "rollCounts", rolls.clone(), "activity", activityView(aliases), "error", error, "errorId", errorId);
+        if (practice && tabletop && System.getProperty("jsettlers.web.nextTurnPreview") != null) {
+            if (nextTurnPreview == null) nextTurnPreview = NextTurnPreview.create();
+            result.put("nextTurn", nextTurnPreview.view(game, me, phase));
+        }
+        return result;
     }
 
     private Map<String, Object> tabletopOfferView(SOCGame game, SOCPlayer me, TabletopWire.Market market) {
@@ -733,6 +739,7 @@ final class WebSeat extends SOCDisplaylessPlayerClient implements AutoCloseable 
 
     @Override
     public synchronized void close() {
+        if (nextTurnPreview != null) nextTurnPreview.close();
         if (getGame(room) != null && connected) leaveGame(room);
         connected = false;
         sLocal.disconnect();

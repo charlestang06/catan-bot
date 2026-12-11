@@ -47,6 +47,13 @@ To play the V13 scored buyer with its native model package installed, run
 `../play.sh --browser --v13` from this directory. See the
 [Practice installation instructions](../README.md) for the required assets.
 
+In V13 and tabletop V12 browser Practice, **Next turn** previews what
+Compact256 would build or trade at the bank after the roll with your current
+hand. It refreshes as the board and cards change, marks suggested build sites
+on the board, and points out settlement sites a suggested road would open.
+Only your browser seat receives the preview. The search uses public board
+information, your hand, and sampled rival hands.
+
 The Java gateway connects each browser seat to JSettlers’ standard practice
 transport. JSettlers owns the board, cards, turns, legal moves, and trades.
 To load a third-party `SOCRobotClient`, give the JVM its classpath and JSettlers’

@@ -178,6 +178,30 @@ input::placeholder { color: #776e5d; }
   inset: 0;
   pointer-events: none;
 }
+#next-turn-marker {
+  position: absolute;
+  width: 4%;
+  aspect-ratio: 1;
+  border: 2px solid #606C38;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #E8DCC7;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+  pointer-events: none;
+}
+#next-turn-marker[data-piece="road"] { width: 6%; aspect-ratio: 3; border-radius: 16px; }
+.next-turn {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px solid #8B9D83;
+  border-radius: 16px;
+  color: #343b26;
+  background: #E8DCC7;
+  font: .81rem Georgia, serif;
+  line-height: 1.3;
+}
+.next-turn h2 { margin: 0; font: 700 .85rem Georgia, serif; color: #475128; }
+.next-turn p { margin: 3px 0 0; }
+.next-turn-note { color: #52573f; font-size: .74rem; }
 .target {
   --target-color: #f7df94;
   position: absolute;

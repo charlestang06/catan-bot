@@ -11,7 +11,7 @@ from ...consequences import PUBLIC_BUILD_COSTS
 from ...contracts import RESOURCES, Action, DecisionContext, PublicPlayer, VisibleEvent
 from ...planner.road_plan_value import maritime_ratios
 from ...settlement_sites import connectable_road_edges, connected_settlement_sites
-from ..errors import PerceptionError, PerceptionPending
+from ..errors import PerceptionPending
 from .canvas_development import CARD_TITLES
 from .logs import LogHistory, LogToken
 from .semantics import VisiblePlayerName, _parts, _resources, project_row
@@ -154,7 +154,6 @@ def _normal_menu(view, ledger):
     if ledger.prompt in ("Answer Trade", "Players Answering Trade", "Other Players Discarding"):
         return ()
     own = next(p for p in view.players if p.player_id == view.player_id)
-    color = ledger.turn_color
     if view.context.kind == "MOVE_ROBBER":
         actions = []
         for tile, vertices in enumerate(view.board.tile_vertices):
@@ -191,7 +190,12 @@ def _normal_menu(view, ledger):
         )
     if not view.context.has_rolled:
         return (Action("ROLL"),) if ledger.roll is not None else ()
-    targets = {
+    return main_purchase_menu(view, ledger)
+
+
+def purchase_targets(view):
+    own = next(p for p in view.players if p.player_id == view.player_id)
+    return {
         "BUILD_ROAD": connectable_road_edges(view.board, view.buildings, view.roads, view.player_id)
         if own.roads_left
         else (),
@@ -206,17 +210,27 @@ def _normal_menu(view, ledger):
         if own.cities_left
         else (),
     }
+
+
+def main_purchase_menu(view, ledger=None):
+    """Project main-phase purchases from public state, optionally checking live controls."""
+
+    def enabled(asset):
+        return ledger is None or tool_point(ledger, asset) is not None
+
+    color = ledger.turn_color if ledger is not None else ""
+    deck = ledger.deck if ledger is not None else view.development_cards_remaining
     actions = [
         Action(kind, target=target)
-        for kind, legal in targets.items()
-        if tool_point(ledger, f"{BUILD_ASSET[kind]}_{color}") is not None
+        for kind, legal in purchase_targets(view).items()
+        if enabled(f"{BUILD_ASSET[kind]}_{color}")
         and all(h >= cost for h, cost in zip(view.hand, PUBLIC_BUILD_COSTS[kind], strict=True))
         for target in legal
     ]
-    if tool_point(ledger, "icon_trade") is not None:
+    if view.bank is not None and enabled("icon_trade"):
         ports = {site: port for port in view.board.ports for site in port.vertices}
         ratios = maritime_ratios(
-            ports, (b.vertex for b in view.buildings if b.owner == own.player_id)
+            ports, (b.vertex for b in view.buildings if b.owner == view.player_id)
         )
         for i, stock in enumerate(view.hand):
             if stock < ratios[i]:
@@ -226,11 +240,11 @@ def _normal_menu(view, ledger):
                     give = tuple(int(ratios[i]) if k == i else 0 for k in range(5))
                     receive = tuple(int(k == j) for k in range(5))
                     actions.append(Action("MARITIME_TRADE", give=give, receive=receive))
-    if tool_point(ledger, "icon_pass_turn") is not None:
+    if enabled("icon_pass_turn"):
         actions.append(Action("END_TURN"))
     if (
-        ledger.deck > 0
-        and tool_point(ledger, "card_devcardback") is not None
+        deck is not None and deck > 0
+        and enabled("card_devcardback")
         and all(
             held >= amount
             for held, amount in zip(

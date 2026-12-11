@@ -14,15 +14,15 @@ from .attached_board import (
     read_attached_confirmation,
     read_attached_position,
 )
-from .canvas_counter import COUNTER, QUICK_TRADE_ACTIONS, counter_edits
+from .canvas_counter import QUICK_TRADE_ACTIONS
 from .canvas_development import DevelopmentTurn
 from .canvas_opening import OpeningFrames, _seat_ids
 from .canvas_turn import BUILD_PROMPTS, CanvasReceipts
 from .transitions import verifies_commit
 
 INPUT_DELAY_SEED = 42
-REGULAR_DELAY_MS = (250, 500)
-TRADE_DELAY_MS = (50, 100)
+REGULAR_DELAY_MS = (75, 150)
+_UNPACED_TRADE_ACTIONS = QUICK_TRADE_ACTIONS | {"OFFER_TRADE"}
 
 
 class AttachedFrames(OpeningFrames):
@@ -37,8 +37,7 @@ class AttachedFrames(OpeningFrames):
         self.action_pause = action_pause
         self._next_read = 0
         self._read_timing = Random(INPUT_DELAY_SEED)
-        self._trade_timing = Random(INPUT_DELAY_SEED)
-        self._trade_read_delay = None
+        self._reading_trade = False
 
     def close(self):
         page = self.transport.page
@@ -123,56 +122,37 @@ class AttachedFrames(OpeningFrames):
 
     def after_action(self, result):
         super().after_action(result)
-        self._trade_read_delay = None
-        self._schedule_read()
-
-    def _quick_delay(self):
-        return self._trade_timing.randint(*TRADE_DELAY_MS) / 1000
+        self._reading_trade = False
+        if result.action.kind in _UNPACED_TRADE_ACTIONS:
+            self._next_read = monotonic()
+        else:
+            self._schedule_read()
 
     def _schedule_read(self):
-        delay = self._trade_read_delay
-        if delay is None:
-            delay = self.action_pause
+        delay = 0 if self._reading_trade else self.action_pause
         if delay is None:
             delay = self._read_timing.randint(*REGULAR_DELAY_MS) / 1000
         self._next_read = monotonic() + delay
 
     def pause_action_input(self, action):
-        if action.kind in QUICK_TRADE_ACTIONS:
-            sleep(self._quick_delay())
-        else:
+        if action.kind not in _UNPACED_TRADE_ACTIONS:
             self.input_pause()
 
     def read(self, evidence):
         frame = super().read(evidence)
-        if any(stage.index == 0 and stage.control.control.action.kind in QUICK_TRADE_ACTIONS
+        if any(stage.index == 0 and stage.control.control.action.kind in _UNPACED_TRADE_ACTIONS
                for stage in frame.stages):
-            self._next_read = min(self._next_read, monotonic() + self._quick_delay())
+            self._next_read = monotonic()
         return frame
 
-    def _trade_card_count(self, action):
-        if action.kind == "OFFER_TRADE":
-            return sum(action.give) + sum(action.receive)
-        intent = self.intent
-        if (
-            action.kind == COUNTER and intent is not None and intent.action == action
-            and intent.counter_initial_draft is not None and self._counter_status != "counter_cancel"
-        ):
-            return len(counter_edits(intent.counter_initial_draft, action))
-        return 0
-
     def should_pause_stage(self, stage):
-        return not 2 <= stage.index <= self._trade_card_count(stage.control.control.action)
+        return stage.control.control.action.kind not in _UNPACED_TRADE_ACTIONS
 
     def click_stage(self, stage):
         super().click_stage(stage)
-        action = stage.control.control.action
-        if action.kind in QUICK_TRADE_ACTIONS or 1 <= stage.index < self._trade_card_count(action):
-            # Keep reading quickly while each reply control or receipt is being verified.
-            self._trade_read_delay = self._quick_delay()
-            self._schedule_read()
-        elif self._trade_read_delay is not None:
-            self._trade_read_delay = None
+        trading = stage.control.control.action.kind in _UNPACED_TRADE_ACTIONS
+        if trading or self._reading_trade:
+            self._reading_trade = trading
             self._schedule_read()
 
     def resume_policy(self, policy, *, verify_handoff=None, clear_expired_draft=False, on_wait=None):
@@ -227,7 +207,7 @@ class AttachedFrames(OpeningFrames):
                     self._offer_status = self._counter_status = self._posted_offer = self._taken_counter = None
                     self._reply_unacknowledged = self._turn_passed = False
                     self.development = DevelopmentTurn()
-                    self._trade_read_delay = None
+                    self._reading_trade = False
                     self._version += 1
                 if re.fullmatch(r"Place [12] Roads?", ledger.prompt):
                     self._resume_road_building(ledger)
@@ -244,12 +224,11 @@ class AttachedFrames(OpeningFrames):
             verify_handoff(view)
         market = self.with_policy(policy)
         if view.context.turn_owner == self.seat and view.context.kind != "GAME_END":
-            # An attached tab cannot establish how many offers or cards the
-            # previous watcher used during this turn. Reset on the next round.
             if view.context.kind == "PLAY_TURN" and view.context.has_rolled:
                 market.skip_offer_turn = view.context.turn_number
-            self.development.fresh = view.development
-            self.development.last_change = view.context.version
+            # Read one contiguous window instead of joining receipts across a reload gap.
+            events = CanvasReceipts().updated(ledger, _seat_ids(ledger, self.seat), view.context.version)
+            self.development.resume(view, events)
         return market
 
     def handoff_player_names(self):

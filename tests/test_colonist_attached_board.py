@@ -81,8 +81,8 @@ def test_attached_action_pause_spaces_state_reads_and_starts_after_the_last_acti
     reader.after_action(SimpleNamespace(action=Action("ROLL"), status="committed"))
     assert reader.capture_evidence() == b"[]"
     if action_pause is None:
-        assert 0.25 <= reads[1] - reads[0] <= 0.50
-        assert 0.25 <= reads[2] - 11.25 <= 0.50
+        assert 0.075 <= round(reads[1] - reads[0], 3) <= 0.150
+        assert 0.075 <= round(reads[2] - 11.25, 3) <= 0.150
     else:
         assert reads == [10.0, 11.0, 12.25]
 
@@ -245,7 +245,7 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
 
     first = run()
     assert len(set(first)) > 1
-    assert all(0.25 <= delay <= 0.50 for delay in first)
+    assert all(0.075 <= delay <= 0.150 for delay in first)
     assert first == run("--no-decision-audit")
     assert audit_options == [True, False]
 

@@ -56,6 +56,28 @@ class DevelopmentTurn:
         self.last_change = after.context.version
         self.rolled_before_play = before.context.has_rolled
 
+    def resume(self, view, events):
+        """Recover eligibility when the visible feed covers this whole turn."""
+        self.last_change = view.context.version
+        self.fresh = view.development
+        if self.last_use is not None or not view.context.has_rolled:
+            return
+        rolls = [i for i, event in enumerate(events) if event.kind == "DICE_ROLL"]
+        if len(rolls) < 2:
+            return
+        previous, current = rolls[-2:]
+        if events[previous].actor in (None, view.player_id) or events[current].actor != view.player_id:
+            return
+        own_events = [event for event in events[previous + 1:] if event.actor == view.player_id]
+        played = next((event.kind for event in own_events if event.kind in CARD_INDEX), None)
+        if played is not None:
+            self.last_use = played
+            self.rolled_before_play = True
+            return
+        purchases = sum(event.count for event in own_events if event.kind == "BUY_DEVELOPMENT_CARD")
+        # A purchase without a named card can make any one held card fresh.
+        self.fresh = tuple(min(held, purchases) for held in view.development)
+
     def menu(self, view, ledger):
         if (
             view.context.actor != view.player_id

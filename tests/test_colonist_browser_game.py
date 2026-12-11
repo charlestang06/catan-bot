@@ -626,7 +626,14 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
         }""",
         f'<div id="fixture-knight" class="cardContainer-fixture">{icon("card_knight")}</div>',
     )
-    assert parse_ledger(root.evaluate(READ_LEDGER)).development == (1, 0, 0, 0, 0)
+    knight = root.locator("#fixture-knight")
+    available = parse_ledger(root.evaluate(READ_LEDGER))
+    assert available.development == (1, 0, 0, 0, 0)
+    assert tuple(index for index, _ in available.card_tools) == (0,)
+    knight.evaluate("card => card.setAttribute('aria-disabled', 'true')")
+    disabled = parse_ledger(root.evaluate(READ_LEDGER))
+    assert disabled.development == available.development
+    assert disabled.card_tools == ()
     root.evaluate(
         """root => {
             root.querySelector('#fixture-knight').remove();

@@ -487,7 +487,7 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
             assert sum(result.observation.bank) == sum(expected_bank)
         else:
             assert result.observation.bank == expected_bank
-        assert all(0.05 <= later - earlier <= 0.20
+        assert all(later - earlier == pytest.approx(0)
                    for earlier, later in pairwise(click_times[:commit_count]))
     if winning:
         assert result.observation.context.kind == "GAME_END"
@@ -691,10 +691,7 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     posted = adapter.play_action(policy)
     assert posted.status == "pending", posted.reason
     if attached:
-        opened, first_card, second_card, submitted = click_times
-        assert first_card - opened >= 1
-        assert 0.05 <= second_card - first_card <= 0.10
-        assert submitted - second_card >= 1
+        assert click_times == pytest.approx([0, 0, 0, 0])
     reader.after_action(posted)
     if failed_post:
         assert posted.reason == {
@@ -971,8 +968,8 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         assert 0.50 <= now - click_times[0] <= 0.56
     if attached:
         (click_at,) = click_times
-        assert 0.05 <= click_at - read_times[0] <= 0.10
-        assert 0.05 <= read_times[-1] - click_at <= 0.10
+        assert click_at == pytest.approx(read_times[0])
+        assert read_times[-1] == pytest.approx(click_at)
     reader.after_action(outcome)
     new_view = executor.observe().capture.observation
     assert new_view.context.actor == (2 if later_roll else 1)
@@ -985,7 +982,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     [
         "posted", "posted retained", "paid", "expired", "expired close", "closed on submit",
         "expired with gain", "next turn after submit", "same turn after submit",
-        "wrong receipt", "unfunded", "attached edits", "clipped", "changed hand",
+        "wrong receipt", "unacknowledged", "unfunded", "attached edits", "clipped", "changed hand",
         "wildcard prefill", "wildcard blank", "wildcard paid",
     ],
 )
@@ -1052,7 +1049,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
         def read_ledger(self):
             closed = self.clicks == len(clicks) and (can_close_expired or scenario == "closed on submit")
             submitted = self.clicks >= len(clicks)
-            posted = submitted and not (closed or after_submit)
+            posted = submitted and not (closed or after_submit or scenario == "unacknowledged")
             paid = posted and scenario in ("paid", "wildcard paid")
             gained = scenario == "expired with gain" and self.clicks >= 2
             next_turn = gained or submitted and scenario == "next turn after submit"
@@ -1164,11 +1161,14 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
     else:
         monkeypatch.setattr(canvas_opening, "read_canvas_position", lambda _: position)
         reader = canvas_opening.OpeningFrames(transport, 0, normal=True)
+    if scenario == "unacknowledged":
+        monkeypatch.setattr(canvas_opening, "monotonic", lambda: now)
     policy = reader.with_policy(Policy())
     executor = StagedBrowserAdapter(
         transport=reader, reader=reader,
         calibration=ScreenCalibration(((1, 0, 0), (0, 1, 0))),
-        authorized=True, enabled=True, max_captures=12, poll_interval=0, wait=wait,
+        authorized=True, enabled=True, max_captures=25 if scenario == "unacknowledged" else 12,
+        poll_interval=0.1 if scenario == "unacknowledged" else 0, wait=wait,
     )
     outcome = executor.play_action(policy)
     assert outcome.action == Action(
@@ -1176,7 +1176,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
     )
     if scenario in (
         "posted", "posted retained", "paid", "unfunded", "attached edits", "clipped", "expired close",
-        "closed on submit", "expired with gain", "next turn after submit",
+        "closed on submit", "expired with gain", "next turn after submit", "unacknowledged",
         "wildcard prefill", "wildcard blank", "wildcard paid",
     ):
         assert outcome.status == ("committed" if scenario.endswith("paid") else "pending"), outcome.reason
@@ -1189,6 +1189,10 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
             assert outcome.evidence == ("verified directed counteroffer receipt",)
         if can_close_expired or scenario in ("closed on submit", "next turn after submit"):
             assert "expired without a verified counteroffer" in outcome.reason
+        if scenario == "unacknowledged":
+            assert outcome.reason == "Counteroffer acknowledgement did not appear"
+            assert outcome.evidence == ()
+            assert now - click_times[-1] >= 1
         reader.after_action(outcome)
         if retained:
             assert transport.clicks == len(clicks) + 1
@@ -1200,11 +1204,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
         if scenario == "next turn after submit":
             assert observed.context.actor == 2
         if scenario == "attached edits":
-            opened, first_edit, second_edit, submitted = click_times
-            assert 0.05 <= opened <= 0.10
-            assert 0.10 <= first_edit - opened <= 0.20
-            assert 0.05 <= second_edit - first_edit <= 0.10
-            assert 0.10 <= submitted - second_edit <= 0.20
+            assert click_times == pytest.approx([0, 0, 0, 0])
         assert not executor.needs_review
     else:
         assert outcome.status == "ambiguous"

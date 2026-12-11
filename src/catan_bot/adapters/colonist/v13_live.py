@@ -37,6 +37,7 @@ class LiveV13:
         self.seat = seat
         self.compact = compact
         self.package = package
+        self.bridge = bridge
         self.protocol = compact.upstream_driver(bridge)
         self.cleanup = cleanup
         self.review = review
@@ -102,6 +103,10 @@ class LiveV13:
             players=tuple(replace(player, player_id=seats[player.player_id]) for player in view.players),
             buildings=tuple(replace(piece, owner=seats[piece.owner]) for piece in view.buildings),
             roads=tuple(replace(road, owner=seats[road.owner]) for road in view.roads),
+            events=tuple(
+                replace(event, actor=seats.get(event.actor), recipient=seats.get(event.recipient))
+                for event in view.events
+            ),
         )
 
     def _receive(self, timeout):
@@ -110,7 +115,7 @@ class LiveV13:
         except self.protocol.AgentFailure as error:
             raise PerceptionError(f"Compact256 worker failed: {error}") from error
 
-    def _request(self, view, legal, *, offer=None, picking=False, required=None, trades=None):
+    def _request(self, view, legal, *, offer=None, picking=False, required=None, trades=None, timeout=None):
         if self.board is None:
             self.board = OpenSeatBoard(view.board)
         required = self._required_hands(view, required or {})
@@ -141,7 +146,14 @@ class LiveV13:
                 TemporaryFile(mode="w+t", encoding="utf-8")  # noqa: SIM115
             )
             command = join([sys.executable, "-B", str(self.package / "run.py"), "--visits", "256"])
-            self.worker = self.protocol.OpenSeatAgent(command, self.worker_log)
+            agent_type = self.protocol.OpenSeatAgent
+            if timeout is not None:
+                class PreviewAgent(agent_type):
+                    def receive(self, seconds):
+                        return super().receive(min(seconds, timeout))
+
+                agent_type = PreviewAgent
+            self.worker = agent_type(command, self.worker_log)
             self.cleanup.callback(self.worker.close, wait=3)
             if (self.worker.name, self.worker.needs, self.worker.observe) != (self.compact.WORKER_NAME, "truth", True):
                 raise PerceptionError("the installed worker is not the released Compact256 worker")
@@ -152,7 +164,7 @@ class LiveV13:
                             "offer_limit": 3, "counteroffers": True},
                 "budget": {"decide_ms": self.compact.DECIDE_MS, "game_ms": None, "threads": 1, "gpu": True},
             })
-            if self._receive(60) != {"type": "ready", "game_id": self.game_id}:
+            if self._receive(60 if timeout is None else timeout) != {"type": "ready", "game_id": self.game_id}:
                 raise PerceptionError("Compact256 could not initialize the visible Classic board")
         request = {
             "type": "decide", "game_id": self.game_id, "seat": seat, "n": self.sequence,
@@ -168,7 +180,7 @@ class LiveV13:
                 "browser_to_native_seat": seats,
             })
         self.worker.send(request)
-        reply = self._receive(self.compact.DECIDE_MS / 1000)
+        reply = self._receive(self.compact.DECIDE_MS / 1000 if timeout is None else timeout)
         if (reply.get("type"), reply.get("game_id"), reply.get("n")) != ("decide", self.game_id, self.sequence):
             raise PerceptionError(f"Compact256 could not decide: {reply.get('message', reply)}")
         move = reply.get("action")
@@ -203,6 +215,23 @@ class LiveV13:
         menu = self._menu(view)
         selected = self._request(view, menu)
         return view.legal_actions[menu.index(selected)]
+
+    def preview_search(self, view):
+        """Prepare an isolated ordinary-move search without touching the live worker."""
+        seats = self.seats
+        floors = self.hand_memory.floors.copy()
+
+        def search():
+            with ExitStack() as cleanup:
+                preview = LiveV13(self.seat, self.compact, None, self.package, self.bridge, cleanup)
+                preview.game_id += "-preview"
+                preview.seats = seats
+                preview.hand_memory.floors.update(floors)
+                menu = preview._menu(view)
+                selected = preview._request(view, menu, timeout=5)
+                return view.legal_actions[menu.index(selected)]
+
+        return search
 
     def reply_to_offer(self, view, *, allow_counter):
         if len(view.legal_actions) == 1 and not allow_counter:

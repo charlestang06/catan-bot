@@ -147,8 +147,6 @@ def verifies_commit(before: Observation, action: Action, after: Observation, *, 
                 and bool(after.legal_actions)
                 and all(edge.kind == "BUILD_ROAD" for edge in after.legal_actions)
             )
-        if not (played_knight or any(e.kind == kind for e in own_events)):
-            return False
         if kind == "PLAY_YEAR_OF_PLENTY":
             draw = year_of_plenty_draw(action)
             if action.resource not in RESOURCES or action.second_resource not in (None, *RESOURCES):
@@ -157,7 +155,19 @@ def verifies_commit(before: Observation, action: Action, after: Observation, *, 
                 remaining = tuple(stock - picked for stock, picked in zip(before.bank, draw))
                 if min(remaining) < 0 or (after.bank is not None and after.bank != remaining):
                     return False
-            return after.hand == tuple(n + picked for n, picked in zip(before.hand, draw))
+            return (
+                after.hand == tuple(n + picked for n, picked in zip(before.hand, draw, strict=True))
+                and after.buildings == before.buildings
+                and after.roads == before.roads
+                and after.robber_tile == before.robber_tile
+                and all(
+                    new.resource_count == old.resource_count
+                    for old, new in zip(before.players, after.players, strict=True)
+                    if old.player_id != actor
+                )
+            )
+        if not (played_knight or any(e.kind == kind for e in own_events)):
+            return False
         if kind == "PLAY_MONOPOLY":
             # A visible declaration must identify the resource even when the transfer is zero.
             return any(

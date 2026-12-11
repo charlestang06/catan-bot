@@ -56,6 +56,7 @@
         </div>
         <div id="board-frame" class="board-frame">
           <canvas id="board" width="800" height="650" aria-label="Island board with terrain, ports, and player pieces"></canvas>
+          <div id="next-turn-marker" aria-hidden="true" hidden></div>
           <div id="board-targets" aria-label="Available board locations"></div>
         </div>
         <div id="lobby-card" class="lobby-card" hidden></div>
@@ -87,6 +88,12 @@
         <div id="players" class="players"></div>
         <div id="deck" class="deck"></div>
         <section id="tabletop-bank" class="tabletop-bank" aria-label="Resource bank" hidden></section>
+        <section id="next-turn" class="next-turn" aria-labelledby="next-turn-title" hidden>
+          <h2 id="next-turn-title">Next turn</h2>
+          <p id="next-turn-move"></p>
+          <p id="next-turn-detail" hidden></p>
+          <p class="next-turn-note">Compact256 previews builds and bank trades if your hand stays the same after the roll.</p>
+        </section>
       </section>
       <section class="activity">
         <div class="activity-tabs" aria-label="Game feed">

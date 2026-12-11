@@ -272,8 +272,40 @@ function render() {
   renderTurn();
   renderHand();
   renderPlayers();
+  renderNextTurn();
   renderFeed();
   renderOffers();
+}
+
+function renderNextTurn() {
+  const plan = state.nextTurn;
+  const card = $('next-turn');
+  const marker = $('next-turn-marker');
+  card.hidden = !plan;
+  marker.hidden = !plan?.piece || !island;
+  if (!plan) return;
+
+  let move = plan.move;
+  let detail = plan.detail;
+  if (!marker.hidden) {
+    const [x, y, angle] = island.location(plan.piece, plan.coordinate);
+    marker.dataset.piece = plan.piece;
+    marker.style.left = (100 * x / W) + '%';
+    marker.style.top = (100 * y / H) + '%';
+    marker.style.setProperty('--angle', (angle ?? 0) + 'rad');
+    const site = island.describe(plan.piece, plan.coordinate);
+    if (plan.piece !== 'city') move = 'I’d build a ' + site.toLowerCase() + '.';
+    else move = 'I’d ' + site.toLowerCase().replace('upgrade to', 'upgrade to a') + '.';
+    if (plan.opensSettlement != null) {
+      const opening = island.describe('settlement', plan.opensSettlement).toLowerCase();
+      detail = ['That road opens a spot for a ' + opening + '.', detail].filter(Boolean).join(' ');
+    }
+  }
+  if (plan.status === 'thinking') move = 'Looking at your current hand…';
+  if (plan.status === 'unavailable') move = 'Preview unavailable for this position.';
+  setText('next-turn-move', move || '');
+  setText('next-turn-detail', detail || '');
+  $('next-turn-detail').hidden = !detail;
 }
 
 function renderBoard() {

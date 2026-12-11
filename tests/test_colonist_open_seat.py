@@ -4,9 +4,11 @@ from types import SimpleNamespace
 
 import pytest
 
+from catan_bot.adapters.colonist.canvas_development import DevelopmentTurn
 from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer, CanvasPlayer
 from catan_bot.adapters.colonist.canvas_market import CanvasMarket
 from catan_bot.adapters.colonist.canvas_turn import CanvasReceipts
+from catan_bot.adapters.colonist.decision import policy_observation
 from catan_bot.adapters.colonist.hand_memory import OpponentHandMemory
 from catan_bot.adapters.colonist.logs import normalize_snapshot
 from catan_bot.adapters.colonist.open_seat import (
@@ -82,10 +84,24 @@ def test_open_seat_hypotheses_conserve_cards_and_respect_visible_trade_funding()
     assert len(discard_menu((2, 2, 0, 1, 0), 2)) == 5
 
 
+def test_open_seat_excludes_publicly_spent_non_knights_from_rival_hands():
+    view = _view()
+    players = (view.players[0], replace(view.players[1], development_count=3), *view.players[2:])
+    view = replace(
+        view, players=players, development_cards_remaining=20,
+        events=(VisibleEvent(1, "PLAY_ROAD_BUILDING", actor=1),
+                VisibleEvent(2, "PLAY_ROAD_BUILDING", actor=2)),
+    )
+    state = open_seat_state(view, OpenSeatBoard(view.board), seed=4)
+    assert all(player["development"]["road_building"] == 0 for player in state["players"])
+    assert [p["played"].get("road_building", 0) for p in state["players"]] == [0, 1, 1, 0]
+
+
 def test_native_opening_seat_follows_prior_visible_placements():
     view = replace(
         _view(), context=DecisionContext("BUILD_INITIAL_SETTLEMENT", 0, 0, 0),
         buildings=(Building(0, 1), Building(7, 2), Building(19, 3)),
+        events=(VisibleEvent(1, "PLAY_ROAD_BUILDING", actor=2),),
     )
     policy = object.__new__(LiveV13)
     policy.seat = 0
@@ -93,6 +109,47 @@ def test_native_opening_seat_follows_prior_visible_placements():
     ordered = policy._ordered_view(view)
     assert ordered.player_id == ordered.context.actor == 3
     assert tuple(piece.owner for piece in ordered.buildings) == (0, 1, 2)
+    assert ordered.events[0].actor == 1
+
+
+def test_knight_ages_across_a_feed_gap_and_v13_logs_passing_on_it():
+    view = _view()
+    memory = DevelopmentTurn()
+    drawn = replace(
+        view,
+        development=(1, 0, 0, 0, 0),
+        development_cards_remaining=24,
+        players=(replace(view.players[0], development_count=1), *view.players[1:]),
+    )
+    ledger = SimpleNamespace(
+        prompt="Your Turn", card_dialog=None, discard=None, composer=None, card_tools=((0, (20, 40)),),
+    )
+    memory.bought(view, drawn)
+    assert memory.menu(drawn, ledger) == ()
+
+    # The browser shows an opponent's turn even though the chat feed has no roll.
+    memory.advance(replace(drawn, context=replace(drawn.context, actor=1, turn_owner=1, version=2)))
+    next_turn = replace(drawn, context=replace(drawn.context, version=3, turn_number=4, has_rolled=False))
+    ledger.prompt = "Roll Dice"
+    knight = Action("PLAY_KNIGHT_CARD")
+    controls = memory.menu(next_turn, ledger)
+    assert controls == ((knight, (20, 40)),)
+    next_turn = replace(next_turn, legal_actions=(Action("ROLL"), *(action for action, _ in controls)))
+
+    audit = []
+    requests = []
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None, DECIDE_MS=1000), None, None, None, None)
+    policy.worker = SimpleNamespace(
+        send=requests.append,
+        receive=lambda _: {"type": "decide", "game_id": policy.game_id, "n": 0, "action": ["roll"]},
+    )
+    policy.decision_audit = lambda status, fields: audit.append((status, fields))
+
+    assert policy.act(policy_observation(next_turn)) == Action("ROLL")
+    assert requests[0]["legal"] == [["roll"], ["play_knight"]]
+    assert [status for status, _ in audit] == ["native_menu", "native_selected"]
+    assert audit[0][1]["native_actions"] == requests[0]["legal"]
+    assert audit[1][1]["selected"] == ["roll"]
 
 
 def test_closed_feed_offer_constrains_a_later_compact256_request():

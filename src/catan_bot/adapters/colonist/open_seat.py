@@ -170,6 +170,25 @@ def open_seat_state(view, board, *, seed, offer=None, picking=False, required=No
         stock - held for stock, held in zip(_DEVELOPMENT_STOCK, view.development, strict=True)
     ]
     development_pool[0] -= sum(player.played_knights for player in players)
+    played = {player.player_id: {"knight": player.played_knights} for player in players}
+    other_cards = {
+        f"PLAY_{card}": (index, card.lower())
+        for index, card in enumerate(DEVELOPMENT_CARDS[1:-1], start=1)
+    }
+    spent = sum(development_pool) - view.development_cards_remaining - sum(
+        player.development_count for player in others
+    )
+    for event in reversed(view.events):
+        if spent <= 0:
+            break
+        if event.kind not in other_cards or event.actor not in played:
+            continue
+        index, card = other_cards[event.kind]
+        if development_pool[index] > 0:
+            development_pool[index] -= 1
+            spent -= 1
+            actor_plays = played[event.actor]
+            actor_plays[card] = actor_plays.get(card, 0) + 1
     rival_development = _allocate(development_pool, [player.development_count for player in others], rng)
     hidden = {player.player_id: development for player, development in zip(others, rival_development, strict=True)}
     ctx = view.context
@@ -190,7 +209,7 @@ def open_seat_state(view, board, *, seed, offer=None, picking=False, required=No
             "development": {card.lower(): n for card, n in zip(DEVELOPMENT_CARDS, development, strict=True)},
             "hand_size": player.resource_count,
             "development_size": player.development_count,
-            "played": {"knight": player.played_knights},
+            "played": played[player.player_id],
             "longest_road": player.longest_road,
             "has_longest_road": player.has_longest_road,
             "has_largest_army": player.has_largest_army,

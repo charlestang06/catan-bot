@@ -79,15 +79,17 @@ READ_LEDGER = """
         const tradeHoldings = container => container
             ? holdings(container, true, rendered(container, '[class*="cardContainer-"]'), tradeAsset)
             : [];
+        const disabledControl = ':disabled, [aria-disabled="true"], [inert]';
         const center = (element, allowExposedEdge = false) => {
-            if (!visible(element)) return null;
+            if (!visible(element) || element.closest(disabledControl)) return null;
             const rect = element.getBoundingClientRect();
             const candidates = [[.5, .5]];
             if (allowExposedEdge) candidates.push([.3, .35], [.7, .35], [.3, .65], [.7, .65]);
             for (const [horizontal, vertical] of candidates) {
                 const x = Math.round(rect.left + rect.width * horizontal);
                 const y = Math.round(rect.top + rect.height * vertical);
-                if (element.contains(document.elementFromPoint(x, y))) return [x, y];
+                const hit = document.elementFromPoint(x, y);
+                if (element.contains(hit) && !hit.closest(disabledControl)) return [x, y];
             }
             return null;
         };

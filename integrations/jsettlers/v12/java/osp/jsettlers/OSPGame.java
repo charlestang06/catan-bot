@@ -675,19 +675,7 @@ public final class OSPGame
             cardMoves(pn, legal);
             break;
         case "main":
-            if (game.couldBuildRoad(pn))
-                for (int edge : roadSites(player))
-                    legal.add(move("build_road", board.path(edge)));
-            if (game.couldBuildSettlement(pn))
-                for (int node : board.nodes())
-                    if (player.canPlaceSettlement(node))
-                        legal.add(move("build_settlement", board.intersection(node)));
-            if (game.couldBuildCity(pn))
-                for (int node : board.nodes())
-                    if (player.isPotentialCity(node))
-                        legal.add(move("build_city", board.intersection(node)));
-            if (game.couldBuyDevCard(pn))
-                legal.add(move("buy_development", null));
+            legal.addAll(purchases(seat));
             cardMoves(pn, legal);
             // Bank trades of one card at the player's best rate: JSettlers' client offers no other, and its bookkeeping
             // of a worse one fails (SOCPlayer.makeBankTrade counts every trade of a resource with its 2:1 harbor at 2:1)
@@ -715,6 +703,28 @@ public final class OSPGame
             break;
         }
         return legal;
+    }
+
+    /** Purchases with the seat's current hand and sites, independent of turn ownership. */
+    public List<Object> purchases(int seat)
+    {
+        List<Object> moves = new ArrayList<>();
+        int pn = playerOf(seat);
+        SOCPlayer player = game.getPlayer(pn);
+        if (game.couldBuildRoad(pn))
+            for (int edge : roadSites(player))
+                moves.add(move("build_road", board.path(edge)));
+        if (game.couldBuildSettlement(pn))
+            for (int node : board.nodes())
+                if (player.canPlaceSettlement(node))
+                    moves.add(move("build_settlement", board.intersection(node)));
+        if (game.couldBuildCity(pn))
+            for (int node : board.nodes())
+                if (player.isPotentialCity(node))
+                    moves.add(move("build_city", board.intersection(node)));
+        if (game.couldBuyDevCard(pn))
+            moves.add(move("buy_development", null));
+        return moves;
     }
 
     // The development cards the player may play now, Year of Plenty and Monopoly with every choice of resources

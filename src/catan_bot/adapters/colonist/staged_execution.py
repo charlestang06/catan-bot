@@ -708,18 +708,24 @@ class StagedBrowserAdapter:
                             reason="Turn advanced while the board was obscured",
                         )
                     if action.kind == COUNTER and current.ui.dialog_stage in (
-                        "counter_posted", "counter_expired"
+                        "counter_posted", "counter_expired", "counter_unacknowledged"
                     ):
-                        evidence = (
-                            "verified directed counteroffer receipt"
-                            if current.ui.dialog_stage == "counter_posted"
-                            else "original offer expired without a verified counteroffer"
-                        )
+                        stage = current.ui.dialog_stage
+                        reason = {
+                            "counter_posted": None,
+                            "counter_expired": "original offer expired without a verified counteroffer",
+                            "counter_unacknowledged": "Counteroffer acknowledgement did not appear",
+                        }[stage]
+                        evidence = {
+                            "counter_posted": ("verified directed counteroffer receipt",),
+                            "counter_expired": (reason,),
+                            "counter_unacknowledged": (),
+                        }[stage]
                         self.needs_review = False
                         return UIExecutionResult(
                             "pending", action, observation.context.version, revision,
-                            evidence=(evidence,),
-                            reason=evidence if current.ui.dialog_stage == "counter_expired" else None,
+                            evidence=evidence,
+                            reason=reason,
                         )
                     if committed:
                         result = UIExecutionResult(
@@ -800,9 +806,9 @@ class StagedBrowserAdapter:
                     # previous frame while the site prepares the next control.
                     # Advance only to the next verified gesture.
                     if next_stage is not None and next_stage.index >= index:
+                        pace_stage = should_pause_stage is None or should_pause_stage(next_stage)
                         if (
-                            input_pause is not None and paced_stage != next_stage.index
-                            and (should_pause_stage is None or should_pause_stage(next_stage))
+                            input_pause is not None and paced_stage != next_stage.index and pace_stage
                         ):
                             input_pause()
                             paced_stage = next_stage.index
@@ -813,6 +819,9 @@ class StagedBrowserAdapter:
                             gesture_revision = revision
                             paced_stage = None
                             retry_at = None
+                            if not pace_stage:
+                                previous = current
+                                continue
                     else:
                         paced_stage = None
                 previous = current

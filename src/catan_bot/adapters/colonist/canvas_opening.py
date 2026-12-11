@@ -37,7 +37,7 @@ from .canvas_counter import (
     counter_stage,
     funded_draft,
 )
-from .canvas_development import CARD_TITLES, DevelopmentTurn, card_stage
+from .canvas_development import CARD_INDEX, CARD_TITLES, DevelopmentTurn, card_stage
 from .canvas_ledger import PLAYER_COLORS
 from .canvas_market import CanvasMarket
 from .canvas_turn import (
@@ -60,6 +60,7 @@ _RULES = RulesConfig.standard()
 _CYAN = np.array((110, 187, 208))
 _REPLIES = ("ACCEPT_TRADE", "REJECT_TRADE")
 _REJECT_ACK_WAIT_SECONDS = 0.5
+_COUNTER_ACK_WAIT_SECONDS = 1.0
 
 
 def _setup_phase(ledger):
@@ -366,6 +367,12 @@ class OpeningFrames:
                 submitted_at = self.intent.submitted_at
                 if action.kind == "OFFER_TRADE" and stage.index == (
                     sum(action.give) + sum(action.receive) + 1
+                ):
+                    submitted_at = started_at
+                if (
+                    action.kind == COUNTER and initial_draft is not None
+                    and stage.index == len(counter_edits(initial_draft, action)) + 1
+                    and self._counter_status != "counter_cancel"
                 ):
                     submitted_at = started_at
                 self.intent = replace(
@@ -869,6 +876,13 @@ class OpeningFrames:
                     return None
                 self._counter_status = "counter_posted"
                 return intent.view, intent.points, intent.pitch, None, step
+            if (
+                draft is None and not ledger.counter_closed and intent.submitted_at is not None
+                and monotonic() - intent.submitted_at >= _COUNTER_ACK_WAIT_SECONDS
+                and ledger.feed == intent.ledger.feed and _same_holdings(intent.ledger, ledger)
+            ):
+                self._counter_status = "counter_unacknowledged"
+                return intent.view, intent.points, intent.pitch, None, step
             if current is not None:
                 raise PerceptionPending("waiting for the exact counteroffer posting receipt")
             explicitly_closed = ledger.counter_closed and not intent.ledger.counter_closed
@@ -1340,6 +1354,21 @@ class OpeningFrames:
             self.development.rolled_before_play = True
         self.intent = None
 
+    def development_audit(self):
+        if self._previous is None:
+            return None
+        ledger = self._previous[0]
+        tools = dict(ledger.card_tools)
+        return {
+            "prompt": ledger.prompt,
+            "fresh": self.development.fresh,
+            "last_played": self.development.last_use,
+            "visible_card_controls": [kind for kind, index in CARD_INDEX.items() if index in tools],
+            "card_dialog_open": ledger.card_dialog is not None,
+            "discard_open": ledger.discard is not None,
+            "trade_composer_open": ledger.composer is not None,
+        }
+
     def after_action(self, result):
         kind = result.action.kind
         draft_give, draft_receive = result.action.give, result.action.receive
@@ -1425,10 +1454,8 @@ class OpeningFrames:
                 raise PerceptionError("the expiring live quote's terms have changed")
             if row.proposer != ledger.turn_color or row.withdraw is None:
                 return False
-            if self.input_pause is not None:
-                self.input_pause()
-                if not _same_quote_frame(ledger, self.transport.read_ledger()):
-                    return False
+            if not _same_quote_frame(ledger, self.transport.read_ledger()):
+                return False
             self.click(*row.withdraw)
             for _ in range(8):
                 refreshed = self.transport.read_ledger()
@@ -1472,8 +1499,6 @@ class OpeningFrames:
         ]
         if len(close) != 1:
             raise PerceptionPending("the trade composer has no exact close control")
-        if self.input_pause is not None:
-            self.input_pause()
         current = self.transport.read_ledger()
         if current.composer is None:
             return

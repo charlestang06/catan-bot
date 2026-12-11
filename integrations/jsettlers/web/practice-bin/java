@@ -39,6 +39,11 @@ mkdir -p "$build"
 sources=("$web"/java/soc/web/*.java)
 if [[ "$main" == soc.client.NativePractice ]]; then
     options+=(-Djsettlers.web.server=osp.jsettlers.OSPServer)
+    if [[ " ${options[*]} " == *" -Djsettlers.tabletopPractice=true "* &&
+          " ${options[*]} " != *" -Dosp.tabletop.policy=v11 "* ]]; then
+        sources+=("$web/practice/NativeNextTurnPreview.java")
+        options+=(-Djsettlers.web.nextTurnPreview=osp.jsettlers.NativeNextTurnPreview)
+    fi
 elif [[ -n "$replay" ]]; then
     sources+=("$web/practice/PlannerWebReplayServer.java")
     options+=(-Djsettlers.web.server=soc.web.PlannerWebReplayServer)

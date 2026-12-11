@@ -32,6 +32,7 @@ from .canvas_ledger import READ_LEDGER, parse_ledger
 from .handoff import HumanHandoff
 from .seat import SEAT_POLICIES
 from .staged_execution import StagedCapture
+from .turn_preview import browser_panel
 
 _READ_ATTACHED_FRAME = f"""
     root => ({{
@@ -525,9 +526,10 @@ def main(argv=None):
         help="pause attached play for human control when action verification stalls (V13 default: 12 seconds)",
     )
     handoff.add_argument("--no-handoff", action="store_true", help="run without the takeover panel")
+    parser.add_argument("--no-next-turn-preview", action="store_true", help="hide the V13 next-turn panel")
     parser.add_argument(
         "--action-pause", type=float, metavar="SECONDS",
-        help="override regular attached state-read pacing (default: 0.25–0.5 seconds)",
+        help="override regular attached state-read pacing (default: 75–150 ms)",
     )
     parser.set_defaults(actions=None, idle_timeout=None)
     args = parser.parse_args(argv)
@@ -639,6 +641,8 @@ def main(argv=None):
                         if checkpoint is not None else None,
                         report_waits=checkpoint is not None,
                         resume_advanced_turn=reader.resume_advanced_turn if checkpoint is not None and args.no_handoff else None,
+                        publish_preview=browser_panel(transport)
+                        if args.play and args.policy == "v13" and not args.no_next_turn_preview else None,
                     )
                     if checkpoint is not None and result == 0 and reader.winner is not None:
                         checkpoint.match.unlink(missing_ok=True)

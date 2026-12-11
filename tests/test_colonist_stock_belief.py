@@ -2,7 +2,7 @@ from dataclasses import replace
 
 from catan_bot.adapters.colonist import stock_belief
 from catan_bot.adapters.colonist.canvas_board import CanvasPosition
-from catan_bot.adapters.colonist.canvas_ledger import CanvasLedger, CanvasPlayer
+from catan_bot.adapters.colonist.canvas_ledger import CanvasLedger, CanvasOffer, CanvasPlayer
 from catan_bot.adapters.colonist.logs import normalize_snapshot
 from catan_bot.adapters.colonist.stock_belief import StockTracker
 from catan_bot.board import BoardSpec
@@ -109,6 +109,20 @@ def test_midgame_belief_uses_late_receipts_and_private_inventory_bounds():
     assert tracker.bank.lower[0] == tracker.bank.upper[0] == 19
 
 
+def test_year_of_plenty_draw_uses_the_visible_bank_receipt_with_hidden_counts():
+    tracker = StockTracker()
+    position = _position()
+    rows = [_row("An opening message")]
+    tracker.observe(_ledger(ZERO, 0, rows), position, opening=True)
+    rows += [
+        _row("Guest used Year of Plenty ", ("Year of Plenty",)),
+        _row("Guest took from bank ", ("Grain",), ("Grain",)),
+    ]
+    stock = tracker.observe(_ledger((0, 0, 0, 2, 0), 0, rows), position, opening=False)
+    assert tracker.bank.exact
+    assert stock.bank == (19, 19, 19, 17, 19)
+
+
 def test_unknown_discard_and_feed_gap_widen_belief_without_blocking():
     tracker = StockTracker()
     position = _position()
@@ -144,3 +158,32 @@ def test_tracker_reanchors_after_a_permanent_log_gap(monkeypatch):
     stock = tracker.observe(_ledger(ZERO, 5, rows), position, opening=False)
     assert tracker.bank.upper[1] == 18
     assert stock.bank[1] == 17
+
+
+def test_midgame_deck_subtracts_visible_special_plays_even_after_the_feed_moves_on():
+    tracker = StockTracker()
+    position = _position()
+    rows = [
+        _row("Blue used Road Building ", ("Road Building",)),
+        _row("Blue used Monopoly ", ("Monopoly",)),
+    ]
+    ledger = _ledger(ZERO, 0, rows, dev=4)
+    assert tracker.observe(ledger, position, opening=False).deck == 19
+    assert tracker.observe(ledger, position, opening=False).deck == 19
+    gap = replace(ledger, feed=normalize_snapshot([_row("A new feed window")]))
+    assert tracker.observe(gap, position, opening=False).deck == 19
+
+
+def test_incoming_offer_constrains_hidden_stock_until_the_row_closes():
+    tracker = StockTracker()
+    position = _position()
+    ledger = _ledger(ZERO, 5, [])
+    offer = CanvasOffer(
+        "blue", (0, 0, 0, 0, 3), (1, 0, 0, 0, 0), (), row_id="row-1",
+        recipient="red", replies=(("icon_x", (10, 20)),),
+    )
+    offered = replace(ledger, prompt="Answer Trade", offers=(offer,))
+    estimate = tracker.observe(offered, position, opening=False)
+    assert estimate.bank[4] == 16
+    assert sum(estimate.bank) == 90
+    assert tracker.observe(ledger, position, opening=False).bank == ledger.bank

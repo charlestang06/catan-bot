@@ -10,6 +10,7 @@ from time import monotonic
 from ...consequences import PUBLIC_BUILD_COSTS
 from ...contracts import RESOURCES, ZERO, ResourceVector, resource_vector
 from .canvas_board import CanvasPosition
+from .canvas_development import CARD_TITLES
 from .canvas_ledger import CanvasLedger, _opening_bank
 from .logs import LogHistory, LogSnapshot
 from .semantics import _parts, _resources, project_row
@@ -20,6 +21,7 @@ _FULL_DECK = 25
 # Two copies each of Year of Plenty, Monopoly, and Road Building. Knights
 # already have a public counter. Victory-point cards stay in the hand.
 _OTHER_DEVELOPMENT = 6
+_OTHER_TITLES = frozenset(CARD_TITLES.values()) - {"Knight"}
 _RECONCILE_SECONDS = 2.0
 
 
@@ -90,11 +92,54 @@ def _bank_prior(ledger: CanvasLedger, opening: bool) -> BankBelief:
     return prior
 
 
-def _deck_prior(ledger, opening) -> DeckBelief:
+def _deck_prior(ledger, opening, known_other_plays) -> DeckBelief:
     if ledger.deck_visible or opening:
         return DeckBelief(ledger.deck, ledger.deck, ledger.deck)
     upper = _FULL_DECK - sum(player.development + player.army for player in ledger.players)
-    return DeckBelief(max(0, upper - _OTHER_DEVELOPMENT), upper, upper)
+    lower = max(0, upper - _OTHER_DEVELOPMENT)
+    # The card counter can lag behind the public play receipt by one frame.
+    upper = max(lower, upper - known_other_plays)
+    return DeckBelief(lower, upper, upper)
+
+
+def _account_for_incoming_offer(ledger, bank):
+    if bank.exact or ledger.prompt != "Answer Trade" or ledger.hand is None:
+        return bank
+    guest = next(player for player in ledger.players if player.guest)
+    offers = [
+        offer for offer in ledger.offers
+        if offer.recipient == guest.color and offer.exact and offer.replies
+    ]
+    if len(offers) != 1:
+        return bank
+    (offer,) = offers
+    proposer = next((player for player in ledger.players if player.color == offer.proposer), None)
+    if proposer is None or proposer.guest or sum(offer.give) > proposer.cards:
+        return bank
+    upper = tuple(
+        min(limit, supply - held - offered)
+        for limit, supply, held, offered in zip(bank.upper, _FULL_BANK, ledger.hand, offer.give, strict=True)
+    )
+    return _constrain(sum(bank.estimate), bank.lower, upper, bank.estimate) or bank
+
+
+def _other_development_play(row):
+    parts = _parts(row)
+    if len(parts) != 2 or not isinstance(parts[0], str):
+        return None
+    _, marker, title = parts[0].rpartition(" used ")
+    if marker and title in _OTHER_TITLES and getattr(parts[1], "value", None) == title:
+        return title
+    return None
+
+
+def _rows_update(before, after):
+    history = LogHistory()
+    history.ingest(before)
+    try:
+        return history.ingest(after)
+    except ValueError:
+        return None
 
 
 @dataclass(frozen=True)
@@ -114,13 +159,8 @@ class _Flow:
 
 
 def _flow(before: LogSnapshot, after: LogSnapshot) -> _Flow | None:
-    history = LogHistory()
-    history.ingest(before)
-    try:
-        update = history.ingest(after)
-    except ValueError:
-        return None
-    if update.status not in ("overlap", "unchanged"):
+    update = _rows_update(before, after)
+    if update is None or update.status not in ("overlap", "unchanged"):
         return None
     delta = list(ZERO)
     unknown_returns = unknown_draws = purchases = other_plays = 0
@@ -135,6 +175,8 @@ def _flow(before: LogSnapshot, after: LogSnapshot) -> _Flow | None:
                 continue
             if label.endswith(" discarded"):
                 give, _ = _resources(parts[1:])
+            elif label.endswith(" took from bank"):
+                receive, _ = _resources(parts[1:])
             elif discard := re.fullmatch(r".+ discarded ([1-9][0-9]?) cards?", label):
                 if len(parts) == 1:
                     unknown_returns += int(discard[1])
@@ -143,10 +185,7 @@ def _flow(before: LogSnapshot, after: LogSnapshot) -> _Flow | None:
                 and getattr(parts[1], "category", None) == "development_card"
             ):
                 purchases += 1
-            elif (
-                (played := re.fullmatch(r".+ used (Year of Plenty|Monopoly|Road Building)", label))
-                and len(parts) == 2 and getattr(parts[1], "value", None) == played[1]
-            ):
+            elif _other_development_play(row) is not None:
                 other_plays += 1
         if give is not None:
             unknown_returns += give.unknown_count
@@ -266,12 +305,22 @@ class StockTracker:
         self.deck: DeckBelief | None = None
         self._bank_anchor = self._deck_anchor = None
         self._bank_unsettled = self._deck_unsettled = None
+        self._last_feed = None
+        self._other_plays = Counter()
 
     def observe(self, ledger: CanvasLedger, position: CanvasPosition, *, opening: bool) -> CanvasLedger:
         now = monotonic()
         current = _Frame(ledger, position, opening)
         bank = _bank_prior(ledger, opening)
-        deck = _deck_prior(ledger, opening)
+        if ledger.feed != self._last_feed:
+            update = _rows_update(self._last_feed, ledger.feed) if self._last_feed is not None else None
+            if update is not None and update.status in ("overlap", "unchanged"):
+                self._other_plays.update(filter(None, map(_other_development_play, update.new_rows)))
+            else:
+                # The new window may repeat earlier plays. Keep the stronger count per type.
+                self._other_plays |= Counter(filter(None, map(_other_development_play, ledger.feed.rows)))
+            self._last_feed = ledger.feed
+        deck = _deck_prior(ledger, opening, sum(min(count, 2) for count in self._other_plays.values()))
         if self._bank_anchor is not None and not bank.exact:
             before, belief = self._bank_anchor
             predicted = _advance_bank(
@@ -311,5 +360,7 @@ class StockTracker:
         if self._deck_unsettled is None or now - self._deck_unsettled >= _RECONCILE_SECONDS:
             self._deck_anchor = current, deck
             self._deck_unsettled = None
+        # A funded quote constrains the current decision. It may expire before the next frame.
+        bank = _account_for_incoming_offer(ledger, bank)
         self.bank, self.deck = bank, deck
         return replace(ledger, bank=bank.estimate, deck=deck.estimate)

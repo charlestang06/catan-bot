@@ -255,11 +255,9 @@ have remote debugging enabled on the selected port.
 Both `--play` and `--play-opening` use Chrome's rendered board objects and
 visible page controls. They read both in one browser call and take no
 screenshots, including while verifying actions.
-The watcher uses repeatable pauses of 250–500 ms for regular inputs and state
-reads. It uses 50–100 ms pauses for accepting or rejecting trades, sending or
-accepting counteroffers, finalizing trades, trading with the bank, and checking
-a draft after each card selection. `--action-pause` overrides the regular
-state-read pace.
+The watcher uses repeatable pauses of 75–150 ms for regular inputs and state
+reads. Trade controls are clicked as soon as the visible game state verifies
+the next step. `--action-pause` overrides the regular state-read pace.
 Attached play keeps checking the selected action through temporary browser or
 renderer delays. It retries a gesture when Chrome fails before dispatch, and
 can reselect an opening target or build tool when fresh frames show the
@@ -395,6 +393,14 @@ The adapter derives rival hand hypotheses from the visible bank, card counts,
 and funded offers. The native worker and scorer receive these hypotheses
 along with the guest's own hand. At game end the CLI reports the number of
 native decisions, searches and fallbacks, along with counts of buyer reviews.
+
+The **Next turn** card appears in the attached tab while the guest waits for
+their turn or roll. It shows Compact256's preferred build or bank trade if
+the guest's hand stays the same after the roll. A road recommendation names
+the edge and any settlement opportunity it opens. This preview uses an
+independent search and refreshes as the visible position changes. Use
+`--no-next-turn-preview` to hide it.
+
 An official four-seat V13 run verified a 10-point guest win after watcher
 restarts. It verified paid building, domestic trades, maritime trades, a
 complete discard, robber victim choices, Knight, and both free roads from
@@ -405,6 +411,10 @@ Add `--trade-audit` to log new guest trade payments observed in the
 game feed. Action results separately record whether a submitted offer was
 posted, acknowledged, or verified as paid. This captures payments reported
 after the watcher has moved on from an offer.
+
+Attached play logs the adapter and policy decision menus by default. Each menu
+includes the development cards marked fresh, visible card controls, and any
+card already played that turn. Use `--no-decision-audit` to disable these logs.
 
 The [opt-in staged executor](colonist-staged-execution.md) can use a policy and
 reader-supplied click or drag stages for placement, ordinary turns, robber and

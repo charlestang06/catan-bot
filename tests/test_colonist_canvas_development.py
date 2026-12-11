@@ -1,5 +1,6 @@
 from dataclasses import replace
 from io import BytesIO
+from types import SimpleNamespace
 
 import pytest
 from PIL import Image
@@ -23,6 +24,7 @@ from catan_bot.settlement_sites import connectable_road_edges
         ("PLAY_YEAR_OF_PLENTY", 0, (19, 0, 1, 19, 19)),
         ("PLAY_YEAR_OF_PLENTY", 0, (0, 0, 1, 0, 0)),
         ("PLAY_YEAR_OF_PLENTY", 0, (19, 0, 2, 19, 19)),
+        ("PLENTY_WITHOUT_FEED", 0, (19, 0, 1, 19, 19)),
         ("PLAY_MONOPOLY", 0, None),
         ("PLAY_KNIGHT_CARD", 0, None),
         ("KNIGHT_WITHOUT_FEED", 0, None),
@@ -41,6 +43,8 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
     missing_receipt = kind.endswith("_WITHOUT_FEED")
     if kind == "KNIGHT_WITHOUT_FEED":
         kind = "PLAY_KNIGHT_CARD"
+    if kind == "PLENTY_WITHOUT_FEED":
+        kind = "PLAY_YEAR_OF_PLENTY"
     if kind == "ROAD_BUILDING_WITHOUT_FEED":
         kind = "PLAY_ROAD_BUILDING"
     board = BoardSpec.standard()
@@ -204,6 +208,10 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
     class Policy:
         def act(self, view):
             assert action in view.legal_actions
+            evidence = reader.development_audit()
+            assert kind in evidence["visible_card_controls"]
+            assert evidence["fresh"] == ZERO
+            assert evidence["last_played"] is None
             if kind == "PLAY_YEAR_OF_PLENTY":
                 assert not any(
                     a.kind == kind
@@ -225,6 +233,7 @@ def test_development_dialog_consumes_the_card_and_applies_only_verified_choices(
     assert result.observation.hand == received
     assert result.observation.development == ZERO
     assert result.observation.context.has_played_development_card
+    assert reader.development_audit()["last_played"] == kind
     assert not result.observation.context.has_rolled
     if kind == "PLAY_KNIGHT_CARD":
         assert result.observation.context.kind == "MOVE_ROBBER"
@@ -302,3 +311,19 @@ def test_only_older_cards_are_playable_once_per_turn(visible_opponent_turn):
     cross_turn(7)
     memory.advance(drawn)
     assert memory.menu(drawn, ledger) == ((Action("PLAY_KNIGHT_CARD"), (1, 2)),)
+def test_resume_recovers_only_provably_old_cards():
+    view = SimpleNamespace(
+        player_id=0, development=(2, 0, 0, 1, 0),
+        context=SimpleNamespace(has_rolled=True, version=8),
+    )
+    events = (VisibleEvent(3, "DICE_ROLL", actor=1), VisibleEvent(6, "DICE_ROLL", actor=0))
+    turn = DevelopmentTurn()
+    turn.resume(view, events[1:])
+    assert turn.fresh == view.development
+
+    turn.resume(view, (*events, VisibleEvent(7, "BUY_DEVELOPMENT_CARD", actor=0, count=1)))
+    assert turn.fresh == (1, 0, 0, 1, 0)
+
+    pre_roll_play = VisibleEvent(4, "PLAY_KNIGHT_CARD", actor=0)
+    turn.resume(view, (events[0], pre_roll_play, events[1]))
+    assert turn.last_use == "PLAY_KNIGHT_CARD"
