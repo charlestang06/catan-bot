@@ -371,8 +371,12 @@ to select a match explicitly.
 For Chrome started with a debugging port, use `bridge --chrome-port 9222`.
 Use `bridge --repeat` to queue another match after each verified final score
 and start the next worker on the same Chrome connection.
-Repeat mode also restarts the worker once per match if an action is blocked
-before any input is sent.
+Repeat mode restarts the worker once per match if an action is blocked before
+any input is sent. After the next game is queued, it retries a transient
+attachment failure up to three times. With replay recording enabled, it writes
+a `*.review.json` file alongside each finished replay while the next worker runs.
+The report includes missing turn receipts, action waits, development-card
+decisions, and recorded settlement alternatives for review.
 
 After editing the code, enter **r** in the bridge terminal. The worker waits
 for a verified action boundary with no unresolved input, trade, or draft.

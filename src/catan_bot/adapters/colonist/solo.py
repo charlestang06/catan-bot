@@ -20,7 +20,7 @@ from .attached_board import READ_RENDER_SCENE
 from .attached_frames import INPUT_PAUSE_SECONDS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
 from .bridge_worker import (
-    DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT,
+    ATTACH_RETRY_EXIT, DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT,
     RETRY_ENV, WorkerCheckpoint,
 )
 from .browser import (
@@ -56,9 +56,14 @@ _READ_SEATS = """
     })
 """
 _MANUAL_START_MS = 180_000
+_SEARCHING = "Searching for opponents..."
 
 
 class _AttachmentReload(Exception):
+    pass
+
+
+class _AttachmentPending(Exception):
     pass
 
 
@@ -412,11 +417,13 @@ def _queue_next_match(transport):
     play = page.get_by_role("button", name="Play", exact=True)
     offer = page.get_by_text("Explore new worlds", exact=True)
     survey = page.get_by_text("How is your experience?", exact=True)
-    searching = page.get_by_text("Searching for opponents...", exact=True)
+    searching = page.get_by_text(_SEARCHING, exact=True)
     deadline = monotonic() + 12
     clicked_play = dismissed_offer = dismissed_survey = False
     while monotonic() < deadline:
         url = page.url
+        if searching.is_visible() or (url != finished_match and _is_match_url(url)):
+            return
         if not dismissed_survey and survey.is_visible():
             survey_panel = survey.locator(
                 "xpath=ancestor::*[.//button[@aria-label='Close' or normalize-space(.)='Close'"
@@ -424,8 +431,6 @@ def _queue_next_match(transport):
             )
             survey_panel.get_by_role("button", name="Close", exact=True).click(timeout=3_000)
             dismissed_survey = True
-        elif searching.is_visible() or (url != finished_match and _is_match_url(url)):
-            return
         elif not dismissed_offer and url == finished_match and offer.is_visible():
             offer_panel = offer.locator(
                 "xpath=ancestor::*[.//button[@aria-label='Play' or normalize-space(.)='Play']][1]"
@@ -449,7 +454,7 @@ def _resume_matchmaking(transport, checkpoint):
     except (PerceptionError, PlaywrightTimeoutError) as error:
         print(json.dumps({"status": "requeue_pending", "reason": str(error)}), flush=True)
         return REQUEUE_RETRY_EXIT
-    checkpoint.completed_match.unlink(missing_ok=True)
+    checkpoint.queued.touch()
     return QUEUED_EXIT
 
 
@@ -484,17 +489,24 @@ def _official_match(args):
         from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
         relay = getattr(args, "bridge_endpoint", None)
+        checkpoint = getattr(args, "bridge_checkpoint", None)
+        completed = (
+            checkpoint.completed_match.read_text()
+            if checkpoint is not None and checkpoint.completed_match.exists() else None
+        )
+        queued = completed is not None and checkpoint.queued.exists()
         try:
             browser = runtime.chromium.connect_over_cdp(
                 relay or f"http://127.0.0.1:{int(port)}", timeout=10_000
             )
         except PlaywrightError as error:
+            if completed is not None:
+                raise _AttachmentPending("could not connect the next worker to the Chrome bridge") from error
             if relay:
                 raise BrowserConnectionError("could not connect the worker to the Chrome bridge") from error
             raise BrowserConnectionError(
                 f"could not attach to Chrome on port {port}; enable remote debugging on that port"
             ) from error
-        checkpoint = getattr(args, "bridge_checkpoint", None)
         deadline = monotonic() + (30 if args.play or args.play_opening else 0)
         waiting_for_match = False
         while True:
@@ -506,6 +518,7 @@ def _official_match(args):
             pages = [
                 page for page in open_pages
                 if (page.url == match_url if match_url is not None else _is_match_url(page.url))
+                and (not queued or page.url != completed)
             ]
             if len(pages) > 1 or (pages and (from_lobby or (match_url and args.capture))):
                 break
@@ -518,17 +531,26 @@ def _official_match(args):
                     sleep(0.25)
                     continue
             lobby = next((page for page in open_pages if page.url == DEFAULT_URL), None)
-            if checkpoint is not None and match_url is None and not pages and lobby is not None:
+            searching = queued and not pages and any(
+                page.url == completed and page.get_by_text(_SEARCHING, exact=True).is_visible()
+                for page in open_pages
+            )
+            if checkpoint is not None and match_url is None and not pages and (lobby is not None or searching):
                 if not waiting_for_match:
                     print(json.dumps({"status": "waiting_for_match"}), flush=True)
                     waiting_for_match = True
                 deadline = monotonic() + 30
-                try:
-                    lobby.wait_for_url(_is_match_url, timeout=250, wait_until="commit")
-                except PlaywrightTimeoutError:
-                    pass
+                if lobby is None:
+                    sleep(0.25)
+                else:
+                    try:
+                        lobby.wait_for_url(_is_match_url, timeout=250, wait_until="commit")
+                    except PlaywrightTimeoutError:
+                        pass
                 continue
             if monotonic() >= deadline:
+                if completed is not None and len(pages) <= 1:
+                    raise _AttachmentPending("the next Colonist board is not ready")
                 if pages and (args.play or args.play_opening):
                     raise PerceptionError("the Colonist game board did not finish loading")
                 break
@@ -542,13 +564,19 @@ def _official_match(args):
             match_url = pages[0].url
         if len(pages) != 1:
             raise PerceptionError("attach requires exactly one open tab with that official URL")
-        if from_lobby:
-            transport = OfficialSoloTransport.launch(PlaywrightTransport(pages[0], timeout_ms=30_000))
-        else:
-            transport = OfficialSoloTransport(pages[0], timeout_ms=10_000)
-            if transport.match_url != match_url:
-                raise PerceptionError("the selected match tab navigated before attachment")
-        transport._check()
+        try:
+            if from_lobby:
+                transport = OfficialSoloTransport.launch(PlaywrightTransport(pages[0], timeout_ms=30_000))
+            else:
+                transport = OfficialSoloTransport(pages[0], timeout_ms=10_000)
+                if transport.match_url != match_url:
+                    raise PerceptionError("the selected match tab navigated before attachment")
+            transport._check()
+        except (BrowserConnectionError, PerceptionError) as error:
+            # This is still attachment. No gameplay input has been attempted.
+            if completed is not None:
+                raise _AttachmentPending(str(error)) from error
+            raise
         if not args.capture and not getattr(args, "resume", False):
             transport.require_first_placement()
         yield transport
@@ -641,7 +669,7 @@ def main(argv=None):
         checkpoint = WorkerCheckpoint(Path(environ[DIRECTORY_ENV]))
         args.bridge_checkpoint = checkpoint
         args.attach = [str(endpoint.port)]
-        if checkpoint.match.exists():
+        if checkpoint.match.exists() and not checkpoint.completed_match.exists():
             args.attach.append(checkpoint.match.read_text().strip())
         args.resume = True
     if args.attach is not None and len(args.attach) > 2:
@@ -703,9 +731,11 @@ def main(argv=None):
             if repeat and checkpoint.completed_match.exists():
                 if checkpoint.completed_match.read_text() == transport.match_url:
                     return _resume_matchmaking(transport, checkpoint)
-                checkpoint.completed_match.unlink(missing_ok=True)
             if checkpoint is not None:
-                checkpoint.match.write_text(transport.match_url)
+                checkpoint.write(checkpoint.match, transport.match_url)
+                if repeat:
+                    checkpoint.queued.unlink(missing_ok=True)
+                    checkpoint.completed_match.unlink(missing_ok=True)
             if reader is not None:
                 return run_watcher(args, transport, reader)
             if args.play_opening or args.play:
@@ -760,12 +790,16 @@ def main(argv=None):
                         retry_blocked_input=checkpoint is not None and environ.get(RETRY_ENV) == "1",
                     )
                     if checkpoint is not None and result == 0 and reader.winner is not None:
+                        if repeat:
+                            if archive is not None and (packed := archive.path.with_suffix(".jsonl.gz")).is_file():
+                                checkpoint.write(checkpoint.review, str(packed.resolve()))
+                            checkpoint.write(checkpoint.completed_match, transport.match_url)
                         checkpoint.match.unlink(missing_ok=True)
                         checkpoint.archive.unlink(missing_ok=True)
                         if repeat:
-                            checkpoint.completed_match.write_text(transport.match_url)
                             if not checkpoint.request.exists():
                                 return _resume_matchmaking(transport, checkpoint)
+                            return RELOAD_EXIT
                     return result
                 finally:
                     if archive is not None:
@@ -785,6 +819,9 @@ def main(argv=None):
             print(json.dumps(result))
     except _AttachmentReload:
         return RELOAD_EXIT
+    except _AttachmentPending as error:
+        print(json.dumps({"status": "attachment_pending", "reason": str(error)}), flush=True)
+        return ATTACH_RETRY_EXIT
     except (ImportError, OSError, RuntimeError, TypeError, ValueError) as error:
         parser.error(str(error))
     return 0

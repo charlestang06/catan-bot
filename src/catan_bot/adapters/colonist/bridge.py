@@ -4,29 +4,54 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import signal
 import sys
 from contextlib import suppress
 from os import environ
 from pathlib import Path
 from secrets import token_urlsafe
-from tempfile import TemporaryDirectory
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from threading import Thread
 
 from .bridge_worker import (
-    BLOCKED_INPUT_EXIT, DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV,
+    ATTACH_RETRY_EXIT, BLOCKED_INPUT_EXIT, DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV,
     REQUEUE_RETRY_EXIT, RETRY_ENV, WorkerCheckpoint,
 )
 from .browser import BrowserConnectionError
 from .chrome_relay import LOOPBACK, MAX_MESSAGE, ChromeRelay, chrome_endpoint
 
 _MAC_CHROME = Path.home() / "Library/Application Support/Google/Chrome"
+_ATTACH_RETRY_DELAYS = (1, 2, 4)
 
 
 def _console_commands(loop, commands):
     for line in sys.stdin:
         with suppress(RuntimeError):
             loop.call_soon_threadsafe(commands.put_nowait, line.strip().lower())
+
+
+def _review_replay(archive):
+    try:
+        from .archive import gameplay_summary, records
+
+        timeline = records(archive)
+        summary = gameplay_summary(next(timeline), timeline)
+        if summary["result"] is None:
+            raise ValueError("replay lacks a verified game result")
+        output = archive.with_name(archive.name.removesuffix(".jsonl.gz") + ".review.json")
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=output.parent, delete=False) as stream:
+            staged = Path(stream.name)
+            try:
+                json.dump(summary, stream, indent=2)
+                stream.write("\n")
+                stream.close()
+                staged.replace(output)
+            finally:
+                staged.unlink(missing_ok=True)
+        print(json.dumps({"status": "replay_review", "path": str(output)}), flush=True)
+    except Exception as error:
+        print(json.dumps({"status": "replay_review_failed", "path": str(archive), "reason": str(error)}), flush=True)
 
 
 async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repeat=False):
@@ -41,6 +66,9 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
     start = True
     requested = None
     tried_recovery = tried_requeue = False
+    attach_attempts = 0
+    retry_delay = None
+    reviews = set()
     console = asyncio.create_task(commands.get())
     try:
         while True:
@@ -56,17 +84,23 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
                 start = False
                 requested = None
             listeners = (console,) if process_exit is None else (console, process_exit)
-            done, _ = await asyncio.wait(listeners, return_when=asyncio.FIRST_COMPLETED)
+            done, _ = await asyncio.wait(listeners, timeout=retry_delay, return_when=asyncio.FIRST_COMPLETED)
+            if not done:
+                retry_delay = None
+                start = True
+                continue
             if console in done:
                 command = console.result()
                 console = asyncio.create_task(commands.get())
                 if command in ("r", "q"):
                     if command == "r":
                         tried_recovery = tried_requeue = False
+                        attach_attempts = 0
                     if process_exit is None:
                         if command == "q":
                             return
                         start = True
+                        retry_delay = None
                     elif requested != "q":
                         requested = command
                         checkpoint.request.touch()
@@ -77,12 +111,26 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
             if process_exit in done:
                 code = process_exit.result()
                 process = process_exit = None
+                if repeat and checkpoint.review.exists():
+                    archive = Path(checkpoint.review.read_text())
+                    checkpoint.review.unlink()
+                    review = asyncio.create_task(asyncio.to_thread(_review_replay, archive))
+                    reviews.add(review)
+                    review.add_done_callback(reviews.discard)
                 if requested == "q":
                     return
                 if code == QUEUED_EXIT and repeat:
                     print("Next match queued. Starting the worker on the same Chrome connection.", flush=True)
                     tried_recovery = tried_requeue = False
+                    attach_attempts = 0
                     start = True
+                elif code == ATTACH_RETRY_EXIT and repeat and attach_attempts < len(_ATTACH_RETRY_DELAYS):
+                    retry_delay = _ATTACH_RETRY_DELAYS[attach_attempts]
+                    attach_attempts += 1
+                    print(
+                        f"Next match is still loading. Retrying attachment in {retry_delay}s on the same Chrome connection.",
+                        flush=True,
+                    )
                 elif code == REQUEUE_RETRY_EXIT and repeat and not tried_requeue:
                     print("Retrying postgame matchmaking on the same Chrome connection.", flush=True)
                     tried_requeue = True
@@ -112,6 +160,8 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
                 with suppress(ProcessLookupError):
                     process.kill()
                 await process.wait()
+        if reviews:
+            await asyncio.gather(*reviews)
 
 
 async def _run(endpoint, match, arguments, *, repeat=False):

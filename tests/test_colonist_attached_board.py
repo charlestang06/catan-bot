@@ -247,14 +247,16 @@ def test_solo_inputs_pause_half_a_second_without_starting_a_browser(monkeypatch)
     assert audit_options == [True, False]
 
 
-@pytest.mark.parametrize(("repeat", "resume_queue", "queue_pending"), [
-    (False, False, False), (True, False, False), (True, True, False), (True, True, True),
+@pytest.mark.parametrize(("repeat", "resume_queue", "queue_pending", "already_queued", "board_pending"), [
+    (False, False, False, False, False), (True, False, False, False, False),
+    (True, True, False, False, False), (True, True, True, False, False),
+    (True, False, False, True, False), (True, False, False, True, True),
 ])
 def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(
-    monkeypatch, tmp_path, repeat, resume_queue, queue_pending,
+    monkeypatch, tmp_path, repeat, resume_queue, queue_pending, already_queued, board_pending,
 ):
     from catan_bot.adapters.colonist.bridge_worker import (
-        DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT,
+        ATTACH_RETRY_EXIT, DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT,
     )
 
     starts = []
@@ -270,12 +272,17 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(
         return runtime
 
     url = "https://colonist.io/#next-game"
+    finished_url = "https://colonist.io/#previous-game"
     if resume_queue:
         (tmp_path / "completed-match").write_text(url)
+    if already_queued:
+        (tmp_path / "completed-match").write_text(finished_url)
+        (tmp_path / "queued").touch()
     page = SimpleNamespace(
-        url=solo.DEFAULT_URL,
+        url=finished_url if already_queued else solo.DEFAULT_URL,
         is_closed=lambda: False,
-        locator=lambda _: SimpleNamespace(is_visible=lambda: True),
+        locator=lambda _: SimpleNamespace(is_visible=lambda: not board_pending),
+        get_by_text=lambda *_args, **_kwargs: SimpleNamespace(is_visible=lambda: page.url == finished_url),
     )
     browser = SimpleNamespace(contexts=[SimpleNamespace(pages=[page])])
     runtime = SimpleNamespace(
@@ -306,6 +313,11 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(
         assert starts == ["worker", "browser"]
         assert _kwargs["raw_policy"] is policy
         assert (tmp_path / "match").read_text() == url
+        assert not (tmp_path / "queued").exists()
+        assert not (tmp_path / "completed-match").exists()
+        archive = _kwargs["replay_archive"]
+        archive.record("game_end", {"winner": 1})
+        archive.finish()
         return 0
 
     monkeypatch.setenv(ENDPOINT_ENV, "ws://127.0.0.1:9222/worker/test")
@@ -334,13 +346,25 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(
             raise solo.PerceptionError("matchmaking has not loaded")
 
     monkeypatch.setattr(solo, "_queue_next_match", queue_next)
-    assert solo.main([
+    result = solo.main([
         "--play", "--policy", "v13", "--no-handoff", "--replay-dir", str(tmp_path / "replays"),
-    ]) == (REQUEUE_RETRY_EXIT if queue_pending else QUEUED_EXIT if repeat else 0)
+    ])
+    if board_pending:
+        assert result == ATTACH_RETRY_EXIT
+        assert queued == []
+        assert (tmp_path / "completed-match").read_text() == finished_url
+        assert (tmp_path / "queued").exists()
+        return
+    assert result == (REQUEUE_RETRY_EXIT if queue_pending else QUEUED_EXIT if repeat else 0)
     assert queued == ([url] if repeat else [])
-    assert len(list((tmp_path / "replays").glob("*.jsonl"))) == int(not resume_queue)
+    packed = list((tmp_path / "replays").glob("*.jsonl.gz"))
+    assert len(packed) == int(not resume_queue)
+    assert (tmp_path / "review").exists() == (repeat and not resume_queue)
+    if repeat and not resume_queue:
+        assert (tmp_path / "review").read_text() == str(packed[0].resolve())
     assert not (tmp_path / "match").exists()
-    assert (tmp_path / "completed-match").exists() == queue_pending
+    assert (tmp_path / "completed-match").exists() == repeat
+    assert (tmp_path / "queued").exists() == (repeat and not queue_pending)
 
 
 @pytest.mark.parametrize("promotion", [False, True])
@@ -378,13 +402,15 @@ def test_finished_browser_match_queues_on_the_same_page(promotion):
     assert page.clicks == (2 if promotion else 1)
 
 
-@pytest.mark.parametrize("scenario", ["queue", "queue pending twice", "blocked twice", "ambiguous", "next match resets retry"])
+@pytest.mark.parametrize("scenario", [
+    "queue", "queue pending twice", "blocked twice", "ambiguous", "next match resets retry", "attachment budget",
+])
 def test_repeat_bridge_restarts_after_queue_or_one_recoverable_failure(monkeypatch, tmp_path, scenario):
     import asyncio
 
     from catan_bot.adapters.colonist import bridge
     from catan_bot.adapters.colonist.bridge_worker import (
-        BLOCKED_INPUT_EXIT, QUEUED_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT, RETRY_ENV, WorkerCheckpoint,
+        ATTACH_RETRY_EXIT, BLOCKED_INPUT_EXIT, QUEUED_EXIT, REPEAT_ENV, REQUEUE_RETRY_EXIT, RETRY_ENV, WorkerCheckpoint,
     )
 
     exits = {
@@ -393,6 +419,7 @@ def test_repeat_bridge_restarts_after_queue_or_one_recoverable_failure(monkeypat
         "queue pending twice": (REQUEUE_RETRY_EXIT, REQUEUE_RETRY_EXIT),
         "ambiguous": (2,),
         "next match resets retry": (BLOCKED_INPUT_EXIT, QUEUED_EXIT, BLOCKED_INPUT_EXIT, 0),
+        "attachment budget": (ATTACH_RETRY_EXIT,) * 4,
     }[scenario]
 
     async def run():
@@ -400,6 +427,13 @@ def test_repeat_bridge_restarts_after_queue_or_one_recoverable_failure(monkeypat
         idle = asyncio.Event()
         idle.set()
         started = []
+        checkpoint = WorkerCheckpoint(tmp_path)
+        if scenario == "queue":
+            from catan_bot.adapters.colonist.archive import MatchArchive
+
+            archive = MatchArchive(tmp_path, "https://colonist.io/#finished", seat=0, policy="v13")
+            archive.record("game_end", {"winner": 1})
+            checkpoint.write(checkpoint.review, str(archive.finish()))
 
         async def launch(*args, env, **kwargs):
             code = exits[len(started)]
@@ -413,14 +447,21 @@ def test_repeat_bridge_restarts_after_queue_or_one_recoverable_failure(monkeypat
             return SimpleNamespace(wait=wait, returncode=code)
 
         monkeypatch.setattr(bridge.asyncio, "create_subprocess_exec", launch)
+        monkeypatch.setattr(bridge, "_ATTACH_RETRY_DELAYS", (0, 0, 0))
         await asyncio.wait_for(
             bridge._run_worker(
-                SimpleNamespace(worker_released=idle), "ws://fixture", WorkerCheckpoint(tmp_path),
+                SimpleNamespace(worker_released=idle), "ws://fixture", checkpoint,
                 (), commands, repeat=True,
             ),
             timeout=2,
         )
         assert started == [("1", "1")] * len(exits)
+        if scenario == "queue":
+            import json
+
+            review, = tmp_path.glob("*.review.json")
+            assert json.loads(review.read_text())["result"]["winner"] == 1
+            assert not checkpoint.review.exists()
 
     asyncio.run(run())
 
