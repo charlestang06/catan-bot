@@ -41,6 +41,7 @@ class CanvasMarket:
         self.replied = set()
         self._reply_view = None
         self._reply_action = None
+        self._visible_turn = None
         self._wildcard_key = None
         self._discard_key = None
         self._discard_action = None
@@ -114,6 +115,13 @@ class CanvasMarket:
         self._discard_action = Action("DISCARD_BATCH", give=give)
         return self._discard_action
 
+    def observe_turn_owner(self, view, prompt):
+        if view.context.kind == "PLAY_TURN" and (
+            prompt in ("Roll Dice", "Your Turn")
+            or prompt.endswith((" is rolling dice", "'s Turn"))
+        ):
+            self._visible_turn = (view.context.turn_owner, view.context.version)
+
     def incoming(self, view, ledger, ids):
         guest_color = next(p.color for p in ledger.players if p.guest)
         if self.outstanding is not None or ledger.prompt != "Answer Trade":
@@ -131,11 +139,13 @@ class CanvasMarket:
             return None
         exact = [row for row in incoming if row.exact]
         incoming = exact or incoming
-        # A counteroffer during the guest's turn is a different negotiation.
+        # Trade banners can show the respondent. Use the latest verified
+        # turn prompt or roll receipt to identify the player making an offer.
+        owner, observed_at = self._visible_turn or (None, -1)
         roll = next((e for e in reversed(view.events) if e.kind == "DICE_ROLL"), None)
-        row = next(
-            (r for r in incoming if roll is not None and ids[r.proposer] == roll.actor), None
-        )
+        if roll is not None and roll.actor is not None and roll.sequence > observed_at:
+            owner = roll.actor
+        row = next((r for r in incoming if ids[r.proposer] == owner), None)
         unverified_turn = row is None
         if row is None:
             if len(incoming) != 1:

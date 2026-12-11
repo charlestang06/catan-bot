@@ -1010,6 +1010,7 @@ class OpeningFrames:
     def _market_decisions(self, view, ledger, targets):
         if self.market is None or view.context.kind == "GAME_END":
             return view, targets
+        self.market.observe_turn_owner(view, ledger.prompt)
         if view.context.kind == "DISCARD":
             action = self.market.discard(view)
             return (

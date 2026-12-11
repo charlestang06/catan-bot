@@ -177,6 +177,17 @@ def test_no_roll_feed_fallback_declines_only_a_unique_addressed_offer():
     ledger.offers = (row, replace(row, row_id="row-2"))
     assert market.incoming(view, ledger, {"red": 0, "blue": 1}) is None
 
+    ledger.offers = (row,)
+    accept = Action("ACCEPT_TRADE", offer_id="row-1")
+    market.policy = SimpleNamespace(act=lambda directed: directed.legal_actions[0])
+    market.observe_turn_owner(
+        replace(view, context=replace(view.context, actor=1, turn_owner=1)),
+        "Blue's Turn",
+    )
+    directed, bindings = market.incoming(view, ledger, {"red": 0, "blue": 1})
+    assert accept in directed.legal_actions
+    assert bindings == ((accept, (10, 20)),)
+
 
 @pytest.mark.parametrize("previous_roller", ["Bot", "Guest", None])
 def test_own_roll_receipt_across_a_game_feed_gap(previous_roller):
