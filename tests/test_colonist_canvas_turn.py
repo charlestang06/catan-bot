@@ -777,7 +777,8 @@ def test_settled_trade_draft_can_clip_the_payment_to_the_remaining_hand():
 
 @pytest.mark.parametrize(
     "mode", [
-        "willing", "closed", "reject control cleared", "unacknowledged", "settled", "settled then production",
+        "willing", "closed", "reject control cleared", "next offer appears", "unacknowledged",
+        "settled", "settled then production",
         "closed then production", "attached willingness", "settled then monopoly", "settled then theft",
         "rejected after feed gap", "beside wildcard", "wildcard", "wildcard declined",
     ],
@@ -801,7 +802,8 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     after_trade = ZERO if monopoly or theft else (0, 1, 0, 1, 0) if later_roll else give
     without_trade = (0, 0, 1, 1, 0)
     wildcard = mode.startswith("wildcard")
-    rejects = mode in ("closed", "reject control cleared", "unacknowledged") or wildcard or feed_gap
+    next_offer = mode == "next offer appears"
+    rejects = next_offer or mode in ("closed", "reject control cleared", "unacknowledged") or wildcard or feed_gap
     action_kind = "REJECT_TRADE" if rejects else "ACCEPT_TRADE"
     reply_point = (610, 220)
     initial_log = [
@@ -833,7 +835,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
         def read_ledger(self):
             answered = self.clicks == 1
             settled = answered and mode.startswith("settled")
-            still_visible = not answered or attached or mode in (
+            still_visible = not answered or attached or next_offer or mode in (
                 "willing", "reject control cleared", "unacknowledged", "beside wildcard",
             )
             hand = after_trade if settled else without_trade if answered and later_roll else receive
@@ -897,19 +899,25 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
             prompt = "B's Turn" if later_roll else "Bot's Turn"
             if theft:
                 prompt = "Bot is Selecting Who to Rob"
+            offers = (offer,) if still_visible else ()
+            if mode == "beside wildcard":
+                offers = (replace(offer, row_id="wildcard", receive_any=1), *offers)
+            turn_color = "red" if not answered else "orange" if later_roll else "blue"
+            if answered and next_offer:
+                offers = (*offers, replace(
+                    offer, row_id="row-24", replies=(("icon_check", reply_point), ("icon_x", (580, 260))),
+                ))
+                prompt, turn_color = "Answer Trade", "red"
             return CanvasLedger(
                 prompt if answered else "Answer Trade",
-                "red" if not answered else "orange" if later_roll else "blue",
+                turn_color,
                 (19, 18, 18, 18 if answered and later_roll else 19, 19),
                 25,
                 players,
                 hand,
                 ZERO,
                 feed=normalize_snapshot(events),
-                offers=(
-                    (replace(offer, row_id="wildcard", receive_any=1), offer)
-                    if still_visible and mode == "beside wildcard" else (offer,) if still_visible else ()
-                ),
+                offers=offers,
             )
 
         def click(self, x, y):
@@ -926,7 +934,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
             assert view.context.offer.give == give
             assert view.context.offer.receive == receive
             assert {a.kind for a in view.legal_actions} == {"ACCEPT_TRADE", "REJECT_TRADE"}
-            return Action(action_kind, offer_id="row-23")
+            return Action(action_kind, offer_id=view.context.offer.offer_id)
 
     transport = Transport()
     if attached:
@@ -971,16 +979,23 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     if mode == "unacknowledged":
         assert outcome.reason == "Rejection acknowledgement did not appear"
         assert 0.50 <= now - click_times[0] <= 0.56
-    if mode == "reject control cleared":
+    if mode == "reject control cleared" or next_offer:
         assert outcome.evidence == ("reject control cleared on the same offer",)
     if attached:
         (click_at,) = click_times
         assert click_at == pytest.approx(read_times[0])
         assert read_times[-1] == pytest.approx(click_at)
     reader.after_action(outcome)
-    new_view = executor.observe().capture.observation
-    assert new_view.context.actor == (2 if later_roll else 1)
-    assert not new_view.legal_actions
+    next_frame = executor.observe()
+    new_view = next_frame.capture.observation
+    if next_offer:
+        assert set(new_view.legal_actions) == {
+            Action("ACCEPT_TRADE", offer_id="row-24"), Action("REJECT_TRADE", offer_id="row-24"),
+        }
+        assert next_frame.stages[0].control.control.row_id == "row-24"
+    else:
+        assert new_view.context.actor == (2 if later_roll else 1)
+        assert not new_view.legal_actions
     assert transport.clicks == 1
 
 

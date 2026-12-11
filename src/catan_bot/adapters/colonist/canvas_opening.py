@@ -727,8 +727,14 @@ class OpeningFrames:
                 action.kind == "REJECT_TRADE"
                 and ledger.composer is None
                 and intent.submitted_at is not None
-                and ledger.prompt != "Answer Trade"
                 and all(asset != "icon_x" for asset, _ in current.replies)
+                and (
+                    ledger.prompt != "Answer Trade"
+                    or any(
+                        row.row_id != current.row_id and row.recipient == current.recipient and row.replies
+                        for row in ledger.offers
+                    )
+                )
             ):
                 self._reply_status = "reject_control_cleared"
                 return intent.view, intent.points, intent.pitch, None, step
