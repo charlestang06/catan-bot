@@ -1,8 +1,10 @@
 """Run the released Compact256 and V13 buyer against attached Colonist views."""
 
 import json
+import logging
 import sys
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, replace
 from importlib import import_module, util
@@ -13,7 +15,7 @@ from shlex import join
 from statistics import pvariance
 from tempfile import TemporaryFile
 
-from ...contracts import ZERO, Action, TradeOffer, resource_vector
+from ...contracts import DEVELOPMENT_CARDS, ZERO, Action, TradeOffer, resource_vector
 from ...dynamic_market import QuoteRequest
 from ..errors import PerceptionError
 from ..observation_io import observation_to_dict
@@ -26,6 +28,8 @@ from .open_seat import (
     open_seat_state,
     public_hand_sample,
 )
+
+_LOG = logging.getLogger(__name__)
 
 
 def _offer(owner, seats, give, receive):
@@ -54,6 +58,12 @@ class LiveV13:
         self.replay_audit = None
         self.replay_identity = {}
         self.hand_memory = OpponentHandMemory()
+        self.trade_searches = []
+        self.background_executor = None
+        self.background_policy = None
+        self.background_cleanup = None
+        self.background_sequence = 0
+        self.panel_search = None
 
     def observe_hand_evidence(self, view, events, offers, ids, *, continuous):
         before = self.hand_memory.floors.copy()
@@ -155,6 +165,35 @@ class LiveV13:
             raise PerceptionError("the installed worker is not the released Compact256 worker")
         self.worker = worker
 
+    def warm_workers(self):
+        self.warm_worker()
+        self._background_queue().submit(self._warm_background)
+
+    def _background_queue(self):
+        if self.background_executor is None:
+            self.background_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="colonist-search")
+            self.cleanup.callback(self._close_background)
+        return self.background_executor
+
+    def _close_background(self):
+        self.background_executor.shutdown(wait=True, cancel_futures=True)
+        self._discard_background()
+
+    def _discard_background(self):
+        if self.background_cleanup is not None:
+            self.background_cleanup.close()
+        self.background_cleanup = None
+        self.background_policy = None
+
+    def _warm_background(self):
+        if self.background_policy is None:
+            with ExitStack() as startup:
+                policy = LiveV13(self.seat, self.compact, None, self.package, self.bridge, startup)
+                policy.warm_worker(timeout=5)
+                self.background_cleanup = policy.cleanup = startup.pop_all()
+                self.background_policy = policy
+        return self.background_policy
+
     def _request(self, view, legal, *, offer=None, picking=False, required=None, trades=None, timeout=None):
         if self.board is None:
             self.board = OpenSeatBoard(view.board)
@@ -239,26 +278,97 @@ class LiveV13:
             return self.reply_to_offer(view, allow_counter=False)
         if self.ordinary is not None and self.ordinary[0] == view:
             return self.ordinary[1]
+        prepared = self._prepared_trade(view)
+        if prepared is not None and prepared[1] in view.legal_actions:
+            if self.replay_audit is not None:
+                self.replay_audit("prepared_trade_used", {"version": view.context.version, "decision": "action"})
+            return prepared[1]
         menu = self._menu(view)
         selected = self._request(view, menu)
         return view.legal_actions[menu.index(selected)]
 
     def preview_search(self, view):
-        """Prepare an isolated ordinary-move search without touching the live worker."""
+        """Queue the panel on the same background worker used by trades."""
+        search = self._prepare_background(view, floors=self.hand_memory.floors.copy())
+        self.panel_search = self._background_queue().submit(search)
+        return self.panel_search.result
+
+    def _prepare_background(self, view, *, floors, history=None):
         seats = self.seats
-        floors = self.hand_memory.floors.copy()
 
         def search():
-            with ExitStack() as cleanup:
-                preview = LiveV13(self.seat, self.compact, None, self.package, self.bridge, cleanup)
-                preview.game_id += "-preview"
-                preview.seats = seats
-                preview.hand_memory.floors.update(floors)
+            preview = self._warm_background()
+            self.background_sequence += 1
+            preview.game_id = f"{self.game_id}-preview-{self.background_sequence}"
+            preview.board = None
+            preview.seats = seats
+            preview.sequence = 0
+            preview.ordinary = None
+            preview.hand_memory.floors = floors
+            try:
+                if history is not None and history.remaining:
+                    quote = preview.propose_quote(view, history, timeout=2)
+                    ordinary = preview.ordinary[1] if preview.ordinary is not None else None
+                    if quote is not None or ordinary is not None:
+                        preview._end_background_game()
+                        return quote, ordinary
                 menu = preview._menu(view)
-                selected = preview._request(view, menu, timeout=5)
-                return view.legal_actions[menu.index(selected)]
+                selected = preview._request(view, menu, timeout=5 if history is None else 2)
+                action = view.legal_actions[menu.index(selected)]
+                preview._end_background_game()
+                return action if history is None else (None, action)
+            except Exception:
+                # A failed speculative request may leave an unread reply.
+                self._discard_background()
+                raise
 
         return search
+
+    def _end_background_game(self):
+        self._send({"type": "after", "game_id": self.game_id, "winner": None, "truncated": True})
+        self.worker_ready = False
+
+    def _trade_search_key(self, view, floors):
+        card_events = {f"PLAY_{card}" for card in DEVELOPMENT_CARDS[1:-1]}
+        return (
+            replace(
+                view, context=replace(view.context, version=0), beliefs=(), hand_posterior=None,
+                events=tuple(event for event in view.events if event.kind in card_events),
+            ),
+            floors,
+        )
+
+    def start_trade_followup(self, view, history, *, offer=None):
+        if self.cleanup is None or not view.legal_actions:
+            return
+        floors = self.hand_memory.floors.copy()
+        if offer is None:
+            for _, _, future in self.trade_searches:
+                future.cancel()
+            self.trade_searches.clear()
+        else:
+            seat = offer.recipient
+            floors[seat] = resource_vector(
+                max(0, held - sent) + received
+                for held, sent, received in zip(floors.get(seat, ZERO), offer.receive, offer.give, strict=True)
+            )
+        if self.panel_search is not None:
+            self.panel_search.cancel()
+        key = self._trade_search_key(view, floors)
+        search = self._prepare_background(view, history=history, floors=floors)
+        self.trade_searches.append((key, history, self._background_queue().submit(search)))
+
+    def _prepared_trade(self, view, history=None):
+        if not self.trade_searches:
+            return None
+        key = self._trade_search_key(view, self.hand_memory.floors)
+        for expected, before, future in self.trade_searches:
+            if expected != key or not future.done() or future.cancelled() or future.exception() is not None:
+                continue
+            if history is not None and (history.remaining, history.attempted) != (before.remaining, before.attempted):
+                continue
+            return future.result()
+        return None
 
     def reply_to_offer(self, view, *, allow_counter):
         if len(view.legal_actions) == 1 and not allow_counter:
@@ -286,10 +396,20 @@ class LiveV13:
         choices = discard_menu(view.hand, view.context.discard_remaining)
         return self.act(replace(view, legal_actions=choices))
 
-    def propose_quote(self, view, history):
+    def propose_quote(self, view, history, *, timeout=None):
+        prepared = self._prepared_trade(view, history)
+        if prepared is not None:
+            quote, action = prepared
+            if self.replay_audit is not None:
+                self.replay_audit("prepared_trade_used", {"version": view.context.version, "decision": "offer"})
+            if action is not None:
+                self.ordinary = view, action
+            return quote
         menu = self._menu(view)
         seats = view.context.eligible_partners
-        selected = self._request(view, menu, trades={"offer": {"to": seats, "left": history.remaining}})
+        selected = self._request(
+            view, menu, trades={"offer": {"to": seats, "left": history.remaining}}, timeout=timeout,
+        )
         if selected in menu:
             self.ordinary = view, view.legal_actions[menu.index(selected)]
             return None
@@ -298,9 +418,33 @@ class LiveV13:
             resource_vector(terms[key].get(name, 0) for name in RESOURCE_NAMES)
             for key in ("give", "get")
         )
-        audience = tuple(seat for seat in terms["to"] if seat in seats and
-                         (seat, give, receive) not in history.attempted)
-        return QuoteRequest(audience, give, receive) if audience else None
+        if not any(give) or not any(receive):
+            return None
+
+        # Keep the native terms when they fit. For smaller bundles, round the
+        # proportional payment up and cap it at two cards.
+        offered = sorted(
+            (index for index, count in enumerate(give) for _ in range(count)),
+            key=lambda index: -view.hand[index],
+        )
+        requested = sorted(
+            (index for index, count in enumerate(receive) for _ in range(count)),
+            key=lambda index: (view.hand[index], -receive[index]),
+        )
+        request_options = [requested[:2]]
+        if len(requested) > 1:
+            request_options.extend([index] for index in dict.fromkeys(requested))
+        for request in request_options:
+            price = min(2, (len(offered) * len(request) + len(requested) - 1) // len(requested))
+            payment = Counter(offered[:price])
+            wanted = Counter(request)
+            small_give = resource_vector(payment[index] for index in range(len(give)))
+            small_receive = resource_vector(wanted[index] for index in range(len(receive)))
+            audience = tuple(seat for seat in terms["to"] if seat in seats and
+                             (seat, small_give, small_receive) not in history.attempted)
+            if audience:
+                return QuoteRequest(audience, small_give, small_receive)
+        return None
 
     def choose_partner(self, view, quote, willing):
         deal = self.choose_visible_deal(view, quote, willing, ())
@@ -359,7 +503,7 @@ class LiveV13:
                 "native_fallbacks": stats["fallbacks"], "buyer_reviews": dict(self.buyer_reviews)}
 
 
-def _released_review(name):
+def _released_review(name, *, cleanup=None):
     contracts = import_module(f"{name}.contracts")
     market = import_module(f"{name}.dynamic_market")
     buyer = import_module(f"{name}.adapters.native_singleton_buyer")
@@ -372,15 +516,37 @@ def _released_review(name):
             return native, "model_unavailable"
 
         return review_without_scorer, {"status": "model_unavailable"}
-    service = None
+    if cleanup is None:
+        def get_service():
+            return buyer.warm_native_trade(model_name=buyer.VALUE_GPTQ)
+    else:
+        native_trade = import_module(f"{name}.compact_native_trade")
+        executor = cleanup.enter_context(ThreadPoolExecutor(max_workers=1, thread_name_prefix="colonist-scorer"))
+        warming = executor.submit(native_trade.prime_native_trade, model_name=buyer.VALUE_GPTQ)
+
+        def get_service():
+            if not warming.done():
+                return None
+            return warming.result()
+
+        def close_service():
+            try:
+                warming.result().close()
+            except (OSError, RuntimeError, ValueError):
+                _LOG.debug("V13 scorer warmup failed", exc_info=True)
+
+        cleanup.callback(close_service)
 
     def ask(request):
-        nonlocal service
-        if service is None:
-            service = buyer.warm_native_trade(model_name=buyer.VALUE_GPTQ)
-        return service.ask(request)
+        return get_service().ask(request)
 
     def review(view, quote, willing, counters, native, required, *, audit=None):
+        if cleanup is not None:
+            try:
+                if get_service() is None:
+                    return native, "model_unavailable"
+            except (OSError, RuntimeError, ValueError):
+                return native, "model_unavailable"
         willing = tuple(seat for seat in quote.audience if seat in willing)
         counter_by_seat = {offer.proposer: offer for offer in counters}
         counters = tuple(counter_by_seat[seat] for seat in quote.audience if seat in counter_by_seat)
@@ -453,8 +619,8 @@ def v13_live_policy():
         compact = import_module(f"{name}.adapters.compact256")
         package, bridge = compact._configuration()
         compact_identity = compact.compact_identity(package, bridge)
-        review, buyer_identity = _released_review(name)
         with ExitStack() as cleanup:
+            review, buyer_identity = _released_review(name, cleanup=cleanup)
             def create(seat):
                 policy = LiveV13(seat, compact, review, package, bridge, cleanup)
                 policy.replay_identity = {"native": compact_identity, "scorer": buyer_identity}

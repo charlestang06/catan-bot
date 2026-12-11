@@ -609,7 +609,7 @@ def main(argv=None):
             if args.policy == "v13":
                 create = session.enter_context(seat_policy_factory(args.policy, args.model_factory))
                 raw_policy = create(args.seat)
-                raw_policy.warm_worker()
+                raw_policy.warm_workers()
             transport = session.enter_context(_official_match(args))
             if checkpoint is not None:
                 checkpoint.match.write_text(transport.match_url)

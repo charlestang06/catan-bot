@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from time import monotonic
 
-from ...contracts import RESOURCES, Action, DecisionContext
+from ...contracts import RESOURCES, Action, DecisionContext, resource_vector
 from ...dynamic_market import Quote, QuoteRequest, TurnLedger
 from ...trades import validate_trade_offer
 from ..errors import PerceptionError
@@ -16,7 +16,7 @@ from .canvas_counter import (
     counter_receipts,
     verify_counter_choice,
 )
-from .canvas_turn import robber_policy_view, tool_point
+from .canvas_turn import main_purchase_menu, robber_policy_view, tool_point
 from .seat import _valid_quote
 
 _MIN_SECONDS_TO_POST_QUOTE = 15
@@ -34,6 +34,8 @@ class CanvasMarket:
         self._partner_key = None
         self._partner_action = None
         self._quote_feed = None
+        self._trade_before = None
+        self._prepared_payment = False
         self._counter_choices = {}
         self.counter_selection = None
         self.replied = set()
@@ -290,6 +292,42 @@ class CanvasMarket:
         self._quote_feed = feed
         self.resolve_after = monotonic() + 4
         self.proposal = None
+        prepare = getattr(self.policy, "start_trade_followup", None)
+        if callable(prepare):
+            self._trade_before = replace(
+                view, legal_actions=tuple(a for a in view.legal_actions if a.kind != "OFFER_TRADE"),
+            )
+            self._prepared_payment = False
+            prepare(self._trade_before, self.history.history_for(self._trade_before))
+            if len(terms.audience) == 1:
+                quote = Quote(row.row_id, view.context.version, view.context.turn_number, view.player_id,
+                              terms.audience, terms.give, terms.receive)
+                self._prepare_payment(quote, terms.audience[0])
+
+    def _prepare_payment(self, quote, seat):
+        before = self._trade_before
+        if before is None or self._prepared_payment:
+            return
+        delta = sum(quote.receive) - sum(quote.give)
+        seller = next(p for p in before.players if p.player_id == seat)
+        if seller.resource_count < sum(quote.receive):
+            return
+        hand = resource_vector(
+            held - give + receive
+            for held, give, receive in zip(before.hand, quote.give, quote.receive, strict=True)
+        )
+        players = tuple(
+            replace(p, resource_count=p.resource_count + delta) if p.player_id == before.player_id
+            else replace(p, resource_count=p.resource_count - delta) if p.player_id == seat
+            else p
+            for p in before.players
+        )
+        after = replace(before, hand=hand, players=players)
+        after = replace(after, legal_actions=(
+            *main_purchase_menu(after), *(a for a in before.legal_actions if a.kind.startswith("PLAY_")),
+        ))
+        self._prepared_payment = True
+        self.policy.start_trade_followup(after, self.history.history_for(after), offer=quote.for_seat(seat))
 
     def refused(self, view, action):
         terms = self.proposal
@@ -423,7 +461,7 @@ class CanvasMarket:
 
     def select_live_deal(self, view, ledger, ids):
         """Offer the policy both exact visible prices and the option to pass."""
-        row_id, terms, _ = self.outstanding
+        row_id, terms, token = self.outstanding
         parent = next((row for row in ledger.offers if row.row_id == row_id), None)
         if parent is None or not parent.exact or view.context.actor != view.player_id:
             return None
@@ -434,7 +472,16 @@ class CanvasMarket:
         willing = {ids[color]: point for color, point in parent.willing
                    if ids[color] in terms.audience and ids[color] not in revised_seats}
         replied = revised_seats | willing.keys() | {ids[color] for color, _ in parent.responses}
+        declined = {ids[color] for color, status in parent.responses if status == "rejected"}
+        for seat in declined.intersection(terms.audience):
+            self.history.decline(token, seat, terms.give, terms.receive)
+        if set(terms.audience) <= declined and not willing and not revisions:
+            self.resolve_after = monotonic()
         if not set(terms.audience) <= replied and not self.withdrawable():
+            if willing:
+                quote = Quote(row_id, view.context.version, view.context.turn_number, view.player_id,
+                              terms.audience, terms.give, terms.receive)
+                self._prepare_payment(quote, next(iter(willing)))
             return None
         if not willing and not revisions:
             return None
@@ -494,6 +541,8 @@ class CanvasMarket:
         self.resolve_after = None
         self.counter_selection = None
         self._quote_feed = None
+        self._trade_before = None
+        self._prepared_payment = False
         self._counter_choices.clear()
 
     def act(self, view):

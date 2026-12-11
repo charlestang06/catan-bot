@@ -1410,6 +1410,7 @@ class OpeningFrames:
                 raise PerceptionError("player offer no longer matches the prepared quote")
             before = replace(
                 self.intent.view,
+                events=self.receipts.events,
                 context=replace(
                     self.intent.view.context,
                     version=self.intent.version,

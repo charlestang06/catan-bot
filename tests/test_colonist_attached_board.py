@@ -254,7 +254,7 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
     from catan_bot.adapters.colonist.bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV
 
     starts = []
-    policy = SimpleNamespace(warm_worker=lambda: starts.append("worker"))
+    policy = SimpleNamespace(warm_workers=lambda: starts.append("worker"))
 
     @contextmanager
     def policy_factory(name, model_factory):
@@ -329,7 +329,7 @@ def test_v13_exits_before_attaching_if_native_worker_cannot_start(monkeypatch, c
 
     @contextmanager
     def policy_factory(*_):
-        yield lambda _: SimpleNamespace(warm_worker=warm_worker)
+        yield lambda _: SimpleNamespace(warm_workers=warm_worker)
 
     def attach(_):
         pytest.fail("browser attachment started before V13 verified its worker")

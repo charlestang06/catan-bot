@@ -1,3 +1,5 @@
+from concurrent.futures import Future
+from contextlib import ExitStack
 from dataclasses import replace
 from random import Random
 from types import SimpleNamespace
@@ -31,7 +33,7 @@ from catan_bot.contracts import (
     TradeOffer,
     VisibleEvent,
 )
-from catan_bot.dynamic_market import Quote, QuoteRequest
+from catan_bot.dynamic_market import Quote, QuoteRequest, TurnHistory
 
 
 @pytest.mark.parametrize("error", [FileNotFoundError("scorer graph"), ValueError("scorer checksum")])
@@ -56,6 +58,28 @@ def test_v13_uses_native_trade_when_scorer_is_missing(monkeypatch, error):
     assert identity == {"status": "model_unavailable"}
 
 
+def test_v13_starts_and_closes_single_scorer_with_the_session(monkeypatch):
+    calls = []
+    service = SimpleNamespace(close=lambda: calls.append("close"))
+
+    def prime(*, model_name):
+        calls.append(model_name)
+        return service
+
+    def import_module(name):
+        if name.endswith(".native_singleton_buyer"):
+            return SimpleNamespace(singleton_identity=lambda: {"verified": True}, VALUE_GPTQ="value")
+        if name.endswith(".compact_native_trade"):
+            return SimpleNamespace(prime_native_trade=prime)
+        return SimpleNamespace(view_from_dict=None)
+
+    monkeypatch.setattr(v13_live, "import_module", import_module)
+    with ExitStack() as cleanup:
+        _, identity = v13_live._released_review("release", cleanup=cleanup)
+        assert identity == {"verified": True}
+    assert calls == ["value", "close"]
+
+
 def _view():
     return Observation(
         player_id=0,
@@ -71,6 +95,83 @@ def _view():
         legal_actions=(Action("END_TURN"),),
         bank=(18, 18, 18, 19, 18),
         development_cards_remaining=25,
+    )
+
+
+@pytest.mark.parametrize(("native_payment", "native_request", "give", "receive", "retry"), [
+    ({"lumber": 2}, {"ore": 1}, (2, 0, 0, 0, 0), (0, 0, 0, 0, 1), None),
+    ({"lumber": 2}, {"brick": 1, "ore": 1}, (2, 0, 0, 0, 0), (0, 1, 0, 0, 1),
+     QuoteRequest((1, 2), (1, 0, 0, 0, 0), (0, 0, 0, 0, 1))),
+    ({"lumber": 3, "wool": 1}, {"ore": 1}, (2, 0, 0, 0, 0), (0, 0, 0, 0, 1), None),
+    ({"lumber": 3}, {"brick": 1, "ore": 2}, (2, 0, 0, 0, 0), (0, 0, 0, 0, 2),
+     QuoteRequest((1, 2), (1, 0, 0, 0, 0), (0, 0, 0, 0, 1))),
+])
+def test_live_v13_posts_small_trade_offers(native_payment, native_request, give, receive, retry):
+    view = _view()
+    view = replace(view, hand=(3, 1, 1, 0, 0), context=replace(view.context, eligible_partners=(1, 2)))
+    policy = object.__new__(LiveV13)
+    policy.trade_searches = []
+    policy._menu = lambda _: [["end_turn"]]
+    policy._request = lambda *args, **kwargs: [
+        "offer", {"to": [1, 2, 3], "give": native_payment, "get": native_request},
+    ]
+
+    assert policy.propose_quote(view, TurnHistory(2)) == QuoteRequest((1, 2), give, receive)
+    attempted = frozenset((seat, give, receive) for seat in (1, 2))
+    assert policy.propose_quote(view, TurnHistory(1, attempted=attempted)) == retry
+
+
+def test_v13_keeps_prepared_trade_only_for_matching_position_and_attempts():
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    view = _view()
+    future = Future()
+    quote = QuoteRequest((1,), (1, 0, 0, 0, 0), (0, 0, 0, 0, 1))
+    history = TurnHistory(2)
+    policy.trade_searches.append((policy._trade_search_key(view, {}), history, future))
+    assert policy._prepared_trade(view, history) is None
+    future.set_result((quote, None))
+
+    confirmed = replace(view, context=replace(view.context, version=19))
+    assert policy.propose_quote(confirmed, history) == quote
+    assert policy._prepared_trade(replace(confirmed, hand=(0, 0, 1, 0, 1)), history) is None
+    assert policy._prepared_trade(confirmed, TurnHistory(1)) is None
+    assert policy._prepared_trade(replace(confirmed, legal_actions=()), history) is None
+    policy.hand_memory.floors[1] = (0, 0, 0, 0, 1)
+    assert policy._prepared_trade(confirmed, history) is None
+
+
+def test_live_market_prepares_both_outcomes_and_closes_after_all_decline():
+    view = _view()
+    terms = QuoteRequest((1, 2), (1, 0, 0, 0, 0), (0, 1, 0, 0, 0))
+    action = Action("OFFER_TRADE", give=terms.give, receive=terms.receive)
+    ids = {"red": 0, "blue": 1, "green": 2}
+    row = CanvasOffer("red", terms.give, terms.receive, (), row_id="row-1")
+    ledger = SimpleNamespace(
+        players=tuple(CanvasPlayer(color, seat == 0, 0, 2, 0, 0, 0, name=color)
+                      for color, seat in ids.items()),
+        feed=normalize_snapshot(()),
+        offers=(),
+    )
+    planned = []
+    market = CanvasMarket(SimpleNamespace(
+        start_trade_followup=lambda view, history, *, offer=None: planned.append((view, history, offer)),
+    ))
+    market.proposal = terms
+    market.posted(replace(view, legal_actions=(*view.legal_actions, action)), action, row, feed=ledger.feed)
+    assert [(v.hand, h.remaining, o) for v, h, o in planned] == [(view.hand, 2, None)]
+    assert action not in planned[0][0].legal_actions
+    assert not market.withdrawable()
+
+    ledger.offers = (replace(row, willing=(("blue", (1, 2)),)),)
+    assert market.select_live_deal(view, ledger, ids) is None
+    assert [(v.hand, h.remaining, o.recipient) for v, h, o in planned[1:]] == [
+        ((0, 1, 1, 0, 0), 2, 1),
+    ]
+    ledger.offers = (replace(row, responses=(("blue", "rejected"), ("green", "rejected"))),)
+    assert market.select_live_deal(view, ledger, ids) is None
+    assert market.withdrawable()
+    assert market.history.history_for(view).declined == frozenset(
+        (seat, terms.give, terms.receive) for seat in terms.audience
     )
 
 
