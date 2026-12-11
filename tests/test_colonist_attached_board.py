@@ -547,6 +547,41 @@ def test_recovery_closes_the_exact_retained_offer_and_resumes_the_same_turn(monk
     assert AttachedFrames.resume_advanced_turn(reader, policy, before, action=action) is policy
 
 
+def test_incoming_trade_recovery_resumes_the_guests_own_roll(monkeypatch):
+    from catan_bot.adapters.colonist import attached_frames
+    from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer
+
+    players = tuple(
+        CanvasPlayer(color, color == "red", 0, 0, 0, 0, 0)
+        for color in ("red", "blue", "orange", "green")
+    )
+    offer = CanvasOffer("blue", (1, 0, 0, 0, 0), (0, 1, 0, 0, 0), (), row_id="row-1")
+    visible = CanvasLedger("Answer Trade", "red", (19,) * 5, 25, players, ZERO, ZERO, offers=(offer,))
+    ready = CanvasLedger("Roll Dice", "red", (19,) * 5, 25, players, ZERO, ZERO)
+    ledgers = iter((visible, ready))
+    board = object()
+    before = SimpleNamespace(player_id=0, board=board, context=SimpleNamespace(turn_owner=1))
+    after = SimpleNamespace(
+        player_id=0, board=board, context=SimpleNamespace(kind="PLAY_TURN", turn_owner=0),
+    )
+    policy = object()
+
+    def resume(candidate, *, verify_handoff, **_):
+        assert candidate is policy
+        verify_handoff(after)
+        return candidate
+
+    reader = SimpleNamespace(
+        seat=0, _sample=(None, ready), transport=SimpleNamespace(read_ledger=lambda: next(ledgers)),
+        resume_policy=resume,
+    )
+    waits = []
+    monkeypatch.setattr(attached_frames, "sleep", lambda _: None)
+    action = Action("ACCEPT_TRADE", offer_id="row-1")
+    assert AttachedFrames.resume_advanced_turn(reader, policy, before, action=action, on_wait=waits.append) is policy
+    assert len(waits) == 1
+
+
 def test_handback_discards_stale_intent_and_rechecks_the_attached_board():
     scene = _scene("board")
     players = tuple(

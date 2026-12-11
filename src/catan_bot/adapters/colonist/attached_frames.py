@@ -68,6 +68,10 @@ class AttachedFrames(OpeningFrames):
             action is not None and action.kind == "OFFER_TRADE"
             and previous.context.turn_owner == self.seat
         )
+        incoming_reply = (
+            action is not None and action.kind in ("ACCEPT_TRADE", "REJECT_TRADE", "COUNTER_TRADE")
+            and previous.context.turn_owner != self.seat
+        )
 
         def offer_has_no_live_row(ledger):
             return (
@@ -76,10 +80,19 @@ class AttachedFrames(OpeningFrames):
                 and ledger.hand == previous.hand and ledger.development == previous.development
             )
 
+        def own_turn_after_reply(ledger):
+            return (
+                incoming_reply and ledger.prompt in ("Roll Dice", "Your Turn")
+                and not ledger.offers and ledger.hand is not None
+                and any(player.guest and player.color == ledger.turn_color for player in ledger.players)
+            )
+
         def verify(current):
             if (current.player_id, current.board) != (previous.player_id, previous.board):
                 raise PerceptionError("the board or seat changed during automatic recovery")
             if can_prove_placement and verifies_commit(previous, action, current):
+                return
+            if current.context.turn_owner == self.seat and own_turn_after_reply(self._sample[1]):
                 return
             if (
                 own_offer and offer_has_no_live_row(self._sample[1])
@@ -109,7 +122,7 @@ class AttachedFrames(OpeningFrames):
                     closed_offer = False
                 if (
                     ledger.winner_color is None and same_turn
-                    and not (can_prove_placement or closed_offer)
+                    and not (can_prove_placement or closed_offer or own_turn_after_reply(ledger))
                 ):
                     raise PerceptionPending("waiting for an opponent's new turn")
                 return self.resume_policy(
