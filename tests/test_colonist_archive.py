@@ -211,6 +211,41 @@ def test_gameplay_summary_distinguishes_trade_reply_receipts():
     }
 
 
+def test_gameplay_summary_tracks_choices_when_development_cards_were_legal():
+    def menu(version, rolled, *legal):
+        return {
+            "kind": "policy_observation",
+            "observation": {"observation": {
+                "context": {"version": version, "has_rolled": rolled},
+                "legal_actions": [{"kind": kind} for kind in legal],
+            }},
+        }
+
+    def select(version, kind):
+        return {"kind": "policy_selected", "version": version, "action": {"kind": kind}}
+
+    timeline = [
+        menu(7, False, "ROLL", "PLAY_KNIGHT_CARD"),
+        select(7, "ROLL"),
+        menu(8, True, "PLAY_KNIGHT_CARD", "PLAY_YEAR_OF_PLENTY", "PLAY_YEAR_OF_PLENTY"),
+        select(8, "PLAY_YEAR_OF_PLENTY"),
+        menu(9, True, "END_TURN", "PLAY_ROAD_BUILDING"),
+        select(10, "END_TURN"),
+        menu(11, True, "END_TURN", "PLAY_ROAD_BUILDING"),
+        {"kind": "worker"},
+        select(11, "END_TURN"),
+    ]
+
+    summary = archive.gameplay_summary({"url": MATCH}, timeline)
+
+    assert summary["development_decisions"] == {
+        "PLAY_KNIGHT_CARD": {"before_roll": {"ROLL": 1}, "after_roll": {"PLAY_YEAR_OF_PLENTY": 1}},
+        "PLAY_YEAR_OF_PLENTY": {"after_roll": {"PLAY_YEAR_OF_PLENTY": 1}},
+    }
+    assert summary["native_development_selections"] == {}
+    assert summary["committed_actions"] == 0
+
+
 def test_gameplay_summary_counts_turn_receipts_across_subphases_and_worker_reload():
     def ledger(prompt):
         return {"kind": "visible_ledger", "ledger": {"prompt": prompt}}

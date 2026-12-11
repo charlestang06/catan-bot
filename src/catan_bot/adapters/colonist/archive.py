@@ -24,6 +24,7 @@ from ..observation_io import observation_to_dict
 FORMAT = "catan-colonist-replay"
 VERSION = 1
 _NATIVE_DEVELOPMENT = {"play_knight", "play_year_of_plenty", "play_monopoly", "play_road_building"}
+_DEVELOPMENT_ACTIONS = {"PLAY_KNIGHT_CARD", "PLAY_YEAR_OF_PLENTY", "PLAY_MONOPOLY", "PLAY_ROAD_BUILDING"}
 
 
 def _source_identity():
@@ -197,6 +198,8 @@ def gameplay_summary(header, timeline):
     wait_reasons = Counter()
     development_menus = Counter()
     development_selections = Counter()
+    development_decisions = {}
+    policy_menu = None
     worker_sessions = 0
     own_cards = None
     own_score = None
@@ -228,6 +231,7 @@ def gameplay_summary(header, timeline):
             count_turn(interrupted=True)
             turn = None
             other_turn_started = False
+            policy_menu = None
             worker_sessions += 1
         elif row["kind"] == "visible_ledger":
             prompt = row["ledger"]["prompt"]
@@ -257,6 +261,22 @@ def gameplay_summary(header, timeline):
             action = row["payload"].get("action")
             if action and action[0] in _NATIVE_DEVELOPMENT:
                 development_selections[action[0]] += 1
+        elif row["kind"] == "policy_observation":
+            # Count choices from the menu autoplay actually passed to the policy.
+            # A prepared choice can be used without another native request.
+            view = row["observation"]["observation"]
+            context = view["context"]
+            phase = "after_roll" if context["has_rolled"] else "before_roll"
+            legal = {action["kind"] for action in view["legal_actions"]} & _DEVELOPMENT_ACTIONS
+            policy_menu = (context["version"], phase, legal)
+        elif row["kind"] == "policy_selected":
+            action = row["action"]
+            if policy_menu is not None and row["version"] == policy_menu[0] and action is not None:
+                _, phase, legal = policy_menu
+                for card in sorted(legal):
+                    choices = development_decisions.setdefault(card, {}).setdefault(phase, Counter())
+                    choices[action["kind"]] += 1
+            policy_menu = None
         elif row["kind"] == "execution":
             action = row["action"]
             actions.setdefault(action["kind"], Counter())[row["status"]] += 1
@@ -305,6 +325,7 @@ def gameplay_summary(header, timeline):
         ),
         "native_development_menus": development_menus,
         "native_development_selections": development_selections,
+        "development_decisions": development_decisions,
         "posted_offer_sizes": [
             {"cards_offered": give, "cards_requested": receive, "count": count}
             for (give, receive), count in sorted(offer_sizes.items())
