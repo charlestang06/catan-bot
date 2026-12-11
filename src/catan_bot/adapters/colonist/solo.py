@@ -20,7 +20,7 @@ from .archive import MatchArchive
 from .attached_board import READ_RENDER_SCENE
 from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
-from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, RELOAD_EXIT, WorkerCheckpoint
+from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, WorkerCheckpoint
 from .browser import (
     DEFAULT_URL,
     BrowserConnectionError,
@@ -371,6 +371,29 @@ class OfficialSoloTransport(PlaywrightTransport):
         self._offer_nodes = current
 
 
+def _queue_next_match(transport):
+    """Queue from a verified game's result screen in the same browser tab."""
+    page = transport.page
+    finished_match = transport.match_url
+    if page.url != finished_match:
+        raise PerceptionError("the completed match tab changed before requeueing")
+    play = page.get_by_role("button", name="Play", exact=True)
+    offer = page.get_by_text("Explore new worlds", exact=True)
+    searching = page.get_by_text("Searching for opponents...", exact=True)
+    play.click(timeout=5_000)
+    deadline = monotonic() + 12
+    dismissed_offer = False
+    while monotonic() < deadline:
+        url = page.url
+        if url != finished_match and (_is_match_url(url) or searching.is_visible()):
+            return
+        if not dismissed_offer and url == finished_match and offer.is_visible():
+            play.click(timeout=3_000)
+            dismissed_offer = True
+        sleep(0.1)
+    raise PerceptionError("Colonist did not show matchmaking after Play")
+
+
 @contextmanager
 def _official_match(args):
     if args.attach is None:
@@ -667,6 +690,9 @@ def main(argv=None):
                     if checkpoint is not None and result == 0 and reader.winner is not None:
                         checkpoint.match.unlink(missing_ok=True)
                         checkpoint.archive.unlink(missing_ok=True)
+                        if environ.get(REPEAT_ENV) == "1" and not checkpoint.request.exists():
+                            _queue_next_match(transport)
+                            return QUEUED_EXIT
                     return result
                 finally:
                     if archive is not None:

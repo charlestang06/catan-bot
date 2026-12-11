@@ -366,6 +366,8 @@ the board to load. The V13 worker verifies its native engine before waiting
 for a match and keeps that process for the opening. Use `--match-url MATCH_URL`
 to select a match explicitly.
 For Chrome started with a debugging port, use `bridge --chrome-port 9222`.
+Use `bridge --repeat` to queue another match after each verified final score
+and start the next worker on the same Chrome connection.
 
 After editing the code, enter **r** in the bridge terminal. The worker waits
 for a verified action boundary with no unresolved input, trade, or draft.

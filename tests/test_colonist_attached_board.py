@@ -250,8 +250,9 @@ def test_solo_input_delays_repeat_by_default_without_starting_a_browser(monkeypa
     assert audit_options == [True, False]
 
 
-def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path):
-    from catan_bot.adapters.colonist.bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV
+@pytest.mark.parametrize("repeat", [False, True])
+def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, tmp_path, repeat):
+    from catan_bot.adapters.colonist.bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, REPEAT_ENV
 
     starts = []
     policy = SimpleNamespace(warm_workers=lambda: starts.append("worker"))
@@ -303,6 +304,7 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
 
     monkeypatch.setenv(ENDPOINT_ENV, "ws://127.0.0.1:9222/worker/test")
     monkeypatch.setenv(DIRECTORY_ENV, str(tmp_path))
+    monkeypatch.setenv(REPEAT_ENV, str(int(repeat)))
     monkeypatch.setattr(solo, "_start_playwright", start_browser)
     monkeypatch.setattr(solo, "seat_policy_factory", policy_factory)
     monkeypatch.setattr(solo, "monotonic", lambda: clock)
@@ -316,11 +318,85 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(monkeypatch, t
     ))
     monkeypatch.setattr(solo, "run_watcher", watcher)
 
+    queued = []
+
+    def queue_next(transport):
+        assert not (tmp_path / "match").exists()
+        queued.append(transport.match_url)
+
+    monkeypatch.setattr(solo, "_queue_next_match", queue_next)
     assert solo.main([
         "--play", "--policy", "v13", "--no-handoff", "--replay-dir", str(tmp_path / "replays"),
-    ]) == 0
+    ]) == (QUEUED_EXIT if repeat else 0)
+    assert queued == ([url] if repeat else [])
     assert len(list((tmp_path / "replays").glob("*.jsonl"))) == 1
     assert not (tmp_path / "match").exists()
+
+
+@pytest.mark.parametrize("promotion", [False, True])
+def test_finished_browser_match_queues_on_the_same_page(promotion):
+    match = "https://colonist.io/#finished"
+
+    class Page:
+        url = match
+        clicks = 0
+
+        def get_by_role(self, role, *, name, exact):
+            assert (role, name, exact) == ("button", "Play", True)
+            return SimpleNamespace(click=self.play)
+
+        def get_by_text(self, text, *, exact):
+            assert exact
+            if text == "Explore new worlds":
+                return SimpleNamespace(is_visible=lambda: promotion and self.clicks == 1)
+            assert text == "Searching for opponents..."
+            return SimpleNamespace(is_visible=lambda: self.url == solo.DEFAULT_URL)
+
+        def play(self, *, timeout):
+            self.clicks += 1
+            if self.clicks == 1 + promotion:
+                self.url = solo.DEFAULT_URL
+
+    page = Page()
+    solo._queue_next_match(SimpleNamespace(page=page, match_url=match))
+    assert page.url == solo.DEFAULT_URL
+    assert page.clicks == (2 if promotion else 1)
+
+
+def test_repeat_bridge_launches_the_waiting_worker_after_a_verified_queue(monkeypatch, tmp_path):
+    import asyncio
+
+    from catan_bot.adapters.colonist import bridge
+    from catan_bot.adapters.colonist.bridge_worker import QUEUED_EXIT, REPEAT_ENV, WorkerCheckpoint
+
+    async def run():
+        commands = asyncio.Queue()
+        idle = asyncio.Event()
+        idle.set()
+        started = []
+
+        async def launch(*args, env, **kwargs):
+            started.append(env[REPEAT_ENV])
+            if len(started) == 2:
+                commands.put_nowait("q")
+            code = QUEUED_EXIT if len(started) == 1 else 0
+
+            async def wait():
+                return code
+
+            return SimpleNamespace(wait=wait, returncode=code)
+
+        monkeypatch.setattr(bridge.asyncio, "create_subprocess_exec", launch)
+        await asyncio.wait_for(
+            bridge._run_worker(
+                SimpleNamespace(worker_released=idle), "ws://fixture", WorkerCheckpoint(tmp_path),
+                (), commands, repeat=True,
+            ),
+            timeout=2,
+        )
+        assert started == ["1", "1"]
+
+    asyncio.run(run())
 
 
 def test_v13_exits_before_attaching_if_native_worker_cannot_start(monkeypatch, capsys):

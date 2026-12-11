@@ -13,7 +13,7 @@ from secrets import token_urlsafe
 from tempfile import TemporaryDirectory
 from threading import Thread
 
-from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, RELOAD_EXIT, WorkerCheckpoint
+from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, WorkerCheckpoint
 from .browser import BrowserConnectionError
 from .chrome_relay import LOOPBACK, MAX_MESSAGE, ChromeRelay, chrome_endpoint
 
@@ -26,11 +26,12 @@ def _console_commands(loop, commands):
             loop.call_soon_threadsafe(commands.put_nowait, line.strip().lower())
 
 
-async def _run_worker(relay, endpoint, checkpoint, arguments, commands):
+async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repeat=False):
     worker_env = {
         **environ,
         ENDPOINT_ENV: endpoint,
         DIRECTORY_ENV: str(checkpoint.request.parent),
+        REPEAT_ENV: str(int(repeat)),
     }
     process = process_exit = None
     start = True
@@ -71,7 +72,10 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands):
                 process = process_exit = None
                 if requested == "q":
                     return
-                if code == RELOAD_EXIT and requested == "r":
+                if code == QUEUED_EXIT and repeat:
+                    print("Next match queued. Starting the worker on the same Chrome connection.", flush=True)
+                    start = True
+                elif code == RELOAD_EXIT and requested == "r":
                     print("Reloading the worker on the same Chrome connection.", flush=True)
                     start = True
                 else:
@@ -94,7 +98,7 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands):
                 await process.wait()
 
 
-async def _run(endpoint, match, arguments):
+async def _run(endpoint, match, arguments, *, repeat=False):
     from websockets.asyncio.client import connect
     from websockets.asyncio.server import serve
 
@@ -121,7 +125,7 @@ async def _run(endpoint, match, arguments):
                         checkpoint.match.write_text(match)
                     print("Chrome connected. Enter r to reload the worker or q to quit.", flush=True)
                     worker = asyncio.create_task(_run_worker(
-                        relay, f"ws://{LOOPBACK}:{port}{route}", checkpoint, arguments, commands,
+                        relay, f"ws://{LOOPBACK}:{port}{route}", checkpoint, arguments, commands, repeat=repeat,
                     ))
                     try:
                         done, _ = await asyncio.wait((reader, worker), return_when=asyncio.FIRST_COMPLETED)
@@ -151,6 +155,7 @@ def main(argv=None):
         "--chrome-port", type=int, help="launch-time debugging port with an HTTP discovery endpoint",
     )
     parser.add_argument("--match-url", help="select a specific open Colonist match")
+    parser.add_argument("--repeat", action="store_true", help="queue another game after each verified final score")
     parser.add_argument("worker_options", nargs=argparse.REMAINDER, help="worker options after --")
     args = parser.parse_args(argv)
     options = args.worker_options
@@ -164,7 +169,7 @@ def main(argv=None):
         parser.error("Install the browser extra with uv sync --extra browser")
     try:
         endpoint = chrome_endpoint(args.chrome_profile.expanduser(), args.chrome_port)
-        asyncio.run(_run(endpoint, args.match_url, options))
+        asyncio.run(_run(endpoint, args.match_url, options, repeat=args.repeat))
     except (BrowserConnectionError, OSError, TimeoutError, WebSocketException) as error:
         parser.error(f"Chrome bridge stopped: {error}")
     except KeyboardInterrupt:
