@@ -630,7 +630,10 @@ def parse_ledger(raw) -> CanvasLedger:
     )
     guest = next(player for player in players if player.guest)
     offers = tuple(_visible_offer(row, roster) for row in raw.get("offers", ()))
-    feed = normalize_snapshot(raw.get("feed", ()))
+    # This fixed notice follows the rolling game log in every capture.
+    # Keeping it at the end makes a newly appended game row look like a gap.
+    notice = [{"kind": "text", "text": "Chat is being monitored. Please be respectful."}]
+    feed = normalize_snapshot([row for row in raw.get("feed", ()) if row["tokens"] != notice])
     if color is None and prompt in ("Your Turn", "Answer Trade", "Roll Dice"):
         # These prompts address the local player even if the avatar is
         # momentarily absent. The roster still has to identify one guest.

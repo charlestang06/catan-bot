@@ -20,6 +20,7 @@ from catan_bot.adapters.colonist import autoplay, solo
 from catan_bot.adapters.colonist.autoplay import watch_seat
 from catan_bot.adapters.colonist.browser import PlaywrightTransport
 from catan_bot.adapters.colonist.canvas_ledger import READ_LEDGER, parse_ledger
+from catan_bot.adapters.colonist.canvas_turn import CanvasReceipts
 from catan_bot.adapters.colonist.rendered import RenderedFixtureReader
 from catan_bot.adapters.colonist.solo import OfficialSoloTransport
 from catan_bot.adapters.colonist.staged_execution import StagedBrowserAdapter
@@ -623,6 +624,9 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
               <span>Knight <img alt="Knight" width="14" height="20"></span>
             </div>
           </div>
+          <div class="feedMessage-fixture">
+            <span class="messagePart-fixture">Chat is being monitored. Please be respectful.</span>
+          </div>
           <div id="action-button-trade-players" class="actionButton-fixture"
                style="position:absolute;left:600px;top:200px;width:40px;height:40px">
             <img class="iconWrapper-fixture"
@@ -640,6 +644,22 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
         {"text": "", "color": None},
     ])
     ledger = parse_ledger(raw)
+    assert len(raw["feed"]) == 2
+    assert len(ledger.feed.rows) == 1
+    receipts = CanvasReceipts()
+    seats_by_color = {player.color: i for i, player in enumerate(ledger.players)}
+    named_roster = [{**row, "name": row["color"]} for row in raw["players"]]
+    receipts.updated(parse_ledger({**raw, "players": named_roster}), seats_by_color, 1)
+    roll = {"tokens": [
+        {"kind": "text", "text": "red rolled "},
+        {"kind": "icon", "alt": "dice_2"}, {"kind": "icon", "alt": "dice_4"},
+    ]}
+    changed_feed = [raw["feed"][0], roll, raw["feed"][1]]
+    events = receipts.updated(
+        parse_ledger({**raw, "players": named_roster, "feed": changed_feed}), seats_by_color, 2,
+    )
+    assert receipts.turns == 1
+    assert events[-1] == VisibleEvent(2, "DICE_ROLL", actor=seats_by_color["red"], count=6)
     assert ledger.turn_seconds == 8
     assert parse_ledger({**raw, "turnClocks": []}).turn_seconds == 74
     assert parse_ledger({**raw, "turnClocks": ["00:08", "00:07"]}).turn_seconds is None
