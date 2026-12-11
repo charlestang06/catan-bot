@@ -17,7 +17,7 @@ from tempfile import TemporaryFile
 
 from ...contracts import DEVELOPMENT_CARDS, ZERO, Action, TradeOffer, resource_vector
 from ...dynamic_market import QuoteRequest
-from ...planner.immediate_turn_win import immediate_win_action
+from ...planner.immediate_turn_win import immediate_win_action, largest_army_build_finish
 from ...planner.road_building_finish import find_road_building_finish
 from ...planner.turn_win_search import find_year_of_plenty_finish, search_turn_win
 from ..errors import PerceptionError
@@ -279,6 +279,9 @@ class LiveV13:
         action = immediate_win_action(view)
         if action is not None:
             return (action,)
+        army_finish = largest_army_build_finish(view)
+        if army_finish is not None:
+            return army_finish
         road_finish = find_road_building_finish(view)
         if road_finish is not None:
             return road_finish

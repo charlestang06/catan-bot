@@ -27,10 +27,9 @@ def _settlement_leaves_own_road_longest(view, own, rivals, target: int) -> bool:
     return True
 
 
-def immediate_win_action(view: Observation) -> Action | None:
-    """Return an original menu action whose public point gain wins immediately."""
+def _supported_turn(view: Observation) -> bool:
     context = view.context
-    if (
+    return not (
         context.kind not in ("TURN", "PLAY_TURN")
         or context.actor != context.turn_owner
         or context.actor != view.player_id
@@ -42,15 +41,27 @@ def immediate_win_action(view: Observation) -> Action | None:
         or len(view.players) != 4
         or {player.player_id for player in view.players} != set(range(4))
         or len(view.development) != len(DEVELOPMENT_CARDS)
-    ):
+        or sum(player.has_longest_road for player in view.players) > 1
+        or sum(player.has_largest_army for player in view.players) > 1
+    )
+
+
+def _claims_largest_army(view, own, rivals):
+    return (
+        not own.has_largest_army
+        and not view.context.has_played_development_card
+        and view.development[0] > 0
+        and own.played_knights + 1 >= max(3, *(p.played_knights + 1 for p in rivals))
+    )
+
+
+def immediate_win_action(view: Observation) -> Action | None:
+    """Return an original menu action whose public point gain wins immediately."""
+    if not _supported_turn(view):
         return None
+    context = view.context
     missing = view.rules.victory_points - view.own_victory_points
     if not 1 <= missing <= 3:
-        return None
-    if (
-        sum(player.has_longest_road for player in view.players) > 1
-        or sum(player.has_largest_army for player in view.players) > 1
-    ):
         return None
     options = tuple(action for action in view.legal_actions if action.kind in _CANDIDATES)
     if not options:
@@ -59,13 +70,7 @@ def immediate_win_action(view: Observation) -> Action | None:
     rivals = tuple(player for player in view.players if player.player_id != view.player_id)
     for action in options:
         if action.kind == "PLAY_KNIGHT_CARD":
-            if (
-                missing <= 2
-                and not own.has_largest_army
-                and not context.has_played_development_card
-                and view.development[0] > 0
-                and own.played_knights + 1 >= max(3, *(p.played_knights + 1 for p in rivals))
-            ):
+            if missing <= 2 and _claims_largest_army(view, own, rivals):
                 return action
         elif action.kind in ("BUILD_CITY", "BUILD_SETTLEMENT") and context.has_rolled:
             if missing == 1 or (
@@ -89,3 +94,20 @@ def immediate_win_action(view: Observation) -> Action | None:
                 if _trail_length((*edges, view.board.edges[action.target]), blockers) >= threshold:
                     return action
     return None
+
+
+def largest_army_build_finish(view: Observation) -> tuple[Action, Action] | None:
+    """Find a one-point build followed by a Knight that clinches the game."""
+    context = view.context
+    if (
+        not context.has_rolled or context.free_roads or not _supported_turn(view)
+        or view.rules.victory_points - view.own_victory_points != 3
+    ):
+        return None
+    knight = next((a for a in view.legal_actions if a.kind == "PLAY_KNIGHT_CARD"), None)
+    build = next((a for a in view.legal_actions if a.kind in ("BUILD_CITY", "BUILD_SETTLEMENT")), None)
+    if knight is None or build is None:
+        return None
+    own = next(p for p in view.players if p.player_id == view.player_id)
+    rivals = tuple(p for p in view.players if p.player_id != view.player_id)
+    return (build, knight) if _claims_largest_army(view, own, rivals) else None

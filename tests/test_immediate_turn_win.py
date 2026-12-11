@@ -45,6 +45,33 @@ def test_live_v13_takes_a_winning_knight_before_using_a_cached_roll():
     assert policy.act(view) is knight
 
 
+def test_live_v13_builds_before_using_knight_to_win_from_seven_points():
+    view = _view(points=7)
+    city = Action("BUILD_CITY", target=0)
+    knight = view.legal_actions[1]
+    end = Action("END_TURN")
+    own = replace(view.players[0], resource_count=5)
+    incumbent = replace(view.players[1], has_largest_army=True, played_knights=3)
+    view = replace(
+        view,
+        context=replace(view.context, has_rolled=True),
+        hand=(0, 0, 0, 2, 3),
+        players=(own, incumbent, *view.players[2:]),
+        legal_actions=(end, city, knight),
+    )
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    policy.ordinary = view, end
+
+    assert policy.propose_quote(view, history=None) is None
+    assert policy.act(view) is city
+    assert policy._winning_route(view) == (city, knight)
+
+    tied = replace(incumbent, played_knights=4)
+    no_award = replace(view, players=(own, tied, *view.players[2:]))
+    policy.ordinary = no_award, end
+    assert policy.act(no_award) is end
+
+
 def test_road_must_beat_a_tie_against_the_road_incumbent():
     view = _view()
     road = Action("BUILD_ROAD", target=4)
