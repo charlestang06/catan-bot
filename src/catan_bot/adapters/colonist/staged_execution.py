@@ -171,6 +171,7 @@ class StagedBrowserAdapter:
         progress_timeout: float | None = None,
         on_wait=None,
         replay_archive=None,
+        on_frame=None,
         poll_interval: float = 0.05,
         wait: Callable[[float], None] = time.sleep,
     ):
@@ -223,6 +224,7 @@ class StagedBrowserAdapter:
         self.poll_interval, self.wait = poll_interval, wait
         self.needs_review = False
         self.replay_archive = replay_archive
+        self.on_frame = on_frame
         self.last_replay_evidence = None
 
     def _read(self) -> StagedCapture:
@@ -258,6 +260,8 @@ class StagedBrowserAdapter:
             raise PerceptionError("UI phase does not match the game observation")
         if self.replay_archive is not None:
             self.replay_archive.frame(frame)
+        if self.on_frame is not None:
+            self.on_frame(frame)
         return frame
 
     def observe(self) -> StagedCapture:

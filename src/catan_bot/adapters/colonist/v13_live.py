@@ -697,12 +697,22 @@ def v13_live_policy():
             compact_identity = {**compact_identity, **offer_identity}
         with ExitStack() as cleanup:
             review, buyer_identity = _released_review(name, cleanup=cleanup)
+
+            def open_win_scorer():
+                # Use a separate session so odds requests never take the live
+                # buyer's service lock or participate in move selection.
+                native = import_module(f"{name}.compact_native_trade")
+                binary, graph = native._deployment(native.VALUE_GPTQ)
+                return native._PriorProcess(binary, graph, value_digest=native.VALUE_ONLY[native.VALUE_GPTQ])
+
             def create(seat):
                 policy = LiveV13(
                     seat, compact, review, package, bridge, cleanup,
                     exact_offers=offer_identity is not None,
                 )
                 policy.replay_identity = {"native": compact_identity, "scorer": buyer_identity}
+                if buyer_identity.get("status") != "model_unavailable":
+                    policy.open_win_scorer = open_win_scorer
                 return policy
             yield create
     finally:

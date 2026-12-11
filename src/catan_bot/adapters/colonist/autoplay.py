@@ -21,6 +21,7 @@ from .seat import SEAT_POLICIES, seat_policy_factory
 from .staged_execution import PRE_INPUT_STALE, StagedBrowserAdapter
 from .turn_preview import TurnPreview
 from .ui import UIExecutionResult
+from .win_odds import WinOdds
 
 
 def watch_seat(
@@ -277,6 +278,7 @@ def run_watcher(
     report_waits=False,
     resume_advanced_turn=None,
     publish_preview=None,
+    publish_odds=None,
     replay_archive=None,
     raw_policy=None,
     retry_blocked_input=False,
@@ -317,6 +319,14 @@ def run_watcher(
         if raw_policy is None:
             create = extras.enter_context(seat_policy_factory(args.policy, args.model_factory))
             raw_policy = create(args.seat)
+        odds = None
+        if publish_odds is not None:
+            odds = WinOdds(
+                getattr(raw_policy, "open_win_scorer", None),
+                publish_odds, getattr(reader, "handoff_player_names", None),
+                record=replay_archive.record if replay_archive is not None else None,
+            )
+            extras.callback(odds.close)
         adapter = StagedBrowserAdapter(
             transport=transport,
             reader=reader,
@@ -330,6 +340,7 @@ def run_watcher(
             progress_timeout=(args.idle_timeout or (12 if report_waits else None)) if persistent_actions else None,
             on_wait=on_wait,
             replay_archive=replay_archive,
+            on_frame=odds.observe if odds is not None else None,
         )
         prepare_preview = getattr(raw_policy, "preview_search", None)
         preview = None

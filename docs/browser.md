@@ -422,6 +422,14 @@ At the guest's roll prompt, a separate Compact256 search can show a build or
 bank trade it would make with the current hand after the roll. The card hides
 during trade offers and dialogs. Use `--no-next-turn-preview` to hide it.
 
+Attached V13 shows **Est. win chances** for all four players after each distinct
+verified position. The Compact256 value service averages estimates across
+plausible hidden inventories and runs separately from action selection.
+The preview uses the latest verified board, so moves between readable frames
+can share a snapshot. The value service must be installed to show estimates.
+Use `python -m catan_bot.adapters.colonist archive PATH --win-odds` to export
+the saved estimates, keyed to the verified frame version and revision.
+
 An official four-seat V13 run verified a 10-point guest win after watcher
 restarts. It verified paid building, domestic trades, maritime trades, a
 complete discard, robber victim choices, Knight, and both free roads from

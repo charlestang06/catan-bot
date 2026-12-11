@@ -36,6 +36,7 @@ from .handoff import HumanHandoff
 from .seat import SEAT_POLICIES, seat_policy_factory
 from .staged_execution import StagedCapture
 from .turn_preview import browser_panel
+from .win_odds import browser_win_odds
 
 _READ_ATTACHED_FRAME = f"""
     root => ({{
@@ -753,6 +754,8 @@ def main(argv=None):
                         resume_advanced_turn=reader.resume_advanced_turn if checkpoint is not None and args.no_handoff else None,
                         publish_preview=browser_panel(transport)
                         if args.play and args.policy == "v13" and not args.no_next_turn_preview else None,
+                        publish_odds=browser_win_odds(transport)
+                        if args.play and args.policy == "v13" else None,
                         raw_policy=raw_policy,
                         retry_blocked_input=checkpoint is not None and environ.get(RETRY_ENV) == "1",
                     )
