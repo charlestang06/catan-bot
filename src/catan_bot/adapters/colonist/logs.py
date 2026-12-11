@@ -15,11 +15,11 @@ TokenCategory = Literal[
 ]
 
 _RESOURCES = {
-    "Lumber": "WOOD",
-    "Brick": "BRICK",
-    "Wool": "SHEEP",
-    "Grain": "WHEAT",
-    "Ore": "ORE",
+    "lumber": "WOOD",
+    "brick": "BRICK",
+    "wool": "SHEEP",
+    "grain": "WHEAT",
+    "ore": "ORE",
 }
 _ICONS: dict[str, TokenCategory] = {
     "DevelopmentCard": "development_card",
@@ -88,8 +88,8 @@ def _token(raw: Any) -> LogToken:
     value = raw[field]
     if kind == "text":
         return LogToken("text", value, "text")
-    if value in _RESOURCES:
-        return LogToken("icon", value, "resource", resource=_RESOURCES[value])
+    if (resource := _RESOURCES.get(value.lower())) is not None:
+        return LogToken("icon", value, "resource", resource=resource)
     if value in tuple(f"dice_{n}" for n in range(1, 7)):
         return LogToken("icon", value, "dice", dice=int(value[-1]))
     return LogToken("icon", value, _ICONS.get(value, _ICONS.get(value.lower(), "unknown")))

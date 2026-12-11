@@ -123,6 +123,50 @@ def test_year_of_plenty_draw_uses_the_visible_bank_receipt_with_hidden_counts():
     assert stock.bank == (19, 19, 19, 17, 19)
 
 
+def test_shortage_pins_hidden_lumber_and_tracks_later_flows():
+    tracker = StockTracker()
+    position = _position()
+    rows = [_row("A visible anchor")]
+    tracker.observe(_ledger(ZERO, 19, rows), position, opening=False)
+    assert tracker.bank.upper[0] > 0
+
+    rows.append(_row("Not enough ", ("lumber",), " for all players. 0 are left, and 6 were needed."))
+    observed = tracker.observe(_ledger(ZERO, 19, rows), position, opening=False)
+    assert observed.bank[0] == tracker.bank.lower[0] == tracker.bank.upper[0] == 0
+    assert sum(observed.bank) == 76
+
+    rows.append(_row("Blue discarded ", ("Lumber",), ("Lumber",)))
+    rows.append(_row("Blue got ", ("Lumber",)))
+    ledger = _ledger(ZERO, 18, rows)
+    observed = tracker.observe(ledger, position, opening=False)
+    assert observed.bank[0] == tracker.bank.lower[0] == tracker.bank.upper[0] == 1
+    assert tracker.observe(ledger, position, opening=False) == observed
+
+
+def test_shortage_uses_only_flows_after_the_report_in_the_same_capture():
+    tracker = StockTracker()
+    position = _position()
+    rows = [_row("A visible anchor")]
+    tracker.observe(_ledger(ZERO, 17, rows), position, opening=False)
+    rows += [
+        _row("Blue got ", ("Ore",)),
+        _row("Not enough ", ("ore",), " for all players. 1 is left, and 3 were needed."),
+        _row("Blue discarded ", ("Ore",), ("Ore",)),
+    ]
+    observed = tracker.observe(_ledger(ZERO, 16, rows), position, opening=False)
+    assert observed.bank[4] == tracker.bank.lower[4] == tracker.bank.upper[4] == 3
+
+
+def test_shortage_leaves_room_for_unordered_road_payment():
+    tracker = StockTracker()
+    position = _position()
+    rows = [_row("A visible anchor")]
+    tracker.observe(_ledger(ZERO, 21, rows), position, opening=False)
+    rows.append(_row("Not enough ", ("lumber",), " for all players. 0 are left, and 6 were needed."))
+    tracker.observe(_ledger(ZERO, 19, rows), replace(position, roads=((0, "blue"),)), opening=False)
+    assert (tracker.bank.lower[0], tracker.bank.upper[0]) == (0, 1)
+
+
 def test_unknown_discard_and_feed_gap_widen_belief_without_blocking():
     tracker = StockTracker()
     position = _position()

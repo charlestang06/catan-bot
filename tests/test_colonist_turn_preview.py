@@ -94,8 +94,8 @@ def test_goal_names_project_and_suppresses_generic_hold():
     assert turn_preview.describe_move(projected, Action("END_TURN")) is None
     goal = turn_preview.select_goal(projected)
     headline, detail = turn_preview.describe_goal(projected, goal)
-    assert headline.startswith(("Upgrade the settlement", "Settle ", "Race for Longest Road"))
-    assert "for the full goal" in detail
+    assert headline in {"City upgrade", "Settlement", "Longest Road"}
+    assert detail["missing"]
 
 
 def test_opponents_turn_shows_goal_but_trade_rows_and_dialogs_hide_it():
@@ -127,8 +127,8 @@ def test_strategy_keeps_close_destination_and_drops_a_blocked_route(monkeypatch)
     view = turn_preview.projected_turn(position())
     assert turn_preview.select_goal(view, destination).plan == destination
     _, detail = turn_preview.describe_goal(view, quotes[0])
-    assert detail.startswith("1 road to go, starting")
-    assert "1 lumber, 1 brick, 1 wool, 1 grain for the full goal" in detail
+    assert detail["steps"][0]["label"] == "Build road"
+    assert detail["missing"] == ["1 lumber", "1 brick", "1 wool", "1 grain"]
     quotes.pop(0)
     assert turn_preview.select_goal(view, destination).plan == upgrade
 
@@ -155,8 +155,23 @@ def test_real_forecast_shows_a_follow_up_and_distinguishes_joint_funding():
     assert forecast.follow_up is not None
     assert forecast.both.majority_turn != 0
     _, detail = turn_preview.describe_goal(view, quote, forecast=forecast)
-    assert "1. Upgrade to a city · funded now" in detail
-    assert "Then " in detail and "Both goals:" in detail
+    assert detail["steps"][0] == {"label": "Upgrade", "location": None}
+    assert detail["steps"][1]["label"].startswith("Then ")
+    assert detail["stats"] == ["+1 VP", "+1 card on 5, 6, 12"]
+    assert detail["funding"] == "Funded now"
+    assert all("timing" not in step for step in detail["steps"])
+
+
+def test_funding_probability_matches_the_displayed_deadline():
+    from catan_bot.planner.strategy_preview import _summary
+
+    assert turn_preview._funding_text(_summary(np.array([1] * 20 + [5] * 12), 6)) == (
+        "~60% chance to afford within 1 turn"
+    )
+    assert turn_preview._funding_text(_summary(np.array([3] * 8 + [7] * 24), 6)) == (
+        "~25% chance to afford within 6 turns"
+    )
+    assert turn_preview._funding_text(_summary(np.array([7] * 32), 6)) == "No samples funded within 6 turns"
 
 
 def test_expansion_forecast_preserves_both_road_locations_before_the_settlement():

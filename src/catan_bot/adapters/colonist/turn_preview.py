@@ -1,6 +1,7 @@
 """Show a private Compact256 preview on the verified Colonist match tab."""
 
 import logging
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 
@@ -31,24 +32,139 @@ _PANEL = """
                 <style>
                     :host { all: initial; position: fixed; top: 52px; left: 12px; z-index: 2147483646;
                         pointer-events: none; box-sizing: border-box; width: min(282px, calc(100vw - 24px));
-                        padding: 10px 13px; border: 1px solid #8B9D83; border-radius: 16px;
+                        padding: 12px 13px; border: 1px solid #8B9D83; border-radius: 16px;
                         background: #E8DCC7; color: #343b26; font: 14px/1.35 Georgia, serif; }
-                    h2 { margin: 0; font: 700 15px Georgia, serif; color: #475128; }
-                    p { margin: 5px 0 0; }
-                    #detail { white-space: pre-line; font-size: 13px; }
-                    small { display: block; margin-top: 5px; color: #52573f; font-size: 12px; }
+                    h2 { margin: 0; font: 700 18px Georgia, serif; color: #475128; }
+                    p { margin: 3px 0; }
+                    [hidden] { display: none !important; }
+                    #target, #move { font-size: 12px; color: #52573f; }
+                    #funding { color: #475128; font-size: 12px; font-weight: 700; margin: 6px 0; }
+                    #cost, #stats, .step { display: flex; align-items: baseline; gap: 5px; }
+                    #cost, #stats { flex-wrap: wrap; font-size: 12px; margin: 5px 0; }
+                    .chip { background: #D4B895; border-radius: 16px; padding: 0 6px; }
+                    #cost { display: block; margin: 8px 0; }
+                    .cost-title { margin: 0 0 4px; color: #52573f; }
+                    .cards { display: flex; flex-wrap: wrap; gap: 5px; }
+                    .card { position: relative; display: grid; justify-items: center; align-content: end;
+                        width: 42px; height: 56px; box-sizing: border-box; padding: 3px;
+                        border: 1px solid #6c624850; border-radius: 8px; background: #D4B895;
+                        color: #272b20; box-shadow: 0 1px 2px #343b2633; font-size: 10px; }
+                    .card[data-resource="lumber"] { background: #9CA989; }
+                    .card[data-resource="brick"] { background: #D49479; }
+                    .card[data-resource="wool"] { background: #C7C9A3; }
+                    .card[data-resource="grain"] { background: #DFBC78; }
+                    .card[data-resource="ore"] { background: #B0AD99; }
+                    .card canvas { width: 30px; height: 30px; }
+                    .count { position: absolute; top: 3px; right: 3px; min-width: 12px; text-align: center;
+                        background: #E8DCC7; border-radius: 4px; font-weight: 700; }
+                    ol { list-style: none; margin: 7px 0 4px 4px; padding: 0 0 0 9px;
+                        border-left: 1px solid #606C38; }
+                    li { position: relative; margin: 3px 0; font-size: 12px; }
+                    li::before { content: ''; position: absolute; left: -12px; top: 6px;
+                        width: 5px; height: 5px; border-radius: 50%; background: #606C38; }
+                    li small { display: block; color: #52573f; }
+                    #move { padding-top: 4px; border-top: 1px solid #8B9D83; }
                 </style>
-                <h2>Next turn</h2>
-                <p id="goal"></p><p id="detail"></p>
-                <small id="move"></small>
+                <h2 id="goal"></h2>
+                <p id="target"></p>
+                <div id="stats"></div>
+                <p id="funding"></p>
+                <div id="cost"></div>
+                <ol id="steps" aria-label="Projected build order"></ol>
+                <p id="move"></p>
             `;
             document.body.append(panel);
         }
-        for (const [id, text] of Object.entries({goal, detail, move})) {
-            const line = panel.shadowRoot.getElementById(id);
-            line.hidden = !text;
-            line.textContent = text || '';
+        const root = panel.shadowRoot;
+        const write = (id, text) => {
+            const node = root.getElementById(id);
+            node.hidden = !text;
+            node.textContent = text || '';
+        };
+        const make = (tag, text, className) => {
+            const node = document.createElement(tag);
+            node.textContent = text;
+            node.className = className || '';
+            return node;
+        };
+        function drawResource(ctx, resource) {
+            ctx.scale(2, 2);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            const round = (x, y, r, fill) => {
+                ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fillStyle = fill; ctx.fill();
+            };
+            const shape = (points, fill) => {
+                ctx.beginPath(); ctx.moveTo(...points[0]);
+                for (const point of points.slice(1)) ctx.lineTo(...point);
+                ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+            };
+            if (resource === 'lumber') {
+                for (const [x, y] of [[6, 17], [14, 18], [10, 10]]) {
+                    shape([[x, y - 3], [x + 9, y - 6], [x + 11, y], [x, y + 3]], '#59442b');
+                    round(x, y, 3.7, '#805a35');
+                    round(x, y, 2.3, '#d7ad6d');
+                    round(x, y, 0.9, '#805a35');
+                }
+            } else if (resource === 'brick') {
+                for (const [x, y] of [[3, 16], [16, 16], [9, 9]]) {
+                    ctx.fillStyle = '#904533'; ctx.fillRect(x, y, 11, 5);
+                    ctx.fillStyle = '#e5a189'; ctx.fillRect(x, y, 11, 1.5);
+                }
+            } else if (resource === 'wool') {
+                ctx.fillStyle = '#524936'; ctx.fillRect(10, 19, 2, 6); ctx.fillRect(18, 19, 2, 6);
+                for (const [x, y] of [[10, 15], [14, 11], [19, 13], [17, 17], [12, 17]]) {
+                    round(x, y, 5, '#eee1b8');
+                }
+                round(22, 16, 4, '#524936'); round(23, 15, 0.8, '#eee1b8');
+            } else if (resource === 'grain') {
+                ctx.strokeStyle = '#765222'; ctx.lineWidth = 1.8;
+                ctx.beginPath(); ctx.moveTo(12, 24); ctx.lineTo(17, 6); ctx.stroke();
+                for (const [x, y] of [[13, 11], [18, 9], [12, 16], [17, 14], [16, 5]]) {
+                    round(x, y, 2.6, '#a77529');
+                }
+            } else {
+                shape([[4, 21], [8, 10], [18, 6], [25, 15], [22, 24], [10, 25]], '#554f42');
+                shape([[8, 10], [18, 6], [25, 15], [14, 15]], '#8b8270');
+                shape([[14, 15], [25, 15], [22, 24], [10, 25]], '#6c6455');
+            }
         }
+        write('goal', goal || 'Next turn');
+        write('target', detail?.target);
+        write('funding', detail?.funding);
+        write('move', move);
+        const stats = root.getElementById('stats');
+        const gains = detail?.stats || [];
+        stats.hidden = !gains.length;
+        stats.replaceChildren(...gains.map(gain => make('span', gain, 'chip')));
+        const cost = root.getElementById('cost');
+        const missing = detail?.missing || [];
+        cost.hidden = !missing.length;
+        const cards = make('div', '', 'cards');
+        for (const value of missing) {
+            const [count, resource] = value.split(' ');
+            const card = make('span', '', 'card');
+            card.dataset.resource = resource;
+            const art = document.createElement('canvas');
+            art.width = art.height = 60;
+            art.setAttribute('aria-hidden', 'true');
+            drawResource(art.getContext('2d'), resource);
+            const name = resource[0].toUpperCase() + resource.slice(1);
+            card.append(make('span', count, 'count'), art, make('span', name));
+            cards.append(card);
+        }
+        cost.replaceChildren(make('p', 'Need for this goal', 'cost-title'), cards);
+        const steps = root.getElementById('steps');
+        const rows = detail?.steps || [];
+        steps.hidden = !rows.length;
+        steps.replaceChildren(...rows.map(({label, location}) => {
+            const line = make('li', '');
+            const row = make('div', '', 'step');
+            row.append(make('strong', label));
+            line.append(row);
+            if (location) line.append(make('small', location));
+            return line;
+        }));
     }
 """
 
@@ -93,68 +209,71 @@ def select_goal(view, previous=None):
     return incumbent if incumbent is not None and incumbent.value >= 0.90 * best.value else best
 
 
-def _goal_title(view, plan):
+def _goal_label(view, plan):
     if plan.kind == AWARD:
-        return f"Race for Longest Road with a trail of {plan.award_length} roads."
+        return "Longest Road", f"{plan.award_length}-road trail"
     location = _location(Action(plan.kind, target=plan.target), view)
     if plan.kind == CITY:
-        return f"Upgrade the settlement {location}."
-    return f"Settle {location}."
+        return "City upgrade", location
+    port = next((port for port in view.board.ports if plan.target in port.vertices), None)
+    if port is not None:
+        rate = "3:1 port" if port.resource is None else f"2:1 {port.resource.lower()} port"
+        location = f"{location} · {rate}"
+    return "Settlement", location
 
 
 def describe_goal(view, quote, *, forecast=None):
     plan = quote.plan
-    goal = _goal_title(view, plan)
-    benefit = None
-    if plan.kind == CITY:
-        benefit = "Double production at that site."
-    elif plan.kind != AWARD:
-        port = next((port for port in view.board.ports if plan.target in port.vertices), None)
-        if port is None:
-            benefit = "Add another point and more production."
-        elif port.resource is None:
-            benefit = "Gain a 3:1 port."
-        else:
-            benefit = f"Gain a 2:1 {port.resource.lower()} port."
-    detail = []
-    if plan.roads and (forecast is None or not forecast.steps):
-        roads = f"{plan.roads} road" + ("s" if plan.roads != 1 else "")
-        location = _location(Action("BUILD_ROAD", target=plan.first_edge), view)
-        detail.append(f"{roads.capitalize()} to go, starting {location}.")
-    if benefit:
-        detail.append(benefit)
-    missing = _shortfall(view.hand, plan_cost(plan))
-    if any(missing):
-        detail.append(f"Still need {_bundle(missing)} for the full goal.")
-    else:
-        detail.append("Your hand covers the full cost.")
-    lines = [" ".join(detail)]
-    if forecast is not None and forecast.steps:
-        for index, (step, funding) in enumerate(zip(forecast.steps, forecast.funding, strict=True), start=1):
+    goal, target = _goal_label(view, plan)
+    missing = _bundle(_shortfall(view.hand, plan_cost(plan)))
+    steps = []
+    if forecast is not None:
+        for step in forecast.steps:
             if step.kind == "BUILD_ROAD":
-                label = f"Road {_location(step, view)}"
+                label, location = "Build road", _location(step, view)
             else:
-                label = "Settle the site" if step.kind == "BUILD_SETTLEMENT" else "Upgrade to a city"
-            lines.append(f"{index}. {label} · {_funding_label(funding)}")
+                label, location = ("Settle" if step.kind == "BUILD_SETTLEMENT" else "Upgrade"), None
+            steps.append({"label": label, "location": location})
         if forecast.follow_up is not None:
-            following = _goal_title(view, forecast.follow_up)
-            if forecast.follow_up.roads:
-                count = forecast.follow_up.roads
-                following = f"{following[:-1]} via {count} more " + ("road." if count == 1 else "roads.")
-            lines.append(f"Then {following[0].lower()}{following[1:]} Both goals: {_funding_label(forecast.both)}.")
-        lines.append("Dice-only funding estimate. Trades and rival moves can change the plan.")
-    return goal, "\n".join(lines)
+            next_label, location = _goal_label(view, forecast.follow_up)
+            count = forecast.follow_up.roads
+            if count:
+                location += f" · {count} " + ("road" if count == 1 else "roads")
+            steps.append({"label": f"Then {next_label.lower()}", "location": location})
+    if not steps and plan.roads:
+        steps.append({"label": "Build road", "location": _location(Action("BUILD_ROAD", target=plan.first_edge), view)})
+    funding = "Funded now" if not missing else None
+    if missing and forecast is not None and forecast.funding:
+        funding = _funding_text(forecast.funding[-1])
+    return goal, {"target": target, "stats": _goal_stats(view, plan), "funding": funding,
+                  "missing": missing.split(", ") if missing else [], "steps": steps}
 
 
-def _funding_label(funding):
-    turn = funding.majority_turn
-    if turn == 0:
-        return "funded now"
-    if funding.within_horizon == 0:
-        return f"unfunded in the next {HORIZON} turns"
-    if turn is None:
-        return f"{funding.within_horizon}/{funding.samples} samples within {HORIZON} turns"
-    return f"about {turn} " + ("turn" if turn == 1 else "turns")
+def _funding_text(funding):
+    turn = funding.majority_turn if funding.majority_turn is not None else HORIZON
+    count = funding.by_majority_turn if funding.by_majority_turn is not None else funding.within_horizon
+    turns = "1 turn" if turn == 1 else f"{turn} turns"
+    if count == 0:
+        return f"No samples funded within {turns}"
+    if count == funding.samples:
+        return f"All samples funded within {turns}"
+    percent = min(95, max(5, 5 * round(20 * count / funding.samples)))
+    return f"~{percent}% chance to afford within {turns}"
+
+
+def _goal_stats(view, plan):
+    if plan.kind == AWARD:
+        return ["+2 VP", f"{plan.roads} roads to claim"]
+    added_cards = Counter(
+        tile.number for tile, vertices in zip(view.board.tiles, view.board.tile_vertices, strict=True)
+        if tile.number and tile.id != view.robber_tile and plan.target in vertices
+    )
+    stats = ["+1 VP"]
+    for count in sorted(set(added_cards.values())):
+        rolls = ", ".join(str(number) for number in sorted(added_cards) if added_cards[number] == count)
+        unit = "card" if count == 1 else "cards"
+        stats.append(f"+{count} {unit} on {rolls}")
+    return stats
 
 
 def describe_move(view, action):
@@ -168,7 +287,7 @@ def describe_move(view, action):
         move = f"{verb} {_BUILD_NAMES[kind]} {_location(action, view)}."
     else:
         return None
-    return f"Compact256 with this hand after the roll: {move}"
+    return f"Compact256 post-roll: {move}"
 
 
 class TurnPreview:

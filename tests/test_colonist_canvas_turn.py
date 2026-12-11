@@ -513,7 +513,8 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
             assert sum(result.observation.bank) == sum(expected_bank)
         else:
             assert result.observation.bank == expected_bank
-        assert all(later - earlier == pytest.approx(0.5)
+        assert click_times[0] == pytest.approx(0.5)
+        assert all(later - earlier == pytest.approx(0.2)
                    for earlier, later in pairwise(click_times[:commit_count]))
     if winning:
         assert result.observation.context.kind == "GAME_END"
@@ -717,7 +718,7 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     posted = adapter.play_action(policy)
     assert posted.status == "pending", posted.reason
     if attached:
-        assert click_times == pytest.approx([0.5, 1.0, 1.5, 2.0])
+        assert click_times == pytest.approx([0.5, 0.7, 0.9, 1.1])
     reader.after_action(posted)
     if failed_post:
         assert posted.reason == {
@@ -806,7 +807,8 @@ def test_settled_trade_draft_can_clip_the_payment_to_the_remaining_hand():
         "willing", "closed", "reject control cleared", "other respondent after reject",
         "next offer appears", "next offer after accept", "unacknowledged",
         "settled", "settled then production",
-        "closed then production", "attached willingness", "settled then monopoly", "settled then theft",
+        "closed then production", "attached willingness", "attached rejection",
+        "settled then monopoly", "settled then theft",
         "rejected after feed gap", "beside wildcard", "wildcard", "wildcard declined",
     ],
 )
@@ -823,7 +825,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     give, receive = (0, 1, 0, 0, 0), (0, 0, 1, 0, 0)
     feed_gap = mode == "rejected after feed gap"
     later_roll = mode.endswith("then production") or feed_gap
-    attached = mode == "attached willingness"
+    attached = mode in ("attached willingness", "attached rejection")
     monopoly = mode == "settled then monopoly"
     theft = mode == "settled then theft"
     after_trade = ZERO if monopoly or theft else (0, 1, 0, 1, 0) if later_roll else give
@@ -832,7 +834,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     next_offer = mode in ("next offer appears", "next offer after accept")
     other_respondent = mode == "other respondent after reject"
     rejects = (
-        mode in ("closed", "reject control cleared", "next offer appears", "unacknowledged")
+        mode in ("closed", "reject control cleared", "attached rejection", "next offer appears", "unacknowledged")
         or other_respondent or wildcard or feed_gap
     )
     action_kind = "REJECT_TRADE" if rejects else "ACCEPT_TRADE"
@@ -871,7 +873,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
             )
             hand = after_trade if settled else without_trade if answered and later_roll else receive
             replies = (("icon_check", reply_point), ("icon_x", (580, 220)))
-            if answered and mode == "reject control cleared":
+            if answered and mode in ("reject control cleared", "attached rejection"):
                 replies = (("icon_check", reply_point),)
             elif answered and mode == "next offer after accept":
                 replies = (("icon_x", (580, 220)),)
@@ -885,7 +887,7 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
                 "row-23",
                 recipient="red",
                 replies=replies,
-                responses=(("red", "willing"),) if answered and (attached or mode in ("willing", "beside wildcard")) else (),
+                responses=(("red", "willing"),) if answered and mode in ("attached willingness", "willing", "beside wildcard") else (),
                 counter=(520, 220) if mode == "wildcard declined" else None,
                 give_any=int(wildcard),
             )
@@ -1014,13 +1016,13 @@ def test_incoming_player_reply_keeps_willingness_separate_from_transfer(monkeypa
     if mode == "unacknowledged":
         assert outcome.reason == "Rejection acknowledgement did not appear"
         assert 0.50 <= now - click_times[0] <= 0.56
-    if other_respondent or mode in ("reject control cleared", "next offer appears"):
+    if other_respondent or mode in ("reject control cleared", "attached rejection", "next offer appears"):
         assert outcome.evidence == ("reject control cleared on the same offer",)
     elif mode == "next offer after accept":
         assert outcome.evidence == ("accept control cleared on the same offer",)
     if attached:
         (click_at,) = click_times
-        assert click_at - read_times[0] == pytest.approx(0.5)
+        assert click_at == pytest.approx(read_times[0])
         assert read_times[-1] == pytest.approx(click_at)
     reader.after_action(outcome)
     next_frame = executor.observe()
@@ -1276,7 +1278,7 @@ def test_counteroffer_uses_the_original_row_and_a_fresh_directed_receipt(monkeyp
         if scenario == "next turn after submit":
             assert observed.context.actor == 2
         if scenario == "attached edits":
-            assert click_times == pytest.approx([0.5, 1.0, 1.5, 2.0])
+            assert click_times == pytest.approx([0.5, 0.7, 0.9, 1.1])
         assert not executor.needs_review
     else:
         assert outcome.status == "ambiguous"

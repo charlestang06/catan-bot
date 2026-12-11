@@ -150,12 +150,41 @@ class _Frame:
 
 
 @dataclass(frozen=True)
+class _Shortage:
+    remaining: int
+    delta: int
+    unknown_returns: int
+    unknown_draws: int
+    purchases: int
+
+
+@dataclass(frozen=True)
 class _Flow:
     delta: tuple[int, ...]
     unknown_returns: int
     unknown_draws: int
     purchases: int
     other_plays: int
+    shortages: tuple[tuple[int, _Shortage], ...] = ()
+
+
+def _shortage(parts):
+    if len(parts) != 3 or parts[0] != "Not enough" or not isinstance(parts[2], str):
+        return None
+    resource = getattr(parts[1], "resource", None)
+    if resource not in RESOURCES:
+        return None
+    match = re.fullmatch(
+        r"for all players\. (\d{1,2}) (?:are|is) left, and (\d{1,2}) (?:were|was) needed\.",
+        parts[2],
+    )
+    if match is None:
+        return None
+    remaining, needed = map(int, match.groups())
+    index = RESOURCES.index(resource)
+    if remaining < needed and remaining <= _FULL_BANK[index]:
+        return index, remaining
+    return None
 
 
 def _flow(before: LogSnapshot, after: LogSnapshot) -> _Flow | None:
@@ -164,6 +193,7 @@ def _flow(before: LogSnapshot, after: LogSnapshot) -> _Flow | None:
         return None
     delta = list(ZERO)
     unknown_returns = unknown_draws = purchases = other_plays = 0
+    shortages = {}
     for row in update.new_rows:
         event = project_row(row, ()).candidate
         give = receive = None
@@ -173,7 +203,10 @@ def _flow(before: LogSnapshot, after: LogSnapshot) -> _Flow | None:
             parts = _parts(row)
             if not parts or not isinstance(label := parts[0], str):
                 continue
-            if label.endswith(" discarded"):
+            if (shortage := _shortage(parts)) is not None:
+                index, remaining = shortage
+                shortages[index] = _Shortage(remaining, delta[index], unknown_returns, unknown_draws, purchases)
+            elif label.endswith(" discarded"):
                 give, _ = _resources(parts[1:])
             elif label.endswith(" took from bank"):
                 receive, _ = _resources(parts[1:])
@@ -195,7 +228,7 @@ def _flow(before: LogSnapshot, after: LogSnapshot) -> _Flow | None:
             unknown_draws += receive.unknown_count
             for i, amount in enumerate(receive.known):
                 delta[i] -= amount
-    return _Flow(tuple(delta), unknown_returns, unknown_draws, purchases, other_plays)
+    return _Flow(tuple(delta), unknown_returns, unknown_draws, purchases, other_plays, tuple(shortages.items()))
 
 
 def _construction(before: _Frame, after: _Frame) -> tuple[tuple[int, ...], int] | None:
@@ -262,16 +295,30 @@ def _advance_bank(before, after, belief, prior, flow):
             known, PUBLIC_BUILD_COSTS["BUILD_ROAD"], strict=True
         )
     )
-    lower = tuple(
+    lower = [
         max(observed, old + change - flow.unknown_draws)
         for observed, old, change in zip(prior.lower, belief.lower, delta, strict=True)
-    )
-    upper = tuple(
+    ]
+    upper = [
         min(observed, old + change + flow.unknown_returns)
         for observed, old, change in zip(prior.upper, belief.upper, delta, strict=True)
-    )
-    preferred = tuple(old + change for old, change in zip(belief.estimate, delta, strict=True))
-    return _constrain(total, lower, upper, preferred)
+    ]
+    preferred = [old + change for old, change in zip(belief.estimate, delta, strict=True)]
+    shortage_lower, shortage_upper = list(prior.lower), list(prior.upper)
+    for i, snapshot in flow.shortages:
+        count = snapshot.remaining + flow.delta[i] - snapshot.delta
+        count += (flow.purchases - snapshot.purchases) * purchase_cost[i]
+        # The board diff gives the cost but cannot order construction against the log row.
+        unordered = build_delta[i] + paid_roads * PUBLIC_BUILD_COSTS["BUILD_ROAD"][i]
+        low = count - (flow.unknown_draws - snapshot.unknown_draws) + min(0, unordered)
+        high = count + (flow.unknown_returns - snapshot.unknown_returns) + max(0, unordered)
+        lower[i] = shortage_lower[i] = max(prior.lower[i], low)
+        upper[i] = shortage_upper[i] = min(prior.upper[i], high)
+        preferred[i] = count
+    predicted = _constrain(total, lower, upper, preferred)
+    if predicted is None and flow.shortages:
+        return _constrain(total, shortage_lower, shortage_upper, preferred)
+    return predicted
 
 
 def _minimum_purchases(before: _Frame, after: _Frame) -> int:

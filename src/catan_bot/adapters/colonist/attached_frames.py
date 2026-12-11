@@ -15,7 +15,7 @@ from .attached_board import (
     read_attached_confirmation,
     read_attached_position,
 )
-from .canvas_counter import QUICK_TRADE_ACTIONS
+from .canvas_counter import QUICK_TRADE_ACTIONS, TAKE_COUNTER
 from .canvas_development import DevelopmentTurn
 from .canvas_opening import OpeningFrames, _seat_ids
 from .canvas_turn import BUILD_PROMPTS, CanvasReceipts
@@ -24,8 +24,10 @@ from .transitions import verifies_commit
 INPUT_DELAY_SEED = 42
 REGULAR_DELAY_MS = (75, 150)
 _TRADE_COMPOSER_SETTLE_SECONDS = 0.2
+_TRADE_CLICK_GAP_SECONDS = 0.2
 INPUT_PAUSE_SECONDS = 0.5
 _TRADE_ACTIONS = QUICK_TRADE_ACTIONS | {"OFFER_TRADE"}
+_IMMEDIATE_TRADE_REPLIES = frozenset({"ACCEPT_TRADE", "REJECT_TRADE", TAKE_COUNTER})
 
 
 class AttachedFrames(OpeningFrames):
@@ -153,6 +155,8 @@ class AttachedFrames(OpeningFrames):
         self._next_read = monotonic() + delay
 
     def pause_action_input(self, action):
+        if action.kind in _IMMEDIATE_TRADE_REPLIES:
+            return
         if action.kind in _TRADE_ACTIONS:
             delay = INPUT_PAUSE_SECONDS
             if self.intent is not None and self.intent.action == action:
@@ -182,7 +186,7 @@ class AttachedFrames(OpeningFrames):
             self._trade_composer_ready_at = monotonic() + _TRADE_COMPOSER_SETTLE_SECONDS
         trading = kind in _TRADE_ACTIONS
         if trading:
-            self._next_trade_input = monotonic() + INPUT_PAUSE_SECONDS
+            self._next_trade_input = monotonic() + _TRADE_CLICK_GAP_SECONDS
         if trading or self._reading_trade:
             self._reading_trade = trading
             self._schedule_read()

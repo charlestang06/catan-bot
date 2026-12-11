@@ -20,6 +20,7 @@ class Funding:
     within_horizon: int
     samples: int
     majority_turn: int | None
+    by_majority_turn: int | None
 
 
 @dataclass(frozen=True)
@@ -132,7 +133,12 @@ def _timing(starting_hand, first, second, initial_income, later_income):
 
 def _summary(times, horizon):
     median = int(np.sort(times)[len(times) // 2])
-    return Funding(int(np.count_nonzero(times <= horizon)), len(times), median if median <= horizon else None)
+    return Funding(
+        int(np.count_nonzero(times <= horizon)),
+        len(times),
+        median if median <= horizon else None,
+        int(np.count_nonzero(times <= median)) if median <= horizon else None,
+    )
 
 
 def forecast_strategy(view: Observation, plan: Plan) -> StrategyForecast:
