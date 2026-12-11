@@ -6,14 +6,14 @@
      /// </summary>
 -    public readonly record struct SearchLeaf(object Node, GameState State);
 +    public readonly record struct SearchLeaf(object Node, GameState State, int Actions, int Turns);
- 
+
      /// <summary>
      /// An agent whose search can be shown while it thinks: the root moves of its current tree and the position they belong to
 --- a/Agents/MCTS/ISMCTSTree.cs
 +++ b/Agents/MCTS/ISMCTSTree.cs
 @@ -332,6 +332,7 @@
              GameState world = DrawWorld(random);
- 
+
              ISNode node = RootNode;
 +            int actions = 0, turns = 0;
              while (!world.HasEnded && node.Visits > 0)
@@ -27,18 +27,18 @@
 +                if (move is EndTurnAction) turns++;
                  node = chosen.IsChance ? chosen.Outcome(BranchHiddenOutcomes ? move : move.RedactedFor(OwnerIndex)) : chosen;
              }
- 
+
              for (ISNode? pending = node; pending != null; pending = pending.Parent) pending.MarkPendingVisit();
 -            return new SearchLeaf(node, world);
 +            return new SearchLeaf(node, world, actions, turns);
          }
- 
+
          /// <summary>
 --- a/Agents/MCTS/MCTSTree.cs
 +++ b/Agents/MCTS/MCTSTree.cs
 @@ -139,7 +139,14 @@
              }
- 
+
              MarkPendingPath(leafNode);
 -            return new SearchLeaf(leafNode, stateAtLeaf);
 +            int actions = 0, turns = 0;
@@ -50,7 +50,7 @@
 +            }
 +            return new SearchLeaf(leafNode, stateAtLeaf, actions, turns);
          }
- 
+
          // Priors waiting for the node's expansion count too: a new root holds its noised priors there, which its own
 --- a/Agents/MCTS/MCTSSearch.cs
 +++ b/Agents/MCTS/MCTSSearch.cs
@@ -66,7 +66,7 @@
 @@ -167,11 +167,19 @@
              LeafBatch? evaluatedBatch = null;
              Task<BatchResults>? evaluation = null;
- 
+
 -            long iterationCounter = 0;
 +            long iterationCounter = 0, actionDepthSum = 0, turnDepthSum = 0;
 +            int maxActions = 0, maxTurns = 0;
@@ -81,18 +81,18 @@
 +                    maxActions = Math.Max(maxActions, leaf.Actions);
 +                    maxTurns = Math.Max(maxTurns, leaf.Turns);
 +                }
- 
+
                  BatchResults? previousResults = null;
                  if (evaluation != null)
 @@ -203,7 +211,8 @@
- 
+
              LastSearch = new SearchStatistics(iterationCounter, _distinctLeaves, stopwatch.Elapsed.TotalSeconds,
                  _selectionTime.Elapsed.TotalSeconds, _evaluationTime.Elapsed.TotalSeconds, _backpropagationTime.Elapsed.TotalSeconds,
 -                _evaluationWaitTime.Elapsed.TotalSeconds);
 +                _evaluationWaitTime.Elapsed.TotalSeconds, maxActions, (double)actionDepthSum / iterationCounter,
 +                maxTurns, (double)turnDepthSum / iterationCounter);
          }
- 
+
          /// <summary>
 --- a/OpenSeat/SeatAgent.cs
 +++ b/OpenSeat/SeatAgent.cs
@@ -108,7 +108,7 @@
 +                if (searchDepth != null) answer["search_depth"] = searchDepth;
 +                return answer;
 +            }
- 
+
              if (decide["state"] is JsonNode referees && (_stale || _replica!.FirstDifference(referees, $"move {decide["n"]}") is not null))
              {
 @@ -478,6 +484,14 @@
