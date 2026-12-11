@@ -13,7 +13,10 @@ from secrets import token_urlsafe
 from tempfile import TemporaryDirectory
 from threading import Thread
 
-from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, WorkerCheckpoint
+from .bridge_worker import (
+    BLOCKED_INPUT_EXIT, DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV,
+    RETRY_ENV, WorkerCheckpoint,
+)
 from .browser import BrowserConnectionError
 from .chrome_relay import LOOPBACK, MAX_MESSAGE, ChromeRelay, chrome_endpoint
 
@@ -32,10 +35,12 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
         ENDPOINT_ENV: endpoint,
         DIRECTORY_ENV: str(checkpoint.request.parent),
         REPEAT_ENV: str(int(repeat)),
+        RETRY_ENV: str(int(repeat)),
     }
     process = process_exit = None
     start = True
     requested = None
+    tried_recovery = False
     console = asyncio.create_task(commands.get())
     try:
         while True:
@@ -56,6 +61,8 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
                 command = console.result()
                 console = asyncio.create_task(commands.get())
                 if command in ("r", "q"):
+                    if command == "r":
+                        tried_recovery = False
                     if process_exit is None:
                         if command == "q":
                             return
@@ -74,6 +81,11 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
                     return
                 if code == QUEUED_EXIT and repeat:
                     print("Next match queued. Starting the worker on the same Chrome connection.", flush=True)
+                    tried_recovery = False
+                    start = True
+                elif code == BLOCKED_INPUT_EXIT and repeat and not tried_recovery:
+                    print("The action was blocked before input. Restarting the worker once on the same Chrome connection.", flush=True)
+                    tried_recovery = True
                     start = True
                 elif code == RELOAD_EXIT and requested == "r":
                     print("Reloading the worker on the same Chrome connection.", flush=True)

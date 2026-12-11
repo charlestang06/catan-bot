@@ -13,7 +13,7 @@ from ...contracts import Action
 from ..calibration import ScreenCalibration
 from ..errors import PerceptionError, PerceptionPending
 from ..observation_io import observation_to_dict
-from .bridge_worker import RELOAD_EXIT
+from .bridge_worker import BLOCKED_INPUT_EXIT, RELOAD_EXIT
 from .browser import PlaywrightSession
 from .decision import policy_observation
 from .rendered import RenderedFixtureReader
@@ -270,6 +270,7 @@ def run_watcher(
     publish_preview=None,
     replay_archive=None,
     raw_policy=None,
+    retry_blocked_input=False,
 ):
     committed = 0
     human_interventions = 0
@@ -413,6 +414,8 @@ def run_watcher(
                 flush=True,
             )
             if result.status in ("blocked", "ambiguous") and human_handoff is None:
+                if retry_blocked_input and result.status == "blocked" and not adapter.needs_review:
+                    return BLOCKED_INPUT_EXIT
                 return 2
             committed += result.status == "committed"
         if checkpoint_reached:

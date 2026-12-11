@@ -4,16 +4,41 @@ from contextlib import ExitStack, contextmanager
 from dataclasses import replace
 from types import SimpleNamespace
 
+import pytest
+
 from catan_bot.adapters.capture import CaptureObservation
 from catan_bot.adapters.colonist import archive, autoplay
+from catan_bot.adapters.colonist.bridge_worker import BLOCKED_INPUT_EXIT
 from catan_bot.adapters.colonist.staged_execution import ActionStage, LocatedUIControl, StagedCapture
-from catan_bot.adapters.colonist.ui import UIControl, UIState
+from catan_bot.adapters.colonist.ui import UIControl, UIExecutionResult, UIState
 from catan_bot.adapters.colonist.v13_live import LiveV13
 from catan_bot.adapters.observation_io import view_from_dict
 from catan_bot.board import BoardSpec, RulesConfig
 from catan_bot.contracts import ZERO, Action, DecisionContext, Observation, PublicPlayer
 
 MATCH = "https://colonist.io/#archive-test"
+
+
+@pytest.mark.parametrize(
+    ("status", "locked", "retry", "exit_code"),
+    [
+        ("blocked", False, True, BLOCKED_INPUT_EXIT),
+        ("blocked", True, True, 2),
+        ("ambiguous", True, True, 2),
+        ("blocked", False, False, 2),
+    ],
+)
+def test_repeat_retry_requires_proof_that_no_input_was_sent(monkeypatch, status, locked, retry, exit_code):
+    def watch(adapter, *_args, **_kwargs):
+        adapter.needs_review = locked
+        yield UIExecutionResult(status, Action("ROLL"), 1, 1, reason="fixture")
+
+    monkeypatch.setattr(autoplay, "watch_seat", watch)
+    args = SimpleNamespace(seat=0, actions=1, idle_timeout=2)
+    browser = SimpleNamespace(screenshot=lambda: b"", click=lambda *_: None, read=lambda _: None)
+    assert autoplay.run_watcher(
+        args, browser, browser, raw_policy=object(), retry_blocked_input=retry,
+    ) == exit_code
 
 
 def test_worker_reload_and_partial_write_keep_one_verified_match_archive(tmp_path):

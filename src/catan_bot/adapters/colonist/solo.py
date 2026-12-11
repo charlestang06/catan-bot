@@ -20,7 +20,9 @@ from .archive import MatchArchive
 from .attached_board import READ_RENDER_SCENE
 from .attached_frames import INPUT_DELAY_SEED, REGULAR_DELAY_MS, AttachedFrames
 from .autoplay import add_policy_options, run_watcher
-from .bridge_worker import DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, WorkerCheckpoint
+from .bridge_worker import (
+    DIRECTORY_ENV, ENDPOINT_ENV, QUEUED_EXIT, RELOAD_EXIT, REPEAT_ENV, RETRY_ENV, WorkerCheckpoint,
+)
 from .browser import (
     DEFAULT_URL,
     BrowserConnectionError,
@@ -687,6 +689,7 @@ def main(argv=None):
                         publish_preview=browser_panel(transport)
                         if args.play and args.policy == "v13" and not args.no_next_turn_preview else None,
                         raw_policy=raw_policy,
+                        retry_blocked_input=checkpoint is not None and environ.get(RETRY_ENV) == "1",
                     )
                     if checkpoint is not None and result == 0 and reader.winner is not None:
                         checkpoint.match.unlink(missing_ok=True)

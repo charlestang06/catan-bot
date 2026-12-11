@@ -368,6 +368,8 @@ to select a match explicitly.
 For Chrome started with a debugging port, use `bridge --chrome-port 9222`.
 Use `bridge --repeat` to queue another match after each verified final score
 and start the next worker on the same Chrome connection.
+Repeat mode also restarts the worker once per match if an action is blocked
+before any input is sent.
 
 After editing the code, enter **r** in the bridge terminal. The worker waits
 for a verified action boundary with no unresolved input, trade, or draft.

@@ -366,11 +366,21 @@ def test_finished_browser_match_queues_on_the_same_page(promotion):
     assert page.clicks == (2 if promotion else 1)
 
 
-def test_repeat_bridge_launches_the_waiting_worker_after_a_verified_queue(monkeypatch, tmp_path):
+@pytest.mark.parametrize("scenario", ["queue", "blocked twice", "ambiguous", "next match resets retry"])
+def test_repeat_bridge_restarts_only_for_a_queue_or_one_blocked_input(monkeypatch, tmp_path, scenario):
     import asyncio
 
     from catan_bot.adapters.colonist import bridge
-    from catan_bot.adapters.colonist.bridge_worker import QUEUED_EXIT, REPEAT_ENV, WorkerCheckpoint
+    from catan_bot.adapters.colonist.bridge_worker import (
+        BLOCKED_INPUT_EXIT, QUEUED_EXIT, REPEAT_ENV, RETRY_ENV, WorkerCheckpoint,
+    )
+
+    exits = {
+        "queue": (QUEUED_EXIT, 0),
+        "blocked twice": (BLOCKED_INPUT_EXIT, BLOCKED_INPUT_EXIT),
+        "ambiguous": (2,),
+        "next match resets retry": (BLOCKED_INPUT_EXIT, QUEUED_EXIT, BLOCKED_INPUT_EXIT, 0),
+    }[scenario]
 
     async def run():
         commands = asyncio.Queue()
@@ -379,12 +389,12 @@ def test_repeat_bridge_launches_the_waiting_worker_after_a_verified_queue(monkey
         started = []
 
         async def launch(*args, env, **kwargs):
-            started.append(env[REPEAT_ENV])
-            if len(started) == 2:
-                commands.put_nowait("q")
-            code = QUEUED_EXIT if len(started) == 1 else 0
+            code = exits[len(started)]
+            started.append((env[REPEAT_ENV], env[RETRY_ENV]))
 
             async def wait():
+                if len(started) == len(exits):
+                    asyncio.get_running_loop().call_later(0.01, commands.put_nowait, "q")
                 return code
 
             return SimpleNamespace(wait=wait, returncode=code)
@@ -397,7 +407,7 @@ def test_repeat_bridge_launches_the_waiting_worker_after_a_verified_queue(monkey
             ),
             timeout=2,
         )
-        assert started == ["1", "1"]
+        assert started == [("1", "1")] * len(exits)
 
     asyncio.run(run())
 
