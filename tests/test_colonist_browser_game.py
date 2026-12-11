@@ -531,6 +531,10 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
             <span class="messageContainer-fixture">Place Settlement</span>
             <span>01:14</span>
           </div>
+          <div class="actionButtonContainer-fixture">
+            <div class="timer-fixture"><span>00</span>:<span>08</span></div>
+            <div class="timer-fixture" style="display:none">00:33</div>
+          </div>
           <div id="bank-container"><div class="cardRow-fixture">{bank}</div></div>
           <div id="player-card-inventory">
             <div class="cardContainer-fixture">{icon("card_lumber")}<span>2</span></div>
@@ -559,7 +563,9 @@ def test_public_ledger_reads_zero_and_visible_counters(browser_page):
         {"text": "", "color": None},
     ])
     ledger = parse_ledger(raw)
-    assert ledger.turn_seconds == 74
+    assert ledger.turn_seconds == 8
+    assert parse_ledger({**raw, "turnClocks": []}).turn_seconds == 74
+    assert parse_ledger({**raw, "turnClocks": ["00:08", "00:07"]}).turn_seconds is None
     own_prompt = {**raw, "status": [{"text": "Your Turn", "color": None}]}
     assert parse_ledger(own_prompt).turn_color == "red"
     opponent_prompt = {**raw, "status": [{"text": "Blue is rolling dice", "color": None}]}

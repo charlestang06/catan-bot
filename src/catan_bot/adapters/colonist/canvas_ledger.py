@@ -262,6 +262,8 @@ READ_LEDGER = """
         };
         const state = {
             status,
+            turnClocks: rendered(root, '[class*="actionButtonContainer-"] [class*="timer-"]')
+                .map(text).filter(Boolean),
             victory: status.length === 1 && status[0].text === 'Game End'
                 && Array.from(root.querySelectorAll('h1,h2,h3,div,span,p')).some(el =>
                     el.childElementCount === 0 && text(el) === 'Victory!!!'),
@@ -581,10 +583,11 @@ def parse_ledger(raw) -> CanvasLedger:
     if len(prompts) != 1:
         raise PerceptionError("the live turn prompt is not unique")
     ((prompt, color),) = prompts
+    clock_labels = raw.get("turnClocks") or tuple(status.get("clock") for status in raw["status"])
     clocks = {
         int(minutes) * 60 + int(seconds)
-        for status in raw["status"]
-        for minutes, seconds in re.findall(r"(?<!\d)(\d{1,2}):([0-5]\d)(?!\d)", status.get("clock") or "")
+        for label in clock_labels
+        for minutes, seconds in re.findall(r"(?<!\d)(\d{1,2}):([0-5]\d)(?!\d)", label or "")
     }
     turn_seconds = next(iter(clocks)) if len(clocks) == 1 else None
     counts = raw["bank"]
