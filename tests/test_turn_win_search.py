@@ -1,7 +1,9 @@
 """Mechanics that must be certified before overriding the race teacher."""
 
 from dataclasses import replace
+from types import SimpleNamespace
 
+from catan_bot.adapters.colonist.v13_live import LiveV13
 from catan_bot.board import BoardSpec, Port, RulesConfig
 from catan_bot.contracts import Action, Building, DecisionContext, Observation, PublicPlayer, Road
 from catan_bot.race_to_ten import RaceDecision, RaceRoot
@@ -48,6 +50,22 @@ def test_repeated_maritime_receipt_requires_two_cards_of_bank_evidence():
     assert proof is not None
     assert proof.route[0] is visible.legal_actions[0]
     assert proof.route == _route(visible)
+
+
+def test_live_v13_finishes_through_guaranteed_bank_stock_without_using_estimates():
+    estimate = _view(bank=(6, 6, 6, 6, 7))
+    known_total = replace(
+        estimate,
+        players=(estimate.players[0], *(replace(rival, resource_count=4) for rival in estimate.players[1:])),
+    )
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    cached_end = estimate.legal_actions[-1]
+    policy.ordinary = estimate, cached_end
+    assert policy.act(estimate) is cached_end
+
+    policy.ordinary = known_total, cached_end
+    assert policy.propose_quote(known_total, history=None) is None
+    assert policy.act(known_total) is known_total.legal_actions[0]
 
 
 def test_tied_longest_road_preserves_rival_incumbent():

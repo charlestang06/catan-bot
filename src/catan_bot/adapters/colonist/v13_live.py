@@ -19,6 +19,7 @@ from ...contracts import DEVELOPMENT_CARDS, ZERO, Action, TradeOffer, resource_v
 from ...dynamic_market import QuoteRequest
 from ...planner.immediate_turn_win import immediate_win_action
 from ...planner.road_building_finish import find_road_building_finish
+from ...planner.turn_win_search import search_turn_win
 from ..errors import PerceptionError
 from ..observation_io import observation_to_dict
 from .hand_memory import OpponentHandMemory
@@ -276,7 +277,28 @@ class LiveV13:
     @staticmethod
     def _winning_route(view):
         action = immediate_win_action(view)
-        return (action,) if action is not None else find_road_building_finish(view)
+        if action is not None:
+            return (action,)
+        road_finish = find_road_building_finish(view)
+        if road_finish is not None:
+            return road_finish
+        if not 1 <= view.rules.victory_points - view.own_victory_points <= 3 or not view.context.has_rolled:
+            return None
+
+        # A live maritime menu can contain controls based on an estimated
+        # bank. Admit only receipts the visible card totals can guarantee.
+        rival_cards = sum(player.resource_count for player in view.players if player.player_id != view.player_id)
+        guaranteed = tuple(
+            max(0, supply - held - rival_cards)
+            for supply, held in zip(view.rules.bank_resources, view.hand, strict=True)
+        )
+        legal = tuple(
+            action for action in view.legal_actions
+            if action.kind != "MARITIME_TRADE"
+            or all(need <= stock for need, stock in zip(action.receive, guaranteed, strict=True))
+        )
+        proof = search_turn_win(replace(view, bank=None, legal_actions=legal)).proof
+        return proof.route if proof is not None else None
 
     def act(self, view):
         if len(view.legal_actions) == 1:
