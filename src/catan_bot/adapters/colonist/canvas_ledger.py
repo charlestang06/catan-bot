@@ -185,8 +185,12 @@ READ_LEDGER = """
         }
         const offerNodes = [];
         const offerColor = half => {
-            const avatars = rendered(half, 'img[alt="Player avatar"], img[alt="bot"]');
-            const images = avatars.length ? avatars : rendered(half, 'img[alt]');
+            // The right side may carry several other players' response markers.
+            const portraits = rendered(half, ':scope > [class*="leftContainer-"]');
+            if (portraits.length > 1) return null;
+            const owner = portraits[0] ?? half;
+            const avatars = rendered(owner, 'img[alt="Player avatar"], img[alt="bot"]');
+            const images = avatars.length ? avatars : rendered(owner, 'img[alt]');
             const colors = [...new Set(images.map(color).filter(Boolean))];
             return colors.length === 1 ? colors[0] : null;
         };

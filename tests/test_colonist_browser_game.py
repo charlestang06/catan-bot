@@ -1393,7 +1393,13 @@ def test_trade_row_reads_unnumbered_and_stacked_wildcards(browser_page):
                   <img alt="Lumber" width="20" height="20"
                     src="https://example.invalid/card_lumber.hash.svg">1
                 </div>
-                <span class="blue-fixture"><img alt="bot" width="20" height="20"></span>
+                <div class="leftContainer-fixture">
+                  <span class="blue-fixture"><img alt="bot" width="20" height="20"></span>
+                </div>
+                <div class="rightContainer-fixture">
+                  <span class="green-fixture"><img alt="Player avatar" width="20" height="20"></span>
+                  <span class="black-fixture"><img alt="Player avatar" width="20" height="20"></span>
+                </div>
                 <div class="cardStackContainer-fixture">
                   <div class="cardContainer-fixture"><img alt="Any Resource" width="20" height="20">1</div>
                   <div class="cardContainer-fixture"><img alt="Any Resource" width="20" height="20">2</div>
