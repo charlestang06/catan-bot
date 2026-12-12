@@ -504,22 +504,37 @@ def test_reconnect_uses_only_the_link_for_the_pinned_match(browser_page):
     assert not solo._resume_disconnected_match(browser_page, "https://colonist.io/#other")
 
 
-def test_repeat_uses_play_from_the_scoreboard_and_promotion(browser_page):
+@pytest.mark.parametrize("placement_dialog", [False, True])
+def test_repeat_uses_play_from_the_scoreboard_and_promotion(browser_page, placement_dialog):
     match = "https://colonist.io/#finished"
+    placement_html = """
+        <div id="placement">
+          <p>Finished 7/10 placement games.</p>
+          <p>Play 3 more games to appear in the Leaderboards.</p>
+          <div><button id="continue-placement">Continue</button></div>
+        </div>
+    """ if placement_dialog else ""
+    hide_score = "hidden" if placement_dialog else ""
     browser_page.route("https://colonist.io/", lambda route: route.fulfill(
         content_type="text/html",
-        body="""<!doctype html>
-          <div id="score"><p>Well Played!</p><button id="next">Play</button></div>
+        body=f"""<!doctype html>
+          <div id="score" {hide_score}><p>Well Played!</p><button id="next">Play</button></div>
+          {placement_html}
+          <button onclick="document.body.replaceChildren()">Continue</button>
           <dialog id="promo"><h2>Explore new worlds</h2><button id="queue">Play</button></dialog>
           <h2 id="search" hidden>Searching for opponents...</h2>
           <script>
+            document.querySelector('#continue-placement')?.addEventListener('click', () => {{
+              placement.hidden = true;
+              score.hidden = false;
+            }});
             next.onclick = () => promo.showModal();
-            queue.onclick = () => {
+            queue.onclick = () => {{
               history.replaceState(null, "", "/");
               promo.close();
               score.hidden = true;
               search.hidden = false;
-            };
+            }};
           </script>""",
     ))
     browser_page.goto(match)

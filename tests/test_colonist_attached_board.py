@@ -368,7 +368,7 @@ def test_bridge_waits_in_lobby_and_unpins_verified_finished_match(
 
 
 @pytest.mark.parametrize("promotion", [False, True])
-def test_finished_browser_match_queues_on_the_same_page(promotion):
+def test_finished_browser_match_queues_on_the_same_page(promotion, capsys):
     match = "https://colonist.io/#finished"
 
     class Page:
@@ -379,7 +379,10 @@ def test_finished_browser_match_queues_on_the_same_page(promotion):
             assert (role, name, exact) == ("button", "Play", True)
             return SimpleNamespace(click=self.play, count=lambda: 1)
 
-        def get_by_text(self, text, *, exact):
+        def get_by_text(self, text, *, exact=None):
+            if hasattr(text, "fullmatch"):
+                assert text.fullmatch("Finished 7/10 placement games.")
+                return SimpleNamespace(is_visible=lambda: False)
             assert exact
             if text == "How is your experience?":
                 return SimpleNamespace(is_visible=lambda: False)
@@ -400,6 +403,11 @@ def test_finished_browser_match_queues_on_the_same_page(promotion):
     solo._queue_next_match(SimpleNamespace(page=page, match_url=match))
     assert page.url == solo.DEFAULT_URL
     assert page.clicks == (2 if promotion else 1)
+    trace = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [row["control"] for row in trace if row["event"] == "click"] == (
+        ["scoreboard_play", "promotion_play"] if promotion else ["scoreboard_play"]
+    )
+    assert trace[-1]["searching"]
 
 
 @pytest.mark.parametrize("scenario", [

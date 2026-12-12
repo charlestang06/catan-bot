@@ -418,30 +418,64 @@ def _queue_next_match(transport):
     offer = page.get_by_text("Explore new worlds", exact=True)
     survey = page.get_by_text("How is your experience?", exact=True)
     searching = page.get_by_text(_SEARCHING, exact=True)
-    deadline = monotonic() + 12
+    placement = page.get_by_text(re.compile(r"^Finished \d+/\d+ placement games\.$"))
+    started = monotonic()
+    deadline = started + 12
+    previous = None
+
+    def report(event, **fields):
+        print(json.dumps({
+            "status": "requeue_trace", "event": event, "elapsed": round(monotonic() - started, 2),
+            "match": finished_match, **fields,
+        }), flush=True)
+
     clicked_play = dismissed_offer = dismissed_survey = False
+    dismissed_placement = False
     while monotonic() < deadline:
         url = page.url
-        if searching.is_visible() or (url != finished_match and _is_match_url(url)):
+        if url != finished_match and _is_match_url(url):
+            report("next_match_visible", url=url)
             return
-        if not dismissed_survey and survey.is_visible():
+        state = (
+            url, searching.is_visible(), survey.is_visible(), offer.is_visible(),
+            placement.is_visible(), play.count(),
+        )
+        _, is_searching, has_survey, has_promotion, has_placement, play_buttons = state
+        if state != previous:
+            report("screen", url=url, searching=is_searching, survey=has_survey,
+                   promotion=has_promotion, placement=has_placement, play_buttons=play_buttons)
+            previous = state
+        if is_searching:
+            return
+        if not dismissed_survey and has_survey:
             survey_panel = survey.locator(
                 "xpath=ancestor::*[.//button[@aria-label='Close' or normalize-space(.)='Close'"
                 " or .//img[@alt='Close']]][1]"
             )
+            report("click", control="survey_close")
             survey_panel.get_by_role("button", name="Close", exact=True).click(timeout=3_000)
             dismissed_survey = True
-        elif not dismissed_offer and url == finished_match and offer.is_visible():
+        elif not dismissed_placement and url == finished_match and has_placement:
+            placement_panel = placement.locator("xpath=ancestor::*[.//button[normalize-space(.)='Continue']][1]")
+            report("click", control="placement_continue")
+            placement_panel.get_by_role("button", name="Continue", exact=True).click(timeout=3_000)
+            dismissed_placement = True
+        elif not dismissed_offer and url == finished_match and has_promotion:
             offer_panel = offer.locator(
                 "xpath=ancestor::*[.//button[@aria-label='Play' or normalize-space(.)='Play']][1]"
             )
+            report("click", control="promotion_play")
             offer_panel.get_by_role("button", name="Play", exact=True).click(timeout=3_000)
             clicked_play = dismissed_offer = True
-        elif not clicked_play and url == finished_match and play.count() == 1:
+        elif not clicked_play and url == finished_match and play_buttons == 1:
+            report("click", control="scoreboard_play")
             play.click(timeout=3_000)
             clicked_play = True
         else:
             sleep(0.1)
+    report("timeout", url=page.url, clicked_play=clicked_play,
+           dismissed_promotion=dismissed_offer, dismissed_survey=dismissed_survey,
+           dismissed_placement=dismissed_placement)
     raise PerceptionError("Colonist did not show matchmaking after the completed game")
 
 
