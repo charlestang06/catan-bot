@@ -167,7 +167,7 @@ _PANEL = """
             host.attachShadow({mode: 'open'}).innerHTML = `
                 <style>
                     :host { all: initial; position: fixed; right: 12px; top: 52px; z-index: 2147483646;
-                        pointer-events: none; width: 166px; padding: 9px 11px; box-sizing: border-box;
+                        pointer-events: none; width: 190px; padding: 9px 11px; box-sizing: border-box;
                         background: #E8DCC7; color: #343b26; border: 1px solid #8B9D83; border-radius: 16px;
                         font: 12px/1.25 Georgia, serif; }
                     h2 { margin: 0 0 6px; color: #475128; font-size: 14px; }
@@ -176,10 +176,12 @@ _PANEL = """
                     .line { display: flex; gap: 4px; align-items: baseline; }
                     .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
                     .value { font-weight: 700; font-variant-numeric: tabular-nums; }
-                    .delta { color: #475128; font-size: 10px; }
-                    .track { background: #D4B895; height: 3px; border-radius: 16px; }
+                    .delta { color: #475128; font-size: 10px; white-space: nowrap; }
+                    .track { position: relative; background: #D4B895; height: 5px; margin-top: 2px; border-radius: 16px; }
                     .fill { background: #606C38; height: 100%; border-radius: inherit; }
-                    @media (max-width: 580px) { :host { top: auto; bottom: 10px; width: 145px; } }
+                    .previous { position: absolute; top: -1px; bottom: -1px; width: 2px;
+                        background: #343b26; box-shadow: 0 0 0 1px #E8DCC7; border-radius: 1px; }
+                    @media (max-width: 580px) { :host { top: auto; bottom: 10px; width: 170px; } }
                 </style>
                 <h2></h2><p></p><div id="rows"></div>
             `;
@@ -199,12 +201,20 @@ _PANEL = """
             const row = text('div', '', 'row');
             const line = text('div', '', 'line');
             line.append(text('span', name, 'name'), text('span', `${percent}%`, 'value'));
-            const change = delta === null ? 0 : Math.round(delta * 100);
-            if (change) line.append(text('span', `${change > 0 ? '+' : ''}${change} pp`, 'delta'));
+            const previous = delta === null ? percent : Math.round(100 * (value - delta));
+            if (previous !== percent) {
+                const direction = percent > previous ? '↑' : '↓';
+                line.append(text('span', `${direction} from ${previous}%`, 'delta'));
+            }
             const track = text('div', '', 'track');
             const fill = text('div', '', 'fill');
             fill.style.width = `${percent}%`;
             track.append(fill);
+            if (previous !== percent) {
+                const marker = text('span', '', 'previous');
+                marker.style.left = `clamp(0px, calc(${previous}% - 1px), calc(100% - 2px))`;
+                track.append(marker);
+            }
             row.append(line, track);
             return row;
         }));
