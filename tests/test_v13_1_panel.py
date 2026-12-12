@@ -74,3 +74,21 @@ def test_simulator_discard_batch_consumed_once():
     view.context.discard_remaining = 1
     assert player.act(view) == brick
     assert calls == [view]
+
+
+def test_payment_at_revised_price_is_bound_to_one_original_invitation():
+    from catan_bot.dynamic_counteroffers import CounterEvent
+    from catan_bot.dynamic_market import Event, Quote
+
+    wood, ore = (1, 0, 0, 0, 0), (0, 0, 0, 0, 1)
+    parent = Quote("q", 1, 1, 0, (1, 2, 3), wood, (0, 0, 0, 0, 2))
+    price = Quote("new", 1, 1, 0, (1,), wood, ore)
+    events = [
+        Event(parent, "posted", 0), Event(parent, "willing", 2), Event(parent, "willing", 3),
+        Event(parent, "countered", 1),
+        CounterEvent(parent, "counter_selected", 0, price.for_seat(1)), Event(price, "settled", 1),
+    ]
+    assert panel.invitation_results(events, 0) == {
+        "1:2": {"posted": 1, "willing": 1, "countered": 1, "paid_counter": 1},
+    }
+    assert not panel.invitation_results(events, 2)

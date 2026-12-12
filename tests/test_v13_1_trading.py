@@ -276,3 +276,12 @@ def test_sheep2923_179_barter_for_contested_site_only_with_time_and_surplus():
     low_supply = replace(view, bank_lower_bound=(0, 18, 0, 0, 0))
     for changed in (alone, no_wool, low_supply):
         assert select_quote(changed, TurnHistory(3), native).receive != brick
+
+
+def test_keep_a_funded_native_city_price_on_close_call_then_reprice():
+    view = replace(_fort(), hand=(0, 0, 2, 2, 2), roads=())
+    ore = (0, 0, 0, 0, 1)
+    native = QuoteRequest((1,), TWO_SHEEP, ore)
+    assert select_quote(view, TurnHistory(3), native) == native
+    prior = TurnHistory(2, attempted=frozenset({(1, TWO_SHEEP, ore)}))
+    assert select_quote(view, prior, native) == replace(native, give=(0, 0, 1, 0, 0))

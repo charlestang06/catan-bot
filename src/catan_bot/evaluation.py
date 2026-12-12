@@ -461,7 +461,7 @@ def _evaluate_matches(
             if corrected_topology:
                 require_corrected_game(env)
             if browser_candidate:
-                from .v13_1.panel import panel_seat
+                from .v13_1.panel import invitation_results, panel_seat
 
                 browser_actor = active_policy.enter_context(panel_seat(candidate, seat))
             driver = game_driver(
@@ -605,6 +605,9 @@ def _evaluate_matches(
             if browser_candidate:
                 browser_stats = {
                     "strategy_changes": dict(actor.changes),
+                    "invitation_results": invitation_results(driver.market.history, seat),
+                    "buyer_calls": len(actor.buyer_seconds),
+                    **_latency_summary(actor.buyer_seconds, phase="buyer"),
                     "third_site_roll": actor.third_site_roll,
                     "stranded_rolls_before_third_site": actor.stranded_rolls,
                 }

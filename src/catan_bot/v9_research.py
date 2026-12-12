@@ -263,6 +263,21 @@ def summarize(spec, blocks):
             "win_rate_difference": sum(int(b["won"]) - int(a["won"]) for a, b in pairs)
             / len(pairs) if resolved else None,
         }
+        if resolved and all(spec["arms"][key] in PANEL_POLICIES for key in (reference, arm)):
+            for index, key in enumerate((reference, arm)):
+                rows = [pair[index] for pair in pairs]
+                offers = sum(r["focal_offers"] for r in rows)
+                paid = sum(r["focal_offers_accepted"] for r in rows)
+                comparisons[arm].setdefault("invitations", {})[key] = {
+                    "posted": offers, "paid": paid, "conversion": paid / offers if offers else None,
+                    "turns_with_purchase_after_deal": sum(
+                        r["focal_deal_turns_with_later_purchase"] for r in rows
+                    ),
+                    "stranded_rolls": sum(r["stranded_rolls_before_third_site"] for r in rows),
+                    "scorer_unavailable": sum(
+                        r["colonist_receipt"]["buyer_reviews"].get("model_unavailable", 0) for r in rows
+                    ),
+                }
     return {"comparisons": comparisons,
             "note": "Descriptive paired outcomes; no automatic promotion or significance claim."}
 

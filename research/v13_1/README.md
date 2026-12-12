@@ -20,9 +20,9 @@ V13.0.0 simulator release has a different search budget and offer generator.
   A proven finish takes precedence.
 * V13.1 reranks native proposals, keeps their audience and considers prices
   that fund purchases or contested expansion. The smoothed price weights
-  use verified transfers at the original price from 13 development games.
-  They combine seller responses and buyer decisions. They cannot measure
-  acceptance alone. A one-for-two request must unlock a purchase, and the
+  use visible willingness at the original price from 13 development games.
+  They cannot measure seller responses between recorded frames. The policy
+  keeps a native two-card payment on close calls for a new point build. A one-for-two request must unlock a purchase, and the
   exact offer worker excludes further one-for-two requests at that unchanged
   position. Visible holdings and available building sites can veto a price
   that gives a rival a winning purchase.
@@ -72,3 +72,14 @@ The simulator supplies public belief bounds, whereas the browser constructs
 resource floors from the visible log and replies. The simulator does not
 emulate the browser hand tracker. Decision latency excludes the offer and
 buyer phases. The native receipt includes fallback and buyer-review counts.
+
+## Second development panel
+
+Use [followup.json](followup.json) and a separate output directory for boards
+2088120353 and 2088120354. These two boards are reserved for development.
+The same opponents and rules apply. The follow-up records original willingness,
+counteroffers, payments at either price, unanswered invitations and buyer
+timing. A single invitation can have both willing sellers and counteroffers.
+Look for higher paid transfers per post without fewer paired wins. Check
+purchase follow-through and expansion delays for regressions. This is still
+a small exploratory comparison.

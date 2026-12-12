@@ -1,8 +1,8 @@
 """Rerank a proposed V13 invitation using the active player's public observation.
 
-The 13 overnight ranked reviews recorded original-price *settlements*, not
-seller acceptances. Use those counts as a smoothed relative prior, never as a
-calibrated acceptance probability. All utility weights below are heuristics.
+Use the fraction of invitations with a visible willing seller in 13 ranked
+replays as a smoothed relative prior. The data do not measure responses that
+disappeared between samples. All utility weights below are heuristics.
 """
 
 from dataclasses import asdict, dataclass
@@ -21,8 +21,8 @@ from ..settlement_sites import (
 from ..trades import validate_trade_offer
 from .play import _ROAD_AND_SITE, _values
 
-# (cards paid, cards requested) -> (finalized at that price, posted)
-_RECEIPTS = {(1, 2): (2, 110), (1, 1): (16, 64), (2, 1): (12, 71), (2, 2): (11, 120)}
+# (cards paid, cards requested) -> (at least one willing original-price seller, posted)
+_WILLING = {(1, 2): (4, 110), (1, 1): (17, 64), (2, 1): (15, 71), (2, 2): (13, 120)}
 _POINTS = ("BUILD_CITY", "BUILD_SETTLEMENT")
 _VALUE = {
     "BUILD_CITY": 5.0,
@@ -207,7 +207,7 @@ class _Seller:
 
 def _score(view, quote, native, goals, sellers, urgent, race):
     paid, asked = sum(quote.give), sum(quote.receive)
-    if (paid, asked) not in _RECEIPTS:
+    if (paid, asked) not in _WILLING:
         return None
     if any(
         not validate_trade_offer(
@@ -263,8 +263,8 @@ def _score(view, quote, native, goals, sellers, urgent, race):
         interests.append(interest)
     if not any(interests):
         return None
-    finalized, posted = _RECEIPTS[paid, asked]
-    prior = (finalized + 1) / (posted + 2)
+    willing, posted = _WILLING[paid, asked]
+    prior = (willing + 1) / (posted + 2)
     gain = max((_VALUE[g] for g in unlocks), default=0.0)
     if race:
         gain = max(gain, 4.0 if race[1] == 1 else 2.25)
@@ -347,6 +347,16 @@ def select_quote(
         if row is not None:
             ranked[quote] = row
     selected = max(ranked, key=lambda q: (ranked[q]["wins"], ranked[q]["score"]), default=None)
+    # A second card can draw a counter or make the difference to a seller.
+    # Keep the search price on close calls if it immediately buys a point.
+    # Reprice after an unsuccessful attempt in the same position.
+    if (
+        native in ranked and selected != native and not history.attempted
+        and sum(native.give) == 2 and set(ranked[native]["unlocks"]).intersection(_POINTS)
+        and ranked[native]["wins"] == ranked[selected]["wins"]
+        and ranked[native]["score"] >= 0.8 * ranked[selected]["score"]
+    ):
+        selected = native
     if audit is not None:
         audit(
             "v13_1_offer",

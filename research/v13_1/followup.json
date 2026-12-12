@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "role": "development",
+  "hypothesis": "V13.1 increases paid trades per invitation without reducing paired wins against the mixed public table.",
+  "boards": [2088120353, 2088120354],
+  "arms": {"control": "colonist-v13", "candidate": "colonist-v13.1"},
+  "reference": "control",
+  "opponent_lineup": ["v12", "v10", "v9"],
+  "max_game_steps": 4000,
+  "market_rules": "counteroffers-v1",
+  "clockwise_trade_replies": true,
+  "public_counter_terms": true,
+  "public_bank_and_discards": true
+}

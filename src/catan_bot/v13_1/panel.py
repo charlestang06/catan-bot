@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from hashlib import sha256
 from os import environ
 from pathlib import Path
+from time import perf_counter
 
 from ..adapters.colonist.v13_live import v13_live_policy
 from ..contracts import RESOURCES, Action
@@ -25,6 +26,30 @@ def runtime_identity():
     }
 
 
+def invitation_results(events, seat):
+    """Count outcomes once per invitation, including payments at revised prices."""
+    menus = {}
+    revisions = {}
+    for event in events:
+        quote = event.quote
+        if quote.proposer != seat:
+            continue
+        qid = quote.quote_id
+        if event.kind == "posted":
+            menus[qid] = (f"{sum(quote.give)}:{sum(quote.receive)}", set())
+        elif event.kind == "counter_selected":
+            revisions[event.counter.offer_id] = qid
+        elif event.kind == "settled":
+            flags = menus[revisions.get(qid, qid)][1]
+            flags.add("paid_counter" if qid in revisions else "paid_original")
+        elif event.kind in ("willing", "countered", "cancelled", "no_partner"):
+            menus[qid][1].add(event.kind)
+    counts = {}
+    for shape, flags in menus.values():
+        counts.setdefault(shape, Counter()).update({"posted", *flags})
+    return {shape: dict(row) for shape, row in counts.items()}
+
+
 class PanelSeat:
     """Convert a single native discard batch to the simulator's per-card actions."""
 
@@ -32,6 +57,7 @@ class PanelSeat:
         self.policy = policy
         self.discards = []
         self.changes = Counter()
+        self.buyer_seconds = []
         self.rolls = 0
         self.third_site_roll = None
         self.stranded_rolls = 0
@@ -40,7 +66,10 @@ class PanelSeat:
     def _record(self, kind, data):
         if kind in ("v13_1_move", "v13_1_offer") and data["native"] != data["selected"]:
             self.changes[data.get("phase", "offer")] += 1
-        elif kind in ("v13_1_race", "v13_1_rival_win"):
+        elif kind in (
+            "v13_1_race", "v13_1_rival_win", "offer_search_exclusions",
+            "buyer_inventory_conflict", "incoming_trade_inventory_conflict",
+        ):
             self.changes[kind] += 1
 
     def act(self, view):
@@ -73,13 +102,17 @@ class PanelSeat:
         return self.policy.propose_quote(view, history)
 
     def choose_partner(self, view, quote, willing):
-        return self.policy.choose_partner(view, quote, willing)
+        choice = self.choose_deal(view, quote, willing, ())
+        return choice.recipient if choice else None
 
     def choose_deal(self, view, quote, willing, counters):
         payable = tuple(
             c for c in counters if all(h >= n for h, n in zip(view.hand, c.receive, strict=True))
         )
-        return self.policy.choose_visible_deal(view, quote, willing, payable)
+        start = perf_counter()
+        result = self.policy.choose_visible_deal(view, quote, willing, payable)
+        self.buyer_seconds.append(perf_counter() - start)
+        return result
 
 
 @contextmanager

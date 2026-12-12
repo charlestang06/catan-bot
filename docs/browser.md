@@ -371,7 +371,7 @@ Use `bridge --policy v13.1` to keep Chrome connected across worker reloads.
 The V13 default stays available for comparisons. V13.1 checks opening
 routes for competition, favors funded builds in urgent races, and compares
 the proposed price with alternatives that preserve a purchase. Its offer
-scores use historical settlement frequencies as rough estimates. See the
+scores use historical seller willingness as rough estimates. See the
 [comparison protocol](../research/v13_1/README.md) for the evidence and limits.
 
 To keep a regular Chrome window attached while editing the adapter, enable
