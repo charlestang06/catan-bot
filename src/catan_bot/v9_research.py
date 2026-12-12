@@ -17,11 +17,11 @@ from multiprocessing.util import Finalize
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from .adapters.compact256_warm import warm_compact256
 from .adapters.compact256_runtime import COMPACT256_NATIVE, COMPACT256_SELECTORS
+from .adapters.compact256_warm import warm_compact256
 from .dynamic_counteroffers import COUNTEROFFER_RULES
 from .neural_policy_id import POLICY_ID
-
+from .v13_1 import PANEL_POLICIES
 
 PUBLIC_COUNTER_TABLE = {
     "market_rules": COUNTEROFFER_RULES,
@@ -65,11 +65,13 @@ def identity():
 
 
 def _lineup_identity(players):
-    from .adapters.catanrl_v2 import CATANRL_V2, identity as catanrl_identity
-    from .adapters.v89w import V89W, identity as v89w_identity
+    from .adapters.catanrl_v2 import CATANRL_V2
+    from .adapters.catanrl_v2 import identity as catanrl_identity
     from .adapters.compact256_runtime import compact_identity
     from .adapters.lanzenbrecher import LANZENBRECHER
     from .adapters.lanzenbrecher import identity as lanzen_identity
+    from .adapters.v89w import V89W
+    from .adapters.v89w import identity as v89w_identity
 
     runtime = identity()
     if CATANRL_V2 in players:
@@ -80,6 +82,10 @@ def _lineup_identity(players):
         runtime[LANZENBRECHER] = lanzen_identity()
     if any(name in COMPACT256_SELECTORS for name in players):
         runtime[COMPACT256_NATIVE] = compact_identity()
+    if any(name in PANEL_POLICIES for name in players):
+        from .v13_1.panel import runtime_identity
+
+        runtime["colonist_live"] = runtime_identity()
     return runtime
 
 
@@ -93,8 +99,8 @@ def _neural_identity():
 def validate(spec):
     from .adapters.catanatron_players import CATANATRON_PLAYERS
     from .adapters.catanrl_v2 import CATANRL_V2
-    from .adapters.v89w import V89W
     from .adapters.lanzenbrecher import LANZENBRECHER
+    from .adapters.v89w import V89W
     from .planner.v9_presets import HUMAN_PROXY, V9_PLAYERS
 
     required = {"version", "hypothesis", "role", "boards", "arms", "reference",
@@ -116,7 +122,7 @@ def validate(spec):
     supported = {*V9_PLAYERS, *COMPACT256_SELECTORS, "planner", "heuristic", "greedy_no_trade"}
     if (not isinstance(arms, dict) or len(arms) < 2
             or any(not isinstance(n, str) or not n or not isinstance(p, str)
-                   or (p not in supported and p != POLICY_ID) for n, p in arms.items())
+                   or (p not in supported and p not in PANEL_POLICIES and p != POLICY_ID) for n, p in arms.items())
             or spec["reference"] not in arms):
         raise ValueError("declare at least two named supported arms and a reference")
     supported_opponents = (supported - {"planner"}) | {HUMAN_PROXY, LANZENBRECHER, CATANRL_V2, V89W, *CATANATRON_PLAYERS}
@@ -125,7 +131,7 @@ def validate(spec):
             or any(not isinstance(p, str) or p not in supported_opponents for p in lineup)):
         raise ValueError("declare three supported opponents")
     public_counter_market = set(PUBLIC_COUNTER_TABLE).intersection(spec)
-    uses_compact = any(name in COMPACT256_SELECTORS for name in (*arms.values(), *lineup))
+    uses_compact = any(name in COMPACT256_SELECTORS or name in PANEL_POLICIES for name in (*arms.values(), *lineup))
     if (public_counter_market or uses_compact) and (
         spec.get("market_rules") != COUNTEROFFER_RULES
         or any(spec.get(k) is not True for k in PUBLIC_COUNTER_TABLE if k != "market_rules")
@@ -187,6 +193,8 @@ def _worker(task):
 
     key, binding = task
     players = [*binding["opponents"], binding["policy"]]
+    if "colonist_live" in binding["identity"]:
+        players.append(PANEL_POLICIES[0])
     if COMPACT256_NATIVE in binding["identity"]:
         players.append(COMPACT256_NATIVE)
     if _lineup_identity(players) != binding["identity"]:

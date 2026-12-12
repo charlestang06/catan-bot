@@ -56,3 +56,19 @@ This small block checks execution and direction only. No version promotion
 depends on it. A confirmation would need independent boards, frozen sources,
 a prespecified paired interval and adverse-outcome thresholds. Keep board
 2088120351 for smoke checks and 2088120352 for development only.
+
+After configuring the native runtime, run the shared evaluator from the root.
+
+```sh
+PYTHONHASHSEED=917406 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+.venv/bin/python -m catan_bot.v9_research \
+  --manifest research/v13_1/development.json --output runs/v13-1-development \
+  --cache runs/research-cache --workers 2
+```
+
+The two `colonist-` selectors are focal players only. Use a fresh output path
+when changing source or manifest. The results map each arm to its cache file.
+The simulator supplies public belief bounds, whereas the browser constructs
+resource floors from the visible log and replies. The simulator does not
+emulate the browser hand tracker. Decision latency excludes the offer and
+buyer phases. The native receipt includes fallback and buyer-review counts.

@@ -33,6 +33,7 @@ from .planner.v9_presets import (
 )
 from .simulator import FourPlayerGame, corrected_game, require_corrected_game
 from .training import _lineup, _MatchDriver, _wilson
+from .v13_1 import PANEL_POLICIES
 
 
 @dataclass(frozen=True)
@@ -237,11 +238,12 @@ def _evaluate_matches(
         raise ValueError("native focal selection is evaluation-only without a policy/step callback")
     from .adapters.compact256_runtime import COMPACT256_SELECTORS, compact_identity
 
+    browser_candidate = candidate in PANEL_POLICIES
     compact_candidate = candidate in COMPACT256_SELECTORS
     neural_candidate = candidate == POLICY_ID
     candidates = (
         "heuristic", "random", "graph", "greedy_no_trade", "planner", POLICY_ID,
-        *COMPACT256_SELECTORS, *V9_PLAYERS,
+        *COMPACT256_SELECTORS, *V9_PLAYERS, *PANEL_POLICIES,
     )
     if candidate not in candidates or (candidate == "graph" and policy is None):
         raise ValueError(
@@ -263,7 +265,7 @@ def _evaluate_matches(
     if bank_settlement != "off" and candidate != "planner":
         raise ValueError("bank_settlement requires the planner candidate")
     v9_candidate = candidate in DYNAMIC_V9_BASES
-    if policy is not None and (planner_candidate or v9_candidate or neural_candidate or compact_candidate):
+    if policy is not None and (planner_candidate or v9_candidate or neural_candidate or compact_candidate or browser_candidate):
         raise ValueError(f"{candidate} candidate cannot be combined with a policy")
     if (
         candidate == "greedy_no_trade"
@@ -299,16 +301,16 @@ def _evaluate_matches(
     compact_table = compact_candidate or any(name in COMPACT256_SELECTORS for name in opponents)
     if type(public_counter_market) is not bool:
         raise ValueError("public_counter_market must be a boolean")
-    counter_market = compact_table or public_counter_market
+    counter_market = compact_table or public_counter_market or browser_candidate
     if counter_market and (
         has_native or LANZENBRECHER in opponents or no_offers or reject_trades
-        or (compact_candidate and planner_trades is False)
+        or ((compact_candidate or browser_candidate) and planner_trades is False)
     ):
         raise ValueError("V12 requires its public domestic market and compatible opponents")
     if counter_market and planner_trade_timing != "single":
         raise ValueError("V12 tables use one shared sequential trade market")
     lanzen_table = LANZENBRECHER in opponents or compact_table
-    group_market_candidate = v9_candidate or neural_candidate or compact_candidate
+    group_market_candidate = v9_candidate or neural_candidate or compact_candidate or browser_candidate
     from .adapters.catanatron_players import CATANATRON_PLAYERS
     from .adapters.catanrl_v2 import CATANRL_V2
     from .adapters.v89w import V89W
@@ -334,7 +336,7 @@ def _evaluate_matches(
         raise ValueError(
             "planner_trades requires the planner, public opponents, and enabled offers"
         )
-    if (v9_candidate or directed_v9 or neural_candidate or compact_candidate) and (
+    if (v9_candidate or directed_v9 or neural_candidate or compact_candidate or browser_candidate) and (
         planner_pricing is not None or planner_trade_timing != "single"
     ):
         raise ValueError("V8 pricing and trade timing require the planner candidate")
@@ -406,6 +408,8 @@ def _evaluate_matches(
         if greedy_candidate
         else "deterministic_planner"
         if planner_candidate or v9_candidate
+        else "colonist_public_view"
+        if browser_candidate
         else "native_compact256_fair"
         if compact_candidate
         else "deterministic_neural"
@@ -420,6 +424,7 @@ def _evaluate_matches(
     interrupted = None
     expired = False
     active_game = ExitStack()
+    active_policy = ExitStack()
     neural_actor = None
     runtime = compact_identity() if compact_table else None
     try:
@@ -455,6 +460,10 @@ def _evaluate_matches(
             game_started = time.perf_counter()
             if corrected_topology:
                 require_corrected_game(env)
+            if browser_candidate:
+                from .v13_1.panel import panel_seat
+
+                browser_actor = active_policy.enter_context(panel_seat(candidate, seat))
             driver = game_driver(
                 env,
                 seat,
@@ -466,12 +475,13 @@ def _evaluate_matches(
                 allow_native=True,
                 planner_trade_timing=planner_trade_timing,
                 **({"public_market_actor": neural_actor} if neural_candidate else {}),
+                **({"public_market_actor": browser_actor} if browser_candidate else {}),
                 **({"compact256": True} if compact_table else {}),
                 **({"public_counter_market": True} if counter_market else {}),
             )
             if lanzen_table or catanrl_table:
                 active_game.callback(driver.close)
-            actor, native_focal = _start_focal_player(
+            actor, native_focal = (browser_actor, None) if browser_candidate else _start_focal_player(
                 driver, env, seat, board_seed, candidate, policy,
                 native_identity=_native_focal_identity,
                 neural_actor=neural_actor,
@@ -591,10 +601,21 @@ def _evaluate_matches(
             winner = result.winner if result is not None else None
             # The completed receipt belongs in the game row. Release the
             # abort callback first so a reporting error cannot close it twice.
+            browser_stats = {}
+            if browser_candidate:
+                browser_stats = {
+                    "strategy_changes": dict(actor.changes),
+                    "third_site_roll": actor.third_site_roll,
+                    "stranded_rolls_before_third_site": actor.stranded_rolls,
+                }
+                if winner is not None:
+                    browser_stats["colonist_receipt"] = actor.policy.finish_game(winner)
             active_game.pop_all()
             lanzen_diagnostics = driver.close(winner) if lanzen_table or catanrl_table else {}
+            active_policy.close()
             # Private simulator diagnostics are read only after the game has ended.
             row = {
+                **browser_stats,
                 "gameplay_latency_seconds": time.perf_counter() - game_started,
                 **({"hand_tracker": env.forecast_metrics()} if forecast_seats else {}),
                 "game": game_index,
@@ -656,7 +677,8 @@ def _evaluate_matches(
                 on_game_end(deepcopy(row))
     finally:
         try:
-            active_game.close()
+            with active_policy:
+                active_game.close()
         finally:
             random.setstate(external_rng[0])
             np.random.set_state(external_rng[1])
