@@ -92,3 +92,32 @@ def test_payment_at_revised_price_is_bound_to_one_original_invitation():
         "1:2": {"posted": 1, "willing": 1, "countered": 1, "paid_counter": 1},
     }
     assert not panel.invitation_results(events, 2)
+
+
+def test_live_summary_counts_payments_per_post_and_suppresses_unresolved_results():
+    spec = {
+        "boards": [909], "reference": "v13",
+        "arms": {"v13": "colonist-v13", "new": "colonist-v13.1"},
+    }
+    blocks = {}
+    for arm in spec["arms"]:
+        blocks[arm, 909] = {"rows": [
+            {
+                "seat": seat, "terminated": True, "truncated": False, "won": False,
+                "focal_offers": seat if arm == "new" else 0,
+                "focal_offers_accepted": int(arm == "new" and seat == 3),
+                "focal_deal_turns_with_later_purchase": int(arm == "new" and seat == 3),
+                "stranded_rolls_before_third_site": seat,
+                "colonist_receipt": {"buyer_reviews": {"model_unavailable": int(seat == 2)}},
+            }
+            for seat in range(4)
+        ]}
+    result = v9_research.summarize(spec, blocks)["comparisons"]["new"]["invitations"]
+    assert result["v13"]["conversion"] is None
+    assert result["new"] == {
+        "posted": 6, "paid": 1, "conversion": 1 / 6, "turns_with_purchase_after_deal": 1,
+        "stranded_rolls": 6, "scorer_unavailable": 1,
+    }
+    blocks["new", 909]["rows"][2].update(terminated=False, truncated=True, won=None)
+    comparison = v9_research.summarize(spec, blocks)["comparisons"]["new"]
+    assert comparison["unresolved_pairs"] == 1 and "invitations" not in comparison

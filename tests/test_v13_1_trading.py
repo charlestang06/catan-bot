@@ -126,7 +126,16 @@ def test_no_seller_can_supply_two_ore_or_port_matches_price():
     )
     # Block the cheaper alternative. The same bank payment needs no invitation.
     blocked = TurnHistory(1, declined=frozenset({(1, (0, 0, 1, 0, 0), (0, 0, 0, 0, 1))}))
-    assert select_quote(view, blocked, replace(native, receive=(0, 0, 0, 0, 1))) is None
+    ask = replace(native, receive=(0, 0, 0, 0, 1))
+    # Eighteen rivals' cards can include all seventeen remaining ore.
+    # The estimated bank and a projected button cannot prove availability.
+    estimated = replace(view, bank=(15, 15, 14, 14, 13), bank_lower_bound=ZERO)
+    assert select_quote(estimated, blocked, ask) == ask
+    assert select_quote(replace(estimated, bank_lower_bound=ask.receive), blocked, ask) is None
+    # With only sixteen rival cards at least one ore must be in the bank.
+    few = replace(view.players[2], resource_count=8)
+    guaranteed = replace(estimated, players=(*view.players[:2], few, view.players[3]))
+    assert select_quote(guaranteed, blocked, ask) is None
 
 
 def test_known_seller_city_finish_is_avoided_unless_we_score_first():
@@ -255,6 +264,11 @@ def test_sheep2923_179_barter_for_contested_site_only_with_time_and_surplus():
     )
     native = QuoteRequest(ALL, (1, 0, 0, 1, 0), (0, 0, 0, 0, 1))
     brick = (0, 1, 0, 0, 0)
+    # In the replay seat 1 was a road away and held only four cards.
+    # The payment for that road must be counted as well as the settlement.
+    assert select_quote(view, TurnHistory(2), native).receive != brick
+    ready_rival = replace(view.players[1], resource_count=6)
+    view = replace(view, players=(view.players[0], ready_rival, *view.players[2:]))
     audit = []
     candidate = select_quote(view, TurnHistory(2), native, audit=lambda _, row: audit.append(row))
     assert candidate.receive == brick and sum(candidate.give) == 1

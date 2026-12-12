@@ -483,7 +483,7 @@ class LiveV13:
             return False
         from ...v13_1.trading import gives_rival_win
 
-        veto = gives_rival_win(view, seat, give, receive, floors=self._required_hands(view, {}))
+        veto = gives_rival_win(view, seat, give, receive, floors=self.hand_memory.floors)
         if veto and self.replay_audit is not None:
             self.replay_audit("v13_1_rival_win", {
                 "version": view.context.version, "partner": seat, "give": give, "receive": receive,
@@ -555,7 +555,7 @@ class LiveV13:
             return None
         proposal = self._native_quote(view, history, timeout=timeout)
         return select_quote(
-            view, history, proposal, audit=self.replay_audit, floors=self._required_hands(view, {}),
+            view, history, proposal, audit=self.replay_audit, floors=self.hand_memory.floors,
         )
 
     def _native_quote(self, view, history, *, timeout=None):

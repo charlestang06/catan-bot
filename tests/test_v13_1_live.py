@@ -99,3 +99,56 @@ def test_bridge_forwards_one_policy_to_every_reload(monkeypatch):
     assert calls == [(["--policy", "v13.1", "--resume"], False)]
     with pytest.raises(SystemExit):
         bridge.main(["--policy", "v13.1", "--", "--policy=v13"])
+
+
+def test_hidden_stock_does_not_erase_a_demonstrated_rival_hand_at_proposal_or_checkout():
+    from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer, CanvasPlayer
+    from catan_bot.adapters.colonist.canvas_market import CanvasMarket
+    from catan_bot.adapters.colonist.logs import normalize_snapshot
+
+    policy = _policy("v13.1")
+    view = _view()
+    ore, sheep = (0, 0, 0, 0, 1), (0, 0, 1, 0, 0)
+    view = replace(
+        view,
+        hand=ore,
+        players=tuple(PublicPlayer(i, 9 if i == 1 else 4, n, 0)
+                      for i, n in enumerate((1, 5, 1, 1))),
+        bank=(19, 17, 17, 17, 17),
+        bank_lower_bound=(19, 17, 17, 17, 16),
+        legal_actions=(Action("END_TURN"),),
+    )
+    policy.hand_memory.floors = {1: (0, 0, 1, 2, 2), 2: sheep}
+    # Native allocation cannot use this memory with its current estimate.
+    assert policy._required_hands(view, {}) == {}
+    ask = QuoteRequest((1,), ore, sheep)
+    policy._native_quote = lambda *args, **kwargs: ask
+    assert policy.propose_quote(view, TurnHistory(3)) is None
+    # A guaranteed stock contradicting the stale memory must invalidate it.
+    assert policy.propose_quote(replace(view, bank_lower_bound=view.bank), TurnHistory(3)) == ask
+    ask = replace(ask, audience=(1, 2))
+    assert policy.propose_quote(view, TurnHistory(3)) == ask
+
+    ids = {"red": 0, "blue": 1, "green": 2, "orange": 3}
+    market = CanvasMarket(policy)
+    parent = CanvasOffer("red", ore, sheep, (), row_id="q")
+    ledger = SimpleNamespace(
+        players=tuple(CanvasPlayer(color, seat == 0, 4, view.players[seat].resource_count,
+                                   0, 0, 0, name=color) for color, seat in ids.items()),
+        feed=normalize_snapshot(()),
+        offers=(replace(parent, willing=(("blue", (1, 1)), ("green", (2, 2)))),),
+    )
+    market.proposal = ask
+    market.posted(view, Action("OFFER_TRADE", give=ore, receive=sheep), parent, feed=ledger.feed)
+
+    def choose(view, legal, **kwargs):
+        assert legal == [["cancel"], ["confirm", {"partner": 2}]]
+        return legal[1]
+
+    policy._request = choose
+    action, point = market.select_live_deal(view, ledger, ids)
+    assert action.kind == "FINALIZE_TRADE" and action.partner == 2 and point == (2, 2)
+    quote = Quote("q", 6, 0, 0, ask.audience, ore, sheep)
+    assert policy.choose_visible_deal(view, quote, (1,), ()) is None
+    risky_counter = TradeOffer("revision", 1, 0, sheep, ore)
+    assert policy.choose_visible_deal(view, quote, (), (risky_counter,)) is None

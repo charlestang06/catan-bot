@@ -19,7 +19,7 @@ from ..settlement_sites import (
     settlement_site_distances,
 )
 from ..trades import validate_trade_offer
-from .play import _ROAD_AND_SITE, _values
+from .play import _ROAD_AND_SITE, _contested, _values
 
 # (cards paid, cards requested) -> (at least one willing original-price seller, posted)
 _WILLING = {(1, 2): (4, 110), (1, 1): (17, 64), (2, 1): (15, 71), (2, 2): (13, 120)}
@@ -93,13 +93,8 @@ def _race_prices(view, history, native, supply):
     sites = settlement_site_distances(view, view.player_id, excluded)
     if not sites or 0 in sites.values():
         return {}
-    # A rival with enough resources for a settlement might contest the
-    # same vertex directly or with a single road. Re-evaluate after each fill.
-    rivals = set()
-    for p in view.players:
-        if p.player_id != view.player_id and p.resource_count >= 4:
-            rivals.update(settlement_site_distances(view, p.player_id, excluded))
-    contested = sites.keys() & rivals
+    # Use the same threat and neighboring-site rules as the purchase decision.
+    contested = sites.keys() & _contested(view, excluded)
     if not contested:
         return {}
     values = _values(view)
@@ -134,6 +129,28 @@ def _floor(player, belief, floors):
     return known if sum(known) <= player.resource_count else ZERO
 
 
+def _public_inventory(view, beliefs, floors):
+    """Validate visible evidence against guaranteed stock, never a sampled bank."""
+    rivals = [p for p in view.players if p.player_id != view.player_id]
+    total = sum(p.resource_count for p in rivals)
+    outside = tuple(n - h for n, h in zip(view.rules.bank_resources, view.hand, strict=True))
+    guaranteed = tuple(
+        max(n - total, bound)
+        for n, bound in zip(outside, view.bank_lower_bound or ZERO, strict=True)
+    )
+    supply = tuple(n - b for n, b in zip(outside, guaranteed, strict=True))
+    lower = {p.player_id: _floor(p, beliefs.get(p.player_id), floors) for p in rivals}
+    reserved = tuple(map(sum, zip(*lower.values(), strict=True)))
+    if not _covers(supply, reserved):
+        # Drop inconsistent memory but preserve current observation evidence.
+        lower = {p.player_id: _floor(p, beliefs.get(p.player_id), None) for p in rivals}
+        reserved = tuple(map(sum, zip(*lower.values(), strict=True)))
+        if not _covers(supply, reserved):
+            lower = dict.fromkeys(lower, ZERO)
+            reserved = ZERO
+    return guaranteed, supply, lower, reserved
+
+
 def _new_builds(lower, give, receive, goals):
     # The seller must already hold what they have agreed to transfer. The
     # other guaranteed cards survive the trade even when the hand is partial.
@@ -161,8 +178,9 @@ def gives_rival_win(view, seat, give, receive, *, floors=None):
         after = tuple(h - g + r for h, g, r in zip(view.hand, give, receive, strict=True))
         if _ready(after, _goals(view, players[view.player_id])).intersection(_POINTS):
             return False
-    belief = next((b for b in view.beliefs if b.player_id == seat), None)
-    lower = _floor(rival, belief, floors)
+    beliefs = {b.player_id: b for b in view.beliefs}
+    _, _, holdings, _ = _public_inventory(view, beliefs, floors)
+    lower = holdings[seat]
     if sum(map(max, lower, receive)) > rival.resource_count:
         return False
     return bool(_new_builds(lower, give, receive, _goals(view, rival)).intersection(_POINTS))
@@ -205,7 +223,7 @@ class _Seller:
         return support * (1 + 0.45 * (scarcity(quote.give) - scarcity(quote.receive))), False
 
 
-def _score(view, quote, native, goals, sellers, urgent, race):
+def _score(view, quote, native, goals, sellers, urgent, race, guaranteed):
     paid, asked = sum(quote.give), sum(quote.receive)
     if (paid, asked) not in _WILLING:
         return None
@@ -218,6 +236,7 @@ def _score(view, quote, native, goals, sellers, urgent, race):
         return None
     if any(
         a.kind == "MARITIME_TRADE"
+        and _covers(guaranteed, a.receive)
         and _covers(quote.give, a.give)
         and _covers(a.receive, quote.receive)
         for a in view.legal_actions
@@ -255,8 +274,10 @@ def _score(view, quote, native, goals, sellers, urgent, race):
     for seller in sellers:
         interest, enables_win = seller.interest(quote)
         if enables_win and not wins:
-            return None
-        if seller.points_left <= 1 and not wins:
+            # The buyer filters each willing seller again at checkout. Other
+            # seats can still accept the same terms without funding a win.
+            interest = 0.0
+        elif seller.points_left <= 1 and not wins:
             interest *= 0.25
         elif seller.points_left == 2 and not wins:
             interest *= 0.65
@@ -305,22 +326,7 @@ def select_quote(
     ):
         return None
     beliefs = {b.player_id: b for b in view.beliefs}
-    # The regular bank field can be an estimate. Only the guaranteed
-    # minimum stock and our own cards bound what rivals can supply.
-    stock = view.bank_lower_bound or ZERO
-    supply = tuple(
-        n - b - h for n, b, h in zip(view.rules.bank_resources, stock, view.hand, strict=True)
-    )
-    lower = {
-        p.player_id: _floor(p, beliefs.get(p.player_id), floors)
-        for p in view.players
-        if p.player_id != view.player_id
-    }
-    reserved = tuple(map(sum, zip(*lower.values(), strict=True)))
-    if not _covers(supply, reserved):
-        # Discard stale remembered holdings instead of inventing negative stock.
-        lower = dict.fromkeys(lower, ZERO)
-        reserved = ZERO
+    guaranteed, supply, lower, reserved = _public_inventory(view, beliefs, floors)
     sellers = [
         _Seller(
             players[seat].resource_count,
@@ -343,7 +349,7 @@ def select_quote(
     for quote in dict.fromkeys((*_alternatives(view, native, goals), *races)):
         if any((seat, quote.give, quote.receive) in blocked for seat in quote.audience):
             continue
-        row = _score(view, quote, native, goals, sellers, urgent, races.get(quote))
+        row = _score(view, quote, native, goals, sellers, urgent, races.get(quote), guaranteed)
         if row is not None:
             ranked[quote] = row
     selected = max(ranked, key=lambda q: (ranked[q]["wins"], ranked[q]["score"]), default=None)
