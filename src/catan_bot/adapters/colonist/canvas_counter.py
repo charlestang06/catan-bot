@@ -194,6 +194,30 @@ def counter_stage(composer, confirmation, initial, action, clicked):
     return point
 
 
+def directed_counter_rows(rows, owner, parent_id):
+    """Project a revised owner price into the willing seller's perspective.
+
+    Colonist can show the counter as another withdrawable price beneath
+    the owner's invitation. Each enabled seller check is a candidate only.
+    The market still requires a fresh receipt naming that exact seller.
+    """
+    for row in rows:
+        if row.proposer != owner:
+            yield row
+        elif (
+            row.row_id not in (None, parent_id) and row.exact
+            and row.recipient is None and row.withdraw is not None
+        ):
+            for seller, point in row.willing:
+                if seller != owner and not any(
+                    color == seller and status == "rejected" for color, status in row.responses
+                ):
+                    yield replace(
+                        row, proposer=seller, recipient=owner, give=row.receive, receive=row.give,
+                        willing=(), withdraw=None, responses=(), replies=(("icon_check", point),),
+                    )
+
+
 def counter_receipts(before, after):
     """Read fresh counter posts with exact named parties and known terms."""
     return tuple(

@@ -230,6 +230,9 @@ def gameplay_summary(header, timeline):
     development_selections = Counter()
     development_decisions = {}
     settlement_alternatives = []
+    build_decisions = {}
+    pending_sites = {}
+    committed_rolls = 0
     policy_menu = None
     worker_sessions = 0
     own_cards = None
@@ -334,6 +337,13 @@ def gameplay_summary(header, timeline):
                 for card in sorted(legal):
                     choices = development_decisions.setdefault(card, {}).setdefault(phase, Counter())
                     choices[action["kind"]] += 1
+                # Count each physical option once per decision, even if several
+                # sites are available or the policy reused a prepared choice.
+                if encoded["observation"]["context"].get("kind") == "PLAY_TURN":
+                    menu = encoded["observation"]["legal_actions"]
+                    for build in ("BUILD_SETTLEMENT", "BUILD_CITY"):
+                        if any(move["kind"] == build for move in menu):
+                            build_decisions.setdefault(build, Counter())[action["kind"]] += 1
                 if action["kind"] in ("BUY_DEVELOPMENT_CARD", "MARITIME_TRADE"):
                     alternate = _settlement_alternatives(encoded)
                     funds_settlement = alternate is not None and action["kind"] == "MARITIME_TRADE" and any(
@@ -344,10 +354,22 @@ def gameplay_summary(header, timeline):
                         settlement_alternatives.append({
                             "worker": row.get("worker"), "version": row["version"], "selected": action, **alternate,
                         })
+                        for site in alternate["sites"]:
+                            pending_sites.setdefault(site, []).append((settlement_alternatives[-1], committed_rolls))
             policy_menu = None
         elif row["kind"] == "execution":
             action = row["action"]
             actions.setdefault(action["kind"], Counter())[row["status"]] += 1
+            if row["status"] == "committed" and action["kind"] == "ROLL":
+                committed_rolls += 1
+            if row["status"] == "committed" and action["kind"] == "BUILD_SETTLEMENT":
+                # Only a verified receipt closes a deferred opportunity. Missing
+                # receipts (including during reconnects) cannot establish a miss.
+                for choice, rolls_at_choice in pending_sites.pop(action.get("target"), ()):
+                    choice.setdefault("later_verified_settlement", {
+                        "worker": row.get("worker"), "version": row.get("version"),
+                        "site": action["target"], "intervening_roll_receipts": committed_rolls - rolls_at_choice,
+                    })
             if turn is not None and row["status"] == "committed" and action["kind"] in ("ROLL", "END_TURN"):
                 turn.add(action["kind"])
             if action["kind"] in ("ACCEPT_TRADE", "REJECT_TRADE", "COUNTER_TRADE"):
@@ -396,6 +418,7 @@ def gameplay_summary(header, timeline):
         "native_development_menus": development_menus,
         "native_development_selections": development_selections,
         "development_decisions": development_decisions,
+        "direct_build_decisions": build_decisions,
         "settlement_alternatives_at_purchase_or_trade": settlement_alternatives,
         "posted_offer_sizes": [
             {"cards_offered": give, "cards_requested": receive, "count": count}

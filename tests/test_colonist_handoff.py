@@ -146,3 +146,67 @@ def test_decision_audit_distinguishes_an_empty_menu_from_a_policy_selection():
     assert offered["kind"] == "ROLL"
     assert events[1][1]["policy_actions"] == [offered]
     assert events[2][1]["selected"] == offered
+
+
+def test_bridge_recovers_only_cleared_input_on_original_board():
+    import pytest
+    from catan_bot.adapters.colonist.attached_frames import AttachedFrames
+    from catan_bot.adapters.errors import PerceptionError
+
+    discard = Action("DISCARD_BATCH", give=(1, 0, 0, 0, 0))
+    before = observation(discard)
+    ledger = SimpleNamespace(offers=(), discard=None, composer=None, prompt="Your Turn")
+    current = before
+
+    def resume(policy, *, verify_handoff, **kwargs):
+        verify_handoff(current)
+        return policy
+
+    reader = SimpleNamespace(
+        seat=0, transport=SimpleNamespace(read_ledger=lambda: ledger), resume_policy=resume,
+    )
+    recover = AttachedFrames.resume_expired_input
+    with pytest.raises(PerceptionError, match="unresolved"):
+        recover(reader, 1, before, action=discard)
+    current = replace(before, hand=ZERO, legal_actions=())
+    assert recover(reader, 1, before, action=discard) == 1
+    reply = Action("ACCEPT_TRADE", offer_id="old")
+    before = replace(before, context=DecisionContext("TRADE_RESPONSE", 0, 2, 4))
+    ledger.offers = ("old",)
+    with pytest.raises(PerceptionError, match="active"):
+        recover(reader, 1, before, action=reply)
+    ledger.offers = ()
+    assert recover(reader, 1, before, action=reply) == 1
+    current = replace(current, player_id=1)
+    with pytest.raises(PerceptionError, match="seat changed"):
+        recover(reader, 1, before, action=reply)
+
+
+def test_expired_counter_closes_only_the_matching_draft():
+    import pytest
+    from catan_bot.adapters.colonist.attached_frames import AttachedFrames
+    from catan_bot.adapters.colonist.canvas_counter import counter_contents
+    from catan_bot.adapters.errors import PerceptionError
+
+    action = Action("COUNTER_TRADE", offer_id="old", give=(1, 0, 0, 0, 0), receive=(0, 1, 0, 0, 0))
+    before = replace(observation(action), context=DecisionContext("TRADE_RESPONSE", 0, 2, 4))
+    draft = SimpleNamespace(exact=True, give=action.give, receive=action.receive, give_any=0, receive_any=0)
+    ledger = SimpleNamespace(offers=(), discard=None, composer=draft, prompt="Blue's Turn")
+    closed = []
+
+    def resume(policy, *, verify_handoff, **kwargs):
+        verify_handoff(replace(before, legal_actions=()))
+        return policy
+
+    reader = SimpleNamespace(
+        seat=0, transport=SimpleNamespace(read_ledger=lambda: ledger), resume_policy=resume,
+        intent=SimpleNamespace(action=action, counter_initial_draft=counter_contents(draft), clicked=0),
+        _close_trade_draft=lambda *args, **kwargs: closed.append(args),
+    )
+    draft.receive = ZERO
+    with pytest.raises(PerceptionError, match="unrelated draft"):
+        AttachedFrames.resume_expired_input(reader, 1, before, action=action)
+    assert not closed
+    draft.receive = action.receive
+    assert AttachedFrames.resume_expired_input(reader, 1, before, action=action) == 1
+    assert closed == [(ledger, action.give, action.receive)]

@@ -526,7 +526,7 @@ def test_normal_canvas_controls_follow_shared_policy_and_receipts(monkeypatch, k
 @pytest.mark.parametrize(
     "scenario",
     [
-        "original", "withdraw", "counter", "scored-menu", "beside wildcard counter", "rejected", "other bot",
+        "original", "withdraw", "counter", "scored-menu", "owner counter", "owner wrong seller", "beside wildcard counter", "rejected", "other bot",
         "wrong receipt", "expired parent", "refused", "unacknowledged", "closed", "retained draft",
         "attached pacing", "closed before next production",
     ],
@@ -546,12 +546,12 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
     revised_receive = (0, 2, 0, 0, 0)
     retained = scenario == "retained draft"
     attached = scenario == "attached pacing"
-    scored = scenario in ("scored-menu", "beside wildcard counter")
+    scored = scenario in ("scored-menu", "beside wildcard counter", "owner counter")
     failed_post = scenario in ("refused", "unacknowledged", "closed")
     counter = scenario not in (
         "original", "withdraw", "retained draft", "closed before next production",
     ) and not (failed_post or attached)
-    withdraw = scenario in ("withdraw", "rejected", "other bot", "wrong receipt") or failed_post
+    withdraw = scenario in ("withdraw", "rejected", "other bot", "wrong receipt", "owner wrong seller") or failed_post
     counter_point = (625, 185)
     trade, pay, pick, post, finalize = (350, 560), (120, 561), (122, 410), (350, 470), (650, 210)
     now = 0.0
@@ -618,6 +618,11 @@ def test_policy_posts_and_resolves_exact_player_offer(monkeypatch, scenario):
                         color, revised_receive, give, (), "row-18", recipient="red",
                         replies=(("icon_check", counter_point),),
                     )
+                    if scenario in ("owner counter", "owner wrong seller"):
+                        seller = "green" if scenario == "owner counter" else "blue"
+                        row = CanvasOffer(
+                            "red", give, revised_receive, ((seller, counter_point),), "row-18", (676, 266),
+                        )
                     offers = (row,) if scenario == "expired parent" else (offer, row)
                     if scenario == "beside wildcard counter":
                         unresolved = replace(row, row_id="wildcard-counter", give_any=1)
@@ -1652,7 +1657,7 @@ def test_discard_stages_policy_choices_only_committing_at_the_check(
             players = (
                 CanvasPlayer("red", True, 0, sum(hand), 0, 0, 0, "Guest"),
                 *(
-                    CanvasPlayer(c, False, 0, int(stolen and c == "blue"), 0, 0, 0, c)
+                    CanvasPlayer(c, False, 0, int(stolen and c == "blue") + ((8 if self.stage < 3 else 4) if c == "green" else 0), 0, 0, 0, c)
                     for c in ("blue", "orange", "green")
                 ),
             )
@@ -1682,7 +1687,7 @@ def test_discard_stages_policy_choices_only_committing_at_the_check(
             return CanvasLedger(
                 "Roll Dice" if stolen else "Place Robber" if confirmed else "Select Cards to Discard",
                 "red",
-                tuple(19 - n for n in (after if confirmed else before)),
+                tuple(19 - n - ((2 if self.stage < 3 else 1) if i < 4 else 0) for i, n in enumerate(after if confirmed else before)),
                 25,
                 players,
                 hand,

@@ -397,3 +397,36 @@ def test_gameplay_summary_reports_settlement_available_after_one_bank_trade():
          "trades": [{"give": brick_trade.give, "receive": brick_trade.receive}]}
         for action in (purchase, ore)
     ]
+
+
+def test_build_review_tracks_deferred_site_until_first_verified_build():
+    buy = Action("BUY_DEVELOPMENT_CARD")
+    view = Observation(
+        player_id=0, board=BoardSpec.standard(), rules=RulesConfig.standard(),
+        context=DecisionContext("PLAY_TURN", 0, 0, 430, has_rolled=True),
+        players=tuple(PublicPlayer(seat, 0, 0, 0) for seat in range(4)),
+        hand=(1, 1, 2, 2, 3), development=ZERO, buildings=(), roads=(),
+        robber_tile=0, legal_actions=(buy, Action("BUILD_SETTLEMENT", target=40),
+                                    Action("BUILD_CITY", target=2), Action("BUILD_CITY", target=3)),
+    )
+
+    def receipt(version, kind, target=None, status="committed"):
+        return {"kind": "execution", "worker": "w", "version": version, "status": status,
+                "action": {"kind": kind, "target": target}}
+
+    timeline = (
+        {"kind": "policy_observation", "observation": observation_to_dict(view)},
+        {"kind": "policy_selected", "worker": "w", "version": 430, "action": {"kind": buy.kind}},
+        receipt(431, "BUILD_SETTLEMENT", 40, "pending"),
+        receipt(448, "ROLL"),
+        receipt(450, "BUILD_SETTLEMENT", 39),
+        receipt(451, "BUILD_SETTLEMENT", 40),
+    )
+    summary = archive.gameplay_summary({"url": MATCH}, timeline)
+    assert summary["direct_build_decisions"] == {
+        "BUILD_SETTLEMENT": {buy.kind: 1}, "BUILD_CITY": {buy.kind: 1},
+    }
+    choice, = summary["settlement_alternatives_at_purchase_or_trade"]
+    assert choice["later_verified_settlement"] == {
+        "worker": "w", "version": 451, "site": 40, "intervening_roll_receipts": 1,
+    }

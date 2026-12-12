@@ -14,12 +14,14 @@ from .canvas_counter import (
     choose_counter,
     choose_wildcard_counter,
     counter_receipts,
+    directed_counter_rows,
     verify_counter_choice,
 )
 from .canvas_turn import main_purchase_menu, robber_policy_view, tool_point
 from .seat import _valid_quote
 
 _MIN_SECONDS_TO_POST_QUOTE = 15
+_QUOTE_REPLY_SECONDS = 8
 
 
 class CanvasMarket:
@@ -300,7 +302,7 @@ class CanvasMarket:
         token = self.history.submitted(view, terms)
         self.outstanding = (row.row_id, terms, token)
         self._quote_feed = feed
-        self.resolve_after = monotonic() + 4
+        self.resolve_after = monotonic() + _QUOTE_REPLY_SECONDS
         self.proposal = None
         prepare = getattr(self.policy, "start_trade_followup", None)
         if callable(prepare):
@@ -419,7 +421,8 @@ class CanvasMarket:
         if len(set(names.values())) != len(names):
             return None
         receipts = counter_receipts(self._quote_feed, ledger.feed)
-        for row in ledger.offers:
+        candidates = tuple(directed_counter_rows(ledger.offers, guest.color, parent_id))
+        for row in candidates:
             if (
                 not row.exact
                 or row.row_id in (None, parent_id)
@@ -432,7 +435,7 @@ class CanvasMarket:
                 or sum(other.exact and other.proposer == row.proposer
                        and other.recipient == row.recipient
                        and other.give == row.give and other.receive == row.receive
-                       for other in ledger.offers) != 1
+                       for other in candidates) != 1
                 or receipts.count(
                     (names[row.proposer], names[guest.color], row.give, row.receive)
                 ) != 1

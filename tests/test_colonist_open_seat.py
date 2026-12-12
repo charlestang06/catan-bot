@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from catan_bot.adapters.colonist import v13_live
+from catan_bot.adapters.colonist import canvas_market, v13_live
 from catan_bot.adapters.colonist.canvas_development import DevelopmentTurn
 from catan_bot.adapters.colonist.canvas_ledger import CanvasOffer, CanvasPlayer
 from catan_bot.adapters.colonist.canvas_market import CanvasMarket
@@ -224,7 +224,10 @@ def test_v13_keeps_prepared_trade_only_for_matching_position_and_attempts():
     assert policy._prepared_trade(confirmed, history) is None
 
 
-def test_live_market_prepares_both_outcomes_and_closes_after_all_decline():
+@pytest.mark.parametrize("everyone_declines", [False, True])
+def test_live_market_waits_eight_seconds_unless_everyone_declines(monkeypatch, everyone_declines):
+    now = 100.0
+    monkeypatch.setattr(canvas_market, "monotonic", lambda: now)
     view = _view()
     terms = QuoteRequest((1, 2), (1, 0, 0, 0, 0), (0, 1, 0, 0, 0))
     action = Action("OFFER_TRADE", give=terms.give, receive=terms.receive)
@@ -251,6 +254,14 @@ def test_live_market_prepares_both_outcomes_and_closes_after_all_decline():
     assert [(v.hand, h.remaining, o.recipient) for v, h, o in planned[1:]] == [
         ((0, 1, 1, 0, 0), 2, 1),
     ]
+    if not everyone_declines:
+        now = 107.9
+        assert not market.withdrawable()
+        now = 108.0
+        assert market.withdrawable()
+        return
+
+    now = 102.0
     ledger.offers = (replace(row, responses=(("blue", "rejected"), ("green", "rejected"))),)
     assert market.select_live_deal(view, ledger, ids) is None
     assert market.withdrawable()
@@ -410,6 +421,27 @@ def test_buyer_review_samples_with_both_remembered_and_current_funding():
     policy.review = review
     assert policy.choose_visible_deal(view, route, (), (counter,)) is None
     assert policy.buyer_reviews["kept"] == 1
+
+
+@pytest.mark.parametrize("revised", [False, True])
+def test_buyer_logs_visible_menu_and_withdraws_on_conflicting_inventory(revised):
+    view = _view()
+    wood, ore = (1, 0, 0, 0, 0), (0, 0, 0, 0, 1)
+    policy = LiveV13(0, SimpleNamespace(upstream_driver=lambda _: None), None, None, None, None)
+    route = Quote("offer", 1, 1, 0, (2,), wood, ore)
+    counter = TradeOffer("counter", 2, 0, ore, (2, 0, 0, 0, 0))
+    audit = []
+    policy.replay_audit = lambda status, fields: audit.append((status, fields))
+
+    def conflict(*args, **kwargs):
+        raise v13_live.OpenSeatInventoryError("conflicting stock")
+
+    policy._request = conflict
+    assert policy.choose_visible_deal(view, route, () if revised else (2,), (counter,) if revised else ()) is None
+    assert [status for status, _ in audit] == ["buyer_menu", "buyer_inventory_conflict"]
+    assert audit[0][1]["review_eligible"] is revised
+    assert audit[1][1]["reason"] == "conflicting stock"
+    assert not policy.buyer_reviews
 
 
 def test_hand_memory_weakens_on_hidden_losses_and_does_not_reapply_a_stale_row():

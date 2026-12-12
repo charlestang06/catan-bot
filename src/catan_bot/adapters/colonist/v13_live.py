@@ -562,7 +562,22 @@ class LiveV13:
             }
         legal = [["cancel"], *(["confirm", {"partner": seat}] for seat in sorted(options))]
         required = dict.fromkeys(willing, quote.receive) | {seat: offer.give for seat, offer in revisions.items()}
-        choice = self._request(view, legal, offer=pending, picking=True, required=required)
+        if self.replay_audit is not None:
+            self.replay_audit("buyer_menu", {
+                "version": view.context.version, "quote_id": quote.quote_id,
+                "willing": tuple(willing), "counters": [asdict(row) for row in counters],
+                "review_eligible": bool(revisions),
+            })
+        try:
+            choice = self._request(view, legal, offer=pending, picking=True, required=required)
+        except OpenSeatInventoryError as error:
+            # A stale hidden-bank estimate can conflict with the sellers'
+            # combined promises. Cancel this invitation and keep the turn.
+            if self.replay_audit is not None:
+                self.replay_audit("buyer_inventory_conflict", {
+                    "version": view.context.version, "quote_id": quote.quote_id, "reason": str(error),
+                })
+            return None
         native = None if choice[0] == "cancel" else options[choice[1]["partner"]]
         if not revisions:
             return native

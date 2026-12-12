@@ -815,7 +815,9 @@ def main(argv=None):
                         if checkpoint is not None else None,
                         report_waits=checkpoint is not None,
                         replay_archive=archive,
-                        resume_advanced_turn=reader.resume_advanced_turn if checkpoint is not None and args.no_handoff else None,
+                        resume_advanced_turn=(
+                            reader.resume_advanced_turn if args.no_handoff else reader.resume_expired_input
+                        ) if checkpoint is not None else None,
                         publish_preview=browser_panel(transport)
                         if args.play and args.policy == "v13" and not args.no_next_turn_preview else None,
                         publish_odds=browser_win_odds(transport)

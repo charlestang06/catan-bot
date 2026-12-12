@@ -15,7 +15,7 @@ from .attached_board import (
     read_attached_confirmation,
     read_attached_position,
 )
-from .canvas_counter import QUICK_TRADE_ACTIONS, TAKE_COUNTER
+from .canvas_counter import QUICK_TRADE_ACTIONS, TAKE_COUNTER, counter_contents, counter_draft
 from .canvas_development import DevelopmentTurn
 from .canvas_opening import OpeningFrames, _seat_ids
 from .canvas_turn import BUILD_PROMPTS, CanvasReceipts
@@ -66,6 +66,45 @@ class AttachedFrames(OpeningFrames):
             and not (ledger.discard and any(ledger.discard.selected))
             and not any(item["name"] == "bg_button" for item in self._scene or ())
         )
+
+    def resume_expired_input(self, policy, previous, *, action=None, on_wait=None):
+        """Before handing off, rebuild a cleared discard or expired incoming reply."""
+        discard = action is not None and action.kind == "DISCARD_BATCH"
+        if not discard and (
+            action is None or action.kind not in ("ACCEPT_TRADE", "REJECT_TRADE", "COUNTER_TRADE")
+            or previous.context.turn_owner == self.seat
+        ):
+            raise PerceptionError("action requires manual verification")
+
+        def verify(current):
+            if (current.player_id, current.board) != (previous.player_id, previous.board):
+                raise PerceptionError("board or seat changed during recovery")
+            if discard:
+                if current.context.kind == "DISCARD" or sum(current.hand) >= sum(previous.hand):
+                    raise PerceptionError("discard still unresolved")
+            elif any(a.offer_id == action.offer_id for a in current.legal_actions if a.offer_id is not None):
+                raise PerceptionError("trade still actionable")
+
+        ledger = self.transport.read_ledger()
+        deadline = monotonic() + 10
+        while discard and ledger.discard and monotonic() < deadline:
+            if on_wait:
+                on_wait("waiting for discard dialog to clear without repeating input")
+            sleep(0.25)
+            ledger = self.transport.read_ledger()
+        if ledger.offers or ledger.discard or ledger.prompt in ("Select Cards to Discard", "Answer Trade"):
+            raise PerceptionError("input still active")
+        draft = ledger.composer
+        if draft is not None:
+            intent = self.intent
+            if (
+                discard or action.kind != "COUNTER_TRADE" or intent is None or intent.action != action
+                or not draft.exact or intent.counter_initial_draft is None
+                or counter_contents(draft) != counter_draft(intent.counter_initial_draft, action, intent.clicked)
+            ):
+                raise PerceptionError("unrelated draft is open")
+            self._close_trade_draft(ledger, draft.give, draft.receive, allow_off_turn=True)
+        return self.resume_policy(policy, verify_handoff=verify, on_wait=on_wait)
 
     def resume_advanced_turn(self, policy, previous, *, action=None, on_wait=None):
         can_prove_placement = action is not None and action.kind in (

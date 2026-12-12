@@ -35,6 +35,7 @@ from .canvas_counter import (
     counter_edits,
     counter_posted,
     counter_stage,
+    directed_counter_rows,
     funded_draft,
 )
 from .canvas_development import CARD_INDEX, CARD_TITLES, DevelopmentTurn, card_stage
@@ -767,6 +768,20 @@ class OpeningFrames:
                 self._reply_status = "response_unacknowledged"
                 return intent.view, intent.points, intent.pitch, None, step
             raise PerceptionPending("waiting for the addressed trade reply")
+        if action.kind == "DISCARD_BATCH" and ledger.prompt == "Select Cards to Discard":
+            # Other seats discard concurrently, changing the bank and their hands.
+            # Keep checking our own selection before each click, including submit.
+            if (
+                ledger.hand is not None and ledger.hand == intent.ledger.hand
+                and ledger.turn_color == intent.ledger.turn_color
+                and ledger.development == intent.ledger.development
+                and tuple(p.color for p in ledger.players if p.guest)
+                == tuple(p.color for p in intent.ledger.players if p.guest)
+                and step <= sum(action.give)
+            ):
+                point = _discard_step(action, ledger.discard, step)
+                return intent.view, intent.points, intent.pitch, (action, point), step
+            return None
         if not _same_holdings(intent.ledger, ledger):
             return None
         if action.kind == "BUILD_ROAD" and intent.view.context.free_roads:
@@ -831,8 +846,6 @@ class OpeningFrames:
             return intent.view, intent.points, intent.pitch, None, step
         elif action.kind in ("MARITIME_TRADE", "OFFER_TRADE") and ledger.composer:
             point = _trade_step(intent, ledger)
-        elif action.kind == "DISCARD_BATCH" and ledger.prompt == "Select Cards to Discard":
-            point = _discard_step(action, ledger.discard, step)
         elif action.kind in CARD_TITLES and step == 1 and ledger.card_dialog is None:
             card_options = self.development.menu(intent.view, ledger)
             point = next((point for candidate, point in card_options if candidate == action), None)
@@ -1120,6 +1133,18 @@ class OpeningFrames:
         for row in ledger.offers:
             if row.row_id is None or (not row.exact and ids.get(row.recipient) != self.seat):
                 continue
+            choice = self.market.counter_selection if self.market is not None else None
+            if choice is not None and choice[0].offer_id == row.row_id and ids[row.proposer] == self.seat:
+                # Bind the selected seller's actual check to the same directed
+                # terms used in the buyer menu, including during revalidation.
+                action, parent = choice
+                matches = [
+                    option for option in directed_counter_rows((row,), row.proposer, parent)
+                    if ids[option.proposer] == action.partner
+                ]
+                if len(matches) != 1:
+                    continue
+                row = matches[0]
             responses = {ids[color]: "willing" for color, _ in row.willing}
             responses.update((ids[color], status) for color, status in row.responses)
             markers = tuple(UITradeResponse(player, status) for player, status in responses.items())
@@ -1147,7 +1172,6 @@ class OpeningFrames:
                     if asset in reply_assets
                 )
             parent_id = None
-            choice = self.market.counter_selection if self.market is not None else None
             if choice is not None and choice[0].offer_id == row.row_id:
                 action, parent_id = choice
                 controls += (self._control(action, 0),)
