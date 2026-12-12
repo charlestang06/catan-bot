@@ -12,7 +12,7 @@ from catan_bot.contracts import (
     PublicPlayer,
     Road,
 )
-from catan_bot.v13_1.play import choose_play, urgent_road
+from catan_bot.v13_1.play import choose_play, urgent_road, urgent_settlement
 
 _PASS = Action("END_TURN")
 _DEV = Action("BUY_DEVELOPMENT_CARD")
@@ -96,10 +96,28 @@ def test_only_approach_at_risk_reserves_one_road_while_one_card_short():
 
 
 def test_funded_race_finishes_before_another_invitation_or_road():
-    from catan_bot.v13_1.play import urgent_settlement
-
     view = _view(_SITE, Action("BUILD_ROAD", 5), hand=(2, 2, 1, 1, 0))
     view = replace(view, roads=(*view.roads, Road(1, 0)))
     assert urgent_settlement(view) == _SITE
     assert choose_play(view, view.legal_actions[1]) == _SITE
     assert urgent_settlement(replace(view, roads=(Road(0, 0), Road(1, 0)))) is None
+
+
+def test_exclusive_approach_finishes_at_high_value_shared_tip():
+    # Same 2-card rival and port as the approach test, now after paying for the road.
+    base = _view(_SITE, Action("BUILD_ROAD", 5), hand=(1, 1, 1, 1, 0))
+    rival = replace(base.players[1], resource_count=2)
+    view = replace(
+        base,
+        board=replace(base.board, ports=(Port((2, 3), "WHEAT", 2),)),
+        roads=(*base.roads, Road(1, 0)),
+        players=(base.players[0], rival, *base.players[2:]),
+    )
+    assert urgent_settlement(view) == _SITE
+    assert choose_play(view, view.legal_actions[1]) == _SITE
+    assert urgent_settlement(replace(view, board=base.board)) is None
+    assert urgent_settlement(replace(view, roads=(Road(0, 0), Road(1, 0)))) is None
+    assert urgent_settlement(replace(view, legal_actions=(*view.legal_actions, _CITY))) is None
+    assert urgent_settlement(replace(view, legal_actions=(*view.legal_actions, Action("BUILD_SETTLEMENT", 5)))) is None
+    for weak in (replace(rival, resource_count=1), replace(rival, settlements_left=0)):
+        assert urgent_settlement(replace(view, players=(base.players[0], weak, *base.players[2:]))) is None

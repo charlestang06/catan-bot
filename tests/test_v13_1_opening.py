@@ -143,3 +143,19 @@ def test_city_income_breaks_close_second_pick_when_expansion_is_blocked():
     assert draft.settlement(native) == native
     draft.frontier = lambda site, tips: 0
     assert draft.settlement(native) == alternative
+
+
+def test_settlement_must_commit_one_free_road_before_future_picks():
+    draft = _Draft(_before_placement(_steal()))
+    current = draft.available - draft.exclusion[33]
+    fragile, reliable = sorted(draft.open[33])[:2]
+
+    def access(tips, available, production):
+        if fragile in tips:
+            return 10 if available == current else 0
+        return 6
+
+    draft._frontier = access
+    assert draft.frontier(33, {fragile}) == 4
+    assert draft.frontier(33, {reliable}) == 6
+    assert draft.frontier(33, {fragile, reliable}) == 6

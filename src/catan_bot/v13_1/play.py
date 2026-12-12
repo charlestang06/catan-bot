@@ -60,8 +60,19 @@ def urgent_settlement(view: Observation) -> Action | None:
     options = [a for a in view.legal_actions if a.kind == "BUILD_SETTLEMENT"]
     if not options:
         return None
-    contested = _contested(view, settlement_exclusion(view.board, view.buildings))
+    excluded = settlement_exclusion(view.board, view.buildings)
+    contested = _contested(view, excluded)
     values = _values(view)
+    # After claiming the only approach, the shared edge is no longer open.
+    # Finish at the shared tip even if the rival still has only road money.
+    if len(options) == 1:
+        site = options[0].target
+        if values[site] >= 7 and any(
+            p.player_id != view.player_id and p.resource_count >= 2
+            and settlement_site_distances(view, p.player_id, excluded).get(site) == 0
+            for p in view.players
+        ):
+            return options[0]
     return max(
         (a for a in options if a.target in contested and values[a.target] >= 5),
         key=lambda a: values[a.target], default=None,

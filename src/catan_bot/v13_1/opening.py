@@ -91,13 +91,7 @@ class _Draft:
         # Discount, rather than erase, sites vulnerable to later draft picks.
         # Each remaining opponent places twice if still undrafted, once if
         # already picked. Our own return choice is evaluated when observed.
-        def best(options):
-            return max(
-                (self._frontier(self.tips | {tip}, options, production) for tip in tips),
-                default=0.0,
-            )
-
-        current = best(available)
+        current = available.copy()
         prior = len(self.view.buildings) - int(site is None)
         pending = 6 - prior if len(owned) == 1 else 7 - prior
         for _ in range(pending):
@@ -105,7 +99,16 @@ class _Draft:
                 break
             pick = max(available, key=lambda v: (sum(self.pips[v]), self.view.board.vertices[v]))
             available -= self.exclusion[pick]
-        return 0.4 * current + 0.6 * best(available) if pending else current
+        # The free road is committed before any of these later placements.
+        # Compare forecasts for the same tip before maximizing over roads.
+        def forecast(tip):
+            committed = self.tips | {tip}
+            now = self._frontier(committed, current, production)
+            if not pending:
+                return now
+            return 0.4 * now + 0.6 * self._frontier(committed, available, production)
+
+        return max(map(forecast, tips), default=0.0)
 
     def settlement(self, native):
         def score(candidate):
