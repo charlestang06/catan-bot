@@ -784,8 +784,11 @@ def _released_review(name, *, cleanup=None):
             for seat in range(4)
             for cards_by_resource in [tuple(zip(*(world[seat] for world in worlds), strict=True))]
         )
+        # The release predates the optional lower bound. Keep the full
+        # observation in browser planning and remove only that extension
+        # at the older schema boundary, retaining the sampled finite bank.
         visible = replace(
-            reader(observation_to_dict(view)), beliefs=beliefs,
+            reader(observation_to_dict(replace(view, bank_lower_bound=None))), beliefs=beliefs,
             hand_posterior=contracts.HandPosterior(tuple(range(4)), worlds, weights),
         )
         # Trade panels hide ordinary controls. The released buyer models the

@@ -551,3 +551,43 @@ def test_guest_discard_survives_other_players_finishing_their_discards():
     )
     assert market.discard(next_roll) == action
     assert calls == [view, next_roll]
+
+
+def test_scored_buyer_accepts_hidden_bank_with_legacy_evaluator(monkeypatch):
+    from catan_bot import contracts, dynamic_market
+    from catan_bot.adapters.observation_io import view_from_dict
+
+    checked = []
+
+    def read(payload):
+        assert "bank_lower_bound" not in payload["observation"]
+        checked.append(view_from_dict(payload))
+        return checked[-1]
+
+    class UnsupportedProjection(Exception):
+        pass
+
+    def project(*args):
+        raise UnsupportedProjection
+
+    identity = {"manifest_sha256": "release", "checkpoint_sha256": "weights"}
+    modules = {
+        "contracts": contracts,
+        "dynamic_market": dynamic_market,
+        "native_singleton_buyer": SimpleNamespace(
+            SERVICE_ID=identity, VALUE_GPTQ="value", native_trade_identity=lambda **_: identity,
+        ),
+        "native_counter_price": SimpleNamespace(
+            _UNCHANGED=(), _ordinary_menu=project, UnsupportedProjection=UnsupportedProjection,
+        ),
+        "observation_io": SimpleNamespace(view_from_dict=read),
+    }
+    monkeypatch.setattr(v13_live, "import_module", lambda name: modules[name.split(".")[-1]])
+    review, _ = v13_live._released_review("release")
+    view = replace(_view(), bank_lower_bound=(14, 14, 14, 14, 14))
+    wood, ore, sheep = (1, 0, 0, 0, 0), (0, 0, 0, 0, 1), (0, 0, 1, 0, 0)
+    quote = Quote("offer", 1, 1, 0, (2,), wood, ore)
+    counter = TradeOffer("counter", 2, 0, ore, sheep)
+    assert review(view, quote, (), (counter,), counter, {2: ore}) == (counter, "unsupported_menu")
+    assert checked == [replace(view, bank_lower_bound=None)]
+    assert view.bank_lower_bound == (14,) * 5
