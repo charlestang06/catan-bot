@@ -22,6 +22,7 @@ from .seat import _valid_quote
 
 _MIN_SECONDS_TO_POST_QUOTE = 15
 _QUOTE_REPLY_SECONDS = 8
+_WILLING_REVIEW_SECONDS = 1.0
 
 
 class CanvasMarket:
@@ -33,6 +34,8 @@ class CanvasMarket:
         self.outstanding = None
         self._proposal_key = None
         self.resolve_after = None
+        self._willing_since = {}
+        self._pending_buyer = False
         self._partner_key = None
         self._partner_action = None
         self._quote_feed = None
@@ -477,6 +480,8 @@ class CanvasMarket:
         row_id, terms, token = self.outstanding
         parent = next((row for row in ledger.offers if row.row_id == row_id), None)
         if parent is None or not parent.exact or view.context.actor != view.player_id:
+            self._willing_since.clear()
+            self._pending_buyer = False
             return None
         if (ids[parent.proposer], parent.give, parent.receive) != (view.player_id, terms.give, terms.receive):
             raise PerceptionError("the posted quote's visible terms changed")
@@ -488,9 +493,20 @@ class CanvasMarket:
         declined = {ids[color] for color, status in parent.responses if status == "rejected"}
         for seat in declined.intersection(terms.audience):
             self.history.decline(token, seat, terms.give, terms.receive)
+        now = monotonic()
+        self._willing_since = {seat: self._willing_since.get(seat, now) for seat in willing}
+        # The idle callback can cross the deadline just after this frame.
+        # Give a live buyer one chance to evaluate the current prices first.
+        self._pending_buyer = bool(willing or revisions) and callable(
+            getattr(self.policy, "choose_visible_deal", None)
+        )
         if set(terms.audience) <= declined and not willing and not revisions:
-            self.resolve_after = monotonic()
-        if not set(terms.audience) <= replied and not self.withdrawable():
+            self.resolve_after = now
+        waiting = not set(terms.audience) <= replied and now < self.resolve_after
+        early_review = getattr(self.policy, "version", None) == "v13.1" and any(
+            now - since >= _WILLING_REVIEW_SECONDS for since in self._willing_since.values()
+        )
+        if waiting and not early_review:
             if willing:
                 quote = Quote(row_id, view.context.version, view.context.turn_number, view.player_id,
                               terms.audience, terms.give, terms.receive)
@@ -508,7 +524,9 @@ class CanvasMarket:
             self._partner_key = key
         chosen = self._partner_action
         if chosen is None:
-            self.resolve_after = monotonic()
+            self._pending_buyer = False
+            if not waiting:
+                self.resolve_after = now
             return None
         if chosen in revisions:
             action = Action(TAKE_COUNTER, offer_id=chosen.offer_id, partner=chosen.proposer,
@@ -547,11 +565,14 @@ class CanvasMarket:
         self.withdrawn()
 
     def withdrawable(self):
-        return self.outstanding is not None and monotonic() >= self.resolve_after
+        return self.outstanding is not None and not self._pending_buyer and monotonic() >= self.resolve_after
 
     def withdrawn(self):
         self.outstanding = None
         self.resolve_after = None
+        self._pending_buyer = False
+        self._willing_since.clear()
+        self._partner_key = self._partner_action = None
         self.counter_selection = None
         self._quote_feed = None
         self._trade_before = None
