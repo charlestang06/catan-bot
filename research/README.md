@@ -7,6 +7,7 @@
 | Training, imitation, or checkpoint studies | [Experiment CLI](../src/catan_bot/experiment_cli.py) and the study protocol |
 | Reproducing a published experiment | [Experiment index](../website/experiments.md) and the exact revision and commands in its protocol |
 | Replaying Compact256's experimental buyer or restoring its full-game evaluator | [Scored buyer source and receipts](scored-buyer/README.md) |
+| Comparing the live Colonist V13 and V13.1 strategies | [Replay checks and paired boards](v13_1/README.md) |
 | Retrieving generated journals and replay bundles | [Historical evidence archive](archives.md) |
 | Running the original engine for frozen replay checks | [Historical test lane](../docs/testing.md#historical-checks) |
 

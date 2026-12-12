@@ -22,10 +22,15 @@ V13.0.0 simulator release has a different search budget and offer generator.
   that fund purchases or contested expansion. The smoothed price weights
   use visible willingness at the original price from 13 development games.
   They cannot measure seller responses between recorded frames. The policy
-  keeps a native two-card payment on close calls for a new point build. A one-for-two request must unlock a purchase, and the
+  keeps a native two-card payment on close calls for a new point build.
+  A one-for-two request must unlock a purchase, and the
   exact offer worker excludes further one-for-two requests at that unchanged
-  position. Visible holdings and available building sites can veto a price
-  that gives a rival a winning purchase.
+  position. The buyer excludes a partner who would gain a visible winning
+  purchase unless we could win first. Other sellers stay eligible. Only
+  guaranteed port stock can displace a matching domestic price.
+* A continuously willing seller gets a buyer decision after one second.
+  Unanswered invitations stay open for up to eight seconds. The player
+  checks a visible price before withdrawing when the deadline passes.
 * Replays identify the strategy and record the native move and selected move,
   price comparisons, race decisions and vetoes. An early race decision can
   bypass native offer search entirely.
@@ -40,6 +45,17 @@ V13.0.0 simulator release has a different search budget and offer generator.
 The audit scores saved positions independently. It cannot reconstruct rival
 reactions, native search after exclusions, or subsequent boards after a
 changed move. Treat these as regression cases. Omit private archives from git.
+
+To track actual payments in a new batch, run the following command once
+per strategy. Select only ranked archives for a ranked comparison. The
+reader filters by worker strategy even if the player reattached mid-game.
+
+```sh
+.venv/bin/python -m tools.audit_ranked_offers --policy v13.1 runs/colonist-replays/*.review.json
+```
+
+The original payment and revised payment columns are separate. Revised
+payment matching requires a recorded buyer menu. Earlier archives lack it.
 
 ## Paired development comparison
 
@@ -83,3 +99,26 @@ timing. A single invitation can have both willing sellers and counteroffers.
 Look for higher paid transfers per post without fewer paired wins. Check
 purchase follow-through and expansion delays for regressions. This is still
 a small exploratory comparison.
+
+## Held-out check
+
+The [held-out manifest](held-out.json) reserves four different boards for
+16 paired seat assignments. Use the code at
+`2d3f5b0c16042ceafff7f8bbbf270a6fdd830fc7` and the same environment, market,
+opponents and step cap as the development panels. The source digest is
+`6eff3646a0a59194aa1106fe0b9a4c294acd8b750ac291456cd3480d15095fa8`.
+Use the exact-offer worker manifest `d689e63c92976c84`, Compact256 base
+`9618a53b899998f7`, evaluator digest `75033e394e6c93c7` and buyer checkpoint
+`65b3b44091e41871` (SHA-256 prefixes). The shared runner records the full
+digests. Keep all board and seat assignments, including losses.
+
+The directional check requires more paid trades per invitation across
+all games, fewer stranded rolls, at least as many wins and no unresolved
+games or unavailable scorer reviews. Count each invitation once even if it
+elicits several sellers. Count both original and counter payments. Report
+purchase follow-through, native fallbacks, third-site timing and latency
+separately. For uncertainty, resample paired boards with all four seats
+together, enumerating all 256 ordered samples of four boards with replacement.
+Report the 2.5th and 97.5th percentiles of the paired changes using linear
+interpolation. This four-board interval cannot establish ranking strength.
+The check does not authorize changing the default policy.
