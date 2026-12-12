@@ -55,6 +55,8 @@ def _review_replay(archive):
 
 
 async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repeat=False):
+    if not any(arg == "--policy" or arg.startswith("--policy=") for arg in arguments):
+        arguments = ["--policy", "v13", *arguments]
     worker_env = {
         **environ,
         ENDPOINT_ENV: endpoint,
@@ -77,7 +79,7 @@ async def _run_worker(relay, endpoint, checkpoint, arguments, commands, *, repea
                 checkpoint.request.unlink(missing_ok=True)
                 process = await asyncio.create_subprocess_exec(
                     sys.executable, "-u", "-m", "catan_bot.adapters.colonist",
-                    "--play", "--policy", "v13", *arguments,
+                    "--play", *arguments,
                     env=worker_env, stdin=asyncio.subprocess.DEVNULL, start_new_session=True,
                 )
                 process_exit = asyncio.create_task(process.wait())
@@ -220,6 +222,7 @@ def main(argv=None):
     source.add_argument(
         "--chrome-port", type=int, help="launch-time debugging port with an HTTP discovery endpoint",
     )
+    parser.add_argument("--policy", choices=("v13", "v13.1"), help="worker strategy (default: v13)")
     parser.add_argument("--match-url", help="select a specific open Colonist match")
     parser.add_argument("--repeat", action="store_true", help="queue another game after each verified final score")
     parser.add_argument("worker_options", nargs=argparse.REMAINDER, help="worker options after --")
@@ -227,6 +230,10 @@ def main(argv=None):
     options = args.worker_options
     if options and options[0] == "--":
         options = options[1:]
+    if args.policy:
+        if any(arg == "--policy" or arg.startswith("--policy=") for arg in options):
+            parser.error("provide --policy only once")
+        options = ["--policy", args.policy, *options]
     if args.chrome_port is not None and not 1 <= args.chrome_port <= 65535:
         parser.error("--chrome-port must be in the range 1–65535")
     try:

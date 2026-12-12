@@ -50,10 +50,10 @@ def seat_policy_factory(policy: str, model_factory: str | None = None):
         if not callable(factory):
             raise ValueError("model factory is not callable")
         yield factory
-    elif policy == "v13":
+    elif policy in ("v13", "v13.1"):
         from .v13_live import v13_live_policy
 
-        with v13_live_policy() as create:
+        with v13_live_policy(policy) as create:
             yield create
     elif policy == "v10":
         from .v10_release import v10_seat_policy

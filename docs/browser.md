@@ -360,6 +360,20 @@ Attached V13 uses 2,048 visits per native search, with four inference threads
 and serial tree selection. The replay policy identity records the visit and
 inference thread budgets.
 
+The opt-in V13.1 candidate uses the same installation and search budget.
+Run it on an attached board with the following command.
+
+```sh
+uv run python -m catan_bot.adapters.colonist --play --policy v13.1
+```
+
+Use `bridge --policy v13.1` to keep Chrome connected across worker reloads.
+The V13 default stays available for comparisons. V13.1 checks opening
+routes for competition, favors funded builds in urgent races, and compares
+the proposed price with alternatives that preserve a purchase. Its offer
+scores use historical settlement frequencies as rough estimates. See the
+[comparison protocol](../research/v13_1/README.md) for the evidence and limits.
+
 To keep a regular Chrome window attached while editing the adapter, enable
 **Allow remote debugging for this browser instance** at
 `chrome://inspect/#remote-debugging` and then run:

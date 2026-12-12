@@ -665,7 +665,7 @@ def main(argv=None):
         metavar="PORT [MATCH_URL]",
         help="use an existing Chrome debugging port and optionally select a specific tab",
     )
-    add_policy_options(parser, policies=(*SEAT_POLICIES, "v13"))
+    add_policy_options(parser, policies=(*SEAT_POLICIES, "v13", "v13.1"))
     parser.add_argument("--trade-audit", action="store_true", help="emit newly observed guest trade receipts")
     parser.add_argument("--replay-dir", type=Path, default=Path("runs/colonist-replays"),
                         help="local directory for durable attached-game replays")
@@ -712,7 +712,7 @@ def main(argv=None):
         args.attach = [environ.get("CATAN_BOT_CHROME_PORT", "9222")]
     if args.play and args.attach and len(args.attach) == 1:
         args.resume = True
-    if args.policy == "v13" and not (args.play or args.play_opening):
+    if args.policy in ("v13", "v13.1") and not (args.play or args.play_opening):
         parser.error("V13 requires attached --play or --play-opening")
     if args.trade_audit and not args.play:
         parser.error("--trade-audit requires attached --play")
@@ -720,7 +720,7 @@ def main(argv=None):
         args.decision_audit = args.play or args.play_opening
     elif args.decision_audit and not (args.play or args.play_opening):
         parser.error("--decision-audit requires attached --play or --play-opening")
-    if args.play and args.policy == "v13" and args.handoff_after is None and not args.no_handoff:
+    if args.play and args.policy in ("v13", "v13.1") and args.handoff_after is None and not args.no_handoff:
         args.handoff_after = 12.0
     if args.handoff_after is not None:
         if not isfinite(args.handoff_after) or args.handoff_after <= 0:
@@ -756,7 +756,7 @@ def main(argv=None):
             reader = _ScreenReader(factory())
         with ExitStack() as session:
             raw_policy = None
-            if args.policy == "v13":
+            if args.policy in ("v13", "v13.1"):
                 create = session.enter_context(seat_policy_factory(args.policy, args.model_factory))
                 raw_policy = create(args.seat)
                 raw_policy.warm_workers()
@@ -819,9 +819,9 @@ def main(argv=None):
                             reader.resume_advanced_turn if args.no_handoff else reader.resume_expired_input
                         ) if checkpoint is not None else None,
                         publish_preview=browser_panel(transport)
-                        if args.play and args.policy == "v13" and not args.no_next_turn_preview else None,
+                        if args.play and args.policy in ("v13", "v13.1") and not args.no_next_turn_preview else None,
                         publish_odds=browser_win_odds(transport)
-                        if args.play and args.policy == "v13" else None,
+                        if args.play and args.policy in ("v13", "v13.1") else None,
                         raw_policy=raw_policy,
                         retry_blocked_input=checkpoint is not None and environ.get(RETRY_ENV) == "1",
                     )

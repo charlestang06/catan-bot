@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict, replace
 from importlib import import_module, util
+from itertools import combinations_with_replacement
 from os import environ
 from pathlib import Path
 from random import Random
@@ -46,8 +47,27 @@ def _offer(owner, seats, give, receive):
     return {"from": owner, "to": sorted(seats), "give": cards(give), "get": cards(receive), "answers": {}}
 
 
+def _repeat_ask_exclusions(view, history):
+    """Allow one offer asking for two cards in exchange for one per material position."""
+    if not any(sum(pay) == 1 and sum(get) == 2 for _, pay, get in history.attempted):
+        return ()
+    # TurnLedger scopes attempts to the unchanged hand, board and economy.
+    # Exclude only funded, disjoint terms. Let native rank all other prices
+    # and the physical moves in the same search, including prepared searches.
+    indices = range(len(view.hand))
+    return tuple(
+        (resource_vector(int(i == payment) for i in indices),
+         resource_vector(pair.count(i) for i in indices))
+        for payment, held in enumerate(view.hand) if held
+        for pair in combinations_with_replacement(indices, 2) if payment not in pair
+    )
+
+
 class LiveV13:
-    def __init__(self, seat, compact, review, package, bridge, cleanup, *, exact_offers=False):
+    def __init__(self, seat, compact, review, package, bridge, cleanup, *, exact_offers=False, version="v13"):
+        if version not in ("v13", "v13.1"):
+            raise ValueError(f"unknown live version {version!r}")
+        self.version = version
         self.seat = seat
         self.compact = compact
         self.package = package
@@ -203,7 +223,7 @@ class LiveV13:
             with ExitStack() as startup:
                 policy = LiveV13(
                     self.seat, self.compact, None, self.package, self.bridge, startup,
-                    exact_offers=self.exact_offers,
+                    exact_offers=self.exact_offers, version=self.version,
                 )
                 policy.warm_worker(timeout=5)
                 self.background_cleanup = policy.cleanup = startup.pop_all()
@@ -341,6 +361,29 @@ class LiveV13:
                     "version": view.context.version, "route": tuple(map(asdict, finish)),
                 })
             return finish[0]
+        native = self._ordinary_action(view)
+        return self._refine_action(view, native)
+
+    def _refine_action(self, view, native):
+        if self.version == "v13" or view.context.kind not in (
+            "BUILD_INITIAL_SETTLEMENT", "BUILD_INITIAL_ROAD", "PLAY_TURN",
+        ):
+            return native
+        from ...v13_1.opening import choose_opening
+        from ...v13_1.play import choose_play
+
+        choose = choose_play if view.context.kind == "PLAY_TURN" else choose_opening
+        action = choose(view, native)
+        if action not in view.legal_actions:
+            raise PerceptionError("V13.1 selection outside the verified menu")
+        if self.replay_audit is not None:
+            self.replay_audit("v13_1_move", {
+                "version": view.context.version, "phase": view.context.kind,
+                "native": asdict(native), "selected": asdict(action),
+            })
+        return action
+
+    def _ordinary_action(self, view):
         if self.ordinary is not None and self.ordinary[0] == view:
             return self.ordinary[1]
         prepared = self._prepared_trade(view)
@@ -372,7 +415,7 @@ class LiveV13:
             preview.hand_memory.floors = floors
             try:
                 if history is not None and history.remaining:
-                    quote = preview.propose_quote(view, history, timeout=2)
+                    quote = preview._native_quote(view, history, timeout=2)
                     ordinary = preview.ordinary[1] if preview.ordinary is not None else None
                     if quote is not None or ordinary is not None:
                         preview._end_background_game()
@@ -381,7 +424,7 @@ class LiveV13:
                 selected = preview._request(view, menu, timeout=5 if history is None else 2)
                 action = view.legal_actions[menu.index(selected)]
                 preview._end_background_game()
-                return action if history is None else (None, action)
+                return preview._refine_action(view, action) if history is None else (None, action)
             except Exception:
                 # A failed speculative request may leave an unread reply.
                 self._discard_background()
@@ -435,7 +478,31 @@ class LiveV13:
             return future.result()
         return None
 
+    def _funds_rival_win(self, view, seat, give, receive):
+        if self.version == "v13":
+            return False
+        from ...v13_1.trading import gives_rival_win
+
+        veto = gives_rival_win(view, seat, give, receive, floors=self._required_hands(view, {}))
+        if veto and self.replay_audit is not None:
+            self.replay_audit("v13_1_rival_win", {
+                "version": view.context.version, "partner": seat, "give": give, "receive": receive,
+            })
+        return veto
+
     def reply_to_offer(self, view, *, allow_counter):
+        action = self._native_reply(view, allow_counter=allow_counter)
+        if self.version == "v13" or action.kind not in ("ACCEPT_TRADE", "COUNTER_TRADE"):
+            return action
+        offer = view.context.offer
+        give, receive = (action.give, action.receive) if action.kind == "COUNTER_TRADE" else (
+            offer.receive, offer.give,
+        )
+        if self._funds_rival_win(view, offer.proposer, give, receive):
+            return next((a for a in view.legal_actions if a.kind == "REJECT_TRADE"), action)
+        return action
+
+    def _native_reply(self, view, *, allow_counter):
         if len(view.legal_actions) == 1 and not allow_counter:
             return view.legal_actions[0]
         offer = view.context.offer
@@ -475,6 +542,23 @@ class LiveV13:
     def propose_quote(self, view, history, *, timeout=None):
         if self._winning_route(view):
             return None
+        if self.version == "v13":
+            return self._native_quote(view, history, timeout=timeout)
+        from ...v13_1.play import urgent_road, urgent_settlement
+        from ...v13_1.trading import select_quote
+
+        claim = urgent_settlement(view) or urgent_road(view)
+        if claim is not None:
+            self.ordinary = view, claim
+            if self.replay_audit is not None:
+                self.replay_audit("v13_1_race", {"version": view.context.version, "action": asdict(claim)})
+            return None
+        proposal = self._native_quote(view, history, timeout=timeout)
+        return select_quote(
+            view, history, proposal, audit=self.replay_audit, floors=self._required_hands(view, {}),
+        )
+
+    def _native_quote(self, view, history, *, timeout=None):
         prepared = self._prepared_trade(view, history)
         if prepared is not None:
             quote, action = prepared
@@ -487,12 +571,23 @@ class LiveV13:
         seats = view.context.eligible_partners
         offer_menu = {"to": seats, "left": history.remaining}
         if self.exact_offers:
+            excluded = _repeat_ask_exclusions(view, history) if self.version == "v13.1" else ()
+            if excluded and self.replay_audit is not None:
+                self.replay_audit("offer_search_exclusions", {
+                    "version": view.context.version, "reason": "repeat_one_for_two",
+                    "prices": len(excluded), "attempted": sorted(history.attempted),
+                })
+            # The worker's attempted field is its price exclusion list. Keep
+            # the additional search constraints out of the real turn ledger.
             offer_menu.update(
                 exact_two_card_terms=True, compare_builds=True,
                 attempted=[
                     {"to": [partner], "give": cards(payment), "get": cards(receipt)}
                     for partner, payment, receipt in sorted(history.attempted)
-                    if partner in seats
+                    if partner in seats and (payment, receipt) not in excluded
+                ] + [
+                    {"to": list(seats), "give": cards(payment), "get": cards(receipt)}
+                    for payment, receipt in excluded if seats
                 ],
             )
         selected = self._request(view, menu, trades={"offer": offer_menu}, timeout=timeout)
@@ -510,6 +605,7 @@ class LiveV13:
             audience = tuple(terms["to"])
             if (
                 audience and sum(give) <= 2 and sum(receive) <= 2
+                and (give, receive) not in excluded
                 and all(count <= owned for count, owned in zip(give, view.hand, strict=True))
                 and all(seat in seats and (seat, give, receive) not in history.attempted for seat in audience)
             ):
@@ -546,6 +642,13 @@ class LiveV13:
         return deal.recipient if deal else None
 
     def choose_visible_deal(self, view, quote, willing, counters):
+        if self.version == "v13.1":
+            willing = tuple(
+                seat for seat in willing if not self._funds_rival_win(view, seat, quote.give, quote.receive)
+            )
+            counters = tuple(
+                c for c in counters if not self._funds_rival_win(view, c.proposer, c.receive, c.give)
+            )
         pending = _offer(self.seat, quote.audience, quote.give, quote.receive)
         revisions = {offer.proposer: offer for offer in counters}
         options = {seat: quote.for_seat(seat) for seat in willing} | revisions
@@ -597,7 +700,7 @@ class LiveV13:
     def finish_game(self, winner):
         if not self.worker_ready:
             # A resumed CLI can attach to a score the site already posted.
-            return {"policy": "v13", "native_decisions": 0, "buyer_reviews": {}}
+            return {"policy": self.version, "native_decisions": 0, "buyer_reviews": {}}
         self._send({
             "type": "after", "game_id": self.game_id, "winner": self.seats[winner], "truncated": False,
         })
@@ -609,7 +712,7 @@ class LiveV13:
             or stats.get("fair") is not True or stats.get("iterations") != _LIVE_VISITS * stats.get("searches", -1)
         ):
             raise PerceptionError("the completed match has no intact Compact256 worker receipt")
-        return {"policy": "v13", "native_decisions": self.sequence, "native_searches": stats["searches"],
+        return {"policy": self.version, "native_decisions": self.sequence, "native_searches": stats["searches"],
                 "native_visits": _LIVE_VISITS, "native_fallbacks": stats["fallbacks"],
                 "buyer_reviews": dict(self.buyer_reviews)}
 
@@ -724,7 +827,7 @@ def _released_review(name, *, cleanup=None):
 
 
 @contextmanager
-def v13_live_policy():
+def v13_live_policy(version="v13"):
     root = Path(environ.get("COLONIST_V13_EVALUATOR", "")).expanduser() / "src" / "colonist_rl"
     if not (root / "__init__.py").is_file():
         raise PerceptionError("set COLONIST_V13_EVALUATOR to the restored V13.0.0 evaluator")
@@ -757,9 +860,9 @@ def v13_live_policy():
             def create(seat):
                 policy = LiveV13(
                     seat, compact, review, package, bridge, cleanup,
-                    exact_offers=offer_identity is not None,
+                    exact_offers=offer_identity is not None, version=version,
                 )
-                policy.replay_identity = {"native": compact_identity, "scorer": buyer_identity}
+                policy.replay_identity = {"native": compact_identity, "scorer": buyer_identity, "strategy": version}
                 if buyer_identity.get("status") != "model_unavailable":
                     policy.open_win_scorer = open_win_scorer
                 return policy
